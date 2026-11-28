@@ -1,6 +1,16 @@
 "use client";
 
-import { Bookmark, MessageSquare, Phone, Star, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
+import {
+  Bookmark,
+  MessageSquare,
+  Phone,
+  Star,
+  Sparkles,
+  CheckCircle2,
+  Video,
+  Globe,
+  Flame,
+} from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
@@ -91,39 +101,40 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
 
   return (
     <motion.div
-      whileHover={{ y: -6, transition: { duration: 0.22, ease: "easeOut" } }}
+      whileHover={{ y: -7, transition: { duration: 0.24, ease: "easeOut" } }}
       whileTap={{ scale: 0.99 }}
       className="h-full"
     >
       <Link
         href={href}
         className={cn(
-          "group relative flex flex-col justify-between overflow-hidden rounded-[26px] sm:rounded-[28px] h-full",
-          "bg-white/95 backdrop-blur-md border border-amber-500/20 shadow-[0_10px_30px_-15px_rgba(217,119,6,0.12)]",
-          "hover:border-amber-500/50 hover:shadow-[0_20px_45px_-12px_rgba(217,119,6,0.22)]",
+          "group relative flex flex-col justify-between overflow-hidden rounded-[28px] sm:rounded-[32px] h-full",
+          "bg-white/95 backdrop-blur-md border border-amber-500/25",
+          "shadow-[0_12px_36px_-15px_rgba(217,119,6,0.14)]",
+          "hover:border-amber-500/60 hover:shadow-[0_24px_50px_-12px_rgba(217,119,6,0.25)]",
           "transition-all duration-300"
         )}
       >
-        {/* Subtle ambient celestial glow at top right */}
-        <div className="pointer-events-none absolute -right-12 -top-12 size-36 rounded-full bg-gradient-to-br from-amber-400/15 via-orange-400/10 to-transparent blur-2xl transition-opacity duration-300 group-hover:opacity-100 opacity-60" />
+        {/* Specular Ambient Glow at top corner */}
+        <div className="pointer-events-none absolute -right-16 -top-16 size-44 rounded-full bg-gradient-to-br from-amber-400/20 via-orange-400/10 to-transparent blur-2xl transition-opacity duration-300 group-hover:opacity-100 opacity-60" />
 
         {/* Card Header & Avatar Row */}
-        <div className="flex flex-col flex-1 p-5">
-          <div className="flex items-start justify-between gap-3 mb-3">
+        <div className="flex flex-col flex-1 p-5 sm:p-6">
+          <div className="flex items-start justify-between gap-3 mb-3.5">
             {/* Avatar with Live Celestial Aura */}
             <div className="relative">
               {/* Outer Pulsating Beacon Ring for Online */}
               {isOnline && (
-                <span className="absolute -inset-1 rounded-full bg-emerald-500/25 animate-ping [animation-duration:2.5s]" />
+                <span className="absolute -inset-1 rounded-full bg-emerald-500/30 animate-ping [animation-duration:2.5s]" />
               )}
-              
+
               <div
                 className={cn(
-                  "relative size-16 sm:size-[68px] rounded-full p-[2.5px] shadow-md transition-transform duration-300 group-hover:scale-105",
+                  "relative size-16 sm:size-[72px] rounded-full p-[2.5px] shadow-md transition-transform duration-300 group-hover:scale-105",
                   isBusy
-                    ? "bg-gradient-to-tr from-amber-500 to-orange-400 ring-2 ring-amber-400/40"
+                    ? "bg-gradient-to-tr from-amber-500 to-orange-400 ring-2 ring-amber-400/50"
                     : isOnline
-                    ? "bg-gradient-to-tr from-emerald-500 via-teal-400 to-emerald-300 ring-2 ring-emerald-400/50"
+                    ? "bg-gradient-to-tr from-emerald-500 via-teal-400 to-emerald-300 ring-2 ring-emerald-400/60"
                     : "bg-gradient-to-tr from-stone-300 to-stone-200 ring-1 ring-black/5"
                 )}
               >
@@ -137,11 +148,21 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
                 </div>
               </div>
 
-              {/* Status Dot with Verified Pill */}
-              <div className="absolute -bottom-1 -right-1 flex items-center gap-0.5 rounded-full bg-white px-1.5 py-0.5 shadow-sm border border-black/5">
+              {/* Status Pill on Avatar */}
+              <div className="absolute -bottom-1 -right-1 flex items-center gap-1 rounded-full bg-white px-2 py-0.5 shadow-sm border border-black/10">
                 <StatusDot online={isOnline} busy={isBusy} />
-                <span className="text-[10px] font-bold text-stone-700">
-                  {isBusy ? (language === "bn" ? "ব্যস্ত" : isOnline ? "ব্যস্ত" : "Busy") : isOnline ? (language === "bn" ? "লাইভ" : "Live") : (language === "bn" ? "অফলাইন" : "Away")}
+                <span className="text-[10px] font-black text-stone-800">
+                  {isBusy
+                    ? language === "bn"
+                      ? "ব্যস্ত"
+                      : "Busy"
+                    : isOnline
+                    ? language === "bn"
+                      ? "লাইভ"
+                      : "Live"
+                    : language === "bn"
+                    ? "অফলাইন"
+                    : "Away"}
                 </span>
               </div>
             </div>
@@ -149,7 +170,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
             {/* Badges Column: Featured & Bookmark */}
             <div className="flex items-center gap-1.5">
               {astrologer.is_featured && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-white shadow-sm shadow-amber-500/30">
+                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-white shadow-xs shadow-amber-500/30">
                   <Sparkles className="size-3" />
                   <span>{t.featuredBadge}</span>
                 </span>
@@ -162,7 +183,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
                 className={cn(
                   "size-9 rounded-full border flex items-center justify-center transition-all duration-200 shadow-2xs shrink-0 active:scale-95",
                   bookmarked
-                    ? "text-amber-950 bg-amber-100 border-amber-400/60"
+                    ? "text-amber-950 bg-amber-100 border-amber-400/70"
                     : "border-black/[0.08] bg-white text-stone-500 hover:text-stone-900 hover:bg-black/[0.03]"
                 )}
               >
@@ -179,7 +200,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
           {/* Astrologer Name & Verified Lineage */}
           <div className="mt-1">
             <div className="flex items-center gap-1.5">
-              <h3 className="font-display font-black text-lg sm:text-[19px] leading-snug text-stone-900 tracking-tight transition-colors duration-200 group-hover:text-amber-700 line-clamp-1">
+              <h3 className="font-display font-black text-lg sm:text-[20px] leading-snug text-stone-900 tracking-tight transition-colors duration-200 group-hover:text-amber-700 line-clamp-1">
                 {astrologer.display_name}
               </h3>
               <span title="Verified Vedic Astrologer" className="shrink-0 text-amber-600">
@@ -187,7 +208,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
               </span>
             </div>
 
-            <p className="mt-1 line-clamp-1 text-xs text-stone-500 font-medium leading-relaxed">
+            <p className="mt-1 line-clamp-1 text-xs text-stone-600 font-medium leading-relaxed">
               {astrologer.tagline ||
                 (astrologer.specialisations?.length
                   ? astrologer.specialisations.join(" · ")
@@ -197,58 +218,63 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
 
           {/* Languages & Skill Pill Row */}
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-300/60 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-300/70 px-2.5 py-0.5 text-[11px] font-black text-amber-950">
               <span className="text-amber-500 text-[10px]">✦</span>
               <span>{primarySkill ? SKILL_LABELS[primarySkill] : "Vedic Astrology"}</span>
             </span>
 
             {remainingSkillsCount > 0 && (
-              <span className="inline-flex items-center rounded-full bg-stone-100 border border-stone-200 px-2 py-0.5 text-[11px] font-semibold text-stone-600">
+              <span className="inline-flex items-center rounded-full bg-stone-100 border border-stone-200 px-2 py-0.5 text-[10px] font-bold text-stone-600">
                 +{remainingSkillsCount} {language === "bn" ? "অন্যান্য" : "more"}
               </span>
             )}
 
             {languagesList && (
-              <span className="ml-auto text-[10px] text-stone-400 font-medium truncate max-w-[110px]" title={languagesList}>
-                {languagesList}
+              <span
+                className="ml-auto inline-flex items-center gap-1 text-[10px] text-stone-500 font-medium truncate max-w-[120px]"
+                title={languagesList}
+              >
+                <Globe className="size-3 text-stone-400 shrink-0" />
+                <span className="truncate">{languagesList}</span>
               </span>
             )}
           </div>
 
           {/* 3-Pillar Celestial Stats Matrix */}
-          <div className="grid grid-cols-3 divide-x divide-amber-500/15 border-y border-amber-500/20 py-2.5 my-3.5 bg-amber-50/30 rounded-2xl">
+          <div className="grid grid-cols-3 divide-x divide-amber-500/20 border-y border-amber-500/25 py-3 my-4 bg-gradient-to-r from-amber-50/40 via-amber-100/30 to-amber-50/40 rounded-2xl">
             {/* Rating */}
             <div className="flex flex-col items-center justify-center px-1">
               <div className="flex items-center gap-1 font-black text-sm text-stone-900 tabular-nums">
                 <Star className="size-3.5 fill-amber-400 text-amber-500 shrink-0" />
                 <span>{rating.count > 0 ? rating.average.toFixed(1) : "5.0"}</span>
               </div>
-              <span className="mt-0.5 text-[10px] text-stone-500 font-medium">
-                {rating.count > 0 ? `${rating.count} ${t.ratingLabel}` : t.ratingLabel}
+              <span className="mt-0.5 text-[10px] text-stone-500 font-bold uppercase tracking-wider">
+                {rating.count > 0 ? `${rating.count} reviews` : "Verified"}
               </span>
             </div>
 
             {/* Experience / Consultations */}
             <div className="flex flex-col items-center justify-center px-1">
-              <span className="font-black text-sm text-stone-900 tabular-nums">
+              <span className="font-black text-sm text-stone-900 tabular-nums flex items-center gap-0.5">
+                <Flame className="size-3 text-orange-500 fill-orange-500 shrink-0" />
                 {astrologer.experience_years > 0
                   ? `${astrologer.experience_years}${t.yearsSuffix}`
                   : astrologer.total_consultations > 0
                   ? `${formatNumber(astrologer.total_consultations)}+`
                   : "10+ Yrs"}
               </span>
-              <span className="mt-0.5 text-[10px] text-stone-500 font-medium">
+              <span className="mt-0.5 text-[10px] text-stone-500 font-bold uppercase tracking-wider">
                 {astrologer.experience_years > 0 ? t.expLabel : t.consultsLabel}
               </span>
             </div>
 
             {/* Rate per minute */}
             <div className="flex flex-col items-center justify-center px-1">
-              <div className="flex items-baseline justify-center gap-0.5 font-black text-sm text-amber-900 tabular-nums">
+              <div className="flex items-baseline justify-center gap-0.5 font-black text-sm text-amber-950 tabular-nums">
                 <span>{formatCoins(price)}</span>
-                <span className="text-[10px] font-normal text-stone-500">{t.perMinute}</span>
+                <span className="text-[10px] font-normal text-stone-500">/m</span>
               </div>
-              <span className="mt-0.5 text-[10px] text-stone-500 font-medium">
+              <span className="mt-0.5 text-[10px] text-stone-500 font-bold uppercase tracking-wider">
                 {t.rateLabel}
               </span>
             </div>
@@ -265,7 +291,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
                   e.stopPropagation();
                   router.push(`${href}?mode=chat`);
                 }}
-                className="group/btn relative flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white py-2.5 px-3 text-xs sm:text-sm font-bold tracking-wide shadow-md shadow-amber-500/25 transition-all duration-200 hover:shadow-lg hover:shadow-amber-500/40 hover:brightness-105 active:scale-[0.97]"
+                className="group/btn relative flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white py-2.5 px-3 text-xs sm:text-sm font-black tracking-wide shadow-md shadow-amber-500/30 transition-all duration-200 hover:shadow-lg hover:shadow-amber-500/40 hover:brightness-105 active:scale-[0.97]"
               >
                 <MessageSquare className="size-4 shrink-0 transition-transform group-hover/btn:scale-110" />
                 <span>{t.chat}</span>
@@ -278,7 +304,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
                   e.stopPropagation();
                   router.push(`${href}?mode=call`);
                 }}
-                className="group/btn relative flex items-center justify-center gap-1.5 rounded-full bg-stone-900 text-white py-2.5 px-3 text-xs sm:text-sm font-bold tracking-wide shadow-sm transition-all duration-200 hover:bg-black hover:shadow-md active:scale-[0.97]"
+                className="group/btn relative flex items-center justify-center gap-1.5 rounded-full bg-stone-900 text-white py-2.5 px-3 text-xs sm:text-sm font-black tracking-wide shadow-sm transition-all duration-200 hover:bg-black hover:shadow-md active:scale-[0.97]"
               >
                 <Phone className="size-4 shrink-0 transition-transform group-hover/btn:scale-110" />
                 <span>{t.call}</span>
@@ -294,11 +320,16 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
                   e.stopPropagation();
                   router.push(href);
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-full border border-stone-300/80 bg-stone-100/90 text-stone-700 py-2.5 px-3 text-xs sm:text-sm font-bold transition-all duration-200 hover:bg-stone-200/90 active:scale-[0.98]"
+                className="w-full flex items-center justify-center gap-2 rounded-full border border-amber-500/30 bg-amber-50/50 text-stone-800 py-2.5 px-3 text-xs sm:text-sm font-bold transition-all duration-200 hover:bg-amber-100/60 active:scale-[0.98]"
               >
                 <span className="size-2 rounded-full bg-stone-400" />
                 <span>
-                  {t.offlineBadge} · {language === "bn" ? "প্রোফাইল দেখুন" : language === "hi" ? "प्रोफ़ाइल देखें" : "View Profile"}
+                  {t.offlineBadge} ·{" "}
+                  {language === "bn"
+                    ? "প্রোফাইল ও বুকিং"
+                    : language === "hi"
+                    ? "प्रोफ़ाइल एवं बुकिंग"
+                    : "View Profile & Schedule"}
                 </span>
               </button>
             </div>
@@ -311,9 +342,9 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
 
 export function AstrologerCardSkeleton() {
   return (
-    <div className="rounded-[26px] sm:rounded-[28px] overflow-hidden bg-white/90 border border-amber-500/15 shadow-sm p-5 flex flex-col justify-between h-[340px]">
-      <div className="flex items-start justify-between mb-3">
-        <div className="shimmer size-16 rounded-full" />
+    <div className="rounded-[28px] sm:rounded-[32px] overflow-hidden bg-white/90 border border-amber-500/20 shadow-sm p-6 flex flex-col justify-between h-[360px]">
+      <div className="flex items-start justify-between mb-3.5">
+        <div className="shimmer size-16 sm:size-[72px] rounded-full" />
         <div className="shimmer size-9 rounded-full" />
       </div>
       <div className="space-y-2">
@@ -324,7 +355,7 @@ export function AstrologerCardSkeleton() {
         <div className="shimmer h-6 w-28 rounded-full" />
         <div className="shimmer h-6 w-12 rounded-full" />
       </div>
-      <div className="grid grid-cols-3 divide-x divide-stone-200 border-y border-stone-200/80 py-3 my-3">
+      <div className="grid grid-cols-3 divide-x divide-stone-200 border-y border-stone-200/80 py-3 my-4">
         <div className="flex flex-col items-center gap-1">
           <div className="shimmer h-4 w-10 rounded" />
           <div className="shimmer h-2.5 w-8 rounded" />
