@@ -84,6 +84,7 @@ export const endpoints = {
   },
 
   appointments: {
+    astrologers: "/appointments/astrologers",
     book: "/appointments",
     mine: "/appointments/mine",
     quote: "/appointments/quote",

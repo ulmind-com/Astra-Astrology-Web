@@ -190,6 +190,7 @@ export type DirectoryFilters = {
   mode?: ConsultationMode;
   online_only?: boolean;
   featured_only?: boolean;
+  has_appointment_slots?: boolean;
   min_experience?: number;
   max_coins_per_minute?: number;
   page?: number;
@@ -549,6 +550,10 @@ export const chatApi = {
 
 // ------------------------------------------------------------ appointments
 export const appointmentApi = {
+  /** List only astrologers who have created appointment slots */
+  astrologers: () =>
+    api.get<AstrologerPublic[]>(endpoints.appointments.astrologers, { auth: false }),
+
   /** What is open and what is taken on one day, for the chooser. */
   day: (astrologerId: string, on: string, invite_code?: string) =>
     api.get<AppointmentDayView>(endpoints.appointments.day(astrologerId), {

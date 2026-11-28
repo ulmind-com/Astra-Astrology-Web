@@ -226,50 +226,40 @@ function AppointmentsContent() {
   const { isSignedIn, user } = useAuth();
   const { language } = useLanguage();
 
-  // 1. Data fetching: Bookable astrologers
+  // 1. Data fetching: Only astrologers who have created appointment slots
   const {
     data: astrologersData,
     isLoading: loadingAstrologers,
     error: astrologersError,
   } = useQuery({
-    queryKey: ["astrologers", { appointments: true }],
-    queryFn: () => astrologerApi.list({ limit: 50 }),
+    queryKey: ["astrologers", "appointments-only"],
+    queryFn: async () => {
+      try {
+        const apptAstros = await appointmentApi.astrologers();
+        if (Array.isArray(apptAstros)) {
+          return { items: apptAstros };
+        }
+      } catch {
+        // Fallback to directory with has_appointment_slots filter
+      }
+      return astrologerApi.list({ limit: 50, has_appointment_slots: true });
+    },
   });
 
-  const bookableAstrologers = React.useMemo(
-    () =>
-      (astrologersData?.items ?? [])
-        .filter((a) => {
-          if (a.appointment && a.appointment.enabled !== false && (a.appointment.price_paise ?? 0) > 0) {
-            return true;
-          }
-          if (a.modes_enabled?.includes("video") || a.modes_enabled?.includes("call")) {
-            return true;
-          }
-          return false;
-        })
-        .map((a) => {
-          if (!a.appointment || !a.appointment.price_paise) {
-            const minRate = a.rates?.video_coins_per_minute || a.rates?.call_coins_per_minute || 15;
-            const appt = a.appointment || ({} as Partial<NonNullable<typeof a.appointment>>);
-            return {
-              ...a,
-              appointment: {
-                enabled: appt.enabled ?? true,
-                price_paise: appt.price_paise || minRate * 30 * 100,
-                block_minutes: appt.block_minutes || 30,
-                cancellation_window_minutes: appt.cancellation_window_minutes ?? 30,
-                follow_up_window_days: appt.follow_up_window_days ?? 7,
-                follow_up_max_messages: appt.follow_up_max_messages ?? 3,
-                tatkal_enabled: appt.tatkal_enabled ?? true,
-                tatkal_default_multiplier: appt.tatkal_default_multiplier ?? 1.5,
-              },
-            };
-          }
-          return a;
-        }),
-    [astrologersData],
-  );
+  const bookableAstrologers = React.useMemo(() => {
+    const rawItems: AstrologerPublic[] = Array.isArray(astrologersData)
+      ? astrologersData
+      : (astrologersData?.items ?? []);
+
+    return rawItems.filter((a) => {
+      // Strictly require: appointment enabled and valid price (only astrologers with appointment slots)
+      return Boolean(
+        a.appointment &&
+        a.appointment.enabled === true &&
+        (a.appointment.price_paise ?? 0) > 0
+      );
+    });
+  }, [astrologersData]);
 
   // 2. Category & Search filtering
   const [selectedCategory, setSelectedCategory] = React.useState<Skill | "all">("all");
