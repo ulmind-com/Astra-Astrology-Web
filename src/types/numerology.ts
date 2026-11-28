@@ -79,12 +79,45 @@ export interface NumerologyDashaPeriod {
   guidance: string;
 }
 
+export interface AuspiciousSoundItem {
+  cluster: string;
+  category: string;
+  meaning: string;
+  power_rating?: string;
+}
+
+export interface InauspiciousSoundItem {
+  cluster: string;
+  category: string;
+  hazard: string;
+  remedy: string;
+}
+
+export interface ActiveMasterSutra {
+  sutra_id: number;
+  title: string;
+  title_bn: string;
+  rule_category: string;
+  hindi_sutra: string;
+  english_sutra: string;
+  bengali_sutra: string;
+  manifestation_severity: "high_blessing" | "high_caution" | "moderate_advisory";
+  actionable_guidance: string;
+}
+
 export interface LetterSoundProfile {
   letter: string;
   value: number;
+  ruling_graha?: string;
   sound_element: string;
+  archetype_title?: string;
   personality_vibration: string;
+  vastu_bedroom_rule?: string;
+  seating_posture_rule?: string;
   health_tendency: string;
+  progeny_family_rule?: string;
+  behavioral_quirks?: string;
+  correction_warning?: string;
   direction_affinity: string;
 }
 
@@ -98,7 +131,13 @@ export interface NameAnalysisResponse {
   is_favorable_compound: boolean;
   letters: LetterSoundProfile[];
   negative_syllables_found: string[];
+  auspicious_sounds?: AuspiciousSoundItem[];
+  inauspicious_sounds?: InauspiciousSoundItem[];
+  sound_vibration_score?: number;
+  first_letter_profile?: LetterSoundProfile | null;
   first_letter_vibration: string;
+  active_sutras?: ActiveMasterSutra[];
+  calling_names_warning?: string | null;
   harmony_with_mulank: string;
   harmony_with_bhagyank: string;
   overall_name_verdict: string;
@@ -147,6 +186,7 @@ export interface NumerologyCalculateRequest {
   gender?: "male" | "female" | "other";
   mobile_number?: string;
   prediction_year?: number;
+  calling_names_count?: number;
 }
 
 export interface NumerologyCalculateResponse {
