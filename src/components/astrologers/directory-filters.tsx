@@ -1,9 +1,10 @@
 "use client";
 
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Search, SlidersHorizontal, X, Sparkles, Radio } from "lucide-react";
 import * as React from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
-import { Badge, Button, Input, Select, Switch } from "@/components/ui";
+import { Badge, Button, Input, Select } from "@/components/ui";
 import { useLanguage } from "@/providers/language-provider";
 import { ASTROLOGERS_I18N } from "@/lib/astrologers-translations";
 import { cn } from "@/lib/utils";
@@ -66,161 +67,202 @@ export function DirectoryFilters({
     onChange({ ...filters, [key]: value });
 
   return (
-    <div className="space-y-3">
-      <div className="flex items-center gap-2">
-        <div className="relative w-full max-w-[190px] shrink-0 sm:max-w-[240px]">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={filters.search}
-            onChange={(e) => set("search", e.target.value)}
-            placeholder={t.searchPlaceholder}
-            className="pl-9"
-            aria-label="Search astrologers"
-          />
-          {filters.search && (
-            <button
-              onClick={() => set("search", "")}
-              className="absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 text-muted-foreground hover:text-foreground"
-              aria-label="Clear search"
-            >
-              <X className="size-4" />
-            </button>
-          )}
+    <div className="space-y-3.5">
+      {/* Primary Search & Controls Row */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <div className="flex items-center gap-2 flex-1 min-w-0">
+          {/* Enhanced Search Input with Celestial Glow */}
+          <div className="relative flex-1 min-w-[200px] sm:max-w-[280px]">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-amber-600/70" />
+            <Input
+              value={filters.search}
+              onChange={(e) => set("search", e.target.value)}
+              placeholder={t.searchPlaceholder}
+              className="pl-10 pr-8 bg-white/95 border-amber-500/25 focus:border-amber-500 focus:ring-amber-500/20 rounded-full text-xs sm:text-sm shadow-xs transition-all"
+              aria-label="Search astrologers"
+            />
+            {filters.search && (
+              <button
+                type="button"
+                onClick={() => set("search", "")}
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1 text-stone-400 hover:text-stone-800 transition-colors"
+                aria-label="Clear search"
+              >
+                <X className="size-3.5" />
+              </button>
+            )}
+          </div>
+
+          {/* Filter Toggle Button with Active Badge */}
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs sm:text-sm font-bold transition-all duration-200 shrink-0 shadow-xs active:scale-95",
+              open || active > 0
+                ? "bg-gradient-to-r from-amber-500 to-orange-600 text-white shadow-amber-500/25 shadow-md"
+                : "border border-amber-500/25 bg-white text-stone-700 hover:border-amber-500/50 hover:bg-amber-50/50"
+            )}
+          >
+            <SlidersHorizontal className="size-3.5 sm:size-4" />
+            <span>{t.filtersBtn}</span>
+            {active > 0 && (
+              <span className="flex size-5 items-center justify-center rounded-full bg-white text-[11px] font-black text-amber-700 ml-0.5">
+                {active}
+              </span>
+            )}
+          </button>
         </div>
 
-        <Button
-          variant={open || active > 0 ? "primary" : "secondary"}
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          className="shrink-0"
-        >
-          <SlidersHorizontal className="size-4" />
-          {t.filtersBtn}
-          {active > 0 && (
-            <span className="ml-0.5 rounded-full bg-ink-900/10 px-1.5 text-xs">{active}</span>
-          )}
-        </Button>
-
+        {/* Trailing Categories Carousel */}
         {trailing && (
-          <div className="min-w-0 flex-1 overflow-x-auto scrollbar-none">
+          <div className="min-w-0 flex-1 overflow-x-auto scrollbar-none py-1">
             {trailing}
           </div>
         )}
       </div>
 
-      {/* Quick toggles stay visible — they are the two people reach for most. */}
-      <div className="flex flex-wrap items-center gap-2">
+      {/* Quick Status Toggles Row */}
+      <div className="flex flex-wrap items-center gap-2 pt-0.5">
         <button
+          type="button"
           onClick={() => set("online_only", !filters.online_only)}
           className={cn(
-            "inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-medium transition-colors",
+            "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all duration-200 active:scale-95",
             filters.online_only
-              ? "border-success/40 bg-success-surface text-success"
-              : "border-border text-muted-foreground hover:border-border-strong",
+              ? "border-emerald-500 bg-emerald-50 text-emerald-800 shadow-xs shadow-emerald-500/20"
+              : "border-amber-500/20 bg-white text-stone-600 hover:border-amber-400/50 hover:bg-amber-50/30"
           )}
         >
-          <span className="size-1.5 rounded-full bg-success" />
-          {t.onlineNow}
+          <span className={cn("size-2 rounded-full", filters.online_only ? "bg-emerald-500 animate-pulse" : "bg-stone-300")} />
+          <span>{t.onlineNow}</span>
         </button>
 
         <button
+          type="button"
           onClick={() => set("featured_only", !filters.featured_only)}
           className={cn(
-            "inline-flex min-h-9 items-center rounded-full border px-3 py-2 text-xs font-medium transition-colors",
+            "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-bold transition-all duration-200 active:scale-95",
             filters.featured_only
-              ? "border-gold-300 bg-gold-50 text-gold-800 dark:border-gold-500/40 dark:bg-gold-100 dark:text-gold-600"
-              : "border-border text-muted-foreground hover:border-border-strong",
+              ? "border-amber-500 bg-gradient-to-r from-amber-50 to-orange-50 text-amber-900 shadow-xs shadow-amber-500/20"
+              : "border-amber-500/20 bg-white text-stone-600 hover:border-amber-400/50 hover:bg-amber-50/30"
           )}
         >
-          {t.featuredPill}
+          <Sparkles className={cn("size-3", filters.featured_only ? "text-amber-500 fill-amber-500" : "text-stone-400")} />
+          <span>{t.featuredPill}</span>
         </button>
 
         {typeof total === "number" && (
-          <span className="ml-auto text-sm text-muted-foreground">
-            {t.countAstrologers(total)}
-          </span>
+          <div className="ml-auto flex items-center gap-1.5 text-xs font-bold text-amber-900/80 bg-amber-100/50 px-3 py-1 rounded-full border border-amber-300/40">
+            <Radio className="size-3 text-emerald-600 animate-pulse" />
+            <span>{t.countAstrologers(total)}</span>
+          </div>
         )}
       </div>
 
-      {open && (
-        <div className="card-surface grid gap-4 p-4 sm:grid-cols-2 lg:grid-cols-4">
-          <label className="space-y-1.5">
-            <span className="text-xs font-medium text-muted-foreground">{t.specialityLabel}</span>
-            <Select value={filters.skill} onChange={(e) => set("skill", e.target.value as Skill)}>
-              <option value="">{t.anySpeciality}</option>
-              {SKILLS.map((skill) => (
-                <option key={skill} value={skill}>
-                  {SKILL_LABELS[skill]}
-                </option>
-              ))}
-            </Select>
-          </label>
+      {/* Advanced Animated Filter Drawer */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0, y: -10 }}
+            animate={{ opacity: 1, height: "auto", y: 0 }}
+            exit={{ opacity: 0, height: 0, y: -10 }}
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="overflow-hidden"
+          >
+            <div className="rounded-3xl border border-amber-500/25 bg-white/95 backdrop-blur-md p-5 shadow-xl shadow-amber-900/5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mt-2">
+              <label className="space-y-1.5">
+                <span className="text-xs font-bold text-stone-700">{t.specialityLabel}</span>
+                <Select
+                  value={filters.skill}
+                  onChange={(e) => set("skill", e.target.value as Skill)}
+                  className="rounded-2xl border-amber-500/20 text-xs sm:text-sm bg-white"
+                >
+                  <option value="">{t.anySpeciality}</option>
+                  {SKILLS.map((skill) => (
+                    <option key={skill} value={skill}>
+                      {SKILL_LABELS[skill]}
+                    </option>
+                  ))}
+                </Select>
+              </label>
 
-          <label className="space-y-1.5">
-            <span className="text-xs font-medium text-muted-foreground">{t.languageLabel}</span>
-            <Select value={filters.language} onChange={(e) => set("language", e.target.value)}>
-              <option value="">{t.anyLanguage}</option>
-              {COMMON_LANGUAGES.map((language) => (
-                <option key={language} value={language}>
-                  {language}
-                </option>
-              ))}
-            </Select>
-          </label>
+              <label className="space-y-1.5">
+                <span className="text-xs font-bold text-stone-700">{t.languageLabel}</span>
+                <Select
+                  value={filters.language}
+                  onChange={(e) => set("language", e.target.value)}
+                  className="rounded-2xl border-amber-500/20 text-xs sm:text-sm bg-white"
+                >
+                  <option value="">{t.anyLanguage}</option>
+                  {COMMON_LANGUAGES.map((language) => (
+                    <option key={language} value={language}>
+                      {language}
+                    </option>
+                  ))}
+                </Select>
+              </label>
 
-          <label className="space-y-1.5">
-            <span className="text-xs font-medium text-muted-foreground">{t.availableForLabel}</span>
-            <Select
-              value={filters.mode}
-              onChange={(e) => set("mode", e.target.value as ConsultationMode)}
-            >
-              <option value="">{t.anyMode}</option>
-              {MODES.map((mode) => (
-                <option key={mode} value={mode}>
-                  {MODE_LABELS[mode]}
-                </option>
-              ))}
-            </Select>
-          </label>
+              <label className="space-y-1.5">
+                <span className="text-xs font-bold text-stone-700">{t.availableForLabel}</span>
+                <Select
+                  value={filters.mode}
+                  onChange={(e) => set("mode", e.target.value as ConsultationMode)}
+                  className="rounded-2xl border-amber-500/20 text-xs sm:text-sm bg-white"
+                >
+                  <option value="">{t.anyMode}</option>
+                  {MODES.map((mode) => (
+                    <option key={mode} value={mode}>
+                      {MODE_LABELS[mode]}
+                    </option>
+                  ))}
+                </Select>
+              </label>
 
-          <div className="grid grid-cols-2 gap-3">
-            <label className="space-y-1.5">
-              <span className="text-xs font-medium text-muted-foreground">{t.minYearsLabel}</span>
-              <Input
-                type="number"
-                min={0}
-                max={90}
-                value={filters.min_experience}
-                onChange={(e) => set("min_experience", e.target.value)}
-                placeholder="0"
-              />
-            </label>
-            <label className="space-y-1.5">
-              <span className="text-xs font-medium text-muted-foreground">{t.maxCoinsLabel}</span>
-              <Input
-                type="number"
-                min={0}
-                value={filters.max_rate}
-                onChange={(e) => set("max_rate", e.target.value)}
-                placeholder="Any"
-              />
-            </label>
-          </div>
+              <div className="grid grid-cols-2 gap-3">
+                <label className="space-y-1.5">
+                  <span className="text-xs font-bold text-stone-700">{t.minYearsLabel}</span>
+                  <Input
+                    type="number"
+                    min={0}
+                    max={90}
+                    value={filters.min_experience}
+                    onChange={(e) => set("min_experience", e.target.value)}
+                    placeholder="0"
+                    className="rounded-2xl border-amber-500/20 text-xs sm:text-sm bg-white"
+                  />
+                </label>
+                <label className="space-y-1.5">
+                  <span className="text-xs font-bold text-stone-700">{t.maxCoinsLabel}</span>
+                  <Input
+                    type="number"
+                    min={0}
+                    value={filters.max_rate}
+                    onChange={(e) => set("max_rate", e.target.value)}
+                    placeholder="Any"
+                    className="rounded-2xl border-amber-500/20 text-xs sm:text-sm bg-white"
+                  />
+                </label>
+              </div>
 
-          {active > 0 && (
-            <div className="sm:col-span-2 lg:col-span-4">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => onChange({ ...EMPTY_FILTERS, search: filters.search })}
-              >
-                <X className="size-4" />
-                {t.clearFiltersBtn}
-              </Button>
+              {active > 0 && (
+                <div className="sm:col-span-2 lg:col-span-4 pt-2 border-t border-amber-500/10 flex justify-end">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => onChange({ ...EMPTY_FILTERS, search: filters.search })}
+                    className="text-stone-600 hover:text-amber-800 font-bold text-xs"
+                  >
+                    <X className="size-3.5 mr-1" />
+                    {t.clearFiltersBtn}
+                  </Button>
+                </div>
+              )}
             </div>
-          )}
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -244,18 +286,22 @@ export function ActiveFilterChips({
   if (chips.length === 0) return null;
 
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap gap-2 pt-1">
       {chips.map((chip) => (
-        <Badge key={chip.key} tone="brand" className="pr-1">
-          {chip.label}
+        <span
+          key={chip.key}
+          className="inline-flex items-center gap-1.5 rounded-full bg-amber-100/70 border border-amber-400/40 px-3 py-1 text-xs font-bold text-amber-950 shadow-2xs"
+        >
+          <span>{chip.label}</span>
           <button
+            type="button"
             onClick={() => onChange({ ...filters, [chip.key]: "" })}
-            className="rounded-full p-0.5 hover:bg-black/10"
+            className="rounded-full p-0.5 hover:bg-amber-300/40 transition-colors"
             aria-label={`Remove ${chip.label} filter`}
           >
             <X className="size-3" />
           </button>
-        </Badge>
+        </span>
       ))}
     </div>
   );

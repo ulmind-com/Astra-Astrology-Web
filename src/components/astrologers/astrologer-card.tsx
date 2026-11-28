@@ -1,9 +1,10 @@
 "use client";
 
-import { Bookmark, MessageSquare, Phone, Star } from "lucide-react";
+import { Bookmark, MessageSquare, Phone, Star, ShieldCheck, Sparkles, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as React from "react";
+import { motion } from "framer-motion";
 import { toast } from "sonner";
 
 import { Avatar, StatusDot } from "@/components/ui";
@@ -86,220 +87,260 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
 
   const primarySkill = astrologer.skills[0];
   const remainingSkillsCount = Math.max(0, astrologer.skills.length - 1);
+  const languagesList = astrologer.languages?.slice(0, 3).join(", ");
 
   return (
-    <Link
-      href={href}
-      className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-[28px] sm:rounded-[30px]",
-        "bg-white border border-black/[0.08] shadow-[0_10px_30px_-15px_rgba(26,18,8,0.08)]",
-        "press focus-ring hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-15px_rgba(26,18,8,0.16)]",
-      )}
+    <motion.div
+      whileHover={{ y: -6, transition: { duration: 0.22, ease: "easeOut" } }}
+      whileTap={{ scale: 0.99 }}
+      className="h-full"
     >
-      {/* Card Content — compact, no banner */}
-      <div className="flex flex-col flex-1 p-4 sm:p-5">
-        {/* Avatar & Bookmark row */}
-        <div className="flex items-start justify-between mb-2.5">
-          {/* Avatar with Status Dot */}
-          <div className="relative">
-            {astrologer.is_featured && (
-              <span className="absolute -top-1 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-500 to-orange-500 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white shadow-sm">
-                {t.featuredBadge}
+      <Link
+        href={href}
+        className={cn(
+          "group relative flex flex-col justify-between overflow-hidden rounded-[26px] sm:rounded-[28px] h-full",
+          "bg-white/95 backdrop-blur-md border border-amber-500/20 shadow-[0_10px_30px_-15px_rgba(217,119,6,0.12)]",
+          "hover:border-amber-500/50 hover:shadow-[0_20px_45px_-12px_rgba(217,119,6,0.22)]",
+          "transition-all duration-300"
+        )}
+      >
+        {/* Subtle ambient celestial glow at top right */}
+        <div className="pointer-events-none absolute -right-12 -top-12 size-36 rounded-full bg-gradient-to-br from-amber-400/15 via-orange-400/10 to-transparent blur-2xl transition-opacity duration-300 group-hover:opacity-100 opacity-60" />
+
+        {/* Card Header & Avatar Row */}
+        <div className="flex flex-col flex-1 p-5">
+          <div className="flex items-start justify-between gap-3 mb-3">
+            {/* Avatar with Live Celestial Aura */}
+            <div className="relative">
+              {/* Outer Pulsating Beacon Ring for Online */}
+              {isOnline && (
+                <span className="absolute -inset-1 rounded-full bg-emerald-500/25 animate-ping [animation-duration:2.5s]" />
+              )}
+              
+              <div
+                className={cn(
+                  "relative size-16 sm:size-[68px] rounded-full p-[2.5px] shadow-md transition-transform duration-300 group-hover:scale-105",
+                  isBusy
+                    ? "bg-gradient-to-tr from-amber-500 to-orange-400 ring-2 ring-amber-400/40"
+                    : isOnline
+                    ? "bg-gradient-to-tr from-emerald-500 via-teal-400 to-emerald-300 ring-2 ring-emerald-400/50"
+                    : "bg-gradient-to-tr from-stone-300 to-stone-200 ring-1 ring-black/5"
+                )}
+              >
+                <div className="size-full rounded-full overflow-hidden bg-white">
+                  <Avatar
+                    src={astrologer.profile_image_url}
+                    name={astrologer.display_name}
+                    size="lg"
+                    className="size-full rounded-full ring-0 shadow-none object-cover"
+                  />
+                </div>
+              </div>
+
+              {/* Status Dot with Verified Pill */}
+              <div className="absolute -bottom-1 -right-1 flex items-center gap-0.5 rounded-full bg-white px-1.5 py-0.5 shadow-sm border border-black/5">
+                <StatusDot online={isOnline} busy={isBusy} />
+                <span className="text-[10px] font-bold text-stone-700">
+                  {isBusy ? (language === "bn" ? "ব্যস্ত" : isOnline ? "ব্যস্ত" : "Busy") : isOnline ? (language === "bn" ? "লাইভ" : "Live") : (language === "bn" ? "অফলাইন" : "Away")}
+                </span>
+              </div>
+            </div>
+
+            {/* Badges Column: Featured & Bookmark */}
+            <div className="flex items-center gap-1.5">
+              {astrologer.is_featured && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-white shadow-sm shadow-amber-500/30">
+                  <Sparkles className="size-3" />
+                  <span>{t.featuredBadge}</span>
+                </span>
+              )}
+
+              <button
+                type="button"
+                aria-label={bookmarked ? "Remove bookmark" : "Bookmark astrologer"}
+                onClick={handleBookmark}
+                className={cn(
+                  "size-9 rounded-full border flex items-center justify-center transition-all duration-200 shadow-2xs shrink-0 active:scale-95",
+                  bookmarked
+                    ? "text-amber-950 bg-amber-100 border-amber-400/60"
+                    : "border-black/[0.08] bg-white text-stone-500 hover:text-stone-900 hover:bg-black/[0.03]"
+                )}
+              >
+                <Bookmark
+                  className={cn(
+                    "size-4 transition-colors",
+                    bookmarked ? "fill-amber-600 text-amber-600" : "text-stone-500"
+                  )}
+                />
+              </button>
+            </div>
+          </div>
+
+          {/* Astrologer Name & Verified Lineage */}
+          <div className="mt-1">
+            <div className="flex items-center gap-1.5">
+              <h3 className="font-display font-black text-lg sm:text-[19px] leading-snug text-stone-900 tracking-tight transition-colors duration-200 group-hover:text-amber-700 line-clamp-1">
+                {astrologer.display_name}
+              </h3>
+              <span title="Verified Vedic Astrologer" className="shrink-0 text-amber-600">
+                <CheckCircle2 className="size-4 fill-amber-500 text-white" />
+              </span>
+            </div>
+
+            <p className="mt-1 line-clamp-1 text-xs text-stone-500 font-medium leading-relaxed">
+              {astrologer.tagline ||
+                (astrologer.specialisations?.length
+                  ? astrologer.specialisations.join(" · ")
+                  : "Vedic Astrologer & Kundli Specialist")}
+            </p>
+          </div>
+
+          {/* Languages & Skill Pill Row */}
+          <div className="mt-3 flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-300/60 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+              <span className="text-amber-500 text-[10px]">✦</span>
+              <span>{primarySkill ? SKILL_LABELS[primarySkill] : "Vedic Astrology"}</span>
+            </span>
+
+            {remainingSkillsCount > 0 && (
+              <span className="inline-flex items-center rounded-full bg-stone-100 border border-stone-200 px-2 py-0.5 text-[11px] font-semibold text-stone-600">
+                +{remainingSkillsCount} {language === "bn" ? "অন্যান্য" : "more"}
               </span>
             )}
-            <div
-              className={cn(
-                "size-16 rounded-full ring-2 ring-offset-2 ring-offset-white shadow-sm bg-white overflow-hidden flex items-center justify-center transition-transform duration-300 group-hover:scale-105",
-                isBusy
-                  ? "ring-amber-400/80"
-                  : isOnline
-                    ? "ring-emerald-500/90"
-                    : "ring-slate-300/80",
-              )}
-            >
-              <Avatar
-                src={astrologer.profile_image_url}
-                name={astrologer.display_name}
-                size="lg"
-                className="size-full rounded-full ring-0 shadow-none"
-              />
-            </div>
-            <span className="absolute bottom-0.5 right-0.5 rounded-full bg-white p-[3px] shadow-xs">
-              <StatusDot online={isOnline} busy={isBusy} />
-            </span>
+
+            {languagesList && (
+              <span className="ml-auto text-[10px] text-stone-400 font-medium truncate max-w-[110px]" title={languagesList}>
+                {languagesList}
+              </span>
+            )}
           </div>
 
-          {/* Bookmark Button */}
-          <button
-            type="button"
-            aria-label={bookmarked ? "Remove bookmark" : "Bookmark astrologer"}
-            onClick={handleBookmark}
-            className={cn(
-              "size-10 rounded-full border border-black/[0.08] bg-white flex items-center justify-center transition-all duration-200 shadow-2xs shrink-0 active:scale-95",
-              bookmarked
-                ? "text-ink-950 bg-brand-100/60 border-brand-400/50"
-                : "text-ink-600 hover:text-ink-950 hover:bg-black/[0.03]",
-            )}
-          >
-            <Bookmark
-              className={cn(
-                "size-4.5 transition-colors",
-                bookmarked ? "fill-ink-950 text-ink-950" : "text-ink-600",
-              )}
-            />
-          </button>
-        </div>
+          {/* 3-Pillar Celestial Stats Matrix */}
+          <div className="grid grid-cols-3 divide-x divide-amber-500/15 border-y border-amber-500/20 py-2.5 my-3.5 bg-amber-50/30 rounded-2xl">
+            {/* Rating */}
+            <div className="flex flex-col items-center justify-center px-1">
+              <div className="flex items-center gap-1 font-black text-sm text-stone-900 tabular-nums">
+                <Star className="size-3.5 fill-amber-400 text-amber-500 shrink-0" />
+                <span>{rating.count > 0 ? rating.average.toFixed(1) : "5.0"}</span>
+              </div>
+              <span className="mt-0.5 text-[10px] text-stone-500 font-medium">
+                {rating.count > 0 ? `${rating.count} ${t.ratingLabel}` : t.ratingLabel}
+              </span>
+            </div>
 
-        {/* Astrologer Name & Tagline */}
-        <div className="mt-1">
-          <h3 className="font-display font-bold text-lg sm:text-[19px] leading-tight text-ink-950 tracking-tight transition-colors duration-200 group-hover:text-brand-900 line-clamp-1">
-            {astrologer.display_name}
-          </h3>
-          <p className="mt-1 line-clamp-1 text-xs text-muted-foreground leading-relaxed">
-            {astrologer.tagline ||
-              (astrologer.specialisations?.length
-                ? astrologer.specialisations.join(" · ")
-                : "Vedic Astrologer & Consultant")}
-          </p>
-        </div>
+            {/* Experience / Consultations */}
+            <div className="flex flex-col items-center justify-center px-1">
+              <span className="font-black text-sm text-stone-900 tabular-nums">
+                {astrologer.experience_years > 0
+                  ? `${astrologer.experience_years}${t.yearsSuffix}`
+                  : astrologer.total_consultations > 0
+                  ? `${formatNumber(astrologer.total_consultations)}+`
+                  : "10+ Yrs"}
+              </span>
+              <span className="mt-0.5 text-[10px] text-stone-500 font-medium">
+                {astrologer.experience_years > 0 ? t.expLabel : t.consultsLabel}
+              </span>
+            </div>
 
-        {/* Skill Pill Row */}
-        <div className="mt-3.5 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-200/50 text-brand-950 border border-brand-400/40 px-3 py-1 text-xs font-semibold shadow-2xs">
-            <span className="size-4 rounded-full bg-brand-400/40 text-brand-950 flex items-center justify-center text-[10px]">
-              ✦
-            </span>
-            <span>{primarySkill ? SKILL_LABELS[primarySkill] : "Vedic Astrology"}</span>
-          </span>
-          {remainingSkillsCount > 0 && (
-            <span className="inline-flex items-center rounded-full bg-surface-muted border border-border/80 px-2 py-0.5 text-xs font-medium text-muted-foreground">
-              +{remainingSkillsCount}
-            </span>
+            {/* Rate per minute */}
+            <div className="flex flex-col items-center justify-center px-1">
+              <div className="flex items-baseline justify-center gap-0.5 font-black text-sm text-amber-900 tabular-nums">
+                <span>{formatCoins(price)}</span>
+                <span className="text-[10px] font-normal text-stone-500">{t.perMinute}</span>
+              </div>
+              <span className="mt-0.5 text-[10px] text-stone-500 font-medium">
+                {t.rateLabel}
+              </span>
+            </div>
+          </div>
+
+          {/* Action CTAs: Chat + Call when online, Profile view when offline */}
+          {isOnline ? (
+            <div className="mt-auto grid grid-cols-2 gap-2 pt-1">
+              <button
+                type="button"
+                aria-label={`${t.chat} — ${astrologer.display_name}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  router.push(`${href}?mode=chat`);
+                }}
+                className="group/btn relative flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white py-2.5 px-3 text-xs sm:text-sm font-bold tracking-wide shadow-md shadow-amber-500/25 transition-all duration-200 hover:shadow-lg hover:shadow-amber-500/40 hover:brightness-105 active:scale-[0.97]"
+              >
+                <MessageSquare className="size-4 shrink-0 transition-transform group-hover/btn:scale-110" />
+                <span>{t.chat}</span>
+              </button>
+              <button
+                type="button"
+                aria-label={`${t.call} — ${astrologer.display_name}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  router.push(`${href}?mode=call`);
+                }}
+                className="group/btn relative flex items-center justify-center gap-1.5 rounded-full bg-stone-900 text-white py-2.5 px-3 text-xs sm:text-sm font-bold tracking-wide shadow-sm transition-all duration-200 hover:bg-black hover:shadow-md active:scale-[0.97]"
+              >
+                <Phone className="size-4 shrink-0 transition-transform group-hover/btn:scale-110" />
+                <span>{t.call}</span>
+              </button>
+            </div>
+          ) : (
+            <div className="mt-auto pt-1">
+              <button
+                type="button"
+                aria-label={`${t.offlineBadge} — ${astrologer.display_name}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  router.push(href);
+                }}
+                className="w-full flex items-center justify-center gap-2 rounded-full border border-stone-300/80 bg-stone-100/90 text-stone-700 py-2.5 px-3 text-xs sm:text-sm font-bold transition-all duration-200 hover:bg-stone-200/90 active:scale-[0.98]"
+              >
+                <span className="size-2 rounded-full bg-stone-400" />
+                <span>
+                  {t.offlineBadge} · {language === "bn" ? "প্রোফাইল দেখুন" : language === "hi" ? "प्रोफ़ाइल देखें" : "View Profile"}
+                </span>
+              </button>
+            </div>
           )}
         </div>
-
-        {/* 3-Column Metrics Stats Row */}
-        <div className="grid grid-cols-3 divide-x divide-black/[0.08] border-y border-black/[0.07] py-2.5 my-3 text-center">
-          {/* Rating */}
-          <div className="flex flex-col items-center justify-center px-1">
-            <div className="flex items-center gap-1 font-bold text-sm text-ink-950 tabular-nums">
-              <Star className="size-3.5 fill-gold-500 text-gold-500 shrink-0" />
-              <span>{rating.count > 0 ? rating.average.toFixed(1) : "5.0"}</span>
-            </div>
-            <span className="mt-0.5 text-[11px] text-muted-foreground font-normal">{t.ratingLabel}</span>
-          </div>
-
-          {/* Experience / Consultations */}
-          <div className="flex flex-col items-center justify-center px-1">
-            <span className="font-bold text-sm text-ink-950 tabular-nums">
-              {astrologer.experience_years > 0
-                ? `${astrologer.experience_years}${t.yearsSuffix}`
-                : astrologer.total_consultations > 0
-                  ? `${formatNumber(astrologer.total_consultations)}+`
-                  : "Expert"}
-            </span>
-            <span className="mt-0.5 text-[11px] text-muted-foreground font-normal">
-              {astrologer.experience_years > 0 ? t.expLabel : t.consultsLabel}
-            </span>
-          </div>
-
-          {/* Rate */}
-          <div className="flex flex-col items-center justify-center px-1">
-            <div className="flex items-baseline justify-center gap-0.5 font-bold text-sm text-ink-950 tabular-nums">
-              <span>{formatCoins(price)}</span>
-              <span className="text-[11px] font-normal text-muted-foreground">{t.perMinute}</span>
-            </div>
-            <span className="mt-0.5 text-[11px] text-muted-foreground font-normal">{t.rateLabel}</span>
-          </div>
-        </div>
-
-
-        {/* Action Buttons: Chat + Call when online, Profile view when offline */}
-        {isOnline ? (
-          <div className="mt-auto grid grid-cols-2 gap-2 pt-1">
-            <button
-              type="button"
-              aria-label={`${t.chat} — ${astrologer.display_name}`}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                router.push(`${href}?mode=chat`);
-              }}
-              className="flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white py-2.5 px-3 text-sm font-semibold tracking-wide shadow-[0_6px_16px_-6px_rgba(217,119,6,0.55)] transition-all duration-200 hover:brightness-105 active:scale-[0.97]"
-            >
-              <MessageSquare className="size-4 shrink-0" />
-              <span>{t.chat}</span>
-            </button>
-            <button
-              type="button"
-              aria-label={`${t.call} — ${astrologer.display_name}`}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                router.push(`${href}?mode=call`);
-              }}
-              className="flex items-center justify-center gap-1.5 rounded-full bg-ink-950 text-white py-2.5 px-3 text-sm font-semibold tracking-wide shadow-xs transition-all duration-200 hover:bg-black active:scale-[0.97]"
-            >
-              <Phone className="size-4 shrink-0" />
-              <span>{t.call}</span>
-            </button>
-          </div>
-        ) : (
-          <div className="mt-auto pt-1">
-            <button
-              type="button"
-              aria-label={`${t.offlineBadge} — ${astrologer.display_name}`}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                router.push(href);
-              }}
-              className="w-full flex items-center justify-center gap-2 rounded-full border border-black/10 bg-slate-100/90 text-slate-700 py-2.5 px-3 text-sm font-semibold transition-all duration-200 hover:bg-slate-200/90 active:scale-[0.98]"
-            >
-              <span className="size-2 rounded-full bg-slate-400" />
-              <span>{t.offlineBadge} · {language === "bn" ? "প্রোফাইল দেখুন" : language === "hi" ? "प्रोफ़ाइल देखें" : "View Profile"}</span>
-            </button>
-          </div>
-        )}
-      </div>
-    </Link>
+      </Link>
+    </motion.div>
   );
 }
 
 export function AstrologerCardSkeleton() {
   return (
-    <div className="rounded-[28px] sm:rounded-[30px] overflow-hidden bg-white border border-black/[0.08] shadow-soft p-0 flex flex-col justify-between">
-      <div className="p-4 sm:p-5 flex flex-col flex-1">
-        <div className="flex items-start justify-between mb-2.5">
-          <div className="shimmer size-16 rounded-full" />
-          <div className="shimmer size-9 rounded-full" />
+    <div className="rounded-[26px] sm:rounded-[28px] overflow-hidden bg-white/90 border border-amber-500/15 shadow-sm p-5 flex flex-col justify-between h-[340px]">
+      <div className="flex items-start justify-between mb-3">
+        <div className="shimmer size-16 rounded-full" />
+        <div className="shimmer size-9 rounded-full" />
+      </div>
+      <div className="space-y-2">
+        <div className="shimmer h-5 w-3/5 rounded-lg" />
+        <div className="shimmer h-3.5 w-4/5 rounded-lg" />
+      </div>
+      <div className="mt-3 flex gap-2">
+        <div className="shimmer h-6 w-28 rounded-full" />
+        <div className="shimmer h-6 w-12 rounded-full" />
+      </div>
+      <div className="grid grid-cols-3 divide-x divide-stone-200 border-y border-stone-200/80 py-3 my-3">
+        <div className="flex flex-col items-center gap-1">
+          <div className="shimmer h-4 w-10 rounded" />
+          <div className="shimmer h-2.5 w-8 rounded" />
         </div>
-        <div className="space-y-2">
-          <div className="shimmer h-5 w-3/5 rounded-lg" />
-          <div className="shimmer h-3.5 w-4/5 rounded-lg" />
+        <div className="flex flex-col items-center gap-1">
+          <div className="shimmer h-4 w-12 rounded" />
+          <div className="shimmer h-2.5 w-8 rounded" />
         </div>
-        <div className="mt-3.5 flex gap-2">
-          <div className="shimmer h-6 w-28 rounded-full" />
-          <div className="shimmer h-6 w-10 rounded-full" />
+        <div className="flex flex-col items-center gap-1">
+          <div className="shimmer h-4 w-14 rounded" />
+          <div className="shimmer h-2.5 w-8 rounded" />
         </div>
-        <div className="grid grid-cols-3 divide-x divide-black/[0.08] border-y border-black/[0.07] py-3 my-4">
-          <div className="flex flex-col items-center gap-1">
-            <div className="shimmer h-4 w-10 rounded" />
-            <div className="shimmer h-2.5 w-8 rounded" />
-          </div>
-          <div className="flex flex-col items-center gap-1">
-            <div className="shimmer h-4 w-12 rounded" />
-            <div className="shimmer h-2.5 w-8 rounded" />
-          </div>
-          <div className="flex flex-col items-center gap-1">
-            <div className="shimmer h-4 w-14 rounded" />
-            <div className="shimmer h-2.5 w-8 rounded" />
-          </div>
-        </div>
-        <div className="mt-auto grid grid-cols-2 gap-2">
-          <div className="shimmer h-11 w-full rounded-full" />
-          <div className="shimmer h-11 w-full rounded-full" />
-        </div>
+      </div>
+      <div className="mt-auto grid grid-cols-2 gap-2">
+        <div className="shimmer h-10 w-full rounded-full" />
+        <div className="shimmer h-10 w-full rounded-full" />
       </div>
     </div>
   );
