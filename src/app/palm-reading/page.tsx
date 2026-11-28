@@ -390,6 +390,7 @@ export default function PalmReadingPage() {
             }
           : {}),
         name: resolvedName,
+        language: language,
       };
       const response = await palmReadingApi.scan(blob, birthPayload);
       setResult(response);
@@ -668,6 +669,7 @@ export default function PalmReadingPage() {
             }
           : {}),
         name: resolvedName,
+        language: language,
       };
 
       const primaryFile = primaryHandedness === "Left" ? leftHandFile : rightHandFile;

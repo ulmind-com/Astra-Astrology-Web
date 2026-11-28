@@ -343,7 +343,7 @@ function Capture({
 
     canvas.toBlob((blob) => {
       if (blob) {
-        onScanImage(blob, enableKundliSync ? birthDetails : undefined);
+        onScanImage(blob, { ...birthDetails, language });
       } else {
         setError("Failed to capture video frame.");
         onCancelled();
@@ -449,7 +449,7 @@ function Capture({
     setError(null);
     onMeasuring();
     stopCamera();
-    onScanImage(file, enableKundliSync ? birthDetails : undefined);
+    onScanImage(file, { ...birthDetails, language });
     event.target.value = "";
   }
 

@@ -839,6 +839,8 @@ export const palmReadingApi = {
     const form = new FormData();
     form.append("file", image, image instanceof File ? image.name : "palm_capture.jpg");
     if (birth_details) {
+      if (birth_details.name) form.append("name", String(birth_details.name));
+      if (birth_details.language) form.append("language", String(birth_details.language));
       if (birth_details.birth_date) form.append("birth_date", birth_details.birth_date);
       if (birth_details.birth_time) form.append("birth_time", birth_details.birth_time);
       if (birth_details.latitude) form.append("latitude", String(birth_details.latitude));
