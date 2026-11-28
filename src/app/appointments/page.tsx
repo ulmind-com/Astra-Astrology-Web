@@ -48,6 +48,7 @@ import { toast } from "sonner";
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { AppointmentCalendarPicker } from "@/components/appointments/appointment-calendar-picker";
 import {
   Alert,
   Avatar,
@@ -597,15 +598,6 @@ function AppointmentsContent() {
     return getSlotMuhurat(selectedSlot, language);
   }, [selectedSlot, language]);
 
-  // Date strip horizontal scroll handler
-  const scrollDateStrip = (direction: "left" | "right") => {
-    const el = document.getElementById("bms-date-strip");
-    if (el) {
-      const amount = direction === "left" ? -320 : 320;
-      el.scrollBy({ left: amount, behavior: "smooth" });
-    }
-  };
-
   return (
     <>
       <SiteHeader />
@@ -934,86 +926,20 @@ function AppointmentsContent() {
         </section>
 
         {/* =========================================================================
-            BOOKMYSHOW SIGNATURE 21-DAY HORIZONTAL DATE STRIP RIBBON
+            VEDIC CONSULTATION CALENDAR PICKER (Week + Full Month View)
         ========================================================================= */}
         <section className="sticky top-0 z-30 border-b border-amber-900/10 bg-white/95 backdrop-blur-md shadow-xs">
           <div className="mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-8 py-3.5">
-            <div className="flex items-center justify-between gap-3">
-              {/* Left arrow scroll */}
-              <button
-                type="button"
-                onClick={() => scrollDateStrip("left")}
-                aria-label="Scroll dates left"
-                className="hidden sm:flex size-9 shrink-0 items-center justify-center rounded-2xl border border-slate-200/90 bg-white text-slate-700 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900 transition-all shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
-              >
-                <ChevronLeft className="size-4" />
-              </button>
-
-              {/* Horizontal Date Pills Scroller */}
-              <div
-                id="bms-date-strip"
-                className="flex items-center gap-2.5 overflow-x-auto scrollbar-none pt-4 pb-2 scroll-smooth"
-              >
-                {dateStrip.map((item) => {
-                  const isSelected = item.key === selectedDayKey;
-                  return (
-                    <button
-                      key={item.key}
-                      type="button"
-                      onClick={() => setSelectedDayKey(item.key)}
-                      className={cn(
-                        "relative flex flex-col items-center justify-center min-w-[76px] sm:min-w-[84px] py-2.5 px-2 rounded-2xl transition-all border cursor-pointer shrink-0 group select-none",
-                        isSelected
-                          ? "bg-gradient-to-b from-[#EA580C] via-[#D97706] to-[#B45309] text-white border-[#B45309] shadow-[0_8px_20px_rgba(217,119,6,0.35)] scale-[1.04]"
-                          : "bg-white text-slate-700 border-slate-200/90 hover:border-amber-400 hover:bg-amber-50/60 hover:-translate-y-0.5 shadow-2xs",
-                      )}
-                    >
-                      <span className={cn("text-[11px] font-black uppercase tracking-wider", isSelected ? "text-amber-100" : "text-slate-400")}>
-                        {item.dayName}
-                      </span>
-                      <span className="font-display text-xl font-black tabular-nums my-0.5">
-                        {item.dayNumber}
-                      </span>
-                      <span className={cn("text-[10px] font-bold uppercase", isSelected ? "text-amber-100" : "text-slate-500")}>
-                        {item.monthName}
-                      </span>
-
-                      {item.isToday && (
-                        <span className={cn(
-                          "absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider shadow-md ring-1 ring-white/70",
-                          isSelected ? "bg-white text-amber-950 font-black" : "bg-gradient-to-r from-amber-500 to-orange-500 text-white"
-                        )}>
-                          TODAY
-                        </span>
-                      )}
-
-                      {item.isTomorrow && (
-                        <span className={cn(
-                          "absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider shadow-md ring-1 ring-white/70",
-                          isSelected ? "bg-white text-amber-950 font-black" : "bg-sky-600 text-white"
-                        )}>
-                          TOMORROW
-                        </span>
-                      )}
-
-                      {isSelected && (
-                        <span className="absolute -bottom-1 size-1.5 rounded-full bg-white shadow-xs" />
-                      )}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Right arrow scroll */}
-              <button
-                type="button"
-                onClick={() => scrollDateStrip("right")}
-                aria-label="Scroll dates right"
-                className="hidden sm:flex size-9 shrink-0 items-center justify-center rounded-2xl border border-slate-200/90 bg-white text-slate-700 hover:bg-amber-50 hover:border-amber-400 hover:text-amber-900 transition-all shadow-2xs hover:scale-105 active:scale-95 cursor-pointer"
-              >
-                <ChevronRight className="size-4" />
-              </button>
-            </div>
+            <AppointmentCalendarPicker
+              selectedDayKey={selectedDayKey}
+              onSelectDay={(key) => setSelectedDayKey(key)}
+              language={language}
+              auspiciousDates={
+                dayView?.auspicious_transit?.is_auspicious_transit_day && dayView.auspicious_transit.primary_event
+                  ? { [selectedDayKey]: dayView.auspicious_transit.primary_event }
+                  : {}
+              }
+            />
           </div>
         </section>
 
