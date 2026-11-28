@@ -139,6 +139,7 @@ export interface PalmScanResponse {
   fingers_thumb_analysis?: FingersThumbAnalysis;
   timeline_1year_summary?: Timeline1YearAge;
   dual_hand_synastry?: DualHandMatchResult;
+  name_vibration_insight?: Record<string, any>;
 
   overlay_image: string | null;
   response_image: string | null;
@@ -289,6 +290,7 @@ export interface PalmReadingRecord {
   fingers_thumb_analysis?: FingersThumbAnalysis;
   timeline_1year_summary?: Timeline1YearAge;
   dual_hand_synastry?: DualHandMatchResult;
+  name_vibration_insight?: Record<string, any>;
 
   overlay_image: string | null;
   coins_charged: number;

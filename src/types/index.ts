@@ -782,6 +782,7 @@ export type FaceReading = S["FaceReadingOut"] & {
   tri_zone_analysis?: TriZoneAnalysis | null;
   pancha_mahabhuta?: PanchaMahabhuta | null;
   kundli_sync?: KundliFaceSync | null;
+  name_vibration_insight?: Record<string, any>;
   forehead_lines_count?: number;
   forehead_lines_shastra?: {
     title_bn?: string;
@@ -965,6 +966,7 @@ export type FaceScanResponse = {
   tri_zone_analysis?: TriZoneAnalysis | null;
   pancha_mahabhuta?: PanchaMahabhuta | null;
   kundli_sync?: KundliFaceSync | null;
+  name_vibration_insight?: Record<string, any>;
   detected_moles?: Array<{
     zone_id: string;
     name_en: string;

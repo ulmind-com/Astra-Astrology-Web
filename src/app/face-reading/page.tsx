@@ -70,6 +70,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import type { CoupleMatchResult, FaceReading, FaceScanResponse } from "@/types";
+import { NameVibrationCard } from "@/components/astro/name-vibration-card";
 
 type Stage = "intro" | "measuring" | "reading" | "rejected";
 type ReadingTab =
@@ -99,6 +100,7 @@ export default function FaceReadingPage() {
 
   // Optional Kundli-Face Synchronization State
   const [birthDetails, setBirthDetails] = React.useState({
+    name: "",
     dob: "1995-05-15",
     tob: "12:00",
     pob: "Kolkata, India",
@@ -273,8 +275,8 @@ function Capture({
   canAfford: boolean;
   balance: number;
   busy: boolean;
-  birthDetails: { dob: string; tob: string; pob: string; lat: number; lon: number; tz: number };
-  setBirthDetails: React.Dispatch<React.SetStateAction<{ dob: string; tob: string; pob: string; lat: number; lon: number; tz: number }>>;
+  birthDetails: { name: string; dob: string; tob: string; pob: string; lat: number; lon: number; tz: number };
+  setBirthDetails: React.Dispatch<React.SetStateAction<{ name: string; dob: string; tob: string; pob: string; lat: number; lon: number; tz: number }>>;
   enableKundliSync: boolean;
   setEnableKundliSync: React.Dispatch<React.SetStateAction<boolean>>;
   onMeasuring: () => void;
@@ -595,7 +597,19 @@ function Capture({
         </div>
 
         {enableKundliSync && (
-          <div className="pt-3 border-t border-ink-900/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div className="pt-3 border-t border-ink-900/10 grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+            <div>
+              <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
+                {language === "bn" ? "নাম (আদ্যক্ষর প্রভাব)" : language === "hi" ? "नाम (अक्षर प्रभाव)" : "Name (Archetype)"}
+              </label>
+              <input
+                type="text"
+                value={birthDetails.name || ""}
+                onChange={(e) => setBirthDetails((prev) => ({ ...prev, name: e.target.value }))}
+                placeholder="e.g. Somya / Rahul"
+                className="w-full px-2.5 py-1.5 rounded-lg border border-ink-900/15 bg-white text-ink-900 text-xs focus:ring-1 focus:ring-brand-500"
+              />
+            </div>
             <div>
               <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
                 {language === "bn" ? "জন্ম তারিখ" : language === "hi" ? "जन्म तिथि" : "Birth Date"}
@@ -1045,6 +1059,14 @@ function Reading({
       {/* ---------------- Tab 1: Samudrika Lakshana (Features) ---------------- */}
       {activeTab === "features" && (
         <div className="space-y-6">
+          {/* Name Vibration & Archetype Insight */}
+          {(scanResult?.name_vibration_insight || reading?.name_vibration_insight) && (
+            <NameVibrationCard
+              data={scanResult?.name_vibration_insight || reading?.name_vibration_insight}
+              language={language as "bn" | "hi" | "en"}
+            />
+          )}
+
           {/* View Mode Switcher */}
           <div className="flex justify-end">
             <div className="inline-flex items-center gap-1 rounded-full bg-cream-200/70 p-1 border border-ink-900/10 text-xs">
@@ -1499,6 +1521,14 @@ function Reading({
       {/* ---------------- Tab 4: Dharmender Kumar Bansal Kundli-Face Alignment ---------------- */}
       {activeTab === "kundlisync" && (
         <div className="space-y-6">
+          {/* Name Vibration & Archetype Insight */}
+          {(scanResult?.name_vibration_insight || reading?.name_vibration_insight) && (
+            <NameVibrationCard
+              data={scanResult?.name_vibration_insight || reading?.name_vibration_insight}
+              language={language as "bn" | "hi" | "en"}
+            />
+          )}
+
           {kundliSync?.sync_available ? (
             <>
               {/* Lagna & Lagna Lord Banner */}

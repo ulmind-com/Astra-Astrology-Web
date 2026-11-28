@@ -72,6 +72,7 @@ import {
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
+import { NameVibrationCard } from "@/components/astro/name-vibration-card";
 import { useFeaturePricing } from "@/hooks/use-feature-pricing";
 import {
   FeatureCoinBadge,
@@ -239,11 +240,12 @@ function getYear1YearDetail(age: number, lang: PalmLanguage) {
 }
 
 export default function PalmReadingPage() {
-  const { isSignedIn } = useAuth();
+  const { isSignedIn, user } = useAuth();
   const { getFeature, checkAccess, walletBalance, refresh: refreshWallet } = useFeaturePricing();
   const palmFeature = getFeature("palm_reading");
   const [coinModalOpen, setCoinModalOpen] = React.useState(false);
   const [coinModalReason, setCoinModalReason] = React.useState<"unauthorized" | "insufficient_coins" | "disabled">("insufficient_coins");
+  const [subjectName, setSubjectName] = React.useState("");
 
   const { language, setLanguage } = useLanguage();
   const t = PALM_TRANSLATIONS[language];
@@ -376,8 +378,9 @@ export default function PalmReadingPage() {
     setResult(null);
     setScanning(true);
     try {
-      const birthPayload =
-        syncKundli && birthDate
+      const resolvedName = subjectName || (user as any)?.full_name || (user as any)?.name || (user as any)?.first_name || "";
+      const birthPayload = {
+        ...(syncKundli && birthDate
           ? {
               birth_date: birthDate,
               birth_time: birthTime,
@@ -385,7 +388,9 @@ export default function PalmReadingPage() {
               longitude: 88.3639,
               timezone_offset: 5.5,
             }
-          : undefined;
+          : {}),
+        name: resolvedName,
+      };
       const response = await palmReadingApi.scan(blob, birthPayload);
       setResult(response);
       if (response.status === "ok") {
@@ -651,8 +656,9 @@ export default function PalmReadingPage() {
         fileToBase64(rightHandFile),
       ]);
 
-      const birthPayload =
-        syncKundli && birthDate
+      const resolvedName = subjectName || (user as any)?.full_name || (user as any)?.name || (user as any)?.first_name || "";
+      const birthPayload = {
+        ...(syncKundli && birthDate
           ? {
               birth_date: birthDate,
               birth_time: birthTime,
@@ -660,7 +666,9 @@ export default function PalmReadingPage() {
               longitude: 88.3639,
               timezone_offset: 5.5,
             }
-          : undefined;
+          : {}),
+        name: resolvedName,
+      };
 
       const primaryFile = primaryHandedness === "Left" ? leftHandFile : rightHandFile;
 
@@ -1024,7 +1032,19 @@ export default function PalmReadingPage() {
                 </div>
 
                 {syncKundli && (
-                  <div className="mt-4 pt-3 border-t border-border grid grid-cols-1 sm:grid-cols-3 gap-3 fade-in">
+                  <div className="mt-4 pt-3 border-t border-border grid grid-cols-1 sm:grid-cols-4 gap-3 fade-in">
+                    <div>
+                      <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
+                        {language === "bn" ? "আপনার নাম (আদ্যক্ষর প্রভাব)" : language === "hi" ? "आपका नाम (अक्षर प्रभाव)" : "Name (Archetype)"}
+                      </label>
+                      <input
+                        type="text"
+                        value={subjectName}
+                        onChange={(e) => setSubjectName(e.target.value)}
+                        placeholder="e.g. Somya / Rahul"
+                        className="w-full rounded-xl border border-border bg-white px-3 py-1.5 text-xs font-bold text-foreground focus:border-brand-500 focus:outline-none"
+                      />
+                    </div>
                     <div>
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
                         {language === "bn" ? "জন্ম তারিখ" : language === "hi" ? "जन्म तिथि" : "Birth Date"}
@@ -1757,6 +1777,14 @@ export default function PalmReadingPage() {
                 {/* Tab: Overview (Traced Overlay + Primary Features) */}
                 {activeTab === "overview" && (
                   <div className="space-y-6">
+                    {/* Name Vibration & Archetype Insight */}
+                    {result.name_vibration_insight && (result.name_vibration_insight as any).initial_letter && (
+                      <NameVibrationCard
+                        data={result.name_vibration_insight}
+                        language={language as "bn" | "hi" | "en"}
+                      />
+                    )}
+
                     {/* Ayurvedic Prana & Karmic Energy Matrix */}
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                       {/* Karmic Hand Role */}
@@ -2081,6 +2109,14 @@ export default function PalmReadingPage() {
                 {/* Tab: Vedic Temperament Archetypes (Nature through palm.docx) */}
                 {activeTab === "archetype" && (
                   <div className="space-y-6">
+                    {/* Name Vibration & Archetype Insight */}
+                    {result.name_vibration_insight && (result.name_vibration_insight as any).initial_letter && (
+                      <NameVibrationCard
+                        data={result.name_vibration_insight}
+                        language={language as "bn" | "hi" | "en"}
+                      />
+                    )}
+
                     {/* Hero Archetype Card */}
                     {result.temperament_archetype && result.temperament_archetype.primary_archetype ? (
                       <div className="overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-950 via-ink-950 to-brand-950 p-6 text-white shadow-xl">
