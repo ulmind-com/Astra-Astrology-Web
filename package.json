@@ -25,6 +25,7 @@
     "@types/canvas-confetti": "^1.9.0",
     "@types/qrcode": "^1.5.6",
     "@types/three": "^0.187.0",
+    "@upstash/redis": "^1.41.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "@zegocloud/zego-uikit-prebuilt": "^2.18.5",
