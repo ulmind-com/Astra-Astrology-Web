@@ -23,15 +23,6 @@ export interface LanguageOption {
 
 export const AVAILABLE_LANGUAGES: LanguageOption[] = [
   {
-    code: "bn",
-    nameEn: "Bengali",
-    nameNative: "বাংলা",
-    taglineEn: "Vedic charts, reports & predictions in Bengali",
-    taglineNative: "সমস্ত ফিচার ও জ্যোতিষ বিশ্লেষণ সম্পূর্ণ বাংলায়",
-    badge: "বাংলা",
-    flagSymbol: "🇧🇩",
-  },
-  {
     code: "en",
     nameEn: "English",
     nameNative: "English",
@@ -39,6 +30,15 @@ export const AVAILABLE_LANGUAGES: LanguageOption[] = [
     taglineNative: "Comprehensive reports & analysis in English",
     badge: "ENG",
     flagSymbol: "🌐",
+  },
+  {
+    code: "bn",
+    nameEn: "Bengali",
+    nameNative: "বাংলা",
+    taglineEn: "Vedic charts, reports & predictions in Bengali",
+    taglineNative: "সমস্ত ফিচার ও জ্যোতিষ বিশ্লেষণ সম্পূর্ণ বাংলায়",
+    badge: "বাংলা",
+    flagSymbol: "🇧🇩",
   },
   {
     code: "hi",
@@ -70,7 +70,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const { isSignedIn } = useAuth();
   const { data: profile } = useProfile({ enabled: isSignedIn });
 
-  const [language, setLanguageState] = React.useState<AstrologyLanguage>("bn");
+  const [language, setLanguageState] = React.useState<AstrologyLanguage>("en");
   const [isLoaded, setIsLoaded] = React.useState(false);
   const isUpdatingRef = React.useRef(false);
 
@@ -82,6 +82,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
         localStorage.getItem(LEGACY_STORAGE_KEY);
       if (isValidLanguage(stored)) {
         setLanguageState(stored);
+      } else {
+        // Enforce strict production default: English ("en")
+        setLanguageState("en");
       }
     } catch {
       // Storage unavailable or disabled
