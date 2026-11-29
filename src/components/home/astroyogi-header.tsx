@@ -390,13 +390,11 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           },
         ],
         quickPills: [
-          { label: "পরামর্শ", href: "/astrologers", badge: "লাইভ" },
-          { label: "কুন্ডলী", href: "/kundli", badge: "ফ্রি" },
+          { label: "পরামর্শ", href: "/astrologers" },
+          { label: "কুন্ডলী", href: "/kundli" },
           { label: "রাশিফল", href: "/daily-horoscope" },
-          { label: "ট্যারো", href: "/tarot", badge: "নতুন" },
-          { label: "পঞ্জিকা", href: "/panchang" },
+          { label: "ট্যারো", href: "/tarot" },
           { label: "শপ", href: "/shop" },
-          { label: "এআই গুরু", href: "/ai-astrologer", isAi: true },
         ],
         talkCta: "পরামর্শ নিন",
         statusText:
@@ -597,13 +595,11 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           },
         ],
         quickPills: [
-          { label: "परामर्श", href: "/astrologers", badge: "लाइव" },
-          { label: "कुंडली", href: "/kundli", badge: "फ्री" },
+          { label: "परामर्श", href: "/astrologers" },
+          { label: "कुंडली", href: "/kundli" },
           { label: "राशिफल", href: "/daily-horoscope" },
-          { label: "टैरो", href: "/tarot", badge: "नया" },
-          { label: "पंचांग", href: "/panchang" },
+          { label: "टैरो", href: "/tarot" },
           { label: "शॉप", href: "/shop" },
-          { label: "एआई गुरु", href: "/ai-astrologer", isAi: true },
         ],
         talkCta: "बात करें",
         statusText:
@@ -804,13 +800,11 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
         },
       ],
       quickPills: [
-        { label: "Consult", href: "/astrologers", badge: "Live" },
-        { label: "Kundli", href: "/kundli", badge: "Free" },
+        { label: "Consult", href: "/astrologers" },
+        { label: "Kundli", href: "/kundli" },
         { label: "Horoscope", href: "/daily-horoscope" },
-        { label: "Tarot", href: "/tarot", badge: "New" },
-        { label: "Panchang", href: "/panchang" },
+        { label: "Tarot", href: "/tarot" },
         { label: "Shop", href: "/shop" },
-        { label: "AI Guru", href: "/ai-astrologer", isAi: true },
       ],
       talkCta: "Talk now",
       statusText:
@@ -879,8 +873,8 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             "border-b border-x border-amber-900/10 shadow-[0_16px_40px_-10px_rgba(114,63,19,0.15),0_2px_12px_rgba(114,63,19,0.06)]",
             // Collapsed vs Expanded Dimensions & Corners
             !isExpanded
-              ? "w-[min(96vw,1080px)] rounded-b-[22px] max-h-[52px]"
-              : "w-[min(96vw,1260px)] rounded-b-[30px] max-h-[min(640px,88vh)] shadow-[0_24px_56px_-12px_rgba(114,63,19,0.22),0_4px_18px_rgba(114,63,19,0.08)]",
+              ? "w-[min(96vw,1200px)] rounded-b-[22px] max-h-[52px]"
+              : "w-[min(96vw,1280px)] rounded-b-[28px] max-h-[min(640px,88vh)] shadow-[0_24px_56px_-12px_rgba(114,63,19,0.22),0_4px_18px_rgba(114,63,19,0.08)]",
           )}
           aria-expanded={isExpanded}
           role="navigation"
@@ -936,9 +930,9 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           />
 
           {/* ===================================================================
-              Top Bar (Always Visible at 50px Height) — Warm DivinLink Styling
+              Top Bar (Always Visible at 52px Height) — Warm DivinLink Styling
               =================================================================== */}
-          <div className="flex h-[50px] items-center justify-between gap-2 px-3 sm:px-4">
+          <div className="flex h-[52px] items-center justify-between gap-3 px-3.5 sm:px-5 lg:px-6">
             {/* BRAND: Logo Mark + Wordmark */}
             <Link
               href="/"
@@ -969,7 +963,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             <nav
               ref={navRef}
               onMouseLeave={handleNavLeave}
-              className="relative hidden lg:flex items-center gap-0.5 xl:gap-1 p-1 rounded-full"
+              className="relative hidden lg:flex items-center gap-1 xl:gap-2 p-1 rounded-full"
             >
               {/* Fluid Magnetic Pill Highlight (Apple Fluid Spring Physics) */}
               <div
@@ -982,10 +976,10 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                   height: indicatorStyle ? `${indicatorStyle.height}px` : 0,
                   opacity: indicatorStyle ? indicatorStyle.opacity : 0,
                   background:
-                    "linear-gradient(135deg, rgba(243, 148, 25, 0.16) 0%, rgba(251, 191, 36, 0.10) 100%)",
-                  border: "1px solid rgba(243, 148, 25, 0.35)",
+                    "linear-gradient(135deg, rgba(243, 148, 25, 0.14) 0%, rgba(251, 191, 36, 0.08) 100%)",
+                  border: "1px solid rgba(243, 148, 25, 0.3)",
                   boxShadow:
-                    "0 2px 10px -2px rgba(217, 119, 6, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                    "0 2px 10px -2px rgba(217, 119, 6, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
                   backdropFilter: "blur(6px)",
                 }}
                 aria-hidden="true"
@@ -1009,25 +1003,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                       setIsManualExpanded(false);
                     }}
                     className={cn(
-                      "relative z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-medium transition-colors duration-200 select-none",
+                      "relative z-10 inline-flex items-center rounded-full px-3 py-1.5 text-[13.5px] font-medium transition-colors duration-200 select-none tracking-tight",
                       isActive
                         ? "text-[#1d1a1c] font-bold"
-                        : "text-[#3d3235] hover:text-[#1d1a1c]",
-                      item.isAi && !isActive && "text-amber-950 font-semibold",
+                        : "text-[#4a3f43] hover:text-[#1d1a1c]",
                     )}
                   >
-                    {item.isAi && (
-                      <span className="relative flex size-2 shrink-0">
-                        <span className="absolute inline-flex size-full animate-ping rounded-full bg-amber-500 opacity-75" />
-                        <span className="relative inline-flex size-2 rounded-full bg-amber-600" />
-                      </span>
-                    )}
                     <span>{item.label}</span>
-                    {item.badge && !item.isAi && (
-                      <span className="rounded-full bg-amber-100 text-amber-900 border border-amber-300/60 px-1.5 py-0.2 text-[9px] font-bold leading-none">
-                        {item.badge}
-                      </span>
-                    )}
                   </Link>
                 );
               })}
@@ -1041,7 +1023,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                 }}
                 onMouseEnter={(e) => updateIndicator(e.currentTarget, 1)}
                 onClick={() => setIsManualExpanded((prev) => !prev)}
-                className="relative z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-semibold text-amber-900 transition-colors ml-0.5 cursor-pointer select-none"
+                className="relative z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-amber-900 transition-colors ml-1 cursor-pointer select-none border border-amber-900/10 hover:border-amber-900/20 bg-amber-50/60 hover:bg-amber-100/80 shadow-2xs"
                 title={isExpanded ? "Collapse Menu" : "Explore Mega Menu"}
                 aria-label="Toggle Cosmic Menu"
               >
@@ -1055,7 +1037,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                     : language === "bn"
                     ? "মেনু"
                     : language === "hi"
-                    ? "मेन्यू"
+                    ? "মেन्यू"
                     : "Explore"}
                 </span>
                 <ChevronDown
@@ -1068,17 +1050,17 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             </nav>
 
             {/* RIGHT: Language, Cart, Profile & Talk CTA */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-2 sm:gap-2.5">
               {/* Language Switcher Dropdown */}
               <div className="relative">
                 <button
                   type="button"
                   onClick={() => setLangDropdownOpen((v) => !v)}
-                  className="inline-flex items-center gap-1 rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 text-[12px] font-medium text-[#1d1a1c] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200/80 px-2.5 py-1 text-[12px] font-medium text-[#1d1a1c] transition-colors shadow-2xs"
                   aria-label="Change language"
                   aria-expanded={langDropdownOpen}
                 >
-                  <Globe className="size-3.5 text-amber-600" />
+                  <Globe className="size-3.5 text-amber-600 shrink-0" />
                   <span className="font-semibold">{language === "bn" ? "বাং" : language === "hi" ? "हि" : "EN"}</span>
                 </button>
 
@@ -1116,20 +1098,22 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
               </div>
 
               {/* Shopping Bag Button (Cart) */}
-              <button
-                type="button"
-                onClick={openCart}
-                className="relative inline-flex size-8 items-center justify-center rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200 text-[#1d1a1c] transition-colors"
-                title={language === "bn" ? "কার্ট দেখুন" : language === "hi" ? "कार्ट देखें" : "View Cart"}
-                aria-label="Shopping Cart"
-              >
-                <ShoppingBag className="size-4 text-amber-700" />
-                {cartItemCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-[#f39419] text-[9px] font-bold text-white shadow-xs">
-                    {cartItemCount > 99 ? "99+" : cartItemCount}
-                  </span>
-                )}
-              </button>
+              <div className="relative mr-1.5">
+                <button
+                  type="button"
+                  onClick={openCart}
+                  className="relative inline-flex size-8 items-center justify-center rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200/80 text-[#1d1a1c] transition-colors shadow-2xs"
+                  title={language === "bn" ? "কার্ট দেখুন" : language === "hi" ? "कार्ट देखें" : "View Cart"}
+                  aria-label="Shopping Cart"
+                >
+                  <ShoppingBag className="size-4 text-amber-700" />
+                  {cartItemCount > 0 && (
+                    <span className="absolute -top-1 -right-1.5 flex size-4.5 items-center justify-center rounded-full bg-[#f39419] text-[9.5px] font-bold text-white shadow-xs ring-2 ring-[#fffbf7]">
+                      {cartItemCount > 99 ? "99+" : cartItemCount}
+                    </span>
+                  )}
+                </button>
+              </div>
 
               {/* User Avatar / Profile Dropdown */}
               <div className="relative">
@@ -1249,7 +1233,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                   setIsHovered(false);
                   setIsManualExpanded(false);
                 }}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f6a650] via-[#f39419] to-[#d97706] px-3.5 py-1.5 text-[12.5px] font-bold text-white shadow-[0_4px_14px_rgba(217,119,6,0.4)] hover:brightness-105 hover:shadow-[0_4px_18px_rgba(217,119,6,0.6)] transition-all shrink-0"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f6a650] via-[#f39419] to-[#d97706] px-3.5 py-1.5 text-[12.5px] font-bold text-white shadow-[0_4px_14px_rgba(217,119,6,0.35)] hover:brightness-105 hover:shadow-[0_4px_18px_rgba(217,119,6,0.55)] transition-all shrink-0 ml-0.5"
               >
                 <Phone className="size-3.5 stroke-[2.2]" />
                 <span>{menuData.talkCta}</span>
