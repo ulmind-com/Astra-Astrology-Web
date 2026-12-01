@@ -131,6 +131,7 @@ export const endpoints = {
     timelineAge: "/palm-reading/timeline-age",
     dualMatch: "/palm-reading/dual-match",
     heightPrediction: "/palm-reading/height-prediction",
+    heightReverseCheck: "/palm-reading/height-reverse-check",
     heightChart: "/palm-reading/height-chart",
   },
   faceReading: {

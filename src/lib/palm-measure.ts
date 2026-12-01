@@ -73,7 +73,47 @@ export type PalmStatus = {
   aligned: boolean;
   /** The single most useful thing to say right now. */
   guidance: string;
+  /** 3D world-space landmarks in meters (when supported by the model). */
+  worldLandmarks?: Pt[] | null;
+  /** Instantaneous 3D skeletal wrist-to-middle-tip length in cm. */
+  estimatedHandLengthCm?: number | null;
 };
+
+/**
+ * Compute anatomical wrist-to-middle-tip hand length (cm) from 3D MediaPipe worldLandmarks (meters).
+ * Sums skeletal segments [0->9->10->11->12] for true pose-invariant 3D arc length.
+ */
+export function computeWorldHandLengthCm(worldLandmarks: Pt[] | null | undefined): number | null {
+  if (!worldLandmarks || worldLandmarks.length < 13) return null;
+  const dist3 = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
+  const meters =
+    dist3(worldLandmarks[0], worldLandmarks[9]) +
+    dist3(worldLandmarks[9], worldLandmarks[10]) +
+    dist3(worldLandmarks[10], worldLandmarks[11]) +
+    dist3(worldLandmarks[11], worldLandmarks[12]);
+  if (!Number.isFinite(meters) || meters <= 0) return null;
+  const cm = meters * 100;
+  if (cm < 12 || cm > 26) return null;
+  return Math.round(cm * 100) / 100;
+}
+
+/**
+ * Trimmed-median temporal aggregator over aligned camera frames to suppress single-frame jitter.
+ */
+export function computeTrimmedMedianCm(samples: number[]): number | null {
+  const valid = samples
+    .filter((v) => Number.isFinite(v) && v >= 12 && v <= 26)
+    .sort((a, b) => a - b);
+  if (valid.length === 0) return null;
+  const trim = valid.length >= 6 ? Math.floor(valid.length * 0.2) : 0;
+  const trimmed = trim > 0 ? valid.slice(trim, valid.length - trim) : valid;
+  const mid = Math.floor(trimmed.length / 2);
+  const median =
+    trimmed.length % 2 === 1
+      ? trimmed[mid]
+      : (trimmed[mid - 1] + trimmed[mid]) / 2;
+  return Math.round(median * 100) / 100;
+}
 
 function distance(a: Pt, b: Pt): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
@@ -253,14 +293,25 @@ export async function detectFromVideo(
       checks: [],
       aligned: false,
       guidance: "Show your open palm to the camera",
+      worldLandmarks: null,
+      estimatedHandLengthCm: null,
     };
   }
 
   const points = toPoints(result.landmarks[0]);
+  const worldPoints = result.worldLandmarks?.[0] ? toPoints(result.worldLandmarks[0]) : null;
+  const estimatedHandLengthCm = computeWorldHandLengthCm(worldPoints);
   const handedness = result.handedness?.[0]?.[0]?.categoryName ?? null;
   const aspect =
     video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 1;
-  return { found: true, landmarks: points, handedness, ...assessPalm(points, aspect) };
+  return {
+    found: true,
+    landmarks: points,
+    handedness,
+    worldLandmarks: worldPoints,
+    estimatedHandLengthCm,
+    ...assessPalm(points, aspect),
+  };
 }
 
 // --------------------------------------------------------------------------

@@ -368,12 +368,23 @@ export interface DualHandMatchResult {
   karma_advice_hi: string;
 }
 
+export type HeightMeasurementSource =
+  | "manual_calibrated"
+  | "screen_dpi_calibrated"
+  | "pin_calibrated"
+  | "cv_burst_3d"
+  | "cv_estimated_3d"
+  | "unavailable";
+
+export type HandSizeBand = "petite" | "balanced_medium" | "tall_broad";
+
 export interface GenderHeightPrediction {
   gender: "female" | "male";
   hand_length_cm: number;
   snapped_chart_cm: number;
   chart_status: "within_chart" | "below_chart" | "above_chart";
   within_chart_bounds: boolean;
+  size_band?: HandSizeBand;
   height_range_ft_in: string;
   height_min_ft: number;
   height_min_in: number;
@@ -401,11 +412,17 @@ export interface HeightChartRow {
 
 export interface HeightPredictionResult {
   available: boolean;
-  measurement_source: "manual_calibrated" | "cv_estimated_3d" | "unavailable";
+  measurement_source: HeightMeasurementSource;
   hand_length_cm: number | null;
   snapped_chart_cm: number | null;
   cv_estimated_hand_length_cm: number | null;
+  burst_hand_length_cm?: number | null;
+  burst_sample_count?: number | null;
+  boundary_refinement_factor?: number | null;
   manual_hand_length_cm: number | null;
+  wrist_pin_norm?: [number, number] | null;
+  knuckle_pin_norm?: [number, number] | null;
+  middle_tip_pin_norm?: [number, number] | null;
   selected_gender: "female" | "male" | null;
   primary_prediction: GenderHeightPrediction | null;
   predictions_by_gender: Partial<Record<"female" | "male", GenderHeightPrediction>>;

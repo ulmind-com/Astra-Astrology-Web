@@ -855,6 +855,15 @@ export const palmReadingApi = {
       if (birth_details.hand_length_cm !== undefined && birth_details.hand_length_cm !== null && birth_details.hand_length_cm !== "") {
         form.append("hand_length_cm", String(birth_details.hand_length_cm));
       }
+      if (birth_details.burst_hand_length_cm !== undefined && birth_details.burst_hand_length_cm !== null && birth_details.burst_hand_length_cm !== "") {
+        form.append("burst_hand_length_cm", String(birth_details.burst_hand_length_cm));
+      }
+      if (birth_details.burst_sample_count !== undefined && birth_details.burst_sample_count !== null) {
+        form.append("burst_sample_count", String(birth_details.burst_sample_count));
+      }
+      if (birth_details.measurement_source) {
+        form.append("measurement_source", String(birth_details.measurement_source));
+      }
     }
     return apiFetch<PalmScanResponse>(endpoints.palmReading.scan, {
       method: "POST",
@@ -886,7 +895,20 @@ export const palmReadingApi = {
   predictHeight: (payload: {
     hand_length_cm: number;
     gender?: "male" | "female" | "undisclosed" | null;
+    measurement_source?:
+      | "manual_calibrated"
+      | "screen_dpi_calibrated"
+      | "pin_calibrated"
+      | null;
   }) => api.post<any>(endpoints.palmReading.heightPrediction, payload),
+
+  /** Reverse check expected hand length (cm) from known height */
+  heightReverseCheck: (payload: {
+    height_ft: number;
+    height_in: number;
+    gender?: "male" | "female" | "undisclosed" | null;
+    scanned_hand_length_cm?: number | null;
+  }) => api.post<any>(endpoints.palmReading.heightReverseCheck, payload),
 
   heightChart: () => api.get<any>(endpoints.palmReading.heightChart, { auth: false }),
 };

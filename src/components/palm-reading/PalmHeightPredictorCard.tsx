@@ -2,27 +2,60 @@
 
 import * as React from "react";
 import {
+  ArrowLeftRight,
+  CheckCircle2,
   ChevronDown,
   ChevronUp,
   Compass,
+  Crosshair,
   Info,
   Minus,
   Plus,
   Ruler,
+  Smartphone,
   Sparkles,
   User,
 } from "lucide-react";
 
+import { PalmScreenDpiRulerModal } from "@/components/palm-reading/PalmScreenDpiRulerModal";
 import { palmReadingApi } from "@/lib/api";
 import type { PalmLanguage } from "@/lib/palm-reading-translations";
 import { cn } from "@/lib/utils";
-import type { GenderHeightPrediction, HeightPredictionResult } from "@/types";
+import type {
+  GenderHeightPrediction,
+  HandSizeBand,
+  HeightMeasurementSource,
+  HeightPredictionResult,
+} from "@/types";
 
 interface PalmHeightPredictorCardProps {
   prediction?: HeightPredictionResult | null;
   language: PalmLanguage;
   onUpdatePrediction?: (updated: HeightPredictionResult) => void;
   defaultGender?: "female" | "male" | null;
+  previewUrl?: string | null;
+  fallbackOverlayUrl?: string | null;
+}
+
+function classifySizeBandLocal(handCm: number, gender: "female" | "male"): HandSizeBand {
+  if (gender === "female") {
+    if (handCm <= 17.75) return "petite";
+    if (handCm <= 19.25) return "balanced_medium";
+    return "tall_broad";
+  }
+  if (handCm <= 18.75) return "petite";
+  if (handCm <= 20.75) return "balanced_medium";
+  return "tall_broad";
+}
+
+function computeReverseExpectedCm(
+  heightFt: number,
+  heightIn: number,
+  gender: "female" | "male",
+): number {
+  const totalIn = Math.max(48, Math.min(88, heightFt * 12 + heightIn));
+  const baseline = gender === "female" ? 17.0 : 18.0;
+  return Math.round((baseline + (totalIn - 60) / 4.0) * 100) / 100;
 }
 
 function snapHalfCmLocal(cm: number): number {
@@ -96,6 +129,8 @@ export function PalmHeightPredictorCard({
   language,
   onUpdatePrediction,
   defaultGender,
+  previewUrl,
+  fallbackOverlayUrl,
 }: PalmHeightPredictorCardProps) {
   const initialCm =
     prediction?.hand_length_cm ?? prediction?.cv_estimated_hand_length_cm ?? 18.5;
@@ -108,13 +143,19 @@ export function PalmHeightPredictorCard({
   );
   const [isCalibrating, setIsCalibrating] = React.useState(false);
   const [showChart, setShowChart] = React.useState(false);
-  const [userAdjusted, setUserAdjusted] = React.useState(false);
+  const [showPinVisual, setShowPinVisual] = React.useState(false);
+  const [showReverseCheck, setShowReverseCheck] = React.useState(false);
+  const [dpiModalOpen, setDpiModalOpen] = React.useState(false);
+  const [localSourceOverride, setLocalSourceOverride] =
+    React.useState<HeightMeasurementSource | null>(null);
+  const [revFt, setRevFt] = React.useState<number>(5);
+  const [revIn, setRevIn] = React.useState<number>(6);
 
   // Sync if a fresh scan comes in
   React.useEffect(() => {
     if (prediction?.hand_length_cm) {
       setHandCm(prediction.hand_length_cm);
-      setUserAdjusted(false);
+      setLocalSourceOverride(null);
     }
     if (prediction?.selected_gender) {
       setSelectedGender(prediction.selected_gender);
@@ -123,18 +164,38 @@ export function PalmHeightPredictorCard({
 
   // Trigger authoritative backend recalibration cleanly when user changes cm or gender
   const syncWithBackend = React.useCallback(
-    async (cmVal: number, genderVal: "female" | "male") => {
+    async (
+      cmVal: number,
+      genderVal: "female" | "male",
+      sourceOverride?: HeightMeasurementSource | null,
+    ) => {
       setIsCalibrating(true);
+      const apiSource =
+        sourceOverride === "screen_dpi_calibrated" ||
+        sourceOverride === "pin_calibrated" ||
+        sourceOverride === "manual_calibrated"
+          ? sourceOverride
+          : "manual_calibrated";
       try {
         const res = await palmReadingApi.predictHeight({
           hand_length_cm: cmVal,
           gender: genderVal,
+          measurement_source: apiSource,
         });
         if (res && onUpdatePrediction) {
           onUpdatePrediction({
             ...res,
             cv_estimated_hand_length_cm:
               prediction?.cv_estimated_hand_length_cm ?? res.cv_estimated_hand_length_cm,
+            burst_hand_length_cm:
+              prediction?.burst_hand_length_cm ?? res.burst_hand_length_cm,
+            burst_sample_count:
+              prediction?.burst_sample_count ?? res.burst_sample_count,
+            boundary_refinement_factor:
+              prediction?.boundary_refinement_factor ?? res.boundary_refinement_factor,
+            wrist_pin_norm: prediction?.wrist_pin_norm ?? res.wrist_pin_norm,
+            knuckle_pin_norm: prediction?.knuckle_pin_norm ?? res.knuckle_pin_norm,
+            middle_tip_pin_norm: prediction?.middle_tip_pin_norm ?? res.middle_tip_pin_norm,
           });
         }
       } catch {
@@ -143,22 +204,36 @@ export function PalmHeightPredictorCard({
         setIsCalibrating(false);
       }
     },
-    [onUpdatePrediction, prediction?.cv_estimated_hand_length_cm],
+    [
+      onUpdatePrediction,
+      prediction?.boundary_refinement_factor,
+      prediction?.burst_hand_length_cm,
+      prediction?.burst_sample_count,
+      prediction?.cv_estimated_hand_length_cm,
+      prediction?.knuckle_pin_norm,
+      prediction?.middle_tip_pin_norm,
+      prediction?.wrist_pin_norm,
+    ],
   );
 
-  const handleCmChange = (nextCm: number, triggerApi = true) => {
+  const handleCmChange = (
+    nextCm: number,
+    triggerApi = true,
+    sourceOverride: HeightMeasurementSource = "manual_calibrated",
+  ) => {
     const safe = Math.max(14.0, Math.min(25.0, Math.round(nextCm * 10) / 10));
     setHandCm(safe);
-    setUserAdjusted(true);
+    setLocalSourceOverride(sourceOverride);
     if (triggerApi) {
-      void syncWithBackend(safe, selectedGender);
+      void syncWithBackend(safe, selectedGender, sourceOverride);
     }
   };
 
   const handleGenderChange = (nextGender: "female" | "male") => {
     setSelectedGender(nextGender);
-    setUserAdjusted(true);
-    void syncWithBackend(handCm, nextGender);
+    const src = localSourceOverride ?? prediction?.measurement_source ?? "manual_calibrated";
+    setLocalSourceOverride(src === "unavailable" ? "manual_calibrated" : src);
+    void syncWithBackend(handCm, nextGender, src);
   };
 
   // Prefer backend prediction when matching current UI state, else exact client mirror
@@ -173,9 +248,17 @@ export function PalmHeightPredictorCard({
     return computeLocalGenderPrediction(handCm, selectedGender);
   }, [prediction, selectedGender, handCm]);
 
-  const effectiveSource = userAdjusted
-    ? "manual_calibrated"
-    : prediction?.measurement_source ?? "cv_estimated_3d";
+  const effectiveSource: HeightMeasurementSource =
+    localSourceOverride ?? prediction?.measurement_source ?? "cv_estimated_3d";
+  const activeSizeBand: HandSizeBand =
+    activePred.size_band ?? classifySizeBandLocal(handCm, selectedGender);
+  const reverseExpectedCm = React.useMemo(
+    () => computeReverseExpectedCm(revFt, revIn, selectedGender),
+    [revFt, revIn, selectedGender],
+  );
+  const reverseDeltaCm = Math.round((handCm - reverseExpectedCm) * 10) / 10;
+  const photoSrc = previewUrl || fallbackOverlayUrl || null;
+  const hasPins = Boolean(prediction?.wrist_pin_norm && prediction?.middle_tip_pin_norm);
 
   const chartRows = React.useMemo(() => {
     const refRows = prediction?.chart_reference?.[selectedGender];
@@ -216,20 +299,37 @@ export function PalmHeightPredictorCard({
         : activePred.summary_en;
 
   const calNote =
-    effectiveSource === "manual_calibrated"
+    effectiveSource === "screen_dpi_calibrated"
       ? language === "bn"
-        ? "আপনার প্রদত্ত সঠিক হাতের মাপ অনুযায়ী ক্যালিব্রেটেড (চার্টের সাথে ১০০% সামঞ্জস্যপূর্ণ)।"
+        ? "ফোনের True-DPI স্ক্রিন রুলার দিয়ে সাব-মিলিমিটার নির্ভুলতায় মাপা হয়েছে (১০০% চার্ট সামঞ্জস্য)।"
         : language === "hi"
-          ? "आपके द्वारा दिए गए सटीक हाथ के माप के आधार पर कैलिब्रेटेड (100% चार्ट सटीकता)।"
-          : "Calibrated using your exact wrist-to-middle-tip hand length (100% chart fidelity)."
-      : language === "bn"
-        ? prediction?.calibration_note_bn ||
-          "৩ডি বায়োমেট্রিক ল্যান্ডমার্ক থেকে অনুমিত। নিখুঁত ফলাফলের জন্য স্কেলে মেপে নিচের স্লাইডার থেকে মিলিয়ে নিন।"
-        : language === "hi"
-          ? prediction?.calibration_note_hi ||
-            "3D बायोमेट्रिक लैंडमार्क से अनुमानित। सटीक परिणाम के लिए स्केल से मापकर नीचे समायोजित करें।"
-          : prediction?.calibration_note_en ||
-            "Estimated from 3D palm landmarks. Adjust with the ruler slider below for 100% physical calibration.";
+          ? "True-DPI स्क्रीन रूलर द्वारा सब-मिलीमीटर सटीकता से मापा गया (100% चार्ट सटीकता)।"
+          : "Measured with True-DPI Screen-to-Card Calibration for sub-millimeter chart accuracy."
+      : effectiveSource === "manual_calibrated" || effectiveSource === "pin_calibrated"
+        ? language === "bn"
+          ? "আপনার প্রদত্ত সঠিক হাতের মাপ অনুযায়ী ক্যালিব্রেটেড (চার্টের সাথে ১০০% সামঞ্জস্যপূর্ণ)।"
+          : language === "hi"
+            ? "आपके द्वारा दिए गए सटीक हाथ के माप के आधार पर कैलिब्रेटेड (100% चार्ट सटीकता)।"
+            : "Calibrated using your exact wrist-to-middle-tip hand length (100% chart fidelity)."
+        : effectiveSource === "cv_burst_3d"
+          ? language === "bn"
+            ? `${prediction?.burst_sample_count ?? 8}টি লাইভ ৩ডি ফ্রেমের Trimmed-Median গড় ও স্কিন-এজ রিফাইনমেন্ট দিয়ে নির্ণীত।`
+            : language === "hi"
+              ? `${prediction?.burst_sample_count ?? 8} लाइव 3D फ़्रेम के Trimmed-Median व स्किन-एज रिफाइनमेंट द्वारा गणना।`
+              : `Computed from ${prediction?.burst_sample_count ?? 8}-frame 3D burst median & sub-pixel skin-edge refinement.`
+          : language === "bn"
+            ? prediction?.calibration_note_bn ||
+              "৩ডি বায়োমেট্রিক ল্যান্ডমার্ক ও স্কিন-বাউন্ডারি ডিটেকশন থেকে অনুমিত। আরও নিখুঁত করতে স্ক্রিন রুলার ব্যবহার করুন।"
+            : language === "hi"
+              ? prediction?.calibration_note_hi ||
+                "3D बायोमेट्रिक लैंडमार्क से अनुमानित। सटीक माप के लिए स्क्रीन रूलर या स्लाइडर का उपयोग करें।"
+              : prediction?.calibration_note_en ||
+                "Estimated from 3D palm landmarks + skin-edge refinement. Try the on-screen True-DPI ruler for 0.1 cm calibration.";
+
+  const isCalibrated =
+    effectiveSource === "manual_calibrated" ||
+    effectiveSource === "screen_dpi_calibrated" ||
+    effectiveSource === "pin_calibrated";
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-amber-200/90 bg-gradient-to-br from-[#fffaf2] via-white to-amber-50/50 p-5 sm:p-6 shadow-sm">
@@ -248,24 +348,45 @@ export function PalmHeightPredictorCard({
             <span
               className={cn(
                 "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold border",
-                effectiveSource === "manual_calibrated"
+                isCalibrated
                   ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : "bg-sky-50 text-sky-700 border-sky-200",
+                  : effectiveSource === "cv_burst_3d"
+                    ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+                    : "bg-sky-50 text-sky-700 border-sky-200",
               )}
             >
               <Sparkles className="size-2.5" />
-              {effectiveSource === "manual_calibrated"
+              {effectiveSource === "screen_dpi_calibrated"
                 ? language === "bn"
-                  ? "১০০% ক্যালিব্রেটেড মাপ"
+                  ? "True-DPI স্ক্রিন মাপ"
                   : language === "hi"
-                    ? "100% कैलिब्रेटेड"
-                    : "Calibrated Exact"
-                : language === "bn"
-                  ? "৩ডি এআই অনুমান"
-                  : language === "hi"
-                    ? "3D AI अनुमानित"
-                    : "3D AI Estimated"}
+                    ? "True-DPI स्क्रीन माप"
+                    : "True-DPI Screen Exact"
+                : isCalibrated
+                  ? language === "bn"
+                    ? "১০০% ক্যালিব্রেটেড মাপ"
+                    : language === "hi"
+                      ? "100% कैलिब्रेटेड"
+                      : "Calibrated Exact"
+                  : effectiveSource === "cv_burst_3d"
+                    ? language === "bn"
+                      ? `৩ডি বার্স্ট লক (${prediction?.burst_sample_count ?? 8}f)`
+                      : language === "hi"
+                        ? `3D बर्स्ट लॉक (${prediction?.burst_sample_count ?? 8}f)`
+                        : `3D Burst Lock (${prediction?.burst_sample_count ?? 8}f)`
+                    : language === "bn"
+                      ? "৩ডি এআই অনুমান"
+                      : language === "hi"
+                        ? "3D AI अनुमानित"
+                        : "3D AI Estimated"}
             </span>
+            {prediction?.boundary_refinement_factor &&
+              prediction.boundary_refinement_factor > 1.001 && (
+                <span className="inline-flex items-center rounded-full border border-amber-200 bg-white px-2 py-0.5 text-[10px] font-bold text-amber-800 tabular-nums">
+                  +{Math.round((prediction.boundary_refinement_factor - 1) * 1000) / 10}%{" "}
+                  {language === "bn" ? "স্কিন-এজ" : "skin-edge"}
+                </span>
+              )}
           </div>
           <h4 className="text-lg font-black text-foreground tracking-tight">
             {titleText}
@@ -406,17 +527,38 @@ export function PalmHeightPredictorCard({
             </div>
           </div>
 
-          {/* Slider */}
-          <div className="space-y-1.5">
+          {/* Slider + True-DPI Screen Calibrator Trigger */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                {language === "bn"
+                  ? "দ্রুত মাপ স্লাইডার (০.১ / ০.৫ সেমি)"
+                  : language === "hi"
+                    ? "त्वरित माप स्लाइडर"
+                    : "Quick Fine Slider"}
+              </span>
+              <button
+                type="button"
+                onClick={() => setDpiModalOpen(true)}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1 text-[11px] font-black text-emerald-800 hover:bg-emerald-100 transition-colors cursor-pointer"
+              >
+                <Smartphone className="size-3.5 text-emerald-600" />
+                {language === "bn"
+                  ? "ফোনের স্ক্রিনে মাপুন (True-DPI)"
+                  : language === "hi"
+                    ? "स्क्रीन पर मापें (True-DPI)"
+                    : "Measure on Screen (True-DPI)"}
+              </button>
+            </div>
             <input
               type="range"
               min={16.0}
               max={23.0}
-              step={0.5}
+              step={0.1}
               value={Math.max(16.0, Math.min(23.0, handCm))}
               onChange={(e) => handleCmChange(parseFloat(e.target.value), false)}
-              onMouseUp={() => void syncWithBackend(handCm, selectedGender)}
-              onTouchEnd={() => void syncWithBackend(handCm, selectedGender)}
+              onMouseUp={() => void syncWithBackend(handCm, selectedGender, "manual_calibrated")}
+              onTouchEnd={() => void syncWithBackend(handCm, selectedGender, "manual_calibrated")}
               className="w-full accent-amber-600 cursor-pointer"
               aria-label="Calibrate hand length slider"
             />
@@ -444,24 +586,265 @@ export function PalmHeightPredictorCard({
         </div>
       </div>
 
-      {/* Collapsible Full Whiteboard Chart Reference */}
-      <div className="mt-4 border-t border-amber-200/60 pt-3">
-        <button
-          type="button"
-          onClick={() => setShowChart((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer"
-        >
-          <Compass className="size-3.5 text-amber-600" />
-          <span>
-            {language === "bn"
-              ? `সম্পূর্ণ সামুদ্রিক উচ্চতা চার্ট দেখুন (${selectedGender === "female" ? "নারী" : "পুরুষ"})`
-              : language === "hi"
-                ? `पूर्ण सामुद्रिक कद चार्ट देखें (${selectedGender === "female" ? "महिला" : "पुरुष"})`
-                : `View Complete Anthropometric Reference Chart (${selectedGender === "female" ? "Female" : "Male"})`}
-          </span>
-          {showChart ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
-        </button>
+      {/* Collapsible Tools Row: Pin Overlay, Reverse Height Check & Whiteboard Chart */}
+      <div className="mt-4 border-t border-amber-200/60 pt-3 space-y-3">
+        <div className="flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onClick={() => setShowPinVisual((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer"
+          >
+            <Crosshair className="size-3.5 text-amber-600" />
+            <span>
+              {language === "bn"
+                ? "হাতের পিন ও সাইজ গাইড দেখুন"
+                : language === "hi"
+                  ? "हथेली पिन व साइज़ गाइड देखें"
+                  : "Anatomical Pins & Size Band"}
+            </span>
+            {showPinVisual ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
+          </button>
 
+          <button
+            type="button"
+            onClick={() => setShowReverseCheck((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer"
+          >
+            <ArrowLeftRight className="size-3.5 text-amber-600" />
+            <span>
+              {language === "bn"
+                ? "জানা উচ্চতা দিয়ে যাচাই (Reverse Check)"
+                : language === "hi"
+                  ? "ज्ञात कद से जांचें (Reverse Check)"
+                  : "Verify via Known Height"}
+            </span>
+            {showReverseCheck ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setShowChart((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900 hover:text-amber-700 transition-colors cursor-pointer"
+          >
+            <Compass className="size-3.5 text-amber-600" />
+            <span>
+              {language === "bn"
+                ? `সম্পূর্ণ সামুদ্রিক উচ্চতা চার্ট (${selectedGender === "female" ? "নারী" : "পুরুষ"})`
+                : language === "hi"
+                  ? `पूर्ण सामुद्रिक कद चार्ट (${selectedGender === "female" ? "महिला" : "पुरुष"})`
+                  : `Reference Chart (${selectedGender === "female" ? "Female" : "Male"})`}
+            </span>
+            {showChart ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
+          </button>
+        </div>
+
+        {/* 1. Anatomical Pin Overlay + Size Band Visual Guide */}
+        {showPinVisual && (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-12 rounded-2xl border border-amber-200/70 bg-white p-4">
+            {photoSrc ? (
+              <div className="md:col-span-5 relative overflow-hidden rounded-xl border border-amber-200 bg-[#1a1109]">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={photoSrc}
+                  alt="Annotated palm span"
+                  className="w-full h-56 object-contain"
+                />
+                {hasPins &&
+                  prediction?.wrist_pin_norm &&
+                  prediction?.middle_tip_pin_norm && (
+                    <svg
+                      viewBox="0 0 100 100"
+                      preserveAspectRatio="none"
+                      className="pointer-events-none absolute inset-0 size-full"
+                    >
+                      <line
+                        x1={prediction.wrist_pin_norm[0] * 100}
+                        y1={prediction.wrist_pin_norm[1] * 100}
+                        x2={prediction.middle_tip_pin_norm[0] * 100}
+                        y2={prediction.middle_tip_pin_norm[1] * 100}
+                        stroke="#34d399"
+                        strokeWidth="0.9"
+                        strokeDasharray="2 1.5"
+                      />
+                      <circle
+                        cx={prediction.wrist_pin_norm[0] * 100}
+                        cy={prediction.wrist_pin_norm[1] * 100}
+                        r="2.4"
+                        fill="#38bdf8"
+                        stroke="#ffffff"
+                        strokeWidth="0.8"
+                      />
+                      {prediction.knuckle_pin_norm && (
+                        <circle
+                          cx={prediction.knuckle_pin_norm[0] * 100}
+                          cy={prediction.knuckle_pin_norm[1] * 100}
+                          r="1.9"
+                          fill="#fbbf24"
+                          stroke="#ffffff"
+                          strokeWidth="0.7"
+                        />
+                      )}
+                      <circle
+                        cx={prediction.middle_tip_pin_norm[0] * 100}
+                        cy={prediction.middle_tip_pin_norm[1] * 100}
+                        r="2.4"
+                        fill="#34d399"
+                        stroke="#ffffff"
+                        strokeWidth="0.8"
+                      />
+                    </svg>
+                  )}
+                <div className="absolute bottom-2 inset-x-2 flex justify-between rounded-lg bg-black/70 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-xs">
+                  <span className="text-sky-300">● Wrist Crease</span>
+                  <span className="text-emerald-300">● Middle Tip ({handCm.toFixed(1)} cm)</span>
+                </div>
+              </div>
+            ) : null}
+
+            <div className={cn("space-y-3", photoSrc ? "md:col-span-7" : "md:col-span-12")}>
+              <div className="text-xs font-black text-foreground">
+                {language === "bn"
+                  ? "হাতের আকারের শ্রেণিবিভাগ (Petite / Medium / Broad)"
+                  : language === "hi"
+                    ? "हथेली आकार वर्ग (Petite / Medium / Broad)"
+                    : "Hand Size-Band Classification"}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                {(
+                  [
+                    {
+                      id: "petite" as HandSizeBand,
+                      title: language === "bn" ? "ক্ষুদ্র / সরু" : "Petite",
+                      range: selectedGender === "female" ? "≤ 17.5 cm" : "≤ 18.5 cm",
+                      height: selectedGender === "female" ? `5ft 0"–5ft 3"` : `5ft 0"–5ft 3"`,
+                    },
+                    {
+                      id: "balanced_medium" as HandSizeBand,
+                      title: language === "bn" ? "সুষম / মাঝারি" : "Balanced Medium",
+                      range: selectedGender === "female" ? "18.0–19.0 cm" : "19.0–20.5 cm",
+                      height: selectedGender === "female" ? `5ft 4"–5ft 9"` : `5ft 4"–5ft 11"`,
+                    },
+                    {
+                      id: "tall_broad" as HandSizeBand,
+                      title: language === "bn" ? "দীর্ঘ / প্রশস্ত" : "Tall & Broad",
+                      range: selectedGender === "female" ? "≥ 19.5 cm" : "≥ 21.0 cm",
+                      height: selectedGender === "female" ? `5ft 10"–6ft 3"` : `6ft 0"–6ft 7"`,
+                    },
+                  ] as const
+                ).map((band) => {
+                  const isActive = activeSizeBand === band.id;
+                  return (
+                    <div
+                      key={band.id}
+                      className={cn(
+                        "rounded-xl border p-3 transition-all",
+                        isActive
+                          ? "border-emerald-400 bg-emerald-50/70 shadow-2xs"
+                          : "border-border bg-surface-muted/40 opacity-75",
+                      )}
+                    >
+                      <div className="flex items-center justify-between text-[11px] font-black">
+                        <span>{band.title}</span>
+                        {isActive && <CheckCircle2 className="size-3.5 text-emerald-600" />}
+                      </div>
+                      <div className="mt-1 text-xs font-bold text-amber-900 tabular-nums">
+                        {band.range}
+                      </div>
+                      <div className="text-[10px] text-muted-foreground tabular-nums">
+                        {band.height}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+              <p className="text-[11px] text-muted-foreground leading-relaxed">
+                {language === "bn"
+                  ? "টিপস: স্কেল দিয়ে কব্জির মূল ভাঁজ (Wrist Crease) থেকে মধ্যমা আঙুলের ডগা পর্যন্ত সোজাসুজি মাপলে সবচেয়ে নিখুঁত ফলাফল পাবেন।"
+                  : "Tip: Always measure straight from the proximal wrist flexion crease to the fleshy tip of the middle finger."}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* 2. Height Reverse-Verification Calculator */}
+        {showReverseCheck && (
+          <div className="rounded-2xl border border-amber-200/70 bg-white p-4 space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h5 className="text-xs font-black text-foreground">
+                  {language === "bn"
+                    ? "আপনি নিজের সঠিক উচ্চতা জানলে মিলিয়ে যাচাই করুন"
+                    : language === "hi"
+                      ? "अपना ज्ञात कद चुनकर हथेली की लंबाई सत्यापित करें"
+                      : "Reverse Verification: Check Expected Palm Length From Known Height"}
+                </h5>
+                <p className="text-[11px] text-muted-foreground">
+                  {language === "bn"
+                    ? "আপনার জানা উচ্চতা নির্বাচন করলে সামুদ্রিক চার্ট অনুযায়ী হাতের প্রত্যাশিত দৈর্ঘ্য দেখাবে।"
+                    : "Select your actual height below to compare your scanned palm span against the canonical Samudrika ratio."}
+                </p>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <select
+                  aria-label="Known height feet"
+                  value={revFt}
+                  onChange={(e) => setRevFt(Number(e.target.value))}
+                  className="rounded-xl border border-amber-200 bg-amber-50/40 px-2.5 py-1.5 text-xs font-bold"
+                >
+                  {[4, 5, 6, 7].map((ft) => (
+                    <option key={ft} value={ft}>
+                      {ft} ft
+                    </option>
+                  ))}
+                </select>
+                <select
+                  aria-label="Known height inches"
+                  value={revIn}
+                  onChange={(e) => setRevIn(Number(e.target.value))}
+                  className="rounded-xl border border-amber-200 bg-amber-50/40 px-2.5 py-1.5 text-xs font-bold"
+                >
+                  {Array.from({ length: 12 }).map((_, inch) => (
+                    <option key={inch} value={inch}>
+                      {inch} in
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-100 bg-[#fffaf2] p-3 text-xs">
+              <div className="space-y-0.5">
+                <span className="text-muted-foreground">
+                  {language === "bn" ? "প্রত্যাশিত হাতের দৈর্ঘ্য:" : "Expected Samudrika Palm Length:"}{" "}
+                </span>
+                <strong className="text-amber-900 tabular-nums">
+                  {reverseExpectedCm.toFixed(2)} cm
+                </strong>
+                <span
+                  className={cn(
+                    "ml-2 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums",
+                    Math.abs(reverseDeltaCm) <= 0.5
+                      ? "bg-emerald-100 text-emerald-800"
+                      : "bg-amber-100 text-amber-900",
+                  )}
+                >
+                  Δ {reverseDeltaCm >= 0 ? `+${reverseDeltaCm}` : reverseDeltaCm} cm
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleCmChange(reverseExpectedCm, true, "manual_calibrated")}
+                className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-[11px] font-bold text-amber-900 hover:bg-amber-50 transition-colors cursor-pointer"
+              >
+                {language === "bn"
+                  ? `${reverseExpectedCm.toFixed(1)} cm সেট করুন`
+                  : `Sync to ${reverseExpectedCm.toFixed(1)} cm`}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* 3. Whiteboard Reference Chart Table */}
         {showChart && (
           <div className="mt-3 overflow-x-auto rounded-2xl border border-amber-200/70 bg-white">
             <table className="w-full text-left text-xs">
@@ -508,6 +891,17 @@ export function PalmHeightPredictorCard({
           </div>
         )}
       </div>
+
+      {/* True-DPI Screen-to-Card Calibrator & Direct Touch Ruler Modal */}
+      <PalmScreenDpiRulerModal
+        open={dpiModalOpen}
+        onClose={() => setDpiModalOpen(false)}
+        language={language}
+        initialHandCm={handCm}
+        onApplyMeasurement={(measuredCm) => {
+          handleCmChange(measuredCm, true, "screen_dpi_calibrated");
+        }}
+      />
     </div>
   );
 }

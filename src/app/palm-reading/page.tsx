@@ -63,6 +63,7 @@ import { Button } from "@/components/ui";
 import { palmReadingApi } from "@/lib/api";
 import {
   captureFrame,
+  computeTrimmedMedianCm,
   detectFromVideo,
   drawHandOverlay,
   type PalmStatus,
@@ -289,6 +290,8 @@ export default function PalmReadingPage() {
 
   const nameAutoSeededRef = React.useRef(false);
   const seekerProfileRef = React.useRef<HTMLDivElement>(null);
+  const burstSamplesRef = React.useRef<number[]>([]);
+  const [burstCount, setBurstCount] = React.useState(0);
 
   React.useEffect(() => {
     const ug = (user as any)?.gender;
@@ -357,6 +360,8 @@ export default function PalmReadingPage() {
       subjectName.trim() || (user as any)?.full_name || (user as any)?.name || (user as any)?.first_name || "";
     const parsedCm = parseFloat(manualHandLengthCm);
     const validCm = !Number.isNaN(parsedCm) && parsedCm >= 10 && parsedCm <= 28 ? parsedCm : undefined;
+    const burstMedian = computeTrimmedMedianCm(burstSamplesRef.current);
+    const sampleCount = burstSamplesRef.current.length;
     return {
       ...(syncKundli && birthDate
         ? {
@@ -369,6 +374,12 @@ export default function PalmReadingPage() {
         : {}),
       ...(biometricGender ? { gender: biometricGender } : {}),
       ...(validCm !== undefined ? { hand_length_cm: validCm } : {}),
+      ...(burstMedian !== null && sampleCount >= 3
+        ? {
+            burst_hand_length_cm: burstMedian,
+            burst_sample_count: sampleCount,
+          }
+        : {}),
       name: resolvedName,
       language,
     };
@@ -523,6 +534,8 @@ export default function PalmReadingPage() {
     if (!validateSeekerDetails()) return;
     setCameraError(null);
     setResult(null);
+    burstSamplesRef.current = [];
+    setBurstCount(0);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
@@ -560,6 +573,17 @@ export default function PalmReadingPage() {
         try {
           const next = await detectFromVideo(element, performance.now());
           setStatus(next);
+
+          if (
+            next.found &&
+            next.aligned &&
+            typeof next.estimatedHandLengthCm === "number"
+          ) {
+            const buf = burstSamplesRef.current;
+            buf.push(next.estimatedHandLengthCm);
+            if (buf.length > 12) buf.shift();
+            setBurstCount(buf.length);
+          }
 
           if (overlayRef.current) {
             const canvas = overlayRef.current;
@@ -628,6 +652,8 @@ export default function PalmReadingPage() {
       return;
     }
 
+    burstSamplesRef.current = [];
+    setBurstCount(0);
     setPreview((old) => {
       if (old?.startsWith("blob:")) URL.revokeObjectURL(old);
       return URL.createObjectURL(file);
@@ -845,6 +871,8 @@ export default function PalmReadingPage() {
 
   const reset = () => {
     stopCamera();
+    burstSamplesRef.current = [];
+    setBurstCount(0);
     setPreview((old) => {
       if (old?.startsWith("blob:")) URL.revokeObjectURL(old);
       return null;
@@ -1680,6 +1708,11 @@ export default function PalmReadingPage() {
                             {status.handedness === "Left" ? t.leftHand : t.rightHand}
                           </span>
                         )}
+                        {burstCount >= 1 && (
+                          <span className="rounded-full border border-emerald-400/40 bg-emerald-950/75 px-2.5 py-1 text-[10px] font-bold text-emerald-200 tabular-nums">
+                            {burstCount >= 3 ? `3D Burst ${burstCount}/12` : `Locking ${burstCount}/12`}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -2086,6 +2119,8 @@ export default function PalmReadingPage() {
                       prediction={result.height_prediction}
                       language={language}
                       defaultGender={biometricGender || null}
+                      previewUrl={preview}
+                      fallbackOverlayUrl={result.overlay_image}
                       onUpdatePrediction={(updated) => {
                         setResult((prev) =>
                           prev ? { ...prev, height_prediction: updated } : null,
@@ -3410,6 +3445,8 @@ export default function PalmReadingPage() {
                       prediction={result.height_prediction}
                       language={language}
                       defaultGender={biometricGender || null}
+                      previewUrl={preview}
+                      fallbackOverlayUrl={result.overlay_image}
                       onUpdatePrediction={(updated) => {
                         setResult((prev) =>
                           prev ? { ...prev, height_prediction: updated } : null,
