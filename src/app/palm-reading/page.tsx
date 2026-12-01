@@ -43,6 +43,7 @@ import {
   Sun,
   TrendingUp,
   Upload,
+  User,
   Waves,
   Wind,
   XCircle,
@@ -281,17 +282,79 @@ export default function PalmReadingPage() {
   const [birthPlace, setBirthPlace] = React.useState("Kolkata, India");
   const [biometricGender, setBiometricGender] = React.useState<"female" | "male" | "">("");
   const [manualHandLengthCm, setManualHandLengthCm] = React.useState("");
+  const [profileError, setProfileError] = React.useState<{
+    missingName: boolean;
+    missingGender: boolean;
+  } | null>(null);
+
+  const nameAutoSeededRef = React.useRef(false);
+  const seekerProfileRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
     const ug = (user as any)?.gender;
     if (!biometricGender && (ug === "male" || ug === "female")) {
       setBiometricGender(ug);
     }
-  }, [user, biometricGender]);
+    if (!nameAutoSeededRef.current && !subjectName) {
+      const profileName =
+        (user as any)?.full_name || (user as any)?.name || (user as any)?.first_name || "";
+      if (profileName && typeof profileName === "string") {
+        setSubjectName(profileName.trim());
+        nameAutoSeededRef.current = true;
+      }
+    }
+  }, [user, biometricGender, subjectName]);
+
+  React.useEffect(() => {
+    if (!profileError) return;
+    const stillMissingName = profileError.missingName && !subjectName.trim();
+    const stillMissingGender = profileError.missingGender && !biometricGender;
+    if (!stillMissingName && !stillMissingGender) {
+      setProfileError(null);
+    }
+  }, [profileError, subjectName, biometricGender]);
+
+  const validateSeekerDetails = React.useCallback((): boolean => {
+    const missingName = !subjectName.trim();
+    const missingGender = !biometricGender;
+    if (!missingName && !missingGender) {
+      setProfileError(null);
+      return true;
+    }
+    setProfileError({ missingName, missingGender });
+    seekerProfileRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    if (missingName && missingGender) {
+      toast.error(
+        language === "bn"
+          ? "১০০% নির্ভুল ফলাফলের জন্য অনুগ্রহ করে আপনার নাম লিখুন এবং লিঙ্গ (নারী / পুরুষ) নির্বাচন করুন।"
+          : language === "hi"
+            ? "100% सटीक परिणाम के लिए कृपया अपना नाम दर्ज करें और लिंग (महिला / पुरुष) चुनें।"
+            : "Please enter your Name and select Gender (Female / Male) for a 100% accurate reading.",
+      );
+    } else if (missingName) {
+      toast.error(
+        language === "bn"
+          ? "নামের কম্পন ও সঠিক বিচারের জন্য অনুগ্রহ করে আপনার নাম লিখুন।"
+          : language === "hi"
+            ? "सटीक विश्लेषण के लिए कृपया अपना नाम दर्ज करें।"
+            : "Please enter your Name before scanning for an accurate reading.",
+      );
+    } else {
+      toast.error(
+        language === "bn"
+          ? "সঠিক উচ্চতা ও হস্তরেখা ফলাফলের জন্য অনুগ্রহ করে আপনার লিঙ্গ (নারী / পুরুষ) নির্বাচন করুন।"
+          : language === "hi"
+            ? "सटीक कद और हस्तरेखा परिणाम के लिए कृपया अपना लिंग (महिला / पुरुष) चुनें।"
+            : "Please select your Gender (Female / Male) for an accurate height and palm reading.",
+      );
+    }
+    return false;
+  }, [subjectName, biometricGender, language]);
 
   const buildScanMetadataPayload = React.useCallback(() => {
     const resolvedName =
-      subjectName || (user as any)?.full_name || (user as any)?.name || (user as any)?.first_name || "";
+      subjectName.trim() || (user as any)?.full_name || (user as any)?.name || (user as any)?.first_name || "";
     const parsedCm = parseFloat(manualHandLengthCm);
     const validCm = !Number.isNaN(parsedCm) && parsedCm >= 10 && parsedCm <= 28 ? parsedCm : undefined;
     return {
@@ -454,9 +517,10 @@ export default function PalmReadingPage() {
       setScanning(false);
       capturingRef.current = false;
     }
-  }, [checkAccess, language, refreshWallet, t.rejectedTitle]);
+  }, [buildScanMetadataPayload, checkAccess, language, refreshWallet, t.rejectedTitle]);
 
   const startCamera = React.useCallback(async () => {
+    if (!validateSeekerDetails()) return;
     setCameraError(null);
     setResult(null);
     try {
@@ -522,9 +586,10 @@ export default function PalmReadingPage() {
           : "Could not open camera. You can upload a photo instead.",
       );
     }
-  }, [scanBlob, stopCamera, waitForVideo]);
+  }, [scanBlob, stopCamera, validateSeekerDetails, waitForVideo]);
 
   const handleFile = async (file: File) => {
+    if (!validateSeekerDetails()) return;
     const access = checkAccess("palm_reading");
     if (!access.allowed) {
       if (access.reason === "disabled") {
@@ -645,6 +710,7 @@ export default function PalmReadingPage() {
   };
 
   const handleDualScan = async () => {
+    if (!validateSeekerDetails()) return;
     if (!leftHandFile || !rightHandFile) {
       toast.error(t.bothHandsRequiredError);
       return;
@@ -998,73 +1064,166 @@ export default function PalmReadingPage() {
                 </div>
               ) : null}
 
-              {/* Pre-Scan Biometric Calibration: Gender + Optional Hand Length (cm) */}
-              <div className="mb-4 rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/70 via-white to-orange-50/50 p-4 shadow-xs">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              {/* Pre-Scan Seeker Profile: Required Name & Gender + Optional Hand Length (cm) */}
+              <div
+                ref={seekerProfileRef}
+                className={cn(
+                  "mb-4 rounded-2xl border bg-gradient-to-r from-amber-50/80 via-white to-orange-50/50 p-4 sm:p-5 shadow-xs transition-all",
+                  profileError
+                    ? "border-rose-400 ring-2 ring-rose-300/70"
+                    : "border-amber-200/90",
+                )}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                   <div className="flex items-center gap-2.5">
                     <div className="flex size-8 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 shrink-0">
-                      <Ruler className="size-4" />
+                      <User className="size-4" />
                     </div>
                     <div>
-                      <h4 className="text-xs font-black text-foreground">
+                      <h4 className="text-xs sm:text-sm font-black text-foreground">
                         {language === "bn"
-                          ? "বায়োমেট্রিক উচ্চতা ক্যালিব্রেশন (ঐচ্ছিক)"
+                          ? "জাতকের তথ্য ও বায়োমেট্রিক ক্যালিব্রেশন"
                           : language === "hi"
-                            ? "बायोमेट्रिक कद कैलिब्रेशन (वैकल्पिक)"
-                            : "Biometric Height Calibration (Optional)"}
+                            ? "जातक विवरण व बायोमेट्रिक कैलिब्रेशन"
+                            : "Seeker Details & Biometric Calibration"}
                       </h4>
                       <p className="text-[11px] text-muted-foreground">
                         {language === "bn"
-                          ? "লিঙ্গ ও স্কেলের মাপ (সেমি) দিলে উচ্চতা ১০০% নিখুঁত আসবে; ফাঁকা রাখলে এআই স্বয়ংক্রিয়ভাবে মাপবে"
+                          ? "সঠিক নামের কম্পন, উচ্চতা ও হস্তরেখার ১০০% নিখুঁত ফলাফলের জন্য আপনার নাম ও লিঙ্গ দিন"
                           : language === "hi"
-                            ? "लिंग और हाथ की लंबाई (सेमी) देने पर कद 100% सटीक आएगा; खाली छोड़ने पर AI स्वतः अनुमान लगाएगा"
-                            : "Select gender & optional wrist-to-middle-tip cm for exact height prediction (or auto-detect in 3D)"}
+                            ? "सटीक नाम कंपन, कद (हाइट) व हस्तरेखा परिणाम के लिए कृपया अपना नाम और लिंग दर्ज करें"
+                            : "Enter your Name & Gender so our AI calibrates height, age timeline, and name vibration at 100% accuracy"}
                       </p>
                     </div>
                   </div>
+                  <span
+                    className={cn(
+                      "rounded-full px-2.5 py-0.5 text-[10px] font-bold border",
+                      subjectName.trim() && biometricGender
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                        : "bg-amber-100/80 text-amber-900 border-amber-300/70",
+                    )}
+                  >
+                    {subjectName.trim() && biometricGender
+                      ? language === "bn"
+                        ? "✓ প্রস্তুত"
+                        : language === "hi"
+                          ? "✓ तैयार"
+                          : "✓ Ready"
+                      : language === "bn"
+                        ? "নাম ও লিঙ্গ আবশ্যক"
+                        : language === "hi"
+                          ? "नाम व लिंग आवश्यक"
+                          : "Name & Gender Required"}
+                  </span>
+                </div>
 
-                  <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    <div className="inline-flex rounded-xl border border-amber-200 bg-white p-0.5">
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                  {/* Full Name Input */}
+                  <div className="sm:col-span-5">
+                    <label
+                      htmlFor="palm-seeker-name"
+                      className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1"
+                    >
+                      {language === "bn"
+                        ? "আপনার নাম *"
+                        : language === "hi"
+                          ? "आपका नाम *"
+                          : "Your Name *"}
+                    </label>
+                    <input
+                      id="palm-seeker-name"
+                      type="text"
+                      value={subjectName}
+                      onChange={(e) => setSubjectName(e.target.value)}
+                      placeholder={
+                        language === "bn"
+                          ? "যেমন: রাহুল / সোম্যা"
+                          : language === "hi"
+                            ? "जैसे: राहुल / सौम्या"
+                            : "e.g. Rahul / Somya"
+                      }
+                      className={cn(
+                        "w-full rounded-xl border bg-white px-3 py-2 text-xs font-bold text-foreground placeholder:font-medium placeholder:text-muted-foreground/60 focus:outline-none transition-colors",
+                        profileError?.missingName
+                          ? "border-rose-400 focus:border-rose-500 ring-1 ring-rose-300"
+                          : "border-amber-200 focus:border-amber-500",
+                      )}
+                    />
+                  </div>
+
+                  {/* Gender Selector */}
+                  <div className="sm:col-span-4">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
+                      {language === "bn"
+                        ? "লিঙ্গ (Gender) *"
+                        : language === "hi"
+                          ? "लिंग (Gender) *"
+                          : "Gender *"}
+                    </span>
+                    <div
+                      className={cn(
+                        "grid grid-cols-2 gap-1 rounded-xl border bg-white p-1 transition-colors",
+                        profileError?.missingGender
+                          ? "border-rose-400 ring-1 ring-rose-300"
+                          : "border-amber-200",
+                      )}
+                    >
                       {(["female", "male"] as const).map((g) => (
                         <button
                           key={g}
                           type="button"
-                          onClick={() => setBiometricGender(biometricGender === g ? "" : g)}
+                          onClick={() => setBiometricGender(g)}
                           className={cn(
-                            "rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer",
+                            "rounded-lg py-1.5 px-2 text-xs font-bold transition-all cursor-pointer",
                             biometricGender === g
                               ? "bg-amber-600 text-white shadow-2xs"
-                              : "text-muted-foreground hover:text-foreground",
+                              : "text-muted-foreground hover:text-foreground hover:bg-amber-50/60",
                           )}
                         >
                           {g === "female"
                             ? language === "bn"
-                              ? "নারী"
+                              ? "নারী (F)"
                               : language === "hi"
-                                ? "महिला"
-                                : "Female"
+                                ? "महिला (F)"
+                                : "Female (F)"
                             : language === "bn"
-                              ? "পুরুষ"
+                              ? "পুরুষ (M)"
                               : language === "hi"
-                                ? "पुरुष"
-                                : "Male"}
+                                ? "पुरुष (M)"
+                                : "Male (M)"}
                         </button>
                       ))}
                     </div>
+                  </div>
 
-                    <div className="flex items-center rounded-xl border border-amber-200 bg-white px-2.5 py-1">
+                  {/* Optional Ruler Hand Length */}
+                  <div className="sm:col-span-3">
+                    <label
+                      htmlFor="palm-hand-length-cm"
+                      className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1"
+                    >
+                      {language === "bn"
+                        ? "হাতের মাপ (ঐচ্ছিক)"
+                        : language === "hi"
+                          ? "हाथ माप (वैकल्पिक)"
+                          : "Hand Length (Optional)"}
+                    </label>
+                    <div className="flex items-center rounded-xl border border-amber-200 bg-white px-3 py-2">
+                      <Ruler className="size-3.5 text-amber-600 mr-1.5 shrink-0" />
                       <input
+                        id="palm-hand-length-cm"
                         type="number"
                         step="0.5"
                         min="12"
                         max="26"
                         value={manualHandLengthCm}
                         onChange={(e) => setManualHandLengthCm(e.target.value)}
-                        placeholder={language === "bn" ? "হাত (cm)" : language === "hi" ? "माप (cm)" : "Auto cm"}
-                        className="w-20 bg-transparent text-xs font-bold text-foreground placeholder:font-medium placeholder:text-muted-foreground/70 focus:outline-none tabular-nums"
+                        placeholder={language === "bn" ? "অটো ৩ডি" : language === "hi" ? "ऑटो 3D" : "Auto 3D"}
+                        className="w-full bg-transparent text-xs font-bold text-foreground placeholder:font-medium placeholder:text-muted-foreground/60 focus:outline-none tabular-nums"
                         aria-label="Optional hand length in centimeters"
                       />
-                      <span className="text-[10px] font-bold text-muted-foreground">cm</span>
+                      <span className="text-[10px] font-bold text-muted-foreground ml-1">cm</span>
                     </div>
                   </div>
                 </div>
@@ -1112,19 +1271,7 @@ export default function PalmReadingPage() {
                 </div>
 
                 {syncKundli && (
-                  <div className="mt-4 pt-3 border-t border-border grid grid-cols-1 sm:grid-cols-4 gap-3 fade-in">
-                    <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
-                        {language === "bn" ? "আপনার নাম (আদ্যক্ষর প্রভাব)" : language === "hi" ? "आपका नाम (अक्षर प्रभाव)" : "Name (Archetype)"}
-                      </label>
-                      <input
-                        type="text"
-                        value={subjectName}
-                        onChange={(e) => setSubjectName(e.target.value)}
-                        placeholder="e.g. Somya / Rahul"
-                        className="w-full rounded-xl border border-border bg-white px-3 py-1.5 text-xs font-bold text-foreground focus:border-brand-500 focus:outline-none"
-                      />
-                    </div>
+                  <div className="mt-4 pt-3 border-t border-border grid grid-cols-1 sm:grid-cols-3 gap-3 fade-in">
                     <div>
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
                         {language === "bn" ? "জন্ম তারিখ" : language === "hi" ? "जन्म तिथि" : "Birth Date"}
@@ -1171,6 +1318,7 @@ export default function PalmReadingPage() {
                 className="sr-only"
                 onChange={(event) => {
                   const file = event.target.files?.[0];
+                  event.target.value = "";
                   if (file) void handleFile(file);
                 }}
               />
@@ -1666,7 +1814,9 @@ export default function PalmReadingPage() {
 
                   <button
                     type="button"
-                    onClick={() => fileInput.current?.click()}
+                    onClick={() => {
+                      if (validateSeekerDetails()) fileInput.current?.click();
+                    }}
                     disabled={scanning || (palmFeature ? !palmFeature.enabled : false)}
                     className="flex w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface-muted py-3.5 text-xs font-bold text-foreground press transition-colors hover:bg-surface disabled:opacity-50"
                   >
