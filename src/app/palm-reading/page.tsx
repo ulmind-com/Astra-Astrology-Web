@@ -57,6 +57,7 @@ import { AudioGuruPlayer } from "@/components/palm-reading/AudioGuruPlayer";
 import { DualHandSynastryView } from "@/components/palm-reading/DualHandSynastryView";
 import { FingersThumbView } from "@/components/palm-reading/FingersThumbView";
 import { PalmBiometricMeshViewer } from "@/components/palm-reading/PalmBiometricMeshViewer";
+import { PalmHeightPredictorCard } from "@/components/palm-reading/PalmHeightPredictorCard";
 import { Button } from "@/components/ui";
 import { palmReadingApi } from "@/lib/api";
 import {
@@ -273,11 +274,42 @@ export default function PalmReadingPage() {
   const [selectedAge, setSelectedAge] = React.useState<number>(30);
   const [showOverlay, setShowOverlay] = React.useState(true);
 
-  // Optional Kundli Synchronization state
+  // Optional Kundli Synchronization & Biometric Height Calibration state
   const [syncKundli, setSyncKundli] = React.useState(false);
   const [birthDate, setBirthDate] = React.useState("");
   const [birthTime, setBirthTime] = React.useState("12:00");
   const [birthPlace, setBirthPlace] = React.useState("Kolkata, India");
+  const [biometricGender, setBiometricGender] = React.useState<"female" | "male" | "">("");
+  const [manualHandLengthCm, setManualHandLengthCm] = React.useState("");
+
+  React.useEffect(() => {
+    const ug = (user as any)?.gender;
+    if (!biometricGender && (ug === "male" || ug === "female")) {
+      setBiometricGender(ug);
+    }
+  }, [user, biometricGender]);
+
+  const buildScanMetadataPayload = React.useCallback(() => {
+    const resolvedName =
+      subjectName || (user as any)?.full_name || (user as any)?.name || (user as any)?.first_name || "";
+    const parsedCm = parseFloat(manualHandLengthCm);
+    const validCm = !Number.isNaN(parsedCm) && parsedCm >= 10 && parsedCm <= 28 ? parsedCm : undefined;
+    return {
+      ...(syncKundli && birthDate
+        ? {
+            birth_date: birthDate,
+            birth_time: birthTime,
+            latitude: 22.5726,
+            longitude: 88.3639,
+            timezone_offset: 5.5,
+          }
+        : {}),
+      ...(biometricGender ? { gender: biometricGender } : {}),
+      ...(validCm !== undefined ? { hand_length_cm: validCm } : {}),
+      name: resolvedName,
+      language,
+    };
+  }, [subjectName, user, syncKundli, birthDate, birthTime, biometricGender, manualHandLengthCm, language]);
 
   const fileInput = React.useRef<HTMLInputElement>(null);
   const resultsRef = React.useRef<HTMLDivElement>(null);
@@ -378,20 +410,7 @@ export default function PalmReadingPage() {
     setResult(null);
     setScanning(true);
     try {
-      const resolvedName = subjectName || (user as any)?.full_name || (user as any)?.name || (user as any)?.first_name || "";
-      const birthPayload = {
-        ...(syncKundli && birthDate
-          ? {
-              birth_date: birthDate,
-              birth_time: birthTime,
-              latitude: 22.5726,
-              longitude: 88.3639,
-              timezone_offset: 5.5,
-            }
-          : {}),
-        name: resolvedName,
-        language: language,
-      };
+      const birthPayload = buildScanMetadataPayload();
       const response = await palmReadingApi.scan(blob, birthPayload);
       setResult(response);
       if (response.status === "ok") {
@@ -552,7 +571,7 @@ export default function PalmReadingPage() {
     setScanning(true);
 
     try {
-      const response = await palmReadingApi.scan(file);
+      const response = await palmReadingApi.scan(file, buildScanMetadataPayload());
       setResult(response);
       if (response.status === "ok") {
         if (access.requiredCoins > 0) {
@@ -657,20 +676,7 @@ export default function PalmReadingPage() {
         fileToBase64(rightHandFile),
       ]);
 
-      const resolvedName = subjectName || (user as any)?.full_name || (user as any)?.name || (user as any)?.first_name || "";
-      const birthPayload = {
-        ...(syncKundli && birthDate
-          ? {
-              birth_date: birthDate,
-              birth_time: birthTime,
-              latitude: 22.5726,
-              longitude: 88.3639,
-              timezone_offset: 5.5,
-            }
-          : {}),
-        name: resolvedName,
-        language: language,
-      };
+      const birthPayload = buildScanMetadataPayload();
 
       const primaryFile = primaryHandedness === "Left" ? leftHandFile : rightHandFile;
 
@@ -991,6 +997,78 @@ export default function PalmReadingPage() {
                   </ul>
                 </div>
               ) : null}
+
+              {/* Pre-Scan Biometric Calibration: Gender + Optional Hand Length (cm) */}
+              <div className="mb-4 rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/70 via-white to-orange-50/50 p-4 shadow-xs">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex size-8 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 shrink-0">
+                      <Ruler className="size-4" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-black text-foreground">
+                        {language === "bn"
+                          ? "বায়োমেট্রিক উচ্চতা ক্যালিব্রেশন (ঐচ্ছিক)"
+                          : language === "hi"
+                            ? "बायोमेट्रिक कद कैलिब्रेशन (वैकल्पिक)"
+                            : "Biometric Height Calibration (Optional)"}
+                      </h4>
+                      <p className="text-[11px] text-muted-foreground">
+                        {language === "bn"
+                          ? "লিঙ্গ ও স্কেলের মাপ (সেমি) দিলে উচ্চতা ১০০% নিখুঁত আসবে; ফাঁকা রাখলে এআই স্বয়ংক্রিয়ভাবে মাপবে"
+                          : language === "hi"
+                            ? "लिंग और हाथ की लंबाई (सेमी) देने पर कद 100% सटीक आएगा; खाली छोड़ने पर AI स्वतः अनुमान लगाएगा"
+                            : "Select gender & optional wrist-to-middle-tip cm for exact height prediction (or auto-detect in 3D)"}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <div className="inline-flex rounded-xl border border-amber-200 bg-white p-0.5">
+                      {(["female", "male"] as const).map((g) => (
+                        <button
+                          key={g}
+                          type="button"
+                          onClick={() => setBiometricGender(biometricGender === g ? "" : g)}
+                          className={cn(
+                            "rounded-lg px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer",
+                            biometricGender === g
+                              ? "bg-amber-600 text-white shadow-2xs"
+                              : "text-muted-foreground hover:text-foreground",
+                          )}
+                        >
+                          {g === "female"
+                            ? language === "bn"
+                              ? "নারী"
+                              : language === "hi"
+                                ? "महिला"
+                                : "Female"
+                            : language === "bn"
+                              ? "পুরুষ"
+                              : language === "hi"
+                                ? "पुरुष"
+                                : "Male"}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center rounded-xl border border-amber-200 bg-white px-2.5 py-1">
+                      <input
+                        type="number"
+                        step="0.5"
+                        min="12"
+                        max="26"
+                        value={manualHandLengthCm}
+                        onChange={(e) => setManualHandLengthCm(e.target.value)}
+                        placeholder={language === "bn" ? "হাত (cm)" : language === "hi" ? "माप (cm)" : "Auto cm"}
+                        className="w-20 bg-transparent text-xs font-bold text-foreground placeholder:font-medium placeholder:text-muted-foreground/70 focus:outline-none tabular-nums"
+                        aria-label="Optional hand length in centimeters"
+                      />
+                      <span className="text-[10px] font-bold text-muted-foreground">cm</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               {/* Optional Kundli Synchronization Card */}
               <div className="mb-5 rounded-2xl border border-brand-200/80 bg-gradient-to-r from-brand-50/50 via-white to-amber-50/50 p-4 shadow-xs">
@@ -1852,6 +1930,18 @@ export default function PalmReadingPage() {
                         </div>
                       )}
                     </div>
+
+                    {/* Samudrika Hand-Length Height Predictor */}
+                    <PalmHeightPredictorCard
+                      prediction={result.height_prediction}
+                      language={language}
+                      defaultGender={biometricGender || null}
+                      onUpdatePrediction={(updated) => {
+                        setResult((prev) =>
+                          prev ? { ...prev, height_prediction: updated } : null,
+                        );
+                      }}
+                    />
 
                     {/* Sacred Marks Spotlight Banner */}
                     {result.sacred_marks && result.sacred_marks.filter((m) => m.found).length > 0 && (
@@ -3166,6 +3256,17 @@ export default function PalmReadingPage() {
                 {/* Tab: Details & Geometry */}
                 {activeTab === "details" && (
                   <div className="space-y-6">
+                    <PalmHeightPredictorCard
+                      prediction={result.height_prediction}
+                      language={language}
+                      defaultGender={biometricGender || null}
+                      onUpdatePrediction={(updated) => {
+                        setResult((prev) =>
+                          prev ? { ...prev, height_prediction: updated } : null,
+                        );
+                      }}
+                    />
+
                     <div className="rounded-3xl border border-border bg-white p-6 shadow-xs">
                       <h3 className="text-sm font-black text-foreground">
                         {language === "bn"

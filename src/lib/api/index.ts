@@ -851,6 +851,10 @@ export const palmReadingApi = {
       if (birth_details.latitude) form.append("latitude", String(birth_details.latitude));
       if (birth_details.longitude) form.append("longitude", String(birth_details.longitude));
       if (birth_details.timezone_offset) form.append("timezone_offset", String(birth_details.timezone_offset));
+      if (birth_details.gender) form.append("gender", String(birth_details.gender));
+      if (birth_details.hand_length_cm !== undefined && birth_details.hand_length_cm !== null && birth_details.hand_length_cm !== "") {
+        form.append("hand_length_cm", String(birth_details.hand_length_cm));
+      }
     }
     return apiFetch<PalmScanResponse>(endpoints.palmReading.scan, {
       method: "POST",
@@ -877,6 +881,14 @@ export const palmReadingApi = {
     right_hand_measurements?: Record<string, any>;
     primary_handedness?: string;
   }) => api.post<any>(endpoints.palmReading.dualMatch, payload),
+
+  /** Predict or recalibrate physical height from hand length (cm) and gender */
+  predictHeight: (payload: {
+    hand_length_cm: number;
+    gender?: "male" | "female" | "undisclosed" | null;
+  }) => api.post<any>(endpoints.palmReading.heightPrediction, payload),
+
+  heightChart: () => api.get<any>(endpoints.palmReading.heightChart, { auth: false }),
 };
 
 export const faceReadingApi = {

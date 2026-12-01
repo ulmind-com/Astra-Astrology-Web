@@ -140,6 +140,7 @@ export interface PalmScanResponse {
   timeline_1year_summary?: Timeline1YearAge;
   dual_hand_synastry?: DualHandMatchResult;
   name_vibration_insight?: Record<string, any>;
+  height_prediction?: HeightPredictionResult;
 
   overlay_image: string | null;
   response_image: string | null;
@@ -291,6 +292,7 @@ export interface PalmReadingRecord {
   timeline_1year_summary?: Timeline1YearAge;
   dual_hand_synastry?: DualHandMatchResult;
   name_vibration_insight?: Record<string, any>;
+  height_prediction?: HeightPredictionResult;
 
   overlay_image: string | null;
   coins_charged: number;
@@ -364,5 +366,55 @@ export interface DualHandMatchResult {
   karma_advice_en: string;
   karma_advice_bn: string;
   karma_advice_hi: string;
+}
+
+export interface GenderHeightPrediction {
+  gender: "female" | "male";
+  hand_length_cm: number;
+  snapped_chart_cm: number;
+  chart_status: "within_chart" | "below_chart" | "above_chart";
+  within_chart_bounds: boolean;
+  height_range_ft_in: string;
+  height_min_ft: number;
+  height_min_in: number;
+  height_max_ft: number;
+  height_max_in: number;
+  height_min_total_in: number;
+  height_max_total_in: number;
+  height_midpoint_in: number;
+  height_range_cm: string;
+  height_min_cm: number;
+  height_max_cm: number;
+  height_midpoint_cm: number;
+  continuous_height_in: number;
+  continuous_height_cm: number;
+  summary_en: string;
+  summary_bn: string;
+  summary_hi: string;
+}
+
+export interface HeightChartRow {
+  hand_length_cm: number;
+  height_range_ft_in: string;
+  height_range_cm: string;
+}
+
+export interface HeightPredictionResult {
+  available: boolean;
+  measurement_source: "manual_calibrated" | "cv_estimated_3d" | "unavailable";
+  hand_length_cm: number | null;
+  snapped_chart_cm: number | null;
+  cv_estimated_hand_length_cm: number | null;
+  manual_hand_length_cm: number | null;
+  selected_gender: "female" | "male" | null;
+  primary_prediction: GenderHeightPrediction | null;
+  predictions_by_gender: Partial<Record<"female" | "male", GenderHeightPrediction>>;
+  chart_reference?: {
+    female: HeightChartRow[];
+    male: HeightChartRow[];
+  };
+  calibration_note_en: string;
+  calibration_note_bn: string;
+  calibration_note_hi: string;
 }
 
