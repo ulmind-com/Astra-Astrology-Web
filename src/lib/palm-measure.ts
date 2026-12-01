@@ -86,14 +86,18 @@ export type PalmStatus = {
 export function computeWorldHandLengthCm(worldLandmarks: Pt[] | null | undefined): number | null {
   if (!worldLandmarks || worldLandmarks.length < 13) return null;
   const dist3 = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y, a.z - b.z);
-  const meters =
+  const directMeters = dist3(worldLandmarks[0], worldLandmarks[12]);
+  const chainMeters =
     dist3(worldLandmarks[0], worldLandmarks[9]) +
     dist3(worldLandmarks[9], worldLandmarks[10]) +
     dist3(worldLandmarks[10], worldLandmarks[11]) +
     dist3(worldLandmarks[11], worldLandmarks[12]);
-  if (!Number.isFinite(meters) || meters <= 0) return null;
-  const cm = meters * 100;
-  if (cm < 12 || cm > 26) return null;
+  if (!Number.isFinite(chainMeters) || chainMeters <= 0) return null;
+  const flatness = directMeters / chainMeters;
+  const effectiveMeters =
+    flatness >= 0.94 ? directMeters : 0.65 * directMeters + 0.35 * chainMeters;
+  const cm = effectiveMeters * 100;
+  if (!Number.isFinite(cm) || cm < 12 || cm > 26) return null;
   return Math.round(cm * 100) / 100;
 }
 

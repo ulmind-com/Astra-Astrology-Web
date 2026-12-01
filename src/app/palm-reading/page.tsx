@@ -283,6 +283,9 @@ export default function PalmReadingPage() {
   const [birthPlace, setBirthPlace] = React.useState("Kolkata, India");
   const [biometricGender, setBiometricGender] = React.useState<"female" | "male" | "">("");
   const [manualHandLengthCm, setManualHandLengthCm] = React.useState("");
+  const [referenceObjectMode, setReferenceObjectMode] = React.useState<
+    "auto" | "iso_card" | "coin_inr_10" | "coin_inr_5" | "none"
+  >("auto");
   const [profileError, setProfileError] = React.useState<{
     missingName: boolean;
     missingGender: boolean;
@@ -380,10 +383,11 @@ export default function PalmReadingPage() {
             burst_sample_count: sampleCount,
           }
         : {}),
+      reference_object: referenceObjectMode,
       name: resolvedName,
       language,
     };
-  }, [subjectName, user, syncKundli, birthDate, birthTime, biometricGender, manualHandLengthCm, language]);
+  }, [subjectName, user, syncKundli, birthDate, birthTime, biometricGender, manualHandLengthCm, referenceObjectMode, language]);
 
   const fileInput = React.useRef<HTMLInputElement>(null);
   const resultsRef = React.useRef<HTMLDivElement>(null);
@@ -1252,6 +1256,70 @@ export default function PalmReadingPage() {
                         aria-label="Optional hand length in centimeters"
                       />
                       <span className="text-[10px] font-bold text-muted-foreground ml-1">cm</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Reference-Object Scale Calibration Mode (±0.2 cm Photo Precision) */}
+                <div className="mt-3.5 rounded-2xl border border-amber-200/70 bg-white/80 p-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-800">
+                        {language === "bn"
+                          ? "±০.২ সেমি রেফারেন্স-অবজেক্ট ক্যালিব্রেশন (ঐচ্ছিক)"
+                          : language === "hi"
+                            ? "±0.2 सेमी संदर्भ-वस्तु कैलिब्रेशन (वैकल्पिक)"
+                            : "±0.2 cm Reference-Object Calibration (Optional)"}
+                      </span>
+                      <p className="text-[11px] text-muted-foreground">
+                        {language === "bn"
+                          ? "ছবি তোলার সময় হাতের পাশে সমতলে ATM/ID কার্ড বা ₹১০/₹৫ কয়েন রাখলে স্কেল ছাড়াই ১০০% নির্ভুল মাপ পাওয়া যাবে।"
+                          : language === "hi"
+                            ? "फोटो लेते समय हथेली के बगल में समतल सतह पर ATM/ID कार्ड या ₹10/₹5 का सिक्का रखने पर 100% सटीक माप मिलता है।"
+                            : "Place any ATM/ID card or ₹10/₹5 coin flat beside your palm on the same surface for exact pixel-to-cm lock."}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5 shrink-0">
+                      {(
+                        [
+                          {
+                            id: "auto" as const,
+                            label:
+                              language === "bn" ? "অটো কার্ড" : language === "hi" ? "ऑटो कार्ड" : "Auto Card",
+                          },
+                          {
+                            id: "iso_card" as const,
+                            label:
+                              language === "bn" ? "ATM/ID কার্ড" : language === "hi" ? "ATM कार्ड" : "ATM Card",
+                          },
+                          {
+                            id: "coin_inr_10" as const,
+                            label: language === "bn" ? "₹১০ কয়েন" : "₹10 Coin",
+                          },
+                          {
+                            id: "coin_inr_5" as const,
+                            label: language === "bn" ? "₹৫ কয়েন" : "₹5 Coin",
+                          },
+                          {
+                            id: "none" as const,
+                            label: language === "bn" ? "বন্ধ" : language === "hi" ? "बंद" : "Off",
+                          },
+                        ] as const
+                      ).map((opt) => (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setReferenceObjectMode(opt.id)}
+                          className={cn(
+                            "rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer",
+                            referenceObjectMode === opt.id
+                              ? "border-emerald-500 bg-emerald-600 text-white shadow-2xs"
+                              : "border-amber-200 bg-amber-50/50 text-amber-950 hover:bg-amber-100/60",
+                          )}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
                     </div>
                   </div>
                 </div>

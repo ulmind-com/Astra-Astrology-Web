@@ -372,9 +372,24 @@ export type HeightMeasurementSource =
   | "manual_calibrated"
   | "screen_dpi_calibrated"
   | "pin_calibrated"
+  | "reference_card_calibrated"
+  | "reference_coin_calibrated"
   | "cv_burst_3d"
   | "cv_estimated_3d"
   | "unavailable";
+
+export interface ReferenceObjectResult {
+  detected: boolean;
+  type: string;
+  px_per_cm?: number | null;
+  calibrated_hand_length_cm?: number | null;
+  confidence?: number;
+  bbox_norm?: [number, number, number, number] | null;
+  quad_norm?: number[][] | null;
+  center_norm?: [number, number] | null;
+  radius_norm?: number | null;
+  reason?: string;
+}
 
 export type HandSizeBand = "petite" | "balanced_medium" | "tall_broad";
 
@@ -423,6 +438,7 @@ export interface HeightPredictionResult {
   wrist_pin_norm?: [number, number] | null;
   knuckle_pin_norm?: [number, number] | null;
   middle_tip_pin_norm?: [number, number] | null;
+  reference_object?: ReferenceObjectResult;
   selected_gender: "female" | "male" | null;
   primary_prediction: GenderHeightPrediction | null;
   predictions_by_gender: Partial<Record<"female" | "male", GenderHeightPrediction>>;

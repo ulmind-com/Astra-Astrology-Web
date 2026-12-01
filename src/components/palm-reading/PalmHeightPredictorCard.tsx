@@ -143,7 +143,9 @@ export function PalmHeightPredictorCard({
   );
   const [isCalibrating, setIsCalibrating] = React.useState(false);
   const [showChart, setShowChart] = React.useState(false);
-  const [showPinVisual, setShowPinVisual] = React.useState(false);
+  const [showPinVisual, setShowPinVisual] = React.useState(
+    Boolean(prediction?.reference_object?.detected),
+  );
   const [showReverseCheck, setShowReverseCheck] = React.useState(false);
   const [dpiModalOpen, setDpiModalOpen] = React.useState(false);
   const [localSourceOverride, setLocalSourceOverride] =
@@ -160,7 +162,14 @@ export function PalmHeightPredictorCard({
     if (prediction?.selected_gender) {
       setSelectedGender(prediction.selected_gender);
     }
-  }, [prediction?.hand_length_cm, prediction?.selected_gender]);
+    if (prediction?.reference_object?.detected) {
+      setShowPinVisual(true);
+    }
+  }, [
+    prediction?.hand_length_cm,
+    prediction?.selected_gender,
+    prediction?.reference_object?.detected,
+  ]);
 
   // Trigger authoritative backend recalibration cleanly when user changes cm or gender
   const syncWithBackend = React.useCallback(
@@ -299,7 +308,17 @@ export function PalmHeightPredictorCard({
         : activePred.summary_en;
 
   const calNote =
-    effectiveSource === "screen_dpi_calibrated"
+    effectiveSource === "reference_card_calibrated" ||
+    effectiveSource === "reference_coin_calibrated"
+      ? language === "bn"
+        ? prediction?.calibration_note_bn ||
+          `ছবিতে থাকা রেফারেন্স স্কেল (${prediction?.reference_object?.px_per_cm ?? ""} px/cm) থেকে ±০.২ সেমি নির্ভুলতায় মাপা হয়েছে।`
+        : language === "hi"
+          ? prediction?.calibration_note_hi ||
+            `फोटो में संदर्भ स्केल (${prediction?.reference_object?.px_per_cm ?? ""} px/cm) द्वारा ±0.2 सेमी सटीकता से मापा गया।`
+          : prediction?.calibration_note_en ||
+            `Precision calibrated (~±0.2 cm) via in-frame reference scale (${prediction?.reference_object?.px_per_cm ?? ""} px/cm).`
+      : effectiveSource === "screen_dpi_calibrated"
       ? language === "bn"
         ? "ফোনের True-DPI স্ক্রিন রুলার দিয়ে সাব-মিলিমিটার নির্ভুলতায় মাপা হয়েছে (১০০% চার্ট সামঞ্জস্য)।"
         : language === "hi"
@@ -329,7 +348,9 @@ export function PalmHeightPredictorCard({
   const isCalibrated =
     effectiveSource === "manual_calibrated" ||
     effectiveSource === "screen_dpi_calibrated" ||
-    effectiveSource === "pin_calibrated";
+    effectiveSource === "pin_calibrated" ||
+    effectiveSource === "reference_card_calibrated" ||
+    effectiveSource === "reference_coin_calibrated";
 
   return (
     <div className="relative overflow-hidden rounded-3xl border border-amber-200/90 bg-gradient-to-br from-[#fffaf2] via-white to-amber-50/50 p-5 sm:p-6 shadow-sm">
@@ -356,29 +377,41 @@ export function PalmHeightPredictorCard({
               )}
             >
               <Sparkles className="size-2.5" />
-              {effectiveSource === "screen_dpi_calibrated"
+              {effectiveSource === "reference_card_calibrated"
                 ? language === "bn"
-                  ? "True-DPI স্ক্রিন মাপ"
+                  ? "কার্ড লক (±০.২ সেমি)"
                   : language === "hi"
-                    ? "True-DPI स्क्रीन माप"
-                    : "True-DPI Screen Exact"
-                : isCalibrated
+                    ? "कार्ड लॉक (±0.2 सेमी)"
+                    : "Card Locked (±0.2 cm)"
+                : effectiveSource === "reference_coin_calibrated"
                   ? language === "bn"
-                    ? "১০০% ক্যালিব্রেটেড মাপ"
+                    ? "কয়েন লক (±০.২ সেমি)"
                     : language === "hi"
-                      ? "100% कैलिब्रेटेड"
-                      : "Calibrated Exact"
-                  : effectiveSource === "cv_burst_3d"
+                      ? "सिक्का लॉक (±0.2 सेमी)"
+                      : "Coin Locked (±0.2 cm)"
+                  : effectiveSource === "screen_dpi_calibrated"
                     ? language === "bn"
-                      ? `৩ডি বার্স্ট লক (${prediction?.burst_sample_count ?? 8}f)`
+                      ? "True-DPI স্ক্রিন মাপ"
                       : language === "hi"
-                        ? `3D बर्स्ट लॉक (${prediction?.burst_sample_count ?? 8}f)`
-                        : `3D Burst Lock (${prediction?.burst_sample_count ?? 8}f)`
-                    : language === "bn"
-                      ? "৩ডি এআই অনুমান"
-                      : language === "hi"
-                        ? "3D AI अनुमानित"
-                        : "3D AI Estimated"}
+                        ? "True-DPI स्क्रीन माप"
+                        : "True-DPI Screen Exact"
+                    : isCalibrated
+                      ? language === "bn"
+                        ? "১০০% ক্যালিব্রেটেড মাপ"
+                        : language === "hi"
+                          ? "100% कैलिब्रेटेड"
+                          : "Calibrated Exact"
+                      : effectiveSource === "cv_burst_3d"
+                        ? language === "bn"
+                          ? `৩ডি বার্স্ট লক (${prediction?.burst_sample_count ?? 8}f)`
+                          : language === "hi"
+                            ? `3D बर्स्ट लॉक (${prediction?.burst_sample_count ?? 8}f)`
+                            : `3D Burst Lock (${prediction?.burst_sample_count ?? 8}f)`
+                        : language === "bn"
+                          ? "৩ডি এআই অনুমান"
+                          : language === "hi"
+                            ? "3D AI अनुमानित"
+                            : "3D AI Estimated"}
             </span>
             {prediction?.boundary_refinement_factor &&
               prediction.boundary_refinement_factor > 1.001 && (
@@ -642,61 +675,96 @@ export function PalmHeightPredictorCard({
         {showPinVisual && (
           <div className="grid grid-cols-1 gap-4 md:grid-cols-12 rounded-2xl border border-amber-200/70 bg-white p-4">
             {photoSrc ? (
-              <div className="md:col-span-5 relative overflow-hidden rounded-xl border border-amber-200 bg-[#1a1109]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photoSrc}
-                  alt="Annotated palm span"
-                  className="w-full h-56 object-contain"
-                />
-                {hasPins &&
-                  prediction?.wrist_pin_norm &&
-                  prediction?.middle_tip_pin_norm && (
-                    <svg
-                      viewBox="0 0 100 100"
-                      preserveAspectRatio="none"
-                      className="pointer-events-none absolute inset-0 size-full"
-                    >
-                      <line
-                        x1={prediction.wrist_pin_norm[0] * 100}
-                        y1={prediction.wrist_pin_norm[1] * 100}
-                        x2={prediction.middle_tip_pin_norm[0] * 100}
-                        y2={prediction.middle_tip_pin_norm[1] * 100}
-                        stroke="#34d399"
-                        strokeWidth="0.9"
-                        strokeDasharray="2 1.5"
-                      />
-                      <circle
-                        cx={prediction.wrist_pin_norm[0] * 100}
-                        cy={prediction.wrist_pin_norm[1] * 100}
-                        r="2.4"
-                        fill="#38bdf8"
-                        stroke="#ffffff"
-                        strokeWidth="0.8"
-                      />
-                      {prediction.knuckle_pin_norm && (
-                        <circle
-                          cx={prediction.knuckle_pin_norm[0] * 100}
-                          cy={prediction.knuckle_pin_norm[1] * 100}
-                          r="1.9"
-                          fill="#fbbf24"
-                          stroke="#ffffff"
-                          strokeWidth="0.7"
+              <div className="md:col-span-5 flex flex-col items-center justify-center rounded-xl border border-amber-200 bg-[#1a1109] p-2">
+                <div className="relative inline-block overflow-hidden rounded-lg">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={photoSrc}
+                    alt="Annotated palm span"
+                    className="block max-h-60 w-auto max-w-full"
+                  />
+                  <svg
+                    viewBox="0 0 100 100"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute inset-0 size-full"
+                  >
+                    {prediction?.reference_object?.detected &&
+                      prediction.reference_object.quad_norm &&
+                      prediction.reference_object.quad_norm.length === 4 && (
+                        <polygon
+                          points={prediction.reference_object.quad_norm
+                            .map((pt) => `${pt[0] * 100},${pt[1] * 100}`)
+                            .join(" ")}
+                          fill="rgba(16, 185, 129, 0.18)"
+                          stroke="#10b981"
+                          strokeWidth="1.2"
                         />
                       )}
-                      <circle
-                        cx={prediction.middle_tip_pin_norm[0] * 100}
-                        cy={prediction.middle_tip_pin_norm[1] * 100}
-                        r="2.4"
-                        fill="#34d399"
-                        stroke="#ffffff"
-                        strokeWidth="0.8"
-                      />
-                    </svg>
-                  )}
-                <div className="absolute bottom-2 inset-x-2 flex justify-between rounded-lg bg-black/70 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-xs">
+                    {prediction?.reference_object?.detected &&
+                      prediction.reference_object.center_norm &&
+                      prediction.reference_object.bbox_norm && (
+                        <ellipse
+                          cx={prediction.reference_object.center_norm[0] * 100}
+                          cy={prediction.reference_object.center_norm[1] * 100}
+                          rx={(prediction.reference_object.bbox_norm[2] * 100) / 2}
+                          ry={(prediction.reference_object.bbox_norm[3] * 100) / 2}
+                          fill="rgba(16, 185, 129, 0.18)"
+                          stroke="#10b981"
+                          strokeWidth="1.2"
+                        />
+                      )}
+                    {hasPins &&
+                      prediction?.wrist_pin_norm &&
+                      prediction?.middle_tip_pin_norm && (
+                        <>
+                          <line
+                            x1={prediction.wrist_pin_norm[0] * 100}
+                            y1={prediction.wrist_pin_norm[1] * 100}
+                            x2={prediction.middle_tip_pin_norm[0] * 100}
+                            y2={prediction.middle_tip_pin_norm[1] * 100}
+                            stroke="#34d399"
+                            strokeWidth="1.0"
+                            strokeDasharray="2 1.5"
+                          />
+                          <circle
+                            cx={prediction.wrist_pin_norm[0] * 100}
+                            cy={prediction.wrist_pin_norm[1] * 100}
+                            r="2.4"
+                            fill="#38bdf8"
+                            stroke="#ffffff"
+                            strokeWidth="0.8"
+                          />
+                          {prediction.knuckle_pin_norm && (
+                            <circle
+                              cx={prediction.knuckle_pin_norm[0] * 100}
+                              cy={prediction.knuckle_pin_norm[1] * 100}
+                              r="1.9"
+                              fill="#fbbf24"
+                              stroke="#ffffff"
+                              strokeWidth="0.7"
+                            />
+                          )}
+                          <circle
+                            cx={prediction.middle_tip_pin_norm[0] * 100}
+                            cy={prediction.middle_tip_pin_norm[1] * 100}
+                            r="2.4"
+                            fill="#34d399"
+                            stroke="#ffffff"
+                            strokeWidth="0.8"
+                          />
+                        </>
+                      )}
+                  </svg>
+                </div>
+                <div className="mt-2 flex w-full flex-wrap justify-between gap-1 rounded-lg bg-black/70 px-2.5 py-1 text-[10px] font-bold text-white">
                   <span className="text-sky-300">● Wrist Crease</span>
-                  <span className="text-emerald-300">● Middle Tip ({handCm.toFixed(1)} cm)</span>
+                  {prediction?.reference_object?.detected && (
+                    <span className="text-emerald-300">
+                      ■ {prediction.reference_object.type === "iso_card" ? "Card" : "Coin"} (
+                      {prediction.reference_object.px_per_cm} px/cm)
+                    </span>
+                  )}
+                  <span className="text-emerald-300">● Tip ({handCm.toFixed(1)} cm)</span>
                 </div>
               </div>
             ) : null}

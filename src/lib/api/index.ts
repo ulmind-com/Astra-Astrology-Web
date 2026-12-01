@@ -864,6 +864,9 @@ export const palmReadingApi = {
       if (birth_details.measurement_source) {
         form.append("measurement_source", String(birth_details.measurement_source));
       }
+      if (birth_details.reference_object) {
+        form.append("reference_object", String(birth_details.reference_object));
+      }
     }
     return apiFetch<PalmScanResponse>(endpoints.palmReading.scan, {
       method: "POST",
