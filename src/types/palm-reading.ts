@@ -67,6 +67,10 @@ export interface PalmScanResponse {
     confidence?: number;
     palm_aspect?: number;
     finger_palm_ratio?: number;
+    vedic_shape?: string;
+    vedic_shape_bn?: string;
+    vedic_shape_hi?: string;
+    vedic_shape_desc_en?: string;
   };
   measurements: Record<string, number>;
   measurement_details: Record<string, { key: string; value: number; description: string }>;
@@ -98,10 +102,14 @@ export interface PalmScanResponse {
   sacred_marks?: Array<{
     id: string;
     name: string;
+    name_bn?: string;
+    name_hi?: string;
     sanskrit_name: string;
     found: boolean;
     location_norm: number[];
     significance: string;
+    meaning_bn?: string;
+    meaning_hi?: string;
     rarity: string;
     auspicious: boolean;
   }>;
@@ -154,12 +162,16 @@ export interface PalmScanResponse {
 export interface DermatoglyphicLoop {
   id: string;
   name: string;
+  name_bn?: string;
+  name_hi?: string;
   sanskrit_name: string;
   category: string;
   found: boolean;
   confidence: number;
   location: string;
   meaning: string;
+  meaning_bn?: string;
+  meaning_hi?: string;
   source: string;
 }
 
@@ -206,6 +218,7 @@ export interface MedicalConstitution {
   };
   organ_sensitivities: Array<{
     organ: string;
+    organ_bn?: string;
     marker: string;
     status: string;
     advice: string;
@@ -250,10 +263,14 @@ export interface PalmReadingRecord {
   sacred_marks?: Array<{
     id: string;
     name: string;
+    name_bn?: string;
+    name_hi?: string;
     sanskrit_name: string;
     found: boolean;
     location_norm: number[];
     significance: string;
+    meaning_bn?: string;
+    meaning_hi?: string;
     rarity: string;
     auspicious: boolean;
   }>;
@@ -324,6 +341,13 @@ export interface FingersThumbAnalysis {
   spread_stance_en: string;
   spread_stance_bn: string;
   spread_stance_hi: string;
+  phalange_shape_en?: string;
+  phalange_shape_bn?: string;
+  phalange_shape_hi?: string;
+  cognitive_pace_en?: string;
+  cognitive_pace_bn?: string;
+  leukonychia_detected?: boolean;
+  tip_dryness_index?: number;
   lunula_score: number;
   nail_health_en: string;
   nail_health_bn: string;

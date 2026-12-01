@@ -246,6 +246,34 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
                   : analysis.spread_stance_en}
               </span>
             </div>
+
+            {analysis.phalange_shape_en && (
+              <div className="flex items-center justify-between gap-2 rounded-2xl bg-surface-muted p-3.5">
+                <span className="text-xs font-bold text-muted-foreground">
+                  {language === "bn" ? "আঙুলের তত্ত্ব ও আকৃতি:" : language === "hi" ? "पोर तत्व व आकार:" : "Phalange Shape:"}
+                </span>
+                <span className="text-xs font-extrabold text-foreground text-right">
+                  {language === "bn"
+                    ? analysis.phalange_shape_bn || analysis.phalange_shape_en
+                    : language === "hi"
+                    ? analysis.phalange_shape_hi || analysis.phalange_shape_en
+                    : analysis.phalange_shape_en}
+                </span>
+              </div>
+            )}
+
+            {analysis.cognitive_pace_en && (
+              <div className="flex items-center justify-between gap-2 rounded-2xl bg-surface-muted p-3.5">
+                <span className="text-xs font-bold text-muted-foreground">
+                  {language === "bn" ? "চিন্তা ও কাজের গতি:" : language === "hi" ? "विचार एवं कार्य गति:" : "Response Pace:"}
+                </span>
+                <span className="text-xs font-extrabold text-foreground text-right">
+                  {language === "bn"
+                    ? analysis.cognitive_pace_bn || analysis.cognitive_pace_en
+                    : analysis.cognitive_pace_en}
+                </span>
+              </div>
+            )}
           </div>
 
           <p className="text-[11px] text-muted-foreground leading-relaxed">

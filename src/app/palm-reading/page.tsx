@@ -2252,6 +2252,18 @@ export default function PalmReadingPage() {
                           <h3 className="text-xl font-black text-foreground sm:text-2xl">
                             {handTypeInfo.title}
                           </h3>
+                          {result.hand_type.vedic_shape && (
+                            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50/90 px-3 py-0.5 text-[11px] font-bold text-amber-900">
+                              <Sparkles className="size-3 text-amber-600" />
+                              <span>
+                                {language === "bn"
+                                  ? `বৈদিক আকৃতি: ${result.hand_type.vedic_shape_bn || result.hand_type.vedic_shape}`
+                                  : language === "hi"
+                                  ? `वैदिक आकार: ${result.hand_type.vedic_shape_hi || result.hand_type.vedic_shape}`
+                                  : `Vedic Shape: ${result.hand_type.vedic_shape}`}
+                              </span>
+                            </div>
+                          )}
                           <p className="text-xs font-medium text-brand-900">
                             {handTypeInfo.subtitle}
                           </p>
@@ -2906,12 +2918,24 @@ export default function PalmReadingPage() {
                             </span>
                           </div>
 
-                          <h4 className="mt-3 text-base font-extrabold text-foreground">{loop.name}</h4>
+                          <h4 className="mt-3 text-base font-extrabold text-foreground">
+                            {language === "bn"
+                              ? loop.name_bn || loop.name
+                              : language === "hi"
+                              ? loop.name_hi || loop.name
+                              : loop.name}
+                          </h4>
                           <p className="text-xs font-semibold text-cyan-600">{loop.sanskrit_name}</p>
                           <p className="mt-1 text-[11px] text-muted-foreground font-medium">
                             {language === "bn" ? "অবস্থান:" : language === "hi" ? "स्थान:" : "Location:"} {loop.location}
                           </p>
-                          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{loop.meaning}</p>
+                          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                            {language === "bn"
+                              ? loop.meaning_bn || loop.meaning
+                              : language === "hi"
+                              ? loop.meaning_hi || loop.meaning
+                              : loop.meaning}
+                          </p>
 
                           <p className="mt-3 text-[10px] font-semibold text-muted-foreground/70 flex items-center gap-1">
                             <FileText className="size-3" />
@@ -3030,14 +3054,32 @@ export default function PalmReadingPage() {
                               ? "संवेदनशील अंग व मेरिडियन"
                               : "Organ Meridian Sensitivities"}
                           </h4>
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            {result.medical_constitution.organ_sensitivities?.map((org, i) => (
-                              <div key={i} className="rounded-2xl border border-border bg-surface-muted/50 p-3.5">
-                                <span className="block text-xs font-extrabold text-foreground">{org.organ}</span>
-                                <span className="block text-[10px] text-brand-600 font-bold">{org.marker}</span>
-                                <span className="mt-1 block text-[11px] text-muted-foreground">{org.advice}</span>
-                              </div>
-                            ))}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            {result.medical_constitution.organ_sensitivities?.map((org, i) => {
+                              const needsCare =
+                                /caution|attention|sensitive|hypo|hyper|elevated/i.test(org.status || "");
+                              return (
+                                <div key={i} className="rounded-2xl border border-border bg-surface-muted/50 p-4">
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="block text-xs font-extrabold text-foreground">
+                                      {language === "bn" ? org.organ_bn || org.organ : org.organ}
+                                    </span>
+                                    <span
+                                      className={cn(
+                                        "rounded-full px-2.5 py-0.5 text-[10px] font-bold border",
+                                        needsCare
+                                          ? "bg-amber-50 text-amber-800 border-amber-200"
+                                          : "bg-emerald-50 text-emerald-700 border-emerald-200",
+                                      )}
+                                    >
+                                      {org.status}
+                                    </span>
+                                  </div>
+                                  <span className="mt-1 block text-[10px] text-brand-600 font-bold">{org.marker}</span>
+                                  <span className="mt-1.5 block text-[11px] leading-relaxed text-muted-foreground">{org.advice}</span>
+                                </div>
+                              );
+                            })}
                           </div>
                         </div>
 
@@ -3463,7 +3505,11 @@ export default function PalmReadingPage() {
                                   {mark.sanskrit_name}
                                 </span>
                                 <h4 className="text-lg font-black text-foreground">
-                                  {mark.name}
+                                  {language === "bn"
+                                    ? mark.name_bn || mark.name
+                                    : language === "hi"
+                                    ? mark.name_hi || mark.name
+                                    : mark.name}
                                 </h4>
                               </div>
 
@@ -3500,7 +3546,11 @@ export default function PalmReadingPage() {
                               </div>
 
                               <p className="text-xs leading-relaxed text-muted-foreground">
-                                {mark.significance}
+                                {language === "bn"
+                                  ? mark.meaning_bn || mark.significance
+                                  : language === "hi"
+                                  ? mark.meaning_hi || mark.significance
+                                  : mark.significance}
                               </p>
                             </div>
 
