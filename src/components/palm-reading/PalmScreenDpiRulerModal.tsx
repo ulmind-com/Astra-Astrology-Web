@@ -27,9 +27,27 @@ interface PalmScreenDpiRulerModalProps {
   onApplyMeasurement: (cm: number) => void;
 }
 
+const PHONE_SIZE_PRESETS = [
+  { id: "compact_phone", labelEn: `Compact (~6.1")`, labelBn: `কম্প্যাক্ট (~6.1")`, pxPerMm: 6.04 },
+  { id: "standard_phone", labelEn: `Standard (~6.5")`, labelBn: `স্ট্যান্ডার্ড (~6.5")`, pxPerMm: 5.85 },
+  { id: "retina_laptop", labelEn: "MacBook / Tablet", labelBn: "ট্যাব / ল্যাপটপ", pxPerMm: 4.47 },
+  { id: "desktop_monitor", labelEn: "Desktop Monitor", labelBn: "ডেস্কটপ মনিটর", pxPerMm: 3.78 },
+] as const;
+
 function clampPxPerMm(val: number): number {
   if (!Number.isFinite(val)) return 6.0;
   return Math.max(2.5, Math.min(18.0, Math.round(val * 100) / 100));
+}
+
+function estimateSmartDefaultPxPerMm(): number {
+  if (typeof window === "undefined") return 5.85;
+  const sw = Math.min(window.screen?.width || window.innerWidth, window.screen?.height || window.innerHeight);
+  const dpr = window.devicePixelRatio || 1;
+  if (sw <= 480) {
+    return dpr >= 2.8 ? 6.04 : 5.85;
+  }
+  if (sw <= 1024) return 4.47;
+  return dpr >= 1.8 ? 4.47 : 3.78;
 }
 
 export function PalmScreenDpiRulerModal({
@@ -52,6 +70,7 @@ export function PalmScreenDpiRulerModal({
   );
 
   const rulerAreaRef = React.useRef<HTMLDivElement>(null);
+  const draggingRef = React.useRef(false);
   const [rulerWidthPx, setRulerWidthPx] = React.useState<number>(320);
 
   React.useEffect(() => {
@@ -72,11 +91,10 @@ export function PalmScreenDpiRulerModal({
     } catch {
       // Ignore storage failures
     }
-    // Reasonable default estimate (~96-150 DPI depending on screen width)
-    const defaultEst = typeof window !== "undefined" && window.innerWidth < 640 ? 6.3 : 3.8;
-    setPxPerMm(defaultEst);
+    // Open directly in touch ruler using smart device heuristic + 1-tap presets!
+    setPxPerMm(estimateSmartDefaultPxPerMm());
     setHasSavedCalibration(false);
-    setStep("calibrate");
+    setStep("measure");
   }, [open, initialHandCm]);
 
   React.useEffect(() => {
@@ -132,16 +150,29 @@ export function PalmScreenDpiRulerModal({
     onClose();
   };
 
-  const handleRulerTap = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const xPx = Math.max(0, Math.min(rect.width, e.clientX - rect.left - 12));
+  const updateMeasurementFromClientX = (clientX: number, targetEl: HTMLDivElement) => {
+    const rect = targetEl.getBoundingClientRect();
+    const xPx = Math.max(0, Math.min(rect.width, clientX - rect.left - 12));
     const tappedCm = xPx / (pxPerMm * 10);
     if (rulerMode === "direct") {
-      const next = Math.max(12.0, Math.min(24.0, Math.round(tappedCm * 10) / 10));
-      setDirectCm(next);
+      setDirectCm(Math.max(12.0, Math.min(24.0, Math.round(tappedCm * 10) / 10)));
     } else {
-      const nextRem = Math.max(2.0, Math.min(14.0, Math.round(tappedCm * 10) / 10));
-      setRemainderCm(nextRem);
+      setRemainderCm(Math.max(2.0, Math.min(14.0, Math.round(tappedCm * 10) / 10)));
+    }
+  };
+
+  const handleRulerTap = (e: React.MouseEvent<HTMLDivElement>) => {
+    updateMeasurementFromClientX(e.clientX, e.currentTarget);
+  };
+
+  const handleApplyPreset = (presetPxPerMm: number) => {
+    const safe = clampPxPerMm(presetPxPerMm);
+    setPxPerMm(safe);
+    setHasSavedCalibration(true);
+    try {
+      window.localStorage.setItem(STORAGE_KEY, String(safe));
+    } catch {
+      // Non-fatal
     }
   };
 
@@ -316,6 +347,46 @@ export function PalmScreenDpiRulerModal({
           </div>
         ) : (
           <div className="mt-4 space-y-4">
+            {/* 1-Tap Device Size Presets (Zero Card Needed!) */}
+            <div className="rounded-2xl border border-amber-200/70 bg-white p-3 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[11px] font-black text-foreground">
+                  {language === "bn"
+                    ? "১-ট্যাপ ডিভাইস সাইজ প্রিসেট (কার্ড ছাড়াই):"
+                    : language === "hi"
+                      ? "1-टैप डिवाइस साइज़ प्रीसेट (बिना कार्ड):"
+                      : "1-Tap Screen Preset (Zero Card Needed):"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setStep("calibrate")}
+                  className="text-[11px] font-bold text-amber-700 hover:underline cursor-pointer"
+                >
+                  {language === "bn" ? "কার্ড দিয়ে সূক্ষ্ম মেলান →" : "Fine-tune with ATM Card →"}
+                </button>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {PHONE_SIZE_PRESETS.map((preset) => {
+                  const isActive = Math.abs(pxPerMm - preset.pxPerMm) < 0.08;
+                  return (
+                    <button
+                      key={preset.id}
+                      type="button"
+                      onClick={() => handleApplyPreset(preset.pxPerMm)}
+                      className={cn(
+                        "rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer",
+                        isActive
+                          ? "border-emerald-500 bg-emerald-600 text-white"
+                          : "border-amber-200 bg-amber-50/50 text-amber-950 hover:bg-amber-100/70",
+                      )}
+                    >
+                      {language === "bn" ? preset.labelBn : preset.labelEn}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Mode Switcher: Direct (Desktop/Tablet) vs 2-Step 10 cm (Phone) */}
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200/70 bg-amber-50/50 p-3">
               <div className="text-[11px] font-bold text-amber-950">
@@ -355,11 +426,27 @@ export function PalmScreenDpiRulerModal({
               </div>
             </div>
 
-            {/* Live True-DPI Physical Ruler Canvas */}
+            {/* Live True-DPI Physical Ruler Canvas (Supports 1-Finger Drag!) */}
             <div
               ref={rulerAreaRef}
               onClick={handleRulerTap}
-              className="relative overflow-x-auto rounded-2xl border border-amber-300 bg-[#1f1309] p-3 text-white select-none cursor-crosshair shadow-inner"
+              onPointerDown={(e) => {
+                draggingRef.current = true;
+                updateMeasurementFromClientX(e.clientX, e.currentTarget);
+              }}
+              onPointerMove={(e) => {
+                if (draggingRef.current) {
+                  updateMeasurementFromClientX(e.clientX, e.currentTarget);
+                }
+              }}
+              onPointerUp={() => {
+                draggingRef.current = false;
+              }}
+              onPointerLeave={() => {
+                draggingRef.current = false;
+              }}
+              style={{ touchAction: "none" }}
+              className="relative overflow-x-auto rounded-2xl border border-amber-300 bg-[#1f1309] p-3 text-white select-none cursor-ew-resize shadow-inner"
             >
               <div
                 style={{ width: `${Math.round(spanMaxCm * pxPerMm * 10 + 24)}px` }}

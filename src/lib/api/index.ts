@@ -902,6 +902,7 @@ export const palmReadingApi = {
       | "manual_calibrated"
       | "screen_dpi_calibrated"
       | "pin_calibrated"
+      | "personal_scale_locked"
       | null;
   }) => api.post<any>(endpoints.palmReading.heightPrediction, payload),
 

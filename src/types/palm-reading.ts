@@ -372,6 +372,7 @@ export type HeightMeasurementSource =
   | "manual_calibrated"
   | "screen_dpi_calibrated"
   | "pin_calibrated"
+  | "personal_scale_locked"
   | "reference_card_calibrated"
   | "reference_coin_calibrated"
   | "cv_burst_3d"

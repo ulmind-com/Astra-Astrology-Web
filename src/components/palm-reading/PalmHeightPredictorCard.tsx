@@ -9,17 +9,25 @@ import {
   Compass,
   Crosshair,
   Info,
+  Lock,
   Minus,
   Plus,
   Ruler,
   Smartphone,
   Sparkles,
+  Unlock,
   User,
 } from "lucide-react";
 
 import { PalmScreenDpiRulerModal } from "@/components/palm-reading/PalmScreenDpiRulerModal";
 import { palmReadingApi } from "@/lib/api";
 import type { PalmLanguage } from "@/lib/palm-reading-translations";
+import {
+  clearPersonalHandScale,
+  loadPersonalHandScale,
+  savePersonalHandScale,
+  type PersonalHandScaleRecord,
+} from "@/lib/personal-hand-scale";
 import { cn } from "@/lib/utils";
 import type {
   GenderHeightPrediction,
@@ -152,6 +160,11 @@ export function PalmHeightPredictorCard({
     React.useState<HeightMeasurementSource | null>(null);
   const [revFt, setRevFt] = React.useState<number>(5);
   const [revIn, setRevIn] = React.useState<number>(6);
+  const [savedScale, setSavedScale] = React.useState<PersonalHandScaleRecord | null>(null);
+
+  React.useEffect(() => {
+    setSavedScale(loadPersonalHandScale());
+  }, []);
 
   // Sync if a fresh scan comes in
   React.useEffect(() => {
@@ -182,6 +195,7 @@ export function PalmHeightPredictorCard({
       const apiSource =
         sourceOverride === "screen_dpi_calibrated" ||
         sourceOverride === "pin_calibrated" ||
+        sourceOverride === "personal_scale_locked" ||
         sourceOverride === "manual_calibrated"
           ? sourceOverride
           : "manual_calibrated";
@@ -324,6 +338,12 @@ export function PalmHeightPredictorCard({
         : language === "hi"
           ? "True-DPI स्क्रीन रूलर द्वारा सब-मिलीमीटर सटीकता से मापा गया (100% चार्ट सटीकता)।"
           : "Measured with True-DPI Screen-to-Card Calibration for sub-millimeter chart accuracy."
+      : effectiveSource === "personal_scale_locked"
+        ? language === "bn"
+          ? "আপনার সেভ করা পার্সোনাল ফোন স্কেল অনুযায়ী স্বয়ংক্রিয়ভাবে ১০০% নিখুঁত করা হয়েছে।"
+          : language === "hi"
+            ? "आपके सहेजे गए पर्सनल फोन स्केल के अनुसार स्वचालित रूप से 100% सटीक किया गया।"
+            : "Automatically scaled using your saved Personal Phone Calibration (100% chart fidelity)."
       : effectiveSource === "manual_calibrated" || effectiveSource === "pin_calibrated"
         ? language === "bn"
           ? "আপনার প্রদত্ত সঠিক হাতের মাপ অনুযায়ী ক্যালিব্রেটেড (চার্টের সাথে ১০০% সামঞ্জস্যপূর্ণ)।"
@@ -349,6 +369,7 @@ export function PalmHeightPredictorCard({
     effectiveSource === "manual_calibrated" ||
     effectiveSource === "screen_dpi_calibrated" ||
     effectiveSource === "pin_calibrated" ||
+    effectiveSource === "personal_scale_locked" ||
     effectiveSource === "reference_card_calibrated" ||
     effectiveSource === "reference_coin_calibrated";
 
@@ -395,6 +416,12 @@ export function PalmHeightPredictorCard({
                       : language === "hi"
                         ? "True-DPI स्क्रीन माप"
                         : "True-DPI Screen Exact"
+                    : effectiveSource === "personal_scale_locked"
+                      ? language === "bn"
+                        ? "ফোন স্কেল লক"
+                        : language === "hi"
+                          ? "फोन स्केल लॉक"
+                          : "Phone Scale Locked"
                     : isCalibrated
                       ? language === "bn"
                         ? "১০০% ক্যালিব্রেটেড মাপ"
@@ -899,16 +926,61 @@ export function PalmHeightPredictorCard({
                   Δ {reverseDeltaCm >= 0 ? `+${reverseDeltaCm}` : reverseDeltaCm} cm
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={() => handleCmChange(reverseExpectedCm, true, "manual_calibrated")}
-                className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-[11px] font-bold text-amber-900 hover:bg-amber-50 transition-colors cursor-pointer"
-              >
-                {language === "bn"
-                  ? `${reverseExpectedCm.toFixed(1)} cm সেট করুন`
-                  : `Sync to ${reverseExpectedCm.toFixed(1)} cm`}
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleCmChange(reverseExpectedCm, true, "manual_calibrated")}
+                  className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-[11px] font-bold text-amber-900 hover:bg-amber-50 transition-colors cursor-pointer"
+                >
+                  {language === "bn"
+                    ? `${reverseExpectedCm.toFixed(1)} cm সেট করুন`
+                    : `Sync ${reverseExpectedCm.toFixed(1)} cm`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const baseRaw =
+                      prediction?.burst_hand_length_cm ??
+                      prediction?.cv_estimated_hand_length_cm ??
+                      handCm;
+                    const rec = savePersonalHandScale(baseRaw, reverseExpectedCm);
+                    if (rec) {
+                      setSavedScale(rec);
+                      handleCmChange(reverseExpectedCm, true, "personal_scale_locked");
+                    }
+                  }}
+                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-[11px] font-black text-white shadow-2xs hover:bg-emerald-700 transition-colors cursor-pointer"
+                >
+                  <Lock className="size-3" />
+                  {language === "bn"
+                    ? "ভবিষ্যতের জন্য ফোন স্কেল লক করুন"
+                    : language === "hi"
+                      ? "भविष्य के लिए फोन स्केल लॉक करें"
+                      : "Lock Phone Scale Forever"}
+                </button>
+              </div>
             </div>
+            {savedScale && (
+              <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-[11px] text-emerald-900">
+                <span>
+                  <Lock className="inline size-3 mr-1 text-emerald-700" />
+                  {language === "bn"
+                    ? `পার্সোনাল স্কেল অ্যাক্টিভ: ×${savedScale.scaleFactor.toFixed(3)} (${savedScale.calibratedCm.toFixed(1)} cm বেসলাইন)`
+                    : `Personal Scale Active: ×${savedScale.scaleFactor.toFixed(3)} (${savedScale.calibratedCm.toFixed(1)} cm baseline)`}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearPersonalHandScale();
+                    setSavedScale(null);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-rose-700 border border-rose-200 hover:bg-rose-50 cursor-pointer"
+                >
+                  <Unlock className="size-2.5" />
+                  {language === "bn" ? "রিসেট" : "Reset"}
+                </button>
+              </div>
+            )}
           </div>
         )}
 

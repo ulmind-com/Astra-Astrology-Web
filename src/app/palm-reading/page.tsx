@@ -20,7 +20,9 @@ import {
   ChevronRight,
   Clock,
   Compass,
+  CreditCard,
   Download,
+  Edit3,
   Eye,
   FileText,
   Flame,
@@ -32,6 +34,7 @@ import {
   Info,
   Layers,
   Loader2,
+  Lock,
   Move3d,
   Printer,
   RefreshCw,
@@ -42,6 +45,7 @@ import {
   Sparkles,
   Sun,
   TrendingUp,
+  Unlock,
   Upload,
   User,
   Waves,
@@ -72,6 +76,11 @@ import {
   PALM_TRANSLATIONS,
   type PalmLanguage,
 } from "@/lib/palm-reading-translations";
+import {
+  clearPersonalHandScale,
+  loadPersonalHandScale,
+  type PersonalHandScaleRecord,
+} from "@/lib/personal-hand-scale";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
@@ -295,6 +304,19 @@ export default function PalmReadingPage() {
   const seekerProfileRef = React.useRef<HTMLDivElement>(null);
   const burstSamplesRef = React.useRef<number[]>([]);
   const [burstCount, setBurstCount] = React.useState(0);
+  const [editingSeeker, setEditingSeeker] = React.useState(false);
+  const [autoCaptureEnabled, setAutoCaptureEnabled] = React.useState(true);
+  const [autoCountdown, setAutoCountdown] = React.useState<number | null>(null);
+  const [levelTilt, setLevelTilt] = React.useState<{
+    beta: number;
+    gamma: number;
+    flat: boolean;
+  } | null>(null);
+  const [personalScale, setPersonalScale] = React.useState<PersonalHandScaleRecord | null>(null);
+
+  React.useEffect(() => {
+    setPersonalScale(loadPersonalHandScale());
+  }, []);
 
   React.useEffect(() => {
     const ug = (user as any)?.gender;
@@ -463,6 +485,58 @@ export default function PalmReadingPage() {
 
   React.useEffect(() => stopCamera, [stopCamera]);
 
+  const applyPersonalScaleIfApplicable = React.useCallback(
+    async (response: PalmScanResponse): Promise<PalmScanResponse> => {
+      const activeScale = loadPersonalHandScale();
+      setPersonalScale(activeScale);
+      const hp = response?.height_prediction;
+      if (
+        !activeScale ||
+        response?.status !== "ok" ||
+        !hp?.available ||
+        !hp.hand_length_cm ||
+        (hp.measurement_source !== "cv_estimated_3d" &&
+          hp.measurement_source !== "cv_burst_3d")
+      ) {
+        return response;
+      }
+      const scaledCm = Math.max(
+        12.0,
+        Math.min(26.0, Math.round(hp.hand_length_cm * activeScale.scaleFactor * 100) / 100),
+      );
+      try {
+        const res = await palmReadingApi.predictHeight({
+          hand_length_cm: scaledCm,
+          gender: (biometricGender || hp.selected_gender || null) as
+            | "male"
+            | "female"
+            | null,
+          measurement_source: "personal_scale_locked",
+        });
+        if (res) {
+          return {
+            ...response,
+            height_prediction: {
+              ...res,
+              cv_estimated_hand_length_cm: hp.cv_estimated_hand_length_cm,
+              burst_hand_length_cm: hp.burst_hand_length_cm,
+              burst_sample_count: hp.burst_sample_count,
+              boundary_refinement_factor: hp.boundary_refinement_factor,
+              wrist_pin_norm: hp.wrist_pin_norm,
+              knuckle_pin_norm: hp.knuckle_pin_norm,
+              middle_tip_pin_norm: hp.middle_tip_pin_norm,
+              reference_object: hp.reference_object,
+            },
+          };
+        }
+      } catch {
+        // Fallback to raw AI scan gracefully
+      }
+      return response;
+    },
+    [biometricGender],
+  );
+
   const scanBlob = React.useCallback(async (blob: Blob, previewUrl: string) => {
     const access = checkAccess("palm_reading");
     if (!access.allowed) {
@@ -489,7 +563,8 @@ export default function PalmReadingPage() {
     setScanning(true);
     try {
       const birthPayload = buildScanMetadataPayload();
-      const response = await palmReadingApi.scan(blob, birthPayload);
+      const rawResponse = await palmReadingApi.scan(blob, birthPayload);
+      const response = await applyPersonalScaleIfApplicable(rawResponse);
       setResult(response);
       if (response.status === "ok") {
         if (access.requiredCoins > 0) {
@@ -532,7 +607,7 @@ export default function PalmReadingPage() {
       setScanning(false);
       capturingRef.current = false;
     }
-  }, [buildScanMetadataPayload, checkAccess, language, refreshWallet, t.rejectedTitle]);
+  }, [applyPersonalScaleIfApplicable, buildScanMetadataPayload, checkAccess, language, refreshWallet, t.rejectedTitle]);
 
   const startCamera = React.useCallback(async () => {
     if (!validateSeekerDetails()) return;
@@ -540,6 +615,18 @@ export default function PalmReadingPage() {
     setResult(null);
     burstSamplesRef.current = [];
     setBurstCount(0);
+    setAutoCountdown(null);
+    // Request iOS Safari DeviceOrientation permission safely inside user gesture
+    try {
+      const devEvt = window.DeviceOrientationEvent as unknown as {
+        requestPermission?: () => Promise<string>;
+      };
+      if (typeof devEvt?.requestPermission === "function") {
+        await devEvt.requestPermission().catch(() => {});
+      }
+    } catch {
+      // Ignore unsupported browsers
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
@@ -666,7 +753,8 @@ export default function PalmReadingPage() {
     setScanning(true);
 
     try {
-      const response = await palmReadingApi.scan(file, buildScanMetadataPayload());
+      const rawResponse = await palmReadingApi.scan(file, buildScanMetadataPayload());
+      const response = await applyPersonalScaleIfApplicable(rawResponse);
       setResult(response);
       if (response.status === "ok") {
         if (access.requiredCoins > 0) {
@@ -921,6 +1009,54 @@ export default function PalmReadingPage() {
     }
   }, [scanBlob, scanning, stopCamera]);
 
+  // DeviceOrientation 90-degree flat level listener when live camera is active
+  React.useEffect(() => {
+    if (!cameraOn || typeof window === "undefined") {
+      setLevelTilt(null);
+      return;
+    }
+    const handleOrientation = (e: DeviceOrientationEvent) => {
+      if (typeof e.beta !== "number" || typeof e.gamma !== "number") return;
+      if (e.beta === 0 && e.gamma === 0) return;
+      const flat = Math.abs(e.beta) <= 15 && Math.abs(e.gamma) <= 15;
+      setLevelTilt({
+        beta: Math.round(e.beta),
+        gamma: Math.round(e.gamma),
+        flat,
+      });
+    };
+    window.addEventListener("deviceorientation", handleOrientation);
+    return () => window.removeEventListener("deviceorientation", handleOrientation);
+  }, [cameraOn]);
+
+  // Hands-free 3..2..1.. auto-capture countdown once palm is aligned & burst buffered
+  React.useEffect(() => {
+    if (!cameraOn || !autoCaptureEnabled || scanning || capturingRef.current) {
+      setAutoCountdown(null);
+      return;
+    }
+    const isSteady = Boolean(status?.aligned) && burstCount >= 4;
+    if (!isSteady) {
+      setAutoCountdown(null);
+      return;
+    }
+
+    let step = 3;
+    setAutoCountdown(3);
+    const interval = window.setInterval(() => {
+      step -= 1;
+      if (step >= 1) {
+        setAutoCountdown(step);
+      } else {
+        window.clearInterval(interval);
+        setAutoCountdown(null);
+        void handleManualCapture();
+      }
+    }, 360);
+
+    return () => window.clearInterval(interval);
+  }, [cameraOn, autoCaptureEnabled, scanning, status?.aligned, burstCount >= 4, handleManualCapture]);
+
   // Group sections by life area
   const byArea = React.useMemo(() => {
     if (!result?.sections || !Array.isArray(result.sections)) return [];
@@ -1097,15 +1233,74 @@ export default function PalmReadingPage() {
               ) : null}
 
               {/* Pre-Scan Seeker Profile: Required Name & Gender + Optional Hand Length (cm) */}
+              {/* Zero-Form Smart Seeker Pill / Expanded Details */}
               <div
                 ref={seekerProfileRef}
                 className={cn(
-                  "mb-4 rounded-2xl border bg-gradient-to-r from-amber-50/80 via-white to-orange-50/50 p-4 sm:p-5 shadow-xs transition-all",
+                  "mb-4 rounded-2xl border bg-gradient-to-r from-amber-50/80 via-white to-orange-50/50 shadow-xs transition-all",
+                  subjectName.trim() && biometricGender && !profileError && !editingSeeker
+                    ? "px-4 py-3"
+                    : "p-4 sm:p-5",
                   profileError
                     ? "border-rose-400 ring-2 ring-rose-300/70"
                     : "border-amber-200/90",
                 )}
               >
+                {subjectName.trim() && biometricGender && !profileError && !editingSeeker ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 font-bold text-emerald-800">
+                        <CheckCircle2 className="size-3.5 text-emerald-600" />
+                        {subjectName.trim()} •{" "}
+                        {biometricGender === "female"
+                          ? language === "bn"
+                            ? "নারী"
+                            : language === "hi"
+                              ? "महिला"
+                              : "Female"
+                          : language === "bn"
+                            ? "পুরুষ"
+                            : language === "hi"
+                              ? "पुरुष"
+                              : "Male"}
+                        {manualHandLengthCm ? ` • ${manualHandLengthCm} cm` : ""}
+                      </span>
+                      {personalScale && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100/80 border border-amber-300/70 px-2.5 py-1 text-[11px] font-bold text-amber-900">
+                          <Lock className="size-3 text-amber-700" />
+                          {language === "bn"
+                            ? `ফোন স্কেল লক (×${personalScale.scaleFactor.toFixed(2)})`
+                            : `Phone Scale (×${personalScale.scaleFactor.toFixed(2)})`}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              clearPersonalHandScale();
+                              setPersonalScale(null);
+                            }}
+                            title="Reset personal phone scale"
+                            className="ml-1 rounded px-1 text-[10px] text-rose-700 hover:bg-white/70 cursor-pointer"
+                          >
+                            <Unlock className="inline size-2.5" />
+                          </button>
+                        </span>
+                      )}
+                      <span className="hidden sm:inline text-[11px] text-muted-foreground">
+                        {language === "bn"
+                          ? "ক্যামেরায় ATM কার্ড বা ₹১০ কয়েন দেখলে অটো ±০.২ সেমি লক হবে"
+                          : "Auto Card / ₹10 Coin lock active silently in camera"}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setEditingSeeker(true)}
+                      className="inline-flex items-center gap-1 rounded-xl border border-amber-200 bg-white px-2.5 py-1 text-[11px] font-bold text-amber-900 hover:bg-amber-50 transition-colors cursor-pointer"
+                    >
+                      <Edit3 className="size-3" />
+                      {language === "bn" ? "পরিবর্তন" : language === "hi" ? "बदलें" : "Edit"}
+                    </button>
+                  </div>
+                ) : (
+                  <>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                   <div className="flex items-center gap-2.5">
                     <div className="flex size-8 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 shrink-0">
@@ -1114,40 +1309,29 @@ export default function PalmReadingPage() {
                     <div>
                       <h4 className="text-xs sm:text-sm font-black text-foreground">
                         {language === "bn"
-                          ? "জাতকের তথ্য ও বায়োমেট্রিক ক্যালিব্রেশন"
+                          ? "জাতকের তথ্য (দ্রুত স্ক্যান)"
                           : language === "hi"
-                            ? "जातक विवरण व बायोमेट्रिक कैलिब्रेशन"
-                            : "Seeker Details & Biometric Calibration"}
+                            ? "जातक विवरण (त्वरित स्कैन)"
+                            : "Seeker Details (Quick Scan)"}
                       </h4>
                       <p className="text-[11px] text-muted-foreground">
                         {language === "bn"
-                          ? "সঠিক নামের কম্পন, উচ্চতা ও হস্তরেখার ১০০% নিখুঁত ফলাফলের জন্য আপনার নাম ও লিঙ্গ দিন"
+                          ? "সঠিক উচ্চতা ও হস্তরেখার জন্য নাম ও লিঙ্গ দিন (একবার দিলেই অটো সেভ থাকে)"
                           : language === "hi"
-                            ? "सटीक नाम कंपन, कद (हाइट) व हस्तरेखा परिणाम के लिए कृपया अपना नाम और लिंग दर्ज करें"
-                            : "Enter your Name & Gender so our AI calibrates height, age timeline, and name vibration at 100% accuracy"}
+                            ? "सटीक कद व हस्तरेखा परिणाम के लिए नाम व लिंग दर्ज करें"
+                            : "Enter Name & Gender once for 100% accurate height & reading"}
                       </p>
                     </div>
                   </div>
-                  <span
-                    className={cn(
-                      "rounded-full px-2.5 py-0.5 text-[10px] font-bold border",
-                      subjectName.trim() && biometricGender
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                        : "bg-amber-100/80 text-amber-900 border-amber-300/70",
-                    )}
-                  >
-                    {subjectName.trim() && biometricGender
-                      ? language === "bn"
-                        ? "✓ প্রস্তুত"
-                        : language === "hi"
-                          ? "✓ तैयार"
-                          : "✓ Ready"
-                      : language === "bn"
-                        ? "নাম ও লিঙ্গ আবশ্যক"
-                        : language === "hi"
-                          ? "नाम व लिंग आवश्यक"
-                          : "Name & Gender Required"}
-                  </span>
+                  {subjectName.trim() && biometricGender && (
+                    <button
+                      type="button"
+                      onClick={() => setEditingSeeker(false)}
+                      className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[10px] font-bold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
+                    >
+                      {language === "bn" ? "✓ সম্পন্ন" : "✓ Done"}
+                    </button>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
@@ -1259,70 +1443,8 @@ export default function PalmReadingPage() {
                     </div>
                   </div>
                 </div>
-
-                {/* Reference-Object Scale Calibration Mode (±0.2 cm Photo Precision) */}
-                <div className="mt-3.5 rounded-2xl border border-amber-200/70 bg-white/80 p-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-amber-800">
-                        {language === "bn"
-                          ? "±০.২ সেমি রেফারেন্স-অবজেক্ট ক্যালিব্রেশন (ঐচ্ছিক)"
-                          : language === "hi"
-                            ? "±0.2 सेमी संदर्भ-वस्तु कैलिब्रेशन (वैकल्पिक)"
-                            : "±0.2 cm Reference-Object Calibration (Optional)"}
-                      </span>
-                      <p className="text-[11px] text-muted-foreground">
-                        {language === "bn"
-                          ? "ছবি তোলার সময় হাতের পাশে সমতলে ATM/ID কার্ড বা ₹১০/₹৫ কয়েন রাখলে স্কেল ছাড়াই ১০০% নির্ভুল মাপ পাওয়া যাবে।"
-                          : language === "hi"
-                            ? "फोटो लेते समय हथेली के बगल में समतल सतह पर ATM/ID कार्ड या ₹10/₹5 का सिक्का रखने पर 100% सटीक माप मिलता है।"
-                            : "Place any ATM/ID card or ₹10/₹5 coin flat beside your palm on the same surface for exact pixel-to-cm lock."}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5 shrink-0">
-                      {(
-                        [
-                          {
-                            id: "auto" as const,
-                            label:
-                              language === "bn" ? "অটো কার্ড" : language === "hi" ? "ऑटो कार्ड" : "Auto Card",
-                          },
-                          {
-                            id: "iso_card" as const,
-                            label:
-                              language === "bn" ? "ATM/ID কার্ড" : language === "hi" ? "ATM कार्ड" : "ATM Card",
-                          },
-                          {
-                            id: "coin_inr_10" as const,
-                            label: language === "bn" ? "₹১০ কয়েন" : "₹10 Coin",
-                          },
-                          {
-                            id: "coin_inr_5" as const,
-                            label: language === "bn" ? "₹৫ কয়েন" : "₹5 Coin",
-                          },
-                          {
-                            id: "none" as const,
-                            label: language === "bn" ? "বন্ধ" : language === "hi" ? "बंद" : "Off",
-                          },
-                        ] as const
-                      ).map((opt) => (
-                        <button
-                          key={opt.id}
-                          type="button"
-                          onClick={() => setReferenceObjectMode(opt.id)}
-                          className={cn(
-                            "rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-all cursor-pointer",
-                            referenceObjectMode === opt.id
-                              ? "border-emerald-500 bg-emerald-600 text-white shadow-2xs"
-                              : "border-amber-200 bg-amber-50/50 text-amber-950 hover:bg-amber-100/60",
-                          )}
-                        >
-                          {opt.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+                  </>
+                )}
               </div>
 
               {/* Optional Kundli Synchronization Card */}
@@ -1706,8 +1828,109 @@ export default function PalmReadingPage() {
                     {/* Biometric Laser Scanline */}
                     <div className="laser-scanline" />
 
-                    {/* Biometric Holographic Hand Silhouette Framing Guide */}
+                    {/* Biometric Holographic Hand Silhouette + AR Card/Coin Target Slot */}
                     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center p-3">
+                      {/* Top-of-Camera Interactive Control Pill Strip (Zero Pre-Scan Clutter) */}
+                      <div className="pointer-events-auto absolute top-2.5 inset-x-2.5 flex flex-wrap items-center justify-between gap-1.5 z-30">
+                        <div className="inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-1 text-[10px] font-bold text-white backdrop-blur-md border border-white/15">
+                          <CreditCard className="size-3 text-emerald-300" />
+                          {(
+                            [
+                              { id: "auto" as const, label: language === "bn" ? "অটো" : "Auto" },
+                              { id: "iso_card" as const, label: "Card" },
+                              { id: "coin_inr_10" as const, label: "₹10" },
+                              { id: "coin_inr_5" as const, label: "₹5" },
+                              { id: "none" as const, label: "Off" },
+                            ] as const
+                          ).map((opt) => (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => setReferenceObjectMode(opt.id)}
+                              className={cn(
+                                "rounded-full px-2 py-0.5 transition-colors cursor-pointer",
+                                referenceObjectMode === opt.id
+                                  ? "bg-emerald-500 text-white"
+                                  : "text-white/70 hover:text-white",
+                              )}
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          {levelTilt && (
+                            <span
+                              className={cn(
+                                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold backdrop-blur-md border",
+                                levelTilt.flat
+                                  ? "border-emerald-400/50 bg-emerald-950/75 text-emerald-200"
+                                  : "border-amber-400/50 bg-amber-950/75 text-amber-200",
+                              )}
+                            >
+                              <span
+                                className={cn(
+                                  "size-2 rounded-full",
+                                  levelTilt.flat ? "bg-emerald-400" : "bg-amber-400 animate-ping",
+                                )}
+                              />
+                              {levelTilt.flat
+                                ? language === "bn"
+                                  ? "৯০° লেভেল ✓"
+                                  : "90° Flat ✓"
+                                : language === "bn"
+                                  ? "ফোন সমান ধরুন"
+                                  : "Hold Flat"}
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => setAutoCaptureEnabled((v) => !v)}
+                            className={cn(
+                              "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-bold backdrop-blur-md cursor-pointer",
+                              autoCaptureEnabled
+                                ? "border-emerald-400/50 bg-emerald-950/80 text-emerald-200"
+                                : "border-white/25 bg-black/65 text-white/75",
+                            )}
+                          >
+                            {autoCaptureEnabled
+                              ? language === "bn"
+                                ? "অটো-ক্লিক: ON"
+                                : "Auto: ON"
+                              : language === "bn"
+                                ? "অটো-ক্লিক: OFF"
+                                : "Auto: OFF"}
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* AR Card / Coin Target Ghost Box (Bottom-Right outside palm silhouette) */}
+                      {referenceObjectMode !== "none" && (
+                        <div className="absolute right-3 bottom-24 z-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-400/65 bg-emerald-950/35 px-2.5 py-2 text-center backdrop-blur-2xs">
+                          <span className="text-[9px] font-black uppercase tracking-wider text-emerald-200">
+                            {referenceObjectMode.startsWith("coin")
+                              ? "₹10 / ₹5 Coin"
+                              : "ATM Card / ₹10"}
+                          </span>
+                          <span className="text-[8px] text-emerald-100/80">
+                            {language === "bn" ? "পাশে সমতলে রাখুন" : "Place beside palm"}
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Hands-Free Auto-Capture Countdown Overlay */}
+                      {autoCountdown !== null && (
+                        <div className="absolute top-14 z-30 flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-600/90 px-4 py-1.5 text-sm font-black text-white shadow-xl animate-bounce">
+                          <span>📸</span>
+                          <span>
+                            {language === "bn"
+                              ? `স্থির থাকুন... ${autoCountdown}`
+                              : `Hold steady... ${autoCountdown}`}
+                          </span>
+                        </div>
+                      )}
+
                       <div className="relative flex flex-col items-center justify-center">
                         <svg
                           viewBox="0 0 220 300"
