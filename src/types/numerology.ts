@@ -212,6 +212,7 @@ export interface NameCorrectionRequest {
   mulank?: number;
   bhagyank?: number;
   target_compound?: number;
+  language?: "en" | "bn" | "hi";
 }
 
 export interface NameCorrectionSuggestion {
