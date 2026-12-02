@@ -106,6 +106,41 @@ function GoldDiamondDivider({ className = "" }: { className?: string }) {
   );
 }
 
+const INDIC_SCRIPT_RE = /[\u0900-\u097F\u0980-\u09FF]/;
+
+function pickLocalized(
+  enVal: string | null | undefined,
+  bnVal: string | null | undefined,
+  hiVal: string | null | undefined,
+  legacyVal: string | null | undefined,
+  language: KundliLanguage,
+): string {
+  if (language === "bn") {
+    return bnVal || (!INDIC_SCRIPT_RE.test(legacyVal || "") ? legacyVal : "") || legacyVal || enVal || "";
+  }
+  if (language === "hi") {
+    return hiVal || enVal || (!INDIC_SCRIPT_RE.test(legacyVal || "") ? legacyVal : "") || legacyVal || "";
+  }
+  if (enVal) return enVal;
+  if (legacyVal && !INDIC_SCRIPT_RE.test(legacyVal)) return legacyVal;
+  return legacyVal || "";
+}
+
+function formatOrdinalEn(n: number): string {
+  const mod100 = n % 100;
+  if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+  switch (n % 10) {
+    case 1:
+      return `${n}st`;
+    case 2:
+      return `${n}nd`;
+    case 3:
+      return `${n}rd`;
+    default:
+      return `${n}th`;
+  }
+}
+
 // Zodiac SVGs / Glyphs
 const ZODIAC_SYMBOLS_MAP: Record<string, string> = {
   Aries: "♈",
@@ -260,7 +295,12 @@ function AstrologerSidebarCard({
                 (astrologer.skills || [])
                   .slice(0, 3)
                   .map((s) => SKILL_LABELS[s] ?? s)
-                  .join(", ") || "Vedic Astrology";
+                  .join(", ") ||
+                (language === "bn"
+                  ? "বৈদিক জ্যোতিষ"
+                  : language === "hi"
+                  ? "वैदिक ज्योतिष"
+                  : "Vedic Astrology");
               const isOnline = astrologer.availability?.is_online;
 
               return (
@@ -299,7 +339,8 @@ function AstrologerSidebarCard({
                         </span>
                         <span className="text-stone-300">·</span>
                         <span className="font-semibold text-stone-900">
-                          ₹{rateRupees}/min
+                          ₹{toLocalizedDigits(rateRupees, language)}/
+                          {language === "bn" ? "মিনিট" : language === "hi" ? "मिनट" : "min"}
                         </span>
                       </div>
                     </div>
@@ -1591,7 +1632,11 @@ export default function KundliPage() {
 
               {/* Rashi Graphic Symbol Box */}
               <div className="mx-auto size-24 rounded-2xl border-2 border-amber-300 bg-amber-50/80 flex items-center justify-center p-2 shadow-xs">
-                <span className="text-5xl select-none" role="img" aria-label="Scorpio">
+                <span
+                  className="text-5xl select-none"
+                  role="img"
+                  aria-label={translateRashiName(result.planetary_info.rasi, language)}
+                >
                   {ZODIAC_SYMBOLS_MAP[result.planetary_info.rasi] || "🦂"}
                 </span>
               </div>
@@ -1651,7 +1696,7 @@ export default function KundliPage() {
                       </span>
                     ) : (
                       <span className="rounded-full bg-emerald-500 text-white px-2 py-0.5 text-[10px] font-extrabold uppercase">
-                        Free
+                        {language === "bn" ? "বিনামূল্যে" : language === "hi" ? "निःशुल्क" : "Free"}
                       </span>
                     )}
                   </div>
@@ -1662,11 +1707,31 @@ export default function KundliPage() {
                     {t.downloadFullPdfDesc}
                   </p>
                   <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-semibold text-stone-700">
-                    <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ D1, D9, D10, Chandra</span>
-                    <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ 120-Yr Vimshottari & Yogini Dasha</span>
-                    <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ Ashtakavarga & Shadbala</span>
-                    <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ Lal Kitab & KP Chart</span>
-                    <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ Sade Sati, Manglik & Yogas</span>
+                    {language === "bn" ? (
+                      <>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ D1, D9, D10 ও চন্দ্র কুন্ডলী</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ ১২০-বর্ষীয় বিংশোত্তরী ও যোগিনী দশা</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ অষ্টকবর্গ ও ষড়বল</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ লাল কিতাব ও কেপি চক্র</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ সাড়ে সাতি, মাঙ্গলিক ও যোগ</span>
+                      </>
+                    ) : language === "hi" ? (
+                      <>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ D1, D9, D10 एवं चन्द्र कुण्डली</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ १२०-वर्षीय विंशोत्तरी एवं योगिनी दशा</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ अष्टकवर्ग एवं षड्बल</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ लाल किताब एवं केपी चक्र</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ साढ़ेसाती, मांगलिक एवं योग</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ D1, D9, D10, Chandra</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ 120-Yr Vimshottari & Yogini Dasha</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ Ashtakavarga & Shadbala</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ Lal Kitab & KP Chart</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ Sade Sati, Manglik & Yogas</span>
+                      </>
+                    )}
                   </div>
                 </div>
 
@@ -1720,11 +1785,13 @@ export default function KundliPage() {
                         {t.currentRunningDasha}
                       </div>
                       <h3 className="font-display text-lg sm:text-xl font-extrabold text-foreground">
-                        {language === "bn" && result.current_dasha.verdict_bn
-                          ? result.current_dasha.verdict_bn
-                          : language === "hi" && result.current_dasha.verdict_hi
-                          ? result.current_dasha.verdict_hi
-                          : result.current_dasha.verdict}
+                        {pickLocalized(
+                          result.current_dasha.verdict_en,
+                          result.current_dasha.verdict_bn,
+                          result.current_dasha.verdict_hi,
+                          result.current_dasha.verdict,
+                          language,
+                        )}
                       </h3>
                     </div>
                   </div>
@@ -1737,11 +1804,13 @@ export default function KundliPage() {
                 </div>
                 <div className="mt-4 p-4 rounded-2xl bg-white/80 border border-amber-200 text-xs sm:text-sm leading-relaxed text-foreground-muted">
                   <p className="font-medium text-foreground">
-                    {language === "bn" && result.current_dasha.guidance_bn
-                      ? result.current_dasha.guidance_bn
-                      : language === "hi" && result.current_dasha.guidance_hi
-                      ? result.current_dasha.guidance_hi
-                      : result.current_dasha.guidance}
+                    {pickLocalized(
+                      result.current_dasha.guidance_en,
+                      result.current_dasha.guidance_bn,
+                      result.current_dasha.guidance_hi,
+                      result.current_dasha.guidance,
+                      language,
+                    )}
                   </p>
                 </div>
               </div>
@@ -2329,6 +2398,19 @@ export default function KundliPage() {
                       ? (sel.house_name_hi || sel.house_name)
                       : sel.house_name;
 
+                  const houseTitleText =
+                    language === "en"
+                      ? `${formatOrdinalEn(sel.house_number)} House: ${selHouseName.replace(
+                          /\s*\(\d+(?:st|nd|rd|th)\s+House\)\s*$/i,
+                          "",
+                        )}`
+                      : `${toLocalizedDigits(sel.house_number, language)}${t.houseTitleSuffix} ${selHouseName}`;
+
+                  const lordPlacementText =
+                    language === "en"
+                      ? `${formatOrdinalEn(sel.lord_placement_house)} house placement`
+                      : `${toLocalizedDigits(sel.lord_placement_house, language)} ${t.placementSuffix}`;
+
                   return (
                     <div className="rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/40 via-white to-amber-50/20 p-5 sm:p-6 space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-200">
@@ -2337,10 +2419,7 @@ export default function KundliPage() {
                             {t.houseOverviewLabel}
                           </div>
                           <h4 className="font-display text-xl font-extrabold text-foreground flex items-center gap-2">
-                            <span>
-                              {toLocalizedDigits(sel.house_number, language)}
-                              {t.houseTitleSuffix} {selHouseName}
-                            </span>
+                            <span>{houseTitleText}</span>
                           </h4>
                         </div>
                         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -2348,8 +2427,7 @@ export default function KundliPage() {
                             {t.signLabel} {translateRashiName(sel.sign, language)}
                           </span>
                           <span className="px-3 py-1 rounded-xl bg-amber-100 border border-amber-300 font-bold text-amber-950">
-                            {t.lordLabel} {translatePlanetName(sel.sign_lord, language)} (
-                            {toLocalizedDigits(sel.lord_placement_house, language)} {t.placementSuffix})
+                            {t.lordLabel} {translatePlanetName(sel.sign_lord, language)} ({lordPlacementText})
                           </span>
                         </div>
                       </div>
@@ -2385,11 +2463,13 @@ export default function KundliPage() {
                             <span>{t.significanceLabel}</span>
                           </div>
                           <p className="text-xs text-foreground-muted leading-relaxed">
-                            {language === "bn"
-                              ? sel.overview_bn
-                              : language === "hi"
-                              ? (sel.overview_hi || sel.overview)
-                              : sel.overview}
+                            {pickLocalized(
+                              sel.overview_en,
+                              sel.overview_bn,
+                              sel.overview_hi,
+                              sel.overview,
+                              language,
+                            )}
                           </p>
                         </div>
 
@@ -2399,11 +2479,13 @@ export default function KundliPage() {
                             <span>{t.careerWealthLabel}</span>
                           </div>
                           <p className="text-xs text-foreground-muted leading-relaxed">
-                            {language === "bn"
-                              ? sel.career_wealth_effect_bn
-                              : language === "hi"
-                              ? (sel.career_wealth_effect_hi || sel.career_wealth_effect)
-                              : sel.career_wealth_effect}
+                            {pickLocalized(
+                              sel.career_wealth_effect_en,
+                              sel.career_wealth_effect_bn,
+                              sel.career_wealth_effect_hi,
+                              sel.career_wealth_effect,
+                              language,
+                            )}
                           </p>
                         </div>
 
@@ -2413,11 +2495,13 @@ export default function KundliPage() {
                             <span>{t.familyRelationshipsLabel}</span>
                           </div>
                           <p className="text-xs text-foreground-muted leading-relaxed">
-                            {language === "bn"
-                              ? sel.relationship_family_effect_bn
-                              : language === "hi"
-                              ? (sel.relationship_family_effect_hi || sel.relationship_family_effect)
-                              : sel.relationship_family_effect}
+                            {pickLocalized(
+                              sel.relationship_family_effect_en,
+                              sel.relationship_family_effect_bn,
+                              sel.relationship_family_effect_hi,
+                              sel.relationship_family_effect,
+                              language,
+                            )}
                           </p>
                         </div>
                       </div>
@@ -2663,7 +2747,26 @@ export default function KundliPage() {
                 {/* Right Column: Detailed Active Yogas */}
                 <div className="space-y-4">
                   {result.active_yogas_details.map((act, idx) => {
-                    const localizedAct = translateYogaDetails(act.name, act.description, act.effects, language);
+                    const actDesc = pickLocalized(
+                      act.description_en,
+                      act.description_bn,
+                      act.description_hi,
+                      act.description,
+                      language,
+                    );
+                    const actEffects = pickLocalized(
+                      act.effects_en,
+                      act.effects_bn,
+                      act.effects_hi,
+                      act.effects,
+                      language,
+                    );
+                    const localizedAct = translateYogaDetails(
+                      act.name,
+                      actDesc,
+                      actEffects,
+                      language,
+                    );
                     return (
                       <div
                         key={`act-yoga-${idx}`}
@@ -2757,9 +2860,36 @@ export default function KundliPage() {
                   {result.doshas_analysis.map((d, dIdx) => {
                     const doshaName = language === "bn" ? d.dosha_name_bn || d.dosha_name : language === "hi" ? d.dosha_name_hi || d.dosha_name : d.dosha_name;
                     const severity = language === "bn" ? d.severity_bn || d.severity : language === "hi" ? d.severity_hi || d.severity : d.severity;
-                    const specificType = language === "bn" ? d.specific_type_bn : language === "hi" ? d.specific_type_hi || d.specific_type : d.specific_type;
-                    const cancellationReason = language === "bn" ? d.cancellation_reason_bn : language === "hi" ? d.cancellation_reason_hi || d.cancellation_reason : d.cancellation_reason;
-                    const remedy = language === "bn" ? d.remedy_bn || d.remedy : language === "hi" ? d.remedy_hi || d.remedy : d.remedy;
+                    const specificType =
+                      d.specific_type || d.specific_type_bn || d.specific_type_hi || d.specific_type_en
+                        ? pickLocalized(
+                            d.specific_type_en,
+                            d.specific_type_bn,
+                            d.specific_type_hi,
+                            d.specific_type,
+                            language,
+                          )
+                        : null;
+                    const cancellationReason =
+                      d.cancellation_reason ||
+                      d.cancellation_reason_bn ||
+                      d.cancellation_reason_hi ||
+                      d.cancellation_reason_en
+                        ? pickLocalized(
+                            d.cancellation_reason_en,
+                            d.cancellation_reason_bn,
+                            d.cancellation_reason_hi,
+                            d.cancellation_reason,
+                            language,
+                          )
+                        : null;
+                    const remedy = pickLocalized(
+                      d.remedy_en,
+                      d.remedy_bn,
+                      d.remedy_hi,
+                      d.remedy,
+                      language,
+                    );
 
                     return (
                       <div
@@ -2894,7 +3024,13 @@ export default function KundliPage() {
                           </div>
 
                           <div className="p-2.5 rounded-xl bg-amber-100/70 border border-amber-200 text-center text-xs font-bold text-amber-950 font-serif">
-                            {card.data.beej_mantra}
+                            {pickLocalized(
+                              card.data.beej_mantra_en,
+                              card.data.beej_mantra_bn,
+                              card.data.beej_mantra_hi,
+                              card.data.beej_mantra,
+                              language,
+                            )}
                           </div>
                         </div>
 
@@ -2916,11 +3052,13 @@ export default function KundliPage() {
                       </h4>
                     </div>
                     <p className="text-xs text-foreground-muted leading-relaxed">
-                      {language === "bn"
-                        ? result.remedies.rudraksha_recommendation_bn
-                        : language === "hi"
-                        ? result.remedies.rudraksha_recommendation_hi || result.remedies.rudraksha_recommendation
-                        : result.remedies.rudraksha_recommendation}
+                      {pickLocalized(
+                        result.remedies.rudraksha_recommendation_en,
+                        result.remedies.rudraksha_recommendation_bn,
+                        result.remedies.rudraksha_recommendation_hi,
+                        result.remedies.rudraksha_recommendation,
+                        language,
+                      )}
                     </p>
                   </div>
 
@@ -2932,11 +3070,13 @@ export default function KundliPage() {
                       </h4>
                     </div>
                     <p className="text-xs text-foreground-muted leading-relaxed">
-                      {language === "bn"
-                        ? result.remedies.ishta_devata_bn
-                        : language === "hi"
-                        ? result.remedies.ishta_devata_hi || result.remedies.ishta_devata
-                        : result.remedies.ishta_devata}
+                      {pickLocalized(
+                        result.remedies.ishta_devata_en,
+                        result.remedies.ishta_devata_bn,
+                        result.remedies.ishta_devata_hi,
+                        result.remedies.ishta_devata,
+                        language,
+                      )}
                     </p>
                   </div>
 
@@ -2951,21 +3091,24 @@ export default function KundliPage() {
                       <div className="flex items-center justify-between border-b border-amber-100 pb-1">
                         <span className="text-foreground-muted">{t.favorableDirectionLabel}:</span>
                         <span className="font-bold text-foreground">
-                          {language === "bn"
-                            ? result.remedies.favorable_direction_bn
-                            : language === "hi"
-                            ? result.remedies.favorable_direction_hi || result.remedies.favorable_direction
-                            : result.remedies.favorable_direction}
+                          {pickLocalized(
+                            result.remedies.favorable_direction_en,
+                            result.remedies.favorable_direction_bn,
+                            result.remedies.favorable_direction_hi,
+                            result.remedies.favorable_direction,
+                            language,
+                          )}
                         </span>
                       </div>
                       <div className="flex items-center justify-between border-b border-amber-100 pb-1">
                         <span className="text-foreground-muted">{t.favorableColorsLabel}:</span>
                         <span className="font-bold text-foreground">
-                          {language === "bn"
-                            ? result.remedies.lucky_colors_bn.join(", ")
+                          {(language === "bn"
+                            ? result.remedies.lucky_colors_bn
                             : language === "hi"
-                            ? (result.remedies.lucky_colors_hi || result.remedies.lucky_colors).join(", ")
-                            : result.remedies.lucky_colors.join(", ")}
+                            ? result.remedies.lucky_colors_hi || result.remedies.lucky_colors_en || result.remedies.lucky_colors
+                            : result.remedies.lucky_colors_en || result.remedies.lucky_colors || []
+                          ).join(", ")}
                         </span>
                       </div>
                       <div className="flex items-center justify-between">
