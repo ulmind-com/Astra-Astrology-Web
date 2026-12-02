@@ -28,7 +28,7 @@ export type PageMeta = S["PageMeta"];
 // -------------------------------------------------------------------- auth
 export type AuthResult = S["AuthResult"];
 export type TokenPair = S["TokenPair"];
-export type UserPublic = S["UserPublic"];
+export type UserPublic = S["UserPublic"] & { language?: string };
 export type OtpSentResult = S["OtpSentResult"];
 export type EmailAvailability = S["EmailAvailability"];
 export type UserRole = S["UserRole"] | "purohit";

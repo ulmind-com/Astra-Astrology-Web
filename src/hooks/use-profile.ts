@@ -10,10 +10,27 @@ import type { ProfileUpdate, UserProfile } from "@/types";
 
 export const PROFILE_KEY = ["profile"] as const;
 
+function resolveInitialLanguage(user: unknown): "en" | "bn" | "hi" {
+  const userLang = (user as { language?: unknown } | null)?.language;
+  if (userLang === "en" || userLang === "bn" || userLang === "hi") return userLang;
+  if (typeof window !== "undefined") {
+    try {
+      const stored =
+        window.localStorage.getItem("divinlink_preferred_language") ||
+        window.localStorage.getItem("astra_preferred_language");
+      if (stored === "en" || stored === "bn" || stored === "hi") return stored;
+    } catch {
+      /* storage blocked */
+    }
+  }
+  return "en";
+}
+
 export function useProfile(options?: { enabled?: boolean }) {
   return useQuery({
     queryKey: PROFILE_KEY,
     queryFn: userApi.profile,
+    initialDataUpdatedAt: 0,
     initialData: () => {
       const u = session.user;
       if (!u) return undefined;
@@ -26,7 +43,7 @@ export function useProfile(options?: { enabled?: boolean }) {
         full_name: u.full_name,
         gender: (u as any).gender ?? "undisclosed",
         marital_status: (u as any).marital_status ?? "undisclosed",
-        language: (u as any).language ?? "bn",
+        language: resolveInitialLanguage(u),
         role: u.role,
         status: u.status,
         avatar_url: u.avatar_url ?? null,
@@ -55,6 +72,9 @@ export function useUpdateProfile(options?: { successMessage?: string }) {
     mutationFn: (body: ProfileUpdate) => userApi.updateProfile(body),
     onSuccess: (profile: UserProfile) => {
       queryClient.setQueryData(PROFILE_KEY, profile);
+      if (session.user && profile.language) {
+        session.saveUser({ ...session.user, language: profile.language });
+      }
       toast.success(options?.successMessage ?? "Saved.");
     },
     onError: (error: ApiError) => {
