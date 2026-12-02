@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Search, MapPin, Check, Loader2, Navigation } from "lucide-react";
+import { Search, MapPin, Check, Loader2, Navigation, Globe2, RefreshCw } from "lucide-react";
 import { Modal, Button } from "@/components/ui";
 import { astrologyApi } from "@/lib/api";
 import type { GeoSearchResult } from "@/types";
@@ -14,10 +14,12 @@ interface LocationPickerModalProps {
     latitude: number;
     longitude: number;
     timezone: number;
+    timezoneName?: string | null;
   }) => void;
   currentPlace?: string;
   currentLat?: number | null;
   currentLon?: number | null;
+  birthDate?: { year?: number; month?: number; day?: number };
 }
 
 export function LocationPickerModal({
@@ -27,15 +29,19 @@ export function LocationPickerModal({
   currentPlace = "",
   currentLat,
   currentLon,
+  birthDate,
 }: LocationPickerModalProps) {
   const [searchQuery, setSearchQuery] = React.useState(currentPlace);
   const [loading, setLoading] = React.useState(false);
+  const [searchError, setSearchError] = React.useState<string | null>(null);
+  const [retryNonce, setRetryNonce] = React.useState(0);
   const [results, setResults] = React.useState<GeoSearchResult[]>([]);
   const [selectedLocation, setSelectedLocation] = React.useState<{
     place: string;
     latitude: number;
     longitude: number;
     timezone: number;
+    timezoneName?: string | null;
   } | null>(
     currentLat && currentLon
       ? {
@@ -47,27 +53,45 @@ export function LocationPickerModal({
       : null,
   );
 
+  const birthYear = birthDate?.year;
+  const birthMonth = birthDate?.month;
+  const birthDay = birthDate?.day;
+
   // Debounced search for places
   React.useEffect(() => {
-    if (!searchQuery.trim() || searchQuery.trim().length < 2) {
+    const q = searchQuery.trim();
+    if (!q || q.length < 2) {
       setResults([]);
+      setSearchError(null);
       return;
     }
 
+    let cancelled = false;
     const timer = setTimeout(async () => {
       setLoading(true);
+      setSearchError(null);
       try {
-        const res = await astrologyApi.geoSearch(searchQuery.trim());
-        setResults(res || []);
+        const res = await astrologyApi.geoSearch(q, {
+          year: birthYear,
+          month: birthMonth,
+          day: birthDay,
+        });
+        if (!cancelled) setResults(res || []);
       } catch {
-        setResults([]);
+        if (!cancelled) {
+          setResults([]);
+          setSearchError("Could not reach location server. Check your connection and retry.");
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
-    }, 350);
+    }, 300);
 
-    return () => clearTimeout(timer);
-  }, [searchQuery]);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [searchQuery, birthYear, birthMonth, birthDay, retryNonce]);
 
   const handleApply = () => {
     if (selectedLocation) {
@@ -78,6 +102,7 @@ export function LocationPickerModal({
 
   const handleUseCurrentLocation = async () => {
     setLoading(true);
+    setSearchError(null);
 
     const tryGps = (): Promise<{ lat: number; lon: number }> => {
       return new Promise((resolve, reject) => {
@@ -114,13 +139,31 @@ export function LocationPickerModal({
     }
 
     if (lat != null && lon != null) {
-      const tz = -new Date().getTimezoneOffset() / 60;
+      let tz = -new Date().getTimezoneOffset() / 60;
+      let tzName: string | null = null;
+      try {
+        const resolved = await astrologyApi.lookupTimezone({
+          latitude: lat,
+          longitude: lon,
+          year: birthYear || new Date().getFullYear(),
+          month: birthMonth || 1,
+          day: birthDay || 1,
+          hour: 12,
+        });
+        if (resolved?.timezone != null) tz = resolved.timezone;
+        tzName = resolved?.timezone_name ?? null;
+      } catch {
+        // Keep browser offset fallback
+      }
       setSelectedLocation({
         place: `${name} (${lat.toFixed(2)}°, ${lon.toFixed(2)}°)`,
         latitude: lat,
         longitude: lon,
         timezone: tz,
+        timezoneName: tzName,
       });
+    } else {
+      setSearchError("Unable to detect current location. Search by city name above.");
     }
     setLoading(false);
   };
@@ -170,6 +213,20 @@ export function LocationPickerModal({
 
         {/* Results List */}
         <div className="max-h-56 overflow-y-auto space-y-1.5 pr-1">
+          {searchError && (
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs text-amber-950">
+              <span>{searchError}</span>
+              <button
+                type="button"
+                onClick={() => setRetryNonce((n) => n + 1)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-700"
+              >
+                <RefreshCw className="size-3" />
+                Retry
+              </button>
+            </div>
+          )}
+
           {results.length > 0 ? (
             results.map((item, idx) => {
               const isSelected =
@@ -181,10 +238,11 @@ export function LocationPickerModal({
                   type="button"
                   onClick={() =>
                     setSelectedLocation({
-                      place: item.city || item.display_name.split(",")[0] || item.display_name,
+                      place: item.place || item.city || item.display_name.split(",")[0] || item.display_name,
                       latitude: item.latitude,
                       longitude: item.longitude,
-                      timezone: item.timezone ?? 5.5,
+                      timezone: item.timezone ?? 0,
+                      timezoneName: item.timezone_name ?? null,
                     })
                   }
                   className={`w-full text-left p-3 rounded-xl border transition-all flex items-start gap-2.5 text-xs ${
@@ -195,7 +253,15 @@ export function LocationPickerModal({
                 >
                   <MapPin className="size-4 shrink-0 text-brand-600 mt-0.5" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-foreground truncate">{item.display_name}</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="font-semibold text-foreground truncate">{item.display_name}</p>
+                      {item.country && (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded bg-surface-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                          <Globe2 className="size-2.5" />
+                          {item.country}
+                        </span>
+                      )}
+                    </div>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
                       Lat: {formatCoord(item.latitude, true)} · Lon: {formatCoord(item.longitude, false)} · {item.timezone_label ?? `UTC${(item.timezone ?? 0) >= 0 ? "+" : ""}${item.timezone ?? "?"}h`}
                     </p>
@@ -204,13 +270,13 @@ export function LocationPickerModal({
                 </button>
               );
             })
-          ) : searchQuery.trim().length >= 2 && !loading ? (
+          ) : searchQuery.trim().length >= 2 && !loading && !searchError ? (
             <div className="rounded-xl border border-dashed border-border p-6 text-center text-xs text-muted-foreground">
-              No matching locations found. Try typing city and country name.
+              No matching locations found. Try typing city and country name (e.g. Sydney, Australia).
             </div>
           ) : (
             <div className="rounded-xl border border-border/60 bg-surface-muted/30 p-4 text-center text-xs text-muted-foreground">
-              Type at least 2 characters above to search across worldwide cities.
+              Type at least 2 characters above to search across worldwide cities (Australia, Nepal, India &amp; globally).
             </div>
           )}
         </div>

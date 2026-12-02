@@ -70,6 +70,7 @@ import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import type { CoupleMatchResult, FaceReading, FaceScanResponse } from "@/types";
+import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
 import { NameVibrationCard } from "@/components/astro/name-vibration-card";
 
 type Stage = "intro" | "measuring" | "reading" | "rejected";
@@ -597,7 +598,7 @@ function Capture({
         </div>
 
         {enableKundliSync && (
-          <div className="pt-3 border-t border-ink-900/10 grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+          <div className="pt-3 border-t border-ink-900/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
             <div>
               <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
                 {language === "bn" ? "নাম (আদ্যক্ষর প্রভাব)" : language === "hi" ? "नाम (अक्षर प्रभाव)" : "Name (Archetype)"}
@@ -632,38 +633,50 @@ function Capture({
                 className="w-full px-2.5 py-1.5 rounded-lg border border-ink-900/15 bg-white text-ink-900 text-xs focus:ring-1 focus:ring-brand-500"
               />
             </div>
-            <div>
+            <div className="sm:col-span-3">
               <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
                 {language === "bn" ? "জন্মস্থান" : language === "hi" ? "जन्म स्थान" : "Birth Place"}
               </label>
-              <select
-                value={birthDetails.pob}
-                onChange={(e) => {
-                  const val = e.target.value;
-                  const presets: Record<string, { lat: number; lon: number; tz: number }> = {
-                    "Kolkata, India": { lat: 22.5726, lon: 88.3639, tz: 5.5 },
-                    "New Delhi, India": { lat: 28.6139, lon: 77.209, tz: 5.5 },
-                    "Mumbai, India": { lat: 19.076, lon: 72.8777, tz: 5.5 },
-                    "Dhaka, Bangladesh": { lat: 23.8103, lon: 90.4125, tz: 6.0 },
-                    "Bengaluru, India": { lat: 12.9716, lon: 77.5946, tz: 5.5 },
-                  };
-                  const match = presets[val] || presets["Kolkata, India"];
+              <BirthPlaceField
+                id="face-reading-birth-place"
+                value={
+                  birthDetails.pob
+                    ? {
+                        place: birthDetails.pob,
+                        displayName: birthDetails.pob,
+                        latitude: birthDetails.lat,
+                        longitude: birthDetails.lon,
+                        timezoneName: null,
+                        timezoneOffset: birthDetails.tz,
+                        timezoneLabel: null,
+                        timezoneAbbreviation: null,
+                        isDst: false,
+                      }
+                    : null
+                }
+                onChange={(next: SelectedPlace | null) => {
+                  if (!next) {
+                    setBirthDetails((prev) => ({ ...prev, pob: "" }));
+                    return;
+                  }
                   setBirthDetails((prev) => ({
                     ...prev,
-                    pob: val,
-                    lat: match.lat,
-                    lon: match.lon,
-                    tz: match.tz,
+                    pob: next.displayName || next.place,
+                    lat: next.latitude,
+                    lon: next.longitude,
+                    tz: next.timezoneOffset ?? prev.tz,
                   }));
                 }}
-                className="w-full px-2.5 py-1.5 rounded-lg border border-ink-900/15 bg-white text-ink-900 text-xs focus:ring-1 focus:ring-brand-500"
-              >
-                <option value="Kolkata, India">Kolkata, WB</option>
-                <option value="New Delhi, India">New Delhi</option>
-                <option value="Mumbai, India">Mumbai</option>
-                <option value="Dhaka, Bangladesh">Dhaka</option>
-                <option value="Bengaluru, India">Bengaluru</option>
-              </select>
+                birthDate={(() => {
+                  const [y, m, d] = (birthDetails.dob || "").split("-").map((v) => parseInt(v, 10));
+                  return {
+                    year: y || undefined,
+                    month: m || undefined,
+                    day: d || undefined,
+                  };
+                })()}
+                language={language}
+              />
             </div>
           </div>
         )}
