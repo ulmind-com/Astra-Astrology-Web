@@ -55,6 +55,8 @@ export function FeatureCoinBadge({
         <span>
           {language === "bn"
             ? "ফিচারটি বর্তমানে বন্ধ রয়েছে"
+            : language === "hi"
+            ? "यह सुविधा वर्तमान में बंद है"
             : "Feature Currently Unavailable"}
         </span>
       </div>
@@ -96,7 +98,7 @@ export function FeatureCoinBadge({
           <Wallet className="size-3 text-muted-foreground" />
           {isSignedIn ? (
             <span>
-              {language === "bn" ? "ওয়ালেট" : "Wallet"}:{" "}
+              {language === "bn" ? "ওয়ালেট" : language === "hi" ? "वॉलेट" : "Wallet"}:{" "}
               <strong
                 className={cn(
                   "font-bold",
@@ -107,7 +109,7 @@ export function FeatureCoinBadge({
               >
                 {walletBalance ?? 0}
               </strong>{" "}
-              {language === "bn" ? "কয়েন" : "coins"}
+              {language === "bn" ? "কয়েন" : language === "hi" ? "कॉइन्स" : "coins"}
             </span>
           ) : (
             <Link
@@ -117,7 +119,7 @@ export function FeatureCoinBadge({
               // without breaking the line it sits in.
               className="inline-flex min-h-9 items-center rounded-md px-1.5 py-1 font-semibold text-primary hover:underline"
             >
-              {language === "bn" ? "লগইন করুন" : "Sign in"}
+              {language === "bn" ? "লগইন করুন" : language === "hi" ? "लॉगिन करें" : "Sign in"}
             </Link>
           )}
 
@@ -127,7 +129,7 @@ export function FeatureCoinBadge({
               className="ml-1 inline-flex items-center gap-0.5 text-amber-800 hover:text-amber-950 font-bold underline text-[11px]"
             >
               <PlusCircle className="size-3" />
-              {language === "bn" ? "রিচার্জ" : "Recharge"}
+              {language === "bn" ? "রিচার্জ" : language === "hi" ? "रिचार्ज" : "Recharge"}
             </Link>
           )}
         </div>

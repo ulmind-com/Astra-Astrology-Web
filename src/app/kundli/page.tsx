@@ -123,7 +123,12 @@ const ZODIAC_SYMBOLS_MAP: Record<string, string> = {
 };
 
 // Authentic Vedic Parchment Scroll illustration matching Screenshot 1 (Compact & Sleek)
-function VedicParchmentScroll({ className = "" }: { className?: string }) {
+function VedicParchmentScroll({ className = "", language = "en" }: { className?: string; language?: "en" | "bn" | "hi" }) {
+  const lblLagna = language === "bn" ? "লগ্ন" : language === "hi" ? "लग्न" : "Asc";
+  const lblSunMoon = language === "bn" ? "সূর্য / চন্দ্র" : language === "hi" ? "सूर्य / चन्द्र" : "Sun / Moon";
+  const lblJup = language === "bn" ? "বৃহ" : language === "hi" ? "गुरु" : "Jup";
+  const lblVen = language === "bn" ? "শুক্র" : language === "hi" ? "शुक्र" : "Ven";
+  const lblMer = language === "bn" ? "বুধ" : language === "hi" ? "बुध" : "Mer";
   return (
     <div className={`relative select-none py-1 ${className || "w-[120px] sm:w-[140px]"}`}>
       {/* Top Wooden Roller Dowel with Turned Finials */}
@@ -172,12 +177,12 @@ function VedicParchmentScroll({ className = "" }: { className?: string }) {
             <text x="255" y="85" textAnchor="middle" fill="#92400e" fontSize="14" fontWeight="bold">11</text>
             <text x="215" y="45" textAnchor="middle" fill="#92400e" fontSize="14" fontWeight="bold">12</text>
 
-            {/* Auspicious Vedic Planetary Glyphs in Classical Saffron */}
-            <text x="150" y="100" textAnchor="middle" fill="#b45309" fontSize="14" fontWeight="700">लग्न</text>
-            <text x="150" y="125" textAnchor="middle" fill="#d97706" fontSize="13" fontWeight="600">সূর্য / চন্দ্র</text>
-            <text x="75" y="175" textAnchor="middle" fill="#b45309" fontSize="13" fontWeight="600">বৃহ</text>
-            <text x="225" y="175" textAnchor="middle" fill="#b45309" fontSize="13" fontWeight="600">শুক্র</text>
-            <text x="150" y="205" textAnchor="middle" fill="#b45309" fontSize="13" fontWeight="600">বুধ</text>
+            {/* Auspicious Vedic Planetary Glyphs */}
+            <text x="150" y="100" textAnchor="middle" fill="#b45309" fontSize="14" fontWeight="700">{lblLagna}</text>
+            <text x="150" y="125" textAnchor="middle" fill="#d97706" fontSize="13" fontWeight="600">{lblSunMoon}</text>
+            <text x="75" y="175" textAnchor="middle" fill="#b45309" fontSize="13" fontWeight="600">{lblJup}</text>
+            <text x="225" y="175" textAnchor="middle" fill="#b45309" fontSize="13" fontWeight="600">{lblVen}</text>
+            <text x="150" y="205" textAnchor="middle" fill="#b45309" fontSize="13" fontWeight="600">{lblMer}</text>
           </svg>
         </div>
       </div>
@@ -240,6 +245,8 @@ function AstrologerSidebarCard({
             <p className="text-xs text-stone-500 py-3">
               {language === "bn"
                 ? "বর্তমানে কোনো বিশেষজ্ঞ অনলাইনে নেই। সকল জ্যোতিষী দেখতে নিচের লিঙ্কে ক্লিক করুন।"
+                : language === "hi"
+                ? "अभी कोई विशेषज्ञ ऑनलाइन उपलब्ध नहीं है। सभी ज्योतिषियों की सूची नीचे देखें।"
                 : "No experts online right now. Browse our directory below."}
             </p>
           ) : (
@@ -345,7 +352,7 @@ function SampleReportModal({
         <div className="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
           <div className="space-y-1">
             <span className="inline-block text-[11px] font-bold text-amber-800 tracking-wider uppercase">
-              {language === "bn" ? "প্রামাণ্য বৈদিক নমুনা" : "Vedic Sample Preview"}
+              {language === "bn" ? "প্রামাণ্য বৈদিক নমুনা" : language === "hi" ? "प्रमाणित वैदिक नमूना" : "Vedic Sample Preview"}
             </span>
             <h3 className="font-display text-xl font-extrabold text-stone-900">
               {t.sampleReportTitle}
@@ -368,49 +375,73 @@ function SampleReportModal({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
             <div>
               <span className="text-stone-500 block text-[11px]">{t.nameLabel}</span>
-              <span className="font-bold text-stone-900">Aryan Sharma</span>
+              <span className="font-bold text-stone-900">{language === "bn" ? "আর্যন শর্মা" : language === "hi" ? "आर्यन शर्मा" : "Aryan Sharma"}</span>
             </div>
             <div>
               <span className="text-stone-500 block text-[11px]">{t.lblAsc}</span>
-              <span className="font-bold text-stone-900">{language === "bn" ? "তুলা (Libra)" : "Libra (তুলা)"}</span>
+              <span className="font-bold text-stone-900">{language === "bn" ? "তুলা" : language === "hi" ? "तुला" : "Libra"}</span>
             </div>
             <div>
               <span className="text-stone-500 block text-[11px]">{t.lblRasi}</span>
-              <span className="font-bold text-stone-900">{language === "bn" ? "মেষ (Aries)" : "Aries (মেষ)"}</span>
+              <span className="font-bold text-stone-900">{language === "bn" ? "মেষ" : language === "hi" ? "मेष" : "Aries"}</span>
             </div>
             <div>
               <span className="text-stone-500 block text-[11px]">{t.thNakshatra}</span>
-              <span className="font-bold text-stone-900">{language === "bn" ? "অশ্বিনী (Pada 3)" : "Ashwini (Pada 3)"}</span>
+              <span className="font-bold text-stone-900">{language === "bn" ? "অশ্বিনী (পাদ ৩)" : language === "hi" ? "अश्विनी (चरण ३)" : "Ashwini (Pada 3)"}</span>
             </div>
           </div>
 
           {/* Miniature Diamond Chart Artwork */}
           <div className="p-4 bg-amber-50/40 rounded-2xl border border-amber-200 flex flex-col items-center justify-center space-y-2">
             <span className="text-[11px] font-bold text-amber-900">
-              {language === "bn" ? "লগ্ন কুন্ডলী (D1) ও নবাংশ (D9) চার্ট স্যাম্পল" : "Lagna (D1) & Navamsa (D9) Chart Sample"}
+              {language === "bn" ? "লগ্ন কুন্ডলী (D1) ও নবাংশ (D9) চার্ট স্যাম্পল" : language === "hi" ? "लग्न कुंडली (D1) एवं नवांश (D9) नमूना चार्ट" : "Lagna (D1) & Navamsa (D9) Chart Sample"}
             </span>
             <div className="w-48 sm:w-56">
-              <VedicParchmentScroll />
+              <VedicParchmentScroll language={language} />
             </div>
           </div>
 
           {/* Sample Planetary Dignities */}
           <div className="space-y-2">
             <h4 className="font-bold text-stone-900">
-              {language === "bn" ? "প্রধান গ্রহের অবস্থান ও যোগ" : "Key Planetary Positions & Yogas"}
+              {language === "bn" ? "প্রধান গ্রহের অবস্থান ও যোগ" : language === "hi" ? "प्रमुख ग्रह स्थिति एवं योग" : "Key Planetary Positions & Yogas"}
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-stone-700">
               <div className="p-2.5 rounded-xl border border-stone-200 bg-white">
-                <span className="font-bold text-stone-900">☀️ সূর্য (Sun):</span> ১০ম ভাব (কর্মভাব), মূলত্রিকোণ
+                {language === "bn" ? (
+                  <><span className="font-bold text-stone-900">☀️ সূর্য:</span> ১০ম ভাব (কর্মভাব), মূলত্রিকোণ</>
+                ) : language === "hi" ? (
+                  <><span className="font-bold text-stone-900">☀️ सूर्य:</span> दशम भाव (कर्म भाव), मूलत्रिकोण</>
+                ) : (
+                  <><span className="font-bold text-stone-900">☀️ Sun:</span> 10th House (Karma Bhava), Moolatrikona</>
+                )}
               </div>
               <div className="p-2.5 rounded-xl border border-stone-200 bg-white">
-                <span className="font-bold text-stone-900">♃ বৃহস্পতি (Jupiter):</span> ৪র্থ ভাব, গজকেশরী যোগ
+                {language === "bn" ? (
+                  <><span className="font-bold text-stone-900">♃ বৃহস্পতি:</span> ৪র্থ ভাব, গজকেশরী যোগ</>
+                ) : language === "hi" ? (
+                  <><span className="font-bold text-stone-900">♃ बृहस्पति:</span> चतुर्थ भाव, गजकेसरी योग</>
+                ) : (
+                  <><span className="font-bold text-stone-900">♃ Jupiter:</span> 4th House, Gaja Kesari Yoga</>
+                )}
               </div>
               <div className="p-2.5 rounded-xl border border-stone-200 bg-white">
-                <span className="font-bold text-stone-900">♀ শুক্র (Venus):</span> ১ম ভাব (লগ্ন ভাব), মালব্য যোগ
+                {language === "bn" ? (
+                  <><span className="font-bold text-stone-900">♀ শুক্র:</span> ১ম ভাব (লগ্ন ভাব), মালব্য যোগ</>
+                ) : language === "hi" ? (
+                  <><span className="font-bold text-stone-900">♀ शुक्र:</span> प्रथम भाव (लग्न भाव), मालव्य योग</>
+                ) : (
+                  <><span className="font-bold text-stone-900">♀ Venus:</span> 1st House (Lagna Bhava), Malavya Yoga</>
+                )}
               </div>
               <div className="p-2.5 rounded-xl border border-stone-200 bg-white">
-                <span className="font-bold text-stone-900">♄ শনি (Saturn):</span> ৫ম ভাব, শশ মহাপুরুষ যোগ
+                {language === "bn" ? (
+                  <><span className="font-bold text-stone-900">♄ শনি:</span> ৫ম ভাব, শশ মহাপুরুষ যোগ</>
+                ) : language === "hi" ? (
+                  <><span className="font-bold text-stone-900">♄ शनि:</span> पंचम भाव, शश महापुरुष योग</>
+                ) : (
+                  <><span className="font-bold text-stone-900">♄ Saturn:</span> 5th House, Shasha Mahapurusha Yoga</>
+                )}
               </div>
             </div>
           </div>
@@ -423,7 +454,7 @@ function SampleReportModal({
             onClick={onClose}
             className="rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-50 transition-colors cursor-pointer"
           >
-            {language === "bn" ? "বন্ধ করুন" : "Close"}
+            {language === "bn" ? "বন্ধ করুন" : language === "hi" ? "बंद करें" : "Close"}
           </button>
           <button
             type="button"
@@ -433,7 +464,7 @@ function SampleReportModal({
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#f39419] hover:bg-[#e6860c] px-4 py-2 text-xs font-bold text-stone-950 shadow-xs transition-colors cursor-pointer"
           >
             <Download className="size-3.5" />
-            <span>{language === "bn" ? "প্রিন্ট / পিডিএফ ডাউনলোড" : "Print / Save PDF"}</span>
+            <span>{language === "bn" ? "প্রিন্ট / পিডিএফ ডাউনলোড" : language === "hi" ? "प्रिंट / PDF सहेजें" : "Print / Save PDF"}</span>
           </button>
         </div>
       </div>
@@ -909,7 +940,7 @@ export default function KundliPage() {
     const access = checkAccess("kundli_pdf");
     if (!access.allowed) {
       if (access.reason === "disabled") {
-        toast.error(language === "bn" ? "পিডিএফ ডাউনলোড সাময়িকভাবে নিষ্ক্রিয় রয়েছে" : "PDF download is currently disabled");
+        toast.error(language === "bn" ? "পিডিএফ ডাউনলোড সাময়িকভাবে নিষ্ক্রিয় রয়েছে" : language === "hi" ? "PDF डाउनलोड अस्थायी रूप से बंद है" : "PDF download is currently disabled");
         return;
       }
       setCoinModalReason(access.reason || "insufficient_coins");
@@ -949,7 +980,7 @@ export default function KundliPage() {
         : null);
 
     const payload: KundliCalculatePayload = {
-      name: name.trim() || (language === "bn" ? "জাতক / জাতিকা" : "Jataka"),
+      name: name.trim() || (language === "bn" ? "জাতক / জাতিকা" : language === "hi" ? "जातक" : "Jataka"),
       gender,
       day: isNaN(d) ? 1 : d,
       month: isNaN(m) ? 1 : m,
@@ -992,6 +1023,8 @@ export default function KundliPage() {
         toast.success(
           language === "bn"
             ? `${access.requiredCoins} কয়েন কেটে সম্পূর্ণ কুন্ডলী রিপোর্ট ডাউনলোড সম্পন্ন হয়েছে!`
+            : language === "hi"
+            ? `${access.requiredCoins} कॉइन्स उपयोग कर सम्पूर्ण कुंडली PDF डाउनलोड हो गई!`
             : `Full Kundli report downloaded successfully! (${access.requiredCoins} coins used)`
         );
         refreshWallet();
@@ -999,6 +1032,8 @@ export default function KundliPage() {
         toast.success(
           language === "bn"
             ? "সম্পূর্ণ বৈদিক কুন্ডলী রিপোর্ট ডাউনলোড সফল হয়েছে!"
+            : language === "hi"
+            ? "सम्पूर्ण वैदिक कुंडली PDF सफलतापूर्वक डाउनलोड हो गई!"
             : "Complete Vedic Kundli report downloaded successfully!"
         );
       }
@@ -1011,7 +1046,7 @@ export default function KundliPage() {
         setCoinModalReason("unauthorized");
         setCoinModalOpen(true);
       } else {
-        toast.error(err?.message || (language === "bn" ? "পিডিএফ জেনারেট করতে সমস্যা হয়েছে।" : "Failed to generate Kundli PDF."));
+        toast.error(err?.message || (language === "bn" ? "পিডিএফ জেনারেট করতে সমস্যা হয়েছে।" : language === "hi" ? "कुंडली PDF बनाने में समस्या हुई।" : "Failed to generate Kundli PDF."));
       }
     } finally {
       setDownloadingPdf(false);
@@ -1109,7 +1144,7 @@ export default function KundliPage() {
 
             {/* Right: Small, sleek Vedic Parchment Scroll */}
             <div className="shrink-0 flex items-center justify-center">
-              <VedicParchmentScroll className="w-[110px] sm:w-[130px]" />
+              <VedicParchmentScroll className="w-[110px] sm:w-[130px]" language={language} />
             </div>
           </div>
         </div>
@@ -1662,11 +1697,11 @@ export default function KundliPage() {
                       ) : (
                         <Download className="size-4 text-stone-950" />
                       )}
-                      <span>{downloadingPdf ? (language === "bn" ? "পিডিএফ প্রস্তুত হচ্ছে..." : "Generating PDF...") : t.downloadFullPdf}</span>
+                      <span>{downloadingPdf ? (language === "bn" ? "পিডিএফ প্রস্তুত হচ্ছে..." : language === "hi" ? "PDF तैयार हो रही है..." : "Generating PDF...") : t.downloadFullPdf}</span>
                     </button>
                   </div>
                   <span className="text-[11px] text-stone-500">
-                    {language === "bn" ? "প্রিন্ট-রেডি ভেক্টর গ্রাফিক্স ও রাজকীয় সিলমোহর" : "Print-ready vector charts & consecrated seal"}
+                    {language === "bn" ? "প্রিন্ট-রেডি ভেক্টর গ্রাফিক্স ও রাজকীয় সিলমোহর" : language === "hi" ? "प्रिंट-रेडी वेक्टर चार्ट एवं प्रमाणित मुहर" : "Print-ready vector charts & consecrated seal"}
                   </span>
                 </div>
               </div>
@@ -2722,8 +2757,8 @@ export default function KundliPage() {
                   {result.doshas_analysis.map((d, dIdx) => {
                     const doshaName = language === "bn" ? d.dosha_name_bn || d.dosha_name : language === "hi" ? d.dosha_name_hi || d.dosha_name : d.dosha_name;
                     const severity = language === "bn" ? d.severity_bn || d.severity : language === "hi" ? d.severity_hi || d.severity : d.severity;
-                    const specificType = language === "bn" ? d.specific_type_bn : language === "hi" ? d.specific_type_hi || d.specific_type_bn : d.specific_type;
-                    const cancellationReason = language === "bn" ? d.cancellation_reason_bn : language === "hi" ? d.cancellation_reason_hi || d.cancellation_reason_bn : d.cancellation_reason;
+                    const specificType = language === "bn" ? d.specific_type_bn : language === "hi" ? d.specific_type_hi || d.specific_type : d.specific_type;
+                    const cancellationReason = language === "bn" ? d.cancellation_reason_bn : language === "hi" ? d.cancellation_reason_hi || d.cancellation_reason : d.cancellation_reason;
                     const remedy = language === "bn" ? d.remedy_bn || d.remedy : language === "hi" ? d.remedy_hi || d.remedy : d.remedy;
 
                     return (
@@ -2972,7 +3007,7 @@ export default function KundliPage() {
               ) : (
                 <Download className="size-3.5" />
               )}
-              <span>{downloadingPdf ? (language === "bn" ? "ডাউনলোড..." : "Downloading...") : t.downloadBtn}</span>
+              <span>{downloadingPdf ? (language === "bn" ? "ডাউনলোড..." : language === "hi" ? "डाउनलोड..." : "Downloading...") : t.downloadBtn}</span>
               {kundliPdfFeature?.coins != null && kundliPdfFeature.coins > 0 && (
                 <span className="ml-1 rounded-full bg-amber-400 px-1.5 py-0.2 text-[10px] font-extrabold text-stone-950">
                   {kundliPdfFeature.coins}🪙

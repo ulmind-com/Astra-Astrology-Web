@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { appointmentApi } from "@/lib/api";
+import { useLanguage } from "@/providers/language-provider";
 
 interface VerificationData {
   valid: boolean;
@@ -66,6 +67,9 @@ interface VerificationData {
 export default function PrescriptionVerificationPage() {
   const params = useParams();
   const router = useRouter();
+  const { language } = useLanguage();
+  const isBn = language === "bn";
+  const isHi = language === "hi";
   const appointmentId = typeof params?.id === "string" ? params.id : Array.isArray(params?.id) ? params.id[0] : "";
 
   const [loading, setLoading] = React.useState(true);
@@ -94,7 +98,11 @@ export default function PrescriptionVerificationPage() {
         if (!mounted) return;
         setError(
           err?.message ||
-            "সনদটি যাচাই করা সম্ভব হয়নি বা কোনো বৈধ দৈব প্রেসক্রিপশন সনদ খুঁজে পাওয়া যায়নি।"
+            (isBn
+              ? "সনদটি যাচাই করা সম্ভব হয়নি বা কোনো বৈধ দৈব প্রেসক্রিপশন সনদ খুঁজে পাওয়া যায়নি।"
+              : isHi
+              ? "प्रमाणपत्र सत्यापित नहीं हो सका या कोई वैध परामर्श अभिलेख नहीं मिला।"
+              : "Could not verify certificate or no valid prescription certificate was found.")
         );
       })
       .finally(() => {
@@ -104,12 +112,18 @@ export default function PrescriptionVerificationPage() {
     return () => {
       mounted = false;
     };
-  }, [appointmentId]);
+  }, [appointmentId, isBn, isHi]);
 
   const handleCopyLink = () => {
     if (typeof window !== "undefined") {
       navigator.clipboard.writeText(window.location.href);
-      toast.success("সনদ ভেরিফিকেশন লিংক কপি করা হয়েছে!");
+      toast.success(
+        isBn
+          ? "সনদ ভেরিফিকেশন লিংক কপি করা হয়েছে!"
+          : isHi
+          ? "सत्यापन लिंक कॉपी हो गया है!"
+          : "Certificate verification link copied!"
+      );
     }
   };
 
@@ -130,10 +144,14 @@ export default function PrescriptionVerificationPage() {
             </div>
           </div>
           <h2 className="font-display text-lg font-bold text-slate-900">
-            বৈদিক সনদ সত্যতা যাচাই করা হচ্ছে...
+            {isBn ? "বৈদিক সনদ সত্যতা যাচাই করা হচ্ছে..." : isHi ? "वैदिक प्रमाणपत्र सत्यापित किया जा रहा है..." : "Verifying Vedic Certificate..."}
           </h2>
           <p className="text-xs text-slate-500">
-            Astra Cryptographic Verification Network connects to decentralized planetary ledger.
+            {isBn
+              ? "আস্ট্রা ক্রিপ্টোগ্রাফিক ভেরিফিকেশন নেটওয়ার্ক গ্রহগত লেজার যাচাই করছে।"
+              : isHi
+              ? "एस्ट्रा क्रिप्टोग्राफिक सत्यापन नेटवर्क लेजर से मिलान कर रहा है।"
+              : "Astra Cryptographic Verification Network connects to decentralized planetary ledger."}
           </p>
         </div>
       </main>
@@ -148,17 +166,17 @@ export default function PrescriptionVerificationPage() {
             <AlertCircle className="size-8" />
           </div>
           <h2 className="font-display text-lg font-bold text-slate-900">
-            সনদ সত্যতা যাচাই ব্যর্থ হয়েছে
+            {isBn ? "সনদ সত্যতা যাচাই ব্যর্থ হয়েছে" : isHi ? "प्रमाणपत्र सत्यापन विफल रहा" : "Certificate Verification Failed"}
           </h2>
           <p className="text-xs text-slate-600 leading-relaxed">
-            {error || "সনদটি পাওয়া যায়নি অথবা এটি আস্ট্রা প্ল্যাটফর্ম থেকে ইস্যু করা হয়নি।"}
+            {error || (isBn ? "সনদটি পাওয়া যায়নি অথবা এটি আস্ট্রা প্ল্যাটফর্ম থেকে ইস্যু করা হয়নি।" : isHi ? "प्रमाणपत्र नहीं मिला या एस्ट्रा द्वारा जारी नहीं किया गया है।" : "Certificate not found or was not issued on the Astra platform.")}
           </p>
           <div className="pt-2">
             <button
               onClick={() => router.push("/")}
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs hover:bg-slate-800 transition-colors cursor-pointer"
             >
-              হোমপেজে ফিরে যান
+              {isBn ? "হোমপেজে ফিরে যান" : isHi ? "होमपेज पर लौटें" : "Return Home"}
             </button>
           </div>
         </div>
@@ -175,14 +193,18 @@ export default function PrescriptionVerificationPage() {
       <div className="max-w-4xl mx-auto mb-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <div className="flex items-center gap-2">
           <span className="size-8 rounded-lg bg-amber-600 text-amber-950 font-black flex items-center justify-center text-sm shadow-xs">
-            ॐ
+            {isBn ? "ওঁ" : isHi ? "ॐ" : "Om"}
           </span>
           <div>
             <h1 className="font-display font-black text-sm text-slate-900 tracking-wide">
-              ASTRA ASTROLOGY • দিব্য পরামর্শ সনদ ভেরিফিকেশন
+              {isBn
+                ? "আস্ট্রা অ্যাস্ট্রোলজি • দিব্য পরামর্শ সনদ ভেরিফিকেশন"
+                : isHi
+                ? "एस्ट्रा एस्ट्रोलॉजी • दिव्य परामर्श प्रमाणपत्र सत्यापन"
+                : "ASTRA ASTROLOGY • DIVINE PRESCRIPTION VERIFICATION"}
             </h1>
             <p className="text-[11px] text-slate-500">
-              Government standard cryptographic seal & tamper-proof verification
+              {isBn ? "ক্রিপ্টোগ্রাফিক সিল ও টেম্পার-প্রুফ ভেরিফিকেশন" : isHi ? "क्रिप्टोग्राफिक मुहर व सुरक्षित सत्यापन" : "Standard cryptographic seal & tamper-proof verification"}
             </p>
           </div>
         </div>
@@ -194,7 +216,7 @@ export default function PrescriptionVerificationPage() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-all shadow-2xs cursor-pointer"
           >
             <Copy className="size-3.5" />
-            <span>লিংক কপি</span>
+            <span>{isBn ? "লিংক কপি" : isHi ? "लिंक कॉपी करें" : "Copy Link"}</span>
           </button>
           <button
             type="button"
@@ -202,7 +224,7 @@ export default function PrescriptionVerificationPage() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
           >
             <Printer className="size-3.5" />
-            <span>সনদ প্রিন্ট / PDF</span>
+            <span>{isBn ? "সনদ প্রিন্ট / PDF" : isHi ? "प्रिंट / PDF" : "Print / Save PDF"}</span>
           </button>
         </div>
       </div>
@@ -227,15 +249,15 @@ export default function PrescriptionVerificationPage() {
         <div className="px-6 sm:px-12 pt-10 pb-6 text-center border-b border-amber-200/70 relative">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-extrabold shadow-2xs mb-3">
             <ShieldCheck className="size-4 text-emerald-600" />
-            <span>VERIFIED & CONSECRATED OFFICIAL CERTIFICATE</span>
+            <span>{isBn ? "যাচাইকৃত ও অভিমন্ত্রিত প্রাতিষ্ঠানিক সনদ" : isHi ? "सत्यापित एवं अभिमंत्रित आधिकारिक प्रमाणपत्र" : "VERIFIED & CONSECRATED OFFICIAL CERTIFICATE"}</span>
           </div>
 
           <div className="text-amber-800 text-2xl sm:text-3xl font-serif tracking-widest my-1 select-none">
-            ॐ श्री परमात्मने नमः
+            {isBn ? "ওঁ শ্রী পরমাত্মনে নমঃ" : isHi ? "ॐ श्री परमात्मने नमः" : "Om Shri Paramatmane Namah"}
           </div>
 
           <h2 className="font-display text-2xl sm:text-4xl font-black text-amber-950 tracking-tight">
-            দিব্য পরামর্শ ও বৈদিক প্রতিকার সনদ
+            {isBn ? "দিব্য পরামর্শ ও বৈদিক প্রতিকার সনদ" : isHi ? "दिव्य परामर्श एवं वैदिक उपाय प्रमाणपत्र" : "Divine Consultation & Vedic Prescription Certificate"}
           </h2>
           <p className="font-serif italic text-xs sm:text-sm text-amber-800/80 mt-1">
             DIVYA PARAMARSHA • SACRED REMEDIAL PRESCRIPTION
@@ -243,10 +265,11 @@ export default function PrescriptionVerificationPage() {
 
           <div className="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600 font-medium">
             <span className="bg-amber-100/60 text-amber-900 px-3 py-1 rounded-lg border border-amber-200">
-              সনদ নং: <strong className="font-mono">{data.certificate_id}</strong>
+              {isBn ? "সনদ নং:" : isHi ? "प्रमाणपत्र क्र.:" : "Certificate ID:"} <strong className="font-mono">{data.certificate_id}</strong>
             </span>
             <span className="bg-amber-100/60 text-amber-900 px-3 py-1 rounded-lg border border-amber-200">
-              ইস্যুর তারিখ: <strong>{new Date(data.issued_at).toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" })}</strong>
+              {isBn ? "ইস্যুর তারিখ:" : isHi ? "जारी तिथि:" : "Issued Date:"}{" "}
+              <strong>{new Date(data.issued_at).toLocaleDateString(isBn ? "bn-BD" : isHi ? "hi-IN" : "en-US", { year: "numeric", month: "long", day: "numeric" })}</strong>
             </span>
           </div>
         </div>
@@ -255,7 +278,7 @@ export default function PrescriptionVerificationPage() {
         <div className="px-6 sm:px-12 py-6 bg-amber-50/30 border-b border-amber-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 shadow-2xs">
             <p className="text-[10px] font-black uppercase tracking-wider text-amber-800">
-              দিব্য পরামর্শদাতা জ্যোতিষী (Astrologer)
+              {isBn ? "দিব্য পরামর্শদাতা জ্যোতিষী" : isHi ? "दिव्य परामर्शदाता ज्योतिषी" : "Consulting Astrologer"}
             </p>
             <p className="font-display font-bold text-base text-slate-900 mt-1">
               {data.astrologer.name}
@@ -265,13 +288,15 @@ export default function PrescriptionVerificationPage() {
 
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 shadow-2xs">
             <p className="text-[10px] font-black uppercase tracking-wider text-amber-800">
-              গ্রহশান্তি প্রার্থনাকারী জাতক/জাতিকা (Client)
+              {isBn ? "গ্রহশান্তি প্রার্থনাকারী জাতক/জাতিকা" : isHi ? "परामर्श प्राप्तकर्ता जातक" : "Recipient Seeker"}
             </p>
             <p className="font-display font-bold text-base text-slate-900 mt-1">
               {data.client.name}
             </p>
             <p className="text-xs text-slate-500">
-              পরামর্শ ক্ষেত্র: <span className="font-bold text-amber-900">{data.consultation_pillar}</span> ({data.session_duration_minutes} মিনিট কনসালটেশন)
+              {isBn ? "পরামর্শ ক্ষেত্র:" : isHi ? "परामर्श विषय:" : "Pillar:"}{" "}
+              <span className="font-bold text-amber-900">{data.consultation_pillar}</span>{" "}
+              ({data.session_duration_minutes} {isBn ? "মিনিট" : isHi ? "मिनट" : "min"})
             </p>
           </div>
         </div>
@@ -281,11 +306,15 @@ export default function PrescriptionVerificationPage() {
           <div className="text-center">
             <h3 className="font-display text-lg font-bold text-slate-900 inline-flex items-center gap-2">
               <Sparkles className="size-4 text-amber-600" />
-              <span>পঞ্চমুখী দৈব বিধান ও সুরক্ষা কবচ</span>
+              <span>{isBn ? "পঞ্চমুখী দৈব বিধান ও সুরক্ষা কবচ" : isHi ? "पञ्चमुखी दैवीय विधान एवं रक्षा कवच" : "Five-Pillar Consecrated Cosmic Prescription"}</span>
               <Sparkles className="size-4 text-amber-600" />
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Five-Pillar Consecrated Cosmic Prescription formulated according to Parashara Hora Shastra
+              {isBn
+                ? "বৃহৎ পরাশর হোরা শাস্ত্র অনুযায়ী প্রস্তুত পঞ্চস্তম্ভীয় প্রতিকার বিধান"
+                : isHi
+                ? "बृहत् पाराशर होरा शास्त्र के अनुसार तैयार पंच-स्तंभ उपाय विधान"
+                : "Formulated according to classical Parashara Hora Shastra"}
             </p>
           </div>
 
@@ -295,7 +324,7 @@ export default function PrescriptionVerificationPage() {
               <div className="flex items-center gap-2 text-amber-800">
                 <Gem className="size-4 text-amber-600" />
                 <h4 className="font-bold text-xs uppercase tracking-wider">
-                  ১. প্রাণপ্রতিষ্ঠিত রত্ন বিধান (Consecrated Gemstone)
+                  {isBn ? "১. প্রাণপ্রতিষ্ঠিত রত্ন বিধান" : isHi ? "१. प्राणप्रतिष्ठित रत्न विधान" : "1. Consecrated Gemstone"}
                 </h4>
               </div>
               <p className="text-sm font-black text-slate-900 pl-6">
@@ -308,7 +337,7 @@ export default function PrescriptionVerificationPage() {
               <div className="flex items-center gap-2 text-amber-800">
                 <Flame className="size-4 text-amber-600" />
                 <h4 className="font-bold text-xs uppercase tracking-wider">
-                  ২. সিদ্ধ রুদ্রাক্ষ ধারণ (Sacred Rudraksha)
+                  {isBn ? "২. সিদ্ধ রুদ্রাক্ষ ধারণ" : isHi ? "२. सिद्ध रुद्राक्ष धारण" : "2. Sacred Rudraksha"}
                 </h4>
               </div>
               <p className="text-sm font-black text-slate-900 pl-6">
@@ -321,14 +350,14 @@ export default function PrescriptionVerificationPage() {
               <div className="flex items-center gap-2 text-amber-800">
                 <BookOpen className="size-4 text-amber-600" />
                 <h4 className="font-bold text-xs uppercase tracking-wider">
-                  ৩. বৈদিক বীজমন্ত্র ও জপ (Sacred Mantra & Japa)
+                  {isBn ? "৩. বৈদিক বীজমন্ত্র ও জপ" : isHi ? "३. वैदिक बीज मंत्र एवं जप" : "3. Sacred Mantra & Japa"}
                 </h4>
               </div>
               <p className="text-sm font-black text-amber-950 font-serif pl-6">
                 {p.vedic_mantra}
               </p>
               <p className="text-[11px] text-amber-800 font-bold pl-6">
-                নিয়মিত জপ সংখ্যা: {p.japa_count} বার
+                {isBn ? `নিয়মিত জপ সংখ্যা: ${p.japa_count} বার` : isHi ? `दैनिक जप संख्या: ${p.japa_count} बार` : `Daily Japa Count: ${p.japa_count} times`}
               </p>
             </div>
 
@@ -337,7 +366,7 @@ export default function PrescriptionVerificationPage() {
               <div className="flex items-center gap-2 text-amber-800">
                 <HeartHandshake className="size-4 text-amber-600" />
                 <h4 className="font-bold text-xs uppercase tracking-wider">
-                  ৪. দান ও পূজার সংকল্প (Daan & Ritual Ritual)
+                  {isBn ? "৪. দান ও পূজার সংকল্প" : isHi ? "४. दान एवं पूजा संकल्प" : "4. Daan & Ritual Resolution"}
                 </h4>
               </div>
               <p className="text-sm font-bold text-slate-900 pl-6">
@@ -352,7 +381,7 @@ export default function PrescriptionVerificationPage() {
               <div className="flex items-center gap-2 text-purple-900">
                 <ScrollText className="size-4 text-purple-700" />
                 <h4 className="font-bold text-xs uppercase tracking-wider">
-                  ৫. বৈদিক সংকল্প ও আধ্যাত্মিক ব্রত (Sacred Sankalpa & Vow)
+                  {isBn ? "৫. বৈদিক সংকল্প ও আধ্যাত্মিক ব্রত" : isHi ? "५. वैदिक संकल्प एवं आध्यात्मिक व्रत" : "5. Sacred Sankalpa & Vow"}
                 </h4>
               </div>
               <p className="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed pl-6">
@@ -365,10 +394,10 @@ export default function PrescriptionVerificationPage() {
           {p.astrologer_guidance && (
             <div className="p-4 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-1">
               <h5 className="font-bold text-xs text-amber-900">
-                জ্যোতিষীর বিশেষ নির্দেশাবলী ও পথপ্রদর্শন (Astrologer Guidance):
+                {isBn ? "জ্যোতিষীর বিশেষ নির্দেশাবলী ও পথপ্রদর্শন:" : isHi ? "ज्योतिषी के विशेष निर्देश एवं मार्गदर्शन:" : "Astrologer Guidance:"}
               </h5>
               <p className="text-xs text-slate-700 leading-relaxed italic">
-                "{p.astrologer_guidance}"
+                &ldquo;{p.astrologer_guidance}&rdquo;
               </p>
             </div>
           )}
@@ -377,7 +406,7 @@ export default function PrescriptionVerificationPage() {
           {data.vedic_shlokas && data.vedic_shlokas.length > 0 && (
             <div className="pt-4 border-t border-amber-200/70 space-y-3">
               <p className="text-center text-[10px] font-black uppercase tracking-widest text-amber-800">
-                পবিত্র বৈদিক শান্তি ও কল্যাণ শ্লোক (Sacred Consecration Shlokas)
+                {isBn ? "পবিত্র বৈদিক শান্তি ও কল্যাণ শ্লোক" : isHi ? "पवित्र वैदिक शांति एवं कल्याण श्लोक" : "Sacred Consecration Shlokas"}
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {data.vedic_shlokas.map((s, idx) => (
@@ -411,7 +440,7 @@ export default function PrescriptionVerificationPage() {
               {seal.verification_hash}
             </p>
             <p className="text-[9px] font-bold text-amber-800">
-              স্ক্যান করে অনলাইনে সত্যতা যাচাই করুন
+              {isBn ? "স্ক্যান করে অনলাইনে সত্যতা যাচাই করুন" : isHi ? "स्कैन कर ऑनलाइन सत्यापन करें" : "Scan to verify authenticity online"}
             </p>
           </div>
 
@@ -421,7 +450,7 @@ export default function PrescriptionVerificationPage() {
               <span className="text-[8px] font-black uppercase tracking-widest">
                 ASTRA SEAL
               </span>
-              <span className="text-xl font-serif">ॐ</span>
+              <span className="text-xl font-serif">{isBn ? "ওঁ" : isHi ? "ॐ" : "Om"}</span>
               <span className="text-[7px] font-extrabold tracking-tighter">
                 CONSECRATED
               </span>
@@ -430,7 +459,7 @@ export default function PrescriptionVerificationPage() {
               {seal.seal_title}
             </p>
             <p className="text-[9px] font-serif italic text-amber-800">
-              "{seal.seal_motto}"
+              &ldquo;{seal.seal_motto}&rdquo;
             </p>
           </div>
 
@@ -442,18 +471,22 @@ export default function PrescriptionVerificationPage() {
               </span>
             </div>
             <p className="text-[11px] font-black text-slate-800">
-              জ্যোতিষীর ডিজিটাল স্বাক্ষর
+              {isBn ? "জ্যোতিষীর ডিজিটাল স্বাক্ষর" : isHi ? "ज्योतिषी का डिजिटल हस्ताक्षर" : "Astrologer Digital Signature"}
             </p>
             <span className="inline-flex items-center gap-1 text-[9px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-full border border-emerald-300">
               <CheckCircle2 className="size-2.5" />
-              <span>Cryptographically Verified</span>
+              <span>{isBn ? "সত্যতা নিশ্চিত" : isHi ? "सत्यापित" : "Cryptographically Verified"}</span>
             </span>
           </div>
         </div>
 
         {/* Legal Disclaimer */}
         <div className="px-6 py-2.5 bg-amber-950 text-amber-200/80 text-[10px] text-center font-medium">
-          সনদটি আস্ট্রা অ্যাস্ট্রোলজি ভেরিফিকেশন ইঞ্জিন দ্বারা অনুমোদিত এবং এর সত্যতা অনলাইনে সংরক্ষিত। সর্বস্বত্ব সংরক্ষিত © {new Date().getFullYear()} Astra Astrology Inc.
+          {isBn
+            ? `সনদটি আস্ট্রা অ্যাস্ট্রোলজি ভেরিফিকেশন ইঞ্জিন দ্বারা অনুমোদিত এবং এর সত্যতা অনলাইনে সংরক্ষিত। সর্বস্বত্ব সংরক্ষিত © ${new Date().getFullYear()} Astra Astrology Inc.`
+            : isHi
+            ? `यह प्रमाणपत्र एस्ट्रा एस्ट्रोलॉजी सत्यापन इंजन द्वारा प्रमाणित एवं सुरक्षित है। सर्वाधिकार सुरक्षित © ${new Date().getFullYear()} Astra Astrology Inc.`
+            : `Verified and archived by the Astra Astrology Verification Engine. All rights reserved © ${new Date().getFullYear()} Astra Astrology Inc.`}
         </div>
       </div>
 
@@ -463,7 +496,7 @@ export default function PrescriptionVerificationPage() {
           href="/"
           className="inline-flex items-center gap-2 text-xs font-bold text-amber-900 hover:text-amber-700 hover:underline"
         >
-          <span>← আস্ট্রা প্ল্যাটফর্মে আরও জ্যোতিষ সেবা দেখুন</span>
+          <span>{isBn ? "← আস্ট্রা প্ল্যাটফর্মে আরও জ্যোতিষ সেবা দেখুন" : isHi ? "← एस्ट्रा प्लेटफॉर्म पर अन्य ज्योतिष सेवाएं देखें" : "← Explore More Astrology Services on Astra"}</span>
         </a>
       </div>
     </main>
