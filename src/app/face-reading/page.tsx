@@ -114,13 +114,22 @@ export default function FaceReadingPage() {
   }, [accountDisplayName]);
 
   // Optional Kundli-Face Synchronization State
-  const [birthDetails, setBirthDetails] = React.useState({
+  const [birthDetails, setBirthDetails] = React.useState<{
+    dob: string;
+    tob: string;
+    pob: string;
+    lat: number;
+    lon: number;
+    tz: number;
+    timezone_name: string | null;
+  }>({
     dob: "1995-05-15",
     tob: "12:00",
     pob: "Kolkata, India",
     lat: 22.5726,
     lon: 88.3639,
     tz: 5.5,
+    timezone_name: "Asia/Kolkata",
   });
   const [enableKundliSync, setEnableKundliSync] = React.useState(false);
 
@@ -298,8 +307,8 @@ function Capture({
   subjectName: string;
   setSubjectName: React.Dispatch<React.SetStateAction<string>>;
   accountName: string;
-  birthDetails: { dob: string; tob: string; pob: string; lat: number; lon: number; tz: number };
-  setBirthDetails: React.Dispatch<React.SetStateAction<{ dob: string; tob: string; pob: string; lat: number; lon: number; tz: number }>>;
+  birthDetails: { dob: string; tob: string; pob: string; lat: number; lon: number; tz: number; timezone_name: string | null };
+  setBirthDetails: React.Dispatch<React.SetStateAction<{ dob: string; tob: string; pob: string; lat: number; lon: number; tz: number; timezone_name: string | null }>>;
   enableKundliSync: boolean;
   setEnableKundliSync: React.Dispatch<React.SetStateAction<boolean>>;
   onMeasuring: () => void;
@@ -800,7 +809,7 @@ function Capture({
                         displayName: birthDetails.pob,
                         latitude: birthDetails.lat,
                         longitude: birthDetails.lon,
-                        timezoneName: null,
+                        timezoneName: birthDetails.timezone_name,
                         timezoneOffset: birthDetails.tz,
                         timezoneLabel: null,
                         timezoneAbbreviation: null,
@@ -810,7 +819,7 @@ function Capture({
                 }
                 onChange={(next: SelectedPlace | null) => {
                   if (!next) {
-                    setBirthDetails((prev) => ({ ...prev, pob: "" }));
+                    setBirthDetails((prev) => ({ ...prev, pob: "", timezone_name: null }));
                     return;
                   }
                   setBirthDetails((prev) => ({
@@ -819,6 +828,7 @@ function Capture({
                     lat: next.latitude,
                     lon: next.longitude,
                     tz: next.timezoneOffset ?? prev.tz,
+                    timezone_name: next.timezoneName ?? null,
                   }));
                 }}
                 birthDate={(() => {
