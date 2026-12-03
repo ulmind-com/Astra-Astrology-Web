@@ -382,6 +382,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             badge: "৩ডি এআই",
           },
           {
+            label: "এআই ফেস রিডিং (মুখাবয়ব)",
+            href: "/face-reading",
+            desc: "সামুদ্রিক শাস্ত্র ও এআই ফেস স্ক্যানে ব্যক্তিত্ব ও ভাগ্য বিচার",
+            icon: ScanFace,
+            badge: "এআই",
+          },
+          {
             label: "সমস্ত সামগ্রী দেখুন",
             href: "/shop",
             desc: "১০০+ ল্যাব ভেরিফাইড পবিত্র সামগ্রী এক্সপ্লোর করুন",
@@ -587,6 +594,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             badge: "3D एआई",
           },
           {
+            label: "एआई फेस रीडिंग (सामुद्रिक)",
+            href: "/face-reading",
+            desc: "सामुद्रिक शास्त्र एवं एआई मुखाकृति विश्लेषण",
+            icon: ScanFace,
+            badge: "एआई",
+          },
+          {
             label: "सभी पवित्र उत्पाद देखें",
             href: "/shop",
             desc: "100+ प्राण-प्रतिष्ठित वैदिक समाधान एक्सप्लोर करें",
@@ -790,6 +804,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           desc: "3D camera scan of heart, head & life lines with depth AI",
           icon: Hand,
           badge: "3D AI",
+        },
+        {
+          label: "AI Face Reading",
+          href: "/face-reading",
+          desc: "Samudrika Shastra facial landmarks & destiny analysis",
+          icon: ScanFace,
+          badge: "AI",
         },
         {
           label: "Explore All Products",
