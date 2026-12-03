@@ -92,16 +92,29 @@ const GOOD_QUALITY = 0.58;
 const DETECT_INTERVAL_MS = 60;
 
 export default function FaceReadingPage() {
-  const { isSignedIn } = useAuth();
+  const { isSignedIn, user } = useAuth();
   const [stage, setStage] = React.useState<Stage>("intro");
   const [scanResult, setScanResult] = React.useState<FaceScanResponse | null>(null);
   const [reading, setReading] = React.useState<FaceReading | null>(null);
   const [rejectedInfo, setRejectedInfo] = React.useState<{ issues: string[]; message?: string | null } | null>(null);
   const { language, setLanguage } = useLanguage();
 
+  const accountDisplayName = React.useMemo(
+    () => (user?.full_name || user?.first_name || "").trim(),
+    [user?.full_name, user?.first_name],
+  );
+  const nameAutoSeededRef = React.useRef(false);
+  const [subjectName, setSubjectName] = React.useState("");
+
+  React.useEffect(() => {
+    if (!nameAutoSeededRef.current && accountDisplayName) {
+      setSubjectName((prev) => prev || accountDisplayName);
+      nameAutoSeededRef.current = true;
+    }
+  }, [accountDisplayName]);
+
   // Optional Kundli-Face Synchronization State
   const [birthDetails, setBirthDetails] = React.useState({
-    name: "",
     dob: "1995-05-15",
     tob: "12:00",
     pob: "Kolkata, India",
@@ -239,6 +252,9 @@ export default function FaceReadingPage() {
             canAfford={availability.can_afford}
             balance={availability.balance_coins}
             busy={scanMutation.isPending}
+            subjectName={subjectName}
+            setSubjectName={setSubjectName}
+            accountName={accountDisplayName}
             birthDetails={birthDetails}
             setBirthDetails={setBirthDetails}
             enableKundliSync={enableKundliSync}
@@ -263,6 +279,9 @@ function Capture({
   canAfford,
   balance,
   busy,
+  subjectName,
+  setSubjectName,
+  accountName,
   birthDetails,
   setBirthDetails,
   enableKundliSync,
@@ -276,8 +295,11 @@ function Capture({
   canAfford: boolean;
   balance: number;
   busy: boolean;
-  birthDetails: { name: string; dob: string; tob: string; pob: string; lat: number; lon: number; tz: number };
-  setBirthDetails: React.Dispatch<React.SetStateAction<{ name: string; dob: string; tob: string; pob: string; lat: number; lon: number; tz: number }>>;
+  subjectName: string;
+  setSubjectName: React.Dispatch<React.SetStateAction<string>>;
+  accountName: string;
+  birthDetails: { dob: string; tob: string; pob: string; lat: number; lon: number; tz: number };
+  setBirthDetails: React.Dispatch<React.SetStateAction<{ dob: string; tob: string; pob: string; lat: number; lon: number; tz: number }>>;
   enableKundliSync: boolean;
   setEnableKundliSync: React.Dispatch<React.SetStateAction<boolean>>;
   onMeasuring: () => void;
@@ -289,6 +311,8 @@ function Capture({
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
   const fileRef = React.useRef<HTMLInputElement>(null);
+  const nameBoxRef = React.useRef<HTMLDivElement>(null);
+  const nameInputRef = React.useRef<HTMLInputElement>(null);
   const streamRef = React.useRef<MediaStream | null>(null);
   const animFrameRef = React.useRef<number>(0);
   const capturingRef = React.useRef(false);
@@ -296,8 +320,36 @@ function Capture({
 
   const [live, setLive] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+  const [nameError, setNameError] = React.useState(false);
   const [modelLoading, setModelLoading] = React.useState(false);
   const [flashActive, setFlashActive] = React.useState(false);
+
+  const validateSeekerName = React.useCallback((): string | null => {
+    const cleaned = subjectName.trim();
+    if (cleaned) {
+      setNameError(false);
+      return cleaned;
+    }
+    setNameError(true);
+    nameBoxRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => nameInputRef.current?.focus(), 120);
+    toast.error(
+      language === "bn"
+        ? "নামের কম্পন ও সঠিক সামুদ্রিক বিচারের জন্য অনুগ্রহ করে যার মুখ স্ক্যান করছেন তার নাম লিখুন।"
+        : language === "hi"
+        ? "सटीक विश्लेषण के लिए कृपया जिसका चेहरा स्कैन कर रहे हैं उसका नाम दर्ज करें।"
+        : "Please enter the person's Name before scanning for Name Vibration & Samudrika insight.",
+    );
+    return null;
+  }, [subjectName, language]);
+
+  const buildScanMetadata = React.useCallback(
+    (cleanedName: string) =>
+      enableKundliSync
+        ? { ...birthDetails, name: cleanedName, language }
+        : { name: cleanedName, language },
+    [enableKundliSync, birthDetails, language],
+  );
 
   // Real-time feedback state
   const [faceStatus, setFaceStatus] = React.useState<LiveFaceStatus | null>(null);
@@ -322,6 +374,8 @@ function Capture({
   const doCapture = React.useCallback(async () => {
     if (!videoRef.current || capturingRef.current) return;
     if (coins > 0 && !canAfford) return;
+    const validName = validateSeekerName();
+    if (!validName) return;
     capturingRef.current = true;
 
     // Flash animation
@@ -344,13 +398,13 @@ function Capture({
 
     canvas.toBlob((blob) => {
       if (blob) {
-        onScanImage(blob, { ...birthDetails, language });
+        onScanImage(blob, buildScanMetadata(validName));
       } else {
         setError("Failed to capture video frame.");
         onCancelled();
       }
     }, "image/jpeg", 0.98);
-  }, [coins, canAfford, onMeasuring, stopCamera, onScanImage, enableKundliSync, birthDetails, onCancelled]);
+  }, [coins, canAfford, validateSeekerName, onMeasuring, stopCamera, onScanImage, buildScanMetadata, onCancelled]);
 
   // Real-time alignment & 3D facial mesh rendering loop
   const runDetectionLoop = React.useCallback(() => {
@@ -447,10 +501,15 @@ function Capture({
   function onFile(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     if (!file) return;
+    const validName = validateSeekerName();
+    if (!validName) {
+      event.target.value = "";
+      return;
+    }
     setError(null);
     onMeasuring();
     stopCamera();
-    onScanImage(file, { ...birthDetails, language });
+    onScanImage(file, buildScanMetadata(validName));
     event.target.value = "";
   }
 
@@ -562,6 +621,113 @@ function Capture({
         )}
       </div>
 
+      {/* Primary Subject Name Card (Family & Individual Scanning Support) */}
+      <div
+        ref={nameBoxRef}
+        className={cn(
+          "rounded-xl border p-4 text-left space-y-2.5 shadow-xs transition-colors",
+          nameError
+            ? "border-rose-400 bg-rose-50/40 ring-1 ring-rose-300"
+            : "border-brand-500/25 bg-gradient-to-r from-amber-50/60 via-white to-cream-50/60",
+        )}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <span className="flex size-7 items-center justify-center rounded-lg bg-brand-500/20 text-brand-900">
+              <Users className="size-4" />
+            </span>
+            <div>
+              <label
+                htmlFor="face-seeker-name"
+                className="text-xs font-bold text-ink-950 block"
+              >
+                {language === "bn"
+                  ? "যার মুখ স্ক্যান করছেন তার নাম *"
+                  : language === "hi"
+                  ? "जिसका चेहरा स्कैन कर रहे हैं उसका नाम *"
+                  : "Person's Full Name *"}
+              </label>
+              <span className="text-[11px] text-muted-foreground block">
+                {language === "bn"
+                  ? "নিজের অথবা পরিবারের কারও নাম দিন — নাম কম্পন ও সামুদ্রিক রিপোর্ট এই নামেই তৈরি হবে"
+                  : language === "hi"
+                  ? "अपना या परिवार के किसी सदस्य का नाम दर्ज करें — नाम कंपन व रिपोर्ट इसी नाम पर बनेगी"
+                  : "Enter your name or a family member's name — Name Vibration & Archetype insight will be tailored for them"}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            {accountName && subjectName.trim() !== accountName && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSubjectName(accountName);
+                  if (nameError) setNameError(false);
+                }}
+                className="rounded-full border border-brand-300 bg-amber-50 hover:bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-900 transition-colors cursor-pointer"
+              >
+                {language === "bn"
+                  ? "আমার নিজের নাম"
+                  : language === "hi"
+                  ? "मेरा नाम उपयोग करें"
+                  : "Use My Name"}
+              </button>
+            )}
+            {subjectName.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSubjectName("");
+                  setTimeout(() => nameInputRef.current?.focus(), 20);
+                }}
+                className="rounded-full border border-ink-900/15 bg-white hover:bg-cream-100 px-2.5 py-1 text-[10px] font-bold text-ink-700 transition-colors cursor-pointer"
+              >
+                {language === "bn"
+                  ? "অন্যজনের নাম লিখুন"
+                  : language === "hi"
+                  ? "नया नाम लिखें"
+                  : "Clear / Other Person"}
+              </button>
+            )}
+          </div>
+        </div>
+
+        <input
+          id="face-seeker-name"
+          ref={nameInputRef}
+          type="text"
+          value={subjectName}
+          onChange={(e) => {
+            const val = e.target.value;
+            setSubjectName(val);
+            if (nameError && val.trim()) setNameError(false);
+          }}
+          placeholder={
+            language === "bn"
+              ? "যেমন: রাহুল রায় / অনন্যা সেন"
+              : language === "hi"
+              ? "जैसे: राहुल रॉय / अनन्या सेन"
+              : "e.g. Rahul Roy / Ananya Sen"
+          }
+          className={cn(
+            "w-full rounded-xl border bg-white px-3.5 py-2.5 text-xs sm:text-sm font-bold text-ink-950 placeholder:font-medium placeholder:text-muted-foreground/60 focus:outline-none transition-colors",
+            nameError
+              ? "border-rose-400 focus:border-rose-500"
+              : "border-brand-300/60 focus:border-brand-500",
+          )}
+        />
+        {nameError && (
+          <p className="text-[11px] font-semibold text-rose-700">
+            {language === "bn"
+              ? "স্ক্যান করার আগে অনুগ্রহ করে নাম লিখুন (যেমন: রাহুল বা পরিবারের সদস্যের নাম)।"
+              : language === "hi"
+              ? "स्कैन करने से पहले कृपया नाम दर्ज करें।"
+              : "Please enter a name before starting camera capture or uploading a photo."}
+          </p>
+        )}
+      </div>
+
       {/* Kundli Synchronization Toggle & Configuration */}
       <div className="rounded-xl border border-brand-500/20 bg-gradient-to-r from-cream-100/90 via-white to-brand-50/40 p-4 text-left space-y-3 shadow-xs">
         <div className="flex items-center justify-between">
@@ -598,19 +764,7 @@ function Capture({
         </div>
 
         {enableKundliSync && (
-          <div className="pt-3 border-t border-ink-900/10 grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-            <div>
-              <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
-                {language === "bn" ? "নাম (আদ্যক্ষর প্রভাব)" : language === "hi" ? "नाम (अक्षर प्रभाव)" : "Name (Archetype)"}
-              </label>
-              <input
-                type="text"
-                value={birthDetails.name || ""}
-                onChange={(e) => setBirthDetails((prev) => ({ ...prev, name: e.target.value }))}
-                placeholder="e.g. Somya / Rahul"
-                className="w-full px-2.5 py-1.5 rounded-lg border border-ink-900/15 bg-white text-ink-900 text-xs focus:ring-1 focus:ring-brand-500"
-              />
-            </div>
+          <div className="pt-3 border-t border-ink-900/10 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <div>
               <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
                 {language === "bn" ? "জন্ম তারিখ" : language === "hi" ? "जन्म तिथि" : "Birth Date"}
@@ -633,7 +787,7 @@ function Capture({
                 className="w-full px-2.5 py-1.5 rounded-lg border border-ink-900/15 bg-white text-ink-900 text-xs focus:ring-1 focus:ring-brand-500"
               />
             </div>
-            <div className="sm:col-span-3">
+            <div className="sm:col-span-2">
               <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
                 {language === "bn" ? "জন্মস্থান" : language === "hi" ? "जन्म स्थान" : "Birth Place"}
               </label>
@@ -734,7 +888,10 @@ function Capture({
 
         <Button
           variant="secondary"
-          onClick={() => fileRef.current?.click()}
+          onClick={() => {
+            if (!validateSeekerName()) return;
+            fileRef.current?.click();
+          }}
           disabled={busy || (coins > 0 && !canAfford)}
           className="flex-1 sm:flex-initial"
         >
@@ -990,6 +1147,12 @@ function Reading({
   const triZone = scanResult?.tri_zone_analysis || reading.tri_zone_analysis;
   const mahabhuta = scanResult?.pancha_mahabhuta || reading.pancha_mahabhuta;
   const kundliSync = scanResult?.kundli_sync || reading.kundli_sync;
+  const resolvedSubjectName =
+    scanResult?.subject_name ||
+    reading.subject_name ||
+    (scanResult?.name_vibration_insight as { clean_name?: string } | undefined)?.clean_name ||
+    (reading.name_vibration_insight as { clean_name?: string } | undefined)?.clean_name ||
+    null;
 
   const tabs: Array<{ id: ReadingTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
     { id: "features", label: ui.tabFeatures || (isBn ? "সামুদ্রিক লক্ষণ" : isHi ? "सामुद्रिक लक्षण" : "Features"), icon: ScanFace },
@@ -1023,6 +1186,12 @@ function Reading({
             <Sparkles className="size-3.5" />
             {qualityScorePct}% {ui.scanPrecision}
           </span>
+          {resolvedSubjectName && (
+            <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-amber-500/15 text-amber-950 border border-amber-400/40">
+              <UserCheck className="size-3.5 text-amber-700" />
+              {isBn ? "বিশ্লেষিত ব্যক্তি:" : isHi ? "विश्लेषित व्यक्ति:" : "Reading for:"} {resolvedSubjectName}
+            </span>
+          )}
           {kundliSync?.sync_available && (
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-brand-500/20 text-brand-950 border border-brand-400/40">
               <Compass className="size-3.5 text-brand-800" />
@@ -1077,6 +1246,7 @@ function Reading({
             <NameVibrationCard
               data={scanResult?.name_vibration_insight || reading?.name_vibration_insight}
               language={language as "bn" | "hi" | "en"}
+              subjectName={scanResult?.subject_name || reading?.subject_name}
             />
           )}
 
@@ -1539,6 +1709,7 @@ function Reading({
             <NameVibrationCard
               data={scanResult?.name_vibration_insight || reading?.name_vibration_insight}
               language={language as "bn" | "hi" | "en"}
+              subjectName={scanResult?.subject_name || reading?.subject_name}
             />
           )}
 

@@ -58,39 +58,44 @@ export interface NameVibrationInsightData {
 interface NameVibrationCardProps {
   data?: NameVibrationInsightData | null;
   language?: "bn" | "hi" | "en";
+  subjectName?: string | null;
   className?: string;
 }
 
 export function NameVibrationCard({
   data,
   language = "bn",
+  subjectName,
   className,
 }: NameVibrationCardProps) {
-  if (!data || !data.initial_letter) return null;
-
   const lang: VibrationLang = (language as VibrationLang) || "bn";
   const isBn = lang === "bn";
   const isHi = lang === "hi";
+  const initialLetter = data?.initial_letter || "S";
+  const rawTraitsInput = data?.personality_traits;
+  const rawActiveSutras = data?.active_sutras;
 
   // Resolve authentic localized letter details from client canon
   const localized = React.useMemo(() => {
-    return getLetterProfileI18n(data.initial_letter || "S", lang);
-  }, [data.initial_letter, lang]);
+    return getLetterProfileI18n(initialLetter, lang);
+  }, [initialLetter, lang]);
 
   // Parse bullet points from localized personality traits
   const traitsList = React.useMemo(() => {
-    const rawText = localized.personality_traits || data.personality_traits || "";
+    const rawText = localized.personality_traits || rawTraitsInput || "";
     return rawText
       .split(/•|\n/)
       .map((t) => t.trim())
       .filter((t) => t.length > 5);
-  }, [localized.personality_traits, data.personality_traits]);
+  }, [localized.personality_traits, rawTraitsInput]);
 
   // Localize active master sutras
   const activeSutras = React.useMemo(() => {
-    if (!data.active_sutras || data.active_sutras.length === 0) return [];
-    return data.active_sutras.map((s) => getLocalizedSutra(s, lang));
-  }, [data.active_sutras, lang]);
+    if (!rawActiveSutras || rawActiveSutras.length === 0) return [];
+    return rawActiveSutras.map((s) => getLocalizedSutra(s, lang));
+  }, [rawActiveSutras, lang]);
+
+  if (!data || !data.initial_letter) return null;
 
   const archetypeTitle = localized.archetype_title || data.archetype_title;
   const rulingGraha = localized.ruling_graha || data.ruling_graha;
@@ -147,13 +152,13 @@ export function NameVibrationCard({
           </div>
         </div>
 
-        {data.clean_name && data.clean_name.length > 1 && (
+        {(subjectName?.trim() || (data.clean_name && data.clean_name.length > 1)) && (
           <div className="inline-flex self-start sm:self-center items-center gap-2 rounded-xl bg-stone-950/60 px-3.5 py-1.5 border border-amber-500/20">
             <span className="text-[10px] font-bold uppercase text-stone-400">
               {isBn ? "বিশ্লেষিত নাম" : isHi ? "विश्लेषित नाम" : "Subject Name"}:
             </span>
             <span className="text-sm font-black tracking-wide text-amber-300">
-              {data.clean_name}
+              {subjectName?.trim() || data.clean_name}
             </span>
           </div>
         )}

@@ -930,6 +930,8 @@ export const faceReadingApi = {
     const form = new FormData();
     form.append("file", image, image instanceof File ? image.name : "face_capture.jpg");
     if (birth_details) {
+      if (birth_details.name) form.append("name", String(birth_details.name));
+      if (birth_details.language) form.append("language", String(birth_details.language));
       form.append("birth_details", JSON.stringify(birth_details));
     }
     return apiFetch<FaceScanResponse>(endpoints.faceReading.scan, {
