@@ -43,30 +43,52 @@ export function NameCorrectionSection({
     if (bhagyank) setCurrentBhagyank(bhagyank);
   }, [bhagyank]);
 
-  const handleHarmonize = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (!name.trim()) {
-      toast.error(t.emptyNameError);
-      return;
-    }
-    setLoading(true);
-    try {
-      const res = await numerologyApi.correctName({
-        name: name.trim(),
-        mulank: currentMulank,
-        bhagyank: currentBhagyank,
-        target_compound: targetCompound,
-      });
-      if (res) {
-        setResult(res);
-        toast.success(t.successToast);
+  const handleHarmonize = React.useCallback(
+    async (e?: React.FormEvent) => {
+      if (e) e.preventDefault();
+      const trimmed = name.trim();
+      if (!trimmed || !/[A-Za-z]/.test(trimmed)) {
+        toast.error(
+          language === "bn"
+            ? "অনুগ্রহ করে ইংরেজি অক্ষরে একটি নাম লিখুন (যেমন: Samiran)।"
+            : language === "hi"
+            ? "कृपया अंग्रेज़ी अक्षरों में नाम दर्ज करें (जैसे: Samiran)।"
+            : "Please enter a valid name in English letters (e.g. Samiran).",
+        );
+        return;
       }
-    } catch (err: unknown) {
-      toast.error(err instanceof Error ? err.message : "Failed to harmonize name spelling.");
-    } finally {
-      setLoading(false);
+      setLoading(true);
+      try {
+        const res = await numerologyApi.correctName({
+          name: trimmed,
+          mulank: currentMulank,
+          bhagyank: currentBhagyank,
+          target_compound: targetCompound,
+          language,
+        });
+        if (res) {
+          setResult(res);
+          if (e) toast.success(t.successToast);
+        }
+      } catch (err: unknown) {
+        toast.error(err instanceof Error ? err.message : "Failed to harmonize name spelling.");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [name, currentMulank, currentBhagyank, targetCompound, language, t.successToast],
+  );
+
+  // Re-localize displayed results seamlessly when the user toggles language
+  const prevLangRef = React.useRef(language);
+  React.useEffect(() => {
+    if (prevLangRef.current !== language) {
+      prevLangRef.current = language;
+      if (result && /[A-Za-z]/.test(name)) {
+        void handleHarmonize();
+      }
     }
-  };
+  }, [language, result, name, handleHarmonize]);
 
   return (
     <div className="space-y-6">
@@ -239,8 +261,17 @@ export function NameCorrectionSection({
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {result.suggestions.map((sug, idx) => (
+            {result.suggestions.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-border p-5 text-center text-xs text-muted-foreground">
+                {language === "bn"
+                  ? "নির্বাচিত লক্ষ্য সংখ্যার জন্য উপযুক্ত বানান পাওয়া যায়নি — অনুগ্রহ করে 'Auto Best' বেছে নিয়ে আবার চেষ্টা করুন।"
+                  : language === "hi"
+                  ? "चयनित लक्ष्य अंक के लिए उपयुक्त वर्तनी नहीं मिली — कृपया 'Auto Best' चुनकर पुनः प्रयास करें।"
+                  : "No matching spelling found for the exact target — please select 'Auto Best' and harmonize again."}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {result.suggestions.map((sug, idx) => (
                 <div
                   key={idx}
                   className="rounded-2xl border border-brand-500/30 bg-surface p-5 shadow-xs hover:border-brand-500 transition-all space-y-3.5 relative overflow-hidden group"
@@ -300,8 +331,9 @@ export function NameCorrectionSection({
                     </button>
                   </div>
                 </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Master 43-Day Guidance Card */}

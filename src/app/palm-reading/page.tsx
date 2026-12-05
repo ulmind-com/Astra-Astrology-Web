@@ -20,7 +20,9 @@ import {
   ChevronRight,
   Clock,
   Compass,
+  CreditCard,
   Download,
+  Edit3,
   Eye,
   FileText,
   Flame,
@@ -32,6 +34,7 @@ import {
   Info,
   Layers,
   Loader2,
+  Lock,
   Move3d,
   Printer,
   RefreshCw,
@@ -42,7 +45,9 @@ import {
   Sparkles,
   Sun,
   TrendingUp,
+  Unlock,
   Upload,
+  User,
   Waves,
   Wind,
   XCircle,
@@ -57,10 +62,12 @@ import { AudioGuruPlayer } from "@/components/palm-reading/AudioGuruPlayer";
 import { DualHandSynastryView } from "@/components/palm-reading/DualHandSynastryView";
 import { FingersThumbView } from "@/components/palm-reading/FingersThumbView";
 import { PalmBiometricMeshViewer } from "@/components/palm-reading/PalmBiometricMeshViewer";
+import { PalmHeightPredictorCard } from "@/components/palm-reading/PalmHeightPredictorCard";
 import { Button } from "@/components/ui";
 import { palmReadingApi } from "@/lib/api";
 import {
   captureFrame,
+  computeTrimmedMedianCm,
   detectFromVideo,
   drawHandOverlay,
   type PalmStatus,
@@ -69,9 +76,15 @@ import {
   PALM_TRANSLATIONS,
   type PalmLanguage,
 } from "@/lib/palm-reading-translations";
+import {
+  clearPersonalHandScale,
+  loadPersonalHandScale,
+  type PersonalHandScaleRecord,
+} from "@/lib/personal-hand-scale";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
+import { NameVibrationCard } from "@/components/astro/name-vibration-card";
 import { useFeaturePricing } from "@/hooks/use-feature-pricing";
 import {
   FeatureCoinBadge,
@@ -239,11 +252,12 @@ function getYear1YearDetail(age: number, lang: PalmLanguage) {
 }
 
 export default function PalmReadingPage() {
-  const { isSignedIn } = useAuth();
+  const { isSignedIn, user } = useAuth();
   const { getFeature, checkAccess, walletBalance, refresh: refreshWallet } = useFeaturePricing();
   const palmFeature = getFeature("palm_reading");
   const [coinModalOpen, setCoinModalOpen] = React.useState(false);
   const [coinModalReason, setCoinModalReason] = React.useState<"unauthorized" | "insufficient_coins" | "disabled">("insufficient_coins");
+  const [subjectName, setSubjectName] = React.useState("");
 
   const { language, setLanguage } = useLanguage();
   const t = PALM_TRANSLATIONS[language];
@@ -271,11 +285,131 @@ export default function PalmReadingPage() {
   const [selectedAge, setSelectedAge] = React.useState<number>(30);
   const [showOverlay, setShowOverlay] = React.useState(true);
 
-  // Optional Kundli Synchronization state
+  // Optional Kundli Synchronization & Biometric Height Calibration state
   const [syncKundli, setSyncKundli] = React.useState(false);
   const [birthDate, setBirthDate] = React.useState("");
   const [birthTime, setBirthTime] = React.useState("12:00");
   const [birthPlace, setBirthPlace] = React.useState("Kolkata, India");
+  const [biometricGender, setBiometricGender] = React.useState<"female" | "male" | "">("");
+  const [manualHandLengthCm, setManualHandLengthCm] = React.useState("");
+  const [referenceObjectMode, setReferenceObjectMode] = React.useState<
+    "auto" | "iso_card" | "coin_inr_10" | "coin_inr_5" | "none"
+  >("auto");
+  const [profileError, setProfileError] = React.useState<{
+    missingName: boolean;
+    missingGender: boolean;
+  } | null>(null);
+
+  const nameAutoSeededRef = React.useRef(false);
+  const seekerProfileRef = React.useRef<HTMLDivElement>(null);
+  const burstSamplesRef = React.useRef<number[]>([]);
+  const [burstCount, setBurstCount] = React.useState(0);
+  const [editingSeeker, setEditingSeeker] = React.useState(false);
+  const [autoCaptureEnabled, setAutoCaptureEnabled] = React.useState(true);
+  const [autoCountdown, setAutoCountdown] = React.useState<number | null>(null);
+  const [levelTilt, setLevelTilt] = React.useState<{
+    beta: number;
+    gamma: number;
+    flat: boolean;
+  } | null>(null);
+  const [personalScale, setPersonalScale] = React.useState<PersonalHandScaleRecord | null>(null);
+
+  React.useEffect(() => {
+    setPersonalScale(loadPersonalHandScale());
+  }, []);
+
+  React.useEffect(() => {
+    const ug = (user as any)?.gender;
+    if (!biometricGender && (ug === "male" || ug === "female")) {
+      setBiometricGender(ug);
+    }
+    if (!nameAutoSeededRef.current && !subjectName) {
+      const profileName =
+        (user as any)?.full_name || (user as any)?.name || (user as any)?.first_name || "";
+      if (profileName && typeof profileName === "string") {
+        setSubjectName(profileName.trim());
+        nameAutoSeededRef.current = true;
+      }
+    }
+  }, [user, biometricGender, subjectName]);
+
+  React.useEffect(() => {
+    if (!profileError) return;
+    const stillMissingName = profileError.missingName && !subjectName.trim();
+    const stillMissingGender = profileError.missingGender && !biometricGender;
+    if (!stillMissingName && !stillMissingGender) {
+      setProfileError(null);
+    }
+  }, [profileError, subjectName, biometricGender]);
+
+  const validateSeekerDetails = React.useCallback((): boolean => {
+    const missingName = !subjectName.trim();
+    const missingGender = !biometricGender;
+    if (!missingName && !missingGender) {
+      setProfileError(null);
+      return true;
+    }
+    setProfileError({ missingName, missingGender });
+    seekerProfileRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+    if (missingName && missingGender) {
+      toast.error(
+        language === "bn"
+          ? "১০০% নির্ভুল ফলাফলের জন্য অনুগ্রহ করে আপনার নাম লিখুন এবং লিঙ্গ (নারী / পুরুষ) নির্বাচন করুন।"
+          : language === "hi"
+            ? "100% सटीक परिणाम के लिए कृपया अपना नाम दर्ज करें और लिंग (महिला / पुरुष) चुनें।"
+            : "Please enter your Name and select Gender (Female / Male) for a 100% accurate reading.",
+      );
+    } else if (missingName) {
+      toast.error(
+        language === "bn"
+          ? "নামের কম্পন ও সঠিক বিচারের জন্য অনুগ্রহ করে আপনার নাম লিখুন।"
+          : language === "hi"
+            ? "सटीक विश्लेषण के लिए कृपया अपना नाम दर्ज करें।"
+            : "Please enter your Name before scanning for an accurate reading.",
+      );
+    } else {
+      toast.error(
+        language === "bn"
+          ? "সঠিক উচ্চতা ও হস্তরেখা ফলাফলের জন্য অনুগ্রহ করে আপনার লিঙ্গ (নারী / পুরুষ) নির্বাচন করুন।"
+          : language === "hi"
+            ? "सटीक कद और हस्तरेखा परिणाम के लिए कृपया अपना लिंग (महिला / पुरुष) चुनें।"
+            : "Please select your Gender (Female / Male) for an accurate height and palm reading.",
+      );
+    }
+    return false;
+  }, [subjectName, biometricGender, language]);
+
+  const buildScanMetadataPayload = React.useCallback(() => {
+    const resolvedName =
+      subjectName.trim() || (user as any)?.full_name || (user as any)?.name || (user as any)?.first_name || "";
+    const parsedCm = parseFloat(manualHandLengthCm);
+    const validCm = !Number.isNaN(parsedCm) && parsedCm >= 10 && parsedCm <= 28 ? parsedCm : undefined;
+    const burstMedian = computeTrimmedMedianCm(burstSamplesRef.current);
+    const sampleCount = burstSamplesRef.current.length;
+    return {
+      ...(syncKundli && birthDate
+        ? {
+            birth_date: birthDate,
+            birth_time: birthTime,
+            latitude: 22.5726,
+            longitude: 88.3639,
+            timezone_offset: 5.5,
+          }
+        : {}),
+      ...(biometricGender ? { gender: biometricGender } : {}),
+      ...(validCm !== undefined ? { hand_length_cm: validCm } : {}),
+      ...(burstMedian !== null && sampleCount >= 3
+        ? {
+            burst_hand_length_cm: burstMedian,
+            burst_sample_count: sampleCount,
+          }
+        : {}),
+      reference_object: referenceObjectMode,
+      name: resolvedName,
+      language,
+    };
+  }, [subjectName, user, syncKundli, birthDate, birthTime, biometricGender, manualHandLengthCm, referenceObjectMode, language]);
 
   const fileInput = React.useRef<HTMLInputElement>(null);
   const resultsRef = React.useRef<HTMLDivElement>(null);
@@ -351,6 +485,58 @@ export default function PalmReadingPage() {
 
   React.useEffect(() => stopCamera, [stopCamera]);
 
+  const applyPersonalScaleIfApplicable = React.useCallback(
+    async (response: PalmScanResponse): Promise<PalmScanResponse> => {
+      const activeScale = loadPersonalHandScale();
+      setPersonalScale(activeScale);
+      const hp = response?.height_prediction;
+      if (
+        !activeScale ||
+        response?.status !== "ok" ||
+        !hp?.available ||
+        !hp.hand_length_cm ||
+        (hp.measurement_source !== "cv_estimated_3d" &&
+          hp.measurement_source !== "cv_burst_3d")
+      ) {
+        return response;
+      }
+      const scaledCm = Math.max(
+        12.0,
+        Math.min(26.0, Math.round(hp.hand_length_cm * activeScale.scaleFactor * 100) / 100),
+      );
+      try {
+        const res = await palmReadingApi.predictHeight({
+          hand_length_cm: scaledCm,
+          gender: (biometricGender || hp.selected_gender || null) as
+            | "male"
+            | "female"
+            | null,
+          measurement_source: "personal_scale_locked",
+        });
+        if (res) {
+          return {
+            ...response,
+            height_prediction: {
+              ...res,
+              cv_estimated_hand_length_cm: hp.cv_estimated_hand_length_cm,
+              burst_hand_length_cm: hp.burst_hand_length_cm,
+              burst_sample_count: hp.burst_sample_count,
+              boundary_refinement_factor: hp.boundary_refinement_factor,
+              wrist_pin_norm: hp.wrist_pin_norm,
+              knuckle_pin_norm: hp.knuckle_pin_norm,
+              middle_tip_pin_norm: hp.middle_tip_pin_norm,
+              reference_object: hp.reference_object,
+            },
+          };
+        }
+      } catch {
+        // Fallback to raw AI scan gracefully
+      }
+      return response;
+    },
+    [biometricGender],
+  );
+
   const scanBlob = React.useCallback(async (blob: Blob, previewUrl: string) => {
     const access = checkAccess("palm_reading");
     if (!access.allowed) {
@@ -376,17 +562,9 @@ export default function PalmReadingPage() {
     setResult(null);
     setScanning(true);
     try {
-      const birthPayload =
-        syncKundli && birthDate
-          ? {
-              birth_date: birthDate,
-              birth_time: birthTime,
-              latitude: 22.5726,
-              longitude: 88.3639,
-              timezone_offset: 5.5,
-            }
-          : undefined;
-      const response = await palmReadingApi.scan(blob, birthPayload);
+      const birthPayload = buildScanMetadataPayload();
+      const rawResponse = await palmReadingApi.scan(blob, birthPayload);
+      const response = await applyPersonalScaleIfApplicable(rawResponse);
       setResult(response);
       if (response.status === "ok") {
         if (access.requiredCoins > 0) {
@@ -429,11 +607,26 @@ export default function PalmReadingPage() {
       setScanning(false);
       capturingRef.current = false;
     }
-  }, [checkAccess, language, refreshWallet, t.rejectedTitle]);
+  }, [applyPersonalScaleIfApplicable, buildScanMetadataPayload, checkAccess, language, refreshWallet, t.rejectedTitle]);
 
   const startCamera = React.useCallback(async () => {
+    if (!validateSeekerDetails()) return;
     setCameraError(null);
     setResult(null);
+    burstSamplesRef.current = [];
+    setBurstCount(0);
+    setAutoCountdown(null);
+    // Request iOS Safari DeviceOrientation permission safely inside user gesture
+    try {
+      const devEvt = window.DeviceOrientationEvent as unknown as {
+        requestPermission?: () => Promise<string>;
+      };
+      if (typeof devEvt?.requestPermission === "function") {
+        await devEvt.requestPermission().catch(() => {});
+      }
+    } catch {
+      // Ignore unsupported browsers
+    }
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
@@ -472,6 +665,17 @@ export default function PalmReadingPage() {
           const next = await detectFromVideo(element, performance.now());
           setStatus(next);
 
+          if (
+            next.found &&
+            next.aligned &&
+            typeof next.estimatedHandLengthCm === "number"
+          ) {
+            const buf = burstSamplesRef.current;
+            buf.push(next.estimatedHandLengthCm);
+            if (buf.length > 12) buf.shift();
+            setBurstCount(buf.length);
+          }
+
           if (overlayRef.current) {
             const canvas = overlayRef.current;
             if (canvas.width !== element.videoWidth || canvas.height !== element.videoHeight) {
@@ -497,9 +701,10 @@ export default function PalmReadingPage() {
           : "Could not open camera. You can upload a photo instead.",
       );
     }
-  }, [scanBlob, stopCamera, waitForVideo]);
+  }, [scanBlob, stopCamera, validateSeekerDetails, waitForVideo]);
 
   const handleFile = async (file: File) => {
+    if (!validateSeekerDetails()) return;
     const access = checkAccess("palm_reading");
     if (!access.allowed) {
       if (access.reason === "disabled") {
@@ -538,6 +743,8 @@ export default function PalmReadingPage() {
       return;
     }
 
+    burstSamplesRef.current = [];
+    setBurstCount(0);
     setPreview((old) => {
       if (old?.startsWith("blob:")) URL.revokeObjectURL(old);
       return URL.createObjectURL(file);
@@ -546,7 +753,8 @@ export default function PalmReadingPage() {
     setScanning(true);
 
     try {
-      const response = await palmReadingApi.scan(file);
+      const rawResponse = await palmReadingApi.scan(file, buildScanMetadataPayload());
+      const response = await applyPersonalScaleIfApplicable(rawResponse);
       setResult(response);
       if (response.status === "ok") {
         if (access.requiredCoins > 0) {
@@ -620,6 +828,7 @@ export default function PalmReadingPage() {
   };
 
   const handleDualScan = async () => {
+    if (!validateSeekerDetails()) return;
     if (!leftHandFile || !rightHandFile) {
       toast.error(t.bothHandsRequiredError);
       return;
@@ -651,16 +860,7 @@ export default function PalmReadingPage() {
         fileToBase64(rightHandFile),
       ]);
 
-      const birthPayload =
-        syncKundli && birthDate
-          ? {
-              birth_date: birthDate,
-              birth_time: birthTime,
-              latitude: 22.5726,
-              longitude: 88.3639,
-              timezone_offset: 5.5,
-            }
-          : undefined;
+      const birthPayload = buildScanMetadataPayload();
 
       const primaryFile = primaryHandedness === "Left" ? leftHandFile : rightHandFile;
 
@@ -763,6 +963,8 @@ export default function PalmReadingPage() {
 
   const reset = () => {
     stopCamera();
+    burstSamplesRef.current = [];
+    setBurstCount(0);
     setPreview((old) => {
       if (old?.startsWith("blob:")) URL.revokeObjectURL(old);
       return null;
@@ -806,6 +1008,54 @@ export default function PalmReadingPage() {
       toast.error(error instanceof Error ? error.message : "Failed to capture photo.");
     }
   }, [scanBlob, scanning, stopCamera]);
+
+  // DeviceOrientation 90-degree flat level listener when live camera is active
+  React.useEffect(() => {
+    if (!cameraOn || typeof window === "undefined") {
+      setLevelTilt(null);
+      return;
+    }
+    const handleOrientation = (e: DeviceOrientationEvent) => {
+      if (typeof e.beta !== "number" || typeof e.gamma !== "number") return;
+      if (e.beta === 0 && e.gamma === 0) return;
+      const flat = Math.abs(e.beta) <= 15 && Math.abs(e.gamma) <= 15;
+      setLevelTilt({
+        beta: Math.round(e.beta),
+        gamma: Math.round(e.gamma),
+        flat,
+      });
+    };
+    window.addEventListener("deviceorientation", handleOrientation);
+    return () => window.removeEventListener("deviceorientation", handleOrientation);
+  }, [cameraOn]);
+
+  // Hands-free 3..2..1.. auto-capture countdown once palm is aligned & burst buffered
+  React.useEffect(() => {
+    if (!cameraOn || !autoCaptureEnabled || scanning || capturingRef.current) {
+      setAutoCountdown(null);
+      return;
+    }
+    const isSteady = Boolean(status?.aligned) && burstCount >= 4;
+    if (!isSteady) {
+      setAutoCountdown(null);
+      return;
+    }
+
+    let step = 3;
+    setAutoCountdown(3);
+    const interval = window.setInterval(() => {
+      step -= 1;
+      if (step >= 1) {
+        setAutoCountdown(step);
+      } else {
+        window.clearInterval(interval);
+        setAutoCountdown(null);
+        void handleManualCapture();
+      }
+    }, 360);
+
+    return () => window.clearInterval(interval);
+  }, [cameraOn, autoCaptureEnabled, scanning, status?.aligned, burstCount >= 4, handleManualCapture]);
 
   // Group sections by life area
   const byArea = React.useMemo(() => {
@@ -982,6 +1232,221 @@ export default function PalmReadingPage() {
                 </div>
               ) : null}
 
+              {/* Pre-Scan Seeker Profile: Required Name & Gender + Optional Hand Length (cm) */}
+              {/* Zero-Form Smart Seeker Pill / Expanded Details */}
+              <div
+                ref={seekerProfileRef}
+                className={cn(
+                  "mb-4 rounded-2xl border bg-gradient-to-r from-amber-50/80 via-white to-orange-50/50 shadow-xs transition-all",
+                  subjectName.trim() && biometricGender && !profileError && !editingSeeker
+                    ? "px-4 py-3"
+                    : "p-4 sm:p-5",
+                  profileError
+                    ? "border-rose-400 ring-2 ring-rose-300/70"
+                    : "border-amber-200/90",
+                )}
+              >
+                {subjectName.trim() && biometricGender && !profileError && !editingSeeker ? (
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2 text-xs">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 font-bold text-emerald-800">
+                        <CheckCircle2 className="size-3.5 text-emerald-600" />
+                        {subjectName.trim()} •{" "}
+                        {biometricGender === "female"
+                          ? language === "bn"
+                            ? "নারী"
+                            : language === "hi"
+                              ? "महिला"
+                              : "Female"
+                          : language === "bn"
+                            ? "পুরুষ"
+                            : language === "hi"
+                              ? "पुरुष"
+                              : "Male"}
+                        {manualHandLengthCm ? ` • ${manualHandLengthCm} cm` : ""}
+                      </span>
+                      {personalScale && (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100/80 border border-amber-300/70 px-2.5 py-1 text-[11px] font-bold text-amber-900">
+                          <Lock className="size-3 text-amber-700" />
+                          {language === "bn"
+                            ? `ফোন স্কেল লক (×${personalScale.scaleFactor.toFixed(2)})`
+                            : `Phone Scale (×${personalScale.scaleFactor.toFixed(2)})`}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              clearPersonalHandScale();
+                              setPersonalScale(null);
+                            }}
+                            title="Reset personal phone scale"
+                            className="ml-1 rounded px-1 text-[10px] text-rose-700 hover:bg-white/70 cursor-pointer"
+                          >
+                            <Unlock className="inline size-2.5" />
+                          </button>
+                        </span>
+                      )}
+                      <span className="hidden sm:inline text-[11px] text-muted-foreground">
+                        {language === "bn"
+                          ? "ক্যামেরায় ATM কার্ড বা ₹১০ কয়েন দেখলে অটো ±০.২ সেমি লক হবে"
+                          : "Auto Card / ₹10 Coin lock active silently in camera"}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setEditingSeeker(true)}
+                      className="inline-flex items-center gap-1 rounded-xl border border-amber-200 bg-white px-2.5 py-1 text-[11px] font-bold text-amber-900 hover:bg-amber-50 transition-colors cursor-pointer"
+                    >
+                      <Edit3 className="size-3" />
+                      {language === "bn" ? "পরিবর্তন" : language === "hi" ? "बदलें" : "Edit"}
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex size-8 items-center justify-center rounded-xl bg-amber-500/15 text-amber-700 shrink-0">
+                      <User className="size-4" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs sm:text-sm font-black text-foreground">
+                        {language === "bn"
+                          ? "জাতকের তথ্য (দ্রুত স্ক্যান)"
+                          : language === "hi"
+                            ? "जातक विवरण (त्वरित स्कैन)"
+                            : "Seeker Details (Quick Scan)"}
+                      </h4>
+                      <p className="text-[11px] text-muted-foreground">
+                        {language === "bn"
+                          ? "সঠিক উচ্চতা ও হস্তরেখার জন্য নাম ও লিঙ্গ দিন (একবার দিলেই অটো সেভ থাকে)"
+                          : language === "hi"
+                            ? "सटीक कद व हस्तरेखा परिणाम के लिए नाम व लिंग दर्ज करें"
+                            : "Enter Name & Gender once for 100% accurate height & reading"}
+                      </p>
+                    </div>
+                  </div>
+                  {subjectName.trim() && biometricGender && (
+                    <button
+                      type="button"
+                      onClick={() => setEditingSeeker(false)}
+                      className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[10px] font-bold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
+                    >
+                      {language === "bn" ? "✓ সম্পন্ন" : "✓ Done"}
+                    </button>
+                  )}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                  {/* Full Name Input */}
+                  <div className="sm:col-span-5">
+                    <label
+                      htmlFor="palm-seeker-name"
+                      className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1"
+                    >
+                      {language === "bn"
+                        ? "আপনার নাম *"
+                        : language === "hi"
+                          ? "आपका नाम *"
+                          : "Your Name *"}
+                    </label>
+                    <input
+                      id="palm-seeker-name"
+                      type="text"
+                      value={subjectName}
+                      onChange={(e) => setSubjectName(e.target.value)}
+                      placeholder={
+                        language === "bn"
+                          ? "যেমন: রাহুল / সোম্যা"
+                          : language === "hi"
+                            ? "जैसे: राहुल / सौम्या"
+                            : "e.g. Rahul / Somya"
+                      }
+                      className={cn(
+                        "w-full rounded-xl border bg-white px-3 py-2 text-xs font-bold text-foreground placeholder:font-medium placeholder:text-muted-foreground/60 focus:outline-none transition-colors",
+                        profileError?.missingName
+                          ? "border-rose-400 focus:border-rose-500 ring-1 ring-rose-300"
+                          : "border-amber-200 focus:border-amber-500",
+                      )}
+                    />
+                  </div>
+
+                  {/* Gender Selector */}
+                  <div className="sm:col-span-4">
+                    <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
+                      {language === "bn"
+                        ? "লিঙ্গ (Gender) *"
+                        : language === "hi"
+                          ? "लिंग (Gender) *"
+                          : "Gender *"}
+                    </span>
+                    <div
+                      className={cn(
+                        "grid grid-cols-2 gap-1 rounded-xl border bg-white p-1 transition-colors",
+                        profileError?.missingGender
+                          ? "border-rose-400 ring-1 ring-rose-300"
+                          : "border-amber-200",
+                      )}
+                    >
+                      {(["female", "male"] as const).map((g) => (
+                        <button
+                          key={g}
+                          type="button"
+                          onClick={() => setBiometricGender(g)}
+                          className={cn(
+                            "rounded-lg py-1.5 px-2 text-xs font-bold transition-all cursor-pointer",
+                            biometricGender === g
+                              ? "bg-amber-600 text-white shadow-2xs"
+                              : "text-muted-foreground hover:text-foreground hover:bg-amber-50/60",
+                          )}
+                        >
+                          {g === "female"
+                            ? language === "bn"
+                              ? "নারী (F)"
+                              : language === "hi"
+                                ? "महिला (F)"
+                                : "Female (F)"
+                            : language === "bn"
+                              ? "পুরুষ (M)"
+                              : language === "hi"
+                                ? "पुरुष (M)"
+                                : "Male (M)"}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Optional Ruler Hand Length */}
+                  <div className="sm:col-span-3">
+                    <label
+                      htmlFor="palm-hand-length-cm"
+                      className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1"
+                    >
+                      {language === "bn"
+                        ? "হাতের মাপ (ঐচ্ছিক)"
+                        : language === "hi"
+                          ? "हाथ माप (वैकल्पिक)"
+                          : "Hand Length (Optional)"}
+                    </label>
+                    <div className="flex items-center rounded-xl border border-amber-200 bg-white px-3 py-2">
+                      <Ruler className="size-3.5 text-amber-600 mr-1.5 shrink-0" />
+                      <input
+                        id="palm-hand-length-cm"
+                        type="number"
+                        step="0.5"
+                        min="12"
+                        max="26"
+                        value={manualHandLengthCm}
+                        onChange={(e) => setManualHandLengthCm(e.target.value)}
+                        placeholder={language === "bn" ? "অটো ৩ডি" : language === "hi" ? "ऑटो 3D" : "Auto 3D"}
+                        className="w-full bg-transparent text-xs font-bold text-foreground placeholder:font-medium placeholder:text-muted-foreground/60 focus:outline-none tabular-nums"
+                        aria-label="Optional hand length in centimeters"
+                      />
+                      <span className="text-[10px] font-bold text-muted-foreground ml-1">cm</span>
+                    </div>
+                  </div>
+                </div>
+                  </>
+                )}
+              </div>
+
               {/* Optional Kundli Synchronization Card */}
               <div className="mb-5 rounded-2xl border border-brand-200/80 bg-gradient-to-r from-brand-50/50 via-white to-amber-50/50 p-4 shadow-xs">
                 <div className="flex items-center justify-between gap-3">
@@ -1071,6 +1536,7 @@ export default function PalmReadingPage() {
                 className="sr-only"
                 onChange={(event) => {
                   const file = event.target.files?.[0];
+                  event.target.value = "";
                   if (file) void handleFile(file);
                 }}
               />
@@ -1362,8 +1828,109 @@ export default function PalmReadingPage() {
                     {/* Biometric Laser Scanline */}
                     <div className="laser-scanline" />
 
-                    {/* Biometric Holographic Hand Silhouette Framing Guide */}
+                    {/* Biometric Holographic Hand Silhouette + AR Card/Coin Target Slot */}
                     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center p-3">
+                      {/* Top-of-Camera Interactive Control Pill Strip (Zero Pre-Scan Clutter) */}
+                      <div className="pointer-events-auto absolute top-2.5 inset-x-2.5 flex flex-wrap items-center justify-between gap-1.5 z-30">
+                        <div className="inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-1 text-[10px] font-bold text-white backdrop-blur-md border border-white/15">
+                          <CreditCard className="size-3 text-emerald-300" />
+                          {(
+                            [
+                              { id: "auto" as const, label: language === "bn" ? "অটো" : "Auto" },
+                              { id: "iso_card" as const, label: "Card" },
+                              { id: "coin_inr_10" as const, label: "₹10" },
+                              { id: "coin_inr_5" as const, label: "₹5" },
+                              { id: "none" as const, label: "Off" },
+                            ] as const
+                          ).map((opt) => (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => setReferenceObjectMode(opt.id)}
+                              className={cn(
+                                "rounded-full px-2 py-0.5 transition-colors cursor-pointer",
+                                referenceObjectMode === opt.id
+                                  ? "bg-emerald-500 text-white"
+                                  : "text-white/70 hover:text-white",
+                              )}
+                            >
+                              {opt.label}
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="flex items-center gap-1.5">
+                          {levelTilt && (
+                            <span
+                              className={cn(
+                                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold backdrop-blur-md border",
+                                levelTilt.flat
+                                  ? "border-emerald-400/50 bg-emerald-950/75 text-emerald-200"
+                                  : "border-amber-400/50 bg-amber-950/75 text-amber-200",
+                              )}
+                            >
+                              <span
+                                className={cn(
+                                  "size-2 rounded-full",
+                                  levelTilt.flat ? "bg-emerald-400" : "bg-amber-400 animate-ping",
+                                )}
+                              />
+                              {levelTilt.flat
+                                ? language === "bn"
+                                  ? "৯০° লেভেল ✓"
+                                  : "90° Flat ✓"
+                                : language === "bn"
+                                  ? "ফোন সমান ধরুন"
+                                  : "Hold Flat"}
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => setAutoCaptureEnabled((v) => !v)}
+                            className={cn(
+                              "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-bold backdrop-blur-md cursor-pointer",
+                              autoCaptureEnabled
+                                ? "border-emerald-400/50 bg-emerald-950/80 text-emerald-200"
+                                : "border-white/25 bg-black/65 text-white/75",
+                            )}
+                          >
+                            {autoCaptureEnabled
+                              ? language === "bn"
+                                ? "অটো-ক্লিক: ON"
+                                : "Auto: ON"
+                              : language === "bn"
+                                ? "অটো-ক্লিক: OFF"
+                                : "Auto: OFF"}
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* AR Card / Coin Target Ghost Box (Bottom-Right outside palm silhouette) */}
+                      {referenceObjectMode !== "none" && (
+                        <div className="absolute right-3 bottom-24 z-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-400/65 bg-emerald-950/35 px-2.5 py-2 text-center backdrop-blur-2xs">
+                          <span className="text-[9px] font-black uppercase tracking-wider text-emerald-200">
+                            {referenceObjectMode.startsWith("coin")
+                              ? "₹10 / ₹5 Coin"
+                              : "ATM Card / ₹10"}
+                          </span>
+                          <span className="text-[8px] text-emerald-100/80">
+                            {language === "bn" ? "পাশে সমতলে রাখুন" : "Place beside palm"}
+                          </span>
+                        </div>
+                      )}
+
+                      {/* Hands-Free Auto-Capture Countdown Overlay */}
+                      {autoCountdown !== null && (
+                        <div className="absolute top-14 z-30 flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-600/90 px-4 py-1.5 text-sm font-black text-white shadow-xl animate-bounce">
+                          <span>📸</span>
+                          <span>
+                            {language === "bn"
+                              ? `স্থির থাকুন... ${autoCountdown}`
+                              : `Hold steady... ${autoCountdown}`}
+                          </span>
+                        </div>
+                      )}
+
                       <div className="relative flex flex-col items-center justify-center">
                         <svg
                           viewBox="0 0 220 300"
@@ -1430,6 +1997,11 @@ export default function PalmReadingPage() {
                         {status?.handedness && (
                           <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-white/90">
                             {status.handedness === "Left" ? t.leftHand : t.rightHand}
+                          </span>
+                        )}
+                        {burstCount >= 1 && (
+                          <span className="rounded-full border border-emerald-400/40 bg-emerald-950/75 px-2.5 py-1 text-[10px] font-bold text-emerald-200 tabular-nums">
+                            {burstCount >= 3 ? `3D Burst ${burstCount}/12` : `Locking ${burstCount}/12`}
                           </span>
                         )}
                       </div>
@@ -1566,7 +2138,9 @@ export default function PalmReadingPage() {
 
                   <button
                     type="button"
-                    onClick={() => fileInput.current?.click()}
+                    onClick={() => {
+                      if (validateSeekerDetails()) fileInput.current?.click();
+                    }}
                     disabled={scanning || (palmFeature ? !palmFeature.enabled : false)}
                     className="flex w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface-muted py-3.5 text-xs font-bold text-foreground press transition-colors hover:bg-surface disabled:opacity-50"
                   >
@@ -1678,6 +2252,18 @@ export default function PalmReadingPage() {
                           <h3 className="text-xl font-black text-foreground sm:text-2xl">
                             {handTypeInfo.title}
                           </h3>
+                          {result.hand_type.vedic_shape && (
+                            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50/90 px-3 py-0.5 text-[11px] font-bold text-amber-900">
+                              <Sparkles className="size-3 text-amber-600" />
+                              <span>
+                                {language === "bn"
+                                  ? `বৈদিক আকৃতি: ${result.hand_type.vedic_shape_bn || result.hand_type.vedic_shape}`
+                                  : language === "hi"
+                                  ? `वैदिक आकार: ${result.hand_type.vedic_shape_hi || result.hand_type.vedic_shape}`
+                                  : `Vedic Shape: ${result.hand_type.vedic_shape}`}
+                              </span>
+                            </div>
+                          )}
                           <p className="text-xs font-medium text-brand-900">
                             {handTypeInfo.subtitle}
                           </p>
@@ -1757,6 +2343,14 @@ export default function PalmReadingPage() {
                 {/* Tab: Overview (Traced Overlay + Primary Features) */}
                 {activeTab === "overview" && (
                   <div className="space-y-6">
+                    {/* Name Vibration & Archetype Insight */}
+                    {result.name_vibration_insight && (result.name_vibration_insight as any).initial_letter && (
+                      <NameVibrationCard
+                        data={result.name_vibration_insight}
+                        language={language as "bn" | "hi" | "en"}
+                      />
+                    )}
+
                     {/* Ayurvedic Prana & Karmic Energy Matrix */}
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                       {/* Karmic Hand Role */}
@@ -1822,6 +2416,20 @@ export default function PalmReadingPage() {
                         </div>
                       )}
                     </div>
+
+                    {/* Samudrika Hand-Length Height Predictor */}
+                    <PalmHeightPredictorCard
+                      prediction={result.height_prediction}
+                      language={language}
+                      defaultGender={biometricGender || null}
+                      previewUrl={preview}
+                      fallbackOverlayUrl={result.overlay_image}
+                      onUpdatePrediction={(updated) => {
+                        setResult((prev) =>
+                          prev ? { ...prev, height_prediction: updated } : null,
+                        );
+                      }}
+                    />
 
                     {/* Sacred Marks Spotlight Banner */}
                     {result.sacred_marks && result.sacred_marks.filter((m) => m.found).length > 0 && (
@@ -2081,6 +2689,14 @@ export default function PalmReadingPage() {
                 {/* Tab: Vedic Temperament Archetypes (Nature through palm.docx) */}
                 {activeTab === "archetype" && (
                   <div className="space-y-6">
+                    {/* Name Vibration & Archetype Insight */}
+                    {result.name_vibration_insight && (result.name_vibration_insight as any).initial_letter && (
+                      <NameVibrationCard
+                        data={result.name_vibration_insight}
+                        language={language as "bn" | "hi" | "en"}
+                      />
+                    )}
+
                     {/* Hero Archetype Card */}
                     {result.temperament_archetype && result.temperament_archetype.primary_archetype ? (
                       <div className="overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-950 via-ink-950 to-brand-950 p-6 text-white shadow-xl">
@@ -2302,12 +2918,24 @@ export default function PalmReadingPage() {
                             </span>
                           </div>
 
-                          <h4 className="mt-3 text-base font-extrabold text-foreground">{loop.name}</h4>
+                          <h4 className="mt-3 text-base font-extrabold text-foreground">
+                            {language === "bn"
+                              ? loop.name_bn || loop.name
+                              : language === "hi"
+                              ? loop.name_hi || loop.name
+                              : loop.name}
+                          </h4>
                           <p className="text-xs font-semibold text-cyan-600">{loop.sanskrit_name}</p>
                           <p className="mt-1 text-[11px] text-muted-foreground font-medium">
                             {language === "bn" ? "অবস্থান:" : language === "hi" ? "स्थान:" : "Location:"} {loop.location}
                           </p>
-                          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{loop.meaning}</p>
+                          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                            {language === "bn"
+                              ? loop.meaning_bn || loop.meaning
+                              : language === "hi"
+                              ? loop.meaning_hi || loop.meaning
+                              : loop.meaning}
+                          </p>
 
                           <p className="mt-3 text-[10px] font-semibold text-muted-foreground/70 flex items-center gap-1">
                             <FileText className="size-3" />
@@ -2426,14 +3054,32 @@ export default function PalmReadingPage() {
                               ? "संवेदनशील अंग व मेरिडियन"
                               : "Organ Meridian Sensitivities"}
                           </h4>
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            {result.medical_constitution.organ_sensitivities?.map((org, i) => (
-                              <div key={i} className="rounded-2xl border border-border bg-surface-muted/50 p-3.5">
-                                <span className="block text-xs font-extrabold text-foreground">{org.organ}</span>
-                                <span className="block text-[10px] text-brand-600 font-bold">{org.marker}</span>
-                                <span className="mt-1 block text-[11px] text-muted-foreground">{org.advice}</span>
-                              </div>
-                            ))}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            {result.medical_constitution.organ_sensitivities?.map((org, i) => {
+                              const needsCare =
+                                /caution|attention|sensitive|hypo|hyper|elevated/i.test(org.status || "");
+                              return (
+                                <div key={i} className="rounded-2xl border border-border bg-surface-muted/50 p-4">
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="block text-xs font-extrabold text-foreground">
+                                      {language === "bn" ? org.organ_bn || org.organ : org.organ}
+                                    </span>
+                                    <span
+                                      className={cn(
+                                        "rounded-full px-2.5 py-0.5 text-[10px] font-bold border",
+                                        needsCare
+                                          ? "bg-amber-50 text-amber-800 border-amber-200"
+                                          : "bg-emerald-50 text-emerald-700 border-emerald-200",
+                                      )}
+                                    >
+                                      {org.status}
+                                    </span>
+                                  </div>
+                                  <span className="mt-1 block text-[10px] text-brand-600 font-bold">{org.marker}</span>
+                                  <span className="mt-1.5 block text-[11px] leading-relaxed text-muted-foreground">{org.advice}</span>
+                                </div>
+                              );
+                            })}
                           </div>
                         </div>
 
@@ -2859,7 +3505,11 @@ export default function PalmReadingPage() {
                                   {mark.sanskrit_name}
                                 </span>
                                 <h4 className="text-lg font-black text-foreground">
-                                  {mark.name}
+                                  {language === "bn"
+                                    ? mark.name_bn || mark.name
+                                    : language === "hi"
+                                    ? mark.name_hi || mark.name
+                                    : mark.name}
                                 </h4>
                               </div>
 
@@ -2896,7 +3546,11 @@ export default function PalmReadingPage() {
                               </div>
 
                               <p className="text-xs leading-relaxed text-muted-foreground">
-                                {mark.significance}
+                                {language === "bn"
+                                  ? mark.meaning_bn || mark.significance
+                                  : language === "hi"
+                                  ? mark.meaning_hi || mark.significance
+                                  : mark.significance}
                               </p>
                             </div>
 
@@ -3128,6 +3782,19 @@ export default function PalmReadingPage() {
                 {/* Tab: Details & Geometry */}
                 {activeTab === "details" && (
                   <div className="space-y-6">
+                    <PalmHeightPredictorCard
+                      prediction={result.height_prediction}
+                      language={language}
+                      defaultGender={biometricGender || null}
+                      previewUrl={preview}
+                      fallbackOverlayUrl={result.overlay_image}
+                      onUpdatePrediction={(updated) => {
+                        setResult((prev) =>
+                          prev ? { ...prev, height_prediction: updated } : null,
+                        );
+                      }}
+                    />
+
                     <div className="rounded-3xl border border-border bg-white p-6 shadow-xs">
                       <h3 className="text-sm font-black text-foreground">
                         {language === "bn"

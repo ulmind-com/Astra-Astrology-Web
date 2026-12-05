@@ -891,6 +891,11 @@ export default function DashaCalculatorPage() {
           currentPlace={place}
           currentLat={latitude}
           currentLon={longitude}
+          birthDate={{
+            year: parseInt(year, 10) || undefined,
+            month: parseInt(month, 10) || undefined,
+            day: parseInt(day, 10) || undefined,
+          }}
         />
 
         {/* Results Section */}

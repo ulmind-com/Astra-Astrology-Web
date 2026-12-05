@@ -84,6 +84,7 @@ export const endpoints = {
   },
 
   appointments: {
+    astrologers: "/appointments/astrologers",
     book: "/appointments",
     mine: "/appointments/mine",
     quote: "/appointments/quote",
@@ -129,6 +130,9 @@ export const endpoints = {
     detail: (id: string) => `/palm-reading/mine/${id}`,
     timelineAge: "/palm-reading/timeline-age",
     dualMatch: "/palm-reading/dual-match",
+    heightPrediction: "/palm-reading/height-prediction",
+    heightReverseCheck: "/palm-reading/height-reverse-check",
+    heightChart: "/palm-reading/height-chart",
   },
   faceReading: {
     availability: "/face-reading/availability",

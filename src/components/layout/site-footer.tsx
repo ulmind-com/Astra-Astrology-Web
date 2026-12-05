@@ -1,12 +1,12 @@
 "use client";
 
 import * as React from "react";
-import { FaApple, FaFacebookF, FaGooglePlay, FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
+import { FaFacebookF, FaGooglePlay, FaInstagram, FaLinkedinIn, FaYoutube } from "react-icons/fa";
 import Image from "next/image";
 import "./site-footer.css";
 import Link from "next/link";
 import { Year } from "@/components/ui";
-import { APP_STORE_URL, AppWaitlistModal, PLAY_STORE_URL } from "@/components/home/app-waitlist-modal";
+import { AppWaitlistModal, PLAY_STORE_URL } from "@/components/home/app-waitlist-modal";
 import { useLanguage } from "@/providers/language-provider";
 import type { AstrologyLanguage } from "@/types";
 
@@ -219,7 +219,7 @@ function useMeadowVideo() {
 export function SiteFooter() {
   const { language } = useLanguage();
   const columns = [...getFooterColumns(language), companyColumn(language)];
-  const [waitlistStore, setWaitlistStore] = React.useState<"android" | "ios" | null>(null);
+  const [waitlistStore, setWaitlistStore] = React.useState<"android" | null>(null);
   const videoRef = useMeadowVideo();
 
   const socials = [
@@ -229,18 +229,18 @@ export function SiteFooter() {
     { label: "YouTube", Icon: FaYoutube, href: process.env.NEXT_PUBLIC_YOUTUBE_URL || "/support" },
   ];
 
-  const storeButton = (platform: "android" | "ios") => {
-    const url = platform === "android" ? PLAY_STORE_URL : APP_STORE_URL;
-    const Icon = platform === "android" ? FaGooglePlay : FaApple;
-    const label = platform === "android" ? "Google Play" : "App Store";
-    const aria = platform === "android" ? "Get it on Google Play" : "Download on the App Store";
+  const storeButton = () => {
+    const url = PLAY_STORE_URL;
+    const Icon = FaGooglePlay;
+    const label = "Google Play";
+    const aria = "Get it on Google Play";
     return url ? (
-      <a key={platform} href={url} target="_blank" rel="noopener noreferrer" aria-label={aria} className="dlf-btn">
+      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={aria} className="dlf-btn">
         <Icon aria-hidden />
         {label}
       </a>
     ) : (
-      <button key={platform} type="button" onClick={() => setWaitlistStore(platform)} aria-label={aria} className="dlf-btn">
+      <button type="button" onClick={() => setWaitlistStore("android")} aria-label={aria} className="dlf-btn">
         <Icon aria-hidden />
         {label}
       </button>
@@ -273,7 +273,7 @@ export function SiteFooter() {
             <span className="dlf-brand__mark">
               <Image src="/logo.png" alt="" width={30} height={30} />
             </span>
-            <span className="font-voyage text-[24px] font-normal leading-none tracking-[-0.01em] text-[#1c1613] select-none inline-flex items-center">
+            <span className="font-voyage text-[30px] sm:text-[34px] font-normal leading-none tracking-[0.01em] text-[#1c1613] select-none inline-flex items-center pt-0.5">
               DivinLink
             </span>
           </Link>
@@ -295,8 +295,7 @@ export function SiteFooter() {
               </svg>
               {pick(language, "Consult for Free", "ফ্রি পরামর্শ নিন", "फ्री परामर्श लें")}
             </Link>
-            {storeButton("android")}
-            {storeButton("ios")}
+            {storeButton()}
           </div>
           <p className="dlf-brand__copy">
             © <Year /> DivinLink. {pick(language, "All rights reserved.", "সর্বস্বত্ব সংরক্ষিত।", "सर्वाधिकार सुरक्षित।")}

@@ -26,6 +26,11 @@ import {
   Car,
   Landmark,
   Trophy,
+  Volume2,
+  HeartPulse,
+  Activity,
+  ShieldCheck,
+  Home,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -93,6 +98,7 @@ export default function NumerologyPage() {
   const [gender, setGender] = React.useState<"male" | "female" | "other">("male");
   const [mobileNumber, setMobileNumber] = React.useState("9876543210");
   const [predictionYear, setPredictionYear] = React.useState<number>(new Date().getFullYear());
+  const [callingNamesCount, setCallingNamesCount] = React.useState<number>(1);
 
   const [loading, setLoading] = React.useState(false);
   const [data, setData] = React.useState<NumerologyCalculateResponse | null>(null);
@@ -157,6 +163,7 @@ export default function NumerologyPage() {
         gender,
         mobile_number: mobileNumber.trim() ? mobileNumber.trim() : undefined,
         prediction_year: predictionYear || undefined,
+        calling_names_count: callingNamesCount,
       });
       if (res) {
         setData(res);
@@ -435,7 +442,7 @@ export default function NumerologyPage() {
                 </div>
               )}
               <form onSubmit={handleCalculate} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5">
                   <div>
                     <label className="block text-xs font-semibold text-foreground-muted mb-1.5">
                       {t.fullName}
@@ -491,6 +498,23 @@ export default function NumerologyPage() {
                       className="w-full bg-surface border border-border/80 rounded-xl px-3 py-2 text-sm text-foreground focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
                       placeholder={t.mobileNumberPlaceholder}
                     />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-foreground-muted mb-1.5">
+                      {language === "bn" ? "ডাকনামের সংখ্যা" : language === "hi" ? "पुकारू नाम संख्या" : "Nicknames Count"}
+                    </label>
+                    <select
+                      value={callingNamesCount}
+                      onChange={(e) => setCallingNamesCount(Number(e.target.value))}
+                      className="w-full bg-surface border border-border/80 rounded-xl px-3 py-2 text-sm text-foreground focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+                    >
+                      <option value={1}>{language === "bn" ? "১টি (একক নাম)" : "1 (Primary)"}</option>
+                      <option value={2}>{language === "bn" ? "২টি ডাকনাম" : "2 Nicknames"}</option>
+                      <option value={3}>{language === "bn" ? "৩টি ডাকনাম" : "3 Nicknames"}</option>
+                      <option value={4}>{language === "bn" ? "৪টি ডাকনাম" : "4 Nicknames"}</option>
+                      <option value={5}>{language === "bn" ? "৫+ ডাকনাম" : "5+ Nicknames"}</option>
+                    </select>
                   </div>
 
                   <div className="flex items-end">
@@ -719,13 +743,15 @@ export default function NumerologyPage() {
               </div>
             )}
 
-            {/* Tab 3: Name Analysis */}
+            {/* Tab 3: Name Analysis & Sound Vibrations */}
             {activeTab === "name" && (
               <div className="rounded-2xl border border-border/80 bg-surface p-5 sm:p-7 shadow-xs space-y-6">
+                {/* Header Summary */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border/70 pb-4">
                   <div>
-                    <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                      {t.nameAnalysisTitle}
+                    <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+                      <Volume2 className="size-4 text-brand-600 dark:text-brand-400" />
+                      {t.nameAnalysisTitle} • চ্যালডিয়ান ধ্বনিবিজ্ঞান
                     </div>
                     <h3 className="text-2xl font-serif font-black text-foreground mt-1">
                       {data.name_analysis.full_name}
@@ -743,34 +769,229 @@ export default function NumerologyPage() {
                   </div>
                 </div>
 
+                {/* Compound Description */}
                 <div className="p-4 rounded-xl bg-surface-muted/40 border border-border/70 text-xs sm:text-sm leading-relaxed text-foreground">
                   {data.name_analysis.compound_description}
                 </div>
 
-                {/* Syllable Alert */}
-                {data.name_analysis.negative_syllables_found.length > 0 && (
-                  <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-xs text-red-900 dark:text-red-200 flex items-start gap-2.5">
-                    <ShieldAlert className="size-5 text-red-600 shrink-0 mt-0.5" />
+                {/* Nicknames Energy Dissipation Warning */}
+                {data.name_analysis.calling_names_warning && (
+                  <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs text-amber-950 dark:text-amber-200 flex items-start gap-2.5">
+                    <ShieldAlert className="size-5 text-amber-600 shrink-0 mt-0.5" />
                     <div>
                       <div className="font-bold">
-                        {language === "bn"
-                          ? "সতর্কতা: ক্ষতিকর সিলেবল চিহ্নিত হয়েছে!"
-                          : language === "hi"
-                          ? "सावधानी: नकारात्मक ध्वनि खंड पहचाने गए!"
-                          : "Warning: Negative Syllables Detected!"}
+                        {language === "bn" ? "অসংখ্য ডাকনামের শক্তিক্ষয় সতর্কতা (Multiple Nicknames Warning)" : "Multiple Nicknames Energy Alert"}
                       </div>
-                      <p className="mt-1">
-                        {language === "bn"
-                          ? `নামের মধ্যে ক্ষতিকর ধ্বনি (${data.name_analysis.negative_syllables_found.join(", ")}) রয়েছে, যা ক্লায়েন্ট ডকুমেন্ট (Name Numerology/01.pdf) অনুযায়ী শুভ কম্পাউন্ডকেও ক্ষতিগ্রস্ত করে।`
-                          : language === "hi"
-                          ? `नाम में नकारात्मक ध्वनि (${data.name_analysis.negative_syllables_found.join(", ")}) मौजूद है, जो शास्त्र अनुसार शुभ संयुक्त अंक को भी प्रभावित करती है।`
-                          : `The name contains negative syllables (${data.name_analysis.negative_syllables_found.join(", ")}) that can impair auspicious compound vibrations.`}
+                      <p className="mt-1 leading-relaxed">
+                        {data.name_analysis.calling_names_warning}
                       </p>
                     </div>
                   </div>
                 )}
 
-                {/* Letters Sound Vibrations */}
+                {/* Phonetic Sound Vibrations Engine Showcase */}
+                <div className="rounded-xl border border-border/80 bg-surface-muted/20 p-4 sm:p-5 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border/60 pb-3">
+                    <div className="flex items-center gap-2">
+                      <Volume2 className="size-5 text-brand-600 dark:text-brand-400" />
+                      <div>
+                        <h4 className="text-sm font-bold text-foreground">
+                          {language === "bn" ? "ধ্বনি তরঙ্গ বিজ্ঞান (Acoustic Phonetics)" : "Phonetic Sound Vibrations Engine"}
+                        </h4>
+                        <p className="text-[11px] text-muted-foreground">
+                          {language === "bn" ? "শাস্ত্রীয় শুভ ধ্বনি (Victory/Wealth) ও অশুভ ধ্বনি (Loss/Conflict) স্ক্যানিং" : "Binary Auspicious vs Inauspicious Phonemes Scan"}
+                        </p>
+                      </div>
+                    </div>
+                    {data.name_analysis.sound_vibration_score !== undefined && (
+                      <div className="flex items-center gap-2 bg-surface px-3 py-1.5 rounded-lg border border-border/70 text-xs font-bold text-foreground">
+                        <Activity className="size-3.5 text-brand-600" />
+                        <span>তরঙ্গ স্কোর: {data.name_analysis.sound_vibration_score}/100</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Auspicious Sounds Found */}
+                  {data.name_analysis.auspicious_sounds && data.name_analysis.auspicious_sounds.length > 0 && (
+                    <div className="space-y-2">
+                      <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
+                        <CheckCircle2 className="size-4" />
+                        {language === "bn" ? "শনাক্তকৃত শুভ বিজয় ও ঐশ্বর্য ধ্বনি (Auspicious Good Sounds):" : "Auspicious Sounds Detected:"}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {data.name_analysis.auspicious_sounds.map((sound, idx) => (
+                          <div key={idx} className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs space-y-1">
+                            <div className="flex items-center justify-between">
+                              <span className="font-mono font-black text-sm text-emerald-700 dark:text-emerald-300">
+                                '{sound.cluster}' ধ্বনি
+                              </span>
+                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 font-semibold">
+                                {sound.category}
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-foreground-muted leading-relaxed">
+                              {sound.meaning}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Inauspicious Sounds Found */}
+                  {data.name_analysis.inauspicious_sounds && data.name_analysis.inauspicious_sounds.length > 0 ? (
+                    <div className="space-y-2 pt-2">
+                      <div className="text-xs font-bold text-red-600 dark:text-red-400 flex items-center gap-1.5">
+                        <ShieldAlert className="size-4" />
+                        {language === "bn" ? "শনাক্তকৃত অশুভ ধ্বনি ও প্রতিকার (Inauspicious Bad Sounds):" : "Inauspicious Sounds & Hazards:"}
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {data.name_analysis.inauspicious_sounds.map((sound, idx) => (
+                          <div key={idx} className="p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-xs space-y-1.5">
+                            <div className="flex items-center justify-between">
+                              <span className="font-mono font-black text-sm text-red-700 dark:text-red-300">
+                                '{sound.cluster}' ধ্বনি
+                              </span>
+                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-800 dark:text-red-200 font-semibold">
+                                {sound.category}
+                              </span>
+                            </div>
+                            <p className="text-[11px] text-red-950 dark:text-red-200 leading-relaxed">
+                              <strong className="text-red-700 dark:text-red-400">ক্ষতিকর প্রভাব:</strong> {sound.hazard}
+                            </p>
+                            <p className="text-[11px] text-foreground-muted leading-relaxed">
+                              <strong className="text-emerald-700 dark:text-emerald-400">প্রতিকার:</strong> {sound.remedy}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="p-3 bg-emerald-500/5 border border-emerald-500/20 rounded-xl text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+                      <ShieldCheck className="size-4 text-emerald-600 shrink-0" />
+                      <span>{language === "bn" ? "নামের মধ্যে কোনো ক্ষতিকর শূন্যতা বা সংঘাতের অশুভ ধ্বনি পাওয়া যায়নি।" : "No inauspicious negative syllables detected in name."}</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* 14 Master Cross-System Synthesis Sutras Active Insights */}
+                {data.name_analysis.active_sutras && data.name_analysis.active_sutras.length > 0 && (
+                  <div className="space-y-3">
+                    <h4 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
+                      <Sparkles className="size-4 text-brand-600" />
+                      {language === "bn" ? "সক্রিয় শাস্ত্রীয় সমন্বয় সূত্র (Active Master Sutras)" : "Active Cross-System Synthesis Sutras"}
+                    </h4>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {data.name_analysis.active_sutras.map((sutra, idx) => (
+                        <div
+                          key={idx}
+                          className={`p-3.5 rounded-xl border text-xs space-y-2 ${
+                            sutra.manifestation_severity === "high_blessing"
+                              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-950 dark:text-emerald-200"
+                              : sutra.manifestation_severity === "high_caution"
+                              ? "bg-red-500/10 border-red-500/30 text-red-950 dark:text-red-200"
+                              : "bg-surface-muted/50 border-border/80 text-foreground"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2 border-b border-border/60 pb-1.5">
+                            <span className="font-bold text-xs">
+                              {sutra.title_bn || sutra.title}
+                            </span>
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-surface border border-border/70 font-semibold shrink-0">
+                              সূত্র #{sutra.sutra_id}
+                            </span>
+                          </div>
+                          <p className="text-[11px] italic text-muted-foreground">
+                            "{sutra.hindi_sutra}"
+                          </p>
+                          <p className="text-[11px] leading-relaxed">
+                            {sutra.bengali_sutra}
+                          </p>
+                          <div className="pt-1 border-t border-border/50 text-[11px] text-foreground-muted">
+                            <strong className="text-brand-600 dark:text-brand-400">বাস্তবায়ন নির্দেশিকা: </strong>
+                            {sutra.actionable_guidance}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* First Letter Occult Profile & Vastu Guidance */}
+                {data.name_analysis.first_letter_profile && (
+                  <div className="rounded-xl border border-border/80 bg-surface p-4 sm:p-5 space-y-4">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-3">
+                      <div className="flex items-center gap-2.5">
+                        <div className="size-9 rounded-xl bg-brand-500 text-ink-950 font-serif font-black text-xl flex items-center justify-center shadow-xs">
+                          {data.name_analysis.first_letter_profile.letter}
+                        </div>
+                        <div>
+                          <h4 className="text-sm font-bold text-foreground">
+                            {language === "bn" ? `আদ্যক্ষর '${data.name_analysis.first_letter_profile.letter}' এর রূপ ও বাস্তু নির্দেশ` : `Initial '${data.name_analysis.first_letter_profile.letter}' Profile & Vastu Rules`}
+                          </h4>
+                          <p className="text-[11px] text-brand-700 dark:text-brand-400 font-semibold">
+                            {data.name_analysis.first_letter_profile.archetype_title} • {data.name_analysis.first_letter_profile.ruling_graha}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="text-xs font-semibold text-muted-foreground">
+                        উপাদান: {data.name_analysis.first_letter_profile.sound_element} • দিক: {data.name_analysis.first_letter_profile.direction_affinity}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs leading-relaxed">
+                      {data.name_analysis.first_letter_profile.vastu_bedroom_rule && (
+                        <div className="p-3 bg-surface-muted/50 border border-border/70 rounded-xl space-y-1">
+                          <div className="font-bold text-foreground flex items-center gap-1.5">
+                            <Home className="size-3.5 text-brand-600" />
+                            {language === "bn" ? "বাস্তু ও শয়নকক্ষ সূত্র" : "Vastu Living Space Rule"}
+                          </div>
+                          <p className="text-muted-foreground text-[11px]">
+                            {data.name_analysis.first_letter_profile.vastu_bedroom_rule}
+                          </p>
+                        </div>
+                      )}
+
+                      {data.name_analysis.first_letter_profile.seating_posture_rule && (
+                        <div className="p-3 bg-surface-muted/50 border border-border/70 rounded-xl space-y-1">
+                          <div className="font-bold text-foreground flex items-center gap-1.5">
+                            <Compass className="size-3.5 text-brand-600" />
+                            {language === "bn" ? "বসার অবস্থান ও শারীরিক মুদ্রা" : "Seating Ergonomics & Posture"}
+                          </div>
+                          <p className="text-muted-foreground text-[11px]">
+                            {data.name_analysis.first_letter_profile.seating_posture_rule}
+                          </p>
+                        </div>
+                      )}
+
+                      {data.name_analysis.first_letter_profile.health_tendency && (
+                        <div className="p-3 bg-surface-muted/50 border border-border/70 rounded-xl space-y-1">
+                          <div className="font-bold text-foreground flex items-center gap-1.5">
+                            <HeartPulse className="size-3.5 text-brand-600" />
+                            {language === "bn" ? "স্বাস্থ্য দুর্বলতা ও শারীরিক লক্ষণ" : "Health Vulnerabilities"}
+                          </div>
+                          <p className="text-muted-foreground text-[11px]">
+                            {data.name_analysis.first_letter_profile.health_tendency}
+                          </p>
+                        </div>
+                      )}
+
+                      {data.name_analysis.first_letter_profile.behavioral_quirks && (
+                        <div className="p-3 bg-surface-muted/50 border border-border/70 rounded-xl space-y-1">
+                          <div className="font-bold text-foreground flex items-center gap-1.5">
+                            <Activity className="size-3.5 text-brand-600" />
+                            {language === "bn" ? "দৈনন্দিন স্বভাব ও অভ্যাস" : "Behavioral Quirks & Micro-Signals"}
+                          </div>
+                          <p className="text-muted-foreground text-[11px]">
+                            {data.name_analysis.first_letter_profile.behavioral_quirks}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {/* Letters Sound Vibrations Grid */}
                 <div>
                   <h4 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">
                     {t.letterSoundsTitle}
@@ -780,12 +1001,13 @@ export default function NumerologyPage() {
                       <div key={idx} className="p-3 bg-surface-muted/40 border border-border/70 rounded-xl text-center space-y-1">
                         <div className="text-xl font-serif font-black text-brand-600">{ltr.letter}</div>
                         <div className="text-xs font-semibold text-foreground">{t.valueLabel} {ltr.value}</div>
-                        <div className="text-[10px] text-muted-foreground truncate">{ltr.sound_element}</div>
+                        <div className="text-[10px] text-muted-foreground truncate">{ltr.sound_element} • {ltr.ruling_graha || ""}</div>
                       </div>
                     ))}
                   </div>
                 </div>
 
+                {/* Final Recommendation */}
                 <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs text-amber-950 dark:text-amber-200">
                   <span className="font-bold">{t.recommendationLabel} </span>
                   {data.name_analysis.recommendation}

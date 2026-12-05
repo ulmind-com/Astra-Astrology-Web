@@ -67,6 +67,10 @@ export interface PalmScanResponse {
     confidence?: number;
     palm_aspect?: number;
     finger_palm_ratio?: number;
+    vedic_shape?: string;
+    vedic_shape_bn?: string;
+    vedic_shape_hi?: string;
+    vedic_shape_desc_en?: string;
   };
   measurements: Record<string, number>;
   measurement_details: Record<string, { key: string; value: number; description: string }>;
@@ -98,10 +102,14 @@ export interface PalmScanResponse {
   sacred_marks?: Array<{
     id: string;
     name: string;
+    name_bn?: string;
+    name_hi?: string;
     sanskrit_name: string;
     found: boolean;
     location_norm: number[];
     significance: string;
+    meaning_bn?: string;
+    meaning_hi?: string;
     rarity: string;
     auspicious: boolean;
   }>;
@@ -139,6 +147,8 @@ export interface PalmScanResponse {
   fingers_thumb_analysis?: FingersThumbAnalysis;
   timeline_1year_summary?: Timeline1YearAge;
   dual_hand_synastry?: DualHandMatchResult;
+  name_vibration_insight?: Record<string, any>;
+  height_prediction?: HeightPredictionResult;
 
   overlay_image: string | null;
   response_image: string | null;
@@ -152,12 +162,16 @@ export interface PalmScanResponse {
 export interface DermatoglyphicLoop {
   id: string;
   name: string;
+  name_bn?: string;
+  name_hi?: string;
   sanskrit_name: string;
   category: string;
   found: boolean;
   confidence: number;
   location: string;
   meaning: string;
+  meaning_bn?: string;
+  meaning_hi?: string;
   source: string;
 }
 
@@ -204,6 +218,7 @@ export interface MedicalConstitution {
   };
   organ_sensitivities: Array<{
     organ: string;
+    organ_bn?: string;
     marker: string;
     status: string;
     advice: string;
@@ -248,10 +263,14 @@ export interface PalmReadingRecord {
   sacred_marks?: Array<{
     id: string;
     name: string;
+    name_bn?: string;
+    name_hi?: string;
     sanskrit_name: string;
     found: boolean;
     location_norm: number[];
     significance: string;
+    meaning_bn?: string;
+    meaning_hi?: string;
     rarity: string;
     auspicious: boolean;
   }>;
@@ -289,6 +308,8 @@ export interface PalmReadingRecord {
   fingers_thumb_analysis?: FingersThumbAnalysis;
   timeline_1year_summary?: Timeline1YearAge;
   dual_hand_synastry?: DualHandMatchResult;
+  name_vibration_insight?: Record<string, any>;
+  height_prediction?: HeightPredictionResult;
 
   overlay_image: string | null;
   coins_charged: number;
@@ -320,6 +341,13 @@ export interface FingersThumbAnalysis {
   spread_stance_en: string;
   spread_stance_bn: string;
   spread_stance_hi: string;
+  phalange_shape_en?: string;
+  phalange_shape_bn?: string;
+  phalange_shape_hi?: string;
+  cognitive_pace_en?: string;
+  cognitive_pace_bn?: string;
+  leukonychia_detected?: boolean;
+  tip_dryness_index?: number;
   lunula_score: number;
   nail_health_en: string;
   nail_health_bn: string;
@@ -362,5 +390,89 @@ export interface DualHandMatchResult {
   karma_advice_en: string;
   karma_advice_bn: string;
   karma_advice_hi: string;
+}
+
+export type HeightMeasurementSource =
+  | "manual_calibrated"
+  | "screen_dpi_calibrated"
+  | "pin_calibrated"
+  | "personal_scale_locked"
+  | "reference_card_calibrated"
+  | "reference_coin_calibrated"
+  | "cv_burst_3d"
+  | "cv_estimated_3d"
+  | "unavailable";
+
+export interface ReferenceObjectResult {
+  detected: boolean;
+  type: string;
+  px_per_cm?: number | null;
+  calibrated_hand_length_cm?: number | null;
+  confidence?: number;
+  bbox_norm?: [number, number, number, number] | null;
+  quad_norm?: number[][] | null;
+  center_norm?: [number, number] | null;
+  radius_norm?: number | null;
+  reason?: string;
+}
+
+export type HandSizeBand = "petite" | "balanced_medium" | "tall_broad";
+
+export interface GenderHeightPrediction {
+  gender: "female" | "male";
+  hand_length_cm: number;
+  snapped_chart_cm: number;
+  chart_status: "within_chart" | "below_chart" | "above_chart";
+  within_chart_bounds: boolean;
+  size_band?: HandSizeBand;
+  height_range_ft_in: string;
+  height_min_ft: number;
+  height_min_in: number;
+  height_max_ft: number;
+  height_max_in: number;
+  height_min_total_in: number;
+  height_max_total_in: number;
+  height_midpoint_in: number;
+  height_range_cm: string;
+  height_min_cm: number;
+  height_max_cm: number;
+  height_midpoint_cm: number;
+  continuous_height_in: number;
+  continuous_height_cm: number;
+  summary_en: string;
+  summary_bn: string;
+  summary_hi: string;
+}
+
+export interface HeightChartRow {
+  hand_length_cm: number;
+  height_range_ft_in: string;
+  height_range_cm: string;
+}
+
+export interface HeightPredictionResult {
+  available: boolean;
+  measurement_source: HeightMeasurementSource;
+  hand_length_cm: number | null;
+  snapped_chart_cm: number | null;
+  cv_estimated_hand_length_cm: number | null;
+  burst_hand_length_cm?: number | null;
+  burst_sample_count?: number | null;
+  boundary_refinement_factor?: number | null;
+  manual_hand_length_cm: number | null;
+  wrist_pin_norm?: [number, number] | null;
+  knuckle_pin_norm?: [number, number] | null;
+  middle_tip_pin_norm?: [number, number] | null;
+  reference_object?: ReferenceObjectResult;
+  selected_gender: "female" | "male" | null;
+  primary_prediction: GenderHeightPrediction | null;
+  predictions_by_gender: Partial<Record<"female" | "male", GenderHeightPrediction>>;
+  chart_reference?: {
+    female: HeightChartRow[];
+    male: HeightChartRow[];
+  };
+  calibration_note_en: string;
+  calibration_note_bn: string;
+  calibration_note_hi: string;
 }
 

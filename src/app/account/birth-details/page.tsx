@@ -25,19 +25,36 @@ import { cn } from "@/lib/utils";
  * A small, curated list rather than the full IANA set: almost every user is in
  * one of these, and a wrong timezone silently produces a wrong chart.
  */
-const TIMEZONES = [
+const FALLBACK_TIMEZONES = [
   "Asia/Kolkata",
-  "Asia/Dubai",
   "Asia/Kathmandu",
   "Asia/Dhaka",
   "Asia/Colombo",
   "Asia/Karachi",
+  "Asia/Dubai",
   "Asia/Singapore",
+  "Australia/Sydney",
+  "Australia/Melbourne",
+  "Australia/Brisbane",
+  "Australia/Perth",
+  "Australia/Adelaide",
   "Europe/London",
   "America/New_York",
   "America/Los_Angeles",
-  "Australia/Sydney",
 ];
+
+function getAvailableTimezones(): string[] {
+  try {
+    const intl = Intl as typeof Intl & { supportedValuesOf?: (key: string) => string[] };
+    if (typeof intl.supportedValuesOf === "function") {
+      const all = intl.supportedValuesOf("timeZone");
+      if (Array.isArray(all) && all.length > 0) return all;
+    }
+  } catch {
+    // Fallback below
+  }
+  return FALLBACK_TIMEZONES;
+}
 
 export default function BirthDetailsPage() {
   const { data: profile, isLoading, error } = useProfile();
@@ -412,7 +429,7 @@ export default function BirthDetailsPage() {
       </Card>
 
       <datalist id="timezones">
-        {TIMEZONES.map((zone) => (
+        {getAvailableTimezones().map((zone) => (
           <option key={zone} value={zone} />
         ))}
       </datalist>

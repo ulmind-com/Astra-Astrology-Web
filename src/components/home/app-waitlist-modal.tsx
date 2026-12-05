@@ -9,11 +9,11 @@ import { api } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 
 export const PLAY_STORE_URL = process.env.NEXT_PUBLIC_PLAY_STORE_URL?.trim() || "";
-export const APP_STORE_URL = process.env.NEXT_PUBLIC_APP_STORE_URL?.trim() || "";
+export const APP_STORE_URL = "";
 
 interface AppWaitlistModalProps {
   open: boolean;
-  platform: "android" | "ios" | null;
+  platform: "android" | null;
   onClose: () => void;
 }
 
@@ -35,7 +35,7 @@ export function AppWaitlistModal({ open, platform, onClose }: AppWaitlistModalPr
 
     setSubmitting(true);
     try {
-      const storeLabel = platform === "ios" ? "Apple App Store (iOS)" : "Google Play Store (Android)";
+      const storeLabel = "Google Play Store (Android)";
       await api.post(
         endpoints.support.contact,
         {
@@ -57,7 +57,7 @@ export function AppWaitlistModal({ open, platform, onClose }: AppWaitlistModalPr
     }
   };
 
-  const storeTitle = platform === "ios" ? "DivinLink for iOS (App Store)" : "DivinLink for Android (Google Play)";
+  const storeTitle = "DivinLink for Android (Google Play)";
 
   return (
     <Modal open={open} onClose={onClose} title={storeTitle}>

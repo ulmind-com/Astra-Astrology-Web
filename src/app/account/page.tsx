@@ -40,7 +40,7 @@ export default function ProfilePage() {
     gender: "undisclosed" as Gender,
     marital_status: "undisclosed" as MaritalStatus,
     occupation: "",
-    language: "bn",
+    language: "en",
   });
   const [uploading, setUploading] = React.useState(false);
   const fileRef = React.useRef<HTMLInputElement>(null);
@@ -82,7 +82,7 @@ export default function ProfilePage() {
       gender: profile.gender,
       marital_status: profile.marital_status,
       occupation: profile.occupation ?? "",
-      language: profile.language || language || "bn",
+      language: profile.language || language || "en",
     });
   }, [profile, language]);
 

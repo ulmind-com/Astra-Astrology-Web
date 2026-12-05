@@ -317,7 +317,7 @@ function SampleMatchReportModal({
         <div className="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
           <div className="space-y-1">
             <span className="inline-block text-[11px] font-bold text-amber-800 tracking-wider uppercase">
-              {language === "bn" ? "বৈদিক যোটক বিচার নমুনা" : "Vedic Milan Sample Preview"}
+              {language === "bn" ? "বৈদিক যোটক বিচার নমুনা" : language === "hi" ? "वैदिक कुंडली मिलान नमूना" : "Vedic Milan Sample Preview"}
             </span>
             <h3 className="font-display text-xl font-extrabold text-stone-900">
               {t.sampleReportTitle}
@@ -339,52 +339,65 @@ function SampleMatchReportModal({
         <div className="space-y-4 text-xs">
           <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-50 to-amber-500/10 border border-amber-300 text-center space-y-1">
             <div className="text-2xl font-black text-amber-950 font-serif">
-              28 / 36 {language === "bn" ? "গুণ প্রাপ্ত (উত্তম মিলন)" : "Gunas (Favorable Alliance)"}
+              28 / 36 {language === "bn" ? "গুণ প্রাপ্ত (উত্তম মিলন)" : language === "hi" ? "गुण प्राप्त (उत्तम मिलान)" : "Gunas (Favorable Alliance)"}
             </div>
             <p className="text-xs font-semibold text-emerald-800">
-              ✓ {language === "bn" ? "দাম্পত্য জীবনের জন্য এটি অত্যন্ত শুভ ও সমৃদ্ধিশালী মিলন" : "Highly auspicious and harmonious alliance for a joyful marriage"}
+              ✓ {language === "bn" ? "দাম্পত্য জীবনের জন্য এটি অত্যন্ত শুভ ও সমৃদ্ধিশালী মিলন" : language === "hi" ? "दांपत्य जीवन के लिए यह अत्यंत शुभ एवं सुखद मिलान है" : "Highly auspicious and harmonious alliance for a joyful marriage"}
             </p>
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-            <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-              <span className="block text-[11px] text-stone-500">বর্ণ (Varna - 1 Pt)</span>
-              <span className="font-bold text-stone-900">1 / 1 (সম্পূর্ণ)</span>
-            </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-              <span className="block text-[11px] text-stone-500">বশ্য (Vashya - 2 Pts)</span>
-              <span className="font-bold text-stone-900">2 / 2 (সম্পূর্ণ)</span>
-            </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-              <span className="block text-[11px] text-stone-500">তারা (Tara - 3 Pts)</span>
-              <span className="font-bold text-stone-900">3 / 3 (সম্পূর্ণ)</span>
-            </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-              <span className="block text-[11px] text-stone-500">যোনি (Yoni - 4 Pts)</span>
-              <span className="font-bold text-stone-900">3 / 4 (অনুকূল)</span>
-            </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-              <span className="block text-[11px] text-stone-500">মৈত্রী (Maitri - 5 Pts)</span>
-              <span className="font-bold text-stone-900">5 / 5 (সম্পূর্ণ)</span>
-            </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-              <span className="block text-[11px] text-stone-500">গণ (Gana - 6 Pts)</span>
-              <span className="font-bold text-stone-900">6 / 6 (দেব গণ)</span>
-            </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-              <span className="block text-[11px] text-stone-500">ভকূট (Bhakoot - 7 Pts)</span>
-              <span className="font-bold text-stone-900">7 / 7 (শুভ)</span>
-            </div>
-            <div className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-              <span className="block text-[11px] text-stone-500">নাড়ী (Nadi - 8 Pts)</span>
-              <span className="font-bold text-stone-900">8 / 8 (নাড়ী দোষ মুক্ত)</span>
-            </div>
+            {[
+              {
+                label: language === "bn" ? "বর্ণ (১ পয়েন্ট)" : language === "hi" ? "वर्ण (१ अंक)" : "Varna (1 Pt)",
+                val: language === "bn" ? "1 / 1 (সম্পূর্ণ)" : language === "hi" ? "1 / 1 (पूर्ण)" : "1 / 1 (Full)",
+              },
+              {
+                label: language === "bn" ? "বশ্য (২ পয়েন্ট)" : language === "hi" ? "वश्य (२ अंक)" : "Vashya (2 Pts)",
+                val: language === "bn" ? "2 / 2 (সম্পূর্ণ)" : language === "hi" ? "2 / 2 (पूर्ण)" : "2 / 2 (Full)",
+              },
+              {
+                label: language === "bn" ? "তারা (৩ পয়েন্ট)" : language === "hi" ? "तारा (३ अंक)" : "Tara (3 Pts)",
+                val: language === "bn" ? "3 / 3 (সম্পূর্ণ)" : language === "hi" ? "3 / 3 (पूर्ण)" : "3 / 3 (Full)",
+              },
+              {
+                label: language === "bn" ? "যোনি (৪ পয়েন্ট)" : language === "hi" ? "योनि (४ अंक)" : "Yoni (4 Pts)",
+                val: language === "bn" ? "3 / 4 (অনুকূল)" : language === "hi" ? "3 / 4 (अनुकूल)" : "3 / 4 (Favorable)",
+              },
+              {
+                label: language === "bn" ? "গ্রহ মৈত্রী (৫ পয়েন্ট)" : language === "hi" ? "ग्रह मैत्री (५ अंक)" : "Maitri (5 Pts)",
+                val: language === "bn" ? "5 / 5 (সম্পূর্ণ)" : language === "hi" ? "5 / 5 (पूर्ण)" : "5 / 5 (Full)",
+              },
+              {
+                label: language === "bn" ? "গণ (৬ পয়েন্ট)" : language === "hi" ? "गण (६ अंक)" : "Gana (6 Pts)",
+                val: language === "bn" ? "6 / 6 (দেব গণ)" : language === "hi" ? "6 / 6 (देव गण)" : "6 / 6 (Deva Gana)",
+              },
+              {
+                label: language === "bn" ? "ভকূট (৭ পয়েন্ট)" : language === "hi" ? "भकूट (७ अंक)" : "Bhakoot (7 Pts)",
+                val: language === "bn" ? "7 / 7 (শুভ)" : language === "hi" ? "7 / 7 (शुभ)" : "7 / 7 (Auspicious)",
+              },
+              {
+                label: language === "bn" ? "নাড়ী (৮ পয়েন্ট)" : language === "hi" ? "नाड़ी (८ अंक)" : "Nadi (8 Pts)",
+                val: language === "bn" ? "8 / 8 (দোষমুক্ত)" : language === "hi" ? "8 / 8 (दोषमुक्त)" : "8 / 8 (Clear)",
+              },
+            ].map((item, idx) => (
+              <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-stone-50">
+                <span className="block text-[11px] text-stone-500">{item.label}</span>
+                <span className="font-bold text-stone-900">{item.val}</span>
+              </div>
+            ))}
           </div>
 
           <div className="p-3.5 rounded-xl border border-stone-200 bg-white space-y-1">
-            <h4 className="font-bold text-stone-900">মাঙ্গলিক দোষ বিশ্লেষণ:</h4>
+            <h4 className="font-bold text-stone-900">
+              {language === "bn" ? "মাঙ্গলিক দোষ বিশ্লেষণ:" : language === "hi" ? "मांगलिक दोष विश्लेषण:" : "Manglik Dosha Analysis:"}
+            </h4>
             <p className="text-stone-600 text-xs">
-              বর এবং কনে উভয়েরই কুন্ডলীতে মাঙ্গলিক ভারসাম্য অনুকূল রয়েছে। কোনো কুজ দোষের ক্ষতিকর প্রভাব নেই।
+              {language === "bn"
+                ? "বর এবং কনে উভয়েরই কুন্ডলীতে মাঙ্গলিক ভারসাম্য অনুকূল রয়েছে। কোনো কুজ দোষের ক্ষতিকর প্রভাব নেই।"
+                : language === "hi"
+                ? "वर और वधू दोनों की कुंडली में मांगलिक संतुलन अनुकूल है। कोई हानिकारक कुज दोष प्रभाव नहीं है।"
+                : "Both the groom's and bride's charts show balanced Mars placement with no adverse Kuja Dosha obstacle."}
             </p>
           </div>
         </div>
@@ -396,7 +409,7 @@ function SampleMatchReportModal({
             onClick={onClose}
             className="rounded-xl border border-stone-200 px-4 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-50 transition-colors cursor-pointer"
           >
-            {language === "bn" ? "বন্ধ করুন" : "Close"}
+            {language === "bn" ? "বন্ধ করুন" : language === "hi" ? "बंद करें" : "Close"}
           </button>
           <button
             type="button"
@@ -406,7 +419,7 @@ function SampleMatchReportModal({
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#f39419] hover:bg-[#e6860c] px-4 py-2 text-xs font-bold text-stone-950 shadow-xs transition-colors cursor-pointer"
           >
             <Download className="size-3.5" />
-            <span>{language === "bn" ? "প্রিন্ট / পিডিএফ ডাউনলোড" : "Print / Save PDF"}</span>
+            <span>{language === "bn" ? "প্রিন্ট / পিডিএফ ডাউনলোড" : language === "hi" ? "प्रिंट / PDF सहेजें" : "Print / Save PDF"}</span>
           </button>
         </div>
       </div>
@@ -1617,21 +1630,21 @@ export default function KundliMatchingPage() {
                 <table className="w-full text-left text-xs sm:text-sm">
                   <thead className="bg-stone-50 border-b border-stone-200 text-stone-700 font-bold">
                     <tr>
-                      <th className="py-2.5 px-3">Koota</th>
-                      <th className="py-2.5 px-3 text-center">Points</th>
-                      <th className="py-2.5 px-3">Area of Life & Vedic Significance</th>
+                      <th className="py-2.5 px-3">{language === "bn" ? "কূট" : language === "hi" ? "कूट" : "Koota"}</th>
+                      <th className="py-2.5 px-3 text-center">{language === "bn" ? "পয়েন্ট" : language === "hi" ? "अंक" : "Points"}</th>
+                      <th className="py-2.5 px-3">{language === "bn" ? "জীবনের ক্ষেত্র ও বৈদিক গুরুত্ব" : language === "hi" ? "जीवन क्षेत्र एवं वैदिक महत्व" : "Area of Life & Vedic Significance"}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-stone-100 text-stone-600">
                     {[
-                      { koota: "Varna (বর্ণ)", pts: 1, desc: language === "bn" ? "আধ্যাত্মিক সামঞ্জস্য এবং উভয়ের আত্মসম্মানের ভারসাম্য" : language === "hi" ? "आध्यात्मिक अनुकूलता और अहंकार का संतुलन" : "Spiritual compatibility, ego alignment and mutual respect" },
-                      { koota: "Vashya (বশ্য)", pts: 2, desc: language === "bn" ? "পারস্পরিক আকর্ষণ, মানসিক নিয়ন্ত্রণ ও দাম্পত্য আনুগত্য" : language === "hi" ? "आपसी आकर्षण, नियंत्रण और निष्ठा" : "Mutual attraction, influence, emotional control and power dynamics" },
-                      { koota: "Tara (তারা)", pts: 3, desc: language === "bn" ? "জন্ম নক্ষত্রের শুভত্ব, ভাগ্য ও দীর্ঘায়ুর অনুকূলতা" : language === "hi" ? "जन्म नक्षत्र अनुकूलता, भाग्य और खुशहाली" : "Birth star compatibility, destiny and partner's well-being" },
-                      { koota: "Yoni (যোনি)", pts: 4, desc: language === "bn" ? "দৈহিক আকর্ষণ, ঘনিষ্ঠতা ও জৈবিক সঙ্গতি" : language === "hi" ? "शारीरिक अनुकूलता, अंतरंगता और यौन संतुष्टि" : "Physical intimacy, sexual compatibility and mutual affection" },
-                      { koota: "Graha Maitri (গ্রহ মৈত্রী)", pts: 5, desc: language === "bn" ? "চন্দ্র রাশির অধিপতিদের বন্ধুত্ব, মানসিক মিলন ও দৃষ্টিভঙ্গির মিল" : language === "hi" ? "मानसिक तालमेल, चंद्रमा के स्वामियों की मित्रता" : "Mental and intellectual friendship, communication and worldview" },
-                      { koota: "Gana (গণ)", pts: 6, desc: language === "bn" ? "স্বভাব ও মেজাজ (দেব, নর বা রাক্ষস গণ) এর সামঞ্জস্য" : language === "hi" ? "स्वभाव और व्यवहारिक अनुकूलता (देव, मनुष्य, राक्षस)" : "Temperamental and behavioral harmony between social instincts" },
-                      { koota: "Bhakoot (ভকূট)", pts: 7, desc: language === "bn" ? "পারিবারিক সমৃদ্ধি, দীর্ঘমেয়াদী ভালোবাসা ও অর্থভাগ্য" : language === "hi" ? "पारिवारिक समृद्धि, प्रेम और आर्थिक स्थिति" : "Family prosperity, emotional depth, longevity and financial flow" },
-                      { koota: "Nadi (নাড়ী)", pts: 8, desc: language === "bn" ? "জিনগত অনুকূলতা, স্নায়বিক স্বাস্থ্য ও সুস্থ সন্তানসন্ততি" : language === "hi" ? "आनुवंशिक संगतता, स्वास्थ्य और स्वस्थ संतान" : "Genetic compatibility, nervous and physiological health, progeny" },
+                      { koota: language === "bn" ? "বর্ণ" : language === "hi" ? "वर्ण" : "Varna", pts: 1, desc: language === "bn" ? "আধ্যাত্মিক সামঞ্জস্য এবং উভয়ের আত্মসম্মানের ভারসাম্য" : language === "hi" ? "आध्यात्मिक अनुकूलता और अहंकार का संतुलन" : "Spiritual compatibility, ego alignment and mutual respect" },
+                      { koota: language === "bn" ? "বশ্য" : language === "hi" ? "वश्य" : "Vashya", pts: 2, desc: language === "bn" ? "পারস্পরিক আকর্ষণ, মানসিক নিয়ন্ত্রণ ও দাম্পত্য আনুগত্য" : language === "hi" ? "आपसी आकर्षण, नियंत्रण और निष्ठा" : "Mutual attraction, influence, emotional control and power dynamics" },
+                      { koota: language === "bn" ? "তারা" : language === "hi" ? "तारा" : "Tara", pts: 3, desc: language === "bn" ? "জন্ম নক্ষত্রের শুভত্ব, ভাগ্য ও দীর্ঘায়ুর অনুকূলতা" : language === "hi" ? "जन्म नक्षत्र अनुकूलता, भाग्य और खुशहाली" : "Birth star compatibility, destiny and partner's well-being" },
+                      { koota: language === "bn" ? "যোনি" : language === "hi" ? "योनि" : "Yoni", pts: 4, desc: language === "bn" ? "দৈহিক আকর্ষণ, ঘনিষ্ঠতা ও জৈবিক সঙ্গতি" : language === "hi" ? "शारीरिक अनुकूलता, अंतरंगता और यौन संतुष्टि" : "Physical intimacy, sexual compatibility and mutual affection" },
+                      { koota: language === "bn" ? "গ্রহ মৈত্রী" : language === "hi" ? "ग्रह मैत्री" : "Graha Maitri", pts: 5, desc: language === "bn" ? "চন্দ্র রাশির অধিপতিদের বন্ধুত্ব, মানসিক মিলন ও দৃষ্টিভঙ্গির মিল" : language === "hi" ? "मानसिक तालमेल, चंद्रमा के स्वामियों की मित्रता" : "Mental and intellectual friendship, communication and worldview" },
+                      { koota: language === "bn" ? "গণ" : language === "hi" ? "गण" : "Gana", pts: 6, desc: language === "bn" ? "স্বভাব ও মেজাজ (দেব, নর বা রাক্ষস গণ) এর সামঞ্জস্য" : language === "hi" ? "स्वभाव और व्यवहारिक अनुकूलता (देव, मनुष्य, राक्षस)" : "Temperamental and behavioral harmony between social instincts" },
+                      { koota: language === "bn" ? "ভকূট" : language === "hi" ? "भकूट" : "Bhakoot", pts: 7, desc: language === "bn" ? "পারিবারিক সমৃদ্ধি, দীর্ঘমেয়াদী ভালোবাসা ও অর্থভাগ্য" : language === "hi" ? "पारिवारिक समृद्धि, प्रेम और आर्थिक स्थिति" : "Family prosperity, emotional depth, longevity and financial flow" },
+                      { koota: language === "bn" ? "নাড়ী" : language === "hi" ? "नाड़ी" : "Nadi", pts: 8, desc: language === "bn" ? "জিনগত অনুকূলতা, স্নায়বিক স্বাস্থ্য ও সুস্থ সন্তানসন্ততি" : language === "hi" ? "आनुवंशिक संगतता, स्वास्थ्य और स्वस्थ संतान" : "Genetic compatibility, nervous and physiological health, progeny" },
                     ].map((row, idx) => (
                       <tr key={idx} className="hover:bg-amber-50/30 transition-colors">
                         <td className="py-2.5 px-3 font-bold text-stone-900">{row.koota}</td>
@@ -2189,6 +2202,8 @@ export default function KundliMatchingPage() {
                         <span className="text-xs font-semibold text-stone-500">
                           {language === "bn"
                             ? "৩৬-গুণ শক্তির সুষম বিশ্লেষণ"
+                            : language === "hi"
+                            ? "३६-गुण शक्ति का संतुलित विश्लेषण"
                             : "Balanced 36-Guna Energy Distribution"}
                         </span>
                       </div>

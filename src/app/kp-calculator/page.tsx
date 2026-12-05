@@ -935,8 +935,16 @@ export default function KPCalculatorPage() {
             setPlace(loc.place);
             setLatitude(loc.latitude);
             setLongitude(loc.longitude);
-            if (loc.timezone) setTimezone(String(loc.timezone));
+            if (loc.timezone != null) setTimezone(String(loc.timezone));
             setIsMapModalOpen(false);
+          }}
+          currentPlace={place}
+          currentLat={latitude}
+          currentLon={longitude}
+          birthDate={{
+            year: parseInt(year, 10) || undefined,
+            month: parseInt(month, 10) || undefined,
+            day: parseInt(day, 10) || undefined,
           }}
         />
 

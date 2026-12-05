@@ -1022,13 +1022,22 @@ export interface KundliYogaItem {
   name: string;
   is_present: boolean;
   description: string;
+  description_en?: string;
+  description_bn?: string;
+  description_hi?: string;
   auspicious: boolean;
 }
 
 export interface KundliActiveYogaDetail {
   name: string;
   description: string;
+  description_en?: string;
+  description_bn?: string;
+  description_hi?: string;
   effects: string;
+  effects_en?: string;
+  effects_bn?: string;
+  effects_hi?: string;
 }
 
 export interface PlanetaryDignityItem {
@@ -1069,12 +1078,15 @@ export interface HousePredictionItem {
   occupants_bn: string[];
   occupants_hi?: string[];
   overview: string;
+  overview_en?: string;
   overview_bn: string;
   overview_hi: string;
   career_wealth_effect: string;
+  career_wealth_effect_en?: string;
   career_wealth_effect_bn: string;
   career_wealth_effect_hi: string;
   relationship_family_effect: string;
+  relationship_family_effect_en?: string;
   relationship_family_effect_bn: string;
   relationship_family_effect_hi: string;
 }
@@ -1104,18 +1116,22 @@ export interface DoshaAnalysisItem {
   severity_bn: string;
   severity_hi?: string;
   specific_type?: string | null;
+  specific_type_en?: string | null;
   specific_type_bn?: string | null;
   specific_type_hi?: string | null;
   cancellation_reason?: string | null;
+  cancellation_reason_en?: string | null;
   cancellation_reason_bn?: string | null;
   cancellation_reason_hi?: string | null;
   remedy: string;
+  remedy_en?: string;
   remedy_bn: string;
   remedy_hi: string;
 }
 
 export interface GemstoneItem {
   category: string;
+  category_en?: string;
   category_bn: string;
   category_hi?: string;
   stone_name: string;
@@ -1135,7 +1151,11 @@ export interface GemstoneItem {
   wearing_day_bn: string;
   wearing_day_hi?: string;
   beej_mantra: string;
+  beej_mantra_en?: string;
+  beej_mantra_bn?: string;
+  beej_mantra_hi?: string;
   benefit: string;
+  benefit_en?: string;
   benefit_bn: string;
   benefit_hi?: string;
 }
@@ -1145,16 +1165,20 @@ export interface PersonalRemedies {
   lucky_stone: GemstoneItem;
   career_stone: GemstoneItem;
   rudraksha_recommendation: string;
+  rudraksha_recommendation_en?: string;
   rudraksha_recommendation_bn: string;
   rudraksha_recommendation_hi: string;
   ishta_devata: string;
+  ishta_devata_en?: string;
   ishta_devata_bn: string;
   ishta_devata_hi: string;
   lucky_colors: string[];
+  lucky_colors_en?: string[];
   lucky_colors_bn: string[];
   lucky_colors_hi?: string[];
   lucky_numbers: number[];
   favorable_direction: string;
+  favorable_direction_en?: string;
   favorable_direction_bn: string;
   favorable_direction_hi?: string;
 }
@@ -1169,9 +1193,11 @@ export interface CurrentDashaInfo {
   start_date: string;
   end_date: string;
   verdict: string;
+  verdict_en?: string;
   verdict_bn: string;
   verdict_hi: string;
   guidance: string;
+  guidance_en?: string;
   guidance_bn: string;
   guidance_hi: string;
 }

@@ -28,7 +28,7 @@ export type PageMeta = S["PageMeta"];
 // -------------------------------------------------------------------- auth
 export type AuthResult = S["AuthResult"];
 export type TokenPair = S["TokenPair"];
-export type UserPublic = S["UserPublic"];
+export type UserPublic = S["UserPublic"] & { language?: string };
 export type OtpSentResult = S["OtpSentResult"];
 export type EmailAvailability = S["EmailAvailability"];
 export type UserRole = S["UserRole"] | "purohit";
@@ -782,6 +782,8 @@ export type FaceReading = S["FaceReadingOut"] & {
   tri_zone_analysis?: TriZoneAnalysis | null;
   pancha_mahabhuta?: PanchaMahabhuta | null;
   kundli_sync?: KundliFaceSync | null;
+  subject_name?: string | null;
+  name_vibration_insight?: Record<string, any>;
   forehead_lines_count?: number;
   forehead_lines_shastra?: {
     title_bn?: string;
@@ -946,6 +948,7 @@ export type FaceScanResponse = {
   visualization_image: string | null;
   reading: FaceReading | null;
   coins_charged: number;
+  subject_name?: string | null;
   forehead_lines_count?: number;
   forehead_lines_data?: Array<{
     y_center: number;
@@ -965,6 +968,7 @@ export type FaceScanResponse = {
   tri_zone_analysis?: TriZoneAnalysis | null;
   pancha_mahabhuta?: PanchaMahabhuta | null;
   kundli_sync?: KundliFaceSync | null;
+  name_vibration_insight?: Record<string, any>;
   detected_moles?: Array<{
     zone_id: string;
     name_en: string;

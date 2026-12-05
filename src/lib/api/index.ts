@@ -190,6 +190,7 @@ export type DirectoryFilters = {
   mode?: ConsultationMode;
   online_only?: boolean;
   featured_only?: boolean;
+  has_appointment_slots?: boolean;
   min_experience?: number;
   max_coins_per_minute?: number;
   page?: number;
@@ -549,6 +550,10 @@ export const chatApi = {
 
 // ------------------------------------------------------------ appointments
 export const appointmentApi = {
+  /** List only astrologers who have created appointment slots */
+  astrologers: () =>
+    api.get<AstrologerPublic[]>(endpoints.appointments.astrologers, { auth: false }),
+
   /** What is open and what is taken on one day, for the chooser. */
   day: (astrologerId: string, on: string, invite_code?: string) =>
     api.get<AppointmentDayView>(endpoints.appointments.day(astrologerId), {
@@ -839,11 +844,29 @@ export const palmReadingApi = {
     const form = new FormData();
     form.append("file", image, image instanceof File ? image.name : "palm_capture.jpg");
     if (birth_details) {
+      if (birth_details.name) form.append("name", String(birth_details.name));
+      if (birth_details.language) form.append("language", String(birth_details.language));
       if (birth_details.birth_date) form.append("birth_date", birth_details.birth_date);
       if (birth_details.birth_time) form.append("birth_time", birth_details.birth_time);
       if (birth_details.latitude) form.append("latitude", String(birth_details.latitude));
       if (birth_details.longitude) form.append("longitude", String(birth_details.longitude));
       if (birth_details.timezone_offset) form.append("timezone_offset", String(birth_details.timezone_offset));
+      if (birth_details.gender) form.append("gender", String(birth_details.gender));
+      if (birth_details.hand_length_cm !== undefined && birth_details.hand_length_cm !== null && birth_details.hand_length_cm !== "") {
+        form.append("hand_length_cm", String(birth_details.hand_length_cm));
+      }
+      if (birth_details.burst_hand_length_cm !== undefined && birth_details.burst_hand_length_cm !== null && birth_details.burst_hand_length_cm !== "") {
+        form.append("burst_hand_length_cm", String(birth_details.burst_hand_length_cm));
+      }
+      if (birth_details.burst_sample_count !== undefined && birth_details.burst_sample_count !== null) {
+        form.append("burst_sample_count", String(birth_details.burst_sample_count));
+      }
+      if (birth_details.measurement_source) {
+        form.append("measurement_source", String(birth_details.measurement_source));
+      }
+      if (birth_details.reference_object) {
+        form.append("reference_object", String(birth_details.reference_object));
+      }
     }
     return apiFetch<PalmScanResponse>(endpoints.palmReading.scan, {
       method: "POST",
@@ -870,6 +893,28 @@ export const palmReadingApi = {
     right_hand_measurements?: Record<string, any>;
     primary_handedness?: string;
   }) => api.post<any>(endpoints.palmReading.dualMatch, payload),
+
+  /** Predict or recalibrate physical height from hand length (cm) and gender */
+  predictHeight: (payload: {
+    hand_length_cm: number;
+    gender?: "male" | "female" | "undisclosed" | null;
+    measurement_source?:
+      | "manual_calibrated"
+      | "screen_dpi_calibrated"
+      | "pin_calibrated"
+      | "personal_scale_locked"
+      | null;
+  }) => api.post<any>(endpoints.palmReading.heightPrediction, payload),
+
+  /** Reverse check expected hand length (cm) from known height */
+  heightReverseCheck: (payload: {
+    height_ft: number;
+    height_in: number;
+    gender?: "male" | "female" | "undisclosed" | null;
+    scanned_hand_length_cm?: number | null;
+  }) => api.post<any>(endpoints.palmReading.heightReverseCheck, payload),
+
+  heightChart: () => api.get<any>(endpoints.palmReading.heightChart, { auth: false }),
 };
 
 export const faceReadingApi = {
@@ -885,6 +930,8 @@ export const faceReadingApi = {
     const form = new FormData();
     form.append("file", image, image instanceof File ? image.name : "face_capture.jpg");
     if (birth_details) {
+      if (birth_details.name) form.append("name", String(birth_details.name));
+      if (birth_details.language) form.append("language", String(birth_details.language));
       form.append("birth_details", JSON.stringify(birth_details));
     }
     return apiFetch<FaceScanResponse>(endpoints.faceReading.scan, {

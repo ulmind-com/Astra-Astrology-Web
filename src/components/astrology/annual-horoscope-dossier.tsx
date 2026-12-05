@@ -642,7 +642,7 @@ export function AnnualHoroscopeDossierModal({
               {lang === "bn" ? "জন্ম রাশি ও নক্ষত্র" : lang === "hi" ? "जन्म राशि व नक्षत्र" : "Moon Sign & Nakshatra"}
             </span>
             <span className="font-bold text-stone-900">
-              {report.personal_details.moon_rashi} • {report.personal_details.nakshatra} (পদ {report.personal_details.pada})
+              {report.personal_details.moon_rashi} • {report.personal_details.nakshatra} ({lang === "bn" ? "পদ" : lang === "hi" ? "पद" : "Pada"} {report.personal_details.pada})
             </span>
           </div>
           <div>
@@ -650,7 +650,7 @@ export function AnnualHoroscopeDossierModal({
               {lang === "bn" ? `${report.target_year} বর্ষফল লগ্ন` : lang === "hi" ? `${report.target_year} वर्षफल लग्न` : `${report.target_year} Varshphal Lagna`}
             </span>
             <span className="font-bold text-amber-900 text-sm">
-              {report.personal_details.varshphal_lagna} লগ্ন
+              {report.personal_details.varshphal_lagna}{lang === "bn" ? " লগ্ন" : lang === "hi" ? " लग्न" : ""}
             </span>
           </div>
         </div>

@@ -11,6 +11,7 @@ import {
   Tooltip,
 } from "recharts";
 import type { PlanetaryDignityItem } from "@/types";
+import { toLocalizedDigits, translateRashiName } from "@/lib/kundli-translations";
 
 interface PlanetaryStrengthRadarChartProps {
   dignities: PlanetaryDignityItem[];
@@ -61,7 +62,12 @@ export function PlanetaryStrengthRadarChart({
         score,
         maxScore: 10,
         dignity: language === "bn" ? item.dignity_bn : language === "hi" ? item.dignity_hi : item.dignity,
-        sign: item.sign,
+        sign:
+          language === "bn"
+            ? item.sign_bn || translateRashiName(item.sign, "bn")
+            : language === "hi"
+            ? item.sign_hi || translateRashiName(item.sign, "hi")
+            : translateRashiName(item.sign, "en"),
         house: item.house,
       };
     });
@@ -85,7 +91,9 @@ export function PlanetaryStrengthRadarChart({
           </h4>
           <p className="text-xs text-stone-500 font-medium">
             {language === "bn"
-              ? "উচ্চস্থ (Exalted: ১০/১০), মূলত্রিকোণ (৯), স্বক্ষেত্র (৮), মিত্রক্ষেত্র (৬), শত্রুক্ষেত্র (৩.৫), নীচস্থ (১.৫)"
+              ? "উচ্চস্থ (১০/১০), মূলত্রিকোণ (৯), স্বক্ষেত্র (৮), মিত্রক্ষেত্র (৬), শত্রুক্ষেত্র (৩.৫), নীচস্থ (১.৫)"
+              : language === "hi"
+              ? "उच्च (१०/१०), मूलत्रिकोण (९), स्वगृह (८), मित्रक्षेत्र (६), शत्रुक्षेत्र (३.५), नीच (१.५)"
               : "Exalted (10/10), Moolatrikona (9), Own Sign (8), Friend (6), Enemy (3.5), Debilitated (1.5)"}
           </p>
         </div>
@@ -116,24 +124,28 @@ export function PlanetaryStrengthRadarChart({
                   return (
                     <div className="rounded-xl border border-amber-300 bg-white/95 p-2.5 shadow-lg backdrop-blur-xs text-xs space-y-1">
                       <p className="font-bold text-amber-950 border-b border-amber-200 pb-1">
-                        {data.planet} ({data.englishPlanet})
+                        {data.planet}
                       </p>
                       <p className="text-stone-700">
                         <span className="font-semibold text-amber-900">
-                          {language === "bn" ? "বল স্কোর:" : "Score:"}
+                          {language === "bn" ? "বল স্কোর:" : language === "hi" ? "बल स्कोर:" : "Score:"}
                         </span>{" "}
-                        <span className="font-bold text-amber-700">{data.score} / 10</span>
+                        <span className="font-bold text-amber-700">
+                          {toLocalizedDigits(data.score, language)} / {toLocalizedDigits(10, language)}
+                        </span>
                       </p>
                       <p className="text-stone-700">
                         <span className="font-semibold text-amber-900">
-                          {language === "bn" ? "মর্যাদা:" : "Dignity:"}
+                          {language === "bn" ? "মর্যাদা:" : language === "hi" ? "मर्यादा:" : "Dignity:"}
                         </span>{" "}
                         <span className="font-medium text-emerald-800">{data.dignity}</span>
                       </p>
                       <p className="text-[10px] text-stone-500">
                         {language === "bn"
-                          ? `${data.sign} রাশি • ${data.house}ম ভাব`
-                          : `${data.sign} sign • House ${data.house}`}
+                          ? `${data.sign} রাশি • ${toLocalizedDigits(data.house, language)}ম ভাব`
+                          : language === "hi"
+                          ? `${data.sign} राशि • ${toLocalizedDigits(data.house, language)}वां भाव`
+                          : `${data.sign} Sign • House ${data.house}`}
                       </p>
                     </div>
                   );
@@ -142,7 +154,7 @@ export function PlanetaryStrengthRadarChart({
               }}
             />
             <Radar
-              name={language === "bn" ? "গ্রহ বল" : "Planet Strength"}
+              name={language === "bn" ? "গ্রহ বল" : language === "hi" ? "ग्रह बल" : "Planet Strength"}
               dataKey="score"
               stroke="#d97706"
               fill="#f59e0b"

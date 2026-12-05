@@ -47,9 +47,10 @@ import { CartDrawer } from "@/components/shop/CartDrawer";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
-import { formatCoins, type AstrologyLanguage } from "@/types";
+import { formatCoins, type AstrologyLanguage, type PaginatedAstrologers, type AstrologerPublic } from "@/types";
 import { useQuery } from "@tanstack/react-query";
-import { shopApi, type ShopProductCategory } from "@/lib/api";
+import { shopApi, astrologerApi, type ShopProductCategory } from "@/lib/api";
+import { toLocalizedDigits } from "@/lib/kundli-translations";
 import initialCategoriesData from "@/lib/initial-shop-categories.json";
 
 function GoldCoinIcon({ className = "size-3.5" }: { className?: string }) {
@@ -174,6 +175,33 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
     staleTime: 1000 * 60 * 30,
   });
 
+  // Fetch real-time live & verified astrologers count
+  const { data: astrologersData } = useQuery<PaginatedAstrologers | null>({
+    queryKey: ["header_live_astrologers"],
+    queryFn: async () => {
+      try {
+        const res = await astrologerApi.list({ limit: 50 });
+        return res || null;
+      } catch {
+        return null;
+      }
+    },
+    staleTime: 1000 * 60 * 2,
+    refetchInterval: 1000 * 60 * 2,
+  });
+
+  const activeAstrologerCount = React.useMemo(() => {
+    if (!astrologersData) return 0;
+    const items = astrologersData.items || [];
+    const available = items.filter(
+      (a: AstrologerPublic) =>
+        a.availability?.is_online ||
+        a.availability?.is_available_for_call ||
+        a.availability?.is_available_for_chat,
+    );
+    return available.length > 0 ? available.length : (astrologersData.meta?.total ?? items.length);
+  }, [astrologersData]);
+
   // Multilingual Navigation Definitions for the 4 Notch Mega Columns
   const menuData = React.useMemo(() => {
     if (language === "bn") {
@@ -265,6 +293,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             desc: "মূলাঙ্ক, ভাগ্যাঙ্ক ও শুভ সংখ্যার বিশদ বিশ্লেষণ",
             icon: Sparkles,
           },
+          {
+            label: "ট্যারো কার্ড রিডিং",
+            href: "/tarot",
+            desc: "৭৮টি আধ্যাত্মিক কার্ড ও ৩ডি ওরাকল ভাগ্যদর্শন",
+            icon: Layers,
+            badge: "নতুন",
+          },
         ],
         col3Title: "দৈনিক ও পঞ্জিকা",
         col3Icon: Sun,
@@ -347,6 +382,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             badge: "৩ডি এআই",
           },
           {
+            label: "এআই ফেস রিডিং (মুখাবয়ব)",
+            href: "/face-reading",
+            desc: "সামুদ্রিক শাস্ত্র ও এআই ফেস স্ক্যানে ব্যক্তিত্ব ও ভাগ্য বিচার",
+            icon: ScanFace,
+            badge: "এআই",
+          },
+          {
             label: "সমস্ত সামগ্রী দেখুন",
             href: "/shop",
             desc: "১০০+ ল্যাব ভেরিফাইড পবিত্র সামগ্রী এক্সপ্লোর করুন",
@@ -355,15 +397,19 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           },
         ],
         quickPills: [
-          { label: "পরামর্শ", href: "/astrologers", badge: "লাইভ" },
-          { label: "কুন্ডলী", href: "/kundli", badge: "ফ্রি" },
+          { label: "পরামর্শ", href: "/astrologers" },
+          { label: "কুন্ডলী", href: "/kundli" },
           { label: "রাশিফল", href: "/daily-horoscope" },
-          { label: "পঞ্জিকা", href: "/panchang" },
+          { label: "ট্যারো", href: "/tarot" },
           { label: "শপ", href: "/shop" },
-          { label: "এআই গুরু", href: "/ai-astrologer", isAi: true },
         ],
         talkCta: "পরামর্শ নিন",
-        statusText: "৫৪+ ভেরিফাইড জ্যোতিষী এখন সরাসরি লাইভ কলে উপস্থিত",
+        statusText:
+          activeAstrologerCount >= 10
+            ? `${toLocalizedDigits(activeAstrologerCount, "bn")}+ ভেরিফাইড জ্যোতিষী এখন সরাসরি লাইভ কলে উপস্থিত`
+            : activeAstrologerCount > 0
+            ? `${toLocalizedDigits(activeAstrologerCount, "bn")} জন ভেরিফাইড জ্যোতিষী এখন সরাসরি লাইভ কলে উপস্থিত`
+            : "ভেরিফাইড জ্যোতিষীদের সাথে সরাসরি লাইভ কলে কথা বলুন",
         walletText: "ওয়ালেট কয়েন",
         supportText: "কাস্টমার সাপোর্ট",
         verifyText: "কিউআর সনদপত্র যাচাই",
@@ -459,6 +505,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             desc: "मूलांक, भाग्यांक व शुभ अंक विस्तृत रिपोर्ट",
             icon: Sparkles,
           },
+          {
+            label: "टैरो कार्ड रीडिंग",
+            href: "/tarot",
+            desc: "78 दिव्य कार्ड एवं 3D ओरैकल मार्गदर्शन",
+            icon: Layers,
+            badge: "नया",
+          },
         ],
         col3Title: "दैनिक एवं पंचांग",
         col3Icon: Sun,
@@ -541,6 +594,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             badge: "3D एआई",
           },
           {
+            label: "एआई फेस रीडिंग (सामुद्रिक)",
+            href: "/face-reading",
+            desc: "सामुद्रिक शास्त्र एवं एआई मुखाकृति विश्लेषण",
+            icon: ScanFace,
+            badge: "एआई",
+          },
+          {
             label: "सभी पवित्र उत्पाद देखें",
             href: "/shop",
             desc: "100+ प्राण-प्रतिष्ठित वैदिक समाधान एक्सप्लोर करें",
@@ -549,15 +609,19 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           },
         ],
         quickPills: [
-          { label: "परामर्श", href: "/astrologers", badge: "लाइव" },
-          { label: "कुंडली", href: "/kundli", badge: "फ्री" },
+          { label: "परामर्श", href: "/astrologers" },
+          { label: "कुंडली", href: "/kundli" },
           { label: "राशिफल", href: "/daily-horoscope" },
-          { label: "पंचांग", href: "/panchang" },
+          { label: "टैरो", href: "/tarot" },
           { label: "शॉप", href: "/shop" },
-          { label: "एआई गुरु", href: "/ai-astrologer", isAi: true },
         ],
         talkCta: "बात करें",
-        statusText: "54+ सत्यापित ज्योतिषी अभी लाइव परामर्श हेतु ऑनलाइन हैं",
+        statusText:
+          activeAstrologerCount >= 10
+            ? `${toLocalizedDigits(activeAstrologerCount, "hi")}+ सत्यापित ज्योतिषी अभी सीधे लाइव परामर्श हेतु उपलब्ध हैं`
+            : activeAstrologerCount > 0
+            ? `${toLocalizedDigits(activeAstrologerCount, "hi")} सत्यापित ज्योतिषी अभी सीधे लाइव परामर्श हेतु उपलब्ध हैं`
+            : "सत्यापित ज्योतिषियों से सीधे लाइव कॉल पर बात करें",
         walletText: "वॉलेट कॉइन",
         supportText: "कस्टमर सपोर्ट चैट",
         verifyText: "सर्टिफिकेट क्यूआर जांचें",
@@ -653,6 +717,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           desc: "Mulank, Bhagyank, destiny numbers & name correction",
           icon: Sparkles,
         },
+        {
+          label: "Sacred Tarot Reading",
+          href: "/tarot",
+          desc: "78 Major & Minor Arcana 3D Oracle Divination",
+          icon: Layers,
+          badge: "New",
+        },
       ],
       col3Title: "Horoscope & Almanac",
       col3Icon: Sun,
@@ -735,6 +806,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           badge: "3D AI",
         },
         {
+          label: "AI Face Reading",
+          href: "/face-reading",
+          desc: "Samudrika Shastra facial landmarks & destiny analysis",
+          icon: ScanFace,
+          badge: "AI",
+        },
+        {
           label: "Explore All Products",
           href: "/shop",
           desc: "Discover 100+ lab-certified energized spiritual items",
@@ -743,20 +821,24 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
         },
       ],
       quickPills: [
-        { label: "Consult", href: "/astrologers", badge: "Live" },
-        { label: "Kundli", href: "/kundli", badge: "Free" },
+        { label: "Consult", href: "/astrologers" },
+        { label: "Kundli", href: "/kundli" },
         { label: "Horoscope", href: "/daily-horoscope" },
-        { label: "Panchang", href: "/panchang" },
+        { label: "Tarot", href: "/tarot" },
         { label: "Shop", href: "/shop" },
-        { label: "AI Guru", href: "/ai-astrologer", isAi: true },
       ],
       talkCta: "Talk now",
-      statusText: "54+ verified astrologers online right now for consultation",
+      statusText:
+        activeAstrologerCount >= 10
+          ? `${activeAstrologerCount}+ verified astrologers online right now for consultation`
+          : activeAstrologerCount > 0
+          ? `${activeAstrologerCount} verified astrologer${activeAstrologerCount > 1 ? "s" : ""} online right now for consultation`
+          : "Connect directly with verified astrologers on live consultation",
       walletText: "Wallet Coins",
       supportText: "Customer Support",
       verifyText: "Verify QR Certificate",
     };
-  }, [language]);
+  }, [language, activeAstrologerCount]);
 
   // Find active pill element for the current pathname
   const getActivePillElement = React.useCallback(() => {
@@ -812,8 +894,8 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             "border-b border-x border-amber-900/10 shadow-[0_16px_40px_-10px_rgba(114,63,19,0.15),0_2px_12px_rgba(114,63,19,0.06)]",
             // Collapsed vs Expanded Dimensions & Corners
             !isExpanded
-              ? "w-[min(96vw,1080px)] rounded-b-[22px] max-h-[52px]"
-              : "w-[min(96vw,1260px)] rounded-b-[30px] max-h-[min(640px,88vh)] shadow-[0_24px_56px_-12px_rgba(114,63,19,0.22),0_4px_18px_rgba(114,63,19,0.08)]",
+              ? "w-[min(96vw,1200px)] rounded-b-[22px] max-h-[52px]"
+              : "w-[min(96vw,1280px)] rounded-b-[28px] max-h-[min(640px,88vh)] shadow-[0_24px_56px_-12px_rgba(114,63,19,0.22),0_4px_18px_rgba(114,63,19,0.08)]",
           )}
           aria-expanded={isExpanded}
           role="navigation"
@@ -869,9 +951,9 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           />
 
           {/* ===================================================================
-              Top Bar (Always Visible at 50px Height) — Warm DivinLink Styling
+              Top Bar (Always Visible at 52px Height) — Warm DivinLink Styling
               =================================================================== */}
-          <div className="flex h-[50px] items-center justify-between gap-2 px-3 sm:px-4">
+          <div className="flex h-[52px] items-center justify-between gap-3 px-3.5 sm:px-5 lg:px-6">
             {/* BRAND: Logo Mark + Wordmark */}
             <Link
               href="/"
@@ -893,7 +975,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                   priority
                 />
               </span>
-              <span className="font-voyage text-[22px] sm:text-[24px] font-normal leading-none tracking-[-0.01em] text-[#1c1613] group-hover:text-amber-800 transition-colors select-none inline-flex items-center">
+              <span className="font-voyage text-[30px] sm:text-[34px] font-normal leading-none tracking-[0.01em] text-[#1c1613] group-hover:text-amber-800 transition-colors select-none inline-flex items-center pt-0.5">
                 DivinLink
               </span>
             </Link>
@@ -902,7 +984,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             <nav
               ref={navRef}
               onMouseLeave={handleNavLeave}
-              className="relative hidden lg:flex items-center gap-1 xl:gap-1.5 p-1 rounded-full"
+              className="relative hidden lg:flex items-center gap-1 xl:gap-2 p-1 rounded-full"
             >
               {/* Fluid Magnetic Pill Highlight (Apple Fluid Spring Physics) */}
               <div
@@ -915,10 +997,10 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                   height: indicatorStyle ? `${indicatorStyle.height}px` : 0,
                   opacity: indicatorStyle ? indicatorStyle.opacity : 0,
                   background:
-                    "linear-gradient(135deg, rgba(243, 148, 25, 0.16) 0%, rgba(251, 191, 36, 0.10) 100%)",
-                  border: "1px solid rgba(243, 148, 25, 0.35)",
+                    "linear-gradient(135deg, rgba(243, 148, 25, 0.14) 0%, rgba(251, 191, 36, 0.08) 100%)",
+                  border: "1px solid rgba(243, 148, 25, 0.3)",
                   boxShadow:
-                    "0 2px 10px -2px rgba(217, 119, 6, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.95)",
+                    "0 2px 10px -2px rgba(217, 119, 6, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
                   backdropFilter: "blur(6px)",
                 }}
                 aria-hidden="true"
@@ -942,25 +1024,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                       setIsManualExpanded(false);
                     }}
                     className={cn(
-                      "relative z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-medium transition-colors duration-200 select-none",
+                      "relative z-10 inline-flex items-center rounded-full px-3 py-1.5 text-[13.5px] font-medium transition-colors duration-200 select-none tracking-tight",
                       isActive
                         ? "text-[#1d1a1c] font-bold"
-                        : "text-[#3d3235] hover:text-[#1d1a1c]",
-                      item.isAi && !isActive && "text-amber-950 font-semibold",
+                        : "text-[#4a3f43] hover:text-[#1d1a1c]",
                     )}
                   >
-                    {item.isAi && (
-                      <span className="relative flex size-2 shrink-0">
-                        <span className="absolute inline-flex size-full animate-ping rounded-full bg-amber-500 opacity-75" />
-                        <span className="relative inline-flex size-2 rounded-full bg-amber-600" />
-                      </span>
-                    )}
                     <span>{item.label}</span>
-                    {item.badge && !item.isAi && (
-                      <span className="rounded-full bg-amber-100 text-amber-900 border border-amber-300/60 px-1.5 py-0.2 text-[9px] font-bold leading-none">
-                        {item.badge}
-                      </span>
-                    )}
                   </Link>
                 );
               })}
@@ -974,7 +1044,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                 }}
                 onMouseEnter={(e) => updateIndicator(e.currentTarget, 1)}
                 onClick={() => setIsManualExpanded((prev) => !prev)}
-                className="relative z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] font-semibold text-amber-900 transition-colors ml-0.5 cursor-pointer select-none"
+                className="relative z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-amber-900 transition-colors ml-1 cursor-pointer select-none border border-amber-900/10 hover:border-amber-900/20 bg-amber-50/60 hover:bg-amber-100/80 shadow-2xs"
                 title={isExpanded ? "Collapse Menu" : "Explore Mega Menu"}
                 aria-label="Toggle Cosmic Menu"
               >
@@ -988,7 +1058,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                     : language === "bn"
                     ? "মেনু"
                     : language === "hi"
-                    ? "मेन्यू"
+                    ? "মেन्यू"
                     : "Explore"}
                 </span>
                 <ChevronDown
@@ -1001,17 +1071,17 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             </nav>
 
             {/* RIGHT: Language, Cart, Profile & Talk CTA */}
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-2 sm:gap-2.5">
               {/* Language Switcher Dropdown */}
               <div className="relative">
                 <button
                   type="button"
                   onClick={() => setLangDropdownOpen((v) => !v)}
-                  className="inline-flex items-center gap-1 rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 text-[12px] font-medium text-[#1d1a1c] transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200/80 px-2.5 py-1 text-[12px] font-medium text-[#1d1a1c] transition-colors shadow-2xs"
                   aria-label="Change language"
                   aria-expanded={langDropdownOpen}
                 >
-                  <Globe className="size-3.5 text-amber-600" />
+                  <Globe className="size-3.5 text-amber-600 shrink-0" />
                   <span className="font-semibold">{language === "bn" ? "বাং" : language === "hi" ? "हि" : "EN"}</span>
                 </button>
 
@@ -1049,20 +1119,22 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
               </div>
 
               {/* Shopping Bag Button (Cart) */}
-              <button
-                type="button"
-                onClick={openCart}
-                className="relative inline-flex size-8 items-center justify-center rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200 text-[#1d1a1c] transition-colors"
-                title={language === "bn" ? "কার্ট দেখুন" : language === "hi" ? "कार्ट देखें" : "View Cart"}
-                aria-label="Shopping Cart"
-              >
-                <ShoppingBag className="size-4 text-amber-700" />
-                {cartItemCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex size-4 items-center justify-center rounded-full bg-[#f39419] text-[9px] font-bold text-white shadow-xs">
-                    {cartItemCount > 99 ? "99+" : cartItemCount}
-                  </span>
-                )}
-              </button>
+              <div className="relative mr-1.5">
+                <button
+                  type="button"
+                  onClick={openCart}
+                  className="relative inline-flex size-8 items-center justify-center rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200/80 text-[#1d1a1c] transition-colors shadow-2xs"
+                  title={language === "bn" ? "কার্ট দেখুন" : language === "hi" ? "कार्ट देखें" : "View Cart"}
+                  aria-label="Shopping Cart"
+                >
+                  <ShoppingBag className="size-4 text-amber-700" />
+                  {cartItemCount > 0 && (
+                    <span className="absolute -top-1 -right-1.5 flex size-4.5 items-center justify-center rounded-full bg-[#f39419] text-[9.5px] font-bold text-white shadow-xs ring-2 ring-[#fffbf7]">
+                      {cartItemCount > 99 ? "99+" : cartItemCount}
+                    </span>
+                  )}
+                </button>
+              </div>
 
               {/* User Avatar / Profile Dropdown */}
               <div className="relative">
@@ -1182,7 +1254,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                   setIsHovered(false);
                   setIsManualExpanded(false);
                 }}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f6a650] via-[#f39419] to-[#d97706] px-3.5 py-1.5 text-[12.5px] font-bold text-white shadow-[0_4px_14px_rgba(217,119,6,0.4)] hover:brightness-105 hover:shadow-[0_4px_18px_rgba(217,119,6,0.6)] transition-all shrink-0"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f6a650] via-[#f39419] to-[#d97706] px-3.5 py-1.5 text-[12.5px] font-bold text-white shadow-[0_4px_14px_rgba(217,119,6,0.35)] hover:brightness-105 hover:shadow-[0_4px_18px_rgba(217,119,6,0.55)] transition-all shrink-0 ml-0.5"
               >
                 <Phone className="size-3.5 stroke-[2.2]" />
                 <span>{menuData.talkCta}</span>
@@ -1422,13 +1494,22 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             {/* Bottom Status & Quick Links Strip inside Notch */}
             <div className="border-t border-amber-200/70 bg-[#f8ede3] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
               {/* Left Live Status */}
-              <div className="flex items-center gap-2 text-[#1d1a1c]">
+              <Link
+                href="/astrologers"
+                onClick={() => {
+                  setIsHovered(false);
+                  setIsManualExpanded(false);
+                }}
+                className="flex items-center gap-2 text-[#1d1a1c] hover:opacity-85 transition-opacity cursor-pointer group/status"
+              >
                 <span className="relative flex size-2 shrink-0">
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                   <span className="relative inline-flex size-2 rounded-full bg-emerald-600" />
                 </span>
-                <span className="text-[11.5px] font-semibold text-emerald-800">{menuData.statusText}</span>
-              </div>
+                <span className="text-[11.5px] font-semibold text-emerald-800 group-hover/status:underline underline-offset-2">
+                  {menuData.statusText}
+                </span>
+              </Link>
 
               {/* Right Utility Links */}
               <div className="flex items-center gap-3 ml-auto text-[11.5px] text-[#6b5f63]">

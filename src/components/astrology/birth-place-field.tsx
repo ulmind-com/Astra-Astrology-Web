@@ -16,8 +16,9 @@
  */
 
 import * as React from "react";
-import { Check, Clock, Loader2, MapPin, Navigation, Search, X } from "lucide-react";
+import { Check, Clock, Globe2, Loader2, MapPin, Navigation, RefreshCw, Search, X } from "lucide-react";
 import { astrologyApi } from "@/lib/api";
+import { getClientApiBase } from "@/lib/env";
 import type { AstrologyLanguage, GeoSearchResult } from "@/types";
 
 export interface SelectedPlace {
@@ -45,12 +46,15 @@ interface BirthPlaceFieldProps {
 
 const COPY = {
   en: {
-    placeholder: "Start typing a city or town…",
-    searching: "Searching…",
-    noResults: "No place found. Try a different spelling, or add the district or country.",
+    placeholder: "Search any city worldwide (e.g. Sydney, Kathmandu, Kolkata)…",
+    searching: "Searching worldwide locations…",
+    noResults: "No place found. Try a different spelling, or add the state/country (e.g. Sydney, Australia).",
+    searchFailed: "Connection is slow or timed out while reaching location server.",
+    retry: "Retry search",
+    offlineHint: "Showing instant major hubs while server wakes:",
     useMyLocation: "Use my current location",
     clear: "Clear",
-    hint: "Pick your birth place from the list so the exact coordinates and timezone are used.",
+    hint: "Pick any city or town worldwide from the list for exact coordinates & timezone.",
     required: "Please choose your birth place from the list.",
     resolving: "Resolving timezone…",
     currentLocation: "Current location",
@@ -60,12 +64,15 @@ const COPY = {
     dst: "daylight saving in force",
   },
   bn: {
-    placeholder: "শহর বা গ্রামের নাম লিখতে শুরু করুন…",
-    searching: "খোঁজা হচ্ছে…",
-    noResults: "কোনো স্থান পাওয়া যায়নি। বানান বদলে দেখুন, বা জেলা বা দেশের নাম যোগ করুন।",
+    placeholder: "বিশ্বের যেকোনো শহর খুঁজুন (যেমন: Sydney, Kathmandu, Kolkata)…",
+    searching: "বিশ্বব্যাপী স্থান খোঁজা হচ্ছে…",
+    noResults: "কোনো স্থান পাওয়া যায়নি। বানান বদলে বা দেশের নাম সহ লিখুন (যেমন: Bharatpur, Nepal)।",
+    searchFailed: "সার্ভার থেকে উত্তর আসতে দেরি হচ্ছে বা সংযোগে সমস্যা হয়েছে।",
+    retry: "আবার চেষ্টা করুন",
+    offlineHint: "সার্ভার চালু হওয়া পর্যন্ত প্রধান শহরগুলো দেখানো হচ্ছে:",
     useMyLocation: "আমার বর্তমান অবস্থান ব্যবহার করুন",
     clear: "মুছে ফেলুন",
-    hint: "তালিকা থেকে জন্মস্থান বেছে নিন, যাতে সঠিক অক্ষাংশ-দ্রাঘিমাংশ ও সময়াঞ্চল ব্যবহার হয়।",
+    hint: "সঠিক অক্ষাংশ-দ্রাঘিমাংশ ও সময়াঞ্চলের জন্য তালিকা থেকে জন্মস্থান বেছে নিন।",
     required: "অনুগ্রহ করে তালিকা থেকে আপনার জন্মস্থান বেছে নিন।",
     resolving: "সময়াঞ্চল নির্ণয় হচ্ছে…",
     currentLocation: "বর্তমান অবস্থান",
@@ -75,12 +82,15 @@ const COPY = {
     dst: "ডেলাইট সেভিং চালু ছিল",
   },
   hi: {
-    placeholder: "शहर या कस्बे का नाम लिखना शुरू करें…",
-    searching: "खोज रहे हैं…",
-    noResults: "कोई स्थान नहीं मिला। वर्तनी बदलकर देखें, या जिला अथवा देश जोड़ें।",
+    placeholder: "दुनिया भर का कोई भी शहर खोजें (जैसे: Sydney, Kathmandu, Delhi)…",
+    searching: "दुनिया भर में स्थान खोज रहे हैं…",
+    noResults: "कोई स्थान नहीं मिला। वर्तनी बदलें या राज्य/देश जोड़ें (जैसे: Pokhara, Nepal)।",
+    searchFailed: "लोकेशन सर्वर से जुड़ने में समय लग रहा है या नेटवर्क त्रुटि हुई।",
+    retry: "पुनः प्रयास करें",
+    offlineHint: "सर्वर तैयार होने तक प्रमुख वैश्विक शहर दिखाए जा रहे हैं:",
     useMyLocation: "मेरा वर्तमान स्थान उपयोग करें",
     clear: "हटाएँ",
-    hint: "सूची से अपना जन्म स्थान चुनें, जिससे सही अक्षांश-देशांतर एवं समय क्षेत्र प्रयोग हो।",
+    hint: "सही अक्षांश-देशांतर व समय क्षेत्र के लिए सूची से जन्म स्थान चुनें।",
     required: "कृपया सूची से अपना जन्म स्थान चुनें।",
     resolving: "समय क्षेत्र निर्धारित हो रहा है…",
     currentLocation: "वर्तमान स्थान",
@@ -90,6 +100,44 @@ const COPY = {
     dst: "डेलाइट सेविंग लागू थी",
   },
 } as const;
+
+const _GEO_CLIENT_CACHE = new Map<string, GeoSearchResult[]>();
+let _didWarmPing = false;
+
+function warmBackendOnce() {
+  if (_didWarmPing || typeof window === "undefined") return;
+  _didWarmPing = true;
+  fetch(`${getClientApiBase()}/ping`, { method: "GET", keepalive: true }).catch(() => {
+    // Non-critical pre-warm ping
+  });
+}
+
+const OFFLINE_MAJOR_HUBS: GeoSearchResult[] = [
+  { display_name: "Sydney, New South Wales, Australia", place: "Sydney", city: "Sydney", state: "New South Wales", country: "Australia", latitude: -33.8688, longitude: 151.2093, timezone_name: "Australia/Sydney", timezone: 10.0, timezone_label: "UTC+10:00", timezone_abbreviation: "AEST", is_dst: false },
+  { display_name: "Melbourne, Victoria, Australia", place: "Melbourne", city: "Melbourne", state: "Victoria", country: "Australia", latitude: -37.8136, longitude: 144.9631, timezone_name: "Australia/Melbourne", timezone: 10.0, timezone_label: "UTC+10:00", timezone_abbreviation: "AEST", is_dst: false },
+  { display_name: "Brisbane, Queensland, Australia", place: "Brisbane", city: "Brisbane", state: "Queensland", country: "Australia", latitude: -27.4698, longitude: 153.0251, timezone_name: "Australia/Brisbane", timezone: 10.0, timezone_label: "UTC+10:00", timezone_abbreviation: "AEST", is_dst: false },
+  { display_name: "Perth, Western Australia, Australia", place: "Perth", city: "Perth", state: "Western Australia", country: "Australia", latitude: -31.9505, longitude: 115.8605, timezone_name: "Australia/Perth", timezone: 8.0, timezone_label: "UTC+08:00", timezone_abbreviation: "AWST", is_dst: false },
+  { display_name: "Adelaide, South Australia, Australia", place: "Adelaide", city: "Adelaide", state: "South Australia", country: "Australia", latitude: -34.9285, longitude: 138.6007, timezone_name: "Australia/Adelaide", timezone: 9.5, timezone_label: "UTC+09:30", timezone_abbreviation: "ACST", is_dst: false },
+  { display_name: "Kathmandu, Bagmati Province, Nepal", place: "Kathmandu", city: "Kathmandu", state: "Bagmati Province", country: "Nepal", latitude: 27.7172, longitude: 85.324, timezone_name: "Asia/Kathmandu", timezone: 5.75, timezone_label: "UTC+05:45", timezone_abbreviation: "+0545", is_dst: false },
+  { display_name: "Pokhara, Gandaki Pradesh, Nepal", place: "Pokhara", city: "Pokhara", state: "Gandaki Pradesh", country: "Nepal", latitude: 28.2096, longitude: 83.9856, timezone_name: "Asia/Kathmandu", timezone: 5.75, timezone_label: "UTC+05:45", timezone_abbreviation: "+0545", is_dst: false },
+  { display_name: "Lalitpur (Patan), Bagmati Province, Nepal", place: "Lalitpur (Patan)", city: "Lalitpur", state: "Bagmati Province", country: "Nepal", latitude: 27.6644, longitude: 85.3188, timezone_name: "Asia/Kathmandu", timezone: 5.75, timezone_label: "UTC+05:45", timezone_abbreviation: "+0545", is_dst: false },
+  { display_name: "Bharatpur (Chitwan), Bagmati Province, Nepal", place: "Bharatpur (Chitwan)", city: "Bharatpur", state: "Bagmati Province", country: "Nepal", latitude: 27.6833, longitude: 84.4333, timezone_name: "Asia/Kathmandu", timezone: 5.75, timezone_label: "UTC+05:45", timezone_abbreviation: "+0545", is_dst: false },
+  { display_name: "Biratnagar, Koshi Province, Nepal", place: "Biratnagar", city: "Biratnagar", state: "Koshi Province", country: "Nepal", latitude: 26.4525, longitude: 87.2718, timezone_name: "Asia/Kathmandu", timezone: 5.75, timezone_label: "UTC+05:45", timezone_abbreviation: "+0545", is_dst: false },
+  { display_name: "Kolkata, West Bengal, India", place: "Kolkata", city: "Kolkata", state: "West Bengal", country: "India", latitude: 22.5726, longitude: 88.3639, timezone_name: "Asia/Kolkata", timezone: 5.5, timezone_label: "UTC+05:30", timezone_abbreviation: "IST", is_dst: false },
+  { display_name: "New Delhi, Delhi, India", place: "New Delhi", city: "New Delhi", state: "Delhi", country: "India", latitude: 28.6139, longitude: 77.209, timezone_name: "Asia/Kolkata", timezone: 5.5, timezone_label: "UTC+05:30", timezone_abbreviation: "IST", is_dst: false },
+  { display_name: "Mumbai, Maharashtra, India", place: "Mumbai", city: "Mumbai", state: "Maharashtra", country: "India", latitude: 19.076, longitude: 72.8777, timezone_name: "Asia/Kolkata", timezone: 5.5, timezone_label: "UTC+05:30", timezone_abbreviation: "IST", is_dst: false },
+  { display_name: "Dhaka, Bangladesh", place: "Dhaka", city: "Dhaka", state: "Dhaka Division", country: "Bangladesh", latitude: 23.8103, longitude: 90.4125, timezone_name: "Asia/Dhaka", timezone: 6.0, timezone_label: "UTC+06:00", timezone_abbreviation: "+06", is_dst: false },
+  { display_name: "London, United Kingdom", place: "London", city: "London", state: "England", country: "United Kingdom", latitude: 51.5074, longitude: -0.1278, timezone_name: "Europe/London", timezone: 0.0, timezone_label: "UTC+00:00", timezone_abbreviation: "GMT", is_dst: false },
+  { display_name: "New York, United States", place: "New York", city: "New York", state: "New York", country: "United States", latitude: 40.7128, longitude: -74.006, timezone_name: "America/New_York", timezone: -5.0, timezone_label: "UTC-05:00", timezone_abbreviation: "EST", is_dst: false },
+  { display_name: "Dubai, United Arab Emirates", place: "Dubai", city: "Dubai", state: "Dubai", country: "United Arab Emirates", latitude: 25.2048, longitude: 55.2708, timezone_name: "Asia/Dubai", timezone: 4.0, timezone_label: "UTC+04:00", timezone_abbreviation: "+04", is_dst: false },
+  { display_name: "Singapore, Singapore", place: "Singapore", city: "Singapore", state: "Singapore", country: "Singapore", latitude: 1.3521, longitude: 103.8198, timezone_name: "Asia/Singapore", timezone: 8.0, timezone_label: "UTC+08:00", timezone_abbreviation: "+08", is_dst: false },
+];
+
+function matchOfflineHubs(rawQuery: string): GeoSearchResult[] {
+  const q = rawQuery.trim().toLowerCase().replace(/,/g, " ");
+  if (q.length < 2) return [];
+  return OFFLINE_MAJOR_HUBS.filter((h) => h.display_name.toLowerCase().includes(q)).slice(0, 6);
+}
 
 function formatCoordinate(value: number, isLatitude: boolean) {
   const direction = isLatitude ? (value >= 0 ? "N" : "S") : value >= 0 ? "E" : "W";
@@ -128,9 +176,16 @@ export function BirthPlaceField({
   const [open, setOpen] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [searched, setSearched] = React.useState(false);
+  const [searchError, setSearchError] = React.useState<string | null>(null);
+  const [usingFallbackHubs, setUsingFallbackHubs] = React.useState(false);
+  const [retryNonce, setRetryNonce] = React.useState(0);
   const [activeIndex, setActiveIndex] = React.useState(-1);
   const [locating, setLocating] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    warmBackendOnce();
+  }, []);
 
   const containerRef = React.useRef<HTMLDivElement>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
@@ -166,9 +221,23 @@ export function BirthPlaceField({
   React.useEffect(() => {
     if (!shouldSearch) return;
 
+    const cacheKey = `${trimmedQuery.toLowerCase()}|${birthYear ?? ""}|${birthMonth ?? ""}|${birthDay ?? ""}`;
+    const cached = _GEO_CLIENT_CACHE.get(cacheKey);
+    if (cached && retryNonce === 0) {
+      setResults(cached);
+      setSearchError(null);
+      setUsingFallbackHubs(false);
+      setSearched(true);
+      setActiveIndex(cached.length > 0 ? 0 : -1);
+      setOpen(true);
+      return;
+    }
+
     const seq = ++requestSeq.current;
     const timer = setTimeout(async () => {
       setLoading(true);
+      setSearchError(null);
+      setUsingFallbackHubs(false);
       try {
         const found = await astrologyApi.geoSearch(trimmedQuery, {
           year: birthYear,
@@ -176,22 +245,31 @@ export function BirthPlaceField({
           day: birthDay,
         });
         if (seq !== requestSeq.current) return;
-        setResults(found ?? []);
-        setActiveIndex((found ?? []).length > 0 ? 0 : -1);
+        const list = found ?? [];
+        if (list.length > 0) {
+          _GEO_CLIENT_CACHE.set(cacheKey, list);
+        }
+        setResults(list);
+        setActiveIndex(list.length > 0 ? 0 : -1);
         setOpen(true);
       } catch {
         if (seq !== requestSeq.current) return;
-        setResults([]);
+        const offline = matchOfflineHubs(trimmedQuery);
+        setResults(offline);
+        setUsingFallbackHubs(offline.length > 0);
+        setSearchError(copy.searchFailed);
+        setActiveIndex(offline.length > 0 ? 0 : -1);
+        setOpen(true);
       } finally {
         if (seq === requestSeq.current) {
           setLoading(false);
           setSearched(true);
         }
       }
-    }, 320);
+    }, 260);
 
     return () => clearTimeout(timer);
-  }, [trimmedQuery, shouldSearch, birthYear, birthMonth, birthDay]);
+  }, [trimmedQuery, shouldSearch, birthYear, birthMonth, birthDay, retryNonce, copy.searchFailed]);
 
   // Close on an outside click so the dropdown never traps the page.
   React.useEffect(() => {
@@ -214,6 +292,8 @@ export function BirthPlaceField({
       setQuery(selected.place);
       setOpen(false);
       setResults([]);
+      setSearchError(null);
+      setUsingFallbackHubs(false);
       setActiveIndex(-1);
       setError(null);
     },
@@ -224,6 +304,8 @@ export function BirthPlaceField({
     onChange(null);
     setQuery("");
     setResults([]);
+    setSearchError(null);
+    setUsingFallbackHubs(false);
     setOpen(false);
     setError(null);
     inputRef.current?.focus();
@@ -336,7 +418,7 @@ export function BirthPlaceField({
   };
 
   const showEmptyState =
-    open && searched && shouldSearch && !loading && visibleResults.length === 0;
+    open && searched && shouldSearch && !loading && !searchError && visibleResults.length === 0;
 
   return (
     <div className="space-y-2" ref={containerRef}>
@@ -403,6 +485,26 @@ export function BirthPlaceField({
               </p>
             )}
 
+            {searchError && (
+              <div className="mb-1 flex items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs text-amber-950">
+                <span className="leading-snug">{searchError}</span>
+                <button
+                  type="button"
+                  onClick={() => setRetryNonce((n) => n + 1)}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-700"
+                >
+                  <RefreshCw className="size-3" />
+                  {copy.retry}
+                </button>
+              </div>
+            )}
+
+            {usingFallbackHubs && visibleResults.length > 0 && (
+              <p className="px-3 py-1 text-[11px] font-medium text-muted-foreground">
+                {copy.offlineHint}
+              </p>
+            )}
+
             {showEmptyState && (
               <p className="px-3 py-3 text-xs font-medium text-muted-foreground">
                 {copy.noResults}
@@ -432,8 +534,16 @@ export function BirthPlaceField({
                 >
                   <MapPin className="mt-0.5 size-4 shrink-0 text-rose-500" aria-hidden />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-foreground">
-                      {label}
+                    <span className="flex items-center justify-between gap-2">
+                      <span className="truncate text-sm font-semibold text-foreground">
+                        {label}
+                      </span>
+                      {item.country && (
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-700">
+                          <Globe2 className="size-2.5 text-stone-500" />
+                          {item.country}
+                        </span>
+                      )}
                     </span>
                     {rest && (
                       <span className="block truncate text-[11px] text-muted-foreground">

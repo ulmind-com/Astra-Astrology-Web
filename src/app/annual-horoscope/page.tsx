@@ -508,7 +508,7 @@ export default function AnnualHoroscopePage() {
                 className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-white px-4 py-2 text-xs font-bold text-amber-900 shadow-xs hover:bg-amber-50 cursor-pointer"
               >
                 <RotateCcw className="size-3.5 text-amber-700" />
-                <span>{lang === "bn" ? "অন্য জন্মছক গণনা করুন" : "Calculate Another"}</span>
+                <span>{lang === "bn" ? "অন্য জন্মছক গণনা করুন" : lang === "hi" ? "अन्य कुंडली गणना करें" : "Calculate Another"}</span>
               </button>
 
               <div className="flex items-center gap-2">
@@ -518,7 +518,7 @@ export default function AnnualHoroscopePage() {
                   className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-5 py-2 text-xs font-bold text-white shadow-md hover:bg-amber-700 cursor-pointer"
                 >
                   <Printer className="size-3.5" />
-                  <span>{lang === "bn" ? "PDF ডাউনলোড / প্রিন্ট" : "Download PDF / Print"}</span>
+                  <span>{lang === "bn" ? "PDF ডাউনলোড / প্রিন্ট" : lang === "hi" ? "PDF डाउनलोड / प्रिंट" : "Download PDF / Print"}</span>
                 </button>
                 <button
                   type="button"
