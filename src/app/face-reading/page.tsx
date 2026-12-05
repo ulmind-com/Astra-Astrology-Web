@@ -72,6 +72,7 @@ import { useLanguage } from "@/providers/language-provider";
 import type { CoupleMatchResult, FaceReading, FaceScanResponse } from "@/types";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
 import { NameVibrationCard } from "@/components/astro/name-vibration-card";
+import { MolesView } from "@/components/face-reading/moles-view";
 
 type Stage = "intro" | "measuring" | "reading" | "rejected";
 type ReadingTab =
@@ -105,6 +106,15 @@ export default function FaceReadingPage() {
   );
   const nameAutoSeededRef = React.useRef(false);
   const [subjectName, setSubjectName] = React.useState("");
+  // Mole readings differ for men and women, so it is asked before scanning.
+  const [subjectGender, setSubjectGender] = React.useState<"male" | "female" | null>(null);
+  // The scanned photo, kept in memory only, for the mole confirmation step.
+  const [scanPhoto, setScanPhoto] = React.useState<{ url: string; source: "camera" | "upload" } | null>(null);
+  React.useEffect(() => {
+    return () => {
+      if (scanPhoto) URL.revokeObjectURL(scanPhoto.url);
+    };
+  }, [scanPhoto]);
 
   React.useEffect(() => {
     if (!nameAutoSeededRef.current && accountDisplayName) {
@@ -236,9 +246,12 @@ export default function FaceReadingPage() {
             reading={reading}
             scanResult={scanResult}
             language={language}
+            photoUrl={scanPhoto?.url ?? null}
+            photoSource={scanPhoto?.source ?? null}
             onAgain={() => {
               setReading(null);
               setScanResult(null);
+              setScanPhoto(null);
               setStage("intro");
             }}
           />
@@ -263,15 +276,21 @@ export default function FaceReadingPage() {
             busy={scanMutation.isPending}
             subjectName={subjectName}
             setSubjectName={setSubjectName}
+            subjectGender={subjectGender}
+            setSubjectGender={setSubjectGender}
             accountName={accountDisplayName}
             birthDetails={birthDetails}
             setBirthDetails={setBirthDetails}
             enableKundliSync={enableKundliSync}
             setEnableKundliSync={setEnableKundliSync}
             onMeasuring={() => setStage("measuring")}
-            onScanImage={(img, bDetails) =>
-              scanMutation.mutate({ image: img, birthDetails: bDetails })
-            }
+            onScanImage={(img, bDetails) => {
+              setScanPhoto({
+                url: URL.createObjectURL(img),
+                source: img instanceof File ? "upload" : "camera",
+              });
+              scanMutation.mutate({ image: img, birthDetails: bDetails });
+            }}
             onCancelled={() => setStage("intro")}
           />
         )}
@@ -290,6 +309,8 @@ function Capture({
   busy,
   subjectName,
   setSubjectName,
+  subjectGender,
+  setSubjectGender,
   accountName,
   birthDetails,
   setBirthDetails,
@@ -306,6 +327,8 @@ function Capture({
   busy: boolean;
   subjectName: string;
   setSubjectName: React.Dispatch<React.SetStateAction<string>>;
+  subjectGender: "male" | "female" | null;
+  setSubjectGender: React.Dispatch<React.SetStateAction<"male" | "female" | null>>;
   accountName: string;
   birthDetails: { dob: string; tob: string; pob: string; lat: number; lon: number; tz: number; timezone_name: string | null };
   setBirthDetails: React.Dispatch<React.SetStateAction<{ dob: string; tob: string; pob: string; lat: number; lon: number; tz: number; timezone_name: string | null }>>;
@@ -333,8 +356,21 @@ function Capture({
   const [modelLoading, setModelLoading] = React.useState(false);
   const [flashActive, setFlashActive] = React.useState(false);
 
+  const [genderError, setGenderError] = React.useState(false);
   const validateSeekerName = React.useCallback((): string | null => {
     const cleaned = subjectName.trim();
+    if (cleaned && !subjectGender) {
+      setGenderError(true);
+      nameBoxRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      toast.error(
+        language === "bn"
+          ? "তিল বিচারের জন্য পুরুষ না নারী তা বেছে নিন।"
+          : language === "hi"
+          ? "तिल विचार के लिए पुरुष या स्त्री चुनें।"
+          : "Choose man or woman: mole readings differ for each.",
+      );
+      return null;
+    }
     if (cleaned) {
       setNameError(false);
       return cleaned;
@@ -350,14 +386,14 @@ function Capture({
         : "Please enter the person's Name before scanning for Name Vibration & Samudrika insight.",
     );
     return null;
-  }, [subjectName, language]);
+  }, [subjectName, subjectGender, language]);
 
   const buildScanMetadata = React.useCallback(
     (cleanedName: string) =>
       enableKundliSync
-        ? { ...birthDetails, name: cleanedName, language }
-        : { name: cleanedName, language },
-    [enableKundliSync, birthDetails, language],
+        ? { ...birthDetails, name: cleanedName, language, gender: subjectGender }
+        : { name: cleanedName, language, gender: subjectGender },
+    [enableKundliSync, birthDetails, language, subjectGender],
   );
 
   // Real-time feedback state
@@ -735,6 +771,36 @@ function Capture({
               : "Please enter a name before starting camera capture or uploading a photo."}
           </p>
         )}
+
+        <div className="flex flex-wrap items-center gap-2 pt-1" role="radiogroup" aria-label="Gender">
+          <span className="text-[11px] font-semibold text-ink-800">
+            {language === "bn" ? "তিল বিচারের জন্য:" : language === "hi" ? "तिल विचार के लिए:" : "For the mole reading:"}
+          </span>
+          {(["male", "female"] as const).map((g) => (
+            <button
+              key={g}
+              type="button"
+              role="radio"
+              aria-checked={subjectGender === g}
+              onClick={() => {
+                setSubjectGender(g);
+                setGenderError(false);
+              }}
+              className={cn(
+                "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                subjectGender === g
+                  ? "border-ink-950 bg-ink-950 text-white"
+                  : genderError
+                  ? "border-rose-400 text-ink-900 hover:bg-rose-50"
+                  : "border-ink-900/20 text-ink-900 hover:border-ink-950",
+              )}
+            >
+              {g === "male"
+                ? language === "bn" ? "পুরুষ" : language === "hi" ? "पुरुष" : "Man"
+                : language === "bn" ? "নারী" : language === "hi" ? "स्त्री" : "Woman"}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Kundli Synchronization Toggle & Configuration */}
@@ -1109,11 +1175,15 @@ function Reading({
   reading,
   scanResult,
   language,
+  photoUrl,
+  photoSource,
   onAgain,
 }: {
   reading: FaceReading;
   scanResult: FaceScanResponse | null;
   language: FaceReadingLanguage;
+  photoUrl: string | null;
+  photoSource: "camera" | "upload" | null;
   onAgain: () => void;
 }) {
   const ui = I18N_UI[language];
@@ -1607,7 +1677,7 @@ function Reading({
 
       {/* ---------------- Tab: AI Mole & Spot Detector ---------------- */}
       {activeTab === "moles" && (
-        <MolesView scanResult={scanResult} language={language} />
+        <MolesView scanResult={scanResult} language={language} photoUrl={photoUrl} photoSource={photoSource} />
       )}
 
       {/* ---------------- Tab: Couple Face Compatibility ---------------- */}
@@ -2611,100 +2681,6 @@ function AyurvedaView({
           </p>
         </div>
       </div>
-    </div>
-  );
-}
-
-/* --------------------------------------------------------------- AI Mole & Marks View */
-function MolesView({
-  scanResult,
-  language,
-}: {
-  scanResult: FaceScanResponse | null;
-  language: FaceReadingLanguage;
-}) {
-  const isBn = language === "bn";
-  const isHi = language === "hi";
-  const moles = scanResult?.detected_moles || [];
-
-  return (
-    <div className="space-y-6">
-      {/* Banner */}
-      <div className="card-surface p-6 rounded-2xl border border-brand-500/20 bg-gradient-to-br from-cream-50 via-cream-100/70 to-brand-50/30 space-y-4 shadow-soft">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-900/10 pb-3">
-          <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-brand-500/20 text-brand-900 shadow-2xs">
-              <Crosshair className="size-5" />
-            </span>
-            <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-brand-900">
-                {isBn ? "এআই তিল, দাগ ও জন্মচিহ্ন বিচার" : isHi ? "एआई तिल, मस्सा व जन्मचिह्न विचार" : "AI Mole, Mark & Spot Detector"}
-              </div>
-              <h3 className="font-display text-lg font-bold text-ink-950">
-                {isBn ? `${moles.length}টি তিল ও বিশেষ চিহ্ন চিহ্নিত` : isHi ? `${moles.length} तिल व चिह्न मिले` : `${moles.length} Facial Marks Identified`}
-              </h3>
-            </div>
-          </div>
-
-          <span className="text-xs px-3 py-1 rounded-full font-bold bg-brand-500/15 text-brand-950 border border-brand-300">
-            {isBn ? "পুরুষ: ডান শুভ · নারী: বাম শুভ" : isHi ? "पुरुष: दायां शुभ · स्त्री: बायां शुभ" : "Male: Right · Female: Left Auspicious"}
-          </span>
-        </div>
-
-        <p className="text-xs text-ink-800 leading-relaxed p-3.5 rounded-xl bg-white/90 border border-brand-200/50">
-          {isBn
-            ? "বৈদিক সমুদ্র শাস্ত্রে মুখের প্রতিটি তিল বা দাগ কোনো আকস্মিক ঘটনা নয়; এটি কালপুরুষের অভ্যন্তরীণ শক্তি ও পূর্বজন্মের সংস্কারের প্রতিফলন। পুরুষের ক্ষেত্রে মুখের ডানদিকের তিল রাজযোগ ও সৌভাগ্য নির্দেশ করে; নারীর ক্ষেত্রে বামদিকের তিল বিশেষ কল্যাণকারী।"
-            : isHi
-            ? "वैदिक सामुद्रिक शास्त्र में चेहरे का प्रत्येक तिल विशेष ग्रह प्रभाव व प्रारब्ध का संकेत है। पुरुषों के लिए दाईं ओर तथा स्त्रियों के लिए बाईं ओर के तिल विशेष रूप से शुभ व राजयोगकारी माने जाते हैं।"
-            : "In Vedic Samudrik Shastra, facial moles reflect planetary karmic imprints. Moles on the right side for men, and on the left side for women, generally indicate auspicious royal fortune and prosperity."}
-        </p>
-      </div>
-
-      {/* Moles Grid */}
-      {moles.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          {moles.map((m, idx) => (
-            <div
-              key={idx}
-              className="p-4 rounded-xl bg-white border border-ink-900/10 shadow-2xs space-y-2 hover:border-brand-400 transition-colors"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-ink-950 text-sm">
-                  {isBn ? m.name_bn : isHi ? m.name_hi : m.name_en}
-                </span>
-                <span
-                  className={cn(
-                    "text-[10px] font-bold px-2.5 py-0.5 rounded-full border",
-                    m.is_auspicious
-                      ? "bg-emerald-50 text-emerald-800 border-emerald-300"
-                      : "bg-amber-50 text-amber-800 border-amber-300",
-                  )}
-                >
-                  {m.is_auspicious
-                    ? (isBn ? "শুভকর / রাজযোগ" : isHi ? "शुभ / राजयोग" : "Auspicious")
-                    : (isBn ? "সতর্কতা / সাধনা" : isHi ? "सतर्कता / साधना" : "Spiritual Focus")}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 text-[11px] text-brand-900 font-semibold">
-                <span>{isBn ? `গ্রহ অধিপতি: ${m.planet}` : `Ruling Planet: ${m.planet}`}</span>
-                <span>·</span>
-                <span className="text-muted-foreground">{isBn ? `স্পষ্টতা: ${Math.round(m.contrast * 100)}%` : `Contrast: ${Math.round(m.contrast * 100)}%`}</span>
-              </div>
-
-              <p className="text-[11px] text-ink-700 leading-relaxed pt-1 border-t border-ink-900/5">
-                {isBn ? m.interpretation_bn : isHi ? m.interpretation_hi : m.interpretation_en}
-              </p>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="card-surface p-8 text-center text-muted-foreground rounded-2xl border border-ink-900/10">
-          {isBn
-            ? "আপনার মুখমণ্ডলে কোনো দৃশ্যমান কালচে তিল বা জন্মদাগ চিহ্নিত হয়নি। এটি শাস্ত্রানুসারে একটি অত্যন্ত পবিত্র ও শান্ত প্রভাব নির্দেশ করে।"
-            : "No dark moles or scars detected on face surface. Classical shastras regard this as a pure, calm, and undisturbed countenance."}
-        </div>
-      )}
     </div>
   );
 }

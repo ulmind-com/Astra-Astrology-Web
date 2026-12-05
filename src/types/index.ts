@@ -969,22 +969,9 @@ export type FaceScanResponse = {
   pancha_mahabhuta?: PanchaMahabhuta | null;
   kundli_sync?: KundliFaceSync | null;
   name_vibration_insight?: Record<string, any>;
-  detected_moles?: Array<{
-    zone_id: string;
-    name_en: string;
-    name_bn: string;
-    name_hi: string;
-    planet: string;
-    x: number;
-    y: number;
-    x_norm: number;
-    y_norm: number;
-    contrast: number;
-    is_auspicious: boolean;
-    interpretation_en: string;
-    interpretation_bn: string;
-    interpretation_hi: string;
-  }>;
+  detected_moles?: DetectedMole[];
+  mole_detection?: MoleDetectionMeta;
+  mole_anchors?: MoleAnchor[];
   ayurvedic_prakriti?: {
     prakriti_type: string;
     dominant_dosha: string;
@@ -1072,3 +1059,66 @@ export * from "./astrology";
 export * from "./palm-reading";
 export * from "./course";
 export * from "./copilot";
+
+/* ------------------------------------------------------------------ Moles */
+
+export type MoleColour = "black" | "brown" | "red";
+export type MolePolarity = "favourable" | "mixed" | "neutral";
+
+/** One mole's reading, from the client's moleology table (backend `mole_rules.py`). */
+export interface MoleReading {
+  zone_id: string;
+  group: string;
+  side: "right" | "left" | "center";
+  name_en: string;
+  name_bn: string;
+  name_hi: string;
+  interpretation_en: string;
+  interpretation_bn: string;
+  interpretation_hi: string;
+  polarity: MolePolarity;
+  polarity_label: { en: string; bn: string; hi: string };
+  is_auspicious: boolean;
+  readable: boolean;
+  medical_flag: boolean;
+  cosmetic_suspect: boolean;
+  colour: MoleColour | null;
+  twin: boolean;
+  gender_used: "male" | "female";
+  source: string;
+  rules_version: string;
+  rules_status: "draft" | "approved";
+}
+
+/** A mole the detector found: where it is, what it looks like, and its reading. */
+export interface DetectedMole extends MoleReading {
+  x: number;
+  y: number;
+  x_norm: number;
+  y_norm: number;
+  diameter_mm: number;
+  diameter_px: number;
+  contrast: number;
+  confidence: number;
+  /** likely: shown selected; possible: offered for the user to confirm. */
+  detection: "likely" | "possible";
+  preselected: boolean;
+}
+
+export interface MoleDetectionMeta {
+  status?: "ok" | "low_resolution" | "no_face" | "no_skin";
+  face_width_px?: number;
+  gender_used?: "male" | "female";
+  gender_assumed?: boolean;
+  rules_version?: string;
+  rules_status?: "draft" | "approved";
+}
+
+/** Where each mole location sits on this photo, for tap-to-add. */
+export interface MoleAnchor {
+  zone_id: string;
+  x_norm: number;
+  y_norm: number;
+  auto: boolean;
+}
+

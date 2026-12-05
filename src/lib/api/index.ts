@@ -15,6 +15,8 @@ import type {
   FaceReadingAvailability,
   FaceReading,
   FaceScanResponse,
+  MoleColour,
+  MoleReading,
   GeoSearchResult,
   PalmReadingAvailability,
   PalmScanResponse,
@@ -932,6 +934,7 @@ export const faceReadingApi = {
     if (birth_details) {
       if (birth_details.name) form.append("name", String(birth_details.name));
       if (birth_details.language) form.append("language", String(birth_details.language));
+      if (birth_details.gender) form.append("gender", String(birth_details.gender));
       form.append("birth_details", JSON.stringify(birth_details));
     }
     return apiFetch<FaceScanResponse>(endpoints.faceReading.scan, {
@@ -939,6 +942,16 @@ export const faceReadingApi = {
       body: form,
     });
   },
+
+  /**
+   * Reads the moles the user confirmed or added. A table lookup on the server:
+   * no image is sent, no coins are charged.
+   */
+  interpretMoles: (body: {
+    moles: { zone_id: string; colour?: MoleColour | null; twin?: boolean; medical_flag?: boolean }[];
+    gender: "male" | "female";
+    mirrored: boolean;
+  }) => api.post<MoleReading[]>(endpoints.faceReading.interpretMoles, body),
 
   /** Sends measurements only — legacy fallback. */
   submit: (measurements: Record<string, number>, quality: number) =>

@@ -142,6 +142,7 @@ export const endpoints = {
     detail: (id: string) => `/face-reading/${id}`,
     timelineAge: "/face-reading/timeline-age",
     coupleMatch: "/face-reading/couple-match",
+    interpretMoles: "/face-reading/moles/interpret",
     rules: "/admin/face-reading/rules",
     rule: (id: string) => `/admin/face-reading/rules/${id}`,
   },
