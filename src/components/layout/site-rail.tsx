@@ -127,12 +127,12 @@ export function SiteRail() {
         href="/"
         className="group mx-3 flex h-12 shrink-0 items-center gap-3 rounded-2xl px-2.5 outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
       >
-        <span className="relative flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-xl shadow-soft transition-transform duration-300 group-hover:scale-105">
+        <span className="relative flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 shadow-[0_2px_8px_rgba(243,148,25,0.35)] transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-6deg]">
           <Image
             src="/logo.png"
             alt="DivinLink"
-            width={36}
-            height={36}
+            width={28}
+            height={28}
             className="size-full object-contain"
             priority
           />

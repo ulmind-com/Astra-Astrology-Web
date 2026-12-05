@@ -269,9 +269,16 @@ export function SiteFooter() {
 
       <div className="dlf__content">
         <div className="dlf-brand">
-          <Link href="/" className="dlf-brand__logo" aria-label="DivinLink home">
-            <span className="dlf-brand__mark">
-              <Image src="/logo.png" alt="" width={30} height={30} />
+          <Link href="/" className="dlf-brand__logo group" aria-label="DivinLink home">
+            <span className="dlf-brand__mark relative flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 p-0.5 shadow-[0_2px_8px_rgba(243,148,25,0.35)] transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-6deg]">
+              <Image
+                src="/logo.png"
+                alt=""
+                width={28}
+                height={28}
+                className="size-full object-contain"
+                priority
+              />
             </span>
             <span className="font-voyage text-[30px] sm:text-[34px] font-normal leading-none tracking-[0.01em] text-[#1c1613] select-none inline-flex items-center pt-0.5">
               DivinLink

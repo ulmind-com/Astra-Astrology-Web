@@ -3,13 +3,14 @@ import type { HomePageCMSData } from "@/lib/api";
 import { apiBase } from "@/lib/env";
 import type { CourseListItem, PaginatedAstrologers } from "@/types";
 
-// Revalidate homepage ISR snapshot in the background every 2 minutes
-export const revalidate = 120;
+// Always render fresh from the active Cloudflare Worker deployment so edge
+// cache never serves stale HTML across deployments.
+export const dynamic = "force-dynamic";
 
 async function fetchPublicJson<T>(path: string): Promise<T | null> {
   try {
     const res = await fetch(`${apiBase}${path}`, {
-      next: { revalidate: 120 },
+      cache: "no-store",
       signal: AbortSignal.timeout(2500),
       headers: { Accept: "application/json" },
     });

@@ -197,10 +197,11 @@
 
 .dlf-brand__mark {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: calc(30 * var(--u));
-  height: calc(30 * var(--u));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
   padding: calc(2 * var(--u));
   border-radius: calc(8 * var(--u));
   overflow: hidden;
