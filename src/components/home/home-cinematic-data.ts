@@ -35,7 +35,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     thumb: `${IMG}/rail-1.webp`,
     layout: "one",
     title: {
-      en: ["WELCOME TO DivinLink"],
+      en: ["WELCOME TO DIVINLINK"],
       bn: ["ডিভাইনলিংকে স্বাগতম"],
       hi: ["डिवाइनलिंक में स्वागत"],
     },
