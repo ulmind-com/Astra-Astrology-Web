@@ -122,16 +122,15 @@
 .dlf__wordmark {
   position: absolute;
   left: 50%;
-  bottom: calc(-4 * var(--u));
+  bottom: calc(-2 * var(--u));
   z-index: 1;
   margin: 0;
-  padding: 0 calc(32 * var(--u));
   transform: translateX(-50%);
-  font-family: "Italianno", Georgia, serif;
-  font-size: calc(410 * var(--u));
-  font-weight: 400;
-  line-height: 0.88;
-  letter-spacing: 0.015em;
+  font-family: var(--font);
+  font-size: calc(338 * var(--u));
+  font-weight: 600;
+  line-height: 0.74;
+  letter-spacing: -0.045em;
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -531,8 +530,8 @@ button.dlf-chip:hover {
   }
 
   .dlf__wordmark {
-    bottom: 4vw;
-    font-size: 30vw;
+    bottom: 5vw;
+    font-size: 24vw;
   }
 
   .dlf__fog {
