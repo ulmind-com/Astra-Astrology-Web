@@ -362,10 +362,14 @@ export function CinematicHero({ language, paused = false, slides, children }: He
                     <span key={li} className="dl-title-line">
                       {line.map((word, wi) => {
                         const idx = offsets[li] + wi;
+                        const isBrand = /^divinlink$/i.test(word);
                         return (
-                          <span key={wi} className="dl-word">
-                            <span className="dl-word-in" style={{ "--i": idx } as React.CSSProperties}>
-                              {word}
+                          <span key={wi} className={isBrand ? "dl-word dl-word--brand" : "dl-word"}>
+                            <span
+                              className={isBrand ? "dl-word-in dl-word-in--brand" : "dl-word-in"}
+                              style={{ "--i": idx } as React.CSSProperties}
+                            >
+                              {isBrand ? "DivinLink" : word}
                             </span>
                           </span>
                         );

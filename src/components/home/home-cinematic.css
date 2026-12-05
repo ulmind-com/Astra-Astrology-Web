@@ -245,6 +245,24 @@ html:has(.dl-home) body {
   transform: none;
 }
 
+.dl-word--brand {
+  padding: 0.32em 0.22em 0.22em 0.08em;
+  margin-top: -0.04em;
+  margin-right: -0.14em;
+}
+
+.dl-word-in--brand {
+  font-family: "Italianno", Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: none;
+  font-size: 1.44em;
+  line-height: 0.88;
+  letter-spacing: 0.015em;
+  padding: 0.18em 0.2em 0.16em 0.06em;
+  margin: -0.18em -0.2em -0.16em -0.06em;
+}
+
 /* Mist band riding the wipe edge */
 .dl-mist {
   position: absolute;
