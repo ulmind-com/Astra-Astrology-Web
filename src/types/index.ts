@@ -852,6 +852,8 @@ export type TriZoneAnalysis = {
   lower_pct: number;
   ratio_str: string;
   status: "balanced" | "upper_dominant" | "middle_dominant" | "lower_dominant";
+  /** "hairline" when the hairline was found in the photo, "estimated" otherwise */
+  upper_zone_source?: "hairline" | "estimated";
   title_en: string;
   desc_en: string;
   desc_bn?: string;
@@ -979,7 +981,11 @@ export type FaceScanResponse = {
     vata_percentage: number;
     pitta_percentage: number;
     kapha_percentage: number;
-    ojas_score: number;
+    /** null: a photo cannot measure Ojas, so none is given */
+    ojas_score: number | null;
+    basis_note_en?: string;
+    basis_note_bn?: string;
+    basis_note_hi?: string;
     constitution_en: string;
     constitution_bn: string;
     constitution_hi: string;
@@ -1005,12 +1011,20 @@ export type FaceScanResponse = {
     prediction_en: string;
     prediction_bn: string;
     prediction_hi: string;
+    /** true when the age came from the birth date sent with the scan */
+    age_known?: boolean;
+    gender?: "male" | "female" | null;
   } | null;
   birth_rectification?: {
     birth_lagna: string;
     lagna_lord: string;
     match_confidence_pct: number;
+    /** true when the face agrees with the chart's lagna */
     is_exact_match: boolean;
+    lord_rank?: number;
+    best_fit_lord?: string;
+    suggested_lagna?: string | null;
+    /** minutes to the better-fitting neighbouring lagna; negative = earlier */
     suggested_offset_minutes: number;
     rectification_guidance_en: string;
     rectification_guidance_bn: string;
@@ -1028,9 +1042,14 @@ export type CoupleMatchResult = {
   is_harmonious: boolean;
   communication_harmony_score: number;
   destiny_alignment_score: number;
+  partner_a_element?: string;
+  partner_b_element?: string;
   strengths_en: string[];
   strengths_bn: string[];
   strengths_hi: string[];
+  challenges_en?: string[];
+  challenges_bn?: string[];
+  challenges_hi?: string[];
   harmonizing_advice_en: string;
   harmonizing_advice_bn: string;
   harmonizing_advice_hi: string;
