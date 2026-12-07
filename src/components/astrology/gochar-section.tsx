@@ -608,6 +608,59 @@ export function GocharSection({
               </div>
             )}
           </div>
+
+          {/* Lagna-Chart Jupiter & Saturn Natal-Planet Overlays & Event Triggers */}
+          {((data.event_triggers && data.event_triggers.length > 0) ||
+            (data.lagna_overlays && data.lagna_overlays.length > 0)) && (
+            <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/50 to-orange-50/30 p-5 space-y-4">
+              <h4 className="font-serif font-bold text-lg text-[#2D1A10] flex items-center gap-2">
+                <Sparkles className="h-5 w-5 text-amber-700" />
+                {language === "bn"
+                  ? "লগ্ন কুণ্ডলি গোচর সূত্র (গুরু ও শনির বিশেষ প্রভাব)"
+                  : language === "hi"
+                    ? "लग्न कुंडली गोचर सूत्र (गुरु एवं शनि विशेष प्रभाव)"
+                    : "Lagna-Chart Gochar Overlays (Jupiter & Saturn Triggers)"}
+              </h4>
+
+              {data.event_triggers && data.event_triggers.length > 0 && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {data.event_triggers.map((ev, idx) => (
+                    <div
+                      key={`ev-${idx}`}
+                      className="rounded-xl border border-emerald-200 bg-white/90 p-3.5 space-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-emerald-800">{ev.event}</span>
+                        <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-[10px] font-mono text-emerald-700">
+                          {ev.trigger}
+                        </span>
+                      </div>
+                      <p className="text-xs text-[#574133] leading-relaxed">{ev.description}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {data.lagna_overlays && data.lagna_overlays.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {data.lagna_overlays.map((ov, idx) => (
+                    <div
+                      key={`ov-${idx}`}
+                      className="rounded-xl border border-amber-200/70 bg-white/90 p-3 text-xs space-y-1"
+                    >
+                      <div className="font-bold text-[#2D1A10]">
+                        {ov.transit_planet} → Natal {ov.natal_planet}{" "}
+                        <span className="font-mono text-[10px] text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">
+                          {ov.relation}
+                        </span>
+                      </div>
+                      <p className="text-[#574133] leading-relaxed">{ov.effect}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -2120,6 +2120,94 @@ export default function KundliPage() {
               />
             )}
 
+            {result.siddh_sutras && (
+              <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">
+                <div className="space-y-1">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {language === "bn"
+                      ? "সিদ্ধ জ্যোতিষ সূত্র ও উপায়"
+                      : language === "hi"
+                        ? "सिद्ध ज्योतिष सूत्र एवं उपाय"
+                        : "Siddh Jyotish Sutras & Remedies"}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-serif font-bold text-[#2D1A10]">
+                    {language === "bn"
+                      ? "জন্মকুণ্ডলি ভিত্তিক বিশেষ সূত্র, স্বাস্থ্য যোগ, অ্যাস্ট্রো-বাস্তু ও প্রতিকার"
+                      : language === "hi"
+                        ? "जन्मकुंडली आधारित विशेष सूत्र, स्वास्थ्य योग, एस्ट्रो-वास्तु एवं उपाय"
+                        : "Chart-Verified House Sutras, Health Yogas, Astro-Vastu & Remedies"}
+                  </h3>
+                </div>
+
+                {result.siddh_sutras.sutras.length > 0 && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {result.siddh_sutras.sutras.map((item) => (
+                      <div
+                        key={item.code}
+                        className="rounded-2xl border border-amber-200/70 bg-amber-50/30 p-4 space-y-1"
+                      >
+                        <div className="text-sm font-bold text-[#2D1A10]">{item.title}</div>
+                        <p className="text-xs text-[#574133] leading-relaxed">{item.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {result.siddh_sutras.medical_yogas.length > 0 && (
+                  <div className="space-y-2.5">
+                    <h4 className="text-sm font-bold text-[#2D1A10] uppercase tracking-wide">
+                      {language === "bn"
+                        ? "প্রতিরোধমূলক স্বাস্থ্য ও গ্রহ যোগ"
+                        : language === "hi"
+                          ? "स्वास्थ्य एवं ग्रह योग सावधानी"
+                          : "Preventive Health & Planetary Yogas"}
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {result.siddh_sutras.medical_yogas.map((item) => (
+                        <div
+                          key={item.code}
+                          className="rounded-2xl border border-rose-200/70 bg-rose-50/30 p-4 space-y-1"
+                        >
+                          <div className="text-sm font-bold text-rose-900">{item.title}</div>
+                          <p className="text-xs text-[#574133] leading-relaxed">{item.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {(result.siddh_sutras.remedies.length > 0 ||
+                  result.siddh_sutras.astro_vastu.length > 0) && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {result.siddh_sutras.remedies.map((rem) => (
+                      <div
+                        key={rem.code}
+                        className="rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-4 space-y-1"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-bold text-emerald-950">{rem.title}</span>
+                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                            {rem.planet}
+                          </span>
+                        </div>
+                        <p className="text-xs text-[#3B2314] leading-relaxed">{rem.description}</p>
+                      </div>
+                    ))}
+                    {result.siddh_sutras.astro_vastu.map((v) => (
+                      <div
+                        key={v.code}
+                        className="rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-4 space-y-1"
+                      >
+                        <div className="text-sm font-bold text-indigo-950">{v.title}</div>
+                        <p className="text-xs text-[#3B2314] leading-relaxed">{v.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* ─────────────────────────────────────────────────────────────
                 SECTION 3: Planet & House Tables (Screenshot 3)
             ───────────────────────────────────────────────────────────── */}

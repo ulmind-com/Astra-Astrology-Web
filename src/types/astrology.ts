@@ -1202,6 +1202,26 @@ export interface CurrentDashaInfo {
   guidance_hi: string;
 }
 
+export interface SiddhSutraItem {
+  code: string;
+  title: string;
+  description: string;
+}
+
+export interface SiddhRemedyItem {
+  code: string;
+  planet: string;
+  title: string;
+  description: string;
+}
+
+export interface SiddhSutrasReport {
+  sutras: SiddhSutraItem[];
+  medical_yogas: SiddhSutraItem[];
+  remedies: SiddhRemedyItem[];
+  astro_vastu: SiddhSutraItem[];
+}
+
 export interface KundliCalculateResult {
   personal_details: KundliPersonalDetails;
   astronomical_info: KundliAstronomicalInfo;
@@ -1231,6 +1251,7 @@ export interface KundliCalculateResult {
   doshas_analysis?: DoshaAnalysisItem[];
   remedies?: PersonalRemedies;
   current_dasha?: CurrentDashaInfo;
+  siddh_sutras?: SiddhSutrasReport | null;
 
   selected_language: AstrologyLanguage;
   translations?: Record<string, any>;
@@ -1945,6 +1966,19 @@ export interface GocharIngressItem {
   favourable: boolean;
 }
 
+export interface GocharLagnaOverlayItem {
+  transit_planet: string;
+  natal_planet: string;
+  relation: string;
+  effect: string;
+}
+
+export interface GocharEventTriggerItem {
+  event: string;
+  trigger: string;
+  description: string;
+}
+
 export interface GocharCalculateResult {
   at: string;
   local_at: string;
@@ -1969,6 +2003,8 @@ export interface GocharCalculateResult {
     ashtama_dhaiya?: GocharSaturnPeriodSpan[];
   };
   ingresses: GocharIngressItem[];
+  lagna_overlays?: GocharLagnaOverlayItem[];
+  event_triggers?: GocharEventTriggerItem[];
   favourable_count: number;
   obstructed_count: number;
   unfavourable_count: number;
