@@ -326,6 +326,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             icon: Compass,
           },
           {
+            label: "লাইভ গোচর (গ্রহ ট্রানজিট)",
+            href: "/gochar",
+            desc: "বর্তমান গ্রহ অবস্থান, ডিগ্রি, বেধ ও রাশি পরিবর্তন",
+            icon: Orbit,
+            badge: "লাইভ",
+          },
+          {
             label: "১৬ চোঘড়িয়া মুহূর্ত",
             href: "/panchang?tab=choghadiya",
             desc: "অমৃত, শুভ, লাভ সহ জরুরি কর্ম শুরুর সময়",
@@ -536,6 +543,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             href: "/panchang",
             desc: "तिथि, नक्षत्र, योग, करण एवं शुभ मुहूर्त",
             icon: Compass,
+          },
+          {
+            label: "लाइव गोचर (ग्रह पारगमन)",
+            href: "/gochar",
+            desc: "वर्तमान ग्रह स्थिति, अंश, वेध एवं राशि परिवर्तन",
+            icon: Orbit,
+            badge: "लाइव",
           },
           {
             label: "16 चौघड़िया मुहूर्त",
