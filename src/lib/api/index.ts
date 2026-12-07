@@ -1004,7 +1004,7 @@ export const astrologyApi = {
     api.post<KundliCalculateResult>(endpoints.astrology.kundli, body),
 
   downloadKundliPdf: (body: KundliCalculatePayload) =>
-    api.postBlob(endpoints.astrology.kundliPdf, body),
+    api.postBlob(endpoints.astrology.kundliPdf, body, { timeoutMs: 120000 }),
 
   calculateKundliMatching: (body: KundliMatchingPayload) =>
     api.post<KundliMatchingResult>(endpoints.astrology.kundliMatching, body),

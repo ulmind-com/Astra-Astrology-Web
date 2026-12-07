@@ -90,6 +90,8 @@ type Options = Omit<RequestInit, "body" | "method"> & {
   query?: Query;
   /** Set false for endpoints that must stay anonymous. */
   auth?: boolean;
+  /** Optional request timeout in milliseconds (defaults to 60000). */
+  timeoutMs?: number;
 };
 
 function buildUrl(path: string, query?: Query, forceDirectBase = false): string {
@@ -157,7 +159,7 @@ async function refreshSession(): Promise<boolean> {
 type Sent = { response: Response; payload: unknown };
 
 async function send(path: string, options: Options): Promise<Sent> {
-  const { method = "GET", body, query, auth = true, signal: callerSignal, ...rest } = options;
+  const { method = "GET", body, query, auth = true, timeoutMs, signal: callerSignal, ...rest } = options;
 
   const headers = new Headers(rest.headers);
   const isFormData = body instanceof FormData;
@@ -175,7 +177,7 @@ async function send(path: string, options: Options): Promise<Sent> {
   const timeoutId = setTimeout(() => {
     timedOut = true;
     controller.abort();
-  }, 60000);
+  }, timeoutMs ?? 60000);
 
   if (callerSignal) {
     if (callerSignal.aborted) {
