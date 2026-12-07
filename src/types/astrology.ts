@@ -1978,6 +1978,65 @@ export interface GocharCalculateResult {
   summary_hi: string;
 }
 
+export interface LiveGocharPlanetItem {
+  name: string;
+  name_bn: string;
+  name_hi: string;
+  longitude: number;
+  sign_num: number;
+  degree_in_sign: number;
+  dms_in_sign: string;
+  speed_deg_per_day: number;
+  is_retrograde: boolean;
+  sign: string;
+  sign_bn: string;
+  sign_hi: string;
+  nakshatra: string;
+  nakshatra_bn: string;
+  nakshatra_hi: string;
+  nakshatra_pada: number;
+  nakshatra_lord: string;
+  house_from_rashi: number | null;
+  result: "favourable" | "obstructed" | "unfavourable" | null;
+  vedha_by: string[];
+  effect_en: string | null;
+  effect_bn: string | null;
+  effect_hi: string | null;
+}
+
+export interface LiveGocharIngressItem {
+  planet: string;
+  planet_bn: string;
+  planet_hi: string;
+  at: string;
+  local_date: string;
+  local_time: string;
+  from_sign: number;
+  to_sign: number;
+  to_sign_name: string;
+  to_sign_bn: string;
+  to_sign_hi: string;
+  is_retrograde: boolean;
+  house_from_rashi: number | null;
+  favourable: boolean | null;
+}
+
+export interface LiveGocharResult {
+  at: string;
+  local_at: string;
+  local_time: string;
+  timezone_name: string;
+  ayanamsa: string;
+  rashi: number | null;
+  rashi_name: string | null;
+  rashi_name_bn: string | null;
+  rashi_name_hi: string | null;
+  planets: LiveGocharPlanetItem[];
+  chart_planets: KundliChartPlanet[];
+  saturn_status: GocharSaturnStatus | null;
+  ingresses: LiveGocharIngressItem[];
+}
+
 
 
 

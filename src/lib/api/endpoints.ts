@@ -194,6 +194,7 @@ export const endpoints = {
     kundliPdf: "/astrology/kundli/pdf",
     kundliMatching: "/astrology/kundli-matching",
     gochar: "/astrology/gochar",
+    gocharLive: "/astrology/gochar/live",
     geoSearch: "/astrology/geo-search",
     timezone: "/astrology/timezone",
     clientRules: (signIndex: number) => `/astrology/client-rules/${signIndex}`,

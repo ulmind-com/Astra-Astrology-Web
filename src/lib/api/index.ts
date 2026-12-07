@@ -38,6 +38,7 @@ import type {
   KundliMatchingResult,
   GocharCalculatePayload,
   GocharCalculateResult,
+  LiveGocharResult,
   DailyHoroscopePayload,
   DailyHoroscopeResult,
   FestivalCalendarData,
@@ -1009,6 +1010,26 @@ export const astrologyApi = {
     api.post<KundliMatchingResult>(endpoints.astrology.kundliMatching, body),
   calculateGochar: (body: GocharCalculatePayload) =>
     api.post<GocharCalculateResult>(endpoints.astrology.gochar, body),
+  getLiveGochar: (params?: {
+    transit_date?: string;
+    transit_time?: string;
+    timezone_name?: string;
+    ayanamsa?: string;
+    rashi?: number | null;
+    ingress_days?: number;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params?.transit_date) qs.set("transit_date", params.transit_date);
+    if (params?.transit_time) qs.set("transit_time", params.transit_time);
+    if (params?.timezone_name) qs.set("timezone_name", params.timezone_name);
+    if (params?.ayanamsa) qs.set("ayanamsa", params.ayanamsa);
+    if (params?.rashi) qs.set("rashi", String(params.rashi));
+    if (params?.ingress_days) qs.set("ingress_days", String(params.ingress_days));
+    const q = qs.toString();
+    return api.get<LiveGocharResult>(
+      q ? `${endpoints.astrology.gocharLive}?${q}` : endpoints.astrology.gocharLive
+    );
+  },
 
   /**
    * Geocode a birth place. Passing the birth date makes the returned offset the one

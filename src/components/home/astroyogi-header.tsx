@@ -750,6 +750,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           icon: Compass,
         },
         {
+          label: "Live Gochar (Transit)",
+          href: "/gochar",
+          desc: "Real-time planetary transit chart, DMS, Vedha & sign ingresses",
+          icon: Orbit,
+          badge: "Live",
+        },
+        {
           label: "16 Choghadiya Muhurat",
           href: "/panchang?tab=choghadiya",
           desc: "Amrit, Shubh, Labh windows for immediate venture timing",
