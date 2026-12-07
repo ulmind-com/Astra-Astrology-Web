@@ -47,6 +47,7 @@ import {
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
+import { GocharSection } from "@/components/astrology/gochar-section";
 import { PlanetaryStrengthRadarChart } from "@/components/astrology/planetary-strength-radar-chart";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
@@ -568,6 +569,7 @@ export default function KundliPage() {
   // Loading & Result
   const [loading, setLoading] = React.useState(false);
   const [result, setResult] = React.useState<KundliCalculateResult | null>(null);
+  const [lastPayload, setLastPayload] = React.useState<KundliCalculatePayload | null>(null);
 
   const formRef = React.useRef<HTMLDivElement>(null);
   const resultsRef = React.useRef<HTMLDivElement>(null);
@@ -938,6 +940,7 @@ export default function KundliPage() {
     try {
       const resp = await astrologyApi.calculateKundli(payload);
       setResult(resp);
+      setLastPayload(payload);
       if (access.requiredCoins > 0) {
         toast.success(t.toastSuccessCoins(access.requiredCoins));
         refreshWallet();
@@ -2108,6 +2111,14 @@ export default function KundliPage() {
                 </div>
               </div>
             </div>
+
+            {lastPayload && (
+              <GocharSection
+                natalPayload={lastPayload}
+                chartStyle={chartStyle}
+                language={language}
+              />
+            )}
 
             {/* ─────────────────────────────────────────────────────────────
                 SECTION 3: Planet & House Tables (Screenshot 3)

@@ -36,6 +36,8 @@ import type {
   KundliCalculateResult,
   KundliMatchingPayload,
   KundliMatchingResult,
+  GocharCalculatePayload,
+  GocharCalculateResult,
   DailyHoroscopePayload,
   DailyHoroscopeResult,
   FestivalCalendarData,
@@ -1005,6 +1007,8 @@ export const astrologyApi = {
 
   calculateKundliMatching: (body: KundliMatchingPayload) =>
     api.post<KundliMatchingResult>(endpoints.astrology.kundliMatching, body),
+  calculateGochar: (body: GocharCalculatePayload) =>
+    api.post<GocharCalculateResult>(endpoints.astrology.gochar, body),
 
   /**
    * Geocode a birth place. Passing the birth date makes the returned offset the one
