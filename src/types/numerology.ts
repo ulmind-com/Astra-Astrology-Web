@@ -189,6 +189,84 @@ export interface NumerologyCalculateRequest {
   calling_names_count?: number;
 }
 
+export interface VedicGridCell {
+  digit: number;
+  count: number;
+  repeated: string;
+  planet_en: string;
+  planet_bn: string;
+  planet_hi: string;
+  direction_en: string;
+  direction_bn: string;
+  direction_hi: string;
+  trait_en: string;
+  trait_bn: string;
+  trait_hi: string;
+  verdict_en: string;
+  verdict_bn: string;
+  verdict_hi: string;
+}
+
+export interface VedicYogaItem {
+  code: string;
+  type: string;
+  digits: number[];
+  is_active: boolean;
+  completion_pct: number;
+  present_digits: number[];
+  missing_digits: number[];
+  name_en: string;
+  name_bn: string;
+  name_hi: string;
+  desc_en: string;
+  desc_bn: string;
+  desc_hi: string;
+}
+
+export interface VedicMissingRemedy {
+  digit: number;
+  planet_en: string;
+  planet_bn: string;
+  planet_hi: string;
+  direction_en: string;
+  remedy_en: string;
+  remedy_bn: string;
+  remedy_hi: string;
+}
+
+export interface VedicDashaAntardasha {
+  number: number;
+  planet_en: string;
+  planet_bn: string;
+  planet_hi: string;
+  start_date: string;
+  end_date: string;
+  is_current: boolean;
+  synergy_en: string;
+  synergy_bn: string;
+  synergy_hi: string;
+}
+
+export interface VedicDashaPeriod {
+  number: number;
+  planet_en: string;
+  planet_bn: string;
+  planet_hi: string;
+  duration_years: number;
+  start_date: string;
+  end_date: string;
+  is_current: boolean;
+  antardashas: VedicDashaAntardasha[];
+}
+
+export interface VedicNumerologyReport {
+  grid_sequence: string;
+  grid_cells: VedicGridCell[];
+  yogas: VedicYogaItem[];
+  missing_numbers: VedicMissingRemedy[];
+  dasha_cycle: VedicDashaPeriod[];
+}
+
 export interface NumerologyCalculateResponse {
   name: string;
   birth_date: string;
@@ -205,6 +283,7 @@ export interface NumerologyCalculateResponse {
   dasha_timeline: NumerologyDashaPeriod[];
   name_analysis: NameAnalysisResponse;
   mobile_analysis: MobileAnalysisResponse | null;
+  vedic_numerology?: VedicNumerologyReport | null;
 }
 
 export interface NameCorrectionRequest {
