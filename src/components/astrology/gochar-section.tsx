@@ -19,6 +19,7 @@ import { astrologyApi } from "@/lib/api";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import type {
   GocharCalculateResult,
+  GocharLagnaOverlayItem,
   GocharPlanetItem,
   KundliCalculatePayload,
 } from "@/types";
@@ -616,10 +617,10 @@ export function GocharSection({
               <h4 className="font-serif font-bold text-lg text-[#2D1A10] flex items-center gap-2">
                 <Sparkles className="h-5 w-5 text-amber-700" />
                 {language === "bn"
-                  ? "লগ্ন কুণ্ডলি গোচর সূত্র (গুরু ও শনির বিশেষ প্রভাব)"
+                  ? "ভৃগু নন্দী নাড়ী গোচর যোগ ও জীবনের ঘটনা"
                   : language === "hi"
-                    ? "लग्न कुंडली गोचर सूत्र (गुरु एवं शनि विशेष प्रभाव)"
-                    : "Lagna-Chart Gochar Overlays (Jupiter & Saturn Triggers)"}
+                    ? "भृगु नंदी नाड़ी गोचर संबंध एवं जीवन की घटनाएँ"
+                    : "Bhrigu Nandi Nadi Transit Links & Life Events"}
               </h4>
 
               {data.event_triggers && data.event_triggers.length > 0 && (
@@ -642,26 +643,101 @@ export function GocharSection({
               )}
 
               {data.lagna_overlays && data.lagna_overlays.length > 0 && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {data.lagna_overlays.map((ov, idx) => (
-                    <div
-                      key={`ov-${idx}`}
-                      className="rounded-xl border border-amber-200/70 bg-white/90 p-3 text-xs space-y-1"
-                    >
-                      <div className="font-bold text-[#2D1A10]">
-                        {ov.transit_planet} → Natal {ov.natal_planet}{" "}
-                        <span className="font-mono text-[10px] text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">
-                          {ov.relation}
-                        </span>
-                      </div>
-                      <p className="text-[#574133] leading-relaxed">{ov.effect}</p>
-                    </div>
-                  ))}
-                </div>
+                <BnnOverlayList overlays={data.lagna_overlays} language={language} />
               )}
             </div>
           )}
         </div>
+      )}
+    </div>
+  );
+}
+
+const OVERLAY_PLANET_NAMES: Record<string, { bn: string; hi: string }> = {
+  Sun: { bn: "সূর্য", hi: "सूर्य" },
+  Moon: { bn: "চন্দ্র", hi: "चंद्र" },
+  Mars: { bn: "মঙ্গল", hi: "मंगल" },
+  Mercury: { bn: "বুধ", hi: "बुध" },
+  Jupiter: { bn: "বৃহস্পতি", hi: "गुरु" },
+  Venus: { bn: "শুক্র", hi: "शुक्र" },
+  Saturn: { bn: "শনি", hi: "शनि" },
+  Rahu: { bn: "রাহু", hi: "राहु" },
+  Ketu: { bn: "কেতু", hi: "केतु" },
+};
+
+const STRENGTH_STYLE: Record<string, string> = {
+  strong: "bg-amber-100 text-amber-900 border-amber-300",
+  moderate: "bg-sky-50 text-sky-800 border-sky-200",
+  mild: "bg-stone-100 text-stone-600 border-stone-200",
+};
+
+function overlayPlanetName(name: string, language: string): string {
+  const local = OVERLAY_PLANET_NAMES[name];
+  if (!local) return name;
+  return language === "bn" ? local.bn : language === "hi" ? local.hi : name;
+}
+
+function BnnOverlayCard({ ov, language }: { ov: GocharLagnaOverlayItem; language: string }) {
+  const natalWord = language === "bn" ? "জন্মকালীন" : language === "hi" ? "जन्मकालीन" : "Natal";
+  return (
+    <div className="rounded-xl border border-amber-200/70 bg-white/90 p-3 text-xs space-y-1.5">
+      <div className="flex flex-wrap items-center gap-1.5 font-bold text-[#2D1A10]">
+        <span>
+          {overlayPlanetName(ov.transit_planet, language)} → {natalWord}{" "}
+          {overlayPlanetName(ov.natal_planet, language)}
+        </span>
+        <span className="font-mono text-[10px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
+          {ov.relation_label || ov.relation}
+        </span>
+        {ov.strength && (
+          <span
+            className={`text-[10px] font-semibold border px-1.5 py-0.5 rounded ${STRENGTH_STYLE[ov.strength] ?? STRENGTH_STYLE.mild}`}
+          >
+            {ov.strength_label || ov.strength}
+          </span>
+        )}
+      </div>
+      <p className="text-[#574133] leading-relaxed">{ov.effect}</p>
+    </div>
+  );
+}
+
+function BnnOverlayList({
+  overlays,
+  language,
+}: {
+  overlays: GocharLagnaOverlayItem[];
+  language: string;
+}) {
+  // Strong links (same sign, trine, 1/7) up front; the 2/12 and 3/11 links folded away.
+  const strong = overlays.filter((ov) => !ov.strength || ov.strength === "strong");
+  const weaker = overlays.filter((ov) => ov.strength && ov.strength !== "strong");
+  const moreLabel =
+    language === "bn"
+      ? `আরও ${weaker.length}টি মৃদু যোগ (২/১২, ৩/১১)`
+      : language === "hi"
+        ? `${weaker.length} और हल्के संबंध (2/12, 3/11)`
+        : `${weaker.length} more, weaker links (2/12, 3/11)`;
+  return (
+    <div className="space-y-2.5">
+      {strong.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {strong.map((ov, idx) => (
+            <BnnOverlayCard key={`ov-s-${ov.transit_planet}-${ov.natal_planet}-${idx}`} ov={ov} language={language} />
+          ))}
+        </div>
+      )}
+      {weaker.length > 0 && (
+        <details className="group rounded-xl border border-amber-200/60 bg-white/60 p-2.5">
+          <summary className="cursor-pointer select-none text-xs font-semibold text-amber-900">
+            {moreLabel}
+          </summary>
+          <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {weaker.map((ov, idx) => (
+              <BnnOverlayCard key={`ov-w-${ov.transit_planet}-${ov.natal_planet}-${idx}`} ov={ov} language={language} />
+            ))}
+          </div>
+        </details>
       )}
     </div>
   );

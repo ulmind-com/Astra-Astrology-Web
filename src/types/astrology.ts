@@ -1969,8 +1969,14 @@ export interface GocharIngressItem {
 export interface GocharLagnaOverlayItem {
   transit_planet: string;
   natal_planet: string;
+  /** Bhrigu Nandi Nadi sign link: "conjunction" | "5/9" | "1/7" | "2/12" | "3/11" */
   relation: string;
   effect: string;
+  relation_label?: string;
+  sign_distance?: number;
+  strength?: "strong" | "moderate" | "mild" | "";
+  strength_label?: string;
+  source?: "client_canon" | "bnn" | "";
 }
 
 export interface GocharEventTriggerItem {
