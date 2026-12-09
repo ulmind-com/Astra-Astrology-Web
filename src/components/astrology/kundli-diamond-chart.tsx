@@ -2,6 +2,19 @@
 
 import * as React from "react";
 import type { KundliChartPlanet } from "@/types";
+import {
+  NORTH_SIGN_FONT,
+  RETROGRADE_MARK,
+  SOUTH_SIGN_FONT,
+  degreeRise,
+  formatChartDegree,
+  layoutHouseLabels,
+  northHouseShape,
+  northSignPosition,
+  southBoxShape,
+  type LabelInput,
+  type LabelLayout,
+} from "./chart-label-layout";
 
 export type ChartStyleType = "north" | "south" | "east" | "wheel";
 
@@ -31,33 +44,13 @@ const SOUTH_INDIAN_SIGNS = [
   { signNum: 11, name: "Aquarius", col: 0, row: 1 },
 ];
 
-// House center coordinates & sign number positions for 400x400 SVG North Indian Chart
-const HOUSE_GEOMETRY = [
-  // House 1 (Lagna / Center Top Diamond)
-  { house: 1, signPos: { x: 200, y: 155 }, planetPos: { x: 200, y: 95 } },
-  // House 2 (Top Left Triangle)
-  { house: 2, signPos: { x: 145, y: 65 }, planetPos: { x: 100, y: 38 } },
-  // House 3 (Upper Left Triangle)
-  { house: 3, signPos: { x: 65, y: 145 }, planetPos: { x: 38, y: 100 } },
-  // House 4 (Left Diamond)
-  { house: 4, signPos: { x: 155, y: 200 }, planetPos: { x: 95, y: 200 } },
-  // House 5 (Lower Left Triangle)
-  { house: 5, signPos: { x: 65, y: 255 }, planetPos: { x: 38, y: 300 } },
-  // House 6 (Bottom Left Triangle)
-  { house: 6, signPos: { x: 145, y: 335 }, planetPos: { x: 100, y: 362 } },
-  // House 7 (Center Bottom Diamond)
-  { house: 7, signPos: { x: 200, y: 245 }, planetPos: { x: 200, y: 305 } },
-  // House 8 (Bottom Right Triangle)
-  { house: 8, signPos: { x: 255, y: 335 }, planetPos: { x: 300, y: 362 } },
-  // House 9 (Lower Right Triangle)
-  { house: 9, signPos: { x: 335, y: 255 }, planetPos: { x: 362, y: 300 } },
-  // House 10 (Right Diamond)
-  { house: 10, signPos: { x: 245, y: 200 }, planetPos: { x: 305, y: 200 } },
-  // House 11 (Upper Right Triangle)
-  { house: 11, signPos: { x: 335, y: 145 }, planetPos: { x: 362, y: 100 } },
-  // House 12 (Top Right Triangle)
-  { house: 12, signPos: { x: 255, y: 65 }, planetPos: { x: 300, y: 38 } },
-];
+const toLabels = (list: KundliChartPlanet[]): LabelInput[] =>
+  list.map((p, i) => ({
+    key: `${p.name}-${i}`,
+    code: p.code,
+    retro: Boolean(p.is_retrograde) && p.name !== "Asc",
+    degree: formatChartDegree(p.degree),
+  }));
 
 export function KundliDiamondChart({
   title,
@@ -97,6 +90,24 @@ export function KundliDiamondChart({
     return map;
   }, [planets, isNavamsa]);
 
+  // Label positions per house / sign box: as large as the house allows, never overlapping.
+  const northLayouts = React.useMemo(() => {
+    const out: Record<number, LabelLayout> = {};
+    for (let h = 1; h <= 12; h++) out[h] = layoutHouseLabels(northHouseShape(h), toLabels(planetsByHouse[h]));
+    return out;
+  }, [planetsByHouse]);
+
+  const southLayouts = React.useMemo(() => {
+    const out: Record<number, LabelLayout> = {};
+    for (const box of SOUTH_INDIAN_SIGNS) {
+      out[box.signNum] = layoutHouseLabels(
+        southBoxShape(box.col, box.row, box.signNum === ascSignNum),
+        toLabels(planetsBySign[box.signNum]),
+      );
+    }
+    return out;
+  }, [planetsBySign, ascSignNum]);
+
   // Sign number inside each house: ((ascSignNum - 1 + (houseNum - 1)) % 12) + 1
   const getHouseSignNumber = (houseNum: number) => {
     return (((ascSignNum - 1) + (houseNum - 1)) % 12) + 1;
@@ -121,6 +132,45 @@ export function KundliDiamondChart({
       ? "#14532d"
       : "#6b21a8";
   };
+
+  const renderLabels = (list: KundliChartPlanet[], layout: LabelLayout, prefix: string) =>
+    layout.labels.map((pos, i) => {
+      const p = list[i];
+      if (!p) return null;
+      const degree = formatChartDegree(p.degree);
+      const retro = Boolean(p.is_retrograde) && p.name !== "Asc";
+      return (
+        <text
+          key={`${prefix}-${pos.key}`}
+          x={pos.x}
+          y={pos.y}
+          textAnchor="middle"
+          dominantBaseline="central"
+          fontSize={layout.fontSize}
+          fontWeight="800"
+          fill={getPlanetColor(p.name)}
+        >
+          <title>{`${p.name}${retro ? " (R)" : ""}${degree ? ` ${degree}°` : ""}`}</title>
+          {p.code}
+          {retro && (
+            <tspan fontSize={layout.degreeFontSize} fontWeight="bold">
+              {RETROGRADE_MARK}
+            </tspan>
+          )}
+          {degree && (
+            <tspan
+              dx="1"
+              dy={degreeRise(layout.fontSize)}
+              fontSize={layout.degreeFontSize}
+              fontWeight="bold"
+              fill="#64748b"
+            >
+              {degree}
+            </tspan>
+          )}
+        </text>
+      );
+    });
 
   return (
     <div className={`flex flex-col items-center ${className}`}>
@@ -172,13 +222,13 @@ export function KundliDiamondChart({
                 <g key={`south-${box.signNum}`}>
                   {/* Ascendant line if Lagna falls in this sign */}
                   {isAscSign && (
-                    <line x1={bx + 6} y1={by + 6} x2={bx + 35} y2={by + 35} stroke="#0284c7" strokeWidth="2" />
+                    <line x1={bx + 6} y1={by + 6} x2={bx + 30} y2={by + 30} stroke="#0284c7" strokeWidth="2" />
                   )}
-                  {/* Sign label */}
+                  {/* Sign label (in the Lagna box, to the right of the Lagna line) */}
                   <text
-                    x={bx + 8}
-                    y={by + 16}
-                    fontSize="9"
+                    x={bx + (isAscSign ? 36 : 8)}
+                    y={by + 18}
+                    fontSize={SOUTH_SIGN_FONT}
                     fontWeight="bold"
                     fill="#a8a29e"
                   >
@@ -186,9 +236,9 @@ export function KundliDiamondChart({
                   </text>
                   {isAscSign && (
                     <text
-                      x={bx + 24}
-                      y={by + 16}
-                      fontSize="9"
+                      x={bx + 56}
+                      y={by + 18}
+                      fontSize={SOUTH_SIGN_FONT}
                       fontWeight="bold"
                       fill="#0284c7"
                     >
@@ -197,26 +247,7 @@ export function KundliDiamondChart({
                   )}
 
                   {/* Planets inside this sign box */}
-                  {signPlanets.map((p, pIdx) => {
-                    const px = bx + 50 + (pIdx % 2 === 0 ? -20 : 20);
-                    const py = by + 40 + Math.floor(pIdx / 2) * 20;
-                    return (
-                      <text
-                        key={`south-p-${box.signNum}-${p.name}`}
-                        x={px}
-                        y={py}
-                        textAnchor="middle"
-                        fontSize="11"
-                        fontWeight="800"
-                        fill={getPlanetColor(p.name)}
-                      >
-                        {p.code}
-                        <tspan dx="1" dy="-3" fontSize="8" fill="#64748b">
-                          {p.degree}
-                        </tspan>
-                      </text>
-                    );
-                  })}
+                  {renderLabels(signPlanets, southLayouts[box.signNum], `south-${box.signNum}`)}
                 </g>
               );
             })}
@@ -256,95 +287,25 @@ export function KundliDiamondChart({
             />
 
             {/* Render Sign Numbers & Planets for each of the 12 houses */}
-            {HOUSE_GEOMETRY.map((geo) => {
-              const hNum = geo.house;
+            {Array.from({ length: 12 }, (_, i) => i + 1).map((hNum) => {
               const signNum = getHouseSignNumber(hNum);
-              const housePlanets = planetsByHouse[hNum] || [];
-
+              const signPos = northSignPosition(hNum);
               return (
                 <g key={`house-${hNum}`}>
-                  {/* Sign Number (Small, red/orange colored in corners) */}
+                  {/* Sign number, just inside the house's inner corner */}
                   <text
-                    x={geo.signPos.x}
-                    y={geo.signPos.y}
+                    x={signPos.x}
+                    y={signPos.y}
                     textAnchor="middle"
                     dominantBaseline="central"
-                    fontSize="13"
+                    fontSize={NORTH_SIGN_FONT}
                     fontWeight="800"
                     fill="#c2410c"
                     className="font-mono opacity-90"
                   >
                     {signNum}
                   </text>
-
-                  {/* Planets placed inside House */}
-                  {housePlanets.length > 0 && (
-                    <g>
-                      {housePlanets.map((p, pIdx) => {
-                        const count = housePlanets.length;
-                        let offsetX = 0;
-                        let offsetY = 0;
-
-                        if (count === 1) {
-                          offsetX = 0;
-                          offsetY = 0;
-                        } else if (count === 2) {
-                          offsetX = pIdx === 0 ? -16 : 16;
-                          offsetY = 0;
-                        } else if (count === 3) {
-                          if (pIdx === 0) {
-                            offsetX = -16;
-                            offsetY = -10;
-                          } else if (pIdx === 1) {
-                            offsetX = 16;
-                            offsetY = -10;
-                          } else {
-                            offsetX = 0;
-                            offsetY = 12;
-                          }
-                        } else {
-                          const row = Math.floor(pIdx / 2);
-                          const col = pIdx % 2;
-                          offsetX = col === 0 ? -18 : 18;
-                          offsetY = row === 0 ? -10 : 12;
-                        }
-
-                        const px = geo.planetPos.x + offsetX;
-                        const py = geo.planetPos.y + offsetY;
-                        const retroChar = p.is_retrograde && p.name !== "Asc" ? "®" : "";
-
-                        return (
-                          <g key={`p-${hNum}-${p.name}-${pIdx}`} className="cursor-default">
-                            <text
-                              x={px}
-                              y={py}
-                              textAnchor="middle"
-                              dominantBaseline="central"
-                              fontSize="11"
-                              fontWeight="800"
-                              fill={getPlanetColor(p.name)}
-                            >
-                              {p.code}
-                              {retroChar && (
-                                <tspan fontSize="8" fontWeight="bold">
-                                  {retroChar}
-                                </tspan>
-                              )}
-                              <tspan
-                                dx="1"
-                                dy="-4"
-                                fontSize="8"
-                                fontWeight="bold"
-                                fill="#64748b"
-                              >
-                                {p.degree}
-                              </tspan>
-                            </text>
-                          </g>
-                        );
-                      })}
-                    </g>
-                  )}
+                  {renderLabels(planetsByHouse[hNum] || [], northLayouts[hNum], `h${hNum}`)}
                 </g>
               );
             })}
