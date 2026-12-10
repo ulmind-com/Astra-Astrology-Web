@@ -521,6 +521,14 @@ export default function KundliPage() {
   const kundliFeature = getFeature("kundli");
   const kundliPdfFeature = getFeature("kundli_pdf");
   const [downloadingPdf, setDownloadingPdf] = React.useState(false);
+  const [pdfStatusText, setPdfStatusText] = React.useState<string | null>(null);
+  const pdfCancelledRef = React.useRef(false);
+  React.useEffect(
+    () => () => {
+      pdfCancelledRef.current = true; // stop polling when the page is left
+    },
+    []
+  );
   const [coinModalOpen, setCoinModalOpen] = React.useState(false);
   const [coinModalReason, setCoinModalReason] = React.useState<"unauthorized" | "insufficient_coins" | "disabled">("insufficient_coins");
   const [expandedHero, setExpandedHero] = React.useState(false);
@@ -1051,49 +1059,125 @@ export default function KundliPage() {
       language: pdfLanguage,
     };
 
+    const tr = (bn: string, hi: string, en: string) =>
+      language === "bn" ? bn : language === "hi" ? hi : en;
+    const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+    const jobError = (message: string, code: string) =>
+      Object.assign(new Error(message), { code });
+
+    pdfCancelledRef.current = false;
     setDownloadingPdf(true);
+    setPdfStatusText(null);
     try {
-      const blob = await astrologyApi.downloadKundliPdf(payload);
+      // The server builds the PDF in the background (it can take a few minutes)
+      // and takes coins only once it is ready; asking again for the same report is free.
+      let job = await astrologyApi.createKundliPdfJob(payload);
+      const readyAtStart = job.status === "done";
+      const deadline = Date.now() + 20 * 60 * 1000;
+      let networkErrors = 0;
+
+      while (job.status === "queued" || job.status === "running") {
+        if (pdfCancelledRef.current) return;
+        setPdfStatusText(
+          job.status === "queued" && job.queue_position > 0
+            ? tr(
+                `লাইনে অপেক্ষা · আগে ${job.queue_position}টি রিপোর্ট`,
+                `कतार में · आगे ${job.queue_position} रिपोर्ट`,
+                `In queue · ${job.queue_position} ahead`
+              )
+            : tr("পিডিএফ তৈরি হচ্ছে...", "PDF बन रही है...", "Building your PDF...")
+        );
+        if (Date.now() > deadline) {
+          throw jobError(
+            tr(
+              "পিডিএফ তৈরি হতে বেশি সময় লাগছে। একটু পরে আবার চেষ্টা করুন — কয়েন দু'বার কাটবে না।",
+              "PDF बनने में अधिक समय लग रहा है। थोड़ी देर बाद फिर प्रयास करें — कॉइन दो बार नहीं कटेंगे।",
+              "Your PDF is taking longer than usual. Please try again shortly — you won't be charged twice."
+            ),
+            "pdf_still_generating"
+          );
+        }
+        await sleep(Math.max(1500, job.poll_after_ms || 3000));
+        try {
+          job = await astrologyApi.getKundliPdfJob(job.job_id);
+          networkErrors = 0;
+        } catch (pollErr: unknown) {
+          const code = (pollErr as { code?: string } | null)?.code;
+          const transient = code === "timeout" || code === "network_error";
+          if (transient && ++networkErrors <= 6) continue;
+          throw pollErr;
+        }
+      }
+      if (pdfCancelledRef.current) return;
+
+      if (job.status === "failed") {
+        throw jobError(
+          job.error ||
+            tr(
+              "পিডিএফ জেনারেট করতে সমস্যা হয়েছে। কোনো কয়েন কাটা হয়নি।",
+              "कुंडली PDF बनाने में समस्या हुई। कोई कॉइन नहीं कटे।",
+              "Failed to generate Kundli PDF. You have not been charged."
+            ),
+          job.error_code || "generation_failed"
+        );
+      }
+
+      setPdfStatusText(tr("ডাউনলোড হচ্ছে...", "डाउनलोड हो रही है...", "Downloading..."));
+      const blob = await astrologyApi.downloadKundliPdfJob(job.job_id);
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
       a.download = `DivinLink_Kundli_${(name.trim() || "Jataka").replace(/\s+/g, "_")}.pdf`;
       document.body.appendChild(a);
       a.click();
-      window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
+      // Revoke after the browser has started the download.
+      setTimeout(() => window.URL.revokeObjectURL(url), 10000);
 
-      if (access.requiredCoins > 0) {
+      const spent = readyAtStart ? 0 : job.coins_charged;
+      if (spent > 0) {
         toast.success(
-          language === "bn"
-            ? `${access.requiredCoins} কয়েন কেটে সম্পূর্ণ কুন্ডলী রিপোর্ট ডাউনলোড সম্পন্ন হয়েছে!`
-            : language === "hi"
-            ? `${access.requiredCoins} कॉइन्स उपयोग कर सम्पूर्ण कुंडली PDF डाउनलोड हो गई!`
-            : `Full Kundli report downloaded successfully! (${access.requiredCoins} coins used)`
+          tr(
+            `${spent} কয়েন কেটে সম্পূর্ণ কুন্ডলী রিপোর্ট ডাউনলোড সম্পন্ন হয়েছে!`,
+            `${spent} कॉइन्स उपयोग कर सम्पूर्ण कुंडली PDF डाउनलोड हो गई!`,
+            `Full Kundli report downloaded successfully! (${spent} coins used)`
+          )
         );
         refreshWallet();
+      } else if (readyAtStart && job.coins_charged > 0) {
+        toast.success(
+          tr(
+            "এই রিপোর্টটি আগেই কেনা হয়েছে — আবার ডাউনলোড বিনামূল্যে।",
+            "यह रिपोर्ट पहले ही खरीदी जा चुकी है — दोबारा डाउनलोड निःशुल्क है।",
+            "You already paid for this report — downloaded again at no charge."
+          )
+        );
       } else {
         toast.success(
-          language === "bn"
-            ? "সম্পূর্ণ বৈদিক কুন্ডলী রিপোর্ট ডাউনলোড সফল হয়েছে!"
-            : language === "hi"
-            ? "सम्पूर्ण वैदिक कुंडली PDF सफलतापूर्वक डाउनलोड हो गई!"
-            : "Complete Vedic Kundli report downloaded successfully!"
+          tr(
+            "সম্পূর্ণ বৈদিক কুন্ডলী রিপোর্ট ডাউনলোড সফল হয়েছে!",
+            "सम्पूर्ण वैदिक कुंडली PDF सफलतापूर्वक डाउनलोड हो गई!",
+            "Complete Vedic Kundli report downloaded successfully!"
+          )
         );
       }
     } catch (err: any) {
       console.error("PDF download error:", err);
-      if (err?.code === "insufficient_coins") {
+      if (err?.code === "insufficient_coins" || err?.code === "insufficient_balance") {
         setCoinModalReason("insufficient_coins");
         setCoinModalOpen(true);
       } else if (err?.code === "authentication_required" || err?.status === 401) {
         setCoinModalReason("unauthorized");
         setCoinModalOpen(true);
       } else {
-        toast.error(err?.message || (language === "bn" ? "পিডিএফ জেনারেট করতে সমস্যা হয়েছে।" : language === "hi" ? "कुंडली PDF बनाने में समस्या हुई।" : "Failed to generate Kundli PDF."));
+        toast.error(
+          err?.message ||
+            tr("পিডিএফ জেনারেট করতে সমস্যা হয়েছে।", "कुंडली PDF बनाने में समस्या हुई।", "Failed to generate Kundli PDF.")
+        );
       }
     } finally {
       setDownloadingPdf(false);
+      setPdfStatusText(null);
     }
   };
 
@@ -1765,7 +1849,7 @@ export default function KundliPage() {
                       ) : (
                         <Download className="size-4 text-stone-950" />
                       )}
-                      <span>{downloadingPdf ? (language === "bn" ? "পিডিএফ প্রস্তুত হচ্ছে..." : language === "hi" ? "PDF तैयार हो रही है..." : "Generating PDF...") : t.downloadFullPdf}</span>
+                      <span>{downloadingPdf ? (pdfStatusText ?? (language === "bn" ? "পিডিএফ প্রস্তুত হচ্ছে..." : language === "hi" ? "PDF तैयार हो रही है..." : "Generating PDF...")) : t.downloadFullPdf}</span>
                     </button>
                   </div>
                   <span className="text-[11px] text-stone-500">
@@ -3249,7 +3333,7 @@ export default function KundliPage() {
               ) : (
                 <Download className="size-3.5" />
               )}
-              <span>{downloadingPdf ? (language === "bn" ? "ডাউনলোড..." : language === "hi" ? "डाउनलोड..." : "Downloading...") : t.downloadBtn}</span>
+              <span>{downloadingPdf ? (pdfStatusText ?? (language === "bn" ? "ডাউনলোড..." : language === "hi" ? "डाउनलोड..." : "Downloading...")) : t.downloadBtn}</span>
               {kundliPdfFeature?.coins != null && kundliPdfFeature.coins > 0 && (
                 <span className="ml-1 rounded-full bg-amber-400 px-1.5 py-0.2 text-[10px] font-extrabold text-stone-950">
                   {kundliPdfFeature.coins}🪙

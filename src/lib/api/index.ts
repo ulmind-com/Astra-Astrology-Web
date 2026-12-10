@@ -33,6 +33,7 @@ import type {
   KPCalculatePayload,
   KPCalculateResult,
   KundliCalculatePayload,
+  KundliPdfJobStatus,
   KundliCalculateResult,
   KundliMatchingPayload,
   KundliMatchingResult,
@@ -1005,6 +1006,16 @@ export const astrologyApi = {
 
   downloadKundliPdf: (body: KundliCalculatePayload) =>
     api.postBlob(endpoints.astrology.kundliPdf, body, { timeoutMs: 120000 }),
+
+  /** Starts (or reuses) a background PDF. Coins are taken only when it is ready. */
+  createKundliPdfJob: (body: KundliCalculatePayload) =>
+    api.post<KundliPdfJobStatus>(endpoints.astrology.kundliPdfJobs, body, { timeoutMs: 30000 }),
+
+  getKundliPdfJob: (jobId: string) =>
+    api.get<KundliPdfJobStatus>(endpoints.astrology.kundliPdfJob(jobId), { timeoutMs: 20000 }),
+
+  downloadKundliPdfJob: (jobId: string) =>
+    api.getBlob(endpoints.astrology.kundliPdfJobDownload(jobId), { timeoutMs: 120000 }),
 
   calculateKundliMatching: (body: KundliMatchingPayload) =>
     api.post<KundliMatchingResult>(endpoints.astrology.kundliMatching, body),

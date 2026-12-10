@@ -192,6 +192,10 @@ export const endpoints = {
     dasha: "/astrology/dasha",
     kundli: "/astrology/kundli",
     kundliPdf: "/astrology/kundli/pdf",
+    kundliPdfJobs: "/astrology/kundli/pdf/jobs",
+    kundliPdfJob: (jobId: string) => `/astrology/kundli/pdf/jobs/${encodeURIComponent(jobId)}`,
+    kundliPdfJobDownload: (jobId: string) =>
+      `/astrology/kundli/pdf/jobs/${encodeURIComponent(jobId)}/download`,
     kundliMatching: "/astrology/kundli-matching",
     gochar: "/astrology/gochar",
     gocharLive: "/astrology/gochar/live",

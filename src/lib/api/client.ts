@@ -395,4 +395,10 @@ export const api = {
     if (sent.payload instanceof Blob) return sent.payload;
     return sent.response.blob();
   },
+  getBlob: async (path: string, options?: Options): Promise<Blob> => {
+    const sent = await sendWithRefresh(path, { ...options, method: "GET" });
+    if (!sent.response.ok) raise(sent, options?.auth ?? true);
+    if (sent.payload instanceof Blob) return sent.payload;
+    return sent.response.blob();
+  },
 };

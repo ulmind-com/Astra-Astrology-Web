@@ -925,6 +925,30 @@ export interface KPCalculateResult {
 // Kundli & Planetary Position Types
 // =============================================================================
 
+/** Where a background Kundli PDF report stands (POST/GET /astrology/kundli/pdf/jobs). */
+export interface KundliPdfJobStatus {
+  job_id: string;
+  status: "queued" | "running" | "done" | "failed";
+  /** Reports ahead of this one; 0 while it is being built. */
+  queue_position: number;
+  language: string;
+  filename: string;
+  /** Taken only when the report is ready. */
+  coins_required: number;
+  coins_charged: number;
+  balance_after: number | null;
+  error: string | null;
+  error_code: string | null;
+  size_bytes: number;
+  /** True when an identical earlier request is being returned (no new charge). */
+  reused: boolean;
+  poll_after_ms: number;
+  download_path: string | null;
+  created_at: string;
+  finished_at: string | null;
+  expires_at: string;
+}
+
 export interface KundliCalculatePayload {
   name: string;
   gender: "male" | "female" | "other";
