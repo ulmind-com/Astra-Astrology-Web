@@ -72,6 +72,7 @@ import { useLanguage } from "@/providers/language-provider";
 import type { CoupleMatchResult, FaceReading, FaceScanResponse } from "@/types";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
 import { NameVibrationCard } from "@/components/astro/name-vibration-card";
+import { MolesView } from "@/components/face-reading/moles-view";
 
 type Stage = "intro" | "measuring" | "reading" | "rejected";
 type ReadingTab =
@@ -105,6 +106,15 @@ export default function FaceReadingPage() {
   );
   const nameAutoSeededRef = React.useRef(false);
   const [subjectName, setSubjectName] = React.useState("");
+  // Mole readings differ for men and women, so it is asked before scanning.
+  const [subjectGender, setSubjectGender] = React.useState<"male" | "female" | null>(null);
+  // The scanned photo, kept in memory only, for the mole confirmation step.
+  const [scanPhoto, setScanPhoto] = React.useState<{ url: string; source: "camera" | "upload" } | null>(null);
+  React.useEffect(() => {
+    return () => {
+      if (scanPhoto) URL.revokeObjectURL(scanPhoto.url);
+    };
+  }, [scanPhoto]);
 
   React.useEffect(() => {
     if (!nameAutoSeededRef.current && accountDisplayName) {
@@ -123,13 +133,13 @@ export default function FaceReadingPage() {
     tz: number;
     timezone_name: string | null;
   }>({
-    dob: "1995-05-15",
-    tob: "12:00",
-    pob: "Kolkata, India",
-    lat: 22.5726,
-    lon: 88.3639,
+    dob: "",
+    tob: "",
+    pob: "",
+    lat: 0,
+    lon: 0,
     tz: 5.5,
-    timezone_name: "Asia/Kolkata",
+    timezone_name: null,
   });
   const [enableKundliSync, setEnableKundliSync] = React.useState(false);
 
@@ -236,9 +246,12 @@ export default function FaceReadingPage() {
             reading={reading}
             scanResult={scanResult}
             language={language}
+            photoUrl={scanPhoto?.url ?? null}
+            photoSource={scanPhoto?.source ?? null}
             onAgain={() => {
               setReading(null);
               setScanResult(null);
+              setScanPhoto(null);
               setStage("intro");
             }}
           />
@@ -263,15 +276,21 @@ export default function FaceReadingPage() {
             busy={scanMutation.isPending}
             subjectName={subjectName}
             setSubjectName={setSubjectName}
+            subjectGender={subjectGender}
+            setSubjectGender={setSubjectGender}
             accountName={accountDisplayName}
             birthDetails={birthDetails}
             setBirthDetails={setBirthDetails}
             enableKundliSync={enableKundliSync}
             setEnableKundliSync={setEnableKundliSync}
             onMeasuring={() => setStage("measuring")}
-            onScanImage={(img, bDetails) =>
-              scanMutation.mutate({ image: img, birthDetails: bDetails })
-            }
+            onScanImage={(img, bDetails) => {
+              setScanPhoto({
+                url: URL.createObjectURL(img),
+                source: img instanceof File ? "upload" : "camera",
+              });
+              scanMutation.mutate({ image: img, birthDetails: bDetails });
+            }}
             onCancelled={() => setStage("intro")}
           />
         )}
@@ -290,6 +309,8 @@ function Capture({
   busy,
   subjectName,
   setSubjectName,
+  subjectGender,
+  setSubjectGender,
   accountName,
   birthDetails,
   setBirthDetails,
@@ -306,6 +327,8 @@ function Capture({
   busy: boolean;
   subjectName: string;
   setSubjectName: React.Dispatch<React.SetStateAction<string>>;
+  subjectGender: "male" | "female" | null;
+  setSubjectGender: React.Dispatch<React.SetStateAction<"male" | "female" | null>>;
   accountName: string;
   birthDetails: { dob: string; tob: string; pob: string; lat: number; lon: number; tz: number; timezone_name: string | null };
   setBirthDetails: React.Dispatch<React.SetStateAction<{ dob: string; tob: string; pob: string; lat: number; lon: number; tz: number; timezone_name: string | null }>>;
@@ -333,8 +356,32 @@ function Capture({
   const [modelLoading, setModelLoading] = React.useState(false);
   const [flashActive, setFlashActive] = React.useState(false);
 
+  const [genderError, setGenderError] = React.useState(false);
   const validateSeekerName = React.useCallback((): string | null => {
     const cleaned = subjectName.trim();
+    if (cleaned && !subjectGender) {
+      setGenderError(true);
+      nameBoxRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      toast.error(
+        language === "bn"
+          ? "তিল বিচারের জন্য পুরুষ না নারী তা বেছে নিন।"
+          : language === "hi"
+          ? "तिल विचार के लिए पुरुष या स्त्री चुनें।"
+          : "Choose man or woman: mole readings differ for each.",
+      );
+      return null;
+    }
+    if (cleaned && enableKundliSync && (!birthDetails.dob || !birthDetails.tob || !birthDetails.pob)) {
+      nameBoxRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      toast.error(
+        language === "bn"
+          ? "কুণ্ডলী মেলাতে জন্ম তারিখ, সঠিক জন্ম সময় ও জন্মস্থান দিন, অথবা কুণ্ডলী মেলানো বন্ধ করুন।"
+          : language === "hi"
+          ? "कुंडली मिलान के लिए जन्म तिथि, सही जन्म समय और जन्म स्थान दें, या कुंडली मिलान बंद करें।"
+          : "For Kundli sync, enter the birth date, exact birth time and birth place, or turn Kundli sync off.",
+      );
+      return null;
+    }
     if (cleaned) {
       setNameError(false);
       return cleaned;
@@ -350,14 +397,14 @@ function Capture({
         : "Please enter the person's Name before scanning for Name Vibration & Samudrika insight.",
     );
     return null;
-  }, [subjectName, language]);
+  }, [subjectName, subjectGender, language, enableKundliSync, birthDetails]);
 
   const buildScanMetadata = React.useCallback(
     (cleanedName: string) =>
       enableKundliSync
-        ? { ...birthDetails, name: cleanedName, language }
-        : { name: cleanedName, language },
-    [enableKundliSync, birthDetails, language],
+        ? { ...birthDetails, name: cleanedName, language, gender: subjectGender }
+        : { name: cleanedName, language, gender: subjectGender },
+    [enableKundliSync, birthDetails, language, subjectGender],
   );
 
   // Real-time feedback state
@@ -735,6 +782,36 @@ function Capture({
               : "Please enter a name before starting camera capture or uploading a photo."}
           </p>
         )}
+
+        <div className="flex flex-wrap items-center gap-2 pt-1" role="radiogroup" aria-label="Gender">
+          <span className="text-[11px] font-semibold text-ink-800">
+            {language === "bn" ? "তিল বিচারের জন্য:" : language === "hi" ? "तिल विचार के लिए:" : "For the mole reading:"}
+          </span>
+          {(["male", "female"] as const).map((g) => (
+            <button
+              key={g}
+              type="button"
+              role="radio"
+              aria-checked={subjectGender === g}
+              onClick={() => {
+                setSubjectGender(g);
+                setGenderError(false);
+              }}
+              className={cn(
+                "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                subjectGender === g
+                  ? "border-ink-950 bg-ink-950 text-white"
+                  : genderError
+                  ? "border-rose-400 text-ink-900 hover:bg-rose-50"
+                  : "border-ink-900/20 text-ink-900 hover:border-ink-950",
+              )}
+            >
+              {g === "male"
+                ? language === "bn" ? "পুরুষ" : language === "hi" ? "पुरुष" : "Man"
+                : language === "bn" ? "নারী" : language === "hi" ? "स्त्री" : "Woman"}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Kundli Synchronization Toggle & Configuration */}
@@ -754,9 +831,9 @@ function Capture({
               </span>
               <span className="text-[11px] text-muted-foreground">
                 {language === "bn"
-                  ? "১২টি ভাব, কালপুরুষ নক্ষত্র ও তিল বিচারের সাথে ১০০% নিখুঁত মেলবন্ধন"
+                  ? "১২টি ভাব, কালপুরুষ নক্ষত্র ও তিল বিচারের সাথে মেলবন্ধন"
                   : language === "hi"
-                  ? "12 भाव, कालपुरुष नक्षत्र व तिल विचार के साथ 100% सटीक मिलान"
+                  ? "12 भाव, कालपुरुष नक्षत्र व तिल विचार के साथ मिलान"
                   : "Synchronize with 12 Bhavas, Kalpurush 10 Nakshatras & Til Vichar"}
               </span>
             </div>
@@ -1109,11 +1186,15 @@ function Reading({
   reading,
   scanResult,
   language,
+  photoUrl,
+  photoSource,
   onAgain,
 }: {
   reading: FaceReading;
   scanResult: FaceScanResponse | null;
   language: FaceReadingLanguage;
+  photoUrl: string | null;
+  photoSource: "camera" | "upload" | null;
   onAgain: () => void;
 }) {
   const ui = I18N_UI[language];
@@ -1205,7 +1286,7 @@ function Reading({
           {kundliSync?.sync_available && (
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-brand-500/20 text-brand-950 border border-brand-400/40">
               <Compass className="size-3.5 text-brand-800" />
-              {isBn ? "১০০% বৈদিক কুণ্ডলী সামঞ্জস্য সক্রিয়" : isHi ? "100% वैदिक कुंडली संरेखित" : "Kundli Synchronized"}
+              {isBn ? "বৈদিক কুণ্ডলী সামঞ্জস্য সক্রিয়" : isHi ? "वैदिक कुंडली संरेखित" : "Kundli Synchronized"}
             </span>
           )}
         </div>
@@ -1542,6 +1623,15 @@ function Reading({
                     </span>
                   </div>
                 </div>
+                {triZone.upper_zone_source === "estimated" && (
+                  <p className="text-[11px] leading-relaxed text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                    {isBn
+                      ? "ছবিতে চুলের রেখা স্পষ্ট দেখা যায়নি (চুল, টুপি বা ক্রপ), তাই উর্ধ্ব মণ্ডল আনুমানিক। সঠিক ফলের জন্য কপাল খোলা রেখে স্ক্যান করুন।"
+                      : isHi
+                      ? "फ़ोटो में हेयरलाइन स्पष्ट नहीं दिखी (बाल, टोपी या क्रॉप), इसलिए ऊपरी मंडल अनुमानित है। सटीक परिणाम के लिए माथा खुला रखकर स्कैन करें।"
+                      : "The hairline was not visible (hair, a cap or cropping), so the upper zone is estimated. Scan with the forehead uncovered for an exact reading."}
+                  </p>
+                )}
 
                 <div className="p-4 rounded-xl bg-white/90 border border-brand-300/30 text-xs leading-relaxed text-ink-850">
                   {isBn ? (triZone.desc_bn || triZone.desc_en) : isHi ? (triZone.desc_hi || triZone.desc_en) : triZone.desc_en}
@@ -1607,7 +1697,7 @@ function Reading({
 
       {/* ---------------- Tab: AI Mole & Spot Detector ---------------- */}
       {activeTab === "moles" && (
-        <MolesView scanResult={scanResult} language={language} />
+        <MolesView scanResult={scanResult} language={language} photoUrl={photoUrl} photoSource={photoSource} />
       )}
 
       {/* ---------------- Tab: Couple Face Compatibility ---------------- */}
@@ -1742,7 +1832,7 @@ function Reading({
                     </div>
                   </div>
                   <span className="text-xs px-3 py-1 rounded-full font-bold bg-brand-500/15 text-brand-950 border border-brand-400/30">
-                    {isBn ? "১০০% নির্ভুল বৈদিক সূত্র" : isHi ? "100% सटीक वैदिक सूत्र" : "Classical Vedic Rules"}
+                    {isBn ? "শাস্ত্রীয় বৈদিক সূত্র" : isHi ? "शास्त्रीय वैदिक सूत्र" : "Classical Vedic Rules"}
                   </span>
                 </div>
 
@@ -1758,12 +1848,18 @@ function Reading({
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span className="text-[11px] font-mono font-bold text-indigo-900 bg-indigo-100 px-2.5 py-0.5 rounded-full border border-indigo-200">
-                          {scanResult.birth_rectification.match_confidence_pct}% {isBn ? "লগ্ন সংগতি" : "Lagna Match"}
+                          {scanResult.birth_rectification.match_confidence_pct}% {isBn ? "লগ্ন সংগতি" : isHi ? "लग्न मेल" : "Lagna fit"}
                         </span>
                         <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                           {scanResult.birth_rectification.is_exact_match
-                            ? (isBn ? "নিখুঁত মিল" : "Exact Match")
-                            : (isBn ? `সংশোধন: ${scanResult.birth_rectification.suggested_offset_minutes > 0 ? "+" : ""}${scanResult.birth_rectification.suggested_offset_minutes} মিনিট` : `Adjust: ${scanResult.birth_rectification.suggested_offset_minutes} min`)}
+                            ? (isBn ? "মুখ লগ্নের সাথে সংগত" : isHi ? "चेहरा लग्न से संगत" : "Face agrees with lagna")
+                            : scanResult.birth_rectification.suggested_lagna && scanResult.birth_rectification.suggested_offset_minutes
+                            ? (isBn
+                                ? `যাচাই করুন: ${Math.abs(scanResult.birth_rectification.suggested_offset_minutes)} মিনিট ${scanResult.birth_rectification.suggested_offset_minutes < 0 ? "আগে" : "পরে"}`
+                                : isHi
+                                ? `जाँचें: ${Math.abs(scanResult.birth_rectification.suggested_offset_minutes)} मिनट ${scanResult.birth_rectification.suggested_offset_minutes < 0 ? "पहले" : "बाद"}`
+                                : `Check: ${Math.abs(scanResult.birth_rectification.suggested_offset_minutes)} min ${scanResult.birth_rectification.suggested_offset_minutes < 0 ? "earlier" : "later"}`)
+                            : (isBn ? "মুখ পুরো মেলে না" : isHi ? "चेहरा पूरी तरह मेल नहीं खाता" : "Face fits only partly")}
                         </span>
                       </div>
                     </div>
@@ -1906,10 +2002,10 @@ function Reading({
                 </h3>
                 <p className="mt-1.5 text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
                   {isBn
-                    ? "আপনার জন্ম তারিখ ও সময় প্রদান করে স্ক্যান করলে ধর্মেন্দ্র কুমার বনসলের গ্রন্থানুসারে ১২টি ভাব, লগ্ন ও কালপুরুষের নক্ষত্র সমন্বিত ১০০% নিখুঁত জ্যোতিষীয় সামঞ্জস্য উন্মোচিত হবে।"
+                    ? "আপনার জন্ম তারিখ ও সময় প্রদান করে স্ক্যান করলে ধর্মেন্দ্র কুমার বনসলের গ্রন্থানুসারে ১২টি ভাব, লগ্ন ও কালপুরুষের নক্ষত্র সমন্বিত জ্যোতিষীয় সামঞ্জস্য উন্মোচিত হবে।"
                     : isHi
-                    ? "अपनी जन्म तिथि व समय दर्ज करके स्कैन करने पर धर्मेंद्र कुमार बंसल के ग्रंथानुसार 12 भाव, लग्न व कालपुरुष नक्षत्रों का 100% सटीक मिलान प्राप्त होगा।"
-                    : "Enter your birth details before scanning to unlock 100% accurate correlation with 12 Bhavas, Lagna Lord, and Kalpurush Nakshatras."}
+                    ? "अपनी जन्म तिथि व समय दर्ज करके स्कैन करने पर धर्मेंद्र कुमार बंसल के ग्रंथानुसार 12 भाव, लग्न व कालपुरुष नक्षत्रों का मिलान प्राप्त होगा।"
+                    : "Enter your birth details before scanning to see the correlation with 12 Bhavas, Lagna Lord, and Kalpurush Nakshatras."}
                 </p>
               </div>
               <Button onClick={onAgain} variant="secondary">
@@ -2184,19 +2280,16 @@ function AudioGuruPlayer({
 
     if (isBn) {
       const prakriti = scanResult?.ayurvedic_prakriti?.prakriti_type || "সমপ্রকৃতি";
-      const ojas = scanResult?.ayurvedic_prakriti?.ojas_score ?? 85;
       const element = scanResult?.pancha_mahabhuta?.element_bn || "অগ্নি ও বায়ু";
-      script = `নমস্কার। বৈদিক সামুদ্রিক শাস্ত্র অনুসারে আপনার মুখাবয়বের ৩ডি বিশ্লেষণ সম্পন্ন হয়েছে। আপনার প্রধান পঞ্চভূত উপাদান হলো ${element}, এবং মুখের ওজস তেজ স্কোর ${ojas} শতাংশ। আপনার প্রকৃতি মূলত ${prakriti}। কপালের উন্নত গঠন এবং নাসিকার ভারসাম্য আপনার জীবনে উচ্চ প্রজ্ঞা, নেতৃত্ব ও আর্থিক সমৃদ্ধির শুভ ইঙ্গিত বহন করে।`;
+      script = `নমস্কার। আপনার মুখাবয়বের বিশ্লেষণ সম্পন্ন হয়েছে। আপনার প্রধান পঞ্চভূত উপাদান হলো ${element}। মুখের গঠন অনুযায়ী আপনার প্রকৃতি ${prakriti}। ${scanResult?.tri_zone_analysis?.desc_bn ?? ""}`;
     } else if (isHi) {
       const prakriti = scanResult?.ayurvedic_prakriti?.prakriti_type || "समप्रकृति";
-      const ojas = scanResult?.ayurvedic_prakriti?.ojas_score ?? 85;
       const element = scanResult?.pancha_mahabhuta?.element_hi || "अग्नि व वायु";
-      script = `नमस्ते। वैदिक सामुद्रिक शास्त्र के अनुसार आपके मुखाकृति का विश्लेषण पूर्ण हुआ। आपका प्रमुख तत्व ${element} है, और ओजस तेज स्कोर ${ojas} प्रतिशत है। आपकी प्रकृति ${prakriti} है। आपके ललाट एवं नासिका की बनावट जीवन में उच्च बुद्धि, नेतृत्व क्षमता और समृद्धि को दर्शाती है।`;
+      script = `नमस्ते। आपकी मुखाकृति का विश्लेषण पूर्ण हुआ। आपका प्रमुख तत्व ${element} है। चेहरे की बनावट के अनुसार आपकी प्रकृति ${prakriti} है। ${scanResult?.tri_zone_analysis?.desc_hi ?? ""}`;
     } else {
       const prakriti = scanResult?.ayurvedic_prakriti?.prakriti_type || "Balanced";
-      const ojas = scanResult?.ayurvedic_prakriti?.ojas_score ?? 85;
       const element = scanResult?.pancha_mahabhuta?.dominant_element || "Fire & Air";
-      script = `Namaste. According to classical Vedic Samudrik Shastra, your 3D facial scan is complete. Your dominant element is ${element}, with an Ojas vitality score of ${ojas} percent. Your constitutional Prakriti is ${prakriti}. The harmony of your forehead and facial structure reflects leadership, wisdom, and auspicious fortune.`;
+      script = `Namaste. Your face reading is complete. Your dominant element is ${element}. From your face shape, your prakriti reads as ${prakriti}. ${scanResult?.tri_zone_analysis?.desc_en ?? ""}`;
     }
 
     const utterance = new SpeechSynthesisUtterance(script);
@@ -2316,7 +2409,9 @@ function Timeline100View({
   const isBn = language === "bn";
   const isHi = language === "hi";
 
-  const [selectedAge, setSelectedAge] = React.useState<number>(28);
+  const summary = scanResult?.timeline_100_summary;
+  const timelineGender = summary?.gender === "female" ? "female" : "male";
+  const [selectedAge, setSelectedAge] = React.useState<number>(summary?.age ?? 28);
   const [activeInfo, setActiveInfo] = React.useState<any>(scanResult?.timeline_100_summary || null);
   const [loadingAge, setLoadingAge] = React.useState(false);
 
@@ -2325,30 +2420,20 @@ function Timeline100View({
     const fetchAgeForecast = async () => {
       setLoadingAge(true);
       try {
-        const res = await faceReadingApi.timelineAge(selectedAge);
+        const res = await faceReadingApi.timelineAge(selectedAge, timelineGender);
         if (!cancelled && res) {
           setActiveInfo(res);
         }
       } catch {
+        // Keep the last real forecast on screen rather than inventing one.
         if (!cancelled) {
-          const zone = selectedAge <= 14 ? "EARS" : selectedAge <= 30 ? "FOREHEAD" : selectedAge <= 40 ? "EYEBROWS_EYES" : selectedAge <= 50 ? "NOSE_CHEEKS" : selectedAge <= 60 ? "PHILTRUM_MOUTH" : "CHIN_JAW";
-          const epochBn = selectedAge <= 14 ? "বাল্যকাল ও পিতৃভাগ্য (কর্ণযুগল)" : selectedAge <= 30 ? "যৌবন ও মেধার স্ফুরণ (ললাট)" : selectedAge <= 40 ? "কর্মোন্নতি ও সৃষ্টিশীল দৃষ্টি (ভ্রূ ও নয়ন)" : selectedAge <= 50 ? "শীর্ষ অর্থ ও প্রতিপত্তি (নাসা ও গণ্ডস্থল)" : selectedAge <= 60 ? "পরিপক্ক ফল ও সামাজিক স্থায়িত্ব (ওষ্ঠ)" : "বার্ধক্য স্থায়িত্ব ও পরম শান্তি (চিবুক ও চোয়াল)";
-          const epochHi = selectedAge <= 14 ? "बाल्यकाल व पितृभाग्य (कर्ण)" : selectedAge <= 30 ? "युवावस्था व विद्या (ललाट)" : selectedAge <= 40 ? "कर्मोन्नति (भौंह व नेत्र)" : selectedAge <= 50 ? "शीर्ष धन व सिद्धि (नासिका)" : selectedAge <= 60 ? "परिपक्वता व प्रतिष्ठा (ओष्ठ)" : "वृद्धावस्था व शांति (ठुड्डी)";
-          const epochEn = selectedAge <= 14 ? "Childhood & Lineage (Ears)" : selectedAge <= 30 ? "Youth & Intellect (Forehead)" : selectedAge <= 40 ? "Career Ascent & Vision (Eyes)" : selectedAge <= 50 ? "Peak Wealth & Ambition (Nose)" : selectedAge <= 60 ? "Harvest of Efforts (Mouth)" : "Elder Wisdom & Longevity (Chin)";
-          const planet = selectedAge <= 14 ? "চন্দ্র ও বুধ" : selectedAge <= 30 ? "বৃহস্পতি ও সূর্য" : selectedAge <= 40 ? "মঙ্গল ও সূর্য" : selectedAge <= 50 ? "বৃহস্পতি ও শুক্র" : selectedAge <= 60 ? "বুধ ও শুক্র" : "শনি ও কেতু";
-          setActiveInfo({
-            age: selectedAge,
-            zone_key: zone,
-            epoch_name_bn: epochBn,
-            epoch_name_hi: epochHi,
-            epoch_name_en: epochEn,
-            governor_planet: planet,
-            norm_x: 0.5,
-            norm_y: selectedAge <= 14 ? 0.35 : selectedAge <= 30 ? 0.2 : selectedAge <= 40 ? 0.38 : selectedAge <= 50 ? 0.52 : selectedAge <= 60 ? 0.68 : 0.85,
-            prediction_bn: `বয়স ${selectedAge} এ আপনার জীবনের মূল চালিকাশক্তি হলো আধ্যাত্মিক একাগ্রতা ও সামাজিক প্রতিপত্তি। এই সময়ে গৃহীত সিদ্ধান্ত আগামী দশকের ভিত্তি স্থাপন করবে।`,
-            prediction_hi: `आयु ${selectedAge} में आपका मुख्य केंद्र कर्मोन्नति व स्थायित्व रहेगा। इस वर्ष लिए गए निर्णय भविष्य की नींव रखेंगे।`,
-            prediction_en: `At age ${selectedAge}, your facial timeline reflects decisive momentum and clarity governed by planetary resonance.`,
-          });
+          toast.error(
+            isBn
+              ? "এই বয়সের পূর্বাভাস আনা যায়নি। আবার চেষ্টা করুন।"
+              : isHi
+              ? "इस आयु का पूर्वानुमान नहीं मिल सका। फिर से प्रयास करें।"
+              : "Could not load the forecast for this age. Please try again.",
+          );
         }
       } finally {
         if (!cancelled) setLoadingAge(false);
@@ -2359,7 +2444,7 @@ function Timeline100View({
     return () => {
       cancelled = true;
     };
-  }, [selectedAge]);
+  }, [selectedAge, timelineGender, isBn, isHi]);
 
   const milestones = [
     { age: 14, title_bn: "বাল্যকালের সমাপ্তি ও মেধার স্ফুরণ", title_hi: "बाल्यकाल समाप्ति व मेधा उदय", title_en: "Childhood Transition", zone: "কর্ণ (Ears)", planet: "Mercury" },
@@ -2520,11 +2605,18 @@ function AyurvedaView({
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            <span className="text-xs px-3 py-1 rounded-full font-bold bg-emerald-500/15 text-emerald-900 border border-emerald-300">
-              {isBn ? `ওজস তেজ: ${ayurveda.ojas_score}%` : isHi ? `ओजस तेज: ${ayurveda.ojas_score}%` : `Ojas Radiance: ${ayurveda.ojas_score}%`}
-            </span>
-          </div>
+          {typeof ayurveda.ojas_score === "number" && (
+            <div className="flex items-center gap-2">
+              <span className="text-xs px-3 py-1 rounded-full font-bold bg-emerald-500/15 text-emerald-900 border border-emerald-300">
+                {isBn ? `ওজস তেজ: ${ayurveda.ojas_score}%` : isHi ? `ओजस तेज: ${ayurveda.ojas_score}%` : `Ojas Radiance: ${ayurveda.ojas_score}%`}
+              </span>
+            </div>
+          )}
+          {ayurveda.basis_note_en && (
+            <p className="basis-full text-[11px] leading-relaxed text-ink-700">
+              {isBn ? ayurveda.basis_note_bn : isHi ? ayurveda.basis_note_hi : ayurveda.basis_note_en}
+            </p>
+          )}
         </div>
 
         {/* 3 Doshas Distribution Meter */}
@@ -2615,100 +2707,6 @@ function AyurvedaView({
   );
 }
 
-/* --------------------------------------------------------------- AI Mole & Marks View */
-function MolesView({
-  scanResult,
-  language,
-}: {
-  scanResult: FaceScanResponse | null;
-  language: FaceReadingLanguage;
-}) {
-  const isBn = language === "bn";
-  const isHi = language === "hi";
-  const moles = scanResult?.detected_moles || [];
-
-  return (
-    <div className="space-y-6">
-      {/* Banner */}
-      <div className="card-surface p-6 rounded-2xl border border-brand-500/20 bg-gradient-to-br from-cream-50 via-cream-100/70 to-brand-50/30 space-y-4 shadow-soft">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-900/10 pb-3">
-          <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-brand-500/20 text-brand-900 shadow-2xs">
-              <Crosshair className="size-5" />
-            </span>
-            <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-brand-900">
-                {isBn ? "এআই তিল, দাগ ও জন্মচিহ্ন বিচার" : isHi ? "एआई तिल, मस्सा व जन्मचिह्न विचार" : "AI Mole, Mark & Spot Detector"}
-              </div>
-              <h3 className="font-display text-lg font-bold text-ink-950">
-                {isBn ? `${moles.length}টি তিল ও বিশেষ চিহ্ন চিহ্নিত` : isHi ? `${moles.length} तिल व चिह्न मिले` : `${moles.length} Facial Marks Identified`}
-              </h3>
-            </div>
-          </div>
-
-          <span className="text-xs px-3 py-1 rounded-full font-bold bg-brand-500/15 text-brand-950 border border-brand-300">
-            {isBn ? "পুরুষ: ডান শুভ · নারী: বাম শুভ" : isHi ? "पुरुष: दायां शुभ · स्त्री: बायां शुभ" : "Male: Right · Female: Left Auspicious"}
-          </span>
-        </div>
-
-        <p className="text-xs text-ink-800 leading-relaxed p-3.5 rounded-xl bg-white/90 border border-brand-200/50">
-          {isBn
-            ? "বৈদিক সমুদ্র শাস্ত্রে মুখের প্রতিটি তিল বা দাগ কোনো আকস্মিক ঘটনা নয়; এটি কালপুরুষের অভ্যন্তরীণ শক্তি ও পূর্বজন্মের সংস্কারের প্রতিফলন। পুরুষের ক্ষেত্রে মুখের ডানদিকের তিল রাজযোগ ও সৌভাগ্য নির্দেশ করে; নারীর ক্ষেত্রে বামদিকের তিল বিশেষ কল্যাণকারী।"
-            : isHi
-            ? "वैदिक सामुद्रिक शास्त्र में चेहरे का प्रत्येक तिल विशेष ग्रह प्रभाव व प्रारब्ध का संकेत है। पुरुषों के लिए दाईं ओर तथा स्त्रियों के लिए बाईं ओर के तिल विशेष रूप से शुभ व राजयोगकारी माने जाते हैं।"
-            : "In Vedic Samudrik Shastra, facial moles reflect planetary karmic imprints. Moles on the right side for men, and on the left side for women, generally indicate auspicious royal fortune and prosperity."}
-        </p>
-      </div>
-
-      {/* Moles Grid */}
-      {moles.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          {moles.map((m, idx) => (
-            <div
-              key={idx}
-              className="p-4 rounded-xl bg-white border border-ink-900/10 shadow-2xs space-y-2 hover:border-brand-400 transition-colors"
-            >
-              <div className="flex items-center justify-between">
-                <span className="font-bold text-ink-950 text-sm">
-                  {isBn ? m.name_bn : isHi ? m.name_hi : m.name_en}
-                </span>
-                <span
-                  className={cn(
-                    "text-[10px] font-bold px-2.5 py-0.5 rounded-full border",
-                    m.is_auspicious
-                      ? "bg-emerald-50 text-emerald-800 border-emerald-300"
-                      : "bg-amber-50 text-amber-800 border-amber-300",
-                  )}
-                >
-                  {m.is_auspicious
-                    ? (isBn ? "শুভকর / রাজযোগ" : isHi ? "शुभ / राजयोग" : "Auspicious")
-                    : (isBn ? "সতর্কতা / সাধনা" : isHi ? "सतर्कता / साधना" : "Spiritual Focus")}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-2 text-[11px] text-brand-900 font-semibold">
-                <span>{isBn ? `গ্রহ অধিপতি: ${m.planet}` : `Ruling Planet: ${m.planet}`}</span>
-                <span>·</span>
-                <span className="text-muted-foreground">{isBn ? `স্পষ্টতা: ${Math.round(m.contrast * 100)}%` : `Contrast: ${Math.round(m.contrast * 100)}%`}</span>
-              </div>
-
-              <p className="text-[11px] text-ink-700 leading-relaxed pt-1 border-t border-ink-900/5">
-                {isBn ? m.interpretation_bn : isHi ? m.interpretation_hi : m.interpretation_en}
-              </p>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div className="card-surface p-8 text-center text-muted-foreground rounded-2xl border border-ink-900/10">
-          {isBn
-            ? "আপনার মুখমণ্ডলে কোনো দৃশ্যমান কালচে তিল বা জন্মদাগ চিহ্নিত হয়নি। এটি শাস্ত্রানুসারে একটি অত্যন্ত পবিত্র ও শান্ত প্রভাব নির্দেশ করে।"
-            : "No dark moles or scars detected on face surface. Classical shastras regard this as a pure, calm, and undisturbed countenance."}
-        </div>
-      )}
-    </div>
-  );
-}
-
 /* --------------------------------------------------------------- Couple Face Matching View */
 function CoupleMatchView({
   scanResult,
@@ -2749,19 +2747,22 @@ function CoupleMatchView({
   };
 
   const handleRunMatch = async () => {
+    if (!partnerBBlob) {
+      toast.error(
+        isBn ? "সঙ্গীর একটি স্পষ্ট সামনে-মুখ ছবি দিন।" : isHi ? "साथी की एक स्पष्ट सामने से ली गई फ़ोटो दें।" : "Add a clear front-facing photo of your partner.",
+      );
+      return;
+    }
     setLoading(true);
     try {
-      const payload: any = {};
+      const payload: Parameters<typeof faceReadingApi.coupleMatch>[0] = {
+        partner_b_image: await fileToBase64(partnerBBlob),
+      };
       if (partnerABlob) {
+        // a new photo for partner A replaces this scan
         payload.partner_a_image = await fileToBase64(partnerABlob);
-      } else if (scanResult?.visualization_image) {
-        payload.partner_a_image = scanResult.visualization_image;
-      }
-      if (partnerBBlob) {
-        payload.partner_b_image = await fileToBase64(partnerBBlob);
-      }
-
-      if (scanResult?.measurement_details) {
+      } else if (scanResult?.measurement_details) {
+        // the scan's own measurements; the overlay image is never re-scanned
         const mObj: Record<string, number> = {};
         for (const [k, v] of Object.entries(scanResult.measurement_details)) {
           mObj[k] = v.value;
@@ -2771,8 +2772,9 @@ function CoupleMatchView({
 
       const res = await faceReadingApi.coupleMatch(payload);
       setResult(res);
-    } catch {
-      toast.error(isBn ? "যুগল মিলন সম্পন্ন হতে পারেনি।" : "Couple matching analysis failed.");
+    } catch (e) {
+      const msg = e instanceof ApiError ? e.message : "";
+      toast.error(msg || (isBn ? "যুগল মিলন সম্পন্ন হতে পারেনি।" : isHi ? "युगल मिलान पूरा नहीं हो सका।" : "Couple matching analysis failed."));
     } finally {
       setLoading(false);
     }
@@ -2862,7 +2864,7 @@ function CoupleMatchView({
         <div className="pt-2 text-center">
           <Button
             onClick={handleRunMatch}
-            disabled={loading}
+            disabled={loading || !partnerBBlob}
             className="w-full sm:w-auto px-8 bg-rose-600 hover:bg-rose-700 text-white font-bold"
           >
             {loading ? <Loader2 className="size-4 animate-spin" /> : <Heart className="size-4 fill-current" />}
@@ -2925,6 +2927,22 @@ function CoupleMatchView({
               ))}
             </div>
           </div>
+
+          {((isBn ? result.challenges_bn : isHi ? result.challenges_hi : result.challenges_en) ?? []).length > 0 && (
+            <div className="p-4 rounded-xl bg-white border border-amber-200 text-xs space-y-2">
+              <h4 className="font-bold text-ink-950 uppercase tracking-wide text-[11px]">
+                {isBn ? "যেখানে যত্ন দরকার" : isHi ? "जहाँ ध्यान देना है" : "Where to take care"}
+              </h4>
+              <div className="space-y-1.5">
+                {((isBn ? result.challenges_bn : isHi ? result.challenges_hi : result.challenges_en) ?? []).map((c, idx) => (
+                  <div key={idx} className="flex items-start gap-2 p-2 rounded-lg bg-amber-50/60 text-ink-800">
+                    <Info className="size-4 text-amber-700 shrink-0 mt-0.5" />
+                    <span>{c}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Advice */}
           <div className="p-4 rounded-xl bg-rose-50/50 border border-rose-200/60 text-xs space-y-1.5">

@@ -574,8 +574,112 @@ export default function NumerologyPage() {
                   })}
                 </div>
 
-            {/* Tab 1: Lo Shu Grid & Planes */}
+            {/* Tab 1: Vedic & Lo Shu Grids & Planes */}
             {activeTab === "loshu" && (
+              <div className="space-y-6 sm:space-y-8">
+              {data.vedic_numerology && (
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+                  {/* 3x3 Vedic Numerology Grid */}
+                  <div className="lg:col-span-6 rounded-2xl border border-amber-500/40 bg-surface p-5 sm:p-6 shadow-xs space-y-4">
+                    <div className="flex items-center justify-between border-b border-border/70 pb-3">
+                      <h3 className="text-base font-display font-bold text-foreground flex items-center gap-2">
+                        <Sparkles className="size-4 text-amber-600" />
+                        {language === "bn" ? "বৈদিক নিউমারোলজি গ্রিড (ভারতীয়)" : language === "hi" ? "वैदिक न्यूमरोलॉजी ग्रिड (भारतीय)" : "Vedic Numerology Grid (Indian)"}
+                      </h3>
+                      <span className="text-xs font-mono text-muted-foreground">{data.vedic_numerology.grid_sequence}</span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-3 p-3 bg-amber-500/5 rounded-2xl border border-amber-500/25">
+                      {data.vedic_numerology.grid_cells.map((cell) => {
+                        const planet = language === "bn" ? cell.planet_bn : language === "hi" ? cell.planet_hi : cell.planet_en;
+                        const dir = language === "bn" ? cell.direction_bn : language === "hi" ? cell.direction_hi : cell.direction_en;
+                        return (
+                          <div
+                            key={`vedic-${cell.digit}`}
+                            className={`aspect-square rounded-xl p-2.5 sm:p-3 flex flex-col justify-between border transition-all ${
+                              cell.count > 0
+                                ? "bg-amber-500/15 border-amber-500/45 shadow-xs"
+                                : "bg-surface/50 border-border/50 opacity-45"
+                            }`}
+                          >
+                            <div className="flex justify-between items-start gap-1">
+                              <span className="text-xl sm:text-2xl font-serif font-black text-foreground tracking-tight">
+                                {cell.count > 0 ? cell.repeated : cell.digit}
+                              </span>
+                              {cell.count > 0 && (
+                                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500 text-ink-950 shrink-0">
+                                  {cell.count}x
+                                </span>
+                              )}
+                            </div>
+                            <div className="space-y-0.5">
+                              <div className="text-[11px] font-bold text-foreground truncate">{cell.digit} • {planet}</div>
+                              <div className="text-[10px] text-muted-foreground truncate">{dir}</div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {data.vedic_numerology.missing_numbers.length > 0 && (
+                      <div className="space-y-2 pt-2">
+                        <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                          {language === "bn" ? "অনুপস্থিত অঙ্ক ও প্রতিকার" : language === "hi" ? "अनुपस्थित अंक एवं उपाय" : "Missing Numbers & Remedies"}
+                        </div>
+                        <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+                          {data.vedic_numerology.missing_numbers.map((m) => (
+                            <div key={`vm-${m.digit}`} className="rounded-xl border border-border/70 bg-surface-muted/40 p-2.5 text-xs">
+                              <span className="font-bold text-amber-700 dark:text-amber-400">
+                                {m.digit} ({language === "bn" ? m.planet_bn : language === "hi" ? m.planet_hi : m.planet_en}):
+                              </span>{" "}
+                              <span className="text-muted-foreground">
+                                {language === "bn" ? m.remedy_bn : language === "hi" ? m.remedy_hi : m.remedy_en}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 6 Vedic Grid Yogas (Planes & Columns) */}
+                  <div className="lg:col-span-6 rounded-2xl border border-border/80 bg-surface p-5 sm:p-6 shadow-xs space-y-4">
+                    <div className="flex items-center justify-between border-b border-border/70 pb-3">
+                      <h3 className="text-base font-display font-bold text-foreground flex items-center gap-2">
+                        <Award className="size-4 text-amber-600" />
+                        {language === "bn" ? "বৈদিক গ্রিড যোগ (প্লেন ও স্তম্ভ)" : language === "hi" ? "वैदिक ग्रिड योग (पंक्ति एवं स्तंभ)" : "Vedic Grid Yogas (Planes & Columns)"}
+                      </h3>
+                    </div>
+                    <div className="space-y-3">
+                      {data.vedic_numerology.yogas.map((yg) => (
+                        <div
+                          key={yg.code}
+                          className={`p-3.5 rounded-xl border text-xs space-y-1.5 ${
+                            yg.is_active
+                              ? "bg-emerald-500/10 border-emerald-500/40"
+                              : "bg-surface-muted/30 border-border/70"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-bold text-foreground">
+                              {language === "bn" ? yg.name_bn : language === "hi" ? yg.name_hi : yg.name_en}
+                            </span>
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                              yg.is_active ? "bg-emerald-500 text-white" : "bg-surface border border-border/80 text-muted-foreground"
+                            }`}>
+                              {yg.completion_pct}%
+                            </span>
+                          </div>
+                          <p className="text-muted-foreground leading-relaxed">
+                            {language === "bn" ? yg.desc_bn : language === "hi" ? yg.desc_hi : yg.desc_en}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
                 {/* 3x3 Lo Shu Grid */}
                 <div className="lg:col-span-6 rounded-2xl border border-border/80 bg-surface p-5 sm:p-6 shadow-xs space-y-4">
@@ -687,6 +791,7 @@ export default function NumerologyPage() {
                   </div>
                 </div>
               </div>
+              </div>
             )}
 
             {/* Tab 2: Dasha Timeline */}
@@ -740,6 +845,56 @@ export default function NumerologyPage() {
                     </div>
                   ))}
                 </div>
+
+                {data.vedic_numerology && data.vedic_numerology.dasha_cycle.length > 0 && (
+                  <div className="pt-6 border-t border-border/70 space-y-4">
+                    <div>
+                      <h4 className="text-base font-display font-bold text-foreground flex items-center gap-2">
+                        <Sparkles className="size-4 text-amber-600" />
+                        {language === "bn" ? "বৈদিক ৪৫-বর্ষীয় সংখ্যাতত্ত্ব মহাদশা ও অন্তর্দশা" : language === "hi" ? "वैदिक ४५-वर्षीय अंक ज्योतिष महादशा एवं अंतर्दशा" : "Vedic 45-Year Numerology Mahadasha & Antardasha"}
+                      </h4>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {language === "bn" ? "মূলাঙ্ক থেকে শুরু হয়ে ১–৯ ক্রমে ৪৫ বছরের পূর্ণ দশাচক্র।" : language === "hi" ? "मूलांक से प्रारंभ होकर १–९ क्रम में ४५ वर्षों का पूर्ण दशा चक्र।" : "Starts at birth with Mulank, progressing 1 to 9 across a 45-year cycle."}
+                      </p>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      {data.vedic_numerology.dasha_cycle.slice(0, 9).map((md, idx) => (
+                        <div
+                          key={`vmd-${idx}`}
+                          className={`p-3.5 rounded-xl border text-xs space-y-1.5 ${
+                            md.is_current
+                              ? "bg-amber-500/15 border-amber-500/50 shadow-xs"
+                              : "bg-surface-muted/30 border-border/70"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between">
+                            <span className="font-bold text-foreground">
+                              {md.number} • {language === "bn" ? md.planet_bn : language === "hi" ? md.planet_hi : md.planet_en} ({md.duration_years}y)
+                            </span>
+                            {md.is_current && (
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500 text-ink-950">
+                                {language === "bn" ? "সক্রিয়" : language === "hi" ? "सक्रिय" : "ACTIVE"}
+                              </span>
+                            )}
+                          </div>
+                          <div className="font-mono text-[11px] text-muted-foreground">
+                            {md.start_date} → {md.end_date}
+                          </div>
+                          {md.is_current && md.antardashas.length > 0 && (
+                            <div className="pt-2 mt-2 border-t border-amber-500/30 space-y-1">
+                              {md.antardashas.map((ad) => (
+                                <div key={`vad-${ad.number}`} className={`flex items-center justify-between text-[10px] ${ad.is_current ? "font-bold text-amber-800 dark:text-amber-300" : "text-muted-foreground"}`}>
+                                  <span>{ad.number} ({language === "bn" ? ad.planet_bn : language === "hi" ? ad.planet_hi : ad.planet_en})</span>
+                                  <span>{ad.start_date.slice(0, 7)} → {ad.end_date.slice(0, 7)}</span>
+                                </div>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
 

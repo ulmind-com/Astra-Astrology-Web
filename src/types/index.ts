@@ -852,6 +852,8 @@ export type TriZoneAnalysis = {
   lower_pct: number;
   ratio_str: string;
   status: "balanced" | "upper_dominant" | "middle_dominant" | "lower_dominant";
+  /** "hairline" when the hairline was found in the photo, "estimated" otherwise */
+  upper_zone_source?: "hairline" | "estimated";
   title_en: string;
   desc_en: string;
   desc_bn?: string;
@@ -969,22 +971,9 @@ export type FaceScanResponse = {
   pancha_mahabhuta?: PanchaMahabhuta | null;
   kundli_sync?: KundliFaceSync | null;
   name_vibration_insight?: Record<string, any>;
-  detected_moles?: Array<{
-    zone_id: string;
-    name_en: string;
-    name_bn: string;
-    name_hi: string;
-    planet: string;
-    x: number;
-    y: number;
-    x_norm: number;
-    y_norm: number;
-    contrast: number;
-    is_auspicious: boolean;
-    interpretation_en: string;
-    interpretation_bn: string;
-    interpretation_hi: string;
-  }>;
+  detected_moles?: DetectedMole[];
+  mole_detection?: MoleDetectionMeta;
+  mole_anchors?: MoleAnchor[];
   ayurvedic_prakriti?: {
     prakriti_type: string;
     dominant_dosha: string;
@@ -992,7 +981,11 @@ export type FaceScanResponse = {
     vata_percentage: number;
     pitta_percentage: number;
     kapha_percentage: number;
-    ojas_score: number;
+    /** null: a photo cannot measure Ojas, so none is given */
+    ojas_score: number | null;
+    basis_note_en?: string;
+    basis_note_bn?: string;
+    basis_note_hi?: string;
     constitution_en: string;
     constitution_bn: string;
     constitution_hi: string;
@@ -1018,12 +1011,20 @@ export type FaceScanResponse = {
     prediction_en: string;
     prediction_bn: string;
     prediction_hi: string;
+    /** true when the age came from the birth date sent with the scan */
+    age_known?: boolean;
+    gender?: "male" | "female" | null;
   } | null;
   birth_rectification?: {
     birth_lagna: string;
     lagna_lord: string;
     match_confidence_pct: number;
+    /** true when the face agrees with the chart's lagna */
     is_exact_match: boolean;
+    lord_rank?: number;
+    best_fit_lord?: string;
+    suggested_lagna?: string | null;
+    /** minutes to the better-fitting neighbouring lagna; negative = earlier */
     suggested_offset_minutes: number;
     rectification_guidance_en: string;
     rectification_guidance_bn: string;
@@ -1041,9 +1042,14 @@ export type CoupleMatchResult = {
   is_harmonious: boolean;
   communication_harmony_score: number;
   destiny_alignment_score: number;
+  partner_a_element?: string;
+  partner_b_element?: string;
   strengths_en: string[];
   strengths_bn: string[];
   strengths_hi: string[];
+  challenges_en?: string[];
+  challenges_bn?: string[];
+  challenges_hi?: string[];
   harmonizing_advice_en: string;
   harmonizing_advice_bn: string;
   harmonizing_advice_hi: string;
@@ -1072,3 +1078,66 @@ export * from "./astrology";
 export * from "./palm-reading";
 export * from "./course";
 export * from "./copilot";
+
+/* ------------------------------------------------------------------ Moles */
+
+export type MoleColour = "black" | "brown" | "red";
+export type MolePolarity = "favourable" | "mixed" | "neutral";
+
+/** One mole's reading, from the client's moleology table (backend `mole_rules.py`). */
+export interface MoleReading {
+  zone_id: string;
+  group: string;
+  side: "right" | "left" | "center";
+  name_en: string;
+  name_bn: string;
+  name_hi: string;
+  interpretation_en: string;
+  interpretation_bn: string;
+  interpretation_hi: string;
+  polarity: MolePolarity;
+  polarity_label: { en: string; bn: string; hi: string };
+  is_auspicious: boolean;
+  readable: boolean;
+  medical_flag: boolean;
+  cosmetic_suspect: boolean;
+  colour: MoleColour | null;
+  twin: boolean;
+  gender_used: "male" | "female";
+  source: string;
+  rules_version: string;
+  rules_status: "draft" | "approved";
+}
+
+/** A mole the detector found: where it is, what it looks like, and its reading. */
+export interface DetectedMole extends MoleReading {
+  x: number;
+  y: number;
+  x_norm: number;
+  y_norm: number;
+  diameter_mm: number;
+  diameter_px: number;
+  contrast: number;
+  confidence: number;
+  /** likely: shown selected; possible: offered for the user to confirm. */
+  detection: "likely" | "possible";
+  preselected: boolean;
+}
+
+export interface MoleDetectionMeta {
+  status?: "ok" | "low_resolution" | "no_face" | "no_skin";
+  face_width_px?: number;
+  gender_used?: "male" | "female";
+  gender_assumed?: boolean;
+  rules_version?: string;
+  rules_status?: "draft" | "approved";
+}
+
+/** Where each mole location sits on this photo, for tap-to-add. */
+export interface MoleAnchor {
+  zone_id: string;
+  x_norm: number;
+  y_norm: number;
+  auto: boolean;
+}
+

@@ -15,6 +15,8 @@ import type {
   FaceReadingAvailability,
   FaceReading,
   FaceScanResponse,
+  MoleColour,
+  MoleReading,
   GeoSearchResult,
   PalmReadingAvailability,
   PalmScanResponse,
@@ -34,6 +36,9 @@ import type {
   KundliCalculateResult,
   KundliMatchingPayload,
   KundliMatchingResult,
+  GocharCalculatePayload,
+  GocharCalculateResult,
+  LiveGocharResult,
   DailyHoroscopePayload,
   DailyHoroscopeResult,
   FestivalCalendarData,
@@ -932,6 +937,7 @@ export const faceReadingApi = {
     if (birth_details) {
       if (birth_details.name) form.append("name", String(birth_details.name));
       if (birth_details.language) form.append("language", String(birth_details.language));
+      if (birth_details.gender) form.append("gender", String(birth_details.gender));
       form.append("birth_details", JSON.stringify(birth_details));
     }
     return apiFetch<FaceScanResponse>(endpoints.faceReading.scan, {
@@ -939,6 +945,16 @@ export const faceReadingApi = {
       body: form,
     });
   },
+
+  /**
+   * Reads the moles the user confirmed or added. A table lookup on the server:
+   * no image is sent, no coins are charged.
+   */
+  interpretMoles: (body: {
+    moles: { zone_id: string; colour?: MoleColour | null; twin?: boolean; medical_flag?: boolean }[];
+    gender: "male" | "female";
+    mirrored: boolean;
+  }) => api.post<MoleReading[]>(endpoints.faceReading.interpretMoles, body),
 
   /** Sends measurements only — legacy fallback. */
   submit: (measurements: Record<string, number>, quality: number) =>
@@ -988,10 +1004,32 @@ export const astrologyApi = {
     api.post<KundliCalculateResult>(endpoints.astrology.kundli, body),
 
   downloadKundliPdf: (body: KundliCalculatePayload) =>
-    api.postBlob(endpoints.astrology.kundliPdf, body),
+    api.postBlob(endpoints.astrology.kundliPdf, body, { timeoutMs: 120000 }),
 
   calculateKundliMatching: (body: KundliMatchingPayload) =>
     api.post<KundliMatchingResult>(endpoints.astrology.kundliMatching, body),
+  calculateGochar: (body: GocharCalculatePayload) =>
+    api.post<GocharCalculateResult>(endpoints.astrology.gochar, body),
+  getLiveGochar: (params?: {
+    transit_date?: string;
+    transit_time?: string;
+    timezone_name?: string;
+    ayanamsa?: string;
+    rashi?: number | null;
+    ingress_days?: number;
+  }) => {
+    const qs = new URLSearchParams();
+    if (params?.transit_date) qs.set("transit_date", params.transit_date);
+    if (params?.transit_time) qs.set("transit_time", params.transit_time);
+    if (params?.timezone_name) qs.set("timezone_name", params.timezone_name);
+    if (params?.ayanamsa) qs.set("ayanamsa", params.ayanamsa);
+    if (params?.rashi) qs.set("rashi", String(params.rashi));
+    if (params?.ingress_days) qs.set("ingress_days", String(params.ingress_days));
+    const q = qs.toString();
+    return api.get<LiveGocharResult>(
+      q ? `${endpoints.astrology.gocharLive}?${q}` : endpoints.astrology.gocharLive
+    );
+  },
 
   /**
    * Geocode a birth place. Passing the birth date makes the returned offset the one

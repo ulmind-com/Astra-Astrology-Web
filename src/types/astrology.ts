@@ -1202,6 +1202,26 @@ export interface CurrentDashaInfo {
   guidance_hi: string;
 }
 
+export interface SiddhSutraItem {
+  code: string;
+  title: string;
+  description: string;
+}
+
+export interface SiddhRemedyItem {
+  code: string;
+  planet: string;
+  title: string;
+  description: string;
+}
+
+export interface SiddhSutrasReport {
+  sutras: SiddhSutraItem[];
+  medical_yogas: SiddhSutraItem[];
+  remedies: SiddhRemedyItem[];
+  astro_vastu: SiddhSutraItem[];
+}
+
 export interface KundliCalculateResult {
   personal_details: KundliPersonalDetails;
   astronomical_info: KundliAstronomicalInfo;
@@ -1231,6 +1251,7 @@ export interface KundliCalculateResult {
   doshas_analysis?: DoshaAnalysisItem[];
   remedies?: PersonalRemedies;
   current_dasha?: CurrentDashaInfo;
+  siddh_sutras?: SiddhSutrasReport | null;
 
   selected_language: AstrologyLanguage;
   translations?: Record<string, any>;
@@ -1872,6 +1893,190 @@ export interface StoreRemedyRecommendation {
   badge: string;
   image: string;
   store_url: string;
+}
+
+export interface GocharCalculatePayload extends KundliCalculatePayload {
+  transit_date?: string;
+  transit_time?: string;
+  transit_timezone_name?: string;
+  ingress_days?: number;
+}
+
+export interface GocharPlanetItem {
+  name: string;
+  name_bn: string;
+  name_hi: string;
+  longitude: number;
+  sign_num: number;
+  degree_in_sign: number;
+  is_retrograde: boolean;
+  sign: string;
+  sign_bn: string;
+  sign_hi: string;
+  house_from_lagna: number;
+  house_from_moon: number;
+  result: "favourable" | "obstructed" | "unfavourable";
+  vedha_by: string[];
+  bav_bindus: number | null;
+  strength: "weak" | "average" | "strong" | null;
+  effect_en: string;
+  effect_bn: string;
+  effect_hi: string;
+}
+
+export interface GocharSaturnStatus {
+  code: string;
+  house_from_moon: number;
+  label_en: string;
+  label_bn: string;
+  label_hi: string;
+}
+
+export interface GocharSaturnPeriodPhase {
+  house_from_moon: number;
+  sign: string;
+  start: string;
+  end: string;
+}
+
+export interface GocharSaturnPeriodSpan {
+  start: string;
+  end: string;
+  start_local: string;
+  end_local: string;
+  starts_before_window: boolean;
+  ends_after_window: boolean;
+  phases: GocharSaturnPeriodPhase[];
+}
+
+export interface GocharIngressItem {
+  planet: string;
+  planet_bn: string;
+  planet_hi: string;
+  at: string;
+  local_date: string;
+  from_sign: number;
+  to_sign: number;
+  to_sign_name: string;
+  to_sign_bn: string;
+  to_sign_hi: string;
+  is_retrograde: boolean;
+  house_from_lagna: number;
+  house_from_moon: number;
+  favourable: boolean;
+}
+
+export interface GocharLagnaOverlayItem {
+  transit_planet: string;
+  natal_planet: string;
+  /** Bhrigu Nandi Nadi sign link: "conjunction" | "5/9" | "1/7" | "2/12" | "3/11" */
+  relation: string;
+  effect: string;
+  relation_label?: string;
+  sign_distance?: number;
+  strength?: "strong" | "moderate" | "mild" | "";
+  strength_label?: string;
+  source?: "client_canon" | "bnn" | "";
+}
+
+export interface GocharEventTriggerItem {
+  event: string;
+  trigger: string;
+  description: string;
+}
+
+export interface GocharCalculateResult {
+  at: string;
+  local_at: string;
+  timezone_name: string;
+  ayanamsa: string;
+  natal_asc_sign: number;
+  natal_asc_name: string;
+  natal_asc_name_bn: string;
+  natal_asc_name_hi: string;
+  natal_moon_sign: number;
+  natal_moon_name: string;
+  natal_moon_name_bn: string;
+  natal_moon_name_hi: string;
+  planets: GocharPlanetItem[];
+  gochar_lagna_planets: KundliChartPlanet[];
+  gochar_moon_planets: KundliChartPlanet[];
+  sarvashtakavarga: number[];
+  saturn_status: GocharSaturnStatus;
+  saturn_periods: {
+    sade_sati?: GocharSaturnPeriodSpan[];
+    kantaka_dhaiya?: GocharSaturnPeriodSpan[];
+    ashtama_dhaiya?: GocharSaturnPeriodSpan[];
+  };
+  ingresses: GocharIngressItem[];
+  lagna_overlays?: GocharLagnaOverlayItem[];
+  event_triggers?: GocharEventTriggerItem[];
+  favourable_count: number;
+  obstructed_count: number;
+  unfavourable_count: number;
+  overall_score: number;
+  summary_en: string;
+  summary_bn: string;
+  summary_hi: string;
+}
+
+export interface LiveGocharPlanetItem {
+  name: string;
+  name_bn: string;
+  name_hi: string;
+  longitude: number;
+  sign_num: number;
+  degree_in_sign: number;
+  dms_in_sign: string;
+  speed_deg_per_day: number;
+  is_retrograde: boolean;
+  sign: string;
+  sign_bn: string;
+  sign_hi: string;
+  nakshatra: string;
+  nakshatra_bn: string;
+  nakshatra_hi: string;
+  nakshatra_pada: number;
+  nakshatra_lord: string;
+  house_from_rashi: number | null;
+  result: "favourable" | "obstructed" | "unfavourable" | null;
+  vedha_by: string[];
+  effect_en: string | null;
+  effect_bn: string | null;
+  effect_hi: string | null;
+}
+
+export interface LiveGocharIngressItem {
+  planet: string;
+  planet_bn: string;
+  planet_hi: string;
+  at: string;
+  local_date: string;
+  local_time: string;
+  from_sign: number;
+  to_sign: number;
+  to_sign_name: string;
+  to_sign_bn: string;
+  to_sign_hi: string;
+  is_retrograde: boolean;
+  house_from_rashi: number | null;
+  favourable: boolean | null;
+}
+
+export interface LiveGocharResult {
+  at: string;
+  local_at: string;
+  local_time: string;
+  timezone_name: string;
+  ayanamsa: string;
+  rashi: number | null;
+  rashi_name: string | null;
+  rashi_name_bn: string | null;
+  rashi_name_hi: string | null;
+  planets: LiveGocharPlanetItem[];
+  chart_planets: KundliChartPlanet[];
+  saturn_status: GocharSaturnStatus | null;
+  ingresses: LiveGocharIngressItem[];
 }
 
 
