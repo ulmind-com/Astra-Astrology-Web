@@ -996,7 +996,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                   priority
                 />
               </span>
-              <span className="font-voyage text-[30px] sm:text-[34px] font-normal leading-none tracking-[0.01em] text-[#1c1613] group-hover:text-amber-800 transition-colors select-none inline-flex items-center pt-0.5">
+              <span className="font-brand-gilda text-[23px] sm:text-[26px] font-normal leading-none tracking-[-0.01em] text-[#1c1613] group-hover:text-amber-800 transition-colors select-none inline-flex items-center">
                 DivinLink
               </span>
             </Link>
