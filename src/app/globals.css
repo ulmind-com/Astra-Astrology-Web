@@ -496,6 +496,10 @@
     font-feature-settings: "liga" 1, "dlig" 1, "calt" 1;
   }
 
+  .font-brand-gilda {
+    font-family: var(--font-gilda), "Gilda Display", Georgia, serif;
+  }
+
   .font-voyage,
   .font-brand-script {
     font-family: "Italianno", Georgia, serif;

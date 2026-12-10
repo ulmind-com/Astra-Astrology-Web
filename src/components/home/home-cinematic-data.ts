@@ -77,11 +77,11 @@ export const HERO_SLIDES: HeroSlide[] = [
     photo: `${IMG}/hero-3.webp`,
     position: "center 40%",
     thumb: `${IMG}/rail-3.webp`,
-    layout: "two",
+    layout: "one",
     title: {
-      en: ["EXPLORE", "THE STARS"],
-      bn: ["নক্ষত্রের", "সন্ধানে"],
-      hi: ["सितारों को", "जानें"],
+      en: ["EXPLORE THE STARS"],
+      bn: ["নক্ষত্রের সন্ধানে"],
+      hi: ["सितारों को जानें"],
     },
     heading: {
       en: "Read the stars",
@@ -99,10 +99,10 @@ export const HERO_SLIDES: HeroSlide[] = [
 /** Rail order top → bottom, as slide indices (slide 3 on top, slide 1 at the bottom). */
 export const RAIL_ORDER = [2, 1, 0];
 
-function parseTitleLines(text?: string): string[] {
+function parseSingleLineTitle(text?: string): string[] {
   if (!text) return [];
-  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
-  return lines.length > 0 ? lines : [text.trim()];
+  const cleaned = text.replace(/\s*\n+\s*/g, " ").trim();
+  return cleaned ? [cleaned] : [];
 }
 
 export function mapCmsToHeroSlides(
@@ -113,16 +113,16 @@ export function mapCmsToHeroSlides(
   }
   return cmsSlides.map((s, idx) => {
     const fallback = HERO_SLIDES[idx] ?? HERO_SLIDES[0];
-    const titleEn = parseTitleLines(s.title_en || fallback.title.en.join("\n"));
-    const titleBn = parseTitleLines(s.title_bn || fallback.title.bn.join("\n"));
-    const titleHi = parseTitleLines(s.title_hi || fallback.title.hi.join("\n"));
+    const titleEn = parseSingleLineTitle(s.title_en || fallback.title.en.join(" "));
+    const titleBn = parseSingleLineTitle(s.title_bn || fallback.title.bn.join(" "));
+    const titleHi = parseSingleLineTitle(s.title_hi || fallback.title.hi.join(" "));
 
     return {
       id: s.id || `slide-${idx + 1}`,
       photo: s.photo || fallback.photo,
       position: s.position || fallback.position || "center center",
       thumb: s.thumb || s.photo || fallback.thumb,
-      layout: (s.layout === "two" || titleEn.length > 1 || titleBn.length > 1) ? "two" : "one",
+      layout: "one",
       title: {
         en: titleEn,
         bn: titleBn,

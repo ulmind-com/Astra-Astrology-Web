@@ -54,6 +54,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        source: "/((?!_next/static|_next/image|images|banners|vastu|fonts|.*\\.(?:png|webp|jpg|jpeg|svg|ico|woff2|mp3|json|css|js)).*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "private, no-cache, no-store, max-age=0, must-revalidate",
+          },
+        ],
+      },
+      {
         source: "/verify/certificate/:path*",
         headers: [
           {
