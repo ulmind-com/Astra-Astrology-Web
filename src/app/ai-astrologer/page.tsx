@@ -66,6 +66,7 @@ const AiGuruHero3D = dynamic(
 );
 import { SiteHeader } from "@/components/layout/site-header";
 import { Button } from "@/components/ui";
+import { LoadMore } from "@/components/ui/load-more";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import { useProfile } from "@/hooks/use-profile";
@@ -455,6 +456,8 @@ export default function AIAstrologerPage() {
   const [showSessionsDrawer, setShowSessionsDrawer] = React.useState(false);
   const [sessionsList, setSessionsList] = React.useState<AIChatSessionSummary[]>([]);
   const [loadingSessions, setLoadingSessions] = React.useState(false);
+  const [sessionsCursor, setSessionsCursor] = React.useState<string | null>(null);
+  const [loadingMoreSessions, setLoadingMoreSessions] = React.useState(false);
   const [loadingSessionId, setLoadingSessionId] = React.useState<string | null>(null);
 
   // Session & Messages state
@@ -671,12 +674,32 @@ export default function AIAstrologerPage() {
     if (!isSignedIn) return;
     setLoadingSessions(true);
     try {
-      const list = await aiAstrologerApi.listSessions();
-      setSessionsList(Array.isArray(list) ? list : []);
+      const page = await aiAstrologerApi.listSessionsPage();
+      setSessionsList(page.items);
+      setSessionsCursor(page.hasMore ? page.nextCursor : null);
     } catch {
       setSessionsList([]);
+      setSessionsCursor(null);
     } finally {
       setLoadingSessions(false);
+    }
+  }
+
+  async function loadMoreSessions() {
+    if (!sessionsCursor || loadingMoreSessions) return;
+    setLoadingMoreSessions(true);
+    try {
+      const page = await aiAstrologerApi.listSessionsPage(sessionsCursor);
+      // A session used while scrolling can move up a page; keep the first copy.
+      setSessionsList((prev) => {
+        const seen = new Set(prev.map((s) => s.session_id));
+        return [...prev, ...page.items.filter((s) => !seen.has(s.session_id))];
+      });
+      setSessionsCursor(page.hasMore ? page.nextCursor : null);
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Could not load more sessions.");
+    } finally {
+      setLoadingMoreSessions(false);
     }
   }
 
@@ -1948,6 +1971,13 @@ export default function AIAstrologerPage() {
                       </div>
                     );
                   })
+                )}
+                {isSignedIn && !loadingSessions && (
+                  <LoadMore
+                    hasMore={Boolean(sessionsCursor)}
+                    loading={loadingMoreSessions}
+                    onLoadMore={() => void loadMoreSessions()}
+                  />
                 )}
               </div>
             </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import {
   AlertCircle,
   CheckCircle2,
@@ -27,6 +27,8 @@ import React, { useState } from "react";
 import { api } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { useProfile } from "@/hooks/use-profile";
+import { useCursorList } from "@/hooks/use-cursor-list";
+import { LoadMore } from "@/components/ui/load-more";
 import { session } from "@/lib/session";
 
 interface SupportTicket {
@@ -96,10 +98,17 @@ export default function SupportPage() {
   }, [profile, name, email, phone]);
 
   // Fetch my tickets if signed in
-  const { data: myTickets = [], refetch: refetchMine } = useQuery<SupportTicket[]>({
+  const {
+    items: myTickets,
+    refetch: refetchMine,
+    hasMore: moreTickets,
+    isLoadingMore: loadingMoreTickets,
+    loadMore: loadMoreTickets,
+  } = useCursorList<SupportTicket>({
     queryKey: ["support", "mine"],
     enabled: Boolean(isSignedIn),
-    queryFn: () => api.get<SupportTicket[]>(endpoints.support.mine),
+    fetchPage: (cursor) => api.getPage<SupportTicket>(endpoints.support.mine, { cursor }),
+    getId: (t) => t.id,
   });
 
   // Ticket creation mutation
@@ -341,7 +350,7 @@ export default function SupportPage() {
               <div className="rounded-3xl border border-border bg-surface p-6 shadow-sm">
                 <div className="flex items-center justify-between border-b border-border pb-3">
                   <h3 className="font-display text-base font-bold text-foreground">My Submitted Inquiries</h3>
-                  <span className="text-xs text-muted-foreground">{myTickets.length} tickets</span>
+                  <span className="text-xs text-muted-foreground">{myTickets.length}{moreTickets ? "+" : ""} tickets</span>
                 </div>
                 <div className="divide-y divide-border mt-2">
                   {myTickets.map((t) => (
@@ -368,6 +377,11 @@ export default function SupportPage() {
                       )}
                     </div>
                   ))}
+                  <LoadMore
+                    hasMore={moreTickets}
+                    loading={loadingMoreTickets}
+                    onLoadMore={loadMoreTickets}
+                  />
                 </div>
               </div>
             )}

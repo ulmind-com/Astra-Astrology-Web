@@ -1,6 +1,5 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
 import {
   ArrowLeft,
   Calendar,
@@ -17,6 +16,8 @@ import Link from "next/link";
 import * as React from "react";
 
 import { Badge, Button, Card, LoadingBlock } from "@/components/ui";
+import { LoadMore } from "@/components/ui/load-more";
+import { useCursorList } from "@/hooks/use-cursor-list";
 import { purohitApi, type PujaBookingData } from "@/lib/api";
 import { useAuth } from "@/providers/auth-provider";
 
@@ -24,16 +25,17 @@ export default function MyPujaBookingsPage() {
   const { isSignedIn } = useAuth();
 
   const {
-    data: bookings = [],
+    items: bookings,
     isLoading,
     refetch,
-    isFetching,
-  } = useQuery({
+    isRefetching: isFetching,
+    hasMore,
+    isLoadingMore,
+    loadMore,
+  } = useCursorList<PujaBookingData>({
     queryKey: ["my_puja_bookings"],
-    queryFn: async () => {
-      const res = await purohitApi.getMyBookings();
-      return (res as any)?.data || (Array.isArray(res) ? res : []);
-    },
+    fetchPage: (cursor) => purohitApi.getMyBookingsPage(cursor),
+    getId: (b) => b.id,
     enabled: Boolean(isSignedIn),
   });
 
@@ -184,6 +186,7 @@ export default function MyPujaBookingsPage() {
               </Card>
             );
           })}
+          <LoadMore hasMore={hasMore} loading={isLoadingMore} onLoadMore={loadMore} />
         </div>
       )}
     </div>

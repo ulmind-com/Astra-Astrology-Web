@@ -55,6 +55,11 @@ export function ChatRoom({
   const [draft, setDraft] = React.useState("");
   const [sending, setSending] = React.useState(false);
   const [atBottom, setAtBottom] = React.useState(true);
+  const [olderCursor, setOlderCursor] = React.useState<string | null>(null);
+  const [loadingOlder, setLoadingOlder] = React.useState(false);
+  // scrollHeight before older messages were put on top, so the view can stay
+  // on the message the person was reading instead of jumping.
+  const restoreFrom = React.useRef<number | null>(null);
 
   const scrollRef = React.useRef<HTMLDivElement>(null);
   const bottomRef = React.useRef<HTMLDivElement>(null);
@@ -70,9 +75,10 @@ export function ChatRoom({
 
     void (async () => {
       try {
-        const { messages: loaded, reads } = await loadTranscript(sessionId);
+        const { messages: loaded, reads, olderCursor: older } = await loadTranscript(sessionId);
         if (cancelled) return;
         setMessages(loaded);
+        setOlderCursor(older);
         setMarkers(Object.fromEntries(reads.map((r) => [r.userId, r])));
         setReady(true);
       } catch {
@@ -154,6 +160,32 @@ export function ChatRoom({
     // away from older messages they are reading is maddening.
     if (atBottom) scrollToBottom(messages.length > 1);
   }, [messages.length, atBottom, scrollToBottom]);
+
+  async function loadOlder() {
+    if (!olderCursor || loadingOlder) return;
+    setLoadingOlder(true);
+    try {
+      const page = await loadTranscript(sessionId, { cursor: olderCursor });
+      restoreFrom.current = scrollRef.current?.scrollHeight ?? null;
+      setMessages((current) => {
+        const have = new Set(current.map((m) => m.id));
+        return [...page.messages.filter((m) => !have.has(m.id)), ...current];
+      });
+      setOlderCursor(page.olderCursor);
+    } catch {
+      setError("Could not load earlier messages.");
+    } finally {
+      setLoadingOlder(false);
+    }
+  }
+
+  React.useLayoutEffect(() => {
+    const el = scrollRef.current;
+    if (el && restoreFrom.current !== null) {
+      el.scrollTop += el.scrollHeight - restoreFrom.current;
+      restoreFrom.current = null;
+    }
+  }, [messages]);
 
   function onScroll() {
     const el = scrollRef.current;
@@ -242,6 +274,19 @@ export function ChatRoom({
             </div>
           ) : (
             <ul className="space-y-1">
+              {olderCursor && (
+                <li className="flex justify-center pb-2">
+                  <button
+                    type="button"
+                    onClick={() => void loadOlder()}
+                    disabled={loadingOlder}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground disabled:opacity-60"
+                  >
+                    {loadingOlder && <Loader2 className="size-3 animate-spin" />}
+                    Earlier messages
+                  </button>
+                </li>
+              )}
               {messages.map((message, index) => {
                 const mine = message.senderId === myUserId;
                 const previous = messages[index - 1];

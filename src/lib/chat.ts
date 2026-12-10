@@ -102,15 +102,31 @@ export function deliveryStateOf(
  */
 export async function loadTranscript(
   sessionId: string,
-): Promise<{ messages: ChatMessage[]; reads: ReadMarker[] }> {
-  const data = await api.get<{ messages: MessageWire[]; reads: MarkerWire[] }>(
-    endpoints.chats.messages(sessionId),
-  );
+  { cursor, limit = TRANSCRIPT_PAGE }: { cursor?: string | null; limit?: number } = {},
+): Promise<{
+  messages: ChatMessage[];
+  reads: ReadMarker[];
+  /** Pass back as `cursor` to read the messages before these. */
+  olderCursor: string | null;
+}> {
+  const data = await api.get<{
+    messages: MessageWire[];
+    reads: MarkerWire[];
+    has_more?: boolean;
+    next_cursor?: string | null;
+  }>(endpoints.chats.messages(sessionId), {
+    query: { limit, ...(cursor ? { cursor } : {}) },
+  });
   return {
+    // Oldest first within the page, so a page can be put above the last one.
     messages: (data.messages ?? []).map(toMessage),
     reads: (data.reads ?? []).map(toMarker),
+    olderCursor: data.has_more && data.next_cursor ? data.next_cursor : null,
   };
 }
+
+/** Messages per page of a transcript: the latest come first, older on request. */
+export const TRANSCRIPT_PAGE = 50;
 
 /** Sends one message. Refused by the server if the chat has ended. */
 export async function sendMessage(sessionId: string, text: string): Promise<ChatMessage> {

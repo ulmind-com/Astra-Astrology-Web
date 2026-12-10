@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   AlertTriangle,
   Calendar,
@@ -24,6 +24,8 @@ import { Button, Input, Modal } from "@/components/ui";
 import { appointmentApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
+import { LoadMore } from "@/components/ui/load-more";
+import { useCursorList } from "@/hooks/use-cursor-list";
 import type { BlacklistedClient } from "@/types";
 
 interface BlockedSeekersCardProps {
@@ -37,9 +39,19 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
   const [searchTerm, setSearchTerm] = React.useState("");
   const [unblockingClient, setUnblockingClient] = React.useState<BlacklistedClient | null>(null);
 
-  const { data: clients, isLoading, isRefetching, refetch, error } = useQuery({
+  const {
+    items: clients,
+    isLoading,
+    isRefetching,
+    refetch,
+    error,
+    hasMore: moreClients,
+    isLoadingMore: loadingMoreClients,
+    loadMore: loadMoreClients,
+  } = useCursorList<BlacklistedClient>({
     queryKey: BLACKLIST_KEY,
-    queryFn: () => appointmentApi.getMyBlacklist(),
+    fetchPage: (cursor) => appointmentApi.getMyBlacklistPage(cursor),
+    getId: (c) => c.user_id,
   });
 
   const unblockMutation = useMutation({
@@ -91,7 +103,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
                     : "Blocked Seekers & Red-Flag Audit"}
                 </h3>
                 <span className="rounded-full bg-red-500/20 text-red-700 dark:text-red-300 border border-red-500/40 px-2 py-0.5 text-[10px] font-bold">
-                  {clients?.length ?? 0} {language === "bn" ? "জন অবরুদ্ধ" : "Blocked"}
+                  {clients.length}{moreClients ? "+" : ""} {language === "bn" ? "জন অবরুদ্ধ" : "Blocked"}
                 </span>
               </div>
               <p className="mt-0.5 text-xs text-muted-foreground">
@@ -260,6 +272,13 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
               </div>
             </div>
           ))}
+          {!searchTerm.trim() && (
+            <LoadMore
+              hasMore={moreClients}
+              loading={loadingMoreClients}
+              onLoadMore={loadMoreClients}
+            />
+          )}
         </div>
       )}
 

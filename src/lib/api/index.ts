@@ -626,6 +626,10 @@ export const appointmentApi = {
   getMyPrivateLinks: () =>
     api.get<PrivateInviteLink[]>(endpoints.appointments.myPrivateLinks),
 
+  /** Newest first, one page at a time. */
+  getMyPrivateLinksPage: (cursor?: string | null) =>
+    api.getPage<PrivateInviteLink>(endpoints.appointments.myPrivateLinks, { cursor }),
+
   deletePrivateLink: (id: string) =>
     api.delete<{ message: string }>(endpoints.appointments.privateLink(id)),
 
@@ -778,6 +782,9 @@ export const appointmentApi = {
 
   getMyBlacklist: () =>
     api.get<BlacklistedClient[]>(endpoints.appointments.myBlacklist),
+
+  getMyBlacklistPage: (cursor?: string | null) =>
+    api.getPage<BlacklistedClient>(endpoints.appointments.myBlacklist, { cursor }),
 
   unblockClient: (clientUserId: string) =>
     api.post<{ message: string }>(endpoints.appointments.unblockClient(clientUserId), {}),
@@ -1383,6 +1390,10 @@ export const aiAstrologerApi = {
 
   listSessions: () =>
     api.get<AIChatSessionSummary[]>(endpoints.aiAstrologer.sessions),
+
+  /** Most recently used first, one page at a time. */
+  listSessionsPage: (cursor?: string | null) =>
+    api.getPage<AIChatSessionSummary>(endpoints.aiAstrologer.sessions, { cursor }),
 
   getSession: (sessionId: string) =>
     api.get<AIChatSessionData>(endpoints.aiAstrologer.session(sessionId)),
@@ -2494,6 +2505,10 @@ export const purohitApi = {
   getMyBookings: () =>
     api.get<PujaBookingData[]>(endpoints.purohits.myBookings),
 
+  /** Newest first, one page at a time. */
+  getMyBookingsPage: (cursor?: string | null) =>
+    api.getPage<PujaBookingData>(endpoints.purohits.myBookings, { cursor }),
+
   getBooking: (bookingId: string) =>
     api.get<PujaBookingData>(`/purohits/bookings/${bookingId}`),
 
@@ -2557,6 +2572,9 @@ export const purohitApi = {
   }) => api.put<PurohitData>(endpoints.purohits.myAvailability, body),
 
   getMyPurohitBookings: () => api.get<PujaBookingData[]>(endpoints.purohits.myPurohitBookings),
+
+  getMyPurohitBookingsPage: (cursor?: string | null) =>
+    api.getPage<PujaBookingData>(endpoints.purohits.myPurohitBookings, { cursor }),
 
   addMyPuja: (body: {
     puja_name: string;

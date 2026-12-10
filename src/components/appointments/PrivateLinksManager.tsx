@@ -1,6 +1,6 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   AlertCircle,
   Calendar,
@@ -34,6 +34,8 @@ import {
 import { appointmentApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
+import { LoadMore } from "@/components/ui/load-more";
+import { useCursorList } from "@/hooks/use-cursor-list";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import type { PrivateInviteLink } from "@/types";
@@ -66,9 +68,17 @@ export function PrivateLinksManager() {
   const [expiresInHours, setExpiresInHours] = React.useState<number>(48);
   const [notes, setNotes] = React.useState("");
 
-  const { data: links, isLoading, isError } = useQuery({
+  const {
+    items: links,
+    isLoading,
+    isError,
+    hasMore: moreLinks,
+    isLoadingMore: loadingMoreLinks,
+    loadMore: loadMoreLinks,
+  } = useCursorList<PrivateInviteLink>({
     queryKey: PRIVATE_LINKS_QUERY_KEY,
-    queryFn: () => appointmentApi.getMyPrivateLinks(),
+    fetchPage: (cursor) => appointmentApi.getMyPrivateLinksPage(cursor),
+    getId: (link) => link.id,
   });
 
   const createMutation = useMutation({
@@ -264,7 +274,7 @@ export function PrivateLinksManager() {
             </h3>
           </div>
           <span className="text-xs font-semibold text-muted-foreground">
-            {allLinks.length} {isBn ? "টি লিংক পাওয়া গেছে" : "links listed"}
+            {allLinks.length}{moreLinks ? "+" : ""} {isBn ? "টি লিংক পাওয়া গেছে" : "links listed"}
           </span>
         </div>
 
@@ -484,6 +494,12 @@ export function PrivateLinksManager() {
                 </div>
               );
             })}
+            <LoadMore
+              hasMore={moreLinks}
+              loading={loadingMoreLinks}
+              onLoadMore={loadMoreLinks}
+              className="flex justify-center py-3"
+            />
           </div>
         )}
       </div>

@@ -38,6 +38,8 @@ import {
 } from "@/components/ui";
 import { earningsApi, purohitApi, type PujaBookingData, type PurohitPujaItem } from "@/lib/api";
 import { cn } from "@/lib/utils";
+import { LoadMore } from "@/components/ui/load-more";
+import { useCursorList } from "@/hooks/use-cursor-list";
 import { useAuth } from "@/providers/auth-provider";
 import { useRealtime } from "@/providers/realtime-provider";
 
@@ -58,9 +60,16 @@ export default function WebPurohitDeskPage() {
     enabled: isPurohit,
   });
 
-  const { data: bookings = [], isLoading: bookingsLoading } = useQuery({
+  const {
+    items: bookings,
+    isLoading: bookingsLoading,
+    hasMore: moreBookings,
+    isLoadingMore: loadingMoreBookings,
+    loadMore: loadMoreBookings,
+  } = useCursorList<PujaBookingData>({
     queryKey: ["purohit", "me", "bookings"],
-    queryFn: () => purohitApi.getMyPurohitBookings(),
+    fetchPage: (cursor) => purohitApi.getMyPurohitBookingsPage(cursor),
+    getId: (b) => b.id,
     enabled: isPurohit,
   });
 
@@ -302,7 +311,7 @@ export default function WebPurohitDeskPage() {
       <div className="flex flex-wrap gap-2">
         {(
           [
-            { id: "bookings", label: `Live Bookings (${bookings.length})` },
+            { id: "bookings", label: `Live Bookings (${bookings.length}${moreBookings ? "+" : ""})` },
             { id: "pujas", label: `Puja Catalog (${pujasCatalog.length})` },
             { id: "earnings", label: "Earnings & Payouts" },
             { id: "profile", label: "Profile & Avatar" },
@@ -425,6 +434,11 @@ export default function WebPurohitDeskPage() {
               </Card>
             ))
           )}
+          <LoadMore
+            hasMore={moreBookings}
+            loading={loadingMoreBookings}
+            onLoadMore={loadMoreBookings}
+          />
         </div>
       )}
 

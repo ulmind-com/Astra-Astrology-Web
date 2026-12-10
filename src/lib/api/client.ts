@@ -379,8 +379,45 @@ export async function apiFetchEnvelope<T>(
   return sent.payload as ApiEnvelope<T>;
 }
 
+/** One page of a cursor-paged list (see the backend's app/core/pagination.py). */
+export type CursorPage<T> = {
+  items: T[];
+  /** Pass back as `cursor` to read the next page; null on the last page. */
+  nextCursor: string | null;
+  hasMore: boolean;
+};
+
+/** Default page size for cursor-paged lists. The backend caps it at 100. */
+export const PAGE_SIZE = 20;
+
+/**
+ * Reads one page of a list endpoint that pages by cursor.
+ *
+ * Sending `limit` switches the endpoint into paged mode; the position of the
+ * next page comes back in the `X-Next-Cursor` / `X-Has-More` headers, so
+ * `data` stays the plain list every older client already reads.
+ */
+export async function apiFetchPage<T>(
+  path: string,
+  { cursor, limit = PAGE_SIZE, ...options }: Options & { cursor?: string | null; limit?: number } = {},
+): Promise<CursorPage<T>> {
+  const query = { ...(options.query ?? {}), limit, ...(cursor ? { cursor } : {}) };
+  const sent = await sendWithRefresh(path, { ...options, query, method: "GET" });
+  if (!sent.response.ok) raise(sent, options.auth ?? true);
+  const data = (sent.payload as ApiEnvelope<T[]>)?.data;
+  const nextCursor = sent.response.headers.get("X-Next-Cursor");
+  return {
+    items: Array.isArray(data) ? data : [],
+    nextCursor: nextCursor || null,
+    hasMore: sent.response.headers.get("X-Has-More") === "true" && Boolean(nextCursor),
+  };
+}
+
 export const api = {
   get: <T>(path: string, options?: Options) => apiFetch<T>(path, { ...options, method: "GET" }),
+  /** One page of a cursor-paged list. */
+  getPage: <T>(path: string, options?: Options & { cursor?: string | null; limit?: number }) =>
+    apiFetchPage<T>(path, options),
   post: <T>(path: string, body?: unknown, options?: Options) =>
     apiFetch<T>(path, { ...options, method: "POST", body }),
   put: <T>(path: string, body?: unknown, options?: Options) =>
