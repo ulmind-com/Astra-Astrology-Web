@@ -2251,12 +2251,12 @@ html:has(.dl-home) body {
 }
 
 .dl-spot-img {
-  transform: scale(1.12);
+  transform: scale(1.14);
   transition: transform 7s cubic-bezier(0.2, 0.6, 0.3, 1);
 }
 
 .dl-spot-slide.is-active .dl-spot-img {
-  transform: scale(1.02);
+  transform: scale(1.08);
 }
 
 .dl-spot-scrim {

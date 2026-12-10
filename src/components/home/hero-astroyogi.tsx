@@ -160,8 +160,17 @@ function SpotlightPicture({
   });
   return (
     <picture>
-      <source media="(min-width: 640px)" srcSet={desktopSet} sizes="(max-width: 1440px) 82vw, 1400px" />
-      <img {...rest} srcSet={mobileSet} alt={alt} className="dl-spot-img object-cover object-top sm:object-center" />
+      <source
+        media="(min-width: 640px)"
+        srcSet={desktopSet || desktopSrc}
+        sizes="(max-width: 1440px) 82vw, 1400px"
+      />
+      <img
+        {...rest}
+        srcSet={mobileSet || undefined}
+        alt={alt}
+        className="dl-spot-img object-cover object-[50%_76%] sm:object-[78%_center]"
+      />
     </picture>
   );
 }
