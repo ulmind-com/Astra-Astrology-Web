@@ -26,6 +26,7 @@ import {
   ChevronLeft,
   ChevronRight,
   type LucideIcon,
+  BookOpen,
 } from "lucide-react";
 import { useLanguage } from "@/providers/language-provider";
 
@@ -57,6 +58,14 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     icon: Scroll,
     route: "/annual-horoscope",
     badge: { en: "HOT", bn: "সেরা", hi: "खास" },
+  },
+  {
+    key: "lal_kitab",
+    title: { en: "Lal Kitab Kundli", bn: "লাল কিতাব কুণ্ডলী", hi: "लाल किताब कुंडली" },
+    short: { en: "Lal Kitab", bn: "লাল কিতাব", hi: "लाल किताब" },
+    desc: { en: "Teva, Rin, sleeping planets & age-table Varshphal", bn: "টেবা, ঋণ, সুপ্ত গ্রহ ও বর্ষফল", hi: "टेवा, ऋण, सोए ग्रह व वर्षफल" },
+    icon: BookOpen,
+    route: "/lal-kitab",
   },
   {
     key: "panchang",

@@ -46,6 +46,8 @@ import type {
   FestivalItemData,
   AnnualHoroscopeRequest,
   AnnualHoroscopeResponse,
+  LalKitabRequest,
+  LalKitabResponse,
   FeaturePricingItem,
 
   ReviewKind,
@@ -1164,6 +1166,10 @@ export const astrologyApi = {
       endpoints.astrology.annualHoroscope,
       payload,
     ),
+
+  /** Lal Kitab birth chart (Teva) with one age-table annual chart (Varshphal). */
+  lalKitab: (payload: LalKitabRequest) =>
+    api.post<LalKitabResponse>(endpoints.astrology.lalKitab, payload),
 
   /** Cryptographically verify an Annual Lal Kitab Varshphal Certificate. */
   verifyAnnualReport: (id: string) =>

@@ -1,0 +1,749 @@
+"use client";
+
+import * as React from "react";
+import {
+  AlertTriangle,
+  BookOpen,
+  Calendar,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Clock,
+  Eye,
+  Moon,
+  RotateCcw,
+  Scroll,
+  Swords,
+  User,
+} from "lucide-react";
+import { toast } from "sonner";
+
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
+import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
+import { FeatureCoinBadge, FeatureCoinModal } from "@/components/astrology/feature-pricing-banner";
+import { useFeaturePricing } from "@/hooks/use-feature-pricing";
+import { useProfile } from "@/hooks/use-profile";
+import { astrologyApi } from "@/lib/api";
+import { useAuth } from "@/providers/auth-provider";
+import { useLanguage } from "@/providers/language-provider";
+import type {
+  AstrologyLanguage,
+  KundliChartPlanet,
+  LalKitabAnalysis,
+  LalKitabHouseLink,
+  LalKitabPlanetId,
+  LalKitabPlanetRow,
+  LalKitabRequest,
+  LalKitabResponse,
+} from "@/types";
+
+const FEATURE_ID = "lal_kitab";
+
+const PLANET_EN: Record<LalKitabPlanetId, string> = {
+  sun: "Sun", moon: "Moon", mars: "Mars", mercury: "Mercury", jupiter: "Jupiter",
+  venus: "Venus", saturn: "Saturn", rahu: "Rahu", ketu: "Ketu",
+};
+
+const PLANET_CODE: Record<AstrologyLanguage, Record<LalKitabPlanetId, string>> = {
+  en: { sun: "Su", moon: "Mo", mars: "Ma", mercury: "Me", jupiter: "Ju", venus: "Ve", saturn: "Sa", rahu: "Ra", ketu: "Ke" },
+  bn: { sun: "সূ", moon: "চ", mars: "ম", mercury: "বু", jupiter: "বৃ", venus: "শু", saturn: "শ", rahu: "রা", ketu: "কে" },
+  hi: { sun: "सू", moon: "च", mars: "मं", mercury: "बु", jupiter: "गु", venus: "शु", saturn: "श", rahu: "रा", ketu: "के" },
+};
+
+const UI = {
+  en: {
+    badge: "1952 Lal Kitab rules · Swiss Ephemeris",
+    title: "Lal Kitab Kundli & Varshphal",
+    subtitle:
+      "Your Lal Kitab chart (Teva) with pakka ghar, sleeping planets, debts (Rin), takkar and the age-table annual chart, every rule traced to its page in the book.",
+    birth: "Birth details", name: "Full name", date: "Date of birth (day / month / year)",
+    time: "Time of birth (hour : minute)", timeNote: "Lal Kitab houses start from the Ascendant, so the birth time is needed.",
+    place: "Place of birth", submit: "Make my Lal Kitab chart", working: "Working out the chart…",
+    again: "Another chart", natal: "Birth chart (Teva)", annual: "Varshphal", yearOfLife: "Year of life",
+    from: "from", to: "to", asc: "Ascendant", birthdayPlanet: "Birthday planet", cycleNow: "35-year cycle now",
+    years: "years", age: "age", chartKinds: "Kind of chart", none: "None",
+    planets: "Planets", house: "House", pakka: "Pakka ghar", state: "State", sleeping: "Sleeping",
+    awake: "Awake", ownHouse: "In own house", remedies: "Remedies", precautions: "Precautions",
+    houses: "Houses", blank: "Empty", sleepingHouse: "Sleeping house", wokenBy: "woken by {p}",
+    debts: "Debts (Rin)", noDebts: "No debt shows in this chart.", triggered: "Shown by",
+    aspects: "Aspects (Drishti)", strength: "strength", inverse: "from behind",
+    takkar: "Takkar and other house links", confrontation: "Confrontation (Takkar, 1-8)",
+    foundation: "Foundation (1-9)", deception: "Deception (1-10)", assistance: "Mutual help (1-5)",
+    conjunctions: "Planets together", blindCombo: "blind combination", eclipse: "eclipse",
+    annualPlanets: "Planets this year", natalHouse: "Birth house", annualHouse: "This year",
+    deceit: "Planet of deceit", luck: "Planet of luck", doubtful: "Doubtful (house 10)",
+    filled: "Empty birth houses filled this year", month: "month {n} after the birthday",
+    method: "How this is worked out", noTable: "Beyond the age table",
+    signIn: "Please sign in to continue.", failed: "The chart could not be made. Please try again.",
+    placeNeeded: "Please choose the place of birth.", prev: "Previous year", next: "Next year",
+    showAll: "Show remedies", hideAll: "Hide remedies",
+  },
+  bn: {
+    badge: "১৯৫২ লাল কিতাবের নিয়ম · সুইস এফিমেরিস",
+    title: "লাল কিতাব কুণ্ডলী ও বর্ষফল",
+    subtitle:
+      "আপনার লাল কিতাব ছক (টেবা): পাকা ঘর, সুপ্ত গ্রহ, ঋণ, টক্কর আর বয়স-সারণির বর্ষফল। প্রতিটি নিয়মের পাশে বইয়ের পাতা দেওয়া আছে।",
+    birth: "জন্মের বিবরণ", name: "পূর্ণ নাম", date: "জন্ম তারিখ (দিন / মাস / বছর)",
+    time: "জন্ম সময় (ঘণ্টা : মিনিট)", timeNote: "লাল কিতাবের ঘর লগ্ন থেকে শুরু হয়, তাই জন্ম সময় লাগবে।",
+    place: "জন্মস্থান", submit: "আমার লাল কিতাব ছক তৈরি করুন", working: "ছক গণনা হচ্ছে…",
+    again: "অন্য ছক", natal: "জন্মছক (টেবা)", annual: "বর্ষফল", yearOfLife: "জীবনের বর্ষ",
+    from: "থেকে", to: "পর্যন্ত", asc: "লগ্ন", birthdayPlanet: "জন্মবারের গ্রহ", cycleNow: "৩৫ বছরের চক্রে এখন",
+    years: "বছর", age: "বয়স", chartKinds: "ছকের ধরন", none: "নেই",
+    planets: "গ্রহ", house: "ঘর", pakka: "পাকা ঘর", state: "অবস্থা", sleeping: "সুপ্ত",
+    awake: "জাগ্রত", ownHouse: "নিজের ঘরে", remedies: "প্রতিকার", precautions: "সতর্কতা",
+    houses: "ঘর", blank: "খালি", sleepingHouse: "সুপ্ত ঘর", wokenBy: "{p} জাগায়",
+    debts: "ঋণ (রিন)", noDebts: "এই ছকে কোনো ঋণ দেখা যাচ্ছে না।", triggered: "কারণ",
+    aspects: "দৃষ্টি", strength: "শক্তি", inverse: "পিছন থেকে",
+    takkar: "টক্কর ও অন্য ঘরের যোগ", confrontation: "টক্কর (১-৮)",
+    foundation: "বুনিয়াদ (১-৯)", deception: "ধোঁকা (১-১০)", assistance: "পরস্পর সাহায্য (১-৫)",
+    conjunctions: "একসঙ্গে থাকা গ্রহ", blindCombo: "অন্ধ যোগ", eclipse: "গ্রহণ",
+    annualPlanets: "এ বছরের গ্রহ", natalHouse: "জন্মছকের ঘর", annualHouse: "এ বছর",
+    deceit: "ধোঁকার গ্রহ", luck: "ভাগ্যের গ্রহ", doubtful: "সন্দেহজনক (১০ নম্বর ঘর)",
+    filled: "জন্মছকের খালি ঘরে এ বছর আসা গ্রহ", month: "জন্মদিনের পর {n} নম্বর মাসে",
+    method: "কীভাবে গণনা করা হয়েছে", noTable: "বয়স-সারণির বাইরে",
+    signIn: "এগোতে সাইন ইন করুন।", failed: "ছক তৈরি করা যায়নি। আবার চেষ্টা করুন।",
+    placeNeeded: "জন্মস্থান বেছে নিন।", prev: "আগের বর্ষ", next: "পরের বর্ষ",
+    showAll: "প্রতিকার দেখুন", hideAll: "প্রতিকার লুকান",
+  },
+  hi: {
+    badge: "1952 लाल किताब के नियम · स्विस एफेमेरिस",
+    title: "लाल किताब कुंडली और वर्षफल",
+    subtitle:
+      "आपका लाल किताब टेवा: पक्का घर, सोए ग्रह, ऋण, टकराव और आयु-सारणी का वर्षफल। हर नियम के साथ किताब का पृष्ठ दिया है।",
+    birth: "जन्म विवरण", name: "पूरा नाम", date: "जन्म तिथि (दिन / माह / वर्ष)",
+    time: "जन्म समय (घंटा : मिनट)", timeNote: "लाल किताब के घर लग्न से शुरू होते हैं, इसलिए जन्म समय चाहिए।",
+    place: "जन्म स्थान", submit: "मेरा लाल किताब टेवा बनाएँ", working: "टेवा बन रहा है…",
+    again: "दूसरा टेवा", natal: "जन्म टेवा", annual: "वर्षफल", yearOfLife: "जीवन का वर्ष",
+    from: "से", to: "तक", asc: "लग्न", birthdayPlanet: "जन्मवार का ग्रह", cycleNow: "35 वर्ष चक्र में अभी",
+    years: "वर्ष", age: "आयु", chartKinds: "टेवे का प्रकार", none: "कोई नहीं",
+    planets: "ग्रह", house: "घर", pakka: "पक्का घर", state: "स्थिति", sleeping: "सोया",
+    awake: "जागा", ownHouse: "अपने घर में", remedies: "उपाय", precautions: "सावधानियाँ",
+    houses: "घर", blank: "खाली", sleepingHouse: "सोया घर", wokenBy: "{p} जगाता है",
+    debts: "ऋण", noDebts: "इस टेवे में कोई ऋण नहीं दिखता।", triggered: "कारण",
+    aspects: "दृष्टि", strength: "शक्ति", inverse: "पीछे से",
+    takkar: "टकराव और घरों के संबंध", confrontation: "टकराव (1-8)",
+    foundation: "बुनियाद (1-9)", deception: "धोखा (1-10)", assistance: "परस्पर सहायता (1-5)",
+    conjunctions: "साथ बैठे ग्रह", blindCombo: "अंधा योग", eclipse: "ग्रहण",
+    annualPlanets: "इस वर्ष के ग्रह", natalHouse: "जन्म का घर", annualHouse: "इस वर्ष",
+    deceit: "धोखे का ग्रह", luck: "भाग्य ग्रह", doubtful: "संदिग्ध (घर 10)",
+    filled: "जन्म के खाली घरों में इस वर्ष आए ग्रह", month: "जन्मदिन के बाद {n}वें माह में",
+    method: "गणना कैसे की गई", noTable: "आयु-सारणी से बाहर",
+    signIn: "आगे बढ़ने के लिए साइन इन करें।", failed: "टेवा नहीं बन सका। फिर से कोशिश करें।",
+    placeNeeded: "जन्म स्थान चुनें।", prev: "पिछला वर्ष", next: "अगला वर्ष",
+    showAll: "उपाय देखें", hideAll: "उपाय छिपाएँ",
+  },
+} as const;
+
+type Ui = Record<keyof (typeof UI)["en"], string>;
+
+function toChartPlanets(planets: LalKitabPlanetRow[], lang: AstrologyLanguage, withDegree: boolean): KundliChartPlanet[] {
+  // Lal Kitab fixes house 1 as Aries, so house number and sign number are the same.
+  return planets.map((p) => ({
+    name: PLANET_EN[p.planet],
+    symbol: "",
+    code: PLANET_CODE[lang][p.planet],
+    degree: withDegree && typeof p.degree === "number" ? p.degree : Number.NaN,
+    sign_num: p.house,
+    house_num: p.house,
+    d9_sign_num: p.house,
+    d9_house_num: p.house,
+    // Rahu and Ketu always move backwards, so the mark would say nothing.
+    is_retrograde: withDegree && p.planet !== "rahu" && p.planet !== "ketu" ? Boolean(p.retrograde) : false,
+  }));
+}
+
+function Card({ title, icon, children }: { title: string; icon?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section className="rounded-3xl border border-amber-200/80 bg-white p-5 sm:p-7 shadow-sm space-y-4">
+      <h2 className="flex items-center gap-2 text-lg font-bold text-stone-900">
+        {icon}
+        <span>{title}</span>
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+function Chip({ tone = "stone", children }: { tone?: "stone" | "amber" | "rose" | "emerald" | "sky"; children: React.ReactNode }) {
+  const tones = {
+    stone: "bg-stone-100 text-stone-700 border-stone-200",
+    amber: "bg-amber-100 text-amber-900 border-amber-200",
+    rose: "bg-rose-50 text-rose-700 border-rose-200",
+    emerald: "bg-emerald-50 text-emerald-800 border-emerald-200",
+    sky: "bg-sky-50 text-sky-800 border-sky-200",
+  } as const;
+  return (
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${tones[tone]}`}>
+      {children}
+    </span>
+  );
+}
+
+function PlanetRows({ planets, ui, annual }: { planets: LalKitabPlanetRow[]; ui: Ui; annual?: boolean }) {
+  const [open, setOpen] = React.useState<string | null>(null);
+  return (
+    <div className="divide-y divide-amber-100">
+      {planets.map((p) => {
+        const isOpen = open === p.planet;
+        return (
+          <div key={p.planet} className="py-3">
+            <button
+              type="button"
+              onClick={() => setOpen(isOpen ? null : p.planet)}
+              className="flex w-full items-center justify-between gap-3 text-left cursor-pointer"
+              aria-expanded={isOpen}
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="min-w-20 font-bold text-stone-900">{p.name}</span>
+                <Chip tone="amber">
+                  {annual && p.natal_house ? `${ui.natalHouse} ${p.natal_house} → ` : ""}
+                  {annual ? ui.annualHouse : ui.house} {p.house}
+                </Chip>
+                {p.in_own_house ? <Chip tone="emerald">{ui.ownHouse}</Chip> : null}
+                {p.dignity_name ? (
+                  <Chip tone={p.dignity === "exalted" ? "emerald" : "rose"}>{p.dignity_name}</Chip>
+                ) : null}
+                <Chip tone={p.dormant ? "sky" : "stone"}>{p.dormant ? ui.sleeping : ui.awake}</Chip>
+                {p.flags?.map((f) => (
+                  <Chip key={f.id} tone={f.id === "luck" ? "emerald" : "rose"}>
+                    {f.id === "luck" ? ui.luck : f.id === "deceit" ? ui.deceit : ui.doubtful}
+                  </Chip>
+                ))}
+                {!annual && p.sign ? (
+                  <span className="text-xs text-stone-500">
+                    {p.sign} {typeof p.degree === "number" ? `${p.degree.toFixed(2)}°` : ""}
+                    {p.retrograde && p.planet !== "rahu" && p.planet !== "ketu" ? " ℞" : ""}
+                  </span>
+                ) : null}
+              </div>
+              {isOpen ? <ChevronUp className="size-4 shrink-0 text-amber-700" /> : <ChevronDown className="size-4 shrink-0 text-amber-700" />}
+            </button>
+            {isOpen ? (
+              <div className="mt-3 space-y-3 rounded-2xl bg-amber-50/50 p-4 text-sm text-stone-700">
+                <p className="font-semibold text-stone-900">{p.title}</p>
+                <p className="text-xs text-stone-500">
+                  {ui.pakka}: {p.pakka_ghar}
+                </p>
+                {p.dormant_reasons.length > 0 ? (
+                  <ul className="list-disc space-y-1 pl-5 text-xs">
+                    {p.dormant_reasons.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                {p.flags?.map((f) => (
+                  <p key={f.id} className="text-xs">{f.text}</p>
+                ))}
+                {p.remedies.length > 0 ? (
+                  <div>
+                    <p className="mb-1 text-xs font-bold uppercase tracking-wide text-amber-900">{ui.remedies}</p>
+                    <ul className="list-disc space-y-1 pl-5">
+                      {p.remedies.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {p.precautions.length > 0 ? (
+                  <div>
+                    <p className="mb-1 text-xs font-bold uppercase tracking-wide text-amber-900">{ui.precautions}</p>
+                    <ul className="list-disc space-y-1 pl-5">
+                      {p.precautions.map((r) => (
+                        <li key={r}>{r}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function LinkList({ title, items }: { title: string; items: LalKitabHouseLink[] }) {
+  if (items.length === 0) return null;
+  return (
+    <div>
+      <p className="mb-1.5 text-sm font-bold text-stone-800">{title}</p>
+      <ul className="space-y-1 text-sm text-stone-700">
+        {items.map((x) => (
+          <li key={`${x.from_house}-${x.to_house}`}>
+            <span className="tabular-nums font-semibold">{x.from_house} → {x.to_house}</span>: {x.from_names.join(", ")} → {x.to_names.join(", ")}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function AnalysisDetails({ data, ui }: { data: LalKitabAnalysis; ui: Ui }) {
+  const sleepingHouses = data.houses.filter((h) => h.sleeping);
+  return (
+    <>
+      <Card title={ui.houses} icon={<Moon className="size-5 text-amber-700" />}>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {data.houses.map((h) => (
+            <div key={h.house} className={`rounded-2xl border p-3 text-xs ${h.sleeping ? "border-sky-200 bg-sky-50/60" : "border-amber-100 bg-amber-50/30"}`}>
+              <p className="font-bold text-stone-900 tabular-nums">{ui.house} {h.house}</p>
+              <p className="mt-0.5 text-stone-700">{h.blank ? ui.blank : h.planet_names.join(", ")}</p>
+              {h.sleeping ? (
+                <p className="mt-1 text-sky-800">
+                  {ui.sleepingHouse} · {ui.wokenBy.replace("{p}", h.awakened_by_name)}
+                </p>
+              ) : null}
+            </div>
+          ))}
+        </div>
+        {sleepingHouses.length === 0 ? null : (
+          <p className="text-xs text-stone-500">p.116</p>
+        )}
+      </Card>
+
+      <Card title={ui.aspects} icon={<Eye className="size-5 text-amber-700" />}>
+        <ul className="space-y-2 text-sm text-stone-700">
+          {data.aspects.map((a) => (
+            <li key={`${a.from_house}-${a.to_house}`}>
+              <span className="font-semibold tabular-nums">
+                {a.from_house} → {a.to_house}
+              </span>{" "}
+              <span className="text-xs text-stone-500">
+                ({a.strength}% {ui.strength}{a.inverse ? `, ${ui.inverse}` : ""})
+              </span>
+              {a.pairs.length === 0 ? (
+                <span className="text-stone-500"> · {ui.blank}</span>
+              ) : (
+                <span>
+                  {" · "}
+                  {a.pairs.map((p) => `${p.from_name} → ${p.to_name} (${p.relation_name})`).join("; ")}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
+        <p className="text-xs text-stone-500">p.118-121</p>
+      </Card>
+
+      <Card title={ui.takkar} icon={<Swords className="size-5 text-amber-700" />}>
+        <div className="space-y-4">
+          <LinkList title={ui.confrontation} items={data.relations.confrontation} />
+          <LinkList title={ui.foundation} items={data.relations.foundation} />
+          <LinkList title={ui.deception} items={data.relations.deception} />
+          <LinkList title={ui.assistance} items={data.relations.mutual_assistance} />
+          {data.conjunctions.length > 0 ? (
+            <div>
+              <p className="mb-1.5 text-sm font-bold text-stone-800">{ui.conjunctions}</p>
+              <ul className="space-y-1 text-sm text-stone-700">
+                {data.conjunctions.map((c) => (
+                  <li key={`${c.house}-${c.planets.join("-")}`} className="flex flex-wrap items-center gap-2">
+                    <span>
+                      <span className="font-semibold tabular-nums">{ui.house} {c.house}</span>: {c.names.join(" + ")}
+                    </span>
+                    {c.blind_combination ? <Chip tone="rose">{ui.blindCombo}</Chip> : null}
+                    {c.eclipse ? <Chip tone="sky">{ui.eclipse}</Chip> : null}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </div>
+        <p className="text-xs text-stone-500">p.125-128, p.208</p>
+      </Card>
+    </>
+  );
+}
+
+export default function LalKitabPage() {
+  const { language } = useLanguage();
+  const lang = (["en", "bn", "hi"].includes(language) ? language : "en") as AstrologyLanguage;
+  const ui: Ui = UI[lang];
+  const { isSignedIn } = useAuth();
+  const { data: profile } = useProfile({ enabled: isSignedIn });
+  const { getFeature, checkAccess, walletBalance, refresh: refreshWallet } = useFeaturePricing();
+  const feature = getFeature(FEATURE_ID);
+
+  const [name, setName] = React.useState("");
+  const [day, setDay] = React.useState(15);
+  const [month, setMonth] = React.useState(8);
+  const [year, setYear] = React.useState(1995);
+  const [hour, setHour] = React.useState(10);
+  const [minute, setMinute] = React.useState(30);
+  const [period, setPeriod] = React.useState<"AM" | "PM">("AM");
+  const [place, setPlace] = React.useState<SelectedPlace | null>({
+    place: "Kolkata, West Bengal, India",
+    displayName: "Kolkata, West Bengal, India",
+    latitude: 22.5726,
+    longitude: 88.3639,
+    timezoneName: "Asia/Kolkata",
+    timezoneOffset: 5.5,
+    timezoneLabel: "IST (UTC+05:30)",
+    timezoneAbbreviation: "IST",
+    isDst: false,
+  });
+
+  const [loading, setLoading] = React.useState(false);
+  const [report, setReport] = React.useState<LalKitabResponse | null>(null);
+  const [lastPayload, setLastPayload] = React.useState<LalKitabRequest | null>(null);
+  const [coinModalOpen, setCoinModalOpen] = React.useState(false);
+  const [coinReason, setCoinReason] = React.useState<"unauthorized" | "insufficient_coins" | "disabled">("insufficient_coins");
+
+  // Fill the form once from the saved profile (state adjusted during render,
+  // not in an effect, so the first paint already shows the saved birth).
+  const [prefilled, setPrefilled] = React.useState(false);
+  if (profile && !prefilled) {
+    setPrefilled(true);
+    if (profile.full_name && !name) setName(profile.full_name);
+    const dob = profile.birth?.date_of_birth?.split("-");
+    if (dob?.length === 3) {
+      setYear(parseInt(dob[0], 10));
+      setMonth(parseInt(dob[1], 10));
+      setDay(parseInt(dob[2], 10));
+    }
+    const tob = profile.birth?.time_of_birth?.split(":");
+    if (tob && tob.length >= 2) {
+      let h = parseInt(tob[0], 10);
+      setPeriod(h >= 12 ? "PM" : "AM");
+      if (h > 12) h -= 12;
+      if (h === 0) h = 12;
+      setHour(h);
+      setMinute(parseInt(tob[1], 10));
+    }
+  }
+
+  // Re-render the same chart in the language the visitor switches to.
+  React.useEffect(() => {
+    if (report && lastPayload && report.language !== lang) {
+      void run({ ...lastPayload, language: lang }, { silent: true });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang]);
+
+  async function run(payload: LalKitabRequest, opts: { silent?: boolean } = {}) {
+    setLoading(true);
+    try {
+      const res = await astrologyApi.lalKitab(payload);
+      setReport(res);
+      setLastPayload(payload);
+      if (res.coins_spent > 0) refreshWallet();
+      if (!opts.silent) window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch (caught: unknown) {
+      const err = caught as { code?: string; status?: number; message?: string } | null;
+      if (err?.code === "insufficient_coins") {
+        setCoinReason("insufficient_coins");
+        setCoinModalOpen(true);
+      } else if (err?.code === "authentication_required" || err?.status === 401) {
+        setCoinReason("unauthorized");
+        setCoinModalOpen(true);
+      } else {
+        toast.error(err?.message || ui.failed);
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!place) {
+      toast.error(ui.placeNeeded);
+      return;
+    }
+    const access = checkAccess(FEATURE_ID);
+    if (!access.allowed) {
+      if (access.reason === "disabled") {
+        toast.error(ui.failed);
+        return;
+      }
+      setCoinReason(access.reason || "insufficient_coins");
+      setCoinModalOpen(true);
+      return;
+    }
+    void run({
+      name: name.trim() || "Native",
+      day, month, year, hour, minute,
+      period,
+      place: place.displayName || place.place,
+      latitude: place.latitude,
+      longitude: place.longitude,
+      timezone: place.timezoneOffset ?? 5.5,
+      timezone_name: place.timezoneName ?? null,
+      language: lang,
+    });
+  };
+
+  // A chart already paid for is not charged again, so changing the year goes straight to the API.
+  const goToYear = (target: number) => {
+    if (!lastPayload || !report) return;
+    const clamped = Math.min(Math.max(target, 1), report.max_table_year);
+    void run({ ...lastPayload, varshphal_year: clamped, language: lang }, { silent: true });
+  };
+
+  const v = report?.varshphal ?? null;
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-[#fff8f3] via-[#fff8f3] to-[#fbf8f1] text-[#2a1e17] flex flex-col font-sans">
+      <SiteHeader />
+
+      <main className="mx-auto w-full max-w-5xl flex-1 space-y-8 px-4 py-10 sm:px-6">
+        {!report ? (
+          <>
+            <div className="space-y-4 text-center">
+              <div className="mx-auto flex size-16 items-center justify-center rounded-full border-2 border-amber-600 bg-gradient-to-tr from-amber-500 via-amber-300 to-amber-500 shadow-lg">
+                <BookOpen className="size-8 text-amber-950" />
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-100 px-3.5 py-1 text-xs font-bold text-amber-900">
+                {ui.badge}
+              </div>
+              <h1 className="font-cinzel text-3xl font-black tracking-tight text-amber-950 sm:text-5xl">{ui.title}</h1>
+              <p className="mx-auto max-w-2xl text-sm leading-relaxed text-[#6b5840] sm:text-base">{ui.subtitle}</p>
+              <div className="flex justify-center">
+                <FeatureCoinBadge feature={feature} coins={feature?.coins ?? 20} language={lang} />
+              </div>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-5 rounded-3xl border border-amber-200/90 bg-white p-6 shadow-sm sm:p-8">
+              <h2 className="flex items-center gap-2 text-base font-bold text-amber-950">
+                <User className="size-4 text-amber-600" />
+                <span>{ui.birth}</span>
+              </h2>
+
+              <div>
+                <label htmlFor="lk-name" className="mb-1 block text-xs font-semibold text-stone-700">{ui.name}</label>
+                <input
+                  id="lk-name"
+                  type="text"
+                  value={name}
+                  maxLength={120}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:border-amber-500 focus:outline-hidden"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-stone-700">
+                  <Calendar className="size-3.5 text-amber-600" />
+                  <span>{ui.date}</span>
+                </label>
+                <div className="grid grid-cols-3 gap-3">
+                  <input type="number" min={1} max={31} required value={day} aria-label="day"
+                    onChange={(e) => setDay(parseInt(e.target.value, 10) || 1)}
+                    className="rounded-xl border border-stone-300 px-3 py-2 text-center text-sm focus:border-amber-500 focus:outline-hidden" />
+                  <select value={month} aria-label="month" onChange={(e) => setMonth(parseInt(e.target.value, 10))}
+                    className="rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-hidden">
+                    {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((m, i) => (
+                      <option key={m} value={i + 1}>{m}</option>
+                    ))}
+                  </select>
+                  <input type="number" min={1800} max={2100} required value={year} aria-label="year"
+                    onChange={(e) => setYear(parseInt(e.target.value, 10) || 2000)}
+                    className="rounded-xl border border-stone-300 px-3 py-2 text-center text-sm focus:border-amber-500 focus:outline-hidden" />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-stone-700">
+                  <Clock className="size-3.5 text-amber-600" />
+                  <span>{ui.time}</span>
+                </label>
+                <div className="grid grid-cols-3 gap-3">
+                  <input type="number" min={1} max={12} required value={hour} aria-label="hour"
+                    onChange={(e) => setHour(parseInt(e.target.value, 10) || 12)}
+                    className="rounded-xl border border-stone-300 px-3 py-2 text-center text-sm focus:border-amber-500 focus:outline-hidden" />
+                  <input type="number" min={0} max={59} required value={minute} aria-label="minute"
+                    onChange={(e) => setMinute(parseInt(e.target.value, 10) || 0)}
+                    className="rounded-xl border border-stone-300 px-3 py-2 text-center text-sm focus:border-amber-500 focus:outline-hidden" />
+                  <div className="grid grid-cols-2 gap-1">
+                    {(["AM", "PM"] as const).map((p) => (
+                      <button key={p} type="button" onClick={() => setPeriod(p)}
+                        className={`cursor-pointer rounded-xl py-2 text-xs font-bold ${period === p ? "bg-amber-600 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"}`}>
+                        {p}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <p className="mt-1 text-[11px] text-stone-500">{ui.timeNote}</p>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-stone-700">{ui.place}</label>
+                <BirthPlaceField value={place} onChange={setPlace} birthDate={{ year, month, day }} language={lang} />
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-600 via-amber-500 to-amber-700 py-4 text-base font-black text-white shadow-lg shadow-amber-600/30 transition-all hover:opacity-95 disabled:opacity-50"
+              >
+                <Scroll className="size-5" />
+                <span>{loading ? ui.working : ui.submit}</span>
+              </button>
+            </form>
+          </>
+        ) : (
+          <div className="space-y-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200/80 pb-4">
+              <button
+                type="button"
+                onClick={() => {
+                  setReport(null);
+                  setLastPayload(null);
+                }}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-amber-300 bg-white px-4 py-2 text-xs font-bold text-amber-900 hover:bg-amber-50"
+              >
+                <RotateCcw className="size-3.5" />
+                <span>{ui.again}</span>
+              </button>
+              {loading ? <span className="text-xs font-semibold text-amber-800">{ui.working}</span> : null}
+            </div>
+
+            <section className="space-y-3 rounded-3xl border-2 border-amber-300 bg-white p-6 shadow-sm sm:p-8">
+              <h1 className="text-2xl font-black text-stone-900 sm:text-3xl">{report.name}</h1>
+              <div className="flex flex-wrap gap-2 text-sm">
+                <Chip tone="amber">{ui.asc}: {report.ascendant_sign} {report.ascendant_degree.toFixed(2)}°</Chip>
+                <Chip tone="amber">{ui.birthdayPlanet}: {report.birthday_planet.name}</Chip>
+                <Chip tone="amber">
+                  {ui.cycleNow}: {report.natal.planets.find((p) => p.planet === report.cycle_35_now.planet)?.name}
+                  {" "}({ui.age} {report.cycle_35_now.from_age}-{report.cycle_35_now.to_age})
+                </Chip>
+                <Chip>{report.ayanamsa} {report.ayanamsa_value.toFixed(4)}°</Chip>
+              </div>
+              <div>
+                <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-amber-900">{ui.chartKinds}</p>
+                {report.natal.chart_kinds.length === 0 ? (
+                  <p className="text-sm text-stone-600">{ui.none}</p>
+                ) : (
+                  <ul className="space-y-2">
+                    {report.natal.chart_kinds.map((k) => (
+                      <li key={k.id} className="text-sm text-stone-700">
+                        <span className="font-semibold text-stone-900">{k.name}</span>
+                        {" · "}
+                        {k.reasons.join(" ")}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </section>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              <div className="rounded-3xl border border-amber-200/80 bg-white p-4 shadow-sm">
+                <KundliDiamondChart
+                  title={ui.natal}
+                  planets={toChartPlanets(report.natal.planets, lang, true)}
+                  ascSignNum={1}
+                />
+              </div>
+              <div className="rounded-3xl border border-amber-200/80 bg-white p-4 shadow-sm">
+                {v ? (
+                  <KundliDiamondChart
+                    title={`${ui.annual} · ${ui.yearOfLife} ${v.year}`}
+                    planets={toChartPlanets(v.planets, lang, false)}
+                    ascSignNum={1}
+                  />
+                ) : (
+                  <p className="p-6 text-sm text-stone-600">{report.varshphal_note || ui.noTable}</p>
+                )}
+                {v ? (
+                  <div className="mt-3 flex items-center justify-center gap-2">
+                    <button type="button" aria-label={ui.prev} disabled={loading || v.year <= 1} onClick={() => goToYear(v.year - 1)}
+                      className="cursor-pointer rounded-full border border-amber-300 p-2 hover:bg-amber-50 disabled:opacity-40">
+                      <ChevronLeft className="size-4" />
+                    </button>
+                    <span className="text-sm font-semibold tabular-nums text-stone-800">
+                      {ui.yearOfLife} {v.year} · {v.starts} {ui.to} {v.ends}
+                    </span>
+                    <button type="button" aria-label={ui.next} disabled={loading || v.year >= report.max_table_year} onClick={() => goToYear(v.year + 1)}
+                      className="cursor-pointer rounded-full border border-amber-300 p-2 hover:bg-amber-50 disabled:opacity-40">
+                      <ChevronRight className="size-4" />
+                    </button>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+
+            <Card title={`${ui.planets} · ${ui.natal}`} icon={<BookOpen className="size-5 text-amber-700" />}>
+              <PlanetRows planets={report.natal.planets} ui={ui} />
+            </Card>
+
+            <Card title={ui.debts} icon={<AlertTriangle className="size-5 text-amber-700" />}>
+              {(report.natal.debts ?? []).length === 0 ? (
+                <p className="text-sm text-stone-600">{ui.noDebts}</p>
+              ) : (
+                <ul className="space-y-4">
+                  {(report.natal.debts ?? []).map((d) => (
+                    <li key={d.id} className="rounded-2xl border border-rose-100 bg-rose-50/40 p-4 text-sm">
+                      <p className="font-bold text-stone-900">{d.name}</p>
+                      <p className="mt-1 text-stone-700">
+                        {ui.triggered}: {d.triggered_by.map((t) => `${t.name} (${ui.house} ${t.house})`).join(", ")}
+                      </p>
+                      <p className="mt-2 text-stone-800">
+                        <span className="font-semibold">{ui.remedies}: </span>
+                        {d.remedy}
+                      </p>
+                      <p className="mt-1 text-xs text-stone-500">{d.source}</p>
+                    </li>
+                  ))}
+                  <li className="text-xs text-stone-600">{report.debt_remedy_rules}</li>
+                </ul>
+              )}
+            </Card>
+
+            <AnalysisDetails data={report.natal} ui={ui} />
+
+            {v ? (
+              <>
+                <Card title={`${ui.annualPlanets} · ${ui.yearOfLife} ${v.year}`} icon={<Scroll className="size-5 text-amber-700" />}>
+                  <div className="flex flex-wrap gap-2 text-sm">
+                    {v.deceit_planets.length > 0 ? (
+                      <Chip tone="rose">{ui.deceit}: {v.planets.filter((p) => v.deceit_planets.includes(p.planet)).map((p) => p.name).join(", ")}</Chip>
+                    ) : null}
+                    {v.luck_planets.length > 0 ? (
+                      <Chip tone="emerald">{ui.luck}: {v.planets.filter((p) => v.luck_planets.includes(p.planet)).map((p) => p.name).join(", ")}</Chip>
+                    ) : null}
+                  </div>
+                  <PlanetRows planets={v.planets} ui={ui} annual />
+                  {v.natal_blank_filled.length > 0 ? (
+                    <div>
+                      <p className="mb-1.5 text-sm font-bold text-stone-800">{ui.filled}</p>
+                      <ul className="space-y-1 text-sm text-stone-700">
+                        {v.natal_blank_filled.map((f) => (
+                          <li key={f.house}>
+                            {ui.house} {f.house}: {f.names.join(", ")} · {ui.month.replace("{n}", String(f.month))}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="mt-1 text-xs text-stone-500">p.213-214</p>
+                    </div>
+                  ) : null}
+                </Card>
+                <AnalysisDetails data={v} ui={ui} />
+              </>
+            ) : null}
+
+            <Card title={ui.method} icon={<BookOpen className="size-5 text-amber-700" />}>
+              <p className="text-sm leading-relaxed text-stone-700">{report.conventions}</p>
+              <p className="text-xs text-stone-500">{report.source}</p>
+            </Card>
+          </div>
+        )}
+      </main>
+
+      <FeatureCoinModal
+        open={coinModalOpen}
+        onClose={() => setCoinModalOpen(false)}
+        featureName={feature?.name || ui.title}
+        requiredCoins={feature?.coins ?? 20}
+        walletBalance={walletBalance}
+        reason={coinReason}
+        language={lang}
+      />
+
+      <SiteFooter />
+    </div>
+  );
+}

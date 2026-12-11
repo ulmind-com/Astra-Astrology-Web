@@ -2110,3 +2110,177 @@ export interface LiveGocharResult {
 
 
 
+
+// ------------------------------------------------------------------ Lal Kitab
+// Mirrors POST /astrology/lal-kitab (app/services/astrology/lal_kitab_engine.py).
+
+export type LalKitabPlanetId =
+  | "sun" | "moon" | "mars" | "mercury" | "jupiter" | "venus" | "saturn" | "rahu" | "ketu";
+
+export interface LalKitabRequest {
+  name?: string;
+  day: number;
+  month: number;
+  year: number;
+  hour: number;
+  minute: number;
+  second?: number;
+  period: "AM" | "PM" | "24H";
+  place?: string;
+  latitude: number;
+  longitude: number;
+  timezone: number;
+  timezone_name?: string | null;
+  ayanamsa?: "lahiri" | "krishnamurti" | "bv_raman" | "yukteshwar" | "suryasiddhanta" | "true_pushya";
+  language: AstrologyLanguage;
+  varshphal_year?: number | null;
+}
+
+export interface LalKitabFlag {
+  id: "deceit" | "doubtful" | "luck";
+  text: string;
+}
+
+export interface LalKitabPlanetRow {
+  planet: LalKitabPlanetId;
+  name: string;
+  house: number;
+  pakka_ghar: number;
+  in_own_house: boolean;
+  dignity: "exalted" | "debilitated" | null;
+  dignity_name: string | null;
+  house_lord: LalKitabPlanetId;
+  house_lord_name: string;
+  dormant: boolean;
+  dormant_reasons: string[];
+  nature: string;
+  title: string;
+  precautions: string[];
+  remedies: string[];
+  sign?: string;
+  degree?: number;
+  retrograde?: boolean;
+  natal_house?: number;
+  flags?: LalKitabFlag[];
+}
+
+export interface LalKitabHouseRow {
+  house: number;
+  planets: LalKitabPlanetId[];
+  planet_names: string[];
+  blank: boolean;
+  sleeping: boolean;
+  awakened_by: LalKitabPlanetId;
+  awakened_by_name: string;
+  fixed_planets: LalKitabPlanetId[];
+}
+
+export interface LalKitabAspect {
+  from_house: number;
+  to_house: number;
+  strength: number;
+  inverse: boolean;
+  target_blank: boolean;
+  pairs: {
+    from: LalKitabPlanetId;
+    to: LalKitabPlanetId;
+    from_name: string;
+    to_name: string;
+    relation: "friend" | "enemy" | "even";
+    relation_name: string;
+  }[];
+}
+
+export interface LalKitabHouseLink {
+  from_house: number;
+  to_house: number;
+  from_planets: LalKitabPlanetId[];
+  to_planets: LalKitabPlanetId[];
+  from_names: string[];
+  to_names: string[];
+}
+
+export interface LalKitabConjunction {
+  house: number;
+  planets: [LalKitabPlanetId, LalKitabPlanetId];
+  names: [string, string];
+  relation_ab: "friend" | "enemy" | "even";
+  relation_ba: "friend" | "enemy" | "even";
+  blind_combination: boolean;
+  eclipse: "full" | "partial" | null;
+}
+
+export interface LalKitabChartKind {
+  id: "blind" | "half_blind" | "adult" | "adolescent" | "religious";
+  name: string;
+  reasons: string[];
+}
+
+export interface LalKitabDebt {
+  id: string;
+  name: string;
+  root_planet: LalKitabPlanetId;
+  root_planet_name: string;
+  houses: number[];
+  triggered_by: { planet: LalKitabPlanetId; name: string; house: number }[];
+  remedy: string;
+  source: string;
+}
+
+export interface LalKitabCycle {
+  planet: LalKitabPlanetId;
+  round: number;
+  from_age: number;
+  to_age: number;
+  sequence: { planet: LalKitabPlanetId; years: number }[];
+}
+
+export interface LalKitabAnalysis {
+  houses: LalKitabHouseRow[];
+  planets: LalKitabPlanetRow[];
+  aspects: LalKitabAspect[];
+  relations: {
+    mutual_assistance: LalKitabHouseLink[];
+    confrontation: LalKitabHouseLink[];
+    foundation: LalKitabHouseLink[];
+    deception: LalKitabHouseLink[];
+  };
+  conjunctions: LalKitabConjunction[];
+  chart_kinds: LalKitabChartKind[];
+  debts?: LalKitabDebt[];
+}
+
+export interface LalKitabVarshphal extends LalKitabAnalysis {
+  year: number;
+  starts: string;
+  ends: string;
+  matrix_row: number[];
+  deceit_planets: LalKitabPlanetId[];
+  doubtful_planets: LalKitabPlanetId[];
+  luck_planets: LalKitabPlanetId[];
+  luck_dormant: boolean;
+  natal_blank_filled: { house: number; planets: LalKitabPlanetId[]; names: string[]; month: number }[];
+  cycle_35: LalKitabCycle;
+}
+
+export interface LalKitabResponse {
+  name: string;
+  language: AstrologyLanguage;
+  ascendant_sign: string;
+  ascendant_degree: number;
+  ayanamsa: string;
+  ayanamsa_value: number;
+  natal_houses: Record<LalKitabPlanetId, number>;
+  natal: LalKitabAnalysis;
+  birthday_planet: { planet: LalKitabPlanetId; name: string; sunrise_based: boolean; source: string };
+  cycle_35_now: LalKitabCycle;
+  varshphal: LalKitabVarshphal | null;
+  varshphal_note: string | null;
+  current_year_of_life: number;
+  max_table_year: number;
+  debt_remedy_rules: string;
+  conventions: string;
+  source: string;
+  coins_spent: number;
+  wallet_balance: number | null;
+}
