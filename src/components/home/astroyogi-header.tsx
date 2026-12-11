@@ -270,6 +270,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             badge: "৩৬ গুণ",
           },
           {
+            label: "লাল কিতাব কুন্ডলী",
+            href: "/lal-kitab",
+            desc: "লাল কিতাব টেওয়া, কর্মঋণ ও পরীক্ষিত সহজ উপায়",
+            icon: BookOpen,
+            badge: "জনপ্রিয়",
+          },
+          {
             label: "বিংশোত্তরী মহাদশা",
             href: "/dasha-calculator",
             desc: "মহাদশা, অন্তর্দশা ও প্রত্যন্তর দশা টাইমলাইন",
@@ -489,6 +496,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             badge: "36 गुण",
           },
           {
+            label: "लाल किताब कुंडली",
+            href: "/lal-kitab",
+            desc: "लाल किताब टेवा, पितृ ऋण एवं प्रमाणित सरल उपाय",
+            icon: BookOpen,
+            badge: "लोकप्रिय",
+          },
+          {
             label: "विंशोत्तरी महादशा",
             href: "/dasha-calculator",
             desc: "महादशा, अंतर्दशा व वर्तमान ग्रह काल समयरेखा",
@@ -706,6 +720,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           desc: "Ashtakoot Milan & comprehensive marriage compatibility",
           icon: HeartHandshake,
           badge: "36 Gunas",
+        },
+        {
+          label: "Lal Kitab Kundli",
+          href: "/lal-kitab",
+          desc: "Lal Kitab Tewa, Karmic Debts (Rin) & practical Upay",
+          icon: BookOpen,
+          badge: "Popular",
         },
         {
           label: "Vimshottari Mahadasha",

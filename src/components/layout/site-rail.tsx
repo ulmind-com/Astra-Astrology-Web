@@ -18,6 +18,7 @@
  */
 
 import {
+  BookOpen,
   Bot,
   CalendarDays,
   Coins,
@@ -60,6 +61,7 @@ export const RAIL_LINKS = [
   { href: "/daily-horoscope", label: "Daily Horoscope", icon: Sparkles },
   { href: "/kundli", label: "Kundli", icon: ScrollText },
   { href: "/kundli-matching", label: "Kundli Matching", icon: HeartHandshake },
+  { href: "/lal-kitab", label: "Lal Kitab", icon: BookOpen },
   { href: "/kp-calculator", label: "KP Astrology", icon: Orbit },
   { href: "/dasha-calculator", label: "Dasha Calculator", icon: Hourglass },
   { href: "/rashi-calculator", label: "Rashi Calculator", icon: Moon },
