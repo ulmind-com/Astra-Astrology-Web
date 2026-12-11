@@ -1171,6 +1171,16 @@ export const astrologyApi = {
   lalKitab: (payload: LalKitabRequest) =>
     api.post<LalKitabResponse>(endpoints.astrology.lalKitab, payload),
 
+  /** Starts (or reuses) a background Lal Kitab PDF; included if birth chart already paid. */
+  createLalKitabPdfJob: (payload: LalKitabRequest) =>
+    api.post<KundliPdfJobStatus>(endpoints.astrology.lalKitabPdfJobs, payload, { timeoutMs: 30000 }),
+
+  getLalKitabPdfJob: (jobId: string) =>
+    api.get<KundliPdfJobStatus>(endpoints.astrology.lalKitabPdfJob(jobId), { timeoutMs: 20000 }),
+
+  downloadLalKitabPdfJob: (jobId: string) =>
+    api.getBlob(endpoints.astrology.lalKitabPdfJobDownload(jobId), { timeoutMs: 120000 }),
+
   /** Cryptographically verify an Annual Lal Kitab Varshphal Certificate. */
   verifyAnnualReport: (id: string) =>
     api.get<AnnualReportVerificationData>(

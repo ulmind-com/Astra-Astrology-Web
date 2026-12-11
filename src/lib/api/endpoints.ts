@@ -206,6 +206,11 @@ export const endpoints = {
     dailyUnlock: "/astrology/horoscope/daily/unlock",
     annualHoroscope: "/astrology/horoscope/annual-lal-kitab",
     lalKitab: "/astrology/lal-kitab",
+    lalKitabPdfJobs: "/astrology/lal-kitab/pdf/jobs",
+    lalKitabPdfJob: (jobId: string) =>
+      `/astrology/lal-kitab/pdf/jobs/${encodeURIComponent(jobId)}`,
+    lalKitabPdfJobDownload: (jobId: string) =>
+      `/astrology/lal-kitab/pdf/jobs/${encodeURIComponent(jobId)}/download`,
     verifyAnnualReport: (id: string) => `/astrology/annual-report/verify/${encodeURIComponent(id)}`,
     muhurat: "/astrology/muhurat",
     featuresPricing: "/astrology/features/pricing",

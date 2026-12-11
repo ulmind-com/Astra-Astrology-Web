@@ -2134,6 +2134,44 @@ export interface LalKitabRequest {
   ayanamsa?: "lahiri" | "krishnamurti" | "bv_raman" | "yukteshwar" | "suryasiddhanta" | "true_pushya";
   language: AstrologyLanguage;
   varshphal_year?: number | null;
+  sections?: "full" | "varshphal";
+}
+
+export interface LalKitabPlanetAttributes {
+  colour: string;
+  kind: string;
+  time_of_effect: string;
+  acts_on: string | null;
+  source: string;
+}
+
+export interface LalKitabPlanetAttributeRow extends LalKitabPlanetAttributes {
+  planet: LalKitabPlanetId;
+  name: string;
+}
+
+export interface LalKitabArtificialPlanet {
+  house: number;
+  acts_as: LalKitabPlanetId;
+  acts_as_name: string;
+  variant: string | null;
+  variant_name: string | null;
+  pair: LalKitabPlanetId[];
+  names: string[];
+  note: string | null;
+  remedy_note: string;
+  source: string;
+}
+
+export interface LalKitabTopRemedy {
+  rank: number;
+  planet: LalKitabPlanetId;
+  name: string;
+  house: number;
+  score: number;
+  reasons: string[];
+  remedy: string;
+  duration_note: string;
 }
 
 export interface LalKitabFlag {
@@ -2162,6 +2200,7 @@ export interface LalKitabPlanetRow {
   retrograde?: boolean;
   natal_house?: number;
   flags?: LalKitabFlag[];
+  attributes?: LalKitabPlanetAttributes;
 }
 
 export interface LalKitabHouseRow {
@@ -2247,7 +2286,32 @@ export interface LalKitabAnalysis {
   };
   conjunctions: LalKitabConjunction[];
   chart_kinds: LalKitabChartKind[];
+  artificial_planets?: LalKitabArtificialPlanet[];
   debts?: LalKitabDebt[];
+  top_remedies?: LalKitabTopRemedy[];
+}
+
+export interface LalKitabMonthGridItem {
+  month: number;
+  starts: string;
+  ends: string;
+  sun_house: number;
+  houses: Record<LalKitabPlanetId, number>;
+}
+
+export interface LalKitabCurrentMonth {
+  month: number;
+  starts: string;
+  ends: string;
+  houses: Record<LalKitabPlanetId, number>;
+  analysis: LalKitabAnalysis;
+}
+
+export interface LalKitabTodayChart {
+  date: string;
+  day_of_month: number;
+  houses: Record<LalKitabPlanetId, number>;
+  analysis: LalKitabAnalysis;
 }
 
 export interface LalKitabVarshphal extends LalKitabAnalysis {
@@ -2261,6 +2325,26 @@ export interface LalKitabVarshphal extends LalKitabAnalysis {
   luck_dormant: boolean;
   natal_blank_filled: { house: number; planets: LalKitabPlanetId[]; names: string[]; month: number }[];
   cycle_35: LalKitabCycle;
+  months?: LalKitabMonthGridItem[];
+  current_month?: LalKitabCurrentMonth | null;
+  today?: LalKitabTodayChart | null;
+}
+
+export interface LalKitabAlternate extends LalKitabAnalysis {
+  side: "previous" | "next";
+  minutes: number;
+  ascendant_sign: string;
+  natal_houses: Record<LalKitabPlanetId, number>;
+}
+
+export interface LalKitabStability {
+  minutes_to_previous_sign: number | null;
+  minutes_to_next_sign: number | null;
+  previous_sign: string | null;
+  next_sign: string | null;
+  threshold_minutes: number;
+  warning: boolean;
+  alternate: LalKitabAlternate | null;
 }
 
 export interface LalKitabResponse {
@@ -2268,6 +2352,7 @@ export interface LalKitabResponse {
   language: AstrologyLanguage;
   ascendant_sign: string;
   ascendant_degree: number;
+  lagna_stability?: LalKitabStability;
   ayanamsa: string;
   ayanamsa_value: number;
   natal_houses: Record<LalKitabPlanetId, number>;
@@ -2279,6 +2364,8 @@ export interface LalKitabResponse {
   current_year_of_life: number;
   max_table_year: number;
   debt_remedy_rules: string;
+  planet_attributes?: LalKitabPlanetAttributeRow[];
+  planet_attributes_note?: string;
   conventions: string;
   source: string;
   coins_spent: number;
