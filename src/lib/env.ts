@@ -21,7 +21,7 @@ function read(name: string, value: string | undefined, fallback: string): string
  * here, the browser would call the visitor's own localhost and every request
  * would fail. Set NEXT_PUBLIC_API_URL to override it (local backend, staging).
  */
-export const DEPLOYED_API_URL = "https://astra-astrology-backend.onrender.com";
+export const DEPLOYED_API_URL = "https://api.divinlink.com";
 
 function getResolvedApiUrl(): string {
   const rawConfigured = process.env.NEXT_PUBLIC_API_URL || DEPLOYED_API_URL;

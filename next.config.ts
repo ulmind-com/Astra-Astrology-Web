@@ -40,6 +40,7 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "lh6.googleusercontent.com", pathname: "/**" },
       { protocol: "https", hostname: "*.gravatar.com", pathname: "/**" },
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
+      { protocol: "https", hostname: "api.divinlink.com", pathname: "/**" },
       { protocol: "https", hostname: "astra-astrology-backend.onrender.com", pathname: "/**" },
     ],
   },
@@ -47,7 +48,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/api/v1/:path*",
-        destination: "https://astra-astrology-backend.onrender.com/api/v1/:path*",
+        destination: "https://api.divinlink.com/api/v1/:path*",
       },
     ];
   },
