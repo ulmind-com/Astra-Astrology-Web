@@ -67,31 +67,31 @@ export function AnnualHoroscopeHeroBanner({
 
   const bannerTranslations = {
     bn: {
-      tag: "বিশুদ্ধ লাল কিতাব সংহিতা • বার্ষিক বর্ষফল ও মহাপ্রতিকার",
-      title: "১ বছরের বার্ষিক রাশিফল ও লাল কিতাব মহাপ্রতিকার সনদ",
+      tag: "সোলার রিটার্ন বর্ষপ্রবেশ • ১ বছরের বার্ষিক পূর্বাভাস ও প্রতিকার",
+      title: "১ বছরের বার্ষিক রাশিফল ও সোলার রিটার্ন সনদ",
       subtitle:
-        "আপনার জন্মছক ও সোলার রিটার্ন গোচরের ওপর ভিত্তি করে ৬টি প্রধান জীবন স্তম্ভের নিখুঁত ভবিষ্যৎবাণী, ক্লায়েন্টের বিশুদ্ধ লাল কিতাব মহাপ্রতিকার ও ৮টি অলৌকিক গোমতী চক্র টোটকা সহ রাজকীয় বৈদিক সনদ।",
+        "আপনার জন্মছক ও সোলার রিটার্ন গোচরের ওপর ভিত্তি করে বার্ষিক কুণ্ডলী ছক, ৬টি জীবন স্তম্ভ, ৪ ত্রৈমাসিক বিশ্লেষণ ও প্রতিকার সহ পূর্ণাঙ্গ সনদ।",
       cta: "১ বছরের পূর্ণাঙ্গ রিপোর্ট তৈরি করুন",
       freeTag: "সম্পূর্ণ বিনামূল্যে",
       coinsTag: `${cost} কয়েন ব্যয় হবে`,
       balance: `আপনার ব্যালেন্স: ${walletBalance} কয়েন`,
     },
     hi: {
-      tag: "प्रामाणिक लाल किताब संहिता • वार्षिक वर्षफल व महा-उपाय",
-      title: "1-वर्षीय वार्षिक राशिफल व लाल किताब महा-उपाय प्रमाणपत्र",
+      tag: "सोलर रिटर्न वर्षप्रवेश • 1-वर्षीय वार्षिक भविष्यफल व उपाय",
+      title: "1-वर्षीय वार्षिक राशिफल व सोलर रिटर्न प्रमाणपत्र",
       subtitle:
-        "आपकी जन्म कुंडली एवं सोलर रिटर्न गोचर के आधार पर 6 मुख्य जीवन स्तंभों का सटीक विश्लेषण, प्रामाणिक लाल किताब उपाय एवं 8 गोमती चक्र चमत्कारी टोटकों से सुसज्जित राजसी वैदिक दस्तावेज।",
+        "आपकी जन्म कुंडली एवं सोलर रिटर्न गोचर के आधार पर वार्षिक ग्रह चक्र, 6 मुख्य जीवन स्तंभ, 4 त्रैमासिक विश्लेषण और शास्त्रोक्त उपाय।",
       cta: "1-वर्षीय संपूर्ण रिपोर्ट तैयार करें",
       freeTag: "पूर्णतः निःशुल्क",
       coinsTag: `${cost} कॉइन खर्च होंगे`,
       balance: `आपका बैलेंस: ${walletBalance} कॉइन`,
     },
     en: {
-      tag: "Authentic Lal Kitab Canon • 1-Year Varshphal & Remedies Dossier",
-      title: "1-Year Annual Horoscope & Lal Kitab Prediction Certificate",
+      tag: "Solar Return (Varshpravesh) • 1-Year Forecast & Remedies Dossier",
+      title: "1-Year Annual Horoscope & Solar Return Prediction Certificate",
       subtitle:
-        "Comprehensive 1-year solar return forecast across 6 life pillars with authentic Lal Kitab remedies, 8 sacred Gomti Chakra protocols, and royal printable certificate.",
-      cta: "Generate 1-Year Lal Kitab Dossier",
+        "Comprehensive 1-year Solar Return planetary chart, 6 life pillars, 4 quarterly roadmaps, and traditional remedies in a printable certificate.",
+      cta: "Generate 1-Year Solar Return Dossier",
       freeTag: "100% Free",
       coinsTag: `Costs ${cost} Coins`,
       balance: `Your Balance: ${walletBalance} Coins`,

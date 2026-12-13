@@ -23,12 +23,14 @@ import {
   User,
   ArrowRight,
   BookOpen,
+  Scale,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { DivinLinkQrCard } from "@/components/ui/divinlink-qr-card";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
+import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import { astrologyApi } from "@/lib/api";
 import { useAuth } from "@/providers/auth-provider";
 import { useProfile } from "@/hooks/use-profile";
@@ -37,7 +39,41 @@ import type {
   AnnualHoroscopeRequest,
   AnnualHoroscopeResponse,
   AstrologyLanguage,
+  KundliChartPlanet,
+  VarshphalPlanet,
 } from "@/types";
+
+const PLANET_CODE_MAP: Record<string, string> = {
+  sun: "Su",
+  moon: "Mo",
+  mars: "Ma",
+  mercury: "Me",
+  jupiter: "Ju",
+  venus: "Ve",
+  saturn: "Sa",
+  rahu: "Ra",
+  ketu: "Ke",
+};
+
+function toSolarReturnChartData(planets: VarshphalPlanet[] = []): {
+  ascSignNum: number;
+  chartPlanets: KundliChartPlanet[];
+} {
+  const first = planets[0];
+  const ascSignNum = first ? ((first.sign_num - first.house + 12) % 12) + 1 : 1;
+  const chartPlanets: KundliChartPlanet[] = planets.map((p) => ({
+    name: p.name,
+    symbol: p.symbol,
+    code: PLANET_CODE_MAP[p.planet_id] || p.name.slice(0, 2),
+    degree: p.degree,
+    sign_num: p.sign_num,
+    house_num: p.house,
+    d9_sign_num: p.sign_num,
+    d9_house_num: p.house,
+    is_retrograde: p.planet_id === "rahu" || p.planet_id === "ketu",
+  }));
+  return { ascSignNum, chartPlanets };
+}
 
 const TARGET_YEARS = [2026, 2027, 2028];
 
@@ -96,6 +132,11 @@ export default function AnnualHoroscopePage() {
   const [loadingStep, setLoadingStep] = React.useState<string>("");
   const [report, setReport] = React.useState<AnnualHoroscopeResponse | null>(null);
   const [expandedPillar, setExpandedPillar] = React.useState<string | null>("career");
+
+  const solarReturnChart = React.useMemo(
+    () => toSolarReturnChartData(report?.varshphal_planets),
+    [report?.varshphal_planets]
+  );
 
   // Pre-fill from user profile
   React.useEffect(() => {
@@ -224,11 +265,14 @@ export default function AnnualHoroscopePage() {
   };
 
   const handleCopyLink = () => {
-    if (typeof window !== "undefined" && report?.digital_seal?.verification_url) {
-      navigator.clipboard.writeText(report.digital_seal.verification_url);
+    if (typeof window !== "undefined" && report?.report_id) {
+      const url = `${window.location.origin}/verify/annual-report/${report.report_id}`;
+      navigator.clipboard.writeText(url);
       toast.success(
         lang === "bn"
           ? "ভেরিফিকেশন লিংক কপি হয়েছে!"
+          : lang === "hi"
+          ? "सत्यापन लिंक कॉपी हो गया!"
           : "Verification link copied to clipboard!"
       );
     }
@@ -251,26 +295,45 @@ export default function AnnualHoroscopePage() {
                 <Sparkles className="size-3.5 text-amber-600" />
                 <span>
                   {lang === "bn"
-                    ? "সুইস এফিমেরিস ও লাল কিতাব ক্যানন"
+                    ? "সুইস এফিমেরিস • সোলার রিটার্ন (বর্ষপ্রবেশ)"
                     : lang === "hi"
-                    ? "स्विस एफेमेरिस एवं लाल किताब"
-                    : "Swiss Ephemeris & Lal Kitab Canon"}
+                    ? "स्विस एफेमेरिस • सोलर रिटर्न (वर्षप्रवेश)"
+                    : "Swiss Ephemeris • Solar Return (Varshpravesh)"}
                 </span>
               </div>
 
               <h1 className="font-cinzel text-3xl sm:text-5xl font-black text-amber-950 tracking-tight">
                 {lang === "bn"
-                  ? "১ বছরের বার্ষিক বর্ষফল ও মহাপ্রতিকার"
+                  ? "বার্ষিক সোলার রিটার্ন রাশিফল"
                   : lang === "hi"
-                  ? "1-वर्षीय वार्षिक वर्षफल व महा-उपाय"
-                  : "Annual Lal Kitab Varshphal"}
+                  ? "वार्षिक सोलर रिटर्न राशिफल"
+                  : "Annual Solar Return Forecast"}
               </h1>
 
               <p className="max-w-2xl mx-auto text-sm sm:text-base leading-relaxed text-[#6b5840]">
                 {lang === "bn"
-                  ? "আপনার জন্মছক ও সোলার রিটার্ন গোচরের ওপর ভিত্তি করে ৬টি প্রধান জীবন স্তম্ভের নিখুঁত ভবিষ্যৎবাণী ও খাঁটি লাল কিতাব মহাটোটকা।"
-                  : "Comprehensive 1-year solar return forecast across 6 life pillars with authentic Lal Kitab remedies & Gomti Chakra protocols."}
+                  ? "আপনার সূর্য প্রত্যাবর্তন (Varshpravesh) কুণ্ডলী ছক, ৯টি গ্রহের অবস্থান, ৪ ত্রৈমাসিক সময়রেখা, ৬টি জীবন স্তম্ভ এবং প্রতিকারের পূর্ণাঙ্গ বার্ষিক রিপোর্ট।"
+                  : lang === "hi"
+                  ? "आपकी सूर्य प्रत्यावर्तन (वर्षप्रवेश) कुंडली, 9 ग्रहों की स्थिति, 4 त्रैमासिक समय-सारणी, 6 जीवन स्तंभ और शास्त्रोक्त उपायों की संपूर्ण वार्षिक रिपोर्ट।"
+                  : "Complete 1-year Solar Return (Varshpravesh) chart, 9 planetary house placements, quarterly roadmap, 6 life pillars & remedies."}
               </p>
+
+              <div className="pt-1">
+                <Link
+                  href="/lal-kitab"
+                  className="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-white px-4 py-1.5 text-xs font-bold text-amber-900 shadow-2xs hover:bg-amber-50 transition-colors"
+                >
+                  <BookOpen className="size-3.5 text-amber-600" />
+                  <span>
+                    {lang === "bn"
+                      ? "আসল ১৯৫২ লাল কিতাব টেবা, ঋণ ও মাসিক বর্ষফল ছকের জন্য লাল কিতাব কুণ্ডলী খুলুন"
+                      : lang === "hi"
+                      ? "1952 लाल किताब टेवा, ऋण व मासिक वर्षफल कुंडली के लिए लाल किताब पेज खोलें"
+                      : "Want 1952 Lal Kitab Varshphal, 12 Monthly Charts & Debts? Open Lal Kitab Kundli"}
+                  </span>
+                  <ArrowRight className="size-3.5" />
+                </Link>
+              </div>
             </div>
 
             {/* Target Year Picker */}
@@ -570,6 +633,82 @@ export default function AnnualHoroscopePage() {
               </div>
             </div>
 
+            {/* Varshpravesh (Solar Return) Chart & 9-Planet Placements */}
+            {report.varshphal_planets && report.varshphal_planets.length > 0 && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <div className="lg:col-span-5 rounded-3xl border border-amber-200/90 bg-white p-5 shadow-sm">
+                  <KundliDiamondChart
+                    title={
+                      lang === "bn"
+                        ? `${report.target_year} সোলার রিটার্ন কুণ্ডলী`
+                        : lang === "hi"
+                        ? `${report.target_year} सोलर रिटर्न कुंडली`
+                        : `${report.target_year} Solar Return Chart`
+                    }
+                    planets={solarReturnChart.chartPlanets}
+                    ascSignNum={solarReturnChart.ascSignNum}
+                    chartStyle="north"
+                  />
+                </div>
+
+                <div className="lg:col-span-7 rounded-3xl border border-amber-200/90 bg-white p-5 sm:p-6 shadow-sm space-y-3">
+                  <h3 className="text-base sm:text-lg font-bold text-amber-950 flex items-center gap-2">
+                    <Scale className="size-5 text-amber-600" />
+                    <span>
+                      {lang === "bn"
+                        ? `${report.target_year} বর্ষপ্রবেশ গ্রহ অবস্থান ও ভাব বিচার`
+                        : lang === "hi"
+                        ? `${report.target_year} वर्षप्रवेश ग्रह स्थिति व भाव फल`
+                        : `${report.target_year} Solar Return Planetary Placements`}
+                    </span>
+                  </h3>
+                  <div className="overflow-x-auto rounded-2xl border border-amber-100">
+                    <table className="w-full text-xs text-left">
+                      <thead className="bg-amber-50 text-amber-950 font-bold text-[11px] uppercase">
+                        <tr>
+                          <th className="p-2.5">{lang === "bn" ? "গ্রহ" : lang === "hi" ? "ग्रह" : "Planet"}</th>
+                          <th className="p-2.5">{lang === "bn" ? "বর্ষ ভাব" : lang === "hi" ? "भाव" : "House"}</th>
+                          <th className="p-2.5">{lang === "bn" ? "রাশি" : lang === "hi" ? "राशि" : "Sign"}</th>
+                          <th className="p-2.5">{lang === "bn" ? "ডিগ্রি" : lang === "hi" ? "अंश" : "Degree"}</th>
+                          <th className="p-2.5">{lang === "bn" ? "ফল" : lang === "hi" ? "प्रकृति" : "Effect"}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-amber-100/70">
+                        {report.varshphal_planets.map((p) => (
+                          <tr key={p.planet_id} className="hover:bg-amber-50/40">
+                            <td className="p-2.5 font-bold text-stone-900 whitespace-nowrap">
+                              <span className="text-amber-700 mr-1.5">{p.symbol}</span>
+                              {p.name}
+                            </td>
+                            <td className="p-2.5 font-semibold text-amber-900">H{p.house}</td>
+                            <td className="p-2.5 text-stone-800">{p.sign}</td>
+                            <td className="p-2.5 tabular-nums text-stone-600">{p.degree}°</td>
+                            <td className="p-2.5">
+                              <span
+                                className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                  p.nature === "shubh"
+                                    ? "bg-emerald-100 text-emerald-800"
+                                    : p.nature === "ashubh"
+                                    ? "bg-rose-100 text-rose-800"
+                                    : "bg-blue-100 text-blue-800"
+                                }`}
+                              >
+                                {p.nature === "shubh"
+                                  ? lang === "bn" ? "শুভ" : lang === "hi" ? "शुभ" : "Benefic"
+                                  : p.nature === "ashubh"
+                                  ? lang === "bn" ? "সতর্ক" : lang === "hi" ? "उपाय" : "Caution"
+                                  : lang === "bn" ? "মিশ্র" : lang === "hi" ? "मिश्रित" : "Mixed"}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* 6 Life Pillars Breakdown Accordion */}
             <div className="space-y-4">
               <h3 className="text-lg font-bold text-amber-950 flex items-center gap-2">
@@ -638,6 +777,147 @@ export default function AnnualHoroscopePage() {
                 })}
               </div>
             </div>
+
+            {/* 4 Quarters Seasonal Roadmap */}
+            {report.quarters && report.quarters.length > 0 && (
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-amber-950 flex items-center gap-2">
+                  <Calendar className="size-5 text-amber-600" />
+                  <span>
+                    {lang === "bn"
+                      ? "৪ ত্রৈমাসিক বর্ষফল সময়রেখা (Q1–Q4)"
+                      : lang === "hi"
+                      ? "4 त्रैमासिक वार्षिक समय-सारणी (Q1–Q4)"
+                      : "4 Quarters Seasonal Roadmap (Q1–Q4)"}
+                  </span>
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                  {report.quarters.map((q) => (
+                    <div
+                      key={q.quarter}
+                      className="rounded-2xl border border-amber-200 bg-white p-4 space-y-2 shadow-2xs"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="rounded-md bg-amber-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                          {q.quarter}
+                        </span>
+                        <span className="text-[11px] text-stone-500">{q.dates}</span>
+                      </div>
+                      <h4 className="text-xs font-bold text-stone-900">{q.title}</h4>
+                      <p className="text-xs text-stone-700 leading-relaxed">{q.guidance}</p>
+                      <div className="pt-2 border-t border-amber-100 text-[11px] space-y-0.5">
+                        <p className="font-semibold text-emerald-800">
+                          {lang === "bn" ? "শুভ:" : lang === "hi" ? "शुभ:" : "Favorable:"} {q.favorable_dates}
+                        </p>
+                        <p className="font-semibold text-rose-800">
+                          {lang === "bn" ? "সতর্ক:" : lang === "hi" ? "सावधान:" : "Caution:"} {q.caution_dates}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Shubh Phal & Ashubh Phal */}
+            {((report.shubh_phal && report.shubh_phal.length > 0) ||
+              (report.ashubh_phal && report.ashubh_phal.length > 0)) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {report.shubh_phal && report.shubh_phal.length > 0 && (
+                  <div className="rounded-3xl border border-emerald-200 bg-emerald-50/70 p-5 space-y-3">
+                    <h3 className="text-base font-bold text-emerald-950 flex items-center gap-2">
+                      <CheckCircle2 className="size-5 text-emerald-600" />
+                      <span>
+                        {lang === "bn"
+                          ? "শুভ ফল ও অনুকূল যোগ"
+                          : lang === "hi"
+                          ? "शुभ फल व अनुकूल योग"
+                          : "Auspicious Influences (Shubh Phal)"}
+                      </span>
+                    </h3>
+                    <ul className="space-y-2 text-xs sm:text-sm text-emerald-950">
+                      {report.shubh_phal.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2 leading-relaxed">
+                          <span className="text-emerald-600 font-bold mt-0.5">✦</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {report.ashubh_phal && report.ashubh_phal.length > 0 && (
+                  <div className="rounded-3xl border border-amber-300 bg-amber-50/80 p-5 space-y-3">
+                    <h3 className="text-base font-bold text-amber-950 flex items-center gap-2">
+                      <AlertTriangle className="size-5 text-amber-600" />
+                      <span>
+                        {lang === "bn"
+                          ? "সতর্কবার্তা ও গ্রহপীড়া"
+                          : lang === "hi"
+                          ? "सावधानियां व ग्रह पीड़ा"
+                          : "Challenging Transits & Cautions"}
+                      </span>
+                    </h3>
+                    <ul className="space-y-2 text-xs sm:text-sm text-amber-950">
+                      {report.ashubh_phal.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2 leading-relaxed">
+                          <AlertTriangle className="size-3.5 text-amber-600 shrink-0 mt-1" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Planet-wise Remedies & Precautions */}
+            {report.lal_kitab_remedies && report.lal_kitab_remedies.length > 0 && (
+              <div className="space-y-4">
+                <h3 className="text-lg font-bold text-amber-950 flex items-center gap-2">
+                  <Flame className="size-5 text-amber-600" />
+                  <span>
+                    {lang === "bn"
+                      ? "গ্রহভিত্তিক প্রতিকার ও সতর্কতা"
+                      : lang === "hi"
+                      ? "ग्रह-आधारित उपाय व सावधानियां"
+                      : "Planet-Wise Varshphal Remedies & Precautions"}
+                  </span>
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {report.lal_kitab_remedies.map((rem, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-2xl border border-amber-200 bg-white p-5 space-y-3 shadow-2xs"
+                    >
+                      <div className="flex items-center justify-between border-b border-amber-100 pb-2">
+                        <h4 className="font-bold text-sm text-amber-950 flex items-center gap-2">
+                          <span className="font-serif text-amber-700 text-base">{rem.symbol}</span>
+                          <span>{rem.title}</span>
+                        </h4>
+                        <span className="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">
+                          H{rem.house}
+                        </span>
+                      </div>
+                      {rem.dos_and_donts && rem.dos_and_donts.length > 0 && (
+                        <ul className="list-disc pl-4 space-y-1 text-xs text-stone-700">
+                          {rem.dos_and_donts.map((d, dIdx) => (
+                            <li key={dIdx}>{d}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {rem.upay_list && rem.upay_list.length > 0 && (
+                        <ul className="list-disc pl-4 space-y-1 text-xs font-medium text-emerald-900">
+                          {rem.upay_list.map((u, uIdx) => (
+                            <li key={uIdx}>{u}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Lal Kitab Primary Mahaupay */}
             {report.primary_mahaupay && (
@@ -730,25 +1010,73 @@ export default function AnnualHoroscopePage() {
               </div>
             )}
 
+            {/* General Precautions & Direct Link to Full 1952 Lal Kitab Varshphal */}
+            {report.general_precautions && report.general_precautions.length > 0 && (
+              <div className="rounded-3xl border border-stone-200 bg-white p-6 space-y-3 shadow-2xs">
+                <h3 className="text-base font-bold text-stone-900 flex items-center gap-2">
+                  <ShieldCheck className="size-5 text-amber-600" />
+                  <span>
+                    {lang === "bn"
+                      ? "সাধারণ করণীয় ও বর্জনীয়"
+                      : lang === "hi"
+                      ? "सामान्य आचार संहिता व सावधानियां"
+                      : "General Annual Precautions & Conduct"}
+                  </span>
+                </h3>
+                <ul className="space-y-1.5 text-xs sm:text-sm text-stone-700">
+                  {report.general_precautions.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <CheckCircle2 className="size-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <div className="rounded-3xl border border-amber-300 bg-amber-50/70 p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <h4 className="font-bold text-sm text-amber-950">
+                  {lang === "bn"
+                    ? "১৯৫২ সালের আসল লাল কিতাব বর্ষফল ও ১২ মাসের ছক দেখতে চান?"
+                    : lang === "hi"
+                    ? "1952 लाल किताब की असली वर्षफल, मासिक व दैनिक कुंडली देखनी है?"
+                    : "Looking for authentic 1952 Lal Kitab Varshphal, 12 Monthly Charts & Debts?"}
+                </h4>
+                <p className="text-xs text-amber-900/80">
+                  {lang === "bn"
+                    ? "মাসিক ও দৈনিক ছক, মাসনুঈ গ্রহ, ঋণ (Rin) ও পূর্ণাঙ্গ PDF-এর জন্য লাল কিতাব কুণ্ডলী ব্যবহার করুন।"
+                    : lang === "hi"
+                    ? "मासिक व दैनिक चक्र, मसनूई ग्रह, ऋण व संपूर्ण PDF के लिए लाल किताब कुंडली देखें।"
+                    : "Explore authentic 1–100 year rotation charts, Masik/Daily charts, Artificial Planets, Karmic Debts & downloadable PDF."}
+                </p>
+              </div>
+              <Link
+                href="/lal-kitab"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-600 px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-amber-700 transition-colors shrink-0"
+              >
+                <span>{lang === "bn" ? "লাল কিতাব কুণ্ডলী" : lang === "hi" ? "लाल किताब कुंडली" : "Open Lal Kitab"}</span>
+                <ArrowRight className="size-3.5" />
+              </Link>
+            </div>
+
             {/* Cryptographic Digital Seal & Verification Link */}
             {report.digital_seal && (
               <DivinLinkQrCard
-                verificationUrl={report.digital_seal.verification_url}
+                verificationUrl={`/verify/annual-report/${report.report_id}`}
                 badgeSizeClassName="size-20 sm:size-24"
                 title={report.digital_seal.seal_title}
                 badgeText={lang === "bn" ? "ডিজিটাল সীলমোহর" : lang === "hi" ? "सत्यापित मुहर" : "Verified Seal"}
                 description={report.digital_seal.seal_motto}
                 metaText={`ID: ${report.digital_seal.report_id} • ${report.digital_seal.authenticity_hash.slice(0, 18)}...`}
                 action={
-                  report.digital_seal.verification_url ? (
-                    <Link
-                      href={report.digital_seal.verification_url}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-800 hover:text-amber-950 transition-colors"
-                    >
-                      <span>{lang === "bn" ? "সনদ অনলাইন যাচাইকরণ" : "Verify Authenticity Online"}</span>
-                      <ExternalLink className="size-3" />
-                    </Link>
-                  ) : null
+                  <Link
+                    href={`/verify/annual-report/${report.report_id}`}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-800 hover:text-amber-950 transition-colors"
+                  >
+                    <span>{lang === "bn" ? "সনদ অনলাইন যাচাইকরণ" : "Verify Authenticity Online"}</span>
+                    <ExternalLink className="size-3" />
+                  </Link>
                 }
               />
             )}

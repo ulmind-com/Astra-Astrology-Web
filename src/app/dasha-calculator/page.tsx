@@ -34,7 +34,11 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { astrologyApi } from "@/lib/api";
-import { LocationPickerModal } from "@/components/astrology/location-picker-modal";
+import {
+  BirthPlaceField,
+  placeFromSavedBirth,
+  type SelectedPlace,
+} from "@/components/astrology/birth-place-field";
 import { KPChartViewer } from "@/components/astrology/kp-chart-viewer";
 import { KP_PLANET_NAMES } from "@/lib/kp-translations";
 import {
@@ -141,12 +145,27 @@ export default function DashaCalculatorPage() {
   const [minute, setMinute] = React.useState("");
   const [second, setSecond] = React.useState("");
   const [period, setPeriod] = React.useState<"AM" | "PM">("PM");
-  const [place, setPlace] = React.useState("");
   const [latitude, setLatitude] = React.useState<number | null>(null);
   const [longitude, setLongitude] = React.useState<number | null>(null);
   const [timezone, setTimezone] = React.useState("5.5");
+  // Only ever set from a geocoded result or a saved profile with coordinates, so a
+  // typed name can no longer be cast against a default city.
+  const [selectedPlace, setSelectedPlace] = React.useState<SelectedPlace | null>(null);
+  const [placeTouched, setPlaceTouched] = React.useState(false);
   const [ayanamsa, setAyanamsa] = React.useState<AyanamsaType>("krishnamurti");
-  const [isMapModalOpen, setIsMapModalOpen] = React.useState(false);
+
+  const handlePlaceSelected = React.useCallback((next: SelectedPlace | null) => {
+    setSelectedPlace(next);
+    if (!next) {
+      setLatitude(null);
+      setLongitude(null);
+      return;
+    }
+    setPlaceTouched(false);
+    setLatitude(next.latitude);
+    setLongitude(next.longitude);
+    if (next.timezoneOffset != null) setTimezone(String(next.timezoneOffset));
+  }, []);
   const [showAdvance, setShowAdvance] = React.useState(false);
   const [expandedHero, setExpandedHero] = React.useState(false);
 
@@ -240,16 +259,11 @@ export default function DashaCalculatorPage() {
           }
         }
 
-        const placeName = b.place || b.city || [b.city, b.state, b.country].filter(Boolean).join(", ");
-        if (placeName) setPlace(placeName);
-        if (b.latitude != null && b.longitude != null) {
-          setLatitude(Number(b.latitude));
-          setLongitude(Number(b.longitude));
-        }
-        if (b.timezone != null) setTimezone(String(b.timezone));
+        // A saved place without coordinates is left for the visitor to search.
+        handlePlaceSelected(placeFromSavedBirth(b as unknown as Record<string, unknown>));
       }
     },
-    [],
+    [handlePlaceSelected],
   );
 
   React.useEffect(() => {
@@ -286,7 +300,8 @@ export default function DashaCalculatorPage() {
     setMinute("");
     setSecond("");
     setPeriod("PM");
-    setPlace("");
+    setSelectedPlace(null);
+    setPlaceTouched(false);
     setLatitude(null);
     setLongitude(null);
     setTimezone("5.5");
@@ -358,10 +373,29 @@ export default function DashaCalculatorPage() {
       effectivePeriod = period;
     }
 
-    const placeName = place.trim() || "Kolkata, West Bengal, India";
-    const lat = latitude !== null ? latitude : 22.5726;
-    const lon = longitude !== null ? longitude : 88.3639;
-    const tz = parseFloat(timezone) || 5.5;
+    // A typed name is not enough: without a chosen place (or explicit custom coordinates)
+    // the dasha balance used to be computed for Kolkata, shifting Moon and every period date.
+    const hasManualCoords =
+      latitude !== null &&
+      longitude !== null &&
+      Number.isFinite(latitude) &&
+      Number.isFinite(longitude);
+    if (!selectedPlace && !hasManualCoords) {
+      setPlaceTouched(true);
+      toast.error(
+        language === "bn"
+          ? "অনুগ্রহ করে তালিকা থেকে জন্মস্থান বেছে নিন — সঠিক দশা গণনার জন্য এটি প্রয়োজন"
+          : language === "hi"
+          ? "कृपया सूची से जन्म स्थान चुनें — सही दशा गणना हेतु यह आवश्यक है"
+          : "Please choose your birth place from the list — the dasha dates depend on it",
+      );
+      return;
+    }
+    const lat = latitude ?? selectedPlace!.latitude;
+    const lon = longitude ?? selectedPlace!.longitude;
+    const placeName =
+      selectedPlace?.place || `${lat.toFixed(4)}°, ${lon.toFixed(4)}°`;
+    const tz = selectedPlace?.timezoneOffset ?? (parseFloat(timezone) || 5.5);
 
     const payload: KPCalculatePayload = {
       name: name.trim() || "Native",
@@ -377,6 +411,9 @@ export default function DashaCalculatorPage() {
       latitude: lat,
       longitude: lon,
       timezone: tz,
+      // The offset is a fallback: with a zone name the backend resolves the exact
+      // offset at the birth instant, including daylight saving and history.
+      timezone_name: selectedPlace?.timezoneName ?? null,
       ayanamsa,
       language,
     };
@@ -422,16 +459,17 @@ export default function DashaCalculatorPage() {
       setTimeout(() => {
         resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 150);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Dasha Calculation Error:", err);
-      if (err?.code === "insufficient_coins") {
+      const apiErr = err as { code?: string; status?: number; message?: string };
+      if (apiErr?.code === "insufficient_coins") {
         setCoinModalReason("insufficient_coins");
         setCoinModalOpen(true);
-      } else if (err?.code === "authentication_required" || err?.status === 401) {
+      } else if (apiErr?.code === "authentication_required" || apiErr?.status === 401) {
         setCoinModalReason("unauthorized");
         setCoinModalOpen(true);
       } else {
-        toast.error(err?.message || "Failed to calculate Dasha timeline.");
+        toast.error(apiErr?.message || "Failed to calculate Dasha timeline.");
       }
     } finally {
       setLoading(false);
@@ -606,15 +644,15 @@ export default function DashaCalculatorPage() {
                   {ui.formGender}
                 </label>
                 <div className="grid grid-cols-3 gap-1.5">
-                  {[
+                  {([
                     { val: "male", label: "♂ " + ui.formMale },
                     { val: "female", label: "♀ " + ui.formFemale },
                     { val: "other", label: "⚥ " + ui.formOther },
-                  ].map((g) => (
+                  ] as const).map((g) => (
                     <button
                       key={g.val}
                       type="button"
-                      onClick={() => setGender(g.val as any)}
+                      onClick={() => setGender(g.val)}
                       className={`min-h-10 rounded-xl border px-2 py-1.5 text-center text-xs font-bold transition-all cursor-pointer flex items-center justify-center ${
                         gender === g.val
                           ? "bg-[#f39419] border-[#f39419] text-stone-950 shadow-xs font-extrabold"
@@ -762,29 +800,21 @@ export default function DashaCalculatorPage() {
 
             {/* Place */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-stone-700">
+              <label htmlFor="dasha-birth-place" className="block text-xs font-bold text-stone-700">
                 {ui.formPob} <span className="text-rose-500">*</span>
               </label>
-              <div className="flex items-center gap-2">
-                <div className="relative flex-1 rounded-2xl border border-stone-200 hover:border-stone-300 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 bg-stone-50/50 hover:bg-white focus-within:bg-white px-3.5 py-2.5 flex items-center gap-2.5 transition-all shadow-2xs">
-                  <MapPin className="size-4 text-stone-400 shrink-0" />
-                  <input
-                    type="text"
-                    value={place}
-                    onChange={(e) => setPlace(e.target.value)}
-                    placeholder={ui.formPobPlaceholder}
-                    className="w-full text-xs sm:text-sm text-stone-900 placeholder:text-stone-400 bg-transparent outline-none font-medium"
-                  />
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setIsMapModalOpen(true)}
-                  className="min-h-11 inline-flex items-center gap-1.5 rounded-2xl border border-amber-300 bg-amber-50/80 hover:bg-amber-100 px-4 py-2 text-xs font-bold text-amber-900 transition-colors shadow-2xs cursor-pointer shrink-0"
-                >
-                  <Compass className="size-4 text-amber-700" />
-                  <span>{ui.formMap}</span>
-                </button>
-              </div>
+              <BirthPlaceField
+                id="dasha-birth-place"
+                value={selectedPlace}
+                onChange={handlePlaceSelected}
+                birthDate={{
+                  year: parseInt(year, 10) || undefined,
+                  month: parseInt(month, 10) || undefined,
+                  day: parseInt(day, 10) || undefined,
+                }}
+                language={language}
+                invalid={placeTouched}
+              />
             </div>
 
             {/* Advanced Settings Toggle */}
@@ -825,13 +855,19 @@ export default function DashaCalculatorPage() {
                     <label className="block text-xs font-bold text-stone-700">
                       {ui.formTimezone}
                     </label>
-                    <input
-                      type="text"
-                      value={timezone}
-                      onChange={(e) => setTimezone(e.target.value)}
-                      placeholder="+5.5"
-                      className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-800 outline-none focus:border-amber-500 shadow-2xs"
-                    />
+                    {selectedPlace?.timezoneName ? (
+                      <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs font-semibold text-emerald-900">
+                        {selectedPlace.timezoneName} ({selectedPlace.timezoneLabel})
+                      </div>
+                    ) : (
+                      <input
+                        type="text"
+                        value={timezone}
+                        onChange={(e) => setTimezone(e.target.value)}
+                        placeholder="+5.5"
+                        className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-800 outline-none focus:border-amber-500 shadow-2xs"
+                      />
+                    )}
                   </div>
                 </div>
               )}
@@ -877,26 +913,6 @@ export default function DashaCalculatorPage() {
           </form>
         </div>
 
-        {/* Location Picker Modal */}
-        <LocationPickerModal
-          open={isMapModalOpen}
-          onClose={() => setIsMapModalOpen(false)}
-          onSelect={(loc) => {
-            setPlace(loc.place);
-            setLatitude(loc.latitude);
-            setLongitude(loc.longitude);
-            if (loc.timezone != null) setTimezone(String(loc.timezone));
-            setIsMapModalOpen(false);
-          }}
-          currentPlace={place}
-          currentLat={latitude}
-          currentLon={longitude}
-          birthDate={{
-            year: parseInt(year, 10) || undefined,
-            month: parseInt(month, 10) || undefined,
-            day: parseInt(day, 10) || undefined,
-          }}
-        />
 
         {/* Results Section */}
         {result && (
@@ -933,21 +949,21 @@ export default function DashaCalculatorPage() {
 
             {/* 6-Tab Navigation Bar */}
             <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-200 [scrollbar-width:thin]">
-              {[
+              {([
                 { id: "radar", label: ui.tabActiveRadar, icon: Activity },
                 { id: "tree", label: ui.tabVimshottari, icon: Layers },
                 { id: "yogini", label: ui.tabYogini, icon: Zap },
                 { id: "phala", label: ui.tabPhala, icon: TrendingUp },
                 { id: "transit", label: ui.tabTransitSandhi, icon: Compass },
                 { id: "timeline", label: ui.tabTimelineRemedies, icon: Flame },
-              ].map((t) => {
+              ] as const).map((t) => {
                 const Icon = t.icon;
                 const isActive = activeTab === t.id;
                 return (
                   <button
                     key={t.id}
                     type="button"
-                    onClick={() => setActiveTab(t.id as any)}
+                    onClick={() => setActiveTab(t.id)}
                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap press transition-all cursor-pointer ${
                       isActive
                         ? "bg-amber-500 text-white shadow-md shadow-amber-500/20"

@@ -44,7 +44,11 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { astrologyApi } from "@/lib/api";
-import { LocationPickerModal } from "@/components/astrology/location-picker-modal";
+import {
+  BirthPlaceField,
+  placeFromSavedBirth,
+  type SelectedPlace,
+} from "@/components/astrology/birth-place-field";
 import { KPChartViewer } from "@/components/astrology/kp-chart-viewer";
 import {
   KP_UI_TRANSLATIONS,
@@ -126,12 +130,27 @@ export default function KPCalculatorPage() {
   const [period, setPeriod] = React.useState<"AM" | "PM">("PM");
 
   // Place & Coordinates
-  const [place, setPlace] = React.useState("");
   const [latitude, setLatitude] = React.useState<number | null>(null);
   const [longitude, setLongitude] = React.useState<number | null>(null);
   const [timezone, setTimezone] = React.useState("5.5");
+  // Only ever set from a geocoded result or a saved profile with coordinates, so a
+  // typed name can no longer be cast against a default city.
+  const [selectedPlace, setSelectedPlace] = React.useState<SelectedPlace | null>(null);
+  const [placeTouched, setPlaceTouched] = React.useState(false);
   const [ayanamsa, setAyanamsa] = React.useState<AyanamsaType>("krishnamurti");
-  const [isMapModalOpen, setIsMapModalOpen] = React.useState(false);
+
+  const handlePlaceSelected = React.useCallback((next: SelectedPlace | null) => {
+    setSelectedPlace(next);
+    if (!next) {
+      setLatitude(null);
+      setLongitude(null);
+      return;
+    }
+    setPlaceTouched(false);
+    setLatitude(next.latitude);
+    setLongitude(next.longitude);
+    if (next.timezoneOffset != null) setTimezone(String(next.timezoneOffset));
+  }, []);
   const [showAdvance, setShowAdvance] = React.useState(false);
 
   // KP Horary Mode (1 to 249)
@@ -219,17 +238,11 @@ export default function KPCalculatorPage() {
           }
         }
 
-        if (b.place) {
-          setPlace(b.place);
-        } else if (b.city) {
-          setPlace(b.city);
-        }
-        if (typeof b.latitude === "number") setLatitude(b.latitude);
-        if (typeof b.longitude === "number") setLongitude(b.longitude);
-        if (typeof b.timezone === "number") setTimezone(String(b.timezone));
+        // A saved place without coordinates is left for the visitor to search.
+        handlePlaceSelected(placeFromSavedBirth(b as unknown as Record<string, unknown>));
       }
     },
-    [],
+    [handlePlaceSelected],
   );
 
   React.useEffect(() => {
@@ -262,7 +275,8 @@ export default function KPCalculatorPage() {
     setMinute("");
     setSecond("");
     setPeriod("PM");
-    setPlace("");
+    setSelectedPlace(null);
+    setPlaceTouched(false);
     setLatitude(null);
     setLongitude(null);
     setTimezone("5.5");
@@ -390,11 +404,29 @@ export default function KPCalculatorPage() {
       effectivePeriod = period;
     }
 
-    // 3. Location validation / fallback
-    const placeName = place.trim() || "Kolkata, West Bengal, India";
-    const lat = latitude !== null ? latitude : 22.5726;
-    const lon = longitude !== null ? longitude : 88.3639;
-    const tz = parseFloat(timezone) || 5.5;
+    // 3. Location. A typed name is not enough: without a chosen place (or explicit
+    // custom coordinates in Advanced Settings) the chart used to fall back to Kolkata.
+    const hasManualCoords =
+      latitude !== null &&
+      longitude !== null &&
+      Number.isFinite(latitude) &&
+      Number.isFinite(longitude);
+    if (!selectedPlace && !hasManualCoords) {
+      setPlaceTouched(true);
+      toast.error(
+        language === "bn"
+          ? "অনুগ্রহ করে তালিকা থেকে জন্মস্থান বেছে নিন — সঠিক লগ্ন ও ভাব-সন্ধির জন্য এটি প্রয়োজন"
+          : language === "hi"
+          ? "कृपया सूची से जन्म स्थान चुनें — सही लग्न व भाव-संधि हेतु यह आवश्यक है"
+          : "Please choose your birth place from the list — the ascendant and cusps depend on it",
+      );
+      return;
+    }
+    const lat = latitude ?? selectedPlace!.latitude;
+    const lon = longitude ?? selectedPlace!.longitude;
+    const placeName =
+      selectedPlace?.place || `${lat.toFixed(4)}°, ${lon.toFixed(4)}°`;
+    const tz = selectedPlace?.timezoneOffset ?? (parseFloat(timezone) || 5.5);
 
     const payload: KPCalculatePayload = {
       name: name.trim() || "Native",
@@ -410,6 +442,9 @@ export default function KPCalculatorPage() {
       latitude: lat,
       longitude: lon,
       timezone: tz,
+      // The offset is a fallback: with a zone name the backend resolves the exact
+      // offset at the birth instant, including daylight saving and history.
+      timezone_name: selectedPlace?.timezoneName ?? null,
       ayanamsa,
       language,
       horary_number: isHoraryMode ? Math.max(1, Math.min(249, parseInt(horaryNumber, 10) || 1)) : undefined,
@@ -456,16 +491,17 @@ export default function KPCalculatorPage() {
       setTimeout(() => {
         resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 150);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("KP Calculation Error:", err);
-      if (err?.code === "insufficient_coins") {
+      const apiErr = err as { code?: string; status?: number; message?: string };
+      if (apiErr?.code === "insufficient_coins") {
         setCoinModalReason("insufficient_coins");
         setCoinModalOpen(true);
-      } else if (err?.code === "authentication_required" || err?.status === 401) {
+      } else if (apiErr?.code === "authentication_required" || apiErr?.status === 401) {
         setCoinModalReason("unauthorized");
         setCoinModalOpen(true);
       } else {
-        toast.error(err?.message || ui.calcFailedToast);
+        toast.error(apiErr?.message || ui.calcFailedToast);
       }
     } finally {
       setLoading(false);
@@ -745,28 +781,24 @@ export default function KPCalculatorPage() {
 
               {/* Birth Place */}
               <div className="md:col-span-2">
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                  {ui.locationLabel}
+                <label
+                  htmlFor="kp-birth-place"
+                  className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2"
+                >
+                  {ui.locationLabel} <span className="text-rose-500">*</span>
                 </label>
-                <div className="flex gap-2">
-                  <div className="relative flex-1">
-                    <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                    <input
-                      type="text"
-                      value={place}
-                      onChange={(e) => setPlace(e.target.value)}
-                      placeholder={ui.locationPlaceholder}
-                      className="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsMapModalOpen(true)}
-                    className="px-4 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-bold press transition-colors shrink-0"
-                  >
-                    {ui.searchCity}
-                  </button>
-                </div>
+                <BirthPlaceField
+                  id="kp-birth-place"
+                  value={selectedPlace}
+                  onChange={handlePlaceSelected}
+                  birthDate={{
+                    year: parseInt(year, 10) || undefined,
+                    month: parseInt(month, 10) || undefined,
+                    day: parseInt(day, 10) || undefined,
+                  }}
+                  language={language}
+                  invalid={placeTouched}
+                />
               </div>
             </div>
 
@@ -928,25 +960,6 @@ export default function KPCalculatorPage() {
           </form>
         </div>
 
-        <LocationPickerModal
-          open={isMapModalOpen}
-          onClose={() => setIsMapModalOpen(false)}
-          onSelect={(loc) => {
-            setPlace(loc.place);
-            setLatitude(loc.latitude);
-            setLongitude(loc.longitude);
-            if (loc.timezone != null) setTimezone(String(loc.timezone));
-            setIsMapModalOpen(false);
-          }}
-          currentPlace={place}
-          currentLat={latitude}
-          currentLon={longitude}
-          birthDate={{
-            year: parseInt(year, 10) || undefined,
-            month: parseInt(month, 10) || undefined,
-            day: parseInt(day, 10) || undefined,
-          }}
-        />
 
         {/* Calculation Results Dashboard */}
         {result && (

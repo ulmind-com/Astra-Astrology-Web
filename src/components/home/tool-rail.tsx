@@ -52,9 +52,9 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
   },
   {
     key: "annual_horoscope",
-    title: { en: "Annual Lal Kitab", bn: "বার্ষিক বর্ষফল ২০২৬", hi: "वार्षिक वर्षफल 2026" },
-    short: { en: "Varshphal", bn: "বর্ষফল", hi: "वर्षफल" },
-    desc: { en: "1-year prediction & Lal Kitab Mahaupay", bn: "১ বছরের সোলার রিটার্ন মহাউপায়", hi: "1-वर्षीय लाल किताब महा-उपाय" },
+    title: { en: "Annual Horoscope", bn: "বার্ষিক রাশিফল ২০২৬", hi: "वार्षिक राशिफल 2026" },
+    short: { en: "Solar Return", bn: "সোলার রিটার্ন", hi: "सोलर रिटर्न" },
+    desc: { en: "1-year Solar Return chart, quarters & remedies", bn: "১ বছরের সোলার রিটার্ন ছক ও প্রতিকার", hi: "1-वर्षीय सोलर रिटर्न कुंडली व उपाय" },
     icon: Scroll,
     route: "/annual-horoscope",
     badge: { en: "HOT", bn: "সেরা", hi: "खास" },

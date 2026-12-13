@@ -147,6 +147,57 @@ function formatCoordinate(value: number, isLatitude: boolean) {
   return `${degrees}°${String(minutes).padStart(2, "0")}′ ${direction}`;
 }
 
+function toNumber(value: unknown): number | null {
+  if (value == null || value === "") return null;
+  const n = Number(value);
+  return Number.isFinite(n) ? n : null;
+}
+
+function offsetLabel(hours: number): string {
+  const sign = hours < 0 ? "-" : "+";
+  const total = Math.round(Math.abs(hours) * 60);
+  return `UTC${sign}${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}
+
+/**
+ * The birth place saved on a profile, as a selection for this field. Returns
+ * null unless the profile has real coordinates: a name alone must be searched
+ * again, never cast against a default city.
+ */
+export function placeFromSavedBirth(
+  birth: Record<string, unknown> | null | undefined,
+): SelectedPlace | null {
+  if (!birth) return null;
+  const latitude = toNumber(birth.latitude);
+  const longitude = toNumber(birth.longitude);
+  if (latitude === null || longitude === null) return null;
+  if (Math.abs(latitude) > 90 || Math.abs(longitude) > 180) return null;
+  const place = String(
+    birth.place ||
+      [birth.city, birth.state, birth.country].filter(Boolean).join(", ") ||
+      "",
+  ).trim();
+  if (!place) return null;
+  const zone =
+    typeof birth.timezone_name === "string" && birth.timezone_name
+      ? birth.timezone_name
+      : typeof birth.timezone === "string" && toNumber(birth.timezone) === null
+        ? birth.timezone
+        : null;
+  const offset = toNumber(birth.timezone_offset) ?? toNumber(birth.timezone);
+  return {
+    place,
+    displayName: place,
+    latitude,
+    longitude,
+    timezoneName: zone,
+    timezoneOffset: offset,
+    timezoneLabel: offset !== null ? offsetLabel(offset) : null,
+    timezoneAbbreviation: null,
+    isDst: false,
+  };
+}
+
 function toSelected(item: GeoSearchResult): SelectedPlace {
   return {
     place: item.place || item.city || item.display_name.split(",")[0] || item.display_name,
@@ -223,18 +274,21 @@ export function BirthPlaceField({
 
     const cacheKey = `${trimmedQuery.toLowerCase()}|${birthYear ?? ""}|${birthMonth ?? ""}|${birthDay ?? ""}`;
     const cached = _GEO_CLIENT_CACHE.get(cacheKey);
-    if (cached && retryNonce === 0) {
-      setResults(cached);
-      setSearchError(null);
-      setUsingFallbackHubs(false);
-      setSearched(true);
-      setActiveIndex(cached.length > 0 ? 0 : -1);
-      setOpen(true);
-      return;
-    }
+    const delay = cached && retryNonce === 0 ? 0 : 260;
 
     const seq = ++requestSeq.current;
     const timer = setTimeout(async () => {
+      if (cached && retryNonce === 0) {
+        if (seq !== requestSeq.current) return;
+        setResults(cached);
+        setSearchError(null);
+        setUsingFallbackHubs(false);
+        setSearched(true);
+        setActiveIndex(cached.length > 0 ? 0 : -1);
+        setOpen(true);
+        return;
+      }
+
       setLoading(true);
       setSearchError(null);
       setUsingFallbackHubs(false);
@@ -266,7 +320,7 @@ export function BirthPlaceField({
           setSearched(true);
         }
       }
-    }, 260);
+    }, delay);
 
     return () => clearTimeout(timer);
   }, [trimmedQuery, shouldSearch, birthYear, birthMonth, birthDay, retryNonce, copy.searchFailed]);
@@ -597,6 +651,8 @@ export function BirthPlaceField({
                 {value.timezoneLabel && <span className="tabular-nums">{value.timezoneLabel}</span>}
                 {value.isDst && <span className="text-amber-700">· {copy.dst}</span>}
               </>
+            ) : value.timezoneLabel ? (
+              <span className="tabular-nums">{value.timezoneLabel}</span>
             ) : (
               <span className="text-amber-700">{copy.tzUnknown}</span>
             )}
