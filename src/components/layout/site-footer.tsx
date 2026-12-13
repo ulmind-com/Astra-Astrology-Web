@@ -180,6 +180,7 @@ function companyColumn(lang: AstrologyLanguage): Column {
       { href: "/terms-condition", label: pick(lang, "Terms & Conditions", "শর্তাবলী", "नियम एवं शर्तें") },
       { href: "/terms-condition#disclaimer", label: pick(lang, "Disclaimer", "দাবিত্যাগ", "अस्वीकरण") },
       { href: "/support", label: pick(lang, "About Us", "আমাদের সম্পর্কে", "हमारे बारे में") },
+      { href: "mailto:support@divinlink.com", label: "support@divinlink.com" },
       { href: "/login", label: pick(lang, "Astrologer Login", "জ্যোতিষী লগইন", "ज्योतिषी लॉगिन") },
     ],
   };
@@ -374,7 +375,11 @@ export function SiteFooter() {
             <ul className="dlf-col__list">
               {column.links.map((link) => (
                 <li key={link.href + link.label}>
-                  <Link href={link.href}>{link.label}</Link>
+                  {link.href.startsWith("mailto:") ? (
+                    <a href={link.href}>{link.label}</a>
+                  ) : (
+                    <Link href={link.href}>{link.label}</Link>
+                  )}
                 </li>
               ))}
             </ul>

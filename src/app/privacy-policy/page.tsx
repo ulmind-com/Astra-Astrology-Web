@@ -77,6 +77,16 @@ export default function PrivacyPolicyPage() {
                 <Smartphone className="size-3.5 text-amber-600" />
                 <span>Applicable to: <b>Android App & Web Platform</b></span>
               </div>
+              <span>•</span>
+              <div className="flex items-center gap-1.5">
+                <Mail className="size-3.5 text-amber-600" />
+                <span>
+                  Support:{" "}
+                  <a href="mailto:support@divinlink.com" className="font-bold text-amber-700 dark:text-amber-400 hover:underline">
+                    support@divinlink.com
+                  </a>
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -141,7 +151,7 @@ export default function PrivacyPolicyPage() {
                 <li><a href="#section-6" className="hover:text-amber-600 block py-0.5">6. Security & Storage</a></li>
                 <li><a href="#section-7" className="hover:text-amber-600 block py-0.5">7. Data Retention</a></li>
                 <li><a href="#section-8" className="hover:text-amber-600 font-bold text-amber-700 dark:text-amber-400 block py-0.5">8. Account & Data Deletion</a></li>
-                <li><a href="#section-9" className="hover:text-amber-600 block py-0.5">9. Children's Privacy</a></li>
+                <li><a href="#section-9" className="hover:text-amber-600 block py-0.5">9. Children&apos;s Privacy</a></li>
                 <li><a href="#section-10" className="hover:text-amber-600 block py-0.5">10. User Rights (DPDPA/GDPR)</a></li>
                 <li><a href="#section-11" className="hover:text-amber-600 block py-0.5">11. Grievance Officer</a></li>
               </ul>
@@ -446,7 +456,9 @@ export default function PrivacyPolicyPage() {
                     If you have uninstalled the app or cannot log in, submit a deletion request via our web support desk or by emailing:
                   </p>
                   <p className="text-xs font-mono font-bold text-amber-700 dark:text-amber-400">
-                    support@divinlink.com / privacy@divinlink.com
+                    <a href="mailto:support@divinlink.com" className="hover:underline">
+                      support@divinlink.com
+                    </a>
                   </p>
                   <p className="text-[11px] text-stone-500">
                     Subject: <i>&quot;Request Account and Data Deletion&quot;</i>. Please include your registered phone number or email address.
@@ -471,7 +483,7 @@ export default function PrivacyPolicyPage() {
                 </h2>
               </div>
               <p>
-                Our services are strictly directed to individuals who are at least <b>18 years of age</b> (or 13 years of age with verifiable parental consent). We do not knowingly solicit or collect personal identifiable information from children under 13. If you become aware that a child has provided us with personal data without parental consent, please contact us immediately at <a href="mailto:privacy@divinlink.com" className="text-amber-600 hover:underline">privacy@divinlink.com</a>, and we will delete the data without delay.
+                Our services are strictly directed to individuals who are at least <b>18 years of age</b> (or 13 years of age with verifiable parental consent). We do not knowingly solicit or collect personal identifiable information from children under 13. If you become aware that a child has provided us with personal data without parental consent, please contact us immediately at <a href="mailto:support@divinlink.com" className="text-amber-600 hover:underline">support@divinlink.com</a>, and we will delete the data without delay.
               </p>
             </section>
 
@@ -512,15 +524,9 @@ export default function PrivacyPolicyPage() {
                 <div className="text-xs text-stone-600 dark:text-stone-400 space-y-1">
                   <p><b>Company:</b> DivinLink Technologies / ULMIND</p>
                   <p>
-                    <b>Official Support Email:</b>{" "}
-                    <a href="mailto:support@divinlink.com" className="text-amber-600 hover:underline">
+                    <b>Official Support, Privacy &amp; Grievance Email:</b>{" "}
+                    <a href="mailto:support@divinlink.com" className="text-amber-600 hover:underline font-semibold">
                       support@divinlink.com
-                    </a>
-                  </p>
-                  <p>
-                    <b>Privacy & Grievance Email:</b>{" "}
-                    <a href="mailto:privacy@divinlink.com" className="text-amber-600 hover:underline">
-                      privacy@divinlink.com
                     </a>
                   </p>
                   <p>

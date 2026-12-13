@@ -80,6 +80,16 @@ export default function TermsAndConditionsPage() {
                   Applicable to: <b>Google Play Android App &amp; Web Platform</b>
                 </span>
               </div>
+              <span>•</span>
+              <div className="flex items-center gap-1.5">
+                <Mail className="size-3.5 text-amber-600" />
+                <span>
+                  Support:{" "}
+                  <a href="mailto:support@divinlink.com" className="font-bold text-amber-700 dark:text-amber-400 hover:underline">
+                    support@divinlink.com
+                  </a>
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -492,15 +502,9 @@ export default function TermsAndConditionsPage() {
                     <b>Operator:</b> DivinLink Technologies / ULMIND
                   </p>
                   <p>
-                    <b>Official Support Email:</b>{" "}
-                    <a href="mailto:support@divinlink.com" className="text-amber-600 hover:underline">
+                    <b>Official Support, Legal &amp; Grievance Email:</b>{" "}
+                    <a href="mailto:support@divinlink.com" className="text-amber-600 hover:underline font-semibold">
                       support@divinlink.com
-                    </a>
-                  </p>
-                  <p>
-                    <b>Legal &amp; Privacy Email:</b>{" "}
-                    <a href="mailto:privacy@divinlink.com" className="text-amber-600 hover:underline">
-                      privacy@divinlink.com
                     </a>
                   </p>
                   <p>
