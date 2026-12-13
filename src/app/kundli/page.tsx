@@ -47,6 +47,7 @@ import {
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
+import { KundliEnrichmentSections } from "@/components/astrology/kundli-enrichment-sections";
 import { GocharSection } from "@/components/astrology/gochar-section";
 import { PlanetaryStrengthRadarChart } from "@/components/astrology/planetary-strength-radar-chart";
 import { useAuth } from "@/providers/auth-provider";
@@ -1903,6 +1904,8 @@ export default function KundliPage() {
               </div>
             )}
 
+            <KundliEnrichmentSections result={result} language={language} />
+
             <div className="text-center space-y-1">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
                 {t.kundliDetailsTitle}
@@ -2224,6 +2227,30 @@ export default function KundliPage() {
                   </h3>
                 </div>
 
+                {result.siddh_sutras.birth_time_sun_check && (
+                  <div
+                    className={`rounded-2xl border p-4 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 ${
+                      result.siddh_sutras.birth_time_sun_check.aligned
+                        ? "border-emerald-200 bg-emerald-50/50 text-emerald-950"
+                        : "border-amber-300 bg-amber-50/70 text-amber-950"
+                    }`}
+                  >
+                    <div className="space-y-0.5">
+                      <div className="font-bold flex items-center gap-2">
+                        <span>{result.siddh_sutras.birth_time_sun_check.rule_ref || "Siddh Sutra #38"}</span>
+                        <span>·</span>
+                        <span>
+                          {result.siddh_sutras.birth_time_sun_check.time_window} (Sun H
+                          {result.siddh_sutras.birth_time_sun_check.actual_sun_house})
+                        </span>
+                      </div>
+                      <p className="leading-relaxed opacity-90">
+                        {result.siddh_sutras.birth_time_sun_check.note}
+                      </p>
+                    </div>
+                  </div>
+                )}
+
                 {result.siddh_sutras.sutras.length > 0 && (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {result.siddh_sutras.sutras.map((item) => (
@@ -2231,7 +2258,14 @@ export default function KundliPage() {
                         key={item.code}
                         className="rounded-2xl border border-amber-200/70 bg-amber-50/30 p-4 space-y-1"
                       >
-                        <div className="text-sm font-bold text-[#2D1A10]">{item.title}</div>
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="text-sm font-bold text-[#2D1A10]">{item.title}</div>
+                          {item.rule_ref && (
+                            <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                              {item.rule_ref}
+                            </span>
+                          )}
+                        </div>
                         <p className="text-xs text-[#574133] leading-relaxed">{item.description}</p>
                       </div>
                     ))}
@@ -2291,6 +2325,8 @@ export default function KundliPage() {
                 )}
               </div>
             )}
+
+            <KundliEnrichmentSections result={result} language={language} />
 
             {/* ─────────────────────────────────────────────────────────────
                 SECTION 3: Planet & House Tables (Screenshot 3)
@@ -2694,6 +2730,8 @@ export default function KundliPage() {
               </div>
             )}
 
+            <KundliEnrichmentSections result={result} language={language} />
+
             {/* ─────────────────────────────────────────────────────────────
                 SECTION 4: Vimshottari Dasha 3x3 Grid (Screenshot 4)
             ───────────────────────────────────────────────────────────── */}
@@ -3024,6 +3062,8 @@ export default function KundliPage() {
               </div>
             )}
 
+            <KundliEnrichmentSections result={result} language={language} />
+
             {/* ─────────────────────────────────────────────────────────────
                 SECTION: Classical Doshas Analysis & Vedic Remedies (দোষ ও প্রতিকার)
             ───────────────────────────────────────────────────────────── */}
@@ -3131,6 +3171,8 @@ export default function KundliPage() {
                 </div>
               </div>
             )}
+
+            <KundliEnrichmentSections result={result} language={language} />
 
             {/* ─────────────────────────────────────────────────────────────
                 SECTION: Personalized Gemstones & Vedic Remedies (রত্ন ও রুদ্রাক্ষ)
@@ -3305,6 +3347,8 @@ export default function KundliPage() {
                 </div>
               </div>
             )}
+
+            <KundliEnrichmentSections result={result} language={language} />
           </div>
         )}
       </main>

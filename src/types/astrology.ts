@@ -1004,6 +1004,14 @@ export interface KundliPlanetaryInfo {
   nakshatra: string;
   rasi_lord: string;
   rasi: string;
+  varna?: string;
+  vashya?: string;
+  yoni?: string;
+  gana?: string;
+  nadi?: string;
+  paya?: string;
+  tatwa?: string;
+  name_alphabet?: string;
 }
 
 export interface KundliChartPlanet {
@@ -1230,6 +1238,8 @@ export interface SiddhSutraItem {
   code: string;
   title: string;
   description: string;
+  rule_ref?: string;
+  category?: string;
 }
 
 export interface SiddhRemedyItem {
@@ -1237,6 +1247,16 @@ export interface SiddhRemedyItem {
   planet: string;
   title: string;
   description: string;
+  rule_ref?: string;
+}
+
+export interface BirthTimeSunCheck {
+  time_window: string;
+  expected_houses: number[];
+  actual_sun_house: number;
+  aligned: boolean;
+  note: string;
+  rule_ref?: string;
 }
 
 export interface SiddhSutrasReport {
@@ -1244,6 +1264,155 @@ export interface SiddhSutrasReport {
   medical_yogas: SiddhSutraItem[];
   remedies: SiddhRemedyItem[];
   astro_vastu: SiddhSutraItem[];
+  birth_time_sun_check?: BirthTimeSunCheck | null;
+}
+
+export interface AshtakavargaPlanetPoints {
+  planet: string;
+  planet_bn?: string;
+  bindus: number[];
+  total: number;
+}
+
+export interface AshtakavargaHouseSummary {
+  house_num: number;
+  sign_name: string;
+  sign_bn?: string;
+  sarvashtakavarga_points: number;
+  strength: string;
+  strength_bn?: string;
+  interpretation: string;
+  interpretation_bn?: string;
+}
+
+export interface AshtakavargaResult {
+  sav: number[];
+  total_sav_bindus: number;
+  bav_by_planet: AshtakavargaPlanetPoints[];
+  houses_summary: AshtakavargaHouseSummary[];
+}
+
+export interface KaalPurushaInsight {
+  house_num: number;
+  rashi_name: string;
+  rashi_bn?: string;
+  body_part: string;
+  body_part_bn?: string;
+  karmic_signification: string;
+  karmic_signification_bn?: string;
+  planetary_influence: string;
+  planetary_influence_bn?: string;
+  health_guidance: string;
+  health_guidance_bn?: string;
+}
+
+export interface NakshatraPredictiveInsight {
+  planet: string;
+  planet_bn?: string;
+  nakshatra: string;
+  nakshatra_bn?: string;
+  pada: number;
+  rule_title: string;
+  rule_title_bn?: string;
+  prediction: string;
+  prediction_bn?: string;
+  remedy: string;
+  remedy_bn?: string;
+}
+
+export interface KundliTopicReportItem {
+  topic_key: string;
+  title: string;
+  subtitle?: string;
+  strength_score: number;
+  strength_label?: string;
+  summary: string;
+  highlights: string[];
+  watchouts: string[];
+  timing_window?: string;
+  remedy_note?: string;
+  sources: string[];
+}
+
+export interface KundliNumerologySync {
+  mulank: number;
+  mulank_planet?: string;
+  bhagyank: number;
+  bhagyank_planet?: string;
+  name_single?: number | null;
+  compound_number?: number | null;
+  compound_name?: string;
+  compound_quality?: string;
+  sound_score?: number | null;
+  aligned_planets: string[];
+  aligned_gemstones: string[];
+  aligned_colors: string[];
+  aligned_days: string[];
+  favorable_directions: string[];
+  calling_name_note?: string;
+  first_letter_note?: string;
+  sync_verdict?: string;
+}
+
+export interface AvakhadaChakraInfo {
+  nakshatra_idx?: number;
+  pada?: number;
+  moon_house_from_lagna?: number;
+  varna?: string;
+  vashya?: string;
+  yoni?: string;
+  gana?: string;
+  nadi?: string;
+  paya?: string;
+  tatwa?: string;
+  name_alphabet?: string;
+}
+
+export interface JaiminiCharaKarakaInfo {
+  planet: string;
+  sign?: string;
+  degree_in_sign?: number;
+  karaka_name?: string;
+}
+
+export interface JaiminiSummaryInfo {
+  chara_karakas?: Record<string, JaiminiCharaKarakaInfo>;
+  special_lagnas?: Record<string, unknown>;
+  chara_dasha?: Record<string, unknown>;
+  yogini_dasha?: unknown[];
+}
+
+export interface GrahaDrishtiHouseRow {
+  house: number;
+  benefic?: string[];
+  malefic?: string[];
+  verdict?: string;
+}
+
+export interface GrahaDrishtiSummary {
+  planets?: Array<Record<string, unknown>>;
+  houses?: GrahaDrishtiHouseRow[];
+}
+
+export interface ClientRashiProfile {
+  name_en?: string;
+  name_bn?: string;
+  name_hi?: string;
+  lord?: string;
+  trait_keywords?: string[];
+  classifications?: Array<{ key?: string; label?: string; value?: string }>;
+}
+
+export interface ClientNakshatraTechniqueItem {
+  technique_no?: number | string;
+  theme?: string;
+  rule?: string;
+  because?: string[];
+}
+
+export interface ClientNakshatraTechniquesSummary {
+  nakshatra_name?: string;
+  matched?: ClientNakshatraTechniqueItem[];
 }
 
 export interface KundliCalculateResult {
@@ -1261,6 +1430,10 @@ export interface KundliCalculateResult {
   d10_asc_sign?: number;
   d7_planets?: KundliChartPlanet[];
   d7_asc_sign?: number;
+  chalit_planets?: KundliChartPlanet[];
+  chalit_asc_sign?: number;
+  moon_chart_planets?: KundliChartPlanet[];
+  moon_chart_asc_sign?: number;
 
   planets_table: KundliTableRow[];
   houses_table: KundliTableRow[];
@@ -1275,10 +1448,22 @@ export interface KundliCalculateResult {
   doshas_analysis?: DoshaAnalysisItem[];
   remedies?: PersonalRemedies;
   current_dasha?: CurrentDashaInfo;
+  ashtakavarga?: AshtakavargaResult | null;
+  kaal_purusha_insights?: KaalPurushaInsight[];
+  nakshatra_predictive_insights?: NakshatraPredictiveInsight[];
   siddh_sutras?: SiddhSutrasReport | null;
 
+  avakhada_chakra?: AvakhadaChakraInfo | null;
+  jaimini_summary?: JaiminiSummaryInfo | null;
+  graha_drishti?: GrahaDrishtiSummary | null;
+  rashi_profile_lagna?: ClientRashiProfile | null;
+  rashi_profile_moon?: ClientRashiProfile | null;
+  client_nakshatra_techniques?: ClientNakshatraTechniquesSummary | null;
+  topic_reports?: KundliTopicReportItem[];
+  numerology_name_sync?: KundliNumerologySync | null;
+
   selected_language: AstrologyLanguage;
-  translations?: Record<string, any>;
+  translations?: Record<string, unknown>;
 }
 
 // ---------------------------------------------------------------- Kundli Matching
