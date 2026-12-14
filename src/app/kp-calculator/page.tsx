@@ -50,6 +50,7 @@ import {
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
 import { KPChartViewer } from "@/components/astrology/kp-chart-viewer";
+import { UnifiedEventTimingCard } from "@/components/astrology/unified-event-timing-card";
 import {
   KP_UI_TRANSLATIONS,
   KP_PLANET_NAMES,
@@ -1312,6 +1313,11 @@ export default function KPCalculatorPage() {
             {/* TAB 3: CSL LIFE EVENTS */}
             {activeTab === "life_events" && (
               <div className="space-y-6 fade-in">
+                <UnifiedEventTimingCard
+                  items={result.unified_event_timing}
+                  language={language === "bn" || language === "hi" ? language : "en"}
+                />
+
                 <div>
                   <h2 className="text-xl font-extrabold text-slate-900">{ui.lifeEventsHeading}</h2>
                   <p className="text-xs text-slate-600 mt-0.5">{ui.lifeEventsSubheading}</p>

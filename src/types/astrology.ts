@@ -883,6 +883,45 @@ export interface DashaTimelineSegment {
   is_current: boolean;
 }
 
+export interface UnifiedEventDashaWindow {
+  md_lord: string;
+  ad_lord: string;
+  pd_lord?: string;
+  md_lord_local?: string;
+  ad_lord_local?: string;
+  pd_lord_local?: string;
+  start_date: string;
+  end_date: string;
+  matched_houses?: number[];
+  double_transit_overlap?: boolean;
+  is_current?: boolean;
+}
+
+export interface UnifiedEventTimingItem {
+  question_key: string;
+  question_title: string;
+  promise_status: "yes" | "conditional" | "no";
+  answer_badge: string;
+  recommendation_tag?: string;
+  primary_cusp: number;
+  cuspal_sub_lord: string;
+  cuspal_sub_lord_local?: string;
+  csl_star_lord?: string;
+  csl_star_lord_local?: string;
+  golden_rule_house?: number | null;
+  favorable_houses?: number[];
+  negating_houses?: number[];
+  signified_houses?: number[];
+  promise_score: number;
+  sav_bindus?: number;
+  sav_strength?: string;
+  primary_date_range?: string;
+  timing_windows?: UnifiedEventDashaWindow[];
+  double_transit_active?: boolean;
+  summary: string;
+  timing_verdict: string;
+}
+
 export interface KPCalculateResult {
   name: string;
   gender: string;
@@ -904,6 +943,7 @@ export interface KPCalculateResult {
   planet_significators?: KPPlanetSignificator[];
   house_significators?: KPHouseSignificator[];
   life_events?: KPEventAnalysisItem[];
+  unified_event_timing?: UnifiedEventTimingItem[];
   aspects?: KPAspectItem[];
   badhaka_maraka?: KPBadhakaMarakaInfo;
   horary_details?: KPHoraryInfo;
@@ -1527,6 +1567,7 @@ export interface KundliCalculateResult {
   topic_reports?: KundliTopicReportItem[];
   numerology_name_sync?: KundliNumerologySync | null;
   tajika_annual?: TajikaAnnualInfo | null;
+  unified_event_timing?: UnifiedEventTimingItem[];
 
   selected_language: AstrologyLanguage;
   translations?: Record<string, unknown>;

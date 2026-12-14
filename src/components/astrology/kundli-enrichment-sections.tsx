@@ -23,6 +23,7 @@ import type {
   TajikaAnnualPlanet,
   TajikaOfficeBearer,
 } from "@/types/astrology";
+import { UnifiedEventTimingCard } from "@/components/astrology/unified-event-timing-card";
 
 interface Props {
   result: KundliCalculateResult;
@@ -708,6 +709,9 @@ export function KundliEnrichmentSections({ result, language }: Props) {
           )}
         </div>
       )}
+
+      {/* 7. Unified KP + Ashtakavarga + Dasha Event Promise & Timing */}
+      <UnifiedEventTimingCard items={result.unified_event_timing} language={language} />
     </div>
   );
 }
