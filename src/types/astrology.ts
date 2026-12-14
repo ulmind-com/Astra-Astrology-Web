@@ -2260,6 +2260,43 @@ export interface GocharEventTriggerItem {
   description: string;
 }
 
+export interface GocharBnnEventWindow {
+  category: string;
+  category_label: string;
+  title: string;
+  start_date: string;
+  end_date: string;
+  method: string;
+  double_transit: boolean;
+  strength: string;
+  trigger: string;
+  dasha_context?: string;
+  description: string;
+}
+
+export interface GocharYearlyTimelineHighlight {
+  category: string;
+  category_label: string;
+  window_dates: string;
+  trigger: string;
+  double_transit: boolean;
+  strength: string;
+  summary: string;
+}
+
+export interface GocharYearlyTimelineItem {
+  year: number;
+  period_label: string;
+  jupiter_signs: string[];
+  saturn_signs: string[];
+  rahu_ketu_axis?: string;
+  double_transit_houses: string[];
+  active_categories: string[];
+  highlight_events: GocharYearlyTimelineHighlight[];
+  dasha_running?: string;
+  year_summary: string;
+}
+
 export interface GocharCalculateResult {
   at: string;
   local_at: string;
@@ -2286,6 +2323,8 @@ export interface GocharCalculateResult {
   ingresses: GocharIngressItem[];
   lagna_overlays?: GocharLagnaOverlayItem[];
   event_triggers?: GocharEventTriggerItem[];
+  bnn_event_windows?: GocharBnnEventWindow[];
+  bnn_yearly_timeline?: GocharYearlyTimelineItem[];
   favourable_count: number;
   obstructed_count: number;
   unfavourable_count: number;

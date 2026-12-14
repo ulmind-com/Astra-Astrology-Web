@@ -18,9 +18,11 @@ import {
 import { astrologyApi } from "@/lib/api";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import type {
+  GocharBnnEventWindow,
   GocharCalculateResult,
   GocharLagnaOverlayItem,
   GocharPlanetItem,
+  GocharYearlyTimelineItem,
   KundliCalculatePayload,
 } from "@/types";
 
@@ -647,6 +649,180 @@ export function GocharSection({
               )}
             </div>
           )}
+
+          {/* 5-Year BNN & Parashari Double-Transit Year-by-Year Event Timeline */}
+          {((data.bnn_event_windows && data.bnn_event_windows.length > 0) ||
+            (data.bnn_yearly_timeline && data.bnn_yearly_timeline.length > 0)) && (
+            <BnnFiveYearTimeline
+              windows={data.bnn_event_windows ?? []}
+              yearly={data.bnn_yearly_timeline ?? []}
+              language={language}
+            />
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const BNN_CATEGORY_LABELS: Record<"en" | "bn" | "hi", Record<string, string>> = {
+  en: {
+    all: "All Events",
+    marriage: "Marriage",
+    career: "Job & Promotion",
+    property: "Home & Vehicle",
+    childbirth: "Childbirth",
+    wealth: "Wealth",
+    health: "Health & Surgery",
+  },
+  bn: {
+    all: "সব ঘটনা",
+    marriage: "বিবাহ",
+    career: "চাকরি ও পদোন্নতি",
+    property: "বাড়ি ও বাহন",
+    childbirth: "সন্তান",
+    wealth: "ধনলাভ",
+    health: "স্বাস্থ্য সতর্কতা",
+  },
+  hi: {
+    all: "सभी योग",
+    marriage: "विवाह",
+    career: "नौकरी व पदोन्नति",
+    property: "घर व वाहन",
+    childbirth: "संतान",
+    wealth: "धन लाभ",
+    health: "स्वास्थ्य सावधानी",
+  },
+};
+
+function BnnFiveYearTimeline({
+  windows,
+  yearly,
+  language,
+}: {
+  windows: GocharBnnEventWindow[];
+  yearly: GocharYearlyTimelineItem[];
+  language: "en" | "bn" | "hi";
+}) {
+  const [catFilter, setCatFilter] = React.useState<string>("all");
+  const catNames = BNN_CATEGORY_LABELS[language];
+
+  const availableCats = React.useMemo(() => {
+    const present = Array.from(new Set(windows.map((w) => w.category)));
+    return ["all", ...present];
+  }, [windows]);
+
+  const filteredWindows = React.useMemo(
+    () => (catFilter === "all" ? windows : windows.filter((w) => w.category === catFilter)),
+    [windows, catFilter],
+  );
+
+  return (
+    <div className="rounded-2xl border border-amber-200/80 bg-white p-5 sm:p-6 shadow-sm space-y-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h4 className="font-serif font-bold text-lg text-[#2D1A10] flex items-center gap-2">
+            <Calendar className="h-5 w-5 text-amber-700" />
+            {language === "bn"
+              ? "আগামী ৫ বছরের BNN ও ডাবল-ট্রানজিট জীবন-ঘটনা টাইমলাইন"
+              : language === "hi"
+                ? "आगामी 5 वर्षों की BNN एवं डबल-ट्रांजिट जीवन-घटना टाइमलाइन"
+                : "5-Year BNN & Double-Transit Life-Event Timeline"}
+          </h4>
+          <p className="text-xs text-[#6E5340] mt-0.5">
+            {language === "bn"
+              ? "বৃহস্পতি ও শনির ডাবল-ট্রানজিট এবং ভৃগু নন্দী নাড়ী (BNN) অনুযায়ী বিবাহ, চাকরি, সম্পত্তি ও স্বাস্থ্যের সময়সীমা"
+              : language === "hi"
+                ? "गुरु-शनि डबल-ट्रांजिट व भृगु नंदी नाड़ी (BNN) आधारित विवाह, करियर, संपत्ति एवं स्वास्थ्य समय-सीमा"
+                : "Year-by-year Double-Transit (Jupiter + Saturn) & BNN event activation windows across 5 years"}
+          </p>
+        </div>
+      </div>
+
+      {yearly.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {yearly.map((yr) => (
+            <div
+              key={yr.year}
+              className="rounded-xl border border-amber-200/70 bg-amber-50/35 p-3.5 space-y-1.5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold text-[#2D1A10]">{yr.year}</span>
+                {yr.dasha_running && (
+                  <span className="rounded-full bg-white border border-amber-200 px-2 py-0.5 text-[10px] font-semibold text-amber-900">
+                    {yr.dasha_running}
+                  </span>
+                )}
+              </div>
+              {yr.double_transit_houses.length > 0 && (
+                <div className="flex flex-wrap gap-1">
+                  {yr.double_transit_houses.slice(0, 3).map((dt, idx) => (
+                    <span
+                      key={idx}
+                      className="rounded-md bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800"
+                    >
+                      {dt}
+                    </span>
+                  ))}
+                </div>
+              )}
+              <p className="text-xs text-[#4A3222] leading-relaxed">{yr.year_summary}</p>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {windows.length > 0 && (
+        <div className="space-y-3 pt-1">
+          <div className="flex flex-wrap gap-1.5">
+            {availableCats.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setCatFilter(c)}
+                className={`rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${
+                  catFilter === c
+                    ? "bg-[#2D1A10] text-white border-[#2D1A10]"
+                    : "bg-amber-50/70 text-[#4A3222] border-amber-200 hover:bg-amber-100/70"
+                }`}
+              >
+                {catNames[c] ?? c}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {filteredWindows.slice(0, 16).map((w, idx) => (
+              <div
+                key={`${w.category}-${w.start_date}-${idx}`}
+                className={`rounded-xl border p-3.5 space-y-1.5 ${
+                  w.category === "health"
+                    ? "border-rose-200 bg-rose-50/35"
+                    : w.double_transit
+                      ? "border-emerald-200 bg-emerald-50/30"
+                      : "border-amber-200/80 bg-white"
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#2D1A10]">{w.title}</span>
+                  <span className="rounded-full bg-white border border-amber-200 px-2 py-0.5 text-[10px] font-mono text-[#574133]">
+                    {w.start_date} → {w.end_date}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                  <span className="rounded-md bg-amber-100/80 px-2 py-0.5 font-semibold text-amber-950">
+                    {w.trigger}
+                  </span>
+                  {w.dasha_context && (
+                    <span className="rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">
+                      {w.dasha_context}
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-[#4A3222] leading-relaxed">{w.description}</p>
+              </div>
+            ))}
+          </div>
         </div>
       )}
     </div>
