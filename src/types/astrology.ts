@@ -1372,6 +1372,8 @@ export interface KundliTopicReportItem {
   timing_window?: string;
   remedy_note?: string;
   sources: string[];
+  is_locked?: boolean;
+  unlock_coins?: number;
 }
 
 export interface KundliNumerologySync {
@@ -1471,6 +1473,7 @@ export interface ClientNakshatraTechniquesSummary {
   nakshatra_name_local?: string;
   matched?: ClientNakshatraTechniqueItem[];
   other_star_matches?: ClientNakshatraOtherStarMatch[];
+  classical_techniques?: ClientNakshatraTechniqueItem[];
 }
 
 export interface TajikaOfficeBearer {
@@ -1518,6 +1521,10 @@ export interface TajikaAnnualInfo {
   punya_saham_local?: string;
   office_bearers?: TajikaOfficeBearer[];
   planets?: TajikaAnnualPlanet[];
+  panchavargiya_table?: Array<Record<string, unknown>>;
+  harsha_bala?: Array<Record<string, unknown>>;
+  sahams?: Array<Record<string, unknown>>;
+  tripataki_chakra?: Record<string, unknown>;
 }
 
 export interface BnnNatalInsight {
@@ -1542,6 +1549,13 @@ export interface BnnNatalAnalysis {
   retrograde_planets: string[];
   total_insights: number;
   domains: BnnNatalDomain[];
+  degree_sequence?: Array<Record<string, unknown>>;
+  parivartana_yogas?: Array<Record<string, unknown>>;
+  age_cycle_progressions?: {
+    evaluated_age_years?: number;
+    jupiter_12y_cycles?: Array<Record<string, unknown>>;
+    saturn_30y_cycles?: Array<Record<string, unknown>>;
+  };
 }
 
 export interface KundliCalculateResult {
@@ -1593,6 +1607,62 @@ export interface KundliCalculateResult {
   tajika_annual?: TajikaAnnualInfo | null;
   unified_event_timing?: UnifiedEventTimingItem[];
   bnn_natal_analysis?: BnnNatalAnalysis | null;
+
+  shodashvarga?: {
+    charts?: Record<string, { code: string; name?: string; name_local?: string; asc_sign: number; house_map: Record<string, string[]> }>;
+    table?: Array<Record<string, unknown>>;
+    vimsopaka?: Array<Record<string, unknown>>;
+  } | null;
+  vimsopaka_bala?: Array<Record<string, unknown>>;
+  shadbala?: Record<string, Record<string, unknown>> | null;
+  panchadha_maitri?: { planets?: string[]; matrix?: Record<string, unknown>; rows?: Array<{ planet: string; planet_local?: string; relations: Record<string, string> }> } | null;
+  upagrahas?: { asc_sign?: number; is_day_birth?: boolean; rows?: Array<Record<string, unknown>>; house_map?: Record<string, string[]> } | null;
+  ghat_chakra?: Record<string, string> | null;
+  arudha_charts?: {
+    asc_sign?: number;
+    atmakaraka?: string;
+    atmakaraka_local?: string;
+    karakamsha_sign?: number;
+    karakamsha_sign_local?: string;
+    arudhas?: Array<{ house: number; code: string; sign_num: number; sign: string; sign_local?: string; placed_in_house: number }>;
+    pada_chart?: { asc_sign: number; house_map: Record<string, string[]> };
+    karkamsa_chart?: { asc_sign: number; house_map: Record<string, string[]> };
+    swamsa_chart?: { asc_sign: number; house_map: Record<string, string[]> };
+    vishesh_lagnas?: Array<{ code: string; name_local?: string; sign_num: number; sign: string; sign_local?: string; degree?: string }>;
+  } | null;
+  prastarashtakavarga?: {
+    prastara?: Record<string, Array<{ source: string; source_local?: string; bindus: number[] }>>;
+    pinda?: Array<Record<string, unknown>>;
+    sav?: number[];
+    sav_trikona?: number[];
+    sav_ekadhipatya?: number[];
+    total_shodhya_pinda?: number;
+  } | null;
+  tarabala_chakra?: {
+    taras?: Array<{ index: number; name: string; is_auspicious: boolean; meaning: string; nakshatras: string[] }>;
+    milan_table?: Array<{ nakshatra: string; nakshatra_local?: string; gunas: number; doshas: string; verdict: string }>;
+  } | null;
+  sudarshan_chakra?: {
+    lagna_ring?: Array<{ house: number; sign_num: number; sign_local?: string; planets_local?: string[] }>;
+    chandra_ring?: Array<{ house: number; sign_num: number; sign_local?: string; planets_local?: string[] }>;
+    surya_ring?: Array<{ house: number; sign_num: number; sign_local?: string; planets_local?: string[] }>;
+  } | null;
+  kalachakra_dasha?: {
+    nakshatra_local?: string;
+    pada?: number;
+    varga?: string;
+    paramayus?: number;
+    deha_local?: string;
+    jeeva_local?: string;
+    balance_text?: string;
+    mahadashas?: Array<Record<string, unknown>>;
+  } | null;
+  ashtottari_dasha?: {
+    balance_planet?: string;
+    balance_planet_local?: string;
+    balance_text?: string;
+    mahadashas?: Array<Record<string, unknown>>;
+  } | null;
 
   selected_language: AstrologyLanguage;
   translations?: Record<string, unknown>;

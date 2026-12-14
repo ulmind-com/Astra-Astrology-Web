@@ -35,6 +35,7 @@ import type {
   KundliCalculatePayload,
   KundliPdfJobStatus,
   KundliCalculateResult,
+  KundliTopicReportItem,
   KundliMatchingPayload,
   KundliMatchingResult,
   GocharCalculatePayload,
@@ -1012,6 +1013,9 @@ export const astrologyApi = {
 
   calculateKundli: (body: KundliCalculatePayload) =>
     api.post<KundliCalculateResult>(endpoints.astrology.kundli, body),
+
+  unlockKundliTopic: (body: KundliCalculatePayload & { topic_key: string }) =>
+    api.post<KundliTopicReportItem>(endpoints.astrology.kundliTopicUnlock, body),
 
   downloadKundliPdf: (body: KundliCalculatePayload) =>
     api.postBlob(endpoints.astrology.kundliPdf, body, { timeoutMs: 120000 }),

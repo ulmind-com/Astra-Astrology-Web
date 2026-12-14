@@ -10,6 +10,7 @@ import {
   Eye,
   Grid3X3,
   Hash,
+  Lock,
   Sparkles,
   Star,
 } from "lucide-react";
@@ -28,12 +29,19 @@ import { UnifiedEventTimingCard } from "@/components/astrology/unified-event-tim
 interface Props {
   result: KundliCalculateResult;
   language: AstrologyLanguage;
+  onUnlockTopic?: (topicKey: string) => Promise<void> | void;
+  unlockingTopic?: string | null;
 }
 
 const pick = (lang: AstrologyLanguage, en: string, bn: string, hi: string) =>
   lang === "bn" ? bn : lang === "hi" ? hi : en;
 
-export function KundliEnrichmentSections({ result, language }: Props) {
+export function KundliEnrichmentSections({
+  result,
+  language,
+  onUnlockTopic,
+  unlockingTopic,
+}: Props) {
   const [openTopic, setOpenTopic] = useState<string | null>(
     result.topic_reports?.[0]?.topic_key ?? null
   );
@@ -152,7 +160,41 @@ export function KundliEnrichmentSections({ result, language }: Props) {
                     {topic.summary}
                   </p>
 
-                  {isOpen && (
+                  {topic.is_locked && (
+                    <div className="rounded-xl border border-amber-300 bg-amber-100/70 p-3 flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-950">
+                        <Lock className="h-3.5 w-3.5 text-amber-700" />
+                        {pick(
+                          language,
+                          "Full timeline, watchouts & personalized remedies locked",
+                          "সম্পূর্ণ সময়রেখা, সতর্কতা ও ব্যক্তিগত প্রতিকার লক করা আছে",
+                          "पूर्ण समय-रेखा, सावधानियां व व्यक्तिगत उपाय लॉक हैं"
+                        )}
+                      </span>
+                      {onUnlockTopic && (
+                        <button
+                          type="button"
+                          disabled={unlockingTopic === topic.topic_key}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void onUnlockTopic(topic.topic_key);
+                          }}
+                          className="rounded-lg bg-amber-700 hover:bg-amber-800 disabled:opacity-60 text-white px-3 py-1.5 text-[11px] font-bold cursor-pointer transition-colors"
+                        >
+                          {unlockingTopic === topic.topic_key
+                            ? pick(language, "Unlocking...", "আনলক হচ্ছে...", "अनलॉक हो रहा है...")
+                            : pick(
+                                language,
+                                `Unlock (${topic.unlock_coins ?? 15} Coins)`,
+                                `আনলক (${topic.unlock_coins ?? 15} কয়েন)`,
+                                `अनलॉक (${topic.unlock_coins ?? 15} कॉइन्स)`
+                              )}
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  {isOpen && !topic.is_locked && (
                     <div className="space-y-2.5 pt-2 border-t border-amber-200/60 text-xs">
                       {topic.highlights.length > 0 && (
                         <div>

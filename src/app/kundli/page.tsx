@@ -49,6 +49,11 @@ import {
 } from "@/components/astrology/birth-place-field";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import { KundliEnrichmentSections } from "@/components/astrology/kundli-enrichment-sections";
+import {
+  KundliHorosoftSections,
+  SudarshanChakraSvg,
+  houseMapToChartPlanets,
+} from "@/components/astrology/kundli-horosoft-sections";
 import { GocharSection } from "@/components/astrology/gochar-section";
 import { PlanetaryStrengthRadarChart } from "@/components/astrology/planetary-strength-radar-chart";
 import { useAuth } from "@/providers/auth-provider";
@@ -574,13 +579,73 @@ export default function KundliPage() {
 
   // Chart Style Selector: "north" | "east" | "south" | "wheel"
   const [chartStyle, setChartStyle] = React.useState<"north" | "east" | "south" | "wheel">("north");
-  const [activeChartTab, setActiveChartTab] = React.useState<"d1" | "d9" | "d10" | "d7">("d1");
+  const [activeChartTab, setActiveChartTab] = React.useState<
+    "d1" | "chalit" | "chandra" | "d9" | "d10" | "d7" | "shodash" | "karkamsa" | "upagraha" | "sudarshan"
+  >("d1");
+  const [selectedShodash, setSelectedShodash] = React.useState<string>("D2");
+  const [selectedArudhaSub, setSelectedArudhaSub] = React.useState<"karkamsa" | "swamsa" | "pada">("karkamsa");
+  const [unlockingTopic, setUnlockingTopic] = React.useState<string | null>(null);
   const [activeHouseTab, setActiveHouseTab] = React.useState<number>(1);
 
   // Loading & Result
   const [loading, setLoading] = React.useState(false);
   const [result, setResult] = React.useState<KundliCalculateResult | null>(null);
   const [lastPayload, setLastPayload] = React.useState<KundliCalculatePayload | null>(null);
+
+  const handleUnlockTopic = React.useCallback(
+    async (topicKey: string) => {
+      if (!lastPayload || !result) return;
+      if (!isSignedIn) {
+        toast.error(
+          language === "bn"
+            ? "এই পূর্ণ রিপোর্ট আনলক করতে অনুগ্রহ করে লগইন করুন।"
+            : language === "hi"
+              ? "इस पूर्ण रिपोर्ट को अनलॉक करने के लिए कृपया लॉगिन करें।"
+              : "Please sign in to unlock full life topic dossiers."
+        );
+        router.push("/login?next=/kundli");
+        return;
+      }
+      setUnlockingTopic(topicKey);
+      try {
+        const unlocked = await astrologyApi.unlockKundliTopic({
+          ...lastPayload,
+          topic_key: topicKey,
+        });
+        setResult((prev) =>
+          prev
+            ? {
+                ...prev,
+                topic_reports: (prev.topic_reports ?? []).map((item) =>
+                  item.topic_key === topicKey ? unlocked : item
+                ),
+              }
+            : prev
+        );
+        toast.success(
+          language === "bn"
+            ? "সম্পূর্ণ টপিক রিপোর্ট আনলক হয়েছে!"
+            : language === "hi"
+              ? "पूर्ण विषय विश्लेषण अनलॉक हो गया!"
+              : "Full life topic dossier unlocked!"
+        );
+        refreshWallet();
+      } catch (err: unknown) {
+        const message =
+          err instanceof Error
+            ? err.message
+            : language === "bn"
+              ? "টপিক আনলক ব্যর্থ হয়েছে।"
+              : language === "hi"
+                ? "अनलॉक करने में समस्या आई।"
+                : "Could not unlock topic dossier.";
+        toast.error(message);
+      } finally {
+        setUnlockingTopic(null);
+      }
+    },
+    [isSignedIn, language, lastPayload, refreshWallet, result, router]
+  );
 
   // Hand off generated full chart JSON + birth details cleanly to /ai-astrologer
   const handleAskAiAboutKundli = React.useCallback(() => {
@@ -2418,7 +2483,13 @@ export default function KundliPage() {
               </div>
             )}
 
-            <KundliEnrichmentSections result={result} language={language} />
+            <KundliEnrichmentSections
+              result={result}
+              language={language}
+              onUnlockTopic={handleUnlockTopic}
+              unlockingTopic={unlockingTopic}
+            />
+            <KundliHorosoftSections result={result} language={language} />
 
             {/* ─────────────────────────────────────────────────────────────
                 SECTION 3: Planet & House Tables (Screenshot 3)
@@ -2894,14 +2965,20 @@ export default function KundliPage() {
                 <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
                   {[
                     { id: "d1", name: t.d1Tab },
+                    { id: "chalit", name: language === "bn" ? "ভাব চলিত" : language === "hi" ? "भाव चलित" : "Bhava Chalit" },
+                    { id: "chandra", name: language === "bn" ? "চন্দ্র কুণ্ডলি" : language === "hi" ? "चंद्र कुंडली" : "Chandra Kundli" },
                     { id: "d9", name: t.d9Tab },
                     { id: "d10", name: t.d10Tab },
                     { id: "d7", name: t.d7Tab },
+                    { id: "shodash", name: language === "bn" ? "ষোড়শবর্গ (D1–D60)" : language === "hi" ? "षोडशवर्ग (D1–D60)" : "All 16 Vargas (D1–D60)" },
+                    { id: "karkamsa", name: language === "bn" ? "কারকাংশ / আরূঢ়" : language === "hi" ? "कारकांश / आरूढ़" : "Karkamsa & Arudha" },
+                    { id: "upagraha", name: language === "bn" ? "উপগ্রহ ছক" : language === "hi" ? "उपग्रह चक्र" : "Upagraha Chart" },
+                    { id: "sudarshan", name: language === "bn" ? "সুদর্শন চক্র" : language === "hi" ? "सुदर्शन चक्र" : "Sudarshan Chakra" },
                   ].map((tab) => (
                     <button
                       key={tab.id}
                       type="button"
-                      onClick={() => setActiveChartTab(tab.id as any)}
+                      onClick={() => setActiveChartTab(tab.id as typeof activeChartTab)}
                       className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold press transition-all cursor-pointer border ${
                         activeChartTab === tab.id
                           ? "bg-amber-600 text-white border-amber-600 shadow-sm"
@@ -3002,6 +3079,126 @@ export default function KundliPage() {
                       className="max-w-lg w-full"
                     />
                   </>
+                )}
+
+                {activeChartTab === "chalit" && (
+                  <KundliDiamondChart
+                    title={language === "bn" ? "ভাব চলিত (Bhava Chalit)" : language === "hi" ? "भाव चलित चक्र" : "Bhava Chalit (Placidus Cusp Chart)"}
+                    planets={result.chalit_planets?.length ? result.chalit_planets : result.d1_planets}
+                    ascSignNum={result.chalit_asc_sign || result.d1_asc_sign}
+                    isNavamsa={false}
+                    chartStyle={chartStyle}
+                    className="max-w-lg w-full"
+                  />
+                )}
+
+                {activeChartTab === "chandra" && (
+                  <KundliDiamondChart
+                    title={language === "bn" ? "চন্দ্র কুণ্ডলি (Chandra Kundli)" : language === "hi" ? "चंद्र कुंडली (राशि चक्र)" : "Chandra Kundli (Natal Moon Chart)"}
+                    planets={result.moon_chart_planets?.length ? result.moon_chart_planets : result.d1_planets}
+                    ascSignNum={result.moon_chart_asc_sign || result.d1_asc_sign}
+                    isNavamsa={false}
+                    chartStyle={chartStyle}
+                    className="max-w-lg w-full"
+                  />
+                )}
+
+                {activeChartTab === "shodash" && result.shodashvarga?.charts && (
+                  <div className="w-full flex flex-col items-center space-y-3">
+                    <div className="flex flex-wrap justify-center gap-1.5 max-w-2xl">
+                      {["D1", "D2", "D3", "D4", "D7", "D9", "D10", "D12", "D16", "D20", "D24", "D27", "D30", "D40", "D45", "D60"].map((code) => (
+                        <button
+                          key={code}
+                          type="button"
+                          onClick={() => setSelectedShodash(code)}
+                          className={`rounded-lg px-2.5 py-1 text-xs font-bold border cursor-pointer ${
+                            selectedShodash === code
+                              ? "bg-amber-600 text-white border-amber-600"
+                              : "bg-amber-50 text-amber-950 border-amber-200 hover:bg-amber-100"
+                          }`}
+                        >
+                          {code}
+                        </button>
+                      ))}
+                    </div>
+                    {(() => {
+                      const entry = result.shodashvarga?.charts?.[selectedShodash];
+                      if (!entry) return null;
+                      return (
+                        <KundliDiamondChart
+                          title={`${selectedShodash} — ${entry.name_local ?? entry.name ?? selectedShodash}`}
+                          planets={houseMapToChartPlanets(entry.asc_sign, entry.house_map, result.d1_planets)}
+                          ascSignNum={entry.asc_sign}
+                          isNavamsa={false}
+                          chartStyle={chartStyle}
+                          className="max-w-lg w-full"
+                        />
+                      );
+                    })()}
+                  </div>
+                )}
+
+                {activeChartTab === "karkamsa" && result.arudha_charts && (
+                  <div className="w-full flex flex-col items-center space-y-3">
+                    <div className="flex flex-wrap justify-center gap-2">
+                      {(["karkamsa", "swamsa", "pada"] as const).map((sub) => (
+                        <button
+                          key={sub}
+                          type="button"
+                          onClick={() => setSelectedArudhaSub(sub)}
+                          className={`rounded-lg px-3 py-1 text-xs font-bold border cursor-pointer ${
+                            selectedArudhaSub === sub
+                              ? "bg-amber-600 text-white border-amber-600"
+                              : "bg-amber-50 text-amber-950 border-amber-200 hover:bg-amber-100"
+                          }`}
+                        >
+                          {sub === "karkamsa" ? "Karkamsa (D1 from AK)" : sub === "swamsa" ? "Swamsa (D9 of AK)" : "Arudha Pada (AL–A12)"}
+                        </button>
+                      ))}
+                    </div>
+                    {(() => {
+                      const ac = result.arudha_charts;
+                      if (!ac) return null;
+                      const subObj =
+                        selectedArudhaSub === "karkamsa"
+                          ? ac.karkamsa_chart
+                          : selectedArudhaSub === "swamsa"
+                            ? ac.swamsa_chart
+                            : ac.pada_chart;
+                      if (!subObj) return null;
+                      return (
+                        <KundliDiamondChart
+                          title={
+                            selectedArudhaSub === "karkamsa"
+                              ? `Karkamsa (AK ${ac.atmakaraka_local ?? ac.atmakaraka})`
+                              : selectedArudhaSub === "swamsa"
+                                ? "Swamsa Kundli"
+                                : "Arudha Pada Kundli (AL–A12)"
+                          }
+                          planets={houseMapToChartPlanets(subObj.asc_sign, subObj.house_map, result.d1_planets)}
+                          ascSignNum={subObj.asc_sign}
+                          isNavamsa={false}
+                          chartStyle={chartStyle}
+                          className="max-w-lg w-full"
+                        />
+                      );
+                    })()}
+                  </div>
+                )}
+
+                {activeChartTab === "upagraha" && result.upagrahas && (
+                  <KundliDiamondChart
+                    title={language === "bn" ? "উপগ্রহ চক্র (১১ অপ্রকাশ গ্রহ)" : language === "hi" ? "उपग्रह चक्र (११ अप्रकाश ग्रह)" : "Upagraha Chakra (11 Aprakasha Planets)"}
+                    planets={houseMapToChartPlanets(result.upagrahas.asc_sign || result.d1_asc_sign, result.upagrahas.house_map)}
+                    ascSignNum={result.upagrahas.asc_sign || result.d1_asc_sign}
+                    isNavamsa={false}
+                    chartStyle={chartStyle}
+                    className="max-w-lg w-full"
+                  />
+                )}
+
+                {activeChartTab === "sudarshan" && (
+                  <SudarshanChakraSvg result={result} language={language} />
                 )}
               </div>
             </div>

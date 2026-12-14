@@ -191,6 +191,7 @@ export const endpoints = {
     kp: "/astrology/kp",
     dasha: "/astrology/dasha",
     kundli: "/astrology/kundli",
+    kundliTopicUnlock: "/astrology/kundli/topic-unlock",
     kundliPdf: "/astrology/kundli/pdf",
     kundliPdfJobs: "/astrology/kundli/pdf/jobs",
     kundliPdfJob: (jobId: string) => `/astrology/kundli/pdf/jobs/${encodeURIComponent(jobId)}`,
