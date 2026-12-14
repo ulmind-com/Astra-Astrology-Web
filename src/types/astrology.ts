@@ -1419,10 +1419,18 @@ export interface ClientNakshatraTechniqueItem {
   because?: string[];
 }
 
+export interface ClientNakshatraOtherStarMatch extends ClientNakshatraTechniqueItem {
+  nakshatra_index?: number;
+  nakshatra_name?: string;
+  nakshatra_name_local?: string;
+  occupants_label?: string;
+}
+
 export interface ClientNakshatraTechniquesSummary {
   nakshatra_name?: string;
   nakshatra_name_local?: string;
   matched?: ClientNakshatraTechniqueItem[];
+  other_star_matches?: ClientNakshatraOtherStarMatch[];
 }
 
 export interface TajikaOfficeBearer {

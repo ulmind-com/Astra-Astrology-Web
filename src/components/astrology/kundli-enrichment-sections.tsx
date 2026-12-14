@@ -71,6 +71,9 @@ export function KundliEnrichmentSections({ result, language }: Props) {
   const matchedTechniques: ClientNakshatraTechniqueItem[] = Array.isArray(nakTech?.matched)
     ? nakTech.matched
     : [];
+  const otherStarMatches = Array.isArray(nakTech?.other_star_matches)
+    ? nakTech.other_star_matches
+    : [];
 
   return (
     <div className="space-y-8">
@@ -522,15 +525,15 @@ export function KundliEnrichmentSections({ result, language }: Props) {
             </div>
           )}
 
-          {matchedTechniques.length > 0 && (
+          {(matchedTechniques.length > 0 || otherStarMatches.length > 0) && (
             <div className="space-y-2.5 pt-2">
               <div className="flex items-center gap-1.5 text-sm font-bold text-[#2D1A10]">
                 <Star className="h-4 w-4 text-amber-700" />
                 {pick(
                   language,
                   `Matched Nakshatra Techniques (${nakTech?.nakshatra_name_local || nakTech?.nakshatra_name || ""})`,
-                  `জন্ম নক্ষত্রের পরীক্ষিত সূত্র (${nakTech?.nakshatra_name_local || nakTech?.nakshatra_name || ""})`,
-                  `जन्म नक्षत्र की प्रमाणित विधियां (${nakTech?.nakshatra_name_local || nakTech?.nakshatra_name || ""})`
+                  `জন্ম ও গ্রহ নক্ষত্রের পরীক্ষিত সূত্র (${nakTech?.nakshatra_name_local || nakTech?.nakshatra_name || ""})`,
+                  `जन्म व ग्रह नक्षत्र की प्रमाणित विधियां (${nakTech?.nakshatra_name_local || nakTech?.nakshatra_name || ""})`
                 )}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
@@ -548,6 +551,28 @@ export function KundliEnrichmentSections({ result, language }: Props) {
                       </span>
                     </div>
                     <p className="text-[#3B2314] leading-relaxed">{nt.rule}</p>
+                  </div>
+                ))}
+                {otherStarMatches.map((ont, idx) => (
+                  <div
+                    key={`other-${ont.technique_no}-${idx}`}
+                    className="rounded-2xl border border-amber-200/70 bg-orange-50/30 p-3.5 space-y-1"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-bold text-[#2D1A10]">
+                        {ont.theme_local || ont.theme}
+                        {ont.nakshatra_name_local || ont.nakshatra_name ? (
+                          <span className="ml-1.5 font-normal text-[11px] text-amber-900">
+                            · {ont.nakshatra_name_local || ont.nakshatra_name}
+                            {ont.occupants_label ? ` (${ont.occupants_label})` : ""}
+                          </span>
+                        ) : null}
+                      </span>
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                        #{ont.technique_no}
+                      </span>
+                    </div>
+                    <p className="text-[#3B2314] leading-relaxed">{ont.rule}</p>
                   </div>
                 ))}
               </div>
