@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Sparkles,
   Calendar,
@@ -516,6 +517,7 @@ function SampleReportModal({
 }
 
 export default function KundliPage() {
+  const router = useRouter();
   const { user, isSignedIn } = useAuth();
   const { data: profile } = useProfile({ enabled: isSignedIn });
   const { getFeature, checkAccess, walletBalance, refresh: refreshWallet } = useFeaturePricing();
@@ -579,6 +581,64 @@ export default function KundliPage() {
   const [loading, setLoading] = React.useState(false);
   const [result, setResult] = React.useState<KundliCalculateResult | null>(null);
   const [lastPayload, setLastPayload] = React.useState<KundliCalculatePayload | null>(null);
+
+  // Hand off generated full chart JSON + birth details cleanly to /ai-astrologer
+  const handleAskAiAboutKundli = React.useCallback(() => {
+    if (!result || !lastPayload) return;
+    let h24 = Number(lastPayload.hour ?? 12);
+    if (lastPayload.period === "PM" && h24 < 12) h24 += 12;
+    else if (lastPayload.period === "AM" && h24 === 12) h24 = 0;
+
+    const birthDetails = {
+      name: lastPayload.name || result.personal_details?.name || "Native",
+      gender: lastPayload.gender || "male",
+      day: lastPayload.day,
+      month: lastPayload.month,
+      year: lastPayload.year,
+      hour: h24,
+      minute: lastPayload.minute ?? 0,
+      place: lastPayload.place || "Kolkata",
+      lat: lastPayload.latitude ?? 22.5726,
+      lon: lastPayload.longitude ?? 88.3639,
+      timezone: lastPayload.timezone ?? 5.5,
+      timezone_name: lastPayload.timezone_name ?? undefined,
+    };
+
+    const kundliContext = {
+      personal_details: result.personal_details,
+      astro_positions: result.astro_positions,
+      planetary_info: result.planetary_info,
+      d1_asc_sign: result.d1_asc_sign,
+      d1_planets: result.d1_planets,
+      current_dasha: result.current_dasha,
+      yogas_status: result.yogas_status,
+      doshas_analysis: result.doshas_analysis,
+      ashtakavarga: result.ashtakavarga,
+      unified_event_timing: result.unified_event_timing,
+      tajika_annual: result.tajika_annual,
+      siddh_sutras: result.siddh_sutras,
+    };
+
+    const ascLabel = result.astro_positions?.asc || "";
+    const nakLabel = result.planetary_info?.nakshatra || "";
+    const label = [birthDetails.name, ascLabel, nakLabel].filter(Boolean).join(" • ");
+
+    try {
+      sessionStorage.setItem(
+        "astra_kundli_ai_context",
+        JSON.stringify({ birthDetails, kundliContext, label }),
+      );
+      router.push("/ai-astrologer?source=kundli");
+    } catch {
+      toast.error(
+        language === "bn"
+          ? "AI চ্যাট খুলতে সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন"
+          : language === "hi"
+            ? "AI चैट खोलने में समस्या आई, कृपया पुनः प्रयास करें"
+            : "Could not open AI Astrologer with this chart.",
+      );
+    }
+  }, [result, lastPayload, router, language]);
 
   const formRef = React.useRef<HTMLDivElement>(null);
   const resultsRef = React.useRef<HTMLDivElement>(null);
@@ -1851,6 +1911,20 @@ export default function KundliPage() {
                         <Download className="size-4 text-stone-950" />
                       )}
                       <span>{downloadingPdf ? (pdfStatusText ?? (language === "bn" ? "পিডিএফ প্রস্তুত হচ্ছে..." : language === "hi" ? "PDF तैयार हो रही है..." : "Generating PDF...")) : t.downloadFullPdf}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleAskAiAboutKundli}
+                      className="w-full md:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 px-5 py-3.5 text-sm font-bold text-white shadow-md press transition-all cursor-pointer"
+                    >
+                      <Sparkles className="size-4 text-amber-200" />
+                      <span>
+                        {language === "bn"
+                          ? "এই কুণ্ডলি নিয়ে AI-কে প্রশ্ন করুন"
+                          : language === "hi"
+                            ? "इस कुंडली पर AI से पूछें"
+                            : "Ask AI About This Kundli"}
+                      </span>
                     </button>
                   </div>
                   <span className="text-[11px] text-stone-500">
@@ -3345,31 +3419,42 @@ export default function KundliPage() {
 
       {/* Floating Action Bar at Bottom matching Screenshot 2 & 5 */}
       {result && (
-        <div className="fixed bottom-4 inset-x-0 mx-auto max-w-md px-4 z-40">
-          <div className="rounded-2xl bg-white/95 border-2 border-amber-300 shadow-xl p-2 flex items-center justify-between gap-2 backdrop-blur-md">
+        <div className="fixed bottom-4 inset-x-0 mx-auto max-w-xl px-4 z-40">
+          <div className="rounded-2xl bg-white/95 border-2 border-amber-300 shadow-xl p-2 flex items-center justify-between gap-1.5 sm:gap-2 backdrop-blur-md">
             <button
               type="button"
               onClick={() => toast.success(t.toastSaved)}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 py-2.5 px-3 text-xs font-bold text-amber-950 press transition-colors shadow-2xs cursor-pointer"
+              className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 py-2.5 px-2.5 text-xs font-bold text-amber-950 press transition-colors shadow-2xs cursor-pointer"
             >
-              <Lock className="size-3.5 text-amber-600" />
-              <span>{t.saveKundli}</span>
+              <Lock className="size-3.5 text-amber-600 shrink-0" />
+              <span className="truncate">{t.saveKundli}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleAskAiAboutKundli}
+              className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 py-2.5 px-2.5 text-xs font-bold text-white shadow-xs press transition-all cursor-pointer"
+            >
+              <Sparkles className="size-3.5 text-amber-200 shrink-0" />
+              <span className="truncate">
+                {language === "bn" ? "AI চ্যাট" : language === "hi" ? "AI पूछें" : "Ask AI"}
+              </span>
             </button>
 
             <button
               type="button"
               onClick={handleDownloadPdf}
               disabled={downloadingPdf}
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 py-2.5 px-3 text-xs font-bold text-white shadow-xs press transition-all cursor-pointer disabled:opacity-60"
+              className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 py-2.5 px-2.5 text-xs font-bold text-white shadow-xs press transition-all cursor-pointer disabled:opacity-60"
             >
               {downloadingPdf ? (
-                <RefreshCw className="size-3.5 animate-spin" />
+                <RefreshCw className="size-3.5 animate-spin shrink-0" />
               ) : (
-                <Download className="size-3.5" />
+                <Download className="size-3.5 shrink-0" />
               )}
-              <span>{downloadingPdf ? (pdfStatusText ?? (language === "bn" ? "ডাউনলোড..." : language === "hi" ? "डाउनलोड..." : "Downloading...")) : t.downloadBtn}</span>
+              <span className="truncate">{downloadingPdf ? (pdfStatusText ?? (language === "bn" ? "ডাউনলোড..." : language === "hi" ? "डाउनलोड..." : "Downloading...")) : t.downloadBtn}</span>
               {kundliPdfFeature?.coins != null && kundliPdfFeature.coins > 0 && (
-                <span className="ml-1 rounded-full bg-amber-400 px-1.5 py-0.2 text-[10px] font-extrabold text-stone-950">
+                <span className="ml-0.5 rounded-full bg-amber-400 px-1.5 py-0.2 text-[10px] font-extrabold text-stone-950 shrink-0">
                   {kundliPdfFeature.coins}🪙
                 </span>
               )}
@@ -3377,10 +3462,10 @@ export default function KundliPage() {
 
             <Link
               href="/astrologers"
-              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-400 hover:bg-brand-500 py-2.5 px-3 text-xs font-bold text-ink-900 shadow-glow press transition-all"
+              className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-brand-400 hover:bg-brand-500 py-2.5 px-2.5 text-xs font-bold text-ink-900 shadow-glow press transition-all"
             >
-              <MessageCircle className="size-3.5 text-ink-900" />
-              <span>{t.consultBtn}</span>
+              <MessageCircle className="size-3.5 text-ink-900 shrink-0" />
+              <span className="truncate">{t.consultBtn}</span>
             </Link>
           </div>
         </div>

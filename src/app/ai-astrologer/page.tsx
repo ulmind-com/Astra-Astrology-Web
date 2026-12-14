@@ -77,6 +77,7 @@ import {
   canRecord,
   startRecording,
   transcribe,
+  type AskBirthDetails,
   type Recorder,
 } from "@/lib/ai-stream";
 import {
@@ -474,6 +475,9 @@ export default function AIAstrologerPage() {
   const [birthPlace, setBirthPlace] = React.useState("");
   const [latitude, setLatitude] = React.useState<number | undefined>(undefined);
   const [longitude, setLongitude] = React.useState<number | undefined>(undefined);
+  const [linkedBirthDetails, setLinkedBirthDetails] = React.useState<AskBirthDetails | null>(null);
+  const [linkedKundliContext, setLinkedKundliContext] = React.useState<Record<string, unknown> | null>(null);
+  const [linkedChartLabel, setLinkedChartLabel] = React.useState<string | null>(null);
 
   // Feedback states
   const [feedbackGiven, setFeedbackGiven] = React.useState<Record<number, number>>({});
@@ -489,6 +493,40 @@ export default function AIAstrologerPage() {
     setSoundEnabled(celestialAudio.getSoundEnabled());
     // Play the opening ChatGPT-style "Toong" chime as soon as AI Astrologer loads
     celestialAudio.playOpeningChime();
+
+    // Check if navigated from /kundli via "Ask AI About This Kundli"
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("source") === "kundli") {
+      try {
+        const rawCtx = sessionStorage.getItem("astra_kundli_ai_context");
+        if (rawCtx) {
+          const parsed = JSON.parse(rawCtx) as {
+            birthDetails?: AskBirthDetails;
+            kundliContext?: Record<string, unknown>;
+            label?: string;
+          };
+          const bd = parsed.birthDetails;
+          if (bd && bd.year && bd.month && bd.day) {
+            const bDateStr = `${bd.year}-${String(bd.month).padStart(2, "0")}-${String(bd.day).padStart(2, "0")}`;
+            const bTimeStr = `${String(bd.hour ?? 12).padStart(2, "0")}:${String(bd.minute ?? 0).padStart(2, "0")}`;
+            setBirthDate(bDateStr);
+            setBirthTime(bTimeStr);
+            if (bd.place) setBirthPlace(bd.place);
+            if (bd.lat) setLatitude(bd.lat);
+            if (bd.lon) setLongitude(bd.lon);
+            setLinkedBirthDetails(bd);
+          }
+          if (parsed.kundliContext) setLinkedKundliContext(parsed.kundliContext);
+          if (parsed.label) setLinkedChartLabel(parsed.label);
+          const freshId = `sess_${Date.now()}_kundli`;
+          setSessionId(freshId);
+          localStorage.setItem("astra_ai_session_id", freshId);
+          return;
+        }
+      } catch {
+        // ignore storage errors cleanly
+      }
+    }
 
     const savedSession = localStorage.getItem("astra_ai_session_id");
     if (savedSession) {
@@ -905,11 +943,13 @@ export default function AIAstrologerPage() {
         {
           message: query,
           session_id: sessionId || undefined,
+          birth_details: linkedBirthDetails || undefined,
           birth_date: birthDate || undefined,
           birth_time: birthTime || undefined,
           birth_place: birthPlace || undefined,
           latitude: latitude || (birthPlace ? 22.5726 : undefined),
           longitude: longitude || (birthPlace ? 88.3639 : undefined),
+          kundli_context: linkedKundliContext || undefined,
           preferred_language: language,
         },
         controller.signal,
@@ -1268,6 +1308,30 @@ export default function AIAstrologerPage() {
                   inputRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
                 }}
               />
+
+              {/* Attached Kundli Context Banner when navigated from /kundli */}
+              {linkedChartLabel && (
+                <div className="mx-auto max-w-2xl rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-purple-50 px-4 py-3 shadow-sm flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 text-left">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
+                      <Sparkles className="size-4" />
+                    </span>
+                    <div>
+                      <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">
+                        {language === "bn"
+                          ? "পূর্ণ কুণ্ডলী কনটেক্সট সংযুক্ত"
+                          : language === "hi"
+                            ? "पूर्ण कुंडली संदर्भ जुड़ा है"
+                            : "Full Kundli Chart Context Linked"}
+                      </div>
+                      <div className="text-xs font-bold text-slate-900">{linkedChartLabel}</div>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 shrink-0">
+                    ✓ {t.kundliLinked}
+                  </span>
+                </div>
+              )}
 
               {/* Kundli Prompt Banner if not linked */}
               {!birthDate && (

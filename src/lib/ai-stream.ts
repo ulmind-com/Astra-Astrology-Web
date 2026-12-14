@@ -25,15 +25,32 @@ export type AiStreamEvent =
     }
   | { type: "error"; message: string };
 
+export type AskBirthDetails = {
+  name?: string;
+  gender?: string;
+  day: number;
+  month: number;
+  year: number;
+  hour: number;
+  minute: number;
+  place?: string;
+  lat?: number;
+  lon?: number;
+  timezone?: number;
+  timezone_name?: string;
+};
+
 export type AskBody = {
   message: string;
   session_id?: string;
   preferred_language?: string;
+  birth_details?: AskBirthDetails;
   birth_date?: string;
   birth_time?: string;
   birth_place?: string;
   latitude?: number;
   longitude?: number;
+  kundli_context?: Record<string, unknown>;
 };
 
 function authHeaders(): Record<string, string> {
