@@ -1609,7 +1609,7 @@ export interface KundliCalculateResult {
   bnn_natal_analysis?: BnnNatalAnalysis | null;
 
   shodashvarga?: {
-    charts?: Record<string, { code: string; name?: string; name_local?: string; asc_sign: number; house_map: Record<string, string[]> }>;
+    charts?: Record<string, { varga?: string; code?: string; name?: string; name_local?: string; asc_sign: number; asc_sign_name?: string; house_map: Record<string, string[]> }>;
     table?: Array<Record<string, unknown>>;
     vimsopaka?: Array<Record<string, unknown>>;
   } | null;
@@ -1631,7 +1631,14 @@ export interface KundliCalculateResult {
     vishesh_lagnas?: Array<{ code: string; name_local?: string; sign_num: number; sign: string; sign_local?: string; degree?: string }>;
   } | null;
   prastarashtakavarga?: {
-    prastara?: Record<string, Array<{ source: string; source_local?: string; bindus: number[] }>>;
+    prastara?: Record<
+      string,
+      {
+        planet?: string;
+        planet_local?: string;
+        rows?: Array<{ contributor?: string; contributor_local?: string; bits?: number[]; total?: number }>;
+      }
+    >;
     pinda?: Array<Record<string, unknown>>;
     sav?: number[];
     sav_trikona?: number[];

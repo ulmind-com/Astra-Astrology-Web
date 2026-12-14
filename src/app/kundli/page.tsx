@@ -3126,7 +3126,7 @@ export default function KundliPage() {
                       if (!entry) return null;
                       return (
                         <KundliDiamondChart
-                          title={`${selectedShodash} — ${entry.name_local ?? entry.name ?? selectedShodash}`}
+                          title={`${selectedShodash} — ${entry.asc_sign_name ?? entry.name_local ?? entry.name ?? selectedShodash}`}
                           planets={houseMapToChartPlanets(entry.asc_sign, entry.house_map, result.d1_planets)}
                           ascSignNum={entry.asc_sign}
                           isNavamsa={false}

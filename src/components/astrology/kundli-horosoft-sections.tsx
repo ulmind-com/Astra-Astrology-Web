@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Component, type ReactNode, useState } from "react";
 import {
   Award,
   Clock,
@@ -17,6 +17,20 @@ const pick = (lang: AstrologyLanguage, en: string, bn: string, hi: string) =>
   lang === "bn" ? bn : lang === "hi" ? hi : en;
 
 const SIGNS_SHORT = ["Ar", "Ta", "Ge", "Cn", "Le", "Vi", "Li", "Sc", "Sg", "Cp", "Aq", "Pi"];
+const SIGNS_EN_FULL = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
+const SIGNS_BN_FULL = ["মেষ", "বৃষ", "মিথুন", "কর্কট", "সিংহ", "কন্যা", "তুলা", "বৃশ্চিক", "ধনু", "মকর", "কুম্ভ", "মীন"];
+const SIGNS_HI_FULL = ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"];
+
+class KundliSectionGuard extends Component<{ children: ReactNode }, { hasError: boolean }> {
+  state = { hasError: false };
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
 
 export function houseMapToChartPlanets(
   ascSignNum: number,
@@ -175,18 +189,29 @@ export function KundliHorosoftSections({
 
   const yoginiList = Array.isArray(jaimini?.yogini_dasha) ? (jaimini.yogini_dasha as Array<Record<string, unknown>>) : [];
   const charaObj = (jaimini?.chara_dasha ?? {}) as Record<string, unknown>;
-  const charaPeriods = Array.isArray(charaObj.mahadashas) ? (charaObj.mahadashas as Array<Record<string, unknown>>) : [];
+  const charaPeriods = Array.isArray(charaObj.periods)
+    ? (charaObj.periods as Array<Record<string, unknown>>)
+    : Array.isArray(charaObj.mahadashas)
+      ? (charaObj.mahadashas as Array<Record<string, unknown>>)
+      : [];
 
-  const filteredSahams = (tajika?.sahams ?? []).filter((s) => {
+  const filteredSahams = (Array.isArray(tajika?.sahams) ? tajika.sahams : []).filter((s) => {
     const q = sahamQuery.trim().toLowerCase();
     if (!q) return true;
     return String(s.name ?? "").toLowerCase().includes(q) || String(s.significance ?? "").toLowerCase().includes(q);
   });
 
   const prastaraPlanets = Object.keys(prastara?.prastara ?? {});
-  const curPrastaraRows = prastara?.prastara?.[selectedBavPlanet] ?? [];
+  const rawPrastaraEntry = prastara?.prastara?.[selectedBavPlanet];
+  const curPrastaraRows: Array<{ contributor?: string; contributor_local?: string; bits?: number[] }> =
+    Array.isArray(rawPrastaraEntry)
+      ? (rawPrastaraEntry as Array<{ contributor?: string; contributor_local?: string; bits?: number[] }>)
+      : Array.isArray(rawPrastaraEntry?.rows)
+        ? rawPrastaraEntry.rows
+        : [];
 
   return (
+    <KundliSectionGuard>
     <div className="space-y-8">
       {/* A. Shadbala (6 Components + Ishta/Kashta), Vimsopaka Bala & Panchadha Maitri */}
       {(shadbala || vimsopaka.length > 0 || maitri) && (
@@ -361,16 +386,20 @@ export function KundliHorosoftSections({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-amber-100">
-                    {curPrastaraRows.map((row, idx) => (
-                      <tr key={`pr-${idx}`}>
-                        <td className="py-1.5 px-3 font-semibold text-[#2D1A10]">{row.source_local ?? row.source}</td>
-                        {row.bindus.map((b, bi) => (
-                          <td key={bi} className={`py-1.5 px-1.5 text-center ${b ? "font-bold text-emerald-700" : "text-slate-400"}`}>
-                            {b}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
+                    {curPrastaraRows.map((row, idx) => {
+                      const bits = Array.isArray(row?.bits) ? row.bits : [];
+                      const lbl = String(row?.contributor_local ?? row?.contributor ?? "");
+                      return (
+                        <tr key={`pr-${idx}`}>
+                          <td className="py-1.5 px-3 font-semibold text-[#2D1A10]">{lbl}</td>
+                          {bits.map((b: number, bi: number) => (
+                            <td key={bi} className={`py-1.5 px-1.5 text-center ${b ? "font-bold text-emerald-700" : "text-slate-400"}`}>
+                              {b}
+                            </td>
+                          ))}
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -449,15 +478,25 @@ export function KundliHorosoftSections({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-amber-100">
-                  {yoginiList.slice(0, 16).map((y, idx) => (
-                    <tr key={`yog-${idx}`} className={y.is_current ? "bg-amber-50/80 font-bold" : ""}>
-                      <td className="py-2 px-3">{String(y.yogini_local ?? y.yogini ?? y.name ?? "")}</td>
-                      <td className="py-2 px-2 text-center">{String(y.lord_local ?? y.lord ?? "")}</td>
-                      <td className="py-2 px-2 text-center">{String(y.years ?? "")}</td>
-                      <td className="py-2 px-3 text-center">{String(y.start ?? y.start_date ?? "")}</td>
-                      <td className="py-2 px-3 text-center">{String(y.end ?? y.end_date ?? "")}</td>
-                    </tr>
-                  ))}
+                  {yoginiList.slice(0, 16).map((y, idx) => {
+                    const yogName =
+                      language === "bn"
+                        ? (y.name_bn ?? y.name)
+                        : language === "hi"
+                          ? (y.name_hi ?? y.name)
+                          : (y.name ?? y.yogini);
+                    const sDt = String(y.start ?? y.start_date ?? "").slice(0, 10);
+                    const eDt = String(y.end ?? y.end_date ?? "").slice(0, 10);
+                    return (
+                      <tr key={`yog-${idx}`} className={y.is_current ? "bg-amber-50/80 font-bold" : ""}>
+                        <td className="py-2 px-3">{String(yogName ?? "")}</td>
+                        <td className="py-2 px-2 text-center">{String(y.lord_local ?? y.lord ?? "")}</td>
+                        <td className="py-2 px-2 text-center">{String(y.years ?? "")}</td>
+                        <td className="py-2 px-3 text-center">{sDt}</td>
+                        <td className="py-2 px-3 text-center">{eDt}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -475,14 +514,23 @@ export function KundliHorosoftSections({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-amber-100">
-                  {charaPeriods.map((c, idx) => (
-                    <tr key={`ch-${idx}`} className={c.is_current ? "bg-amber-50/80 font-bold" : ""}>
-                      <td className="py-2 px-3">{String(c.sign_local ?? c.sign ?? "")}</td>
-                      <td className="py-2 px-2 text-center">{String(c.years ?? "")}</td>
-                      <td className="py-2 px-3 text-center">{String(c.start ?? c.start_date ?? "")}</td>
-                      <td className="py-2 px-3 text-center">{String(c.end ?? c.end_date ?? "")}</td>
-                    </tr>
-                  ))}
+                  {charaPeriods.map((c, idx) => {
+                    const sIdx = Number(c.sign ?? 0);
+                    const signFallback =
+                      sIdx >= 1 && sIdx <= 12
+                        ? pick(language, SIGNS_EN_FULL[sIdx - 1], SIGNS_BN_FULL[sIdx - 1], SIGNS_HI_FULL[sIdx - 1])
+                        : String(c.sign ?? "");
+                    const sDt = String(c.start ?? c.start_date ?? "").slice(0, 10);
+                    const eDt = String(c.end ?? c.end_date ?? "").slice(0, 10);
+                    return (
+                      <tr key={`ch-${idx}`} className={c.is_current ? "bg-amber-50/80 font-bold" : ""}>
+                        <td className="py-2 px-3">{String(c.sign_local ?? signFallback)}</td>
+                        <td className="py-2 px-2 text-center">{String(c.years ?? "")}</td>
+                        <td className="py-2 px-3 text-center">{sDt}</td>
+                        <td className="py-2 px-3 text-center">{eDt}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -801,5 +849,6 @@ export function KundliHorosoftSections({
         </div>
       )}
     </div>
+    </KundliSectionGuard>
   );
 }
