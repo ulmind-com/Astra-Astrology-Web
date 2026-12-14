@@ -1520,6 +1520,30 @@ export interface TajikaAnnualInfo {
   planets?: TajikaAnnualPlanet[];
 }
 
+export interface BnnNatalInsight {
+  badge: string;
+  headline: string;
+  detail: string;
+  tone?: string;
+}
+
+export interface BnnNatalDomain {
+  key: string;
+  title: string;
+  subtitle: string;
+  insights: BnnNatalInsight[];
+}
+
+export interface BnnNatalAnalysis {
+  system: string;
+  gender_context: string;
+  marriage_karaka: string;
+  marriage_karaka_local: string;
+  retrograde_planets: string[];
+  total_insights: number;
+  domains: BnnNatalDomain[];
+}
+
 export interface KundliCalculateResult {
   personal_details: KundliPersonalDetails;
   astronomical_info: KundliAstronomicalInfo;
@@ -1568,6 +1592,7 @@ export interface KundliCalculateResult {
   numerology_name_sync?: KundliNumerologySync | null;
   tajika_annual?: TajikaAnnualInfo | null;
   unified_event_timing?: UnifiedEventTimingItem[];
+  bnn_natal_analysis?: BnnNatalAnalysis | null;
 
   selected_language: AstrologyLanguage;
   translations?: Record<string, unknown>;

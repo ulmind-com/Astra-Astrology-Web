@@ -37,6 +37,9 @@ export function KundliEnrichmentSections({ result, language }: Props) {
   const [openTopic, setOpenTopic] = useState<string | null>(
     result.topic_reports?.[0]?.topic_key ?? null
   );
+  const [openBnnDomain, setOpenBnnDomain] = useState<string | null>(
+    result.bnn_natal_analysis?.domains?.[0]?.key ?? "retrograde_karma"
+  );
 
   const topics = result.topic_reports ?? [];
   const nsync = result.numerology_name_sync;
@@ -61,20 +64,21 @@ export function KundliEnrichmentSections({ result, language }: Props) {
     !!nakTech ||
     !!tajika;
 
-  if (!hasAny) return null;
-
   const karakaEntries: [string, JaiminiCharaKarakaInfo][] = Object.entries(
     jaimini?.chara_karakas ?? {}
   ).filter((entry): entry is [string, JaiminiCharaKarakaInfo] =>
     Boolean(entry[1] && typeof entry[1] === "object")
   );
-
   const matchedTechniques: ClientNakshatraTechniqueItem[] = Array.isArray(nakTech?.matched)
     ? nakTech.matched
     : [];
   const otherStarMatches = Array.isArray(nakTech?.other_star_matches)
     ? nakTech.other_star_matches
     : [];
+  const bnnNatal = result.bnn_natal_analysis;
+
+  const hasAnyUpdated = hasAny || (Array.isArray(bnnNatal?.domains) && bnnNatal.domains.length > 0);
+  if (!hasAnyUpdated) return null;
 
   return (
     <div className="space-y-8">
@@ -710,7 +714,98 @@ export function KundliEnrichmentSections({ result, language }: Props) {
         </div>
       )}
 
-      {/* 7. Unified KP + Ashtakavarga + Dasha Event Promise & Timing */}
+      {/* 7. Bhrigu Nandi Nadi (BNN) 8-Domain Natal Blueprint */}
+      {bnnNatal && Array.isArray(bnnNatal.domains) && bnnNatal.domains.length > 0 && (
+        <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                <Compass className="h-3.5 w-3.5" />
+                {pick(
+                  language,
+                  "Bhrigu Nandi Nadi · Natal & Medical Blueprint",
+                  "ভৃগু নন্দী নাড়ী · জন্মছক ও মেডিকেল বিশ্লেষণ",
+                  "भृगु नंदी नाड़ी · जन्म कुंडली एवं मेडिकल सूत्र"
+                )}
+              </span>
+              <h3 className="mt-1 text-xl sm:text-2xl font-serif font-bold text-[#2D1A10]">
+                {pick(
+                  language,
+                  "8-Domain BNN Rules: Marriage, Love, Legal, Foreign PR, Progeny, Property & Health",
+                  "৮টি নাড়ী ক্ষেত্র: বিবাহ, প্রেম, আইনি সুরক্ষা, বিদেশ/PR, সন্তান, সম্পত্তি ও মেডিকেল জ্যোতিষ",
+                  "8 नाड़ी क्षेत्र: विवाह, प्रेम, कानूनी सुरक्षा, विदेश/PR, संतान, संपत्ति व मेडिकल ज्योतिष"
+                )}
+              </h3>
+            </div>
+            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-950">
+              {pick(language, "Karaka:", "বিবাহ কারক:", "विवाह कारक:")}{" "}
+              {bnnNatal.marriage_karaka_local || bnnNatal.marriage_karaka}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {bnnNatal.domains.map((dom) => {
+              const isOpen = openBnnDomain === dom.key;
+              return (
+                <div
+                  key={dom.key}
+                  className="rounded-2xl border border-amber-200/80 bg-amber-50/30 p-4 space-y-3"
+                >
+                  <button
+                    type="button"
+                    onClick={() => setOpenBnnDomain(isOpen ? null : dom.key)}
+                    className="w-full text-left flex items-start justify-between gap-3 cursor-pointer"
+                  >
+                    <div className="space-y-0.5">
+                      <div className="font-bold text-sm text-[#2D1A10]">{dom.title}</div>
+                      <div className="text-[11px] text-[#6B4E3D]">{dom.subtitle}</div>
+                    </div>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                        {dom.insights.length}
+                      </span>
+                      {isOpen ? (
+                        <ChevronUp className="h-4 w-4 text-amber-800" />
+                      ) : (
+                        <ChevronDown className="h-4 w-4 text-amber-800" />
+                      )}
+                    </div>
+                  </button>
+
+                  {isOpen && (
+                    <div className="space-y-2.5 pt-1 border-t border-amber-200/60">
+                      {dom.insights.map((ins, iIdx) => {
+                        const badgeCls =
+                          ins.tone === "positive"
+                            ? "bg-emerald-100 text-emerald-900"
+                            : ins.tone === "caution"
+                            ? "bg-rose-100 text-rose-900"
+                            : "bg-amber-100 text-amber-950";
+                        return (
+                          <div
+                            key={`${dom.key}-${iIdx}`}
+                            className="rounded-xl bg-white/90 border border-amber-100 p-3 space-y-1 text-xs"
+                          >
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${badgeCls}`}>
+                                {ins.badge}
+                              </span>
+                              <span className="font-bold text-[#2D1A10]">{ins.headline}</span>
+                            </div>
+                            <p className="text-[#4A3326] leading-relaxed">{ins.detail}</p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* 8. Unified KP + Ashtakavarga + Dasha Event Promise & Timing */}
       <UnifiedEventTimingCard items={result.unified_event_timing} language={language} />
     </div>
   );
