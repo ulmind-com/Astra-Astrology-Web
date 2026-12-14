@@ -1904,8 +1904,6 @@ export default function KundliPage() {
               </div>
             )}
 
-            <KundliEnrichmentSections result={result} language={language} />
-
             <div className="text-center space-y-1">
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
                 {t.kundliDetailsTitle}
@@ -2730,8 +2728,6 @@ export default function KundliPage() {
               </div>
             )}
 
-            <KundliEnrichmentSections result={result} language={language} />
-
             {/* ─────────────────────────────────────────────────────────────
                 SECTION 4: Vimshottari Dasha 3x3 Grid (Screenshot 4)
             ───────────────────────────────────────────────────────────── */}
@@ -3062,8 +3058,6 @@ export default function KundliPage() {
               </div>
             )}
 
-            <KundliEnrichmentSections result={result} language={language} />
-
             {/* ─────────────────────────────────────────────────────────────
                 SECTION: Classical Doshas Analysis & Vedic Remedies (দোষ ও প্রতিকার)
             ───────────────────────────────────────────────────────────── */}
@@ -3171,8 +3165,6 @@ export default function KundliPage() {
                 </div>
               </div>
             )}
-
-            <KundliEnrichmentSections result={result} language={language} />
 
             {/* ─────────────────────────────────────────────────────────────
                 SECTION: Personalized Gemstones & Vedic Remedies (রত্ন ও রুদ্রাক্ষ)
@@ -3347,8 +3339,6 @@ export default function KundliPage() {
                 </div>
               </div>
             )}
-
-            <KundliEnrichmentSections result={result} language={language} />
           </div>
         )}
       </main>
