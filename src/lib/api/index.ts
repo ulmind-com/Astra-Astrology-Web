@@ -1396,11 +1396,26 @@ export const aiAstrologerApi = {
   chat: (body: {
     message: string;
     session_id?: string;
+    birth_details?: {
+      name?: string;
+      gender?: string;
+      day: number;
+      month: number;
+      year: number;
+      hour: number;
+      minute: number;
+      place?: string;
+      lat?: number;
+      lon?: number;
+      timezone?: number;
+      timezone_name?: string;
+    };
     birth_date?: string;
     birth_time?: string;
     birth_place?: string;
     latitude?: number;
     longitude?: number;
+    kundli_context?: Record<string, unknown>;
     preferred_language?: string;
   }) => api.post<AIChatResponse>(endpoints.aiAstrologer.chat, body),
 

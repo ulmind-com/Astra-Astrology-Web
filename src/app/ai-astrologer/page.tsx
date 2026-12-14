@@ -576,9 +576,9 @@ export default function AIAstrologerPage() {
     }
   };
 
-  // Auto-fill from signed-in user's profile if local birth details are not set
+  // Auto-fill from signed-in user's profile if local/linked birth details are not set
   React.useEffect(() => {
-    if (profileData?.birth && !birthDate) {
+    if (profileData?.birth && !birthDate && !linkedBirthDetails) {
       const parsed = parseProfileBirthDetails(profileData.birth);
       if (parsed.year && parsed.month && parsed.day) {
         setBirthDate(`${parsed.year}-${parsed.month}-${parsed.day}`);
@@ -593,22 +593,46 @@ export default function AIAstrologerPage() {
       if (parsed.selectedPlace?.latitude) setLatitude(parsed.selectedPlace.latitude);
       if (parsed.selectedPlace?.longitude) setLongitude(parsed.selectedPlace.longitude);
     }
-  }, [profileData, birthDate]);
+  }, [profileData, birthDate, linkedBirthDetails]);
 
   // Set greeting if message list is empty
   React.useEffect(() => {
-    if (messages.length === 0) {
-      const welcome = WELCOME_MESSAGES[language] || WELCOME_MESSAGES.bn;
-      setMessages([
-        {
-          role: "assistant",
-          content: welcome.content,
-          timestamp: new Date().toISOString(),
-          suggested_followups: welcome.suggested_followups,
-        },
-      ]);
-    } else if (messages.length === 1 && messages[0].role === "assistant") {
-      const welcome = WELCOME_MESSAGES[language] || WELCOME_MESSAGES.bn;
+    const buildGreeting = () => {
+      if (linkedChartLabel) {
+        if (language === "bn") {
+          return {
+            content: `নমস্কার! আপনার পূর্ণ কুণ্ডলী (**${linkedChartLabel}**) ও সমস্ত দশা-অষ্টকবর্গ-কেপি বিশ্লেষণ সংযুক্ত করা হয়েছে। এখন এই ছক অনুযায়ী বিবাহ, চাকরি/ব্যবসা, বিদেশ যাত্রা, দশা বা প্রতিকার সম্পর্কে যেকোনো প্রশ্ন করতে পারেন।`,
+            suggested_followups: [
+              "এই কুণ্ডলী অনুযায়ী আমার বিবাহ কখন ও কেমন হবে?",
+              "সরকারি চাকরি নাকি ব্যবসা—কোন পথে আমার উন্নতি বেশি?",
+              "বর্তমান দশা ও সাড়ে সাতির প্রভাব এবং সঠিক প্রতিকার কী?",
+            ],
+          };
+        }
+        if (language === "hi") {
+          return {
+            content: `नमस्ते! आपकी पूर्ण कुंडली (**${linkedChartLabel}**) व दशा-अष्टकवर्ग-केपी गणना जुड़ चुकी है। अब आप अपनी कुंडली के अनुसार विवाह, सरकारी नौकरी या व्यापार, विदेश यात्रा और उपायों से जुड़ा कोई भी प्रश्न पूछ सकते हैं।`,
+            suggested_followups: [
+              "मेरी कुंडली के अनुसार विवाह कब और कैसा होगा?",
+              "सरकारी नौकरी या व्यापार—मेरे लिए कौन-सा मार्ग श्रेष्ठ है?",
+              "मेरी वर्तमान दशा, साढ़ेसाती और अचूक उपाय बताएं।",
+            ],
+          };
+        }
+        return {
+          content: `Namaste! Your full Vedic & KP birth chart (**${linkedChartLabel}**) is now linked with Dasha, Navamsa (D9), Ashtakavarga & Event Calculator insights. Ask anything specific about your chart below.`,
+          suggested_followups: [
+            "When will I marry according to my KP & Dasha timing?",
+            "Should I choose Government/Corporate Job or Business?",
+            "Explain my current Mahadasha, Sade Sati & best remedies.",
+          ],
+        };
+      }
+      return WELCOME_MESSAGES[language] || WELCOME_MESSAGES.bn;
+    };
+
+    if (messages.length === 0 || (messages.length === 1 && messages[0].role === "assistant")) {
+      const welcome = buildGreeting();
       setMessages([
         {
           role: "assistant",
@@ -618,7 +642,7 @@ export default function AIAstrologerPage() {
         },
       ]);
     }
-  }, [language]);
+  }, [language, linkedChartLabel]);
 
   // Smooth scroll within the message container
   React.useEffect(() => {
@@ -937,23 +961,66 @@ export default function AIAstrologerPage() {
     streamRef.current?.abort();
     streamRef.current = controller;
 
+    let streamed = "";
+    const reqBody = {
+      message: query,
+      session_id: sessionId || undefined,
+      birth_details: linkedBirthDetails || undefined,
+      birth_date: birthDate || undefined,
+      birth_time: birthTime || undefined,
+      birth_place: birthPlace || undefined,
+      latitude: latitude || (birthPlace ? 22.5726 : undefined),
+      longitude: longitude || (birthPlace ? 88.3639 : undefined),
+      kundli_context: linkedKundliContext || undefined,
+      preferred_language: language,
+    };
+
+    const applyFinalReply = (
+      replyText: string,
+      sid?: string,
+      toolsCalled?: string[],
+      citations?: AIChatMessage["citations"],
+      followups?: string[],
+    ) => {
+      if (sid && sid !== sessionId) {
+        setSessionId(sid);
+        localStorage.setItem("astra_ai_session_id", sid);
+      }
+      setStatusLine(null);
+      setMessages((prev) => {
+        const next = [...prev];
+        let targetIdx = -1;
+        for (let i = next.length - 1; i >= 0; i--) {
+          if (next[i].id === asstMsgId) {
+            targetIdx = i;
+            break;
+          }
+        }
+        if (targetIdx === -1) {
+          for (let i = next.length - 1; i >= 0; i--) {
+            if (next[i].role === "assistant") {
+              targetIdx = i;
+              break;
+            }
+          }
+        }
+        if (targetIdx !== -1) {
+          next[targetIdx] = {
+            ...next[targetIdx],
+            content: replyText,
+            tools_called: toolsCalled,
+            citations,
+            suggested_followups: followups,
+          };
+        }
+        return next;
+      });
+      celestialAudio.playReceiveChime();
+      setLoading(false);
+    };
+
     try {
-      let streamed = "";
-      for await (const event of askAstrologer(
-        {
-          message: query,
-          session_id: sessionId || undefined,
-          birth_details: linkedBirthDetails || undefined,
-          birth_date: birthDate || undefined,
-          birth_time: birthTime || undefined,
-          birth_place: birthPlace || undefined,
-          latitude: latitude || (birthPlace ? 22.5726 : undefined),
-          longitude: longitude || (birthPlace ? 88.3639 : undefined),
-          kundli_context: linkedKundliContext || undefined,
-          preferred_language: language,
-        },
-        controller.signal,
-      )) {
+      for await (const event of askAstrologer(reqBody, controller.signal)) {
         if (event.type === "status") {
           setStatusLine(event.message);
         } else if (event.type === "delta") {
@@ -984,46 +1051,33 @@ export default function AIAstrologerPage() {
         } else if (event.type === "error") {
           throw new Error(event.message);
         } else if (event.type === "done") {
-          if (event.session_id && event.session_id !== sessionId) {
-            setSessionId(event.session_id);
-            localStorage.setItem("astra_ai_session_id", event.session_id);
-          }
-          setStatusLine(null);
-          setMessages((prev) => {
-            const next = [...prev];
-            let targetIdx = -1;
-            for (let i = next.length - 1; i >= 0; i--) {
-              if (next[i].id === asstMsgId) {
-                targetIdx = i;
-                break;
-              }
-            }
-            if (targetIdx === -1) {
-              for (let i = next.length - 1; i >= 0; i--) {
-                if (next[i].role === "assistant") {
-                  targetIdx = i;
-                  break;
-                }
-              }
-            }
-            if (targetIdx !== -1) {
-              next[targetIdx] = {
-                ...next[targetIdx],
-                content: event.reply || streamed,
-                tools_called: event.tools_called,
-                citations: event.citations as AIChatMessage["citations"],
-                suggested_followups: event.suggested_followups,
-              };
-            }
-            return next;
-          });
-          celestialAudio.playReceiveChime();
-          setLoading(false);
+          applyFinalReply(
+            event.reply || streamed,
+            event.session_id,
+            event.tools_called,
+            event.citations as AIChatMessage["citations"],
+            event.suggested_followups,
+          );
           break;
         }
       }
     } catch (err: unknown) {
       if ((err as { name?: string })?.name === "AbortError") return;
+      if (!streamed) {
+        try {
+          const fallbackRes = await aiAstrologerApi.chat(reqBody);
+          applyFinalReply(
+            fallbackRes.reply,
+            fallbackRes.session_id,
+            fallbackRes.tools_called,
+            fallbackRes.citations as AIChatMessage["citations"],
+            fallbackRes.suggested_followups,
+          );
+          return;
+        } catch {
+          // fall through to standard toast error below
+        }
+      }
       setMessages((prev) => prev.filter((m) => !(m.id === asstMsgId && !m.content)));
       console.error("Chat error:", err);
       toast.error(
@@ -1311,25 +1365,59 @@ export default function AIAstrologerPage() {
 
               {/* Attached Kundli Context Banner when navigated from /kundli */}
               {linkedChartLabel && (
-                <div className="mx-auto max-w-2xl rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-purple-50 px-4 py-3 shadow-sm flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5 text-left">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
-                      <Sparkles className="size-4" />
-                    </span>
-                    <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">
-                        {language === "bn"
-                          ? "পূর্ণ কুণ্ডলী কনটেক্সট সংযুক্ত"
-                          : language === "hi"
-                            ? "पूर्ण कुंडली संदर्भ जुड़ा है"
-                            : "Full Kundli Chart Context Linked"}
+                <div className="mx-auto max-w-2xl rounded-2xl border border-indigo-200 bg-gradient-to-r from-indigo-50 via-white to-purple-50 px-4 py-3.5 shadow-sm space-y-2.5">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 text-left">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white">
+                        <Sparkles className="size-4" />
+                      </span>
+                      <div>
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">
+                          {language === "bn"
+                            ? "পূর্ণ কুণ্ডলী কনটেক্সট সংযুক্ত"
+                            : language === "hi"
+                              ? "पूर्ण कुंडली संदर्भ जुड़ा है"
+                              : "Full Kundli Chart Context Linked"}
+                        </div>
+                        <div className="text-xs font-bold text-slate-900">{linkedChartLabel}</div>
                       </div>
-                      <div className="text-xs font-bold text-slate-900">{linkedChartLabel}</div>
                     </div>
+                    <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 shrink-0">
+                      ✓ {t.kundliLinked}
+                    </span>
                   </div>
-                  <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 shrink-0">
-                    ✓ {t.kundliLinked}
-                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(language === "bn"
+                      ? [
+                          "আমার বিবাহ কখন হবে?",
+                          "সরকারি চাকরি নাকি ব্যবসা?",
+                          "বিদেশ যাত্রা ও সম্পত্তি যোগ?",
+                          "সাড়ে সাতি ও প্রতিকার বলুন",
+                        ]
+                      : language === "hi"
+                        ? [
+                            "मेरा विवाह कब होगा?",
+                            "सरकारी नौकरी या व्यापार?",
+                            "विदेश यात्रा व संपत्ति योग?",
+                            "दशा, साढ़ेसाती व उपाय",
+                          ]
+                        : [
+                            "When will I marry?",
+                            "Govt Job vs Business?",
+                            "Foreign settlement timing?",
+                            "My Dasha & best remedies",
+                          ]
+                    ).map((q) => (
+                      <button
+                        key={q}
+                        type="button"
+                        onClick={() => void handleSendMessage(q)}
+                        className="rounded-full border border-indigo-200 bg-white hover:bg-indigo-600 hover:text-white px-2.5 py-1 text-[11px] font-semibold text-indigo-900 transition-colors cursor-pointer"
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
 
@@ -1641,7 +1729,32 @@ export default function AIAstrologerPage() {
                 <span>{t.transcribing}</span>
               </div>
             ) : (
-              <form
+              <div className="space-y-1.5">
+                {linkedChartLabel && (
+                  <div className="flex items-center justify-between rounded-xl border border-indigo-200/80 bg-indigo-50/70 px-3 py-1 text-[11px] text-indigo-900">
+                    <span className="truncate font-semibold">
+                      ✦ {language === "bn" ? "সংযুক্ত ছক:" : language === "hi" ? "संलग्न कुंडली:" : "Active Kundli:"}{" "}
+                      <strong>{linkedChartLabel}</strong>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setLinkedChartLabel(null);
+                        setLinkedKundliContext(null);
+                        setLinkedBirthDetails(null);
+                        try {
+                          sessionStorage.removeItem("astra_kundli_ai_context");
+                        } catch {
+                          // ignore
+                        }
+                      }}
+                      className="ml-2 shrink-0 text-[10px] font-bold text-indigo-700 hover:underline cursor-pointer"
+                    >
+                      {language === "bn" ? "সরিয়ে দিন" : language === "hi" ? "हटाएँ" : "Detach"}
+                    </button>
+                  </div>
+                )}
+                <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   handleSendMessage();
@@ -1687,6 +1800,7 @@ export default function AIAstrologerPage() {
                   <span className="hidden sm:inline">{t.send}</span>
                 </button>
               </form>
+              </div>
             )}
 
             {/* Footer Disclaimer */}

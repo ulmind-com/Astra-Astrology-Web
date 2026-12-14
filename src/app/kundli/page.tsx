@@ -604,18 +604,38 @@ export default function KundliPage() {
       timezone_name: lastPayload.timezone_name ?? undefined,
     };
 
+    const dashaCards = Array.isArray(result.dashas_grid)
+      ? result.dashas_grid.map((md) => ({
+          title: md.title,
+          lord: md.lord,
+          years: md.years,
+          antardashas: Array.isArray(md.antardashas)
+            ? md.antardashas.map((ad) => ({
+                lord: ad.lord,
+                duration: ad.duration,
+                end_date: ad.end_date,
+              }))
+            : [],
+        }))
+      : [];
+
     const kundliContext = {
       personal_details: result.personal_details,
       astro_positions: result.astro_positions,
       planetary_info: result.planetary_info,
       d1_asc_sign: result.d1_asc_sign,
       d1_planets: result.d1_planets,
+      d9_asc_sign: result.d9_asc_sign,
+      d9_planets: result.d9_planets,
       current_dasha: result.current_dasha,
+      dashas_grid: dashaCards,
       yogas_status: result.yogas_status,
       doshas_analysis: result.doshas_analysis,
       ashtakavarga: result.ashtakavarga,
       unified_event_timing: result.unified_event_timing,
       tajika_annual: result.tajika_annual,
+      topic_reports: result.topic_reports,
+      numerology_name_sync: result.numerology_name_sync,
       siddh_sutras: result.siddh_sutras,
     };
 
@@ -628,7 +648,7 @@ export default function KundliPage() {
         "astra_kundli_ai_context",
         JSON.stringify({ birthDetails, kundliContext, label }),
       );
-      router.push("/ai-astrologer?source=kundli");
+      router.push(`/ai-astrologer?source=kundli&k=${Date.now()}`);
     } catch {
       toast.error(
         language === "bn"
