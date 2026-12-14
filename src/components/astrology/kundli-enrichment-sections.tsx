@@ -3,6 +3,7 @@
 import { useState } from "react";
 import {
   Activity,
+  Calendar,
   ChevronDown,
   ChevronUp,
   Compass,
@@ -19,6 +20,8 @@ import type {
   JaiminiCharaKarakaInfo,
   KundliCalculateResult,
   KundliTopicReportItem,
+  TajikaAnnualPlanet,
+  TajikaOfficeBearer,
 } from "@/types/astrology";
 
 interface Props {
@@ -44,6 +47,7 @@ export function KundliEnrichmentSections({ result, language }: Props) {
   const rpMoon = result.rashi_profile_moon;
   const kpInsights = result.kaal_purusha_insights ?? [];
   const nakTech = result.client_nakshatra_techniques;
+  const tajika = result.tajika_annual;
 
   const hasAny =
     topics.length > 0 ||
@@ -53,7 +57,8 @@ export function KundliEnrichmentSections({ result, language }: Props) {
     !!jaimini ||
     !!drishti ||
     kpInsights.length > 0 ||
-    !!nakTech;
+    !!nakTech ||
+    !!tajika;
 
   if (!hasAny) return null;
 
@@ -378,9 +383,15 @@ export function KundliEnrichmentSections({ result, language }: Props) {
                         key={abbr}
                         className="rounded-xl border border-amber-200/60 bg-white px-2.5 py-1.5"
                       >
-                        <div className="text-[10px] font-bold text-amber-800">{abbr}</div>
-                        <div className="font-semibold text-[#2D1A10]">{info.planet}</div>
-                        <div className="text-[10px] text-[#6B4E3D]">{info.sign}</div>
+                        <div className="text-[10px] font-bold text-amber-800">
+                          {abbr} · {info.karaka_name || ""}
+                        </div>
+                        <div className="font-semibold text-[#2D1A10]">
+                          {info.planet_local || info.planet}
+                        </div>
+                        <div className="text-[10px] text-[#6B4E3D]">
+                          {info.sign_local || info.sign}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -403,20 +414,28 @@ export function KundliEnrichmentSections({ result, language }: Props) {
                 </h3>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs max-h-80 overflow-y-auto pr-1">
-                {drishti.houses.map((row: GrahaDrishtiHouseRow) => (
-                  <div
-                    key={row.house}
-                    className="rounded-xl border border-amber-200/70 bg-amber-50/30 p-2.5 space-y-0.5"
-                  >
-                    <div className="flex items-center justify-between font-bold text-[#2D1A10]">
-                      <span>H{row.house}</span>
-                      <span className="text-[10px] text-amber-900">{row.verdict}</span>
+                {drishti.houses.map((row: GrahaDrishtiHouseRow) => {
+                  const benList = row.benefic_local ?? row.benefic ?? [];
+                  const malList = row.malefic_local ?? row.malefic ?? [];
+                  return (
+                    <div
+                      key={row.house}
+                      className="rounded-xl border border-amber-200/70 bg-amber-50/30 p-2.5 space-y-0.5"
+                    >
+                      <div className="flex items-center justify-between gap-2 font-bold text-[#2D1A10]">
+                        <span>
+                          {pick(language, `H${row.house}`, `ভাব ${row.house}`, `भाव ${row.house}`)}
+                        </span>
+                        <span className="text-[10px] text-amber-900">
+                          {row.verdict_local || row.verdict}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-[#574133]">
+                        + {benList.join(", ") || "-"} | − {malList.join(", ") || "-"}
+                      </div>
                     </div>
-                    <div className="text-[11px] text-[#574133]">
-                      + {(row.benefic ?? []).join(", ") || "-"} | − {(row.malefic ?? []).join(", ") || "-"}
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
@@ -471,7 +490,7 @@ export function KundliEnrichmentSections({ result, language }: Props) {
                       className="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-3.5 space-y-1"
                     >
                       <div className="font-bold text-[#2D1A10]">
-                        {label}: {signName} ({prof?.lord})
+                        {label}: {signName} ({prof?.lord_local || prof?.lord})
                       </div>
                       {traits && <p className="text-[#574133]">{traits}</p>}
                     </div>
@@ -509,9 +528,9 @@ export function KundliEnrichmentSections({ result, language }: Props) {
                 <Star className="h-4 w-4 text-amber-700" />
                 {pick(
                   language,
-                  `Matched Nakshatra Techniques (${nakTech?.nakshatra_name || ""})`,
-                  `জন্ম নক্ষত্রের পরীক্ষিত সূত্র (${nakTech?.nakshatra_name || ""})`,
-                  `जन्म नक्षत्र की प्रमाणित विधियां (${nakTech?.nakshatra_name || ""})`
+                  `Matched Nakshatra Techniques (${nakTech?.nakshatra_name_local || nakTech?.nakshatra_name || ""})`,
+                  `জন্ম নক্ষত্রের পরীক্ষিত সূত্র (${nakTech?.nakshatra_name_local || nakTech?.nakshatra_name || ""})`,
+                  `जन्म नक्षत्र की प्रमाणित विधियां (${nakTech?.nakshatra_name_local || nakTech?.nakshatra_name || ""})`
                 )}
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
@@ -521,7 +540,9 @@ export function KundliEnrichmentSections({ result, language }: Props) {
                     className="rounded-2xl border border-amber-200/70 bg-amber-50/30 p-3.5 space-y-1"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-[#2D1A10]">{nt.theme}</span>
+                      <span className="font-bold text-[#2D1A10]">
+                        {nt.theme_local || nt.theme}
+                      </span>
                       <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
                         #{nt.technique_no}
                       </span>
@@ -530,6 +551,134 @@ export function KundliEnrichmentSections({ result, language }: Props) {
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 6. Tajika Varshaphala (Current Solar-Return Annual Year) */}
+      {tajika && (
+        <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                <Calendar className="h-3.5 w-3.5" />
+                {pick(
+                  language,
+                  `Tajika Varshaphala · Year ${tajika.target_year ?? ""}`,
+                  `তাজিক বর্ষফল · চলমান বর্ষ ${tajika.target_year ?? ""}`,
+                  `ताजिक वर्षफल · सक्रिय वर्ष ${tajika.target_year ?? ""}`
+                )}
+              </span>
+              <h3 className="mt-1 text-xl font-serif font-bold text-[#2D1A10]">
+                {pick(
+                  language,
+                  "Annual Solar Return (Muntha, Varshesha & Pancha-Adhikari)",
+                  "সৌর প্রত্যাবর্তন বর্ষফল (মুন্থা, বর্ষেশ ও পঞ্চ-অধিকারী)",
+                  "वार्षिक सौर वर्ष प्रवेश (मुंथा, वर्षेश एवं पंच-अधिकारी)"
+                )}
+              </h3>
+            </div>
+            {tajika.varsha_pravesh && (
+              <span className="rounded-xl bg-amber-100 px-3 py-1.5 text-xs font-bold text-amber-950">
+                {tajika.varsha_pravesh} {tajika.is_day_label ? `· ${tajika.is_day_label}` : ""}
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div className="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-3.5 space-y-0.5">
+              <div className="text-[#6B4E3D] font-medium">
+                {pick(language, "Varsha Lagna", "বর্ষ লগ্ন", "वर्ष लग्न")}
+              </div>
+              <div className="text-base font-bold text-[#2D1A10]">
+                {tajika.varsha_lagna_local || tajika.varsha_lagna || "-"}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-3.5 space-y-0.5">
+              <div className="text-[#6B4E3D] font-medium">
+                {pick(language, "Muntha Position", "মুন্থা অবস্থান", "मुंथा स्थिति")}
+              </div>
+              <div className="text-base font-bold text-[#2D1A10]">
+                {tajika.muntha_sign_local || tajika.muntha_sign} · H{tajika.muntha_house}
+              </div>
+              <div className="text-[11px] text-amber-900">
+                {tajika.muntha_verdict_local}
+              </div>
+            </div>
+            <div className="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-3.5 space-y-0.5">
+              <div className="text-[#6B4E3D] font-medium">
+                {pick(language, "Varshesha (Year Lord)", "বর্ষেশ (বর্ষ অধিপতি)", "वर्षेश (वर्ष स्वामी)")}
+              </div>
+              <div className="text-base font-bold text-[#2D1A10]">
+                {tajika.year_lord_local || tajika.year_lord}
+              </div>
+              {tajika.year_lord_reason_local && (
+                <div className="text-[11px] text-[#574133]">{tajika.year_lord_reason_local}</div>
+              )}
+            </div>
+            <div className="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-3.5 space-y-0.5">
+              <div className="text-[#6B4E3D] font-medium">
+                {pick(language, "Punya Saham", "পুণ্য সহম", "पुण्य सहम")}
+              </div>
+              <div className="text-base font-bold text-[#2D1A10]">
+                {tajika.punya_saham_local || tajika.punya_saham || "-"}
+              </div>
+              <div className="text-[11px] text-[#574133]">
+                {pick(language, "Age Year", "বয়স বর্ষ", "आयु वर्ष")}: {tajika.age_years ?? "-"}
+              </div>
+            </div>
+          </div>
+
+          {Array.isArray(tajika.office_bearers) && tajika.office_bearers.length > 0 && (
+            <div className="overflow-x-auto rounded-2xl border border-amber-200/80">
+              <table className="w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr className="bg-amber-100/80 text-amber-950 font-bold border-b border-amber-200">
+                    <th className="py-2.5 px-3">
+                      {pick(language, "Pancha-Adhikari Office", "পঞ্চ-অধিকারী পদ", "पंच-अधिकारी पद")}
+                    </th>
+                    <th className="py-2.5 px-3">{pick(language, "Planet", "গ্রহ", "ग्रह")}</th>
+                    <th className="py-2.5 px-3">{pick(language, "House", "ভাব", "भाव")}</th>
+                    <th className="py-2.5 px-3">{pick(language, "Tajika Aspect", "তাজিক দৃষ্টি", "ताजिक दृष्टि")}</th>
+                    <th className="py-2.5 px-3">
+                      {pick(language, "Pancha-Vargiya Bala", "পঞ্চবর্গীয় বল", "पंचवर्गीय बल")}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-amber-100 bg-white">
+                  {tajika.office_bearers.map((ob: TajikaOfficeBearer, idx: number) => (
+                    <tr key={`${ob.role}-${idx}`}>
+                      <td className="py-2 px-3 font-semibold text-[#2D1A10]">
+                        {ob.role_local || ob.role}
+                      </td>
+                      <td className="py-2 px-3 font-bold text-amber-900">
+                        {ob.planet_local || ob.planet}
+                      </td>
+                      <td className="py-2 px-3">H{ob.house}</td>
+                      <td className="py-2 px-3">{ob.aspect_local || ob.aspect}</td>
+                      <td className="py-2 px-3 font-semibold">
+                        {typeof ob.bala === "number" ? ob.bala.toFixed(2) : ob.bala} / 20
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {Array.isArray(tajika.planets) && tajika.planets.length > 0 && (
+            <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2 text-xs">
+              {tajika.planets.map((pl: TajikaAnnualPlanet) => (
+                <div
+                  key={pl.planet}
+                  className="rounded-xl border border-amber-200/70 bg-amber-50/30 p-2 text-center"
+                >
+                  <div className="font-bold text-[#2D1A10]">{pl.planet_local || pl.planet}</div>
+                  <div className="text-[11px] font-semibold text-amber-900">H{pl.house}</div>
+                  <div className="text-[10px] text-[#6B4E3D] truncate">{pl.position_local || pl.position}</div>
+                </div>
+              ))}
             </div>
           )}
         </div>

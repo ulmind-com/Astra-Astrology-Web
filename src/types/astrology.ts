@@ -1370,9 +1370,13 @@ export interface AvakhadaChakraInfo {
 
 export interface JaiminiCharaKarakaInfo {
   planet: string;
+  planet_local?: string;
   sign?: string;
+  sign_local?: string;
   degree_in_sign?: number;
+  degree_str?: string;
   karaka_name?: string;
+  role?: string;
 }
 
 export interface JaiminiSummaryInfo {
@@ -1387,6 +1391,9 @@ export interface GrahaDrishtiHouseRow {
   benefic?: string[];
   malefic?: string[];
   verdict?: string;
+  benefic_local?: string[];
+  malefic_local?: string[];
+  verdict_local?: string;
 }
 
 export interface GrahaDrishtiSummary {
@@ -1399,6 +1406,7 @@ export interface ClientRashiProfile {
   name_bn?: string;
   name_hi?: string;
   lord?: string;
+  lord_local?: string;
   trait_keywords?: string[];
   classifications?: Array<{ key?: string; label?: string; value?: string }>;
 }
@@ -1406,13 +1414,62 @@ export interface ClientRashiProfile {
 export interface ClientNakshatraTechniqueItem {
   technique_no?: number | string;
   theme?: string;
+  theme_local?: string;
   rule?: string;
   because?: string[];
 }
 
 export interface ClientNakshatraTechniquesSummary {
   nakshatra_name?: string;
+  nakshatra_name_local?: string;
   matched?: ClientNakshatraTechniqueItem[];
+}
+
+export interface TajikaOfficeBearer {
+  role?: string;
+  role_local?: string;
+  planet?: string;
+  planet_local?: string;
+  house?: number;
+  aspect?: string;
+  aspect_local?: string;
+  bala?: number;
+}
+
+export interface TajikaAnnualPlanet {
+  planet?: string;
+  planet_local?: string;
+  longitude?: number;
+  position?: string;
+  position_local?: string;
+  house?: number;
+}
+
+export interface TajikaAnnualInfo {
+  target_year?: number;
+  age_years?: number;
+  varsha_pravesh?: string;
+  varsha_lagna?: string;
+  varsha_lagna_local?: string;
+  varsha_lagna_sign?: string;
+  varsha_lagna_sign_local?: string;
+  is_day?: boolean;
+  is_day_label?: string;
+  muntha_sign?: string;
+  muntha_sign_local?: string;
+  muntha_house?: number;
+  muntha_lord?: string;
+  muntha_lord_local?: string;
+  muntha_favourable?: boolean;
+  muntha_verdict_local?: string;
+  year_lord?: string;
+  year_lord_local?: string;
+  year_lord_reason?: string;
+  year_lord_reason_local?: string;
+  punya_saham?: string;
+  punya_saham_local?: string;
+  office_bearers?: TajikaOfficeBearer[];
+  planets?: TajikaAnnualPlanet[];
 }
 
 export interface KundliCalculateResult {
@@ -1461,6 +1518,7 @@ export interface KundliCalculateResult {
   client_nakshatra_techniques?: ClientNakshatraTechniquesSummary | null;
   topic_reports?: KundliTopicReportItem[];
   numerology_name_sync?: KundliNumerologySync | null;
+  tajika_annual?: TajikaAnnualInfo | null;
 
   selected_language: AstrologyLanguage;
   translations?: Record<string, unknown>;
