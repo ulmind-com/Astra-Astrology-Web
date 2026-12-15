@@ -168,10 +168,10 @@ export default function AnnualReportVerificationPage() {
               </h3>
               <p className="text-xs text-emerald-800">
                 {isBn
-                  ? "এই ১-বছরের বার্ষিক লাল কিতাব সনদটি আস্ট্রা জ্যোতিষ সনদের কেন্দ্রীয় লেজারে নিরূপিত ও সুরক্ষিত।"
+                  ? "এই ১-বছরের বার্ষিক রাশিফল (সোলার রিটার্ন) সনদটি আস্ট্রা জ্যোতিষ সনদের কেন্দ্রীয় লেজারে নিরূপিত ও সুরক্ষিত।"
                   : isHi
-                  ? "यह १-वर्षीय वार्षिक लाल किताब प्रमाणपत्र एस्ट्रा ज्योतिष केंद्रीय लेजर में सत्यापित व सुरक्षित है।"
-                  : "This 1-year Annual Lal Kitab certificate is cryptographically verified in the central Astra astrology ledger."}
+                  ? "यह १-वर्षीय वार्षिक राशिफल (सोलर रिटर्न) प्रमाणपत्र एस्ट्रा ज्योतिष केंद्रीय लेजर में सत्यापित व सुरक्षित है।"
+                  : "This 1-year Annual Horoscope (Solar Return) certificate is cryptographically verified in the central Astra astrology ledger."}
               </p>
             </div>
           </div>
@@ -206,10 +206,10 @@ export default function AnnualReportVerificationPage() {
 
             <h1 className="font-cinzel text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-950">
               {isBn
-                ? "আস্ট্রা দিব্য লাল কিতাব বার্ষিক রাশিফল সনদ"
+                ? "আস্ট্রা বার্ষিক রাশিফল (সোলার রিটার্ন) সনদ"
                 : isHi
-                ? "एस्ट्रा दिव्य लाल किताब वार्षिक राशिफल प्रमाणपत्र"
-                : "Astra Divine Lal Kitab Annual Horoscope Certificate"}
+                ? "एस्ट्रा वार्षिक राशिफल (सोलर रिटर्न) प्रमाणपत्र"
+                : "Astra Annual Horoscope (Solar Return) Certificate"}
             </h1>
 
             <p className="font-serif italic text-xs sm:text-sm font-semibold text-amber-900/90 tracking-wide">

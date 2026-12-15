@@ -267,7 +267,7 @@ export function AnnualHoroscopeGeneratorModal({
           ? "১ বছরের বার্ষিক রাশিফল সনদ সফলভাবে তৈরি হয়েছে!"
           : selectedLanguage === "hi"
           ? "1-वर्षीय वार्षिक राशिफल प्रमाणपत्र सफलतापूर्वक तैयार हो गया!"
-          : "1-Year Annual Horoscope & Lal Kitab Dossier generated successfully!"
+          : "1-Year Annual Horoscope (Solar Return) generated successfully!"
       );
       onReportGenerated(res);
       onClose();
@@ -307,10 +307,10 @@ export function AnnualHoroscopeGeneratorModal({
             </div>
             <h3 className="font-cinzel text-xl sm:text-2xl font-bold text-[#5c5156]">
               {selectedLanguage === "bn"
-                ? "১ বছরের বার্ষিক রাশিফল ও লাল কিতাব সনদ"
+                ? "১ বছরের বার্ষিক রাশিফল (সোলার রিটার্ন) ও লাল কিতাব প্রতিকার"
                 : selectedLanguage === "hi"
-                ? "1-वर्षीय वार्षिक राशिफल व लाल किताब प्रमाणपत्र"
-                : "1-Year Annual Horoscope & Lal Kitab Dossier"}
+                ? "1-वर्षीय वार्षिक राशिफल (सोलर रिटर्न) व लाल किताब उपाय"
+                : "1-Year Annual Horoscope (Solar Return) & Lal Kitab Remedies"}
             </h3>
           </div>
           <button
