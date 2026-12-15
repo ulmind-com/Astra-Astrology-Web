@@ -70,7 +70,7 @@ export function PdfReportsSection() {
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#5c5156]">{copy.subtitle}</p>
           </div>
           <Link
-            href="/reports"
+            href="/shop#pdf-reports"
             className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-amber-300 bg-white px-5 py-2.5 text-sm font-bold text-[#8b5e0a] shadow-2xs transition-colors hover:border-amber-500 hover:bg-amber-50 sm:self-end"
           >
             {copy.viewAll}
@@ -93,7 +93,7 @@ export function PdfReportsSection() {
                 return (
                   <Link
                     key={p.slug}
-                    href={`/reports/${p.slug}`}
+                    href={`/shop/reports/${p.slug}`}
                     className="group flex flex-col overflow-hidden rounded-2xl border border-amber-200/80 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-amber-400 hover:shadow-md"
                   >
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-amber-950">

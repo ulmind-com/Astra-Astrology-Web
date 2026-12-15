@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   Award,
@@ -29,7 +30,7 @@ import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birt
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import { FeatureCoinBadge, FeatureCoinModal } from "@/components/astrology/feature-pricing-banner";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
-import { buildSelectedPlaceFallback, inferPlaceWithTimezone } from "@/lib/report-prefill";
+import { buildSelectedPlaceFallback, inferPlaceWithTimezone, saveReportPrefill } from "@/lib/report-prefill";
 import { useFeaturePricing } from "@/hooks/use-feature-pricing";
 import { useProfile } from "@/hooks/use-profile";
 import { astrologyApi } from "@/lib/api";
@@ -468,6 +469,7 @@ function AnalysisDetails({ data, ui }: { data: LalKitabAnalysis; ui: Ui }) {
 }
 
 export default function LalKitabPage() {
+  const router = useRouter();
   const { language } = useLanguage();
   const lang = (["en", "bn", "hi"].includes(language) ? language : "en") as AstrologyLanguage;
   const ui: Ui = UI[lang];
@@ -574,53 +576,33 @@ export default function LalKitabPage() {
     }
   }
 
-  async function handleDownloadPdf() {
-    if (!lastPayload || downloadingPdf) return;
-    setDownloadingPdf(true);
-    setPdfStatusText(ui.preparingPdf);
-    try {
-      const pdfPayload: LalKitabRequest = {
-        ...lastPayload,
-        language: lang,
-        varshphal_year: report?.varshphal?.year ?? lastPayload.varshphal_year ?? null,
-      };
-      let job = await astrologyApi.createLalKitabPdfJob(pdfPayload);
-      const readyAtStart = job.status === "done";
-      const deadline = Date.now() + 10 * 60 * 1000;
-      while (job.status === "queued" || job.status === "running") {
-        if (Date.now() > deadline) throw new Error(ui.failed);
-        await new Promise((r) => setTimeout(r, Math.max(1500, job.poll_after_ms || 2500)));
-        job = await astrologyApi.getLalKitabPdfJob(job.job_id);
-      }
-      if (job.status === "failed") {
-        throw new Error(job.error || ui.failed);
-      }
-      const blob = await astrologyApi.downloadLalKitabPdfJob(job.job_id);
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = job.filename || `DivinLink_LalKitab_${(name.trim() || "Seeker").replace(/\s+/g, "_")}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => window.URL.revokeObjectURL(url), 10000);
-      if (!readyAtStart && job.coins_charged > 0) refreshWallet();
-      toast.success(ui.pdfReady);
-    } catch (caught: unknown) {
-      const err = caught as { code?: string; status?: number; message?: string } | null;
-      if (err?.code === "insufficient_coins") {
-        setCoinReason("insufficient_coins");
-        setCoinModalOpen(true);
-      } else if (err?.code === "authentication_required" || err?.status === 401) {
-        setCoinReason("unauthorized");
-        setCoinModalOpen(true);
-      } else {
-        toast.error(err?.message || ui.failed);
-      }
-    } finally {
-      setDownloadingPdf(false);
-      setPdfStatusText(null);
-    }
+  function handleDownloadPdf() {
+    const rawPlace =
+      place ??
+      buildSelectedPlaceFallback({
+        place: lastPayload?.place,
+        latitude: lastPayload?.latitude,
+        longitude: lastPayload?.longitude,
+        timezone: lastPayload?.timezone,
+        timezoneName: lastPayload?.timezone_name,
+      });
+    saveReportPrefill({
+      targetSlug: "lal-kitab-report",
+      person: {
+        name: name.trim() || report?.name || "",
+        gender: "male",
+        day,
+        month,
+        year,
+        timeKnown: true,
+        hour12: hour,
+        minute,
+        period,
+        place: inferPlaceWithTimezone(rawPlace),
+      },
+      reportLanguage: lang,
+    });
+    router.push("/shop/reports/lal-kitab-report?prefill=1");
   }
 
   const handleSubmit = (e: React.FormEvent) => {

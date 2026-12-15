@@ -227,6 +227,39 @@ export default function ProfilePage() {
         </Link>
       </div>
 
+      {/* Saved PDF Reports Card */}
+      <div className="rounded-2xl border border-amber-300/80 bg-linear-to-r from-[#fff8ec] via-white to-amber-50/40 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="size-10 rounded-xl bg-amber-950 text-amber-200 flex items-center justify-center shrink-0 shadow-xs">
+            <Sparkles className="size-5" />
+          </div>
+          <div>
+            <h3 className="font-bold text-sm text-stone-900">
+              {language === "bn"
+                ? "সেভ করা জ্যোতিষ PDF রিপোর্ট (Saved Reports)"
+                : language === "hi"
+                  ? "सेव की गई ज्योतिष रिपोर्ट्स (Saved Reports)"
+                  : "Saved Vedic Reports"}
+            </h3>
+            <p className="text-xs text-stone-500">
+              {language === "bn"
+                ? "আপনার কেনা কুণ্ডলী, লাল কিতাব, মিলন ও বর্ষফল রিপোর্ট যেকোনো সময় দেখুন ও PDF ডাউনলোড করুন"
+                : language === "hi"
+                  ? "अपनी खरीदी हुई कुंडली, लाल किताब, मिलान और वर्षफल रिपोर्ट कभी भी देखें और डाउनलोड करें"
+                  : "View your purchased Kundli, Lal Kitab, Milan & Varshphal reports anytime or download PDF"}
+            </p>
+          </div>
+        </div>
+
+        <Link
+          href="/account/reports"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-950 hover:bg-amber-900 text-white text-xs font-bold transition-all shadow-xs shrink-0"
+        >
+          <span>{language === "bn" ? "রিপোর্ট দেখুন" : language === "hi" ? "रिपोर्ट देखें" : "Open Saved Reports"}</span>
+          <ArrowRight className="size-3.5" />
+        </Link>
+      </div>
+
       {/* Astrologer Blocked Seekers Quick Card */}
       {profile.role === "astrologer" && (
         <div className="rounded-2xl border border-red-300/80 bg-linear-to-r from-red-50 via-white to-stone-50 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">

@@ -90,6 +90,12 @@ export interface ReportOrder {
   refunded_at: string | null;
   can_download: boolean;
   filename: string | null;
+  report_bytes?: number;
+}
+
+export interface ReportOrderDataResponse {
+  order: ReportOrder;
+  report_data: Record<string, unknown>;
 }
 
 export interface ReportCheckoutResponse {

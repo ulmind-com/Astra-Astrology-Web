@@ -50,7 +50,7 @@ export function CalculatorReportCta({
     if (prefill) {
       saveReportPrefill({ ...prefill, targetSlug: slug, reportLanguage: rLang });
     }
-    router.push(`/reports/${slug}?prefill=1`);
+    router.push(`/shop/reports/${slug}?prefill=1`);
   }
 
   return (

@@ -5,6 +5,7 @@ import {
   Banknote,
   CalendarDays,
   CalendarHeart,
+  FileText,
   Flame,
   GraduationCap,
   Heart,
@@ -26,6 +27,7 @@ import { useAuth, useRequireAuth } from "@/providers/auth-provider";
 const BASE_NAV = [
   { href: "/account", label: "Profile", icon: UserRound },
   { href: "/account/orders", label: "My Orders", icon: Package },
+  { href: "/account/reports", label: "Saved Reports", icon: FileText },
   { href: "/account/purohit-bookings", label: "Puja Bookings", icon: Flame },
   { href: "/account/courses", label: "My Courses", icon: GraduationCap },
   { href: "/account/favorites", label: "Favorite Astrologers", icon: Heart },
@@ -78,7 +80,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
               <div className="relative -mx-4 px-4 sm:mx-0 sm:px-0 overflow-hidden sm:overflow-visible">
                 <ul className="flex gap-2 overflow-x-auto pb-3 pt-1 scrollbar-none md:flex-col md:overflow-visible md:p-0 md:gap-1.5">
                   {navItems.map((item) => {
-                    const active = pathname === item.href;
+                    const active = pathname === item.href || (item.href === "/account/reports" && pathname.startsWith("/account/reports"));
                     return (
                       <li key={item.href} className="shrink-0 md:w-full">
                         <Link

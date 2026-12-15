@@ -43,6 +43,7 @@ import { CardTilt } from "@/components/ui/card-tilt";
 import { ShopFilterDrawer } from "@/components/shop/ShopFilterDrawer";
 import { ShopTrustMarquee } from "@/components/shop/ShopTrustMarquee";
 import { ShopProductDetailOverlay } from "@/components/shop/ShopProductDetailOverlay";
+import { ShopPdfReportsSection } from "@/components/reports/shop-pdf-reports-section";
 import "@/components/shop/shop-cinematic.css";
 import initialProductsData from "@/lib/initial-shop-products.json";
 import initialCategoriesData from "@/lib/initial-shop-categories.json";
@@ -600,6 +601,9 @@ function ShopInner() {
 
         {/* 6. Promotional 100% Wallet Cashback Strip */}
         <CashbackPromoBanner />
+
+        {/* 6.5. Personalised Vedic PDF Reports Section (#pdf-reports) */}
+        <ShopPdfReportsSection />
 
         {/* 7. Category-Wise Product Catalog (#products) */}
         <section id="products" className="space-y-8 pt-4 scroll-mt-24">

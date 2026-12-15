@@ -32,7 +32,7 @@ import { DivinLinkQrCard } from "@/components/ui/divinlink-qr-card";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
-import { inferPlaceWithTimezone } from "@/lib/report-prefill";
+import { inferPlaceWithTimezone, saveReportPrefill } from "@/lib/report-prefill";
 import { astrologyApi } from "@/lib/api";
 import { useAuth } from "@/providers/auth-provider";
 import { useProfile } from "@/hooks/use-profile";
@@ -258,6 +258,26 @@ export default function AnnualHoroscopePage() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleRedirectPdf = () => {
+    saveReportPrefill({
+      targetSlug: "varshphal-2027",
+      person: {
+        name: clientName.trim() || report?.personal_details.name || "",
+        gender,
+        day: birthDay,
+        month: birthMonth,
+        year: birthYear,
+        timeKnown: true,
+        hour12: birthHour,
+        minute: birthMinute,
+        period: birthPeriod,
+        place: inferPlaceWithTimezone(selectedPlace),
+      },
+      reportLanguage: lang,
+    });
+    router.push("/shop/reports/varshphal-2027?prefill=1");
   };
 
   const handlePrint = () => {
@@ -579,11 +599,19 @@ export default function AnnualHoroscopePage() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={handlePrint}
+                  onClick={handleRedirectPdf}
                   className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-5 py-2 text-xs font-bold text-white shadow-md hover:bg-amber-700 cursor-pointer"
                 >
-                  <Printer className="size-3.5" />
-                  <span>{lang === "bn" ? "PDF ডাউনলোড / প্রিন্ট" : lang === "hi" ? "PDF डाउनलोड / प्रिंट" : "Download PDF / Print"}</span>
+                  <Sparkles className="size-3.5" />
+                  <span>{lang === "bn" ? "PDF রিপোর্ট ডাউনলোড" : lang === "hi" ? "PDF रिपोर्ट डाउनलोड" : "Download PDF Report"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handlePrint}
+                  className="p-2 rounded-full border border-stone-300 bg-white hover:bg-stone-100 cursor-pointer"
+                  title="Print view"
+                >
+                  <Printer className="size-4 text-stone-600" />
                 </button>
                 <button
                   type="button"

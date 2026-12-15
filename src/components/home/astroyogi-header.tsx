@@ -278,7 +278,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           },
           {
             label: "ব্যক্তিগত PDF রিপোর্ট",
-            href: "/reports",
+            href: "/shop#pdf-reports",
             desc: "কুন্ডলী, লাল কিতাব, মিলন ও বর্ষফল ২০২৭-এর বিস্তারিত PDF",
             icon: FileText,
             badge: "PDF",
@@ -511,7 +511,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           },
           {
             label: "व्यक्तिगत PDF रिपोर्ट",
-            href: "/reports",
+            href: "/shop#pdf-reports",
             desc: "कुंडली, लाल किताब, मिलान और वर्षफल 2027 की विस्तृत PDF",
             icon: FileText,
             badge: "PDF",
@@ -744,7 +744,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
         },
         {
           label: "Personal PDF Reports",
-          href: "/reports",
+          href: "/shop#pdf-reports",
           desc: "Detailed Kundli, Lal Kitab, Milan & Varshphal 2027 reports",
           icon: FileText,
           badge: "PDF",
@@ -1281,6 +1281,14 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                         >
                           <FileText className="size-4 text-amber-600 shrink-0" />
                           <span>{language === "bn" ? "অর্ডারের ইতিহাস" : language === "hi" ? "ऑर्डर इतिहास" : "Order History"}</span>
+                        </Link>
+                        <Link
+                          href="/account/reports"
+                          onClick={() => setProfileDropdownOpen(false)}
+                          className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium text-[#3a3235] hover:bg-[#fbeee5] hover:text-[#1d1a1c] transition-colors"
+                        >
+                          <Sparkles className="size-4 text-amber-600 shrink-0" />
+                          <span>{language === "bn" ? "সেভড রিপোর্টস (PDF)" : language === "hi" ? "सेव्ड रिपोर्ट्स (PDF)" : "Saved Reports (PDF)"}</span>
                         </Link>
                         <Link
                           href="/support"

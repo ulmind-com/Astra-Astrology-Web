@@ -57,7 +57,7 @@ import {
 import { GocharSection } from "@/components/astrology/gochar-section";
 import { PlanetaryStrengthRadarChart } from "@/components/astrology/planetary-strength-radar-chart";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
-import { buildSelectedPlaceFallback, inferPlaceWithTimezone, parseTimeStringsToDraft } from "@/lib/report-prefill";
+import { buildSelectedPlaceFallback, inferPlaceWithTimezone, parseTimeStringsToDraft, saveReportPrefill } from "@/lib/report-prefill";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import { usePlatform } from "@/providers/realtime-provider";
@@ -1135,198 +1135,36 @@ export default function KundliPage() {
     }
   };
 
-  // Full Horosoft Model 7 Vector PDF Download Handler
-  const handleDownloadPdf = async () => {
-    const access = checkAccess("kundli_pdf");
-    if (!access.allowed) {
-      if (access.reason === "disabled") {
-        toast.error(language === "bn" ? "পিডিএফ ডাউনলোড সাময়িকভাবে নিষ্ক্রিয় রয়েছে" : language === "hi" ? "PDF डाउनलोड अस्थायी रूप से बंद है" : "PDF download is currently disabled");
-        return;
-      }
-      setCoinModalReason(access.reason || "insufficient_coins");
-      setCoinModalOpen(true);
-      return;
-    }
-
-    const d = parseInt(day, 10);
-    const m = parseInt(month, 10);
-    const y = parseInt(year, 10);
-    const parsedHour = parseInt(hour, 10) || 12;
-    const parsedMinute = parseInt(minute, 10) || 0;
-    const parsedSecond = parseInt(second, 10) || 0;
-    const effectivePeriod = period || "PM";
-    const effectiveLat =
-      selectedPlace?.latitude != null
-        ? selectedPlace.latitude
-        : latitude != null && !isNaN(latitude)
-        ? latitude
-        : 22.5726;
-    const effectiveLon =
-      selectedPlace?.longitude != null
-        ? selectedPlace.longitude
-        : longitude != null && !isNaN(longitude)
-        ? longitude
-        : 88.3639;
-    const rawTz =
-      selectedPlace?.timezoneOffset != null && !isNaN(selectedPlace.timezoneOffset)
-        ? selectedPlace.timezoneOffset
-        : parseFloat(timezone);
-    const effectiveTz = typeof rawTz === "number" && !isNaN(rawTz) ? rawTz : 5.5;
-    const effectivePlace = selectedPlace?.place ?? (place.trim() || "Kolkata, West Bengal, India");
-    const effectiveTzName =
-      selectedPlace?.timezoneName ||
-      (typeof profile?.birth?.timezone === "string" && isNaN(Number(profile.birth.timezone))
-        ? profile.birth.timezone
-        : null);
-
-    const payload: KundliCalculatePayload = {
-      name: name.trim() || (language === "bn" ? "জাতক / জাতিকা" : language === "hi" ? "जातक" : "Jataka"),
-      gender,
-      day: isNaN(d) ? 1 : d,
-      month: isNaN(m) ? 1 : m,
-      year: isNaN(y) ? 1995 : y,
-      hour: parsedHour,
-      minute: parsedMinute,
-      second: parsedSecond,
-      period: effectivePeriod,
-      place: effectivePlace,
-      latitude: effectiveLat,
-      longitude: effectiveLon,
-      timezone: effectiveTz,
-      timezone_name: effectiveTzName,
-      ayanamsa,
-      house_system: houseSystem,
-      chart_style:
-        chartStyle === "wheel"
-          ? "north_indian"
-          : chartStyle === "south"
-          ? "south_indian"
-          : chartStyle === "east"
-          ? "east_indian"
-          : "north_indian",
-      language: pdfLanguage,
-    };
-
-    const tr = (bn: string, hi: string, en: string) =>
-      language === "bn" ? bn : language === "hi" ? hi : en;
-    const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
-    const jobError = (message: string, code: string) =>
-      Object.assign(new Error(message), { code });
-
-    pdfCancelledRef.current = false;
-    setDownloadingPdf(true);
-    setPdfStatusText(null);
-    try {
-      // The server builds the PDF in the background (it can take a few minutes)
-      // and takes coins only once it is ready; asking again for the same report is free.
-      let job = await astrologyApi.createKundliPdfJob(payload);
-      const readyAtStart = job.status === "done";
-      const deadline = Date.now() + 20 * 60 * 1000;
-      let networkErrors = 0;
-
-      while (job.status === "queued" || job.status === "running") {
-        if (pdfCancelledRef.current) return;
-        setPdfStatusText(
-          job.status === "queued" && job.queue_position > 0
-            ? tr(
-                `লাইনে অপেক্ষা · আগে ${job.queue_position}টি রিপোর্ট`,
-                `कतार में · आगे ${job.queue_position} रिपोर्ट`,
-                `In queue · ${job.queue_position} ahead`
-              )
-            : tr("পিডিএফ তৈরি হচ্ছে...", "PDF बन रही है...", "Building your PDF...")
-        );
-        if (Date.now() > deadline) {
-          throw jobError(
-            tr(
-              "পিডিএফ তৈরি হতে বেশি সময় লাগছে। একটু পরে আবার চেষ্টা করুন — কয়েন দু'বার কাটবে না।",
-              "PDF बनने में अधिक समय लग रहा है। थोड़ी देर बाद फिर प्रयास करें — कॉइन दो बार नहीं कटेंगे।",
-              "Your PDF is taking longer than usual. Please try again shortly — you won't be charged twice."
-            ),
-            "pdf_still_generating"
-          );
-        }
-        await sleep(Math.max(1500, job.poll_after_ms || 3000));
-        try {
-          job = await astrologyApi.getKundliPdfJob(job.job_id);
-          networkErrors = 0;
-        } catch (pollErr: unknown) {
-          const code = (pollErr as { code?: string } | null)?.code;
-          const transient = code === "timeout" || code === "network_error";
-          if (transient && ++networkErrors <= 6) continue;
-          throw pollErr;
-        }
-      }
-      if (pdfCancelledRef.current) return;
-
-      if (job.status === "failed") {
-        throw jobError(
-          job.error ||
-            tr(
-              "পিডিএফ জেনারেট করতে সমস্যা হয়েছে। কোনো কয়েন কাটা হয়নি।",
-              "कुंडली PDF बनाने में समस्या हुई। कोई कॉइन नहीं कटे।",
-              "Failed to generate Kundli PDF. You have not been charged."
-            ),
-          job.error_code || "generation_failed"
-        );
-      }
-
-      setPdfStatusText(tr("ডাউনলোড হচ্ছে...", "डाउनलोड हो रही है...", "Downloading..."));
-      const blob = await astrologyApi.downloadKundliPdfJob(job.job_id);
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `DivinLink_Kundli_${(name.trim() || "Jataka").replace(/\s+/g, "_")}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      // Revoke after the browser has started the download.
-      setTimeout(() => window.URL.revokeObjectURL(url), 10000);
-
-      const spent = readyAtStart ? 0 : job.coins_charged;
-      if (spent > 0) {
-        toast.success(
-          tr(
-            `${spent} কয়েন কেটে সম্পূর্ণ কুন্ডলী রিপোর্ট ডাউনলোড সম্পন্ন হয়েছে!`,
-            `${spent} कॉइन्स उपयोग कर सम्पूर्ण कुंडली PDF डाउनलोड हो गई!`,
-            `Full Kundli report downloaded successfully! (${spent} coins used)`
-          )
-        );
-        refreshWallet();
-      } else if (readyAtStart && job.coins_charged > 0) {
-        toast.success(
-          tr(
-            "এই রিপোর্টটি আগেই কেনা হয়েছে — আবার ডাউনলোড বিনামূল্যে।",
-            "यह रिपोर्ट पहले ही खरीदी जा चुकी है — दोबारा डाउनलोड निःशुल्क है।",
-            "You already paid for this report — downloaded again at no charge."
-          )
-        );
-      } else {
-        toast.success(
-          tr(
-            "সম্পূর্ণ বৈদিক কুন্ডলী রিপোর্ট ডাউনলোড সফল হয়েছে!",
-            "सम्पूर्ण वैदिक कुंडली PDF सफलतापूर्वक डाउनलोड हो गई!",
-            "Complete Vedic Kundli report downloaded successfully!"
-          )
-        );
-      }
-    } catch (err: any) {
-      console.error("PDF download error:", err);
-      if (err?.code === "insufficient_coins" || err?.code === "insufficient_balance") {
-        setCoinModalReason("insufficient_coins");
-        setCoinModalOpen(true);
-      } else if (err?.code === "authentication_required" || err?.status === 401) {
-        setCoinModalReason("unauthorized");
-        setCoinModalOpen(true);
-      } else {
-        toast.error(
-          err?.message ||
-            tr("পিডিএফ জেনারেট করতে সমস্যা হয়েছে।", "कुंडली PDF बनाने में समस्या हुई।", "Failed to generate Kundli PDF.")
-        );
-      }
-    } finally {
-      setDownloadingPdf(false);
-      setPdfStatusText(null);
-    }
+  // Option A: Redirect straight to Personalised Kundli PDF checkout in /shop with prefilled details
+  const handleDownloadPdf = () => {
+    const rawPlace =
+      selectedPlace ??
+      buildSelectedPlaceFallback({
+        place: lastPayload?.place || place,
+        latitude: lastPayload?.latitude ?? latitude,
+        longitude: lastPayload?.longitude ?? longitude,
+        timezone: lastPayload?.timezone ?? (parseFloat(timezone) || 5.5),
+        timezoneName:
+          lastPayload?.timezone_name ??
+          (typeof profile?.birth?.timezone === "string" && isNaN(Number(profile.birth.timezone))
+            ? profile.birth.timezone
+            : null),
+      });
+    const tInfo = parseTimeStringsToDraft(hour, minute, period);
+    saveReportPrefill({
+      targetSlug: "kundli-report",
+      person: {
+        name: name.trim() || result?.personal_details?.name || "",
+        gender,
+        day: parseInt(day, 10) || lastPayload?.day || 1,
+        month: parseInt(month, 10) || lastPayload?.month || 1,
+        year: parseInt(year, 10) || lastPayload?.year || 1995,
+        ...tInfo,
+        place: inferPlaceWithTimezone(rawPlace),
+      },
+      reportLanguage: pdfLanguage,
+    });
+    router.push("/shop/reports/kundli-report?prefill=1");
   };
 
   return (
@@ -3699,17 +3537,8 @@ export default function KundliPage() {
               disabled={downloadingPdf}
               className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 py-2.5 px-2.5 text-xs font-bold text-white shadow-xs press transition-all cursor-pointer disabled:opacity-60"
             >
-              {downloadingPdf ? (
-                <RefreshCw className="size-3.5 animate-spin shrink-0" />
-              ) : (
-                <Download className="size-3.5 shrink-0" />
-              )}
-              <span className="truncate">{downloadingPdf ? (pdfStatusText ?? (language === "bn" ? "ডাউনলোড..." : language === "hi" ? "डाउनलोड..." : "Downloading...")) : t.downloadBtn}</span>
-              {kundliPdfFeature?.coins != null && kundliPdfFeature.coins > 0 && (
-                <span className="ml-0.5 rounded-full bg-amber-400 px-1.5 py-0.2 text-[10px] font-extrabold text-stone-950 shrink-0">
-                  {kundliPdfFeature.coins}🪙
-                </span>
-              )}
+              <Download className="size-3.5 shrink-0" />
+              <span className="truncate">{t.downloadBtn}</span>
             </button>
 
             <Link

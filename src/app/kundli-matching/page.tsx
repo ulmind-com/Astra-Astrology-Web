@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Sparkles,
   Calendar,
@@ -53,7 +54,7 @@ import { NumberTicker } from "@/components/ui/number-ticker";
 import { fireCelestialConfetti } from "@/components/ui/confetti";
 import { AshtakootaRadarChart } from "@/components/astrology/ashtakoota-radar-chart";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
-import { inferPlaceWithTimezone, parseTimeStringsToDraft } from "@/lib/report-prefill";
+import { inferPlaceWithTimezone, parseTimeStringsToDraft, saveReportPrefill } from "@/lib/report-prefill";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import { useProfile } from "@/hooks/use-profile";
@@ -430,6 +431,7 @@ function SampleMatchReportModal({
 }
 
 export default function KundliMatchingPage() {
+  const router = useRouter();
   // Centralized Language State
   const { language, setLanguage } = useLanguage();
   const t: KundliMatchingTranslations =
@@ -3502,8 +3504,34 @@ export default function KundliMatchingPage() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => window.print()}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-xs press transition-all"
+                  onClick={() => {
+                    const gTime = parseTimeStringsToDraft(groom.hour, groom.minute, groom.period ?? "PM");
+                    const bTime = parseTimeStringsToDraft(bride.hour, bride.minute, bride.period ?? "PM");
+                    saveReportPrefill({
+                      targetSlug: "kundli-milan-report",
+                      person: {
+                        name: groom.name.trim() || result.groom.name || "",
+                        gender: groom.gender || "male",
+                        day: parseInt(groom.day, 10) || 1,
+                        month: parseInt(groom.month, 10) || 1,
+                        year: parseInt(groom.year, 10) || 1995,
+                        ...gTime,
+                        place: inferPlaceWithTimezone(groom.selectedPlace),
+                      },
+                      partner: {
+                        name: bride.name.trim() || result.bride.name || "",
+                        gender: bride.gender || "female",
+                        day: parseInt(bride.day, 10) || 1,
+                        month: parseInt(bride.month, 10) || 1,
+                        year: parseInt(bride.year, 10) || 1997,
+                        ...bTime,
+                        place: inferPlaceWithTimezone(bride.selectedPlace),
+                      },
+                      reportLanguage: language === "bn" || language === "hi" ? language : "en",
+                    });
+                    router.push("/shop/reports/kundli-milan-report?prefill=1");
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs font-bold shadow-xs press transition-all cursor-pointer"
                 >
                   <Download className="size-3.5" />
                   <span>{t.downloadPdfButton}</span>

@@ -106,6 +106,7 @@ import type {
   CourseOrderCreateResponse,
   ReportProduct,
   ReportOrder,
+  ReportOrderDataResponse,
   ReportCheckoutRequest,
   ReportCheckoutResponse,
   ReportPaymentVerifyRequest,
@@ -2279,6 +2280,9 @@ export const reportsApi = {
     api.post<ReportOrder>(endpoints.reports.verify(orderId), payload, { timeoutMs: 30000 }),
 
   getOrder: (orderId: string) => api.get<ReportOrder>(endpoints.reports.order(orderId)),
+
+  getOrderData: (orderId: string) =>
+    api.get<ReportOrderDataResponse>(endpoints.reports.orderData(orderId)),
 
   myOrders: (page = 1) =>
     api.get<PaginatedResult<ReportOrder>>(endpoints.reports.orders, { query: { page, limit: 20 } }),

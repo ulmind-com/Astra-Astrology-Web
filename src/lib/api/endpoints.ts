@@ -351,6 +351,7 @@ export const endpoints = {
     checkout: "/reports/checkout",
     orders: "/reports/orders",
     order: (id: string) => `/reports/orders/${encodeURIComponent(id)}`,
+    orderData: (id: string) => `/reports/orders/${encodeURIComponent(id)}/data`,
     verify: (id: string) => `/reports/orders/${encodeURIComponent(id)}/verify`,
     download: (id: string) => `/reports/orders/${encodeURIComponent(id)}/download`,
   },
