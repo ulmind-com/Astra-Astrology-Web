@@ -277,6 +277,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             badge: "জনপ্রিয়",
           },
           {
+            label: "ব্যক্তিগত PDF রিপোর্ট",
+            href: "/reports",
+            desc: "কুন্ডলী, লাল কিতাব, মিলন ও বর্ষফল ২০২৭-এর বিস্তারিত PDF",
+            icon: FileText,
+            badge: "PDF",
+          },
+          {
             label: "বিংশোত্তরী মহাদশা",
             href: "/dasha-calculator",
             desc: "মহাদশা, অন্তর্দশা ও প্রত্যন্তর দশা টাইমলাইন",
@@ -503,6 +510,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             badge: "लोकप्रिय",
           },
           {
+            label: "व्यक्तिगत PDF रिपोर्ट",
+            href: "/reports",
+            desc: "कुंडली, लाल किताब, मिलान और वर्षफल 2027 की विस्तृत PDF",
+            icon: FileText,
+            badge: "PDF",
+          },
+          {
             label: "विंशोत्तरी महादशा",
             href: "/dasha-calculator",
             desc: "महादशा, अंतर्दशा व वर्तमान ग्रह काल समयरेखा",
@@ -727,6 +741,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           desc: "Lal Kitab Tewa, Karmic Debts (Rin) & practical Upay",
           icon: BookOpen,
           badge: "Popular",
+        },
+        {
+          label: "Personal PDF Reports",
+          href: "/reports",
+          desc: "Detailed Kundli, Lal Kitab, Milan & Varshphal 2027 reports",
+          icon: FileText,
+          badge: "PDF",
         },
         {
           label: "Vimshottari Mahadasha",
