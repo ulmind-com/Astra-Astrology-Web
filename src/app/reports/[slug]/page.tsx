@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, CheckCircle2, Clock, Loader2, Lock, ShieldCheck } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Clock, Loader2, Lock, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import * as React from "react";
@@ -18,8 +18,13 @@ import {
 } from "@/components/reports/person-fields";
 import { loadRazorpay, razorpayConstructor, type RazorpaySuccess } from "@/components/reports/razorpay";
 import { LANGUAGE_NAMES, REPORT_COPY, reportLang, rupees, type ReportLang } from "@/components/reports/report-copy";
+import { reportDepthLabel, resolveReportCover, resolveReportSamples } from "@/components/reports/report-meta";
+import { ReportSampleGallery } from "@/components/reports/sample-gallery";
+import { useProfile } from "@/hooks/use-profile";
 import { reportsApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
+import { parseProfileBirthDetails } from "@/lib/birth-details";
+import { clearReportPrefill, inferPlaceWithTimezone, peekReportPrefill } from "@/lib/report-prefill";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import type { AstrologyLanguage } from "@/types";
@@ -42,6 +47,7 @@ export default function ReportProductPage() {
   const lang = reportLang(language);
   const ui = REPORT_COPY[lang];
   const { user, isSignedIn, loading: authLoading } = useAuth();
+  const { data: profile } = useProfile({ enabled: isSignedIn });
 
   const product = useQuery({
     queryKey: ["report-product", slug, lang],
@@ -51,24 +57,72 @@ export default function ReportProductPage() {
   });
 
   // Only read in the browser: the form is never server-rendered (it waits for the product).
-  // Brings back what was typed before the sign-in detour.
-  const [draft, setDraft] = React.useState<Draft>(() => {
+  // Prefill from calculator handoff takes precedence, else brings back sessionStorage draft.
+  const [initialState] = React.useState<{ draft: Draft; fromChart: boolean }>(() => {
     const fresh: Draft = {
       person: emptyPerson("male"),
       partner: emptyPerson("female"),
       reportLanguage: lang,
       email: null,
     };
-    if (typeof window === "undefined" || !slug) return fresh;
+    if (typeof window === "undefined" || !slug) {
+      return { draft: fresh, fromChart: false };
+    }
+    const incoming = peekReportPrefill(slug);
+    if (incoming) {
+      return {
+        draft: {
+          ...fresh,
+          person: incoming.person,
+          partner: incoming.partner ?? fresh.partner,
+          reportLanguage: incoming.reportLanguage ?? fresh.reportLanguage,
+        },
+        fromChart: true,
+      };
+    }
     try {
       const saved = sessionStorage.getItem(draftKey(slug));
-      return saved ? { ...fresh, ...(JSON.parse(saved) as Partial<Draft>) } : fresh;
+      return {
+        draft: saved ? { ...fresh, ...(JSON.parse(saved) as Partial<Draft>) } : fresh,
+        fromChart: false,
+      };
     } catch {
-      return fresh;
+      return { draft: fresh, fromChart: false };
     }
   });
+  const [draft, setDraft] = React.useState<Draft>(initialState.draft);
+  const prefilledFromChart = initialState.fromChart;
   const [showInvalid, setShowInvalid] = React.useState(false);
   const [busy, setBusy] = React.useState<null | "paying" | "verifying">(null);
+
+  React.useEffect(() => {
+    if (prefilledFromChart) clearReportPrefill();
+  }, [prefilledFromChart]);
+
+  function handleFillFromProfile() {
+    if (!profile?.birth) return;
+    const parsed = parseProfileBirthDetails(profile.birth);
+    const nextGender =
+      profile.gender === "female" || profile.gender === "other" ? profile.gender : "male";
+    const resolvedPlace = inferPlaceWithTimezone(parsed.selectedPlace ?? null);
+    setDraft((prev) => ({
+      ...prev,
+      person: {
+        ...prev.person,
+        name: profile.full_name || prev.person.name,
+        gender: nextGender,
+        day: parsed.day ? parseInt(parsed.day, 10) : prev.person.day,
+        month: parsed.month ? parseInt(parsed.month, 10) : prev.person.month,
+        year: parsed.year ? parseInt(parsed.year, 10) : prev.person.year,
+        timeKnown: Boolean(parsed.hour),
+        hour12: parsed.hour ? parseInt(parsed.hour, 10) : prev.person.hour12,
+        minute: parsed.minute ? parseInt(parsed.minute, 10) : prev.person.minute,
+        period: parsed.period ?? prev.person.period,
+        place: resolvedPlace ?? prev.person.place,
+      },
+    }));
+    toast.success(ui.prefillLoaded);
+  }
 
   const p = product.data;
   const reportLanguage: ReportLang =
@@ -182,6 +236,9 @@ export default function ReportProductPage() {
   }
 
   const off = p.mrp_paise ? Math.round((1 - p.price_paise / p.mrp_paise) * 100) : 0;
+  const coverUrl = resolveReportCover(p);
+  const samplePages = resolveReportSamples(p);
+  const depthBadge = reportDepthLabel(p, lang);
 
   return (
     <Shell>
@@ -192,7 +249,25 @@ export default function ReportProductPage() {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_440px]">
         <section className="space-y-6">
+          {coverUrl && (
+            <div className="overflow-hidden rounded-2xl border border-amber-200/80 bg-amber-950 shadow-xs">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={coverUrl} alt={p.title} className="aspect-[16/9] w-full object-cover" />
+            </div>
+          )}
           <div>
+            <div className="mb-2 flex flex-wrap gap-2">
+              {depthBadge && (
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-0.5 text-[11px] font-bold text-amber-900">
+                  <Sparkles className="size-3" />
+                  {depthBadge}
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-0.5 text-[11px] font-semibold text-emerald-800">
+                <CheckCircle2 className="size-3" />
+                {ui.instantPdfBadge}
+              </span>
+            </div>
             <h1 className="text-3xl font-bold text-amber-950">{p.title}</h1>
             <p className="mt-2 text-base text-stone-700">{p.subtitle}</p>
           </div>
@@ -229,20 +304,11 @@ export default function ReportProductPage() {
             </div>
           )}
 
-          {p.sample_pages.length > 0 && (
-            <div className="flex gap-3 overflow-x-auto pb-2">
-              {p.sample_pages.map((src) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={src}
-                  src={src}
-                  alt=""
-                  loading="lazy"
-                  className="h-64 w-auto rounded-xl border border-amber-200 bg-white"
-                />
-              ))}
-            </div>
-          )}
+          <ReportSampleGallery
+            pages={samplePages}
+            title={ui.samplePreviewTitle}
+            hint={ui.samplePreviewHint}
+          />
 
           <p className="flex gap-2 rounded-xl bg-amber-50 p-3 text-xs text-amber-900">
             <ShieldCheck className="size-4 shrink-0" />
@@ -265,6 +331,26 @@ export default function ReportProductPage() {
         </section>
 
         <form onSubmit={handleBuy} className="space-y-4 lg:sticky lg:top-24 lg:self-start" noValidate>
+          {prefilledFromChart && (
+            <div className="flex items-start gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-900">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600" />
+              <span>{ui.prefillLoaded}</span>
+            </div>
+          )}
+          {isSignedIn && profile?.birth && (
+            <button
+              type="button"
+              onClick={handleFillFromProfile}
+              className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50/70 px-4 py-2 text-xs font-bold text-amber-900 transition hover:bg-amber-100"
+            >
+              <UserCheck className="size-4 text-amber-700" />
+              {lang === "bn"
+                ? "আমার প্রোফাইল থেকে তথ্য ভরুন"
+                : lang === "hi"
+                  ? "मेरी प्रोफ़ाइल से विवरण भरें"
+                  : "Auto-fill From My Profile"}
+            </button>
+          )}
           <PersonFields
             id="person"
             title={p.couple ? ui.you : ui.forWhom}

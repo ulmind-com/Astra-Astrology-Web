@@ -28,6 +28,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import { FeatureCoinBadge, FeatureCoinModal } from "@/components/astrology/feature-pricing-banner";
+import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
+import { buildSelectedPlaceFallback, inferPlaceWithTimezone } from "@/lib/report-prefill";
 import { useFeaturePricing } from "@/hooks/use-feature-pricing";
 import { useProfile } from "@/hooks/use-profile";
 import { astrologyApi } from "@/lib/api";
@@ -790,6 +792,41 @@ export default function LalKitabPage() {
                 </button>
               </div>
             </div>
+
+            <CalculatorReportCta
+              slug="lal-kitab-report"
+              lang={lang}
+              highlight={{
+                en: "Download your 1952 Lal Kitab Tewa, Karmic Debts (Rin), 12 monthly charts & Upay PDF.",
+                bn: "আপনার ১৯৫২ লাল কিতাব টেবা, কর্মঋণ, ১২ মাসের ছক ও পরীক্ষিত প্রতিকার PDF অর্ডার করুন।",
+                hi: "अपनी 1952 लाल किताब टेवा, कर्म ऋण, 12 मासिक चार्ट व उपाय PDF प्राप्त करें।",
+              }}
+              buildPrefill={() => {
+                const rawPlace =
+                  place ??
+                  buildSelectedPlaceFallback({
+                    place: lastPayload?.place,
+                    latitude: lastPayload?.latitude,
+                    longitude: lastPayload?.longitude,
+                    timezone: lastPayload?.timezone,
+                    timezoneName: lastPayload?.timezone_name,
+                  });
+                return {
+                  person: {
+                    name: name.trim() || report.name || "",
+                    gender: "male",
+                    day,
+                    month,
+                    year,
+                    timeKnown: true,
+                    hour12: hour,
+                    minute,
+                    period,
+                    place: inferPlaceWithTimezone(rawPlace),
+                  },
+                };
+              }}
+            />
 
             {alt ? (
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-amber-400 bg-amber-50 p-4 text-sm text-amber-950 shadow-sm">

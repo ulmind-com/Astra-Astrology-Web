@@ -56,6 +56,8 @@ import {
 } from "@/components/astrology/kundli-horosoft-sections";
 import { GocharSection } from "@/components/astrology/gochar-section";
 import { PlanetaryStrengthRadarChart } from "@/components/astrology/planetary-strength-radar-chart";
+import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
+import { buildSelectedPlaceFallback, inferPlaceWithTimezone, parseTimeStringsToDraft } from "@/lib/report-prefill";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import { usePlatform } from "@/providers/realtime-provider";
@@ -2018,6 +2020,39 @@ export default function KundliPage() {
                 </div>
               </div>
             </div>
+
+            <CalculatorReportCta
+              slug="kundli-report"
+              lang={language}
+              highlight={{
+                en: "Get the complete 80+ page Horosoft, BNN, Shodashvarga, Ashtakavarga & KP Master Dossier PDF.",
+                bn: "হরোসফট, BNN, ষোড়শবর্গ, অষ্টকবর্গ ও KP সহ ৮০+ পাতার সম্পূর্ণ কুণ্ডলী মাস্টার ডসিয়ার PDF পান।",
+                hi: "होरोसॉफ्ट, BNN, षोडशवर्ग, अष्टकवर्ग व KP सहित 80+ पेज की सम्पूर्ण कुंडली PDF पाएँ।",
+              }}
+              buildPrefill={() => {
+                const rawPlace =
+                  selectedPlace ??
+                  buildSelectedPlaceFallback({
+                    place: lastPayload?.place || place,
+                    latitude: lastPayload?.latitude,
+                    longitude: lastPayload?.longitude,
+                    timezone: lastPayload?.timezone,
+                    timezoneName: lastPayload?.timezone_name,
+                  });
+                const tInfo = parseTimeStringsToDraft(hour, minute, period);
+                return {
+                  person: {
+                    name: name.trim() || result.personal_details?.name || "",
+                    gender,
+                    day: parseInt(day, 10) || lastPayload?.day || 1,
+                    month: parseInt(month, 10) || lastPayload?.month || 1,
+                    year: parseInt(year, 10) || lastPayload?.year || 1995,
+                    ...tInfo,
+                    place: inferPlaceWithTimezone(rawPlace),
+                  },
+                };
+              }}
+            />
 
             {/* Current Running Dasha Card */}
             {result.current_dasha && (

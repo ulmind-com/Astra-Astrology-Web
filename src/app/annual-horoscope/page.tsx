@@ -31,6 +31,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { DivinLinkQrCard } from "@/components/ui/divinlink-qr-card";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
+import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
+import { inferPlaceWithTimezone } from "@/lib/report-prefill";
 import { astrologyApi } from "@/lib/api";
 import { useAuth } from "@/providers/auth-provider";
 import { useProfile } from "@/hooks/use-profile";
@@ -632,6 +634,30 @@ export default function AnnualHoroscopePage() {
                 </p>
               </div>
             </div>
+
+            <CalculatorReportCta
+              slug="varshphal-2027"
+              lang={lang}
+              highlight={{
+                en: "Get the Varshphal 2027 PDF with Tajika Year Chart, Mudda Dasha, month-by-month outlook, Sahams & remedies.",
+                bn: "তাজিক বর্ষকুণ্ডলী, মুদ্দা দশা, ১২ মাসের বিস্তারিত ফল, সহম ও প্রতিকারসহ বর্ষফল ২০২৭ PDF পান।",
+                hi: "ताजिक वर्ष कुंडली, मुद्दा दशा, 12 महीनों का फल, सहम व उपाय सहित वर्षफल 2027 PDF पाएँ।",
+              }}
+              buildPrefill={() => ({
+                person: {
+                  name: clientName.trim() || report.personal_details.name || "",
+                  gender,
+                  day: birthDay,
+                  month: birthMonth,
+                  year: birthYear,
+                  timeKnown: true,
+                  hour12: birthHour,
+                  minute: birthMinute,
+                  period: birthPeriod,
+                  place: inferPlaceWithTimezone(selectedPlace),
+                },
+              })}
+            />
 
             {/* Varshpravesh (Solar Return) Chart & 9-Planet Placements */}
             {report.varshphal_planets && report.varshphal_planets.length > 0 && (

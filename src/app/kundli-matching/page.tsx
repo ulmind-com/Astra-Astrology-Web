@@ -52,6 +52,8 @@ import { parseProfileBirthDetails } from "@/lib/birth-details";
 import { NumberTicker } from "@/components/ui/number-ticker";
 import { fireCelestialConfetti } from "@/components/ui/confetti";
 import { AshtakootaRadarChart } from "@/components/astrology/ashtakoota-radar-chart";
+import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
+import { inferPlaceWithTimezone, parseTimeStringsToDraft } from "@/lib/report-prefill";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import { useProfile } from "@/hooks/use-profile";
@@ -1776,6 +1778,40 @@ export default function KundliMatchingPage() {
                 </p>
               </div>
             </div>
+
+            <CalculatorReportCta
+              slug="kundli-milan-report"
+              lang={language}
+              highlight={{
+                en: "Get the complete couple Kundli Milan PDF with 36-Guna, Dashakoot, Manglik, Dosha cancellations & BNN marriage reading.",
+                bn: "দুজনের ৩৬ গুণ অষ্টকূট, দশকূট, মাঙ্গলিক, দোষ খণ্ডন ও BNN বিবাহ বিচার সহ সম্পূর্ণ PDF পান।",
+                hi: "दोनों के 36 गुण अष्टकूट, दशकूट, मांगलिक, दोष परिहार व BNN विवाह विचार सहित PDF पाएँ।",
+              }}
+              buildPrefill={() => {
+                const gTime = parseTimeStringsToDraft(groom.hour, groom.minute, groom.period ?? "PM");
+                const bTime = parseTimeStringsToDraft(bride.hour, bride.minute, bride.period ?? "PM");
+                return {
+                  person: {
+                    name: groom.name.trim() || result.groom.name || "",
+                    gender: groom.gender || "male",
+                    day: parseInt(groom.day, 10) || 1,
+                    month: parseInt(groom.month, 10) || 1,
+                    year: parseInt(groom.year, 10) || 1995,
+                    ...gTime,
+                    place: inferPlaceWithTimezone(groom.selectedPlace),
+                  },
+                  partner: {
+                    name: bride.name.trim() || result.bride.name || "",
+                    gender: bride.gender || "female",
+                    day: parseInt(bride.day, 10) || 1,
+                    month: parseInt(bride.month, 10) || 1,
+                    year: parseInt(bride.year, 10) || 1997,
+                    ...bTime,
+                    place: inferPlaceWithTimezone(bride.selectedPlace),
+                  },
+                };
+              }}
+            />
 
             {/* 2. SIDE-BY-SIDE BASIC DETAILS TABLES matching screenshot */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
