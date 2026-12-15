@@ -345,5 +345,14 @@ export const endpoints = {
     applicationUploadDoc: "/purohits/applications/upload-document",
     applicationSubmit: "/purohits/applications/submit",
   },
+  reports: {
+    products: "/reports/products",
+    product: (slug: string) => `/reports/products/${encodeURIComponent(slug)}`,
+    checkout: "/reports/checkout",
+    orders: "/reports/orders",
+    order: (id: string) => `/reports/orders/${encodeURIComponent(id)}`,
+    verify: (id: string) => `/reports/orders/${encodeURIComponent(id)}/verify`,
+    download: (id: string) => `/reports/orders/${encodeURIComponent(id)}/download`,
+  },
 } as const;
 

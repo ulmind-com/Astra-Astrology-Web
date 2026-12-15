@@ -1078,6 +1078,7 @@ export * from "./astrology";
 export * from "./palm-reading";
 export * from "./course";
 export * from "./copilot";
+export * from "./reports";
 
 /* ------------------------------------------------------------------ Moles */
 

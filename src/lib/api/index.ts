@@ -104,6 +104,11 @@ import type {
   CourseEnrollment,
   LessonStreamData,
   CourseOrderCreateResponse,
+  ReportProduct,
+  ReportOrder,
+  ReportCheckoutRequest,
+  ReportCheckoutResponse,
+  ReportPaymentVerifyRequest,
   CoursePaymentVerifyRequest,
   CoursePaymentSyncResponse,
   CourseQuestion,
@@ -2258,6 +2263,29 @@ export interface ProductReviewUpdateInput {
   comment?: string;
   images?: string[];
 }
+
+/** Report Store: personalised PDF reports paid for in rupees. */
+export const reportsApi = {
+  listProducts: (lang: string) =>
+    api.get<ReportProduct[]>(endpoints.reports.products, { query: { lang }, auth: false }),
+
+  getProduct: (slug: string, lang: string) =>
+    api.get<ReportProduct>(endpoints.reports.product(slug), { query: { lang }, auth: false }),
+
+  checkout: (payload: ReportCheckoutRequest) =>
+    api.post<ReportCheckoutResponse>(endpoints.reports.checkout, payload, { timeoutMs: 30000 }),
+
+  verifyPayment: (orderId: string, payload: ReportPaymentVerifyRequest) =>
+    api.post<ReportOrder>(endpoints.reports.verify(orderId), payload, { timeoutMs: 30000 }),
+
+  getOrder: (orderId: string) => api.get<ReportOrder>(endpoints.reports.order(orderId)),
+
+  myOrders: (page = 1) =>
+    api.get<PaginatedResult<ReportOrder>>(endpoints.reports.orders, { query: { page, limit: 20 } }),
+
+  download: (orderId: string) =>
+    api.getBlob(endpoints.reports.download(orderId), { timeoutMs: 120000 }),
+};
 
 export const courseApi = {
   getCourses: (params?: {

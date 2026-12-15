@@ -1,0 +1,254 @@
+"use client";
+
+/** One person's birth details for a report order. */
+
+import { Calendar, Clock, User } from "lucide-react";
+
+import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
+import type { AstrologyLanguage, ReportPersonInput } from "@/types";
+
+import { REPORT_COPY, type ReportLang } from "./report-copy";
+
+export interface PersonDraft {
+  name: string;
+  gender: "male" | "female" | "other";
+  day: number;
+  month: number;
+  year: number;
+  timeKnown: boolean;
+  hour12: number;
+  minute: number;
+  period: "AM" | "PM";
+  place: SelectedPlace | null;
+}
+
+export function emptyPerson(gender: PersonDraft["gender"] = "male"): PersonDraft {
+  return {
+    name: "",
+    gender,
+    day: 1,
+    month: 1,
+    year: 1995,
+    timeKnown: true,
+    hour12: 12,
+    minute: 0,
+    period: "PM",
+    place: null,
+  };
+}
+
+/** Problems that stop the order, or null. */
+export function personProblem(p: PersonDraft, lang: ReportLang): string | null {
+  const ui = REPORT_COPY[lang];
+  if (!p.name.trim()) return ui.nameNeeded;
+  if (!p.place) return ui.placeNeeded;
+  if (!p.place.timezoneName) return ui.tzPending;
+  return null;
+}
+
+export function toPersonInput(p: PersonDraft): ReportPersonInput {
+  const place = p.place!;
+  const hour24 = (p.hour12 % 12) + (p.period === "PM" ? 12 : 0);
+  return {
+    name: p.name.trim(),
+    gender: p.gender,
+    day: p.day,
+    month: p.month,
+    year: p.year,
+    time_known: p.timeKnown,
+    hour: p.timeKnown ? hour24 : null,
+    minute: p.timeKnown ? p.minute : null,
+    place: place.displayName || place.place,
+    latitude: place.latitude,
+    longitude: place.longitude,
+    timezone_name: place.timezoneName!,
+  };
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const INPUT =
+  "w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-hidden";
+
+function clampInt(raw: string, min: number, max: number, fallback: number): number {
+  const n = parseInt(raw, 10);
+  if (Number.isNaN(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+export function PersonFields({
+  id,
+  title,
+  value,
+  onChange,
+  lang,
+  allowUnknownTime,
+  showInvalid,
+}: {
+  id: string;
+  title: string;
+  value: PersonDraft;
+  onChange: (next: PersonDraft) => void;
+  lang: ReportLang;
+  allowUnknownTime: boolean;
+  showInvalid: boolean;
+}) {
+  const ui = REPORT_COPY[lang];
+  const set = <K extends keyof PersonDraft>(key: K, v: PersonDraft[K]) => onChange({ ...value, [key]: v });
+  const thisYear = new Date().getFullYear();
+
+  return (
+    <fieldset className="space-y-4 rounded-2xl border border-amber-200/80 bg-white p-5 sm:p-6">
+      <legend className="flex items-center gap-2 px-1 text-sm font-bold text-amber-950">
+        <User className="size-4 text-amber-600" />
+        {title}
+      </legend>
+
+      <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
+        <div>
+          <label htmlFor={`${id}-name`} className="mb-1 block text-xs font-semibold text-stone-700">
+            {ui.name}
+          </label>
+          <input
+            id={`${id}-name`}
+            type="text"
+            autoComplete="name"
+            maxLength={80}
+            value={value.name}
+            onChange={(e) => set("name", e.target.value)}
+            aria-invalid={showInvalid && !value.name.trim()}
+            className={INPUT}
+          />
+        </div>
+        <div>
+          <span className="mb-1 block text-xs font-semibold text-stone-700">{ui.gender}</span>
+          <div className="grid grid-cols-3 gap-1" role="radiogroup" aria-label={ui.gender}>
+            {(["male", "female", "other"] as const).map((g) => (
+              <button
+                key={g}
+                type="button"
+                role="radio"
+                aria-checked={value.gender === g}
+                onClick={() => set("gender", g)}
+                className={`cursor-pointer rounded-xl px-3 py-2.5 text-xs font-bold ${
+                  value.gender === g ? "bg-amber-600 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                }`}
+              >
+                {ui[g]}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-stone-700">
+          <Calendar className="size-3.5 text-amber-600" />
+          {ui.date}
+        </span>
+        <div className="grid grid-cols-3 gap-3">
+          <input
+            type="number"
+            inputMode="numeric"
+            min={1}
+            max={31}
+            aria-label="day"
+            value={value.day}
+            onChange={(e) => set("day", clampInt(e.target.value, 1, 31, 1))}
+            className={`${INPUT} text-center`}
+          />
+          <select
+            aria-label="month"
+            value={value.month}
+            onChange={(e) => set("month", parseInt(e.target.value, 10))}
+            className={INPUT}
+          >
+            {MONTHS.map((m, i) => (
+              <option key={m} value={i + 1}>
+                {m}
+              </option>
+            ))}
+          </select>
+          <input
+            type="number"
+            inputMode="numeric"
+            min={1900}
+            max={thisYear}
+            aria-label="year"
+            value={value.year}
+            onChange={(e) => set("year", clampInt(e.target.value, 1900, thisYear, 1995))}
+            className={`${INPUT} text-center`}
+          />
+        </div>
+      </div>
+
+      <div>
+        <span className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-stone-700">
+          <Clock className="size-3.5 text-amber-600" />
+          {ui.time}
+        </span>
+        {value.timeKnown && (
+          <div className="grid grid-cols-3 gap-3">
+            <input
+              type="number"
+              inputMode="numeric"
+              min={1}
+              max={12}
+              aria-label="hour"
+              value={value.hour12}
+              onChange={(e) => set("hour12", clampInt(e.target.value, 1, 12, 12))}
+              className={`${INPUT} text-center`}
+            />
+            <input
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={59}
+              aria-label="minute"
+              value={value.minute}
+              onChange={(e) => set("minute", clampInt(e.target.value, 0, 59, 0))}
+              className={`${INPUT} text-center`}
+            />
+            <div className="grid grid-cols-2 gap-1">
+              {(["AM", "PM"] as const).map((p) => (
+                <button
+                  key={p}
+                  type="button"
+                  onClick={() => set("period", p)}
+                  className={`cursor-pointer rounded-xl py-2 text-xs font-bold ${
+                    value.period === p ? "bg-amber-600 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
+                  }`}
+                >
+                  {p}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {allowUnknownTime && (
+          <label className="mt-2 flex cursor-pointer items-center gap-2 text-xs text-stone-700">
+            <input
+              type="checkbox"
+              checked={!value.timeKnown}
+              onChange={(e) => set("timeKnown", !e.target.checked)}
+              className="size-4 accent-amber-600"
+            />
+            {ui.timeUnknown}
+          </label>
+        )}
+        {!value.timeKnown && <p className="mt-1 text-[11px] text-amber-800">{ui.timeUnknownNote}</p>}
+      </div>
+
+      <div>
+        <span className="mb-1 block text-xs font-semibold text-stone-700">{ui.place}</span>
+        <BirthPlaceField
+          id={`${id}-place`}
+          value={value.place}
+          onChange={(place) => set("place", place)}
+          birthDate={{ year: value.year, month: value.month, day: value.day }}
+          language={lang as AstrologyLanguage}
+          invalid={showInvalid && !value.place}
+        />
+      </div>
+    </fieldset>
+  );
+}

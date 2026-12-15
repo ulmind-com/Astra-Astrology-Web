@@ -1,0 +1,112 @@
+/** Report Store: personalised PDF reports bought with rupees (Razorpay). */
+
+import type { AstrologyLanguage } from "./astrology";
+
+export interface ReportFaq {
+  question: string;
+  answer: string;
+}
+
+export interface ReportProduct {
+  slug: string;
+  template: "kundli" | "lal_kitab" | "milan" | "varshphal" | string;
+  title: string;
+  subtitle: string;
+  description: string;
+  whats_inside: string[];
+  faq: ReportFaq[];
+  price_paise: number;
+  /** Only sent when it is higher than the price. */
+  mrp_paise: number | null;
+  languages: AstrologyLanguage[];
+  /** True when the report needs two people (Kundli Milan). */
+  couple: boolean;
+  allow_unknown_time: boolean;
+  delivery_minutes: number;
+  cover_image_url: string | null;
+  sample_pages: string[];
+  options: Record<string, unknown>;
+}
+
+export interface ReportPersonInput {
+  name: string;
+  gender: "male" | "female" | "other";
+  day: number;
+  month: number;
+  year: number;
+  time_known: boolean;
+  /** 24-hour clock; omitted when the time is not known. */
+  hour?: number | null;
+  minute?: number | null;
+  place: string;
+  latitude: number;
+  longitude: number;
+  timezone_name: string;
+}
+
+export interface ReportCheckoutRequest {
+  product_slug: string;
+  language: AstrologyLanguage;
+  person: ReportPersonInput;
+  partner?: ReportPersonInput | null;
+  email?: string | null;
+}
+
+export interface ReportPerson {
+  name: string;
+  gender: string;
+  birth: string;
+  time_known: boolean;
+  place: string;
+}
+
+export type ReportOrderStage =
+  | "awaiting_payment"
+  | "payment_failed"
+  | "expired"
+  | "preparing"
+  | "ready"
+  | "refund_in_progress"
+  | "refunded";
+
+export interface ReportOrder {
+  id: string;
+  order_number: string;
+  product_slug: string;
+  template: string;
+  title: string;
+  language: AstrologyLanguage;
+  email: string;
+  person: ReportPerson;
+  partner: ReportPerson | null;
+  amount_paise: number;
+  currency: string;
+  status: string;
+  stage: ReportOrderStage;
+  queue_position: number | null;
+  created_at: string;
+  paid_at: string | null;
+  ready_at: string | null;
+  refunded_at: string | null;
+  can_download: boolean;
+  filename: string | null;
+}
+
+export interface ReportCheckoutResponse {
+  order: ReportOrder;
+  /** An earlier attempt with the same details was paid: show the order, do not pay again. */
+  already_paid: boolean;
+  razorpay_order_id: string | null;
+  razorpay_key_id: string | null;
+  amount_paise: number;
+  currency: string;
+  name: string;
+  description: string;
+  prefill: Record<string, string>;
+}
+
+export interface ReportPaymentVerifyRequest {
+  razorpay_order_id: string;
+  razorpay_payment_id: string;
+  razorpay_signature: string;
+}
