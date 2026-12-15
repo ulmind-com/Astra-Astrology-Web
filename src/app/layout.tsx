@@ -127,8 +127,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     closeButton
                     toastOptions={{ className: "font-sans" }}
                   />
-                  <Analytics />
-                  <SpeedInsights />
+                  {process.env.NEXT_PUBLIC_VERCEL_OBSERVABILITY === "1" && (
+                    <>
+                      <Analytics />
+                      <SpeedInsights />
+                    </>
+                  )}
                 </LanguageProvider>
               </AuthProvider>
             </RealtimeProvider>

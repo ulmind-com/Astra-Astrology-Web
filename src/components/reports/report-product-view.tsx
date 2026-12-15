@@ -58,46 +58,57 @@ export function ReportProductView({ slug }: { slug: string }) {
     retry: (count, err) => !(err instanceof ApiError && err.status === 404) && count < 2,
   });
 
-  const [initialState] = React.useState<{ draft: Draft; fromChart: boolean }>(() => {
-    const fresh: Draft = {
-      person: emptyPerson("male"),
-      partner: emptyPerson("female"),
-      reportLanguage: lang,
-      email: null,
-    };
-    if (typeof window === "undefined" || !slug) {
-      return { draft: fresh, fromChart: false };
-    }
-    const incoming = peekReportPrefill(slug);
-    if (incoming) {
-      return {
-        draft: {
-          ...fresh,
-          person: incoming.person,
-          partner: incoming.partner ?? fresh.partner,
-          reportLanguage: incoming.reportLanguage ?? fresh.reportLanguage,
-        },
-        fromChart: true,
-      };
-    }
-    try {
-      const saved = sessionStorage.getItem(draftKey(slug));
-      return {
-        draft: saved ? { ...fresh, ...(JSON.parse(saved) as Partial<Draft>) } : fresh,
-        fromChart: false,
-      };
-    } catch {
-      return { draft: fresh, fromChart: false };
-    }
-  });
-  const [draft, setDraft] = React.useState<Draft>(initialState.draft);
-  const prefilledFromChart = initialState.fromChart;
+  const [draft, setDraft] = React.useState<Draft>(() => ({
+    person: emptyPerson("male"),
+    partner: emptyPerson("female"),
+    reportLanguage: "en",
+    email: null,
+  }));
+  const [prefilledFromChart, setPrefilledFromChart] = React.useState(false);
   const [showInvalid, setShowInvalid] = React.useState(false);
   const [busy, setBusy] = React.useState<null | "paying" | "verifying">(null);
 
+  const restoredSlugRef = React.useRef<string | null>(null);
+
+  // Hydrate prefill or saved draft after mount so SSR and initial client HTML never diverge (#418).
   React.useEffect(() => {
-    if (prefilledFromChart) clearReportPrefill();
-  }, [prefilledFromChart]);
+    if (!slug || restoredSlugRef.current === slug) return;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (cancelled || restoredSlugRef.current === slug) return;
+      restoredSlugRef.current = slug;
+      const incoming = peekReportPrefill(slug);
+      if (incoming) {
+        clearReportPrefill();
+        setDraft({
+          person: incoming.person,
+          partner: incoming.partner ?? emptyPerson("female"),
+          reportLanguage: incoming.reportLanguage ?? lang,
+          email: null,
+        });
+        setPrefilledFromChart(true);
+        return;
+      }
+      try {
+        const saved = sessionStorage.getItem(draftKey(slug));
+        if (saved) {
+          const parsed = JSON.parse(saved) as Partial<Draft>;
+          setDraft((prev) => ({
+            ...prev,
+            ...parsed,
+            reportLanguage: parsed.reportLanguage ?? lang,
+          }));
+          return;
+        }
+      } catch {
+        /* ignore */
+      }
+      setDraft((prev) => ({ ...prev, reportLanguage: lang }));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, lang]);
 
   function handleFillFromProfile() {
     if (!profile?.birth) return;
@@ -152,14 +163,21 @@ export function ReportProductView({ slug }: { slug: string }) {
       return;
     }
 
+    const trimmedEmail = email.trim();
+    if (isSignedIn && (!trimmedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail))) {
+      setShowInvalid(true);
+      toast.error(ui.emailNeeded);
+      return;
+    }
+
     setBusy("paying");
     try {
       const checkout = await reportsApi.checkout({
         product_slug: p.slug,
         language: reportLanguage as AstrologyLanguage,
-        person: toPersonInput(draft.person),
-        partner: p.couple ? toPersonInput(draft.partner) : null,
-        email: email.trim() || null,
+        person: toPersonInput(draft.person, p.allow_unknown_time),
+        partner: p.couple ? toPersonInput(draft.partner, p.allow_unknown_time) : null,
+        email: trimmedEmail || null,
       });
       try {
         sessionStorage.removeItem(draftKey(slug));

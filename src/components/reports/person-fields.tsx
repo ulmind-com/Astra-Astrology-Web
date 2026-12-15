@@ -41,23 +41,37 @@ export function emptyPerson(gender: PersonDraft["gender"] = "male"): PersonDraft
 export function personProblem(p: PersonDraft, lang: ReportLang): string | null {
   const ui = REPORT_COPY[lang];
   if (!p.name.trim()) return ui.nameNeeded;
+  const candidate = new Date(p.year, p.month - 1, p.day);
+  const validCalendarDate =
+    p.year >= 1900 &&
+    p.month >= 1 &&
+    p.month <= 12 &&
+    candidate.getFullYear() === p.year &&
+    candidate.getMonth() === p.month - 1 &&
+    candidate.getDate() === p.day;
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  if (!validCalendarDate || candidate > tomorrow) return ui.dateInvalid;
   if (!p.place) return ui.placeNeeded;
   if (!p.place.timezoneName) return ui.tzPending;
   return null;
 }
 
-export function toPersonInput(p: PersonDraft): ReportPersonInput {
+export function toPersonInput(p: PersonDraft, allowUnknownTime = true): ReportPersonInput {
   const place = p.place!;
-  const hour24 = (p.hour12 % 12) + (p.period === "PM" ? 12 : 0);
+  const effectiveTimeKnown = allowUnknownTime ? p.timeKnown : true;
+  const hour12 = Number.isFinite(p.hour12) ? Math.min(12, Math.max(1, p.hour12)) : 12;
+  const minute = Number.isFinite(p.minute) ? Math.min(59, Math.max(0, p.minute)) : 0;
+  const hour24 = (hour12 % 12) + (p.period === "PM" ? 12 : 0);
   return {
     name: p.name.trim(),
     gender: p.gender,
     day: p.day,
     month: p.month,
     year: p.year,
-    time_known: p.timeKnown,
-    hour: p.timeKnown ? hour24 : null,
-    minute: p.timeKnown ? p.minute : null,
+    time_known: effectiveTimeKnown,
+    hour: effectiveTimeKnown ? hour24 : null,
+    minute: effectiveTimeKnown ? minute : null,
     place: place.displayName || place.place,
     latitude: place.latitude,
     longitude: place.longitude,
@@ -186,7 +200,7 @@ export function PersonFields({
           <Clock className="size-3.5 text-amber-600" />
           {ui.time}
         </span>
-        {value.timeKnown && (
+        {(!allowUnknownTime || value.timeKnown) && (
           <div className="grid grid-cols-3 gap-3">
             <input
               type="number"
@@ -195,7 +209,13 @@ export function PersonFields({
               max={12}
               aria-label="hour"
               value={value.hour12}
-              onChange={(e) => set("hour12", clampInt(e.target.value, 1, 12, 12))}
+              onChange={(e) =>
+                onChange({
+                  ...value,
+                  timeKnown: true,
+                  hour12: clampInt(e.target.value, 1, 12, 12),
+                })
+              }
               className={`${INPUT} text-center`}
             />
             <input
@@ -205,7 +225,13 @@ export function PersonFields({
               max={59}
               aria-label="minute"
               value={value.minute}
-              onChange={(e) => set("minute", clampInt(e.target.value, 0, 59, 0))}
+              onChange={(e) =>
+                onChange({
+                  ...value,
+                  timeKnown: true,
+                  minute: clampInt(e.target.value, 0, 59, 0),
+                })
+              }
               className={`${INPUT} text-center`}
             />
             <div className="grid grid-cols-2 gap-1">
@@ -213,7 +239,7 @@ export function PersonFields({
                 <button
                   key={p}
                   type="button"
-                  onClick={() => set("period", p)}
+                  onClick={() => onChange({ ...value, timeKnown: true, period: p })}
                   className={`cursor-pointer rounded-xl py-2 text-xs font-bold ${
                     value.period === p ? "bg-amber-600 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"
                   }`}
@@ -235,7 +261,8 @@ export function PersonFields({
             {ui.timeUnknown}
           </label>
         )}
-        {!value.timeKnown && <p className="mt-1 text-[11px] text-amber-800">{ui.timeUnknownNote}</p>}
+        {allowUnknownTime && !value.timeKnown && <p className="mt-1 text-[11px] text-amber-800">{ui.timeUnknownNote}</p>}
+        {!allowUnknownTime && !value.timeKnown && <p className="mt-1 text-[11px] text-amber-800">{ui.timeDefaultHint}</p>}
       </div>
 
       <div>
