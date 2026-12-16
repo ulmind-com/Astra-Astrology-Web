@@ -107,12 +107,10 @@ const PING_MS = 25_000;
 const RECONNECT_MIN_MS = 1_000;
 const RECONNECT_MAX_MS = 30_000;
 
-function socketUrl(apiBase: string, token: string | null): string {
+function socketUrl(apiBase: string): string {
   // Same origin and scheme as the API, upgraded to ws/wss.
   const base = apiBase.replace(/^http/, "ws");
-  const url = new URL(`${base}/live`);
-  if (token) url.searchParams.set("token", token);
-  return url.toString();
+  return `${base}/live`;
 }
 
 export type LiveConnection = {
@@ -152,7 +150,7 @@ export function openLive(
   function connect() {
     if (closed) return;
     try {
-      socket = new WebSocket(socketUrl(apiBase, getToken()));
+      socket = new WebSocket(socketUrl(apiBase));
     } catch {
       scheduleReconnect();
       return;
@@ -163,6 +161,10 @@ export function openLive(
       // backend that accepts and immediately drops would be retried forever at
       // full speed.
       backoff = RECONNECT_MIN_MS;
+      const tok = getToken();
+      if (tok && socket?.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({ type: "auth", token: tok }));
+      }
       window.clearInterval(pingTimer);
       pingTimer = window.setInterval(() => {
         if (socket?.readyState === WebSocket.OPEN) {

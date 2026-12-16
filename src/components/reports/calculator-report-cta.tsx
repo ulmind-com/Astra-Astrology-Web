@@ -21,7 +21,7 @@ export function CalculatorReportCta({
   buildPrefill,
   highlight,
 }: {
-  slug: "kundli-report" | "lal-kitab-report" | "kundli-milan-report" | "varshphal-2027";
+  slug: "kundli-report" | "lal-kitab-report" | "kundli-milan-report" | "varshphal-2027" | "numerology-report";
   lang: string;
   buildPrefill: () => Omit<ReportPrefillPayload, "targetSlug"> | null;
   highlight?: {

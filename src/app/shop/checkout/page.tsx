@@ -181,6 +181,7 @@ export default function CheckoutPage() {
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
   const paymentStartedRef = React.useRef(false);
   const paymentCompletedRef = React.useRef(false);
+  const submitLockRef = React.useRef(false);
 
   // ---- Pre-fill name from auth
   React.useEffect(() => {
@@ -300,6 +301,7 @@ export default function CheckoutPage() {
 
   // ---- Place Order
   const handlePlaceOrder = async () => {
+    if (submitLockRef.current || isSubmitting) return;
     if (!validate()) {
       toast.error(
         isBn
@@ -314,6 +316,7 @@ export default function CheckoutPage() {
       return;
     }
 
+    submitLockRef.current = true;
     setIsSubmitting(true);
     paymentStartedRef.current = false;
     paymentCompletedRef.current = false;
@@ -358,6 +361,8 @@ export default function CheckoutPage() {
         clearCart();
         setOrderSuccess(result);
         setActiveOrder(null);
+        submitLockRef.current = false;
+        setIsSubmitting(false);
         confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
         toast.success(
           isBn
@@ -374,6 +379,7 @@ export default function CheckoutPage() {
             ? "পেমেন্ট গেটওয়ে থেকে অর্ডার আইডি পাওয়া যায়নি।"
             : "Could not get payment gateway order ID.",
         );
+        submitLockRef.current = false;
         setIsSubmitting(false);
         setActiveOrder(null);
         return;
@@ -386,6 +392,7 @@ export default function CheckoutPage() {
             ? "পেমেন্ট গেটওয়ে লোড হয়নি। ইন্টারনেট চেক করুন।"
             : "Failed to load payment gateway. Check your connection.",
         );
+        submitLockRef.current = false;
         setIsSubmitting(false);
         setActiveOrder(null);
         return;
@@ -428,6 +435,8 @@ export default function CheckoutPage() {
             clearCart();
             setOrderSuccess(result);
             setActiveOrder(null);
+            submitLockRef.current = false;
+            setIsSubmitting(false);
             confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } });
             toast.success(
               isBn
@@ -449,6 +458,8 @@ export default function CheckoutPage() {
                 clearCart();
                 setOrderSuccess(result);
                 setActiveOrder(null);
+                submitLockRef.current = false;
+                setIsSubmitting(false);
                 toast.success(
                   isBn
                     ? "✅ পেমেন্ট নিশ্চিত হয়েছে! অর্ডার প্রক্রিয়াধীন।"
@@ -467,6 +478,8 @@ export default function CheckoutPage() {
                 ? "পেমেন্ট যাচাই ব্যর্থ। সাপোর্টে যোগাযোগ করুন।"
                 : "Payment verification failed. Please contact support.");
             toast.error(errMsg, { id: "rzp-verify", duration: 6000 });
+            paymentStartedRef.current = false;
+            submitLockRef.current = false;
             setIsSubmitting(false);
           }
         },
@@ -488,6 +501,7 @@ export default function CheckoutPage() {
                 ? "পেমেন্ট বাতিল হয়েছে। আপনার কার্টের সামগ্রী সংরক্ষিত আছে, আপনি পুনরায় চেষ্টা করতে পারেন বা COD বেছে নিতে পারেন।"
                 : "Payment was not completed. Your cart items are preserved, you can retry or choose Cash on Delivery.",
             );
+            submitLockRef.current = false;
             setIsSubmitting(false);
             setActiveOrder(null);
           },
@@ -500,6 +514,7 @@ export default function CheckoutPage() {
         err?.message ||
         (isBn ? "অর্ডার প্লেস করা যায়নি।" : "Could not place order.");
       toast.error(msg);
+      submitLockRef.current = false;
       setIsSubmitting(false);
       setActiveOrder(null);
     }

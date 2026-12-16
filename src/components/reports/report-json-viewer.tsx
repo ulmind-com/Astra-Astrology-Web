@@ -41,10 +41,18 @@ export function ReportJsonViewer({
     const kd = asRec(data.kundli) ?? {};
     const ap = asRec(kd.astro_positions) ?? {};
     const pi = asRec(kd.planetary_info) ?? {};
-    const cd = asRec(kd.current_dasha);
+    const cd = asRec(kd.current_dasha) ?? asRec(kd.dasha_summary) ?? asRec(data.dasha);
     const gc = asRec(data.gochar);
     const kp = asRec(data.kp);
     const planets = asArr(kd.planets_table).map(asRec).filter(Boolean) as AnyRec[];
+    const SIGN_LIST = [
+      "Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
+      "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces",
+    ];
+    const ascSignIdx = SIGN_LIST.findIndex((s) => s.toLowerCase() === str(ap.asc, "").toLowerCase());
+    const saturnStatus = asRec(gc?.sade_sati) ?? asRec(gc?.saturn_status);
+    const mahadashaLord = str(cd?.mahadasha || cd?.mahadasha_lord, "");
+    const antardashaLord = str(cd?.antardasha || cd?.antardasha_lord, "");
     const topics = asArr(kd.topic_reports).map(asRec).filter(Boolean) as AnyRec[];
     const siddh = asRec(kd.siddh_sutras);
     const remedies = asArr(siddh?.remedies).map(asRec).filter(Boolean) as AnyRec[];
@@ -68,14 +76,18 @@ export function ReportJsonViewer({
             <div className="rounded-xl bg-amber-50/70 p-3">
               <div className="text-[11px] font-semibold text-stone-500">Active Mahadasha</div>
               <div className="font-bold text-amber-950">
-                {cd ? `${str(cd.mahadasha)} / ${str(cd.antardasha)}` : "—"}
+                {cd && (mahadashaLord || antardashaLord)
+                  ? `${mahadashaLord || "—"} / ${antardashaLord || "—"}`
+                  : "—"}
               </div>
             </div>
           </div>
           {gc && (
             <p className="text-xs text-stone-600">
               Gochar Transit Score: <b className="text-amber-900">{str(gc.overall_score)}/100</b>
-              {asRec(gc.sade_sati)?.label ? ` · ${str(asRec(gc.sade_sati)?.label)}` : ""}
+              {saturnStatus?.label || saturnStatus?.phase_label || saturnStatus?.status
+                ? ` · ${str(saturnStatus.label || saturnStatus.phase_label || saturnStatus.status)}`
+                : ""}
             </p>
           )}
           {kp && asArr(kp.cusps).length > 0 && (
@@ -99,15 +111,25 @@ export function ReportJsonViewer({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-stone-100">
-                  {planets.slice(0, 12).map((pl, idx) => (
-                    <tr key={idx}>
-                      <td className="py-1.5 pr-3 font-semibold text-amber-950">{str(pl.name)}</td>
-                      <td className="py-1.5 pr-3">{str(pl.sign || pl.rasi)}</td>
-                      <td className="py-1.5 pr-3 tabular-nums">{str(pl.full_degree_formatted || pl.degree)}</td>
-                      <td className="py-1.5 pr-3">{str(pl.nakshatra)}</td>
-                      <td className="py-1.5">{str(pl.house)}</td>
-                    </tr>
-                  ))}
+                  {planets.slice(0, 12).map((pl, idx) => {
+                    const pSign = str(pl.sign || pl.rasi, "");
+                    const pSignIdx = SIGN_LIST.findIndex((s) => s.toLowerCase() === pSign.toLowerCase());
+                    const derivedHouse =
+                      pl.house ??
+                      pl.house_num ??
+                      (ascSignIdx >= 0 && pSignIdx >= 0
+                        ? ((pSignIdx - ascSignIdx + 12) % 12) + 1
+                        : undefined);
+                    return (
+                      <tr key={idx}>
+                        <td className="py-1.5 pr-3 font-semibold text-amber-950">{str(pl.name)}</td>
+                        <td className="py-1.5 pr-3">{str(pl.sign || pl.rasi)}</td>
+                        <td className="py-1.5 pr-3 tabular-nums">{str(pl.full_degree_formatted || pl.degree)}</td>
+                        <td className="py-1.5 pr-3">{str(pl.nakshatra)}</td>
+                        <td className="py-1.5">{str(derivedHouse)}</td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -231,7 +253,7 @@ export function ReportJsonViewer({
             <div className="grid gap-2 sm:grid-cols-2 text-xs pt-2">
               {kootas.map((k, idx) => (
                 <div key={idx} className="flex items-center justify-between rounded-lg bg-stone-50 px-3 py-2">
-                  <span className="font-semibold text-stone-800">{str(k.name || k.koota)}</span>
+                  <span className="font-semibold text-stone-800">{str(k.attribute || k.name || k.koota)}</span>
                   <span className="font-bold text-amber-900">
                     {str(k.received)} / {str(k.out_of)}
                   </span>

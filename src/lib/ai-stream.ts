@@ -14,6 +14,7 @@ import { session } from "@/lib/session";
 export type AiStreamEvent =
   | { type: "status"; message: string }
   | { type: "delta"; text: string }
+  | { type: "replace"; text: string }
   | {
       type: "done";
       reply: string;
@@ -22,6 +23,7 @@ export type AiStreamEvent =
       suggested_followups?: string[];
       answered?: boolean;
       session_id?: string;
+      guest_token?: string;
     }
   | { type: "error"; message: string };
 
@@ -53,10 +55,33 @@ export type AskBody = {
   kundli_context?: Record<string, unknown>;
 };
 
-function authHeaders(): Record<string, string> {
+export function getGuestAiToken(sessionId?: string | null): string | null {
+  if (!sessionId || typeof window === "undefined") return null;
+  try {
+    return window.localStorage.getItem(`astra_ai_guest_token:${sessionId}`);
+  } catch {
+    return null;
+  }
+}
+
+export function saveGuestAiToken(sessionId?: string | null, token?: string | null): void {
+  if (!sessionId || !token || typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(`astra_ai_guest_token:${sessionId}`, token);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+function authHeaders(sessionId?: string): Record<string, string> {
   const headers: Record<string, string> = { "Content-Type": "application/json" };
   const token = session.accessToken;
-  if (token) headers.Authorization = `Bearer ${token}`;
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  } else {
+    const guestToken = getGuestAiToken(sessionId);
+    if (guestToken) headers["X-Guest-Token"] = guestToken;
+  }
   return headers;
 }
 
@@ -78,7 +103,7 @@ export async function* askAstrologer(
   const base = getClientApiBase();
   const response = await fetch(`${base}/ai-astrologer/chat/stream`, {
     method: "POST",
-    headers: authHeaders(),
+    headers: authHeaders(body.session_id),
     body: JSON.stringify(body),
     signal,
   });

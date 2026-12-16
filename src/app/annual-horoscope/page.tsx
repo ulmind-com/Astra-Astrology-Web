@@ -140,17 +140,22 @@ export default function AnnualHoroscopePage() {
     [report?.varshphal_planets]
   );
 
-  // Pre-fill from user profile
+  // Pre-fill from user profile (runs once so manual edits aren't overwritten)
+  const hasAutoFilledRef = React.useRef(false);
   React.useEffect(() => {
-    if (profile) {
+    if (profile && !hasAutoFilledRef.current) {
+      hasAutoFilledRef.current = true;
       if (profile.full_name && !clientName) setClientName(profile.full_name);
       if (profile.gender) setGender(profile.gender as "male" | "female" | "other");
       if (profile.birth?.date_of_birth) {
         const parts = profile.birth.date_of_birth.split("-");
         if (parts.length === 3) {
-          setBirthYear(parseInt(parts[0], 10));
-          setBirthMonth(parseInt(parts[1], 10));
-          setBirthDay(parseInt(parts[2], 10));
+          const py = parseInt(parts[0], 10);
+          const pm = parseInt(parts[1], 10);
+          const pd = parseInt(parts[2], 10);
+          if (!Number.isNaN(py)) setBirthYear(py);
+          if (!Number.isNaN(pm)) setBirthMonth(pm);
+          if (!Number.isNaN(pd)) setBirthDay(pd);
         }
       }
       if (profile.birth?.time_of_birth) {
@@ -158,19 +163,43 @@ export default function AnnualHoroscopePage() {
         if (tParts.length >= 2) {
           let h = parseInt(tParts[0], 10);
           const m = parseInt(tParts[1], 10);
-          if (h >= 12) {
-            setBirthPeriod("PM");
-            if (h > 12) h -= 12;
-          } else {
-            setBirthPeriod("AM");
-            if (h === 0) h = 12;
+          if (!Number.isNaN(h)) {
+            if (h >= 12) {
+              setBirthPeriod("PM");
+              if (h > 12) h -= 12;
+            } else {
+              setBirthPeriod("AM");
+              if (h === 0) h = 12;
+            }
+            setBirthHour(h);
           }
-          setBirthHour(h);
-          setBirthMinute(m);
+          if (!Number.isNaN(m)) setBirthMinute(m);
         }
       }
+      const b = profile.birth;
+      const placeName = b?.place || [b?.city, b?.state, b?.country].filter(Boolean).join(", ");
+      if (placeName && b?.latitude != null && b?.longitude != null) {
+        const tzOffset =
+          b.timezone_offset != null && !Number.isNaN(Number(b.timezone_offset))
+            ? Number(b.timezone_offset)
+            : b.timezone != null && !Number.isNaN(Number(b.timezone))
+              ? Number(b.timezone)
+              : 5.5;
+        const tzName = typeof b.timezone === "string" && Number.isNaN(Number(b.timezone)) ? b.timezone : null;
+        setSelectedPlace({
+          place: placeName,
+          displayName: placeName,
+          latitude: Number(b.latitude),
+          longitude: Number(b.longitude),
+          timezoneName: tzName,
+          timezoneOffset: tzOffset,
+          timezoneLabel: tzName || `UTC+${tzOffset}`,
+          timezoneAbbreviation: null,
+          isDst: false,
+        });
+      }
     }
-  }, [profile]);
+  }, [profile, clientName]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -183,7 +212,7 @@ export default function AnnualHoroscopePage() {
           ? "वर्षफल प्रमाणपत्र हेतु कृपया साइन इन करें।"
           : "Please sign in to generate your Annual Varshphal Dossier."
       );
-      router.push("/login?redirect=/annual-horoscope");
+      router.push("/login?next=/annual-horoscope");
       return;
     }
 
@@ -469,8 +498,17 @@ export default function AnnualHoroscopePage() {
                       type="number"
                       min={1}
                       max={31}
-                      value={birthDay}
-                      onChange={(e) => setBirthDay(parseInt(e.target.value, 10))}
+                      value={Number.isNaN(birthDay) ? "" : birthDay}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        if (!raw) {
+                          setBirthDay(Number.NaN);
+                          return;
+                        }
+                        const n = parseInt(raw, 10);
+                        if (!Number.isNaN(n)) setBirthDay(n);
+                      }}
+                      onBlur={() => setBirthDay((d) => (Number.isNaN(d) ? 15 : Math.min(31, Math.max(1, d))))}
                       className="rounded-xl border border-stone-300 px-3 py-2 text-sm text-center focus:border-amber-500 focus:outline-hidden"
                       placeholder="DD"
                     />
@@ -492,8 +530,17 @@ export default function AnnualHoroscopePage() {
                       type="number"
                       min={1920}
                       max={2026}
-                      value={birthYear}
-                      onChange={(e) => setBirthYear(parseInt(e.target.value, 10))}
+                      value={Number.isNaN(birthYear) ? "" : birthYear}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        if (!raw) {
+                          setBirthYear(Number.NaN);
+                          return;
+                        }
+                        const n = parseInt(raw, 10);
+                        if (!Number.isNaN(n)) setBirthYear(n);
+                      }}
+                      onBlur={() => setBirthYear((y) => (Number.isNaN(y) ? 1995 : Math.min(2026, Math.max(1920, y))))}
                       className="rounded-xl border border-stone-300 px-3 py-2 text-sm text-center focus:border-amber-500 focus:outline-hidden"
                       placeholder="YYYY"
                     />
@@ -511,8 +558,17 @@ export default function AnnualHoroscopePage() {
                       type="number"
                       min={1}
                       max={12}
-                      value={birthHour}
-                      onChange={(e) => setBirthHour(parseInt(e.target.value, 10))}
+                      value={Number.isNaN(birthHour) ? "" : birthHour}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        if (!raw) {
+                          setBirthHour(Number.NaN);
+                          return;
+                        }
+                        const n = parseInt(raw, 10);
+                        if (!Number.isNaN(n)) setBirthHour(n);
+                      }}
+                      onBlur={() => setBirthHour((h) => (Number.isNaN(h) ? 10 : Math.min(12, Math.max(1, h))))}
                       className="rounded-xl border border-stone-300 px-3 py-2 text-sm text-center focus:border-amber-500 focus:outline-hidden"
                       placeholder="Hour"
                     />
@@ -520,8 +576,17 @@ export default function AnnualHoroscopePage() {
                       type="number"
                       min={0}
                       max={59}
-                      value={birthMinute}
-                      onChange={(e) => setBirthMinute(parseInt(e.target.value, 10))}
+                      value={Number.isNaN(birthMinute) ? "" : birthMinute}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        if (!raw) {
+                          setBirthMinute(Number.NaN);
+                          return;
+                        }
+                        const n = parseInt(raw, 10);
+                        if (!Number.isNaN(n)) setBirthMinute(n);
+                      }}
+                      onBlur={() => setBirthMinute((m) => (Number.isNaN(m) ? 30 : Math.min(59, Math.max(0, m))))}
                       className="rounded-xl border border-stone-300 px-3 py-2 text-sm text-center focus:border-amber-500 focus:outline-hidden"
                       placeholder="Minute"
                     />

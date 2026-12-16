@@ -46,6 +46,7 @@ import {
   FeatureDisabledAlert,
   FeatureCoinModal,
 } from "@/components/astrology/feature-pricing-banner";
+import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
 import { NameCorrectionSection } from "@/components/numerology/name-correction";
 import { MobileComparisonSection } from "@/components/numerology/mobile-comparison";
 import { BusinessNumerologySection } from "@/components/numerology/business-numerology";
@@ -1338,6 +1339,33 @@ export default function NumerologyPage() {
                 </div>
               </div>
             )}
+
+            {/* Paid Numerology PDF Report CTA */}
+            <CalculatorReportCta
+              slug="numerology-report"
+              lang={language}
+              buildPrefill={() => {
+                const parts = birthDate.split("-");
+                const py = parseInt(parts[0] || "1995", 10) || 1995;
+                const pm = parseInt(parts[1] || "1", 10) || 1;
+                const pd = parseInt(parts[2] || "1", 10) || 1;
+                return {
+                  person: {
+                    name: fullName.trim(),
+                    gender,
+                    day: pd,
+                    month: pm,
+                    year: py,
+                    timeKnown: false,
+                    hour12: 12,
+                    minute: 0,
+                    period: "AM",
+                    place: null,
+                    mobile: mobileNumber.trim() || undefined,
+                  },
+                };
+              }}
+            />
 
             {/* Bottom Actions: Recalculate & Consult CTA */}
             <div className="rounded-2xl border border-border/80 bg-surface p-5 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">

@@ -79,7 +79,9 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
   const { data: walletData, isLoading: walletLoading } = useWallet(Boolean(isSignedIn));
   const coinsBalance = walletData?.wallet?.balance_coins;
   const { openCart, getItemCount } = useCartStore();
-  const cartItemCount = getItemCount();
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  const cartItemCount = mounted ? getItemCount() : 0;
 
   // iOS Notch Expand State
   const [isHovered, setIsHovered] = React.useState(false);

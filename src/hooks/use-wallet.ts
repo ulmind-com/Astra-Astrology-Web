@@ -67,6 +67,7 @@ export function useWallet(enabled = true) {
         recent: [],
       } as WalletSummary;
     },
+    initialDataUpdatedAt: 0,
     enabled,
     staleTime: 30_000,
   });

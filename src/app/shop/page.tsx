@@ -234,7 +234,9 @@ function ShopInner() {
   const [searchTerm, setSearchTerm] = React.useState<string>("");
 
   const { openCart, getItemCount } = useCartStore();
-  const cartItemCount = getItemCount();
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  const cartItemCount = mounted ? getItemCount() : 0;
 
   const [detailProduct, setDetailProduct] = React.useState<ShopProduct | null>(null);
   const [detailShown, setDetailShown] = React.useState(false);

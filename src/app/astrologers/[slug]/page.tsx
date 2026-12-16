@@ -140,7 +140,7 @@ export default function AstrologerDetailPage() {
 
   const handleToggleFavorite = () => {
     if (!user) {
-      router.push(`/login?redirect=/astrologers/${slug}`);
+      router.push(`/login?next=${encodeURIComponent(`/astrologers/${slug}`)}`);
       return;
     }
     toggleFavMutation.mutate();
@@ -340,7 +340,7 @@ export default function AstrologerDetailPage() {
                             : "Sign in to view your personalized Cosmic Resonance score with this astrologer."}
                         </span>
                         <Link
-                          href={`/login?redirect=/astrologers/${slug}`}
+                          href={`/login?next=${encodeURIComponent(`/astrologers/${slug}`)}`}
                           className="font-bold text-amber-800 underline hover:text-amber-950"
                         >
                           {language === "bn" ? "সাইন ইন" : "Sign in"}

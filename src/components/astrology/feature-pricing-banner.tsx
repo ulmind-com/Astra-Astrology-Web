@@ -113,7 +113,7 @@ export function FeatureCoinBadge({
             </span>
           ) : (
             <Link
-              href={`/login?redirect=${encodeURIComponent(pathname)}`}
+              href={`/login?next=${encodeURIComponent(pathname)}`}
               // Inline in a sentence, so it cannot be a block — but 17px tall
               // is not a target anyone can hit. Padding gives it height
               // without breaking the line it sits in.
@@ -201,7 +201,7 @@ export function FeatureCoinModal({
 
   const handleSignIn = () => {
     onClose();
-    router.push(`/login?redirect=${encodeURIComponent(currentPath)}`);
+    router.push(`/login?next=${encodeURIComponent(currentPath)}`);
   };
 
   const handleRecharge = () => {

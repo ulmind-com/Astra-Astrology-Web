@@ -77,7 +77,12 @@ export default function DevoteePujaVideoRoomPage() {
     queryFn: () => walletApi.summary(),
     enabled: ready && booking?.status === "awaiting_payment",
   });
-  const walletBalanceCoins = walletSummary?.wallet?.balance_coins ?? 0;
+  const wData = walletSummary?.wallet as
+    | { balance_coins: number; available_coins?: number; blocked_coins?: number }
+    | undefined;
+  const walletBalanceCoins =
+    wData?.available_coins ??
+    Math.max(0, (wData?.balance_coins ?? 0) - (wData?.blocked_coins ?? 0));
 
   // Preload Razorpay script while awaiting acceptance/payment
   React.useEffect(() => {
@@ -326,9 +331,7 @@ export default function DevoteePujaVideoRoomPage() {
   }
 
   const isPurohit =
-    user.id === booking.purohit_user_id ||
-    user.id === booking.purohit_id ||
-    (user as any)?.role === "purohit";
+    user.id === booking.purohit_user_id || user.id === booking.purohit_id;
   const isCompleted = booking.status === "completed";
 
   // Pay-After-Accept Phase 1: Waiting for Purohit acceptance (₹0 charged yet)
@@ -676,7 +679,7 @@ export default function DevoteePujaVideoRoomPage() {
             <Button
               variant="primary"
               size="sm"
-              onClick={() => router.push(isPurohit ? "/purohit-dashboard/bookings" : "/purohits")}
+              onClick={() => router.push(isPurohit ? "/account/purohit-desk" : "/purohits")}
               className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-2"
             >
               {isPurohit ? "ড্যাশবোর্ডে ফিরুন" : "আশীর্বাদ গ্রহণ করুন ও সমাপ্ত করুন"}

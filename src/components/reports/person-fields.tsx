@@ -2,6 +2,7 @@
 
 /** One person's birth details for a report order. */
 
+import * as React from "react";
 import { Calendar, Clock, Smartphone, User } from "lucide-react";
 
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
@@ -115,6 +116,55 @@ function clampInt(raw: string, min: number, max: number, fallback: number): numb
   return Math.min(max, Math.max(min, n));
 }
 
+function NumericDraftInput({
+  value,
+  min,
+  max,
+  fallback,
+  ariaLabel,
+  className,
+  onCommit,
+}: {
+  value: number;
+  min: number;
+  max: number;
+  fallback: number;
+  ariaLabel: string;
+  className: string;
+  onCommit: (next: number) => void;
+}) {
+  const [draft, setDraft] = React.useState(String(value));
+  const [focused, setFocused] = React.useState(false);
+
+  return (
+    <input
+      type="text"
+      inputMode="numeric"
+      aria-label={ariaLabel}
+      value={focused ? draft : String(value)}
+      onFocus={() => {
+        setFocused(true);
+        setDraft(String(value));
+      }}
+      onChange={(e) => {
+        const clean = e.target.value.replace(/\D/g, "");
+        setDraft(clean);
+        const parsed = parseInt(clean, 10);
+        if (!Number.isNaN(parsed) && parsed >= min && parsed <= max) {
+          onCommit(parsed);
+        }
+      }}
+      onBlur={() => {
+        setFocused(false);
+        const clamped = clampInt(draft, min, max, fallback);
+        setDraft(String(clamped));
+        onCommit(clamped);
+      }}
+      className={className}
+    />
+  );
+}
+
 export function PersonFields({
   id,
   title,
@@ -189,14 +239,13 @@ export function PersonFields({
           {ui.date}
         </span>
         <div className="grid grid-cols-3 gap-3">
-          <input
-            type="number"
-            inputMode="numeric"
+          <NumericDraftInput
+            value={value.day}
             min={1}
             max={31}
-            aria-label="day"
-            value={value.day}
-            onChange={(e) => set("day", clampInt(e.target.value, 1, 31, 1))}
+            fallback={1}
+            ariaLabel="day"
+            onCommit={(n) => set("day", n)}
             className={`${INPUT} text-center`}
           />
           <select
@@ -211,14 +260,13 @@ export function PersonFields({
               </option>
             ))}
           </select>
-          <input
-            type="number"
-            inputMode="numeric"
+          <NumericDraftInput
+            value={value.year}
             min={1900}
             max={thisYear}
-            aria-label="year"
-            value={value.year}
-            onChange={(e) => set("year", clampInt(e.target.value, 1900, thisYear, 1995))}
+            fallback={1995}
+            ariaLabel="year"
+            onCommit={(n) => set("year", n)}
             className={`${INPUT} text-center`}
           />
         </div>
@@ -256,34 +304,32 @@ export function PersonFields({
         </span>
         {(!allowUnknownTime || value.timeKnown) && (
           <div className="grid grid-cols-3 gap-3">
-            <input
-              type="number"
-              inputMode="numeric"
+            <NumericDraftInput
+              value={value.hour12}
               min={1}
               max={12}
-              aria-label="hour"
-              value={value.hour12}
-              onChange={(e) =>
+              fallback={12}
+              ariaLabel="hour"
+              onCommit={(n) =>
                 onChange({
                   ...value,
                   timeKnown: true,
-                  hour12: clampInt(e.target.value, 1, 12, 12),
+                  hour12: n,
                 })
               }
               className={`${INPUT} text-center`}
             />
-            <input
-              type="number"
-              inputMode="numeric"
+            <NumericDraftInput
+              value={value.minute}
               min={0}
               max={59}
-              aria-label="minute"
-              value={value.minute}
-              onChange={(e) =>
+              fallback={0}
+              ariaLabel="minute"
+              onCommit={(n) =>
                 onChange({
                   ...value,
                   timeKnown: true,
-                  minute: clampInt(e.target.value, 0, 59, 0),
+                  minute: n,
                 })
               }
               className={`${INPUT} text-center`}

@@ -590,7 +590,7 @@ export default function LalKitabPage() {
       targetSlug: "lal-kitab-report",
       person: {
         name: name.trim() || report?.name || "",
-        gender: "male",
+        gender: profile?.gender === "female" || profile?.gender === "other" ? profile.gender : "male",
         day,
         month,
         year,
@@ -796,7 +796,7 @@ export default function LalKitabPage() {
                 return {
                   person: {
                     name: name.trim() || report.name || "",
-                    gender: "male",
+                    gender: profile?.gender === "female" || profile?.gender === "other" ? profile.gender : "male",
                     day,
                     month,
                     year,

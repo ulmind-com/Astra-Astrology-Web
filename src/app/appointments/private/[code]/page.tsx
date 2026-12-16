@@ -601,7 +601,7 @@ function PrivateBookingContent() {
           </div>
 
           {!isSignedIn ? (
-            <Link href={`/login?redirect=/appointments/private/${inviteCode}`}>
+            <Link href={`/login?next=${encodeURIComponent(`/appointments/private/${inviteCode}`)}`}>
               <Button size="lg" className="text-xs font-bold bg-slate-900 text-white">
                 Sign In to Reserve Private Slot
               </Button>

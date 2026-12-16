@@ -155,7 +155,14 @@ export function ReportProductView({ slug }: { slug: string }) {
   const coinMode = priceCoins > 0;
   const free = !coinMode && p?.price_paise === 0;
   const wallet = useWallet(isSignedIn && coinMode);
-  const balance = wallet.data?.wallet?.balance_coins;
+  const walletData = wallet.data?.wallet as
+    | { balance_coins: number; available_coins?: number; blocked_coins?: number }
+    | undefined;
+  const balance =
+    walletData?.available_coins ??
+    (walletData !== undefined
+      ? Math.max(0, walletData.balance_coins - (walletData.blocked_coins ?? 0))
+      : undefined);
   const shortOfCoins = coinMode && isSignedIn && balance !== undefined && balance < priceCoins;
 
   async function handleBuy(e: React.FormEvent) {

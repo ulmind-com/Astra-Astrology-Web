@@ -1121,9 +1121,13 @@ export default function MyOrdersPage() {
                       </a>
                     )}
 
-                    {/* WhatsApp Support Button */}
+                    {/* Support Button */}
                     <a
-                      href={`https://wa.me/919876543210?text=Hello%20DivinLink%20Support,%20I%20need%20an%20update%20on%20my%20Order%20${order.order_number}`}
+                      href={
+                        process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP
+                          ? `https://wa.me/${process.env.NEXT_PUBLIC_SUPPORT_WHATSAPP.replace(/\D/g, "")}?text=${encodeURIComponent(`Hello DivinLink Support, I need an update on my Order ${order.order_number}`)}`
+                          : `mailto:support@divinlink.com?subject=${encodeURIComponent(`Order Support #${order.order_number}`)}&body=${encodeURIComponent(`Hello DivinLink Support, I need an update on my Order ${order.order_number}`)}`
+                      }
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-stone-50 text-stone-700 text-xs font-semibold transition-all"

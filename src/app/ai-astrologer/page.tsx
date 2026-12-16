@@ -75,6 +75,8 @@ import { celestialAudio } from "@/lib/audio-chime";
 import {
   askAstrologer,
   canRecord,
+  getGuestAiToken,
+  saveGuestAiToken,
   startRecording,
   transcribe,
   type AskBirthDetails,
@@ -768,7 +770,10 @@ export default function AIAstrologerPage() {
   async function handleSelectHistorySession(targetSessionId: string) {
     setLoadingSessionId(targetSessionId);
     try {
-      const data = await aiAstrologerApi.getSession(targetSessionId);
+      const data = await aiAstrologerApi.getSession(
+        targetSessionId,
+        isSignedIn ? null : getGuestAiToken(targetSessionId),
+      );
       setSessionId(data.session_id);
       localStorage.setItem("astra_ai_session_id", data.session_id);
       if (Array.isArray(data.messages) && data.messages.length > 0) {
@@ -785,7 +790,10 @@ export default function AIAstrologerPage() {
 
   async function handleDeleteHistorySession(targetSessionId: string) {
     try {
-      await aiAstrologerApi.deleteSession(targetSessionId);
+      await aiAstrologerApi.deleteSession(
+        targetSessionId,
+        isSignedIn ? null : getGuestAiToken(targetSessionId),
+      );
       setSessionsList((prev) => prev.filter((s) => s.session_id !== targetSessionId));
       if (targetSessionId === sessionId) {
         const newId = `sess_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
@@ -811,7 +819,10 @@ export default function AIAstrologerPage() {
   async function handlePurgeMemory() {
     setPurgingMemory(true);
     try {
-      await aiAstrologerApi.purgeMemory(sessionId);
+      await aiAstrologerApi.purgeMemory(
+        sessionId,
+        isSignedIn ? null : getGuestAiToken(sessionId),
+      );
       const newId = `sess_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
       setSessionId(newId);
       localStorage.setItem("astra_ai_session_id", newId);
@@ -981,7 +992,12 @@ export default function AIAstrologerPage() {
       toolsCalled?: string[],
       citations?: AIChatMessage["citations"],
       followups?: string[],
+      guestToken?: string,
     ) => {
+      const resolvedSid = sid || sessionId;
+      if (guestToken && resolvedSid) {
+        saveGuestAiToken(resolvedSid, guestToken);
+      }
       if (sid && sid !== sessionId) {
         setSessionId(sid);
         localStorage.setItem("astra_ai_session_id", sid);
@@ -1023,8 +1039,8 @@ export default function AIAstrologerPage() {
       for await (const event of askAstrologer(reqBody, controller.signal)) {
         if (event.type === "status") {
           setStatusLine(event.message);
-        } else if (event.type === "delta") {
-          streamed += event.text;
+        } else if (event.type === "delta" || event.type === "replace") {
+          streamed = event.type === "replace" ? event.text : streamed + event.text;
           setStatusLine(null);
           setMessages((prev) => {
             const next = [...prev];
@@ -1057,6 +1073,7 @@ export default function AIAstrologerPage() {
             event.tools_called,
             event.citations as AIChatMessage["citations"],
             event.suggested_followups,
+            event.guest_token,
           );
           break;
         }
@@ -1065,13 +1082,17 @@ export default function AIAstrologerPage() {
       if ((err as { name?: string })?.name === "AbortError") return;
       if (!streamed) {
         try {
-          const fallbackRes = await aiAstrologerApi.chat(reqBody);
+          const fallbackRes = await aiAstrologerApi.chat(
+            reqBody,
+            isSignedIn ? null : getGuestAiToken(sessionId),
+          );
           applyFinalReply(
             fallbackRes.reply,
             fallbackRes.session_id,
             fallbackRes.tools_called,
             fallbackRes.citations as AIChatMessage["citations"],
             fallbackRes.suggested_followups,
+            fallbackRes.guest_token,
           );
           return;
         } catch {
@@ -1130,7 +1151,7 @@ export default function AIAstrologerPage() {
         ai_response: msg.content,
         rating: 1,
         message_index: msgIndex,
-      })
+      }, isSignedIn ? null : getGuestAiToken(sessionId))
       .then(() => toast.success(t.feedbackPositive))
       .catch(() => {});
   }
@@ -1154,7 +1175,7 @@ export default function AIAstrologerPage() {
         rating: -1,
         feedback_reason: dislikeReason.trim(),
         message_index: msgIndex,
-      })
+      }, isSignedIn ? null : getGuestAiToken(sessionId))
       .then(() => {
         toast.info(
           language === "bn"
@@ -2097,7 +2118,7 @@ export default function AIAstrologerPage() {
                         ? "আপনার পুরানো এআই চ্যাট সেশন সংরক্ষণ ও দেখতে সাইন ইন করুন।"
                         : "Sign in to save and revisit your past AI consultation sessions across devices."}
                     </p>
-                    <Link href="/login?redirect=/ai-astrologer" className="mt-2 inline-block font-bold underline">
+                    <Link href="/login?next=/ai-astrologer" className="mt-2 inline-block font-bold underline">
                       {language === "bn" ? "সাইন ইন করুন" : "Sign In"}
                     </Link>
                   </div>

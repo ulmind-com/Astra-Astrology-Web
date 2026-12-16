@@ -1384,6 +1384,7 @@ export interface AIChatResponse {
   tools_called: string[];
   citations: Array<{ source: string; category: string; snippet: string }>;
   suggested_followups: string[];
+  guest_token?: string;
 }
 
 export interface AIChatSessionData {
@@ -1427,7 +1428,9 @@ export const aiAstrologerApi = {
     longitude?: number;
     kundli_context?: Record<string, unknown>;
     preferred_language?: string;
-  }) => api.post<AIChatResponse>(endpoints.aiAstrologer.chat, body),
+  }, guestToken?: string | null) => api.post<AIChatResponse>(endpoints.aiAstrologer.chat, body, {
+    headers: guestToken ? { "X-Guest-Token": guestToken } : undefined,
+  }),
 
   listSessions: () =>
     api.get<AIChatSessionSummary[]>(endpoints.aiAstrologer.sessions),
@@ -1436,11 +1439,15 @@ export const aiAstrologerApi = {
   listSessionsPage: (cursor?: string | null) =>
     api.getPage<AIChatSessionSummary>(endpoints.aiAstrologer.sessions, { cursor }),
 
-  getSession: (sessionId: string) =>
-    api.get<AIChatSessionData>(endpoints.aiAstrologer.session(sessionId)),
+  getSession: (sessionId: string, guestToken?: string | null) =>
+    api.get<AIChatSessionData>(endpoints.aiAstrologer.session(sessionId), {
+      headers: guestToken ? { "X-Guest-Token": guestToken } : undefined,
+    }),
 
-  deleteSession: (sessionId: string) =>
-    api.delete<{ deleted?: boolean }>(endpoints.aiAstrologer.session(sessionId)),
+  deleteSession: (sessionId: string, guestToken?: string | null) =>
+    api.delete<{ deleted?: boolean }>(endpoints.aiAstrologer.session(sessionId), {
+      headers: guestToken ? { "X-Guest-Token": guestToken } : undefined,
+    }),
 
   sendFeedback: (body: {
     session_id: string;
@@ -1449,12 +1456,17 @@ export const aiAstrologerApi = {
     rating: number;
     feedback_reason?: string;
     message_index?: number;
-  }) => api.post<{ feedback_id?: string; status: string }>(endpoints.aiAstrologer.feedback, body),
+  }, guestToken?: string | null) => api.post<{ feedback_id?: string; status: string }>(endpoints.aiAstrologer.feedback, body, {
+    headers: guestToken ? { "X-Guest-Token": guestToken } : undefined,
+  }),
 
-  purgeMemory: (sessionId?: string) =>
+  purgeMemory: (sessionId?: string, guestToken?: string | null) =>
     api.delete<{ cleared: boolean; deleted_sessions?: number }>(
       endpoints.aiAstrologer.memory,
-      { query: sessionId ? { session_id: sessionId } : undefined },
+      {
+        query: sessionId ? { session_id: sessionId } : undefined,
+        headers: guestToken ? { "X-Guest-Token": guestToken } : undefined,
+      },
     ),
 
   transcribeVoice: async (file: Blob | File): Promise<string> => {

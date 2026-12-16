@@ -339,8 +339,10 @@ export default function LessonClassroomPage() {
     }));
   };
 
+  const progressLockRef = React.useRef(false);
   const handleMarkComplete = React.useCallback(async () => {
-    if (!course || !course.is_enrolled || isUpdatingProgress) return;
+    if (!course || !course.is_enrolled || isUpdatingProgress || progressLockRef.current) return;
+    progressLockRef.current = true;
     try {
       setIsUpdatingProgress(true);
       // Determine effective watch position: max of reported playhead and active presence time
@@ -398,6 +400,7 @@ export default function LessonClassroomPage() {
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : "Failed to save lesson progress.");
     } finally {
+      progressLockRef.current = false;
       setIsUpdatingProgress(false);
     }
   }, [course, isUpdatingProgress, lessonId, nextLesson, queryClient, router, slug]);

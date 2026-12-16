@@ -23,7 +23,8 @@ function LoginForm() {
   const [error, setError] = React.useState<ApiError | null>(null);
   const [busy, setBusy] = React.useState(false);
 
-  const next = params.get("next") ?? "/account";
+  const rawNext = params.get("next") ?? params.get("redirect") ?? "/account";
+  const next = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/account";
 
   // Already signed in? Nothing to do here.
   React.useEffect(() => {

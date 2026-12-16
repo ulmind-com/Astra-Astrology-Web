@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
+import { toast } from "sonner";
 
 import {
   Alert,
@@ -34,6 +35,7 @@ import {
   LoadingBlock,
   Pagination,
 } from "@/components/ui";
+import { useAuth } from "@/providers/auth-provider";
 import { useProfile } from "@/hooks/use-profile";
 import {
   useRecharge,
@@ -167,6 +169,7 @@ function TransactionRow({ txn }: { txn: WalletTransaction }) {
 }
 
 export default function WalletPage() {
+  const { user } = useAuth();
   const { data: profile } = useProfile();
   const { data: summary, isLoading, error } = useWallet();
   const { data: options } = useRechargeOptions();
@@ -181,11 +184,15 @@ export default function WalletPage() {
   const frozen = summary?.wallet.is_frozen ?? false;
 
   function recharge(amountPaise: number) {
-    if (!profile) return;
+    const contactPerson = profile ?? (user ? { full_name: user.full_name, email: user.email, phone: undefined } : null);
+    if (!contactPerson) {
+      toast.info("Loading your account details… Please try again in a moment.");
+      return;
+    }
     void start(amountPaise, {
-      name: profile.full_name,
-      email: profile.email,
-      contact: profile.phone,
+      name: contactPerson.full_name,
+      email: contactPerson.email,
+      contact: contactPerson.phone,
     });
   }
 

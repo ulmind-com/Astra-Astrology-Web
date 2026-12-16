@@ -87,7 +87,7 @@ export default function PurohitDetailPage() {
   const handleOpenBooking = (puja: PurohitPujaItem) => {
     if (!isSignedIn) {
       toast.info("পূজা বুক করার আগে লগইন করুন");
-      router.push(`/login?redirect=/purohits/${idOrSlug}`);
+      router.push(`/login?next=${encodeURIComponent(`/purohits/${idOrSlug}`)}`);
       return;
     }
     setSelectedPuja(puja);
