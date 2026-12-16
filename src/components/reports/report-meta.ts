@@ -121,6 +121,11 @@ const DEPTH_BADGES: Record<string, Record<ReportLang, string>> = {
     bn: "৭ পাতা · তাজিক, মুদ্দা ও গোচর",
     hi: "7 पेज · ताजिक, मुद्दा और गोचर",
   },
+  numerology: {
+    en: "8 Pages · Lo Shu Grid, Name & Mobile",
+    bn: "৮ পাতা · লো শু গ্রিড, নাম ও মোবাইল",
+    hi: "8 पेज · लो शु ग्रिड, नाम और मोबाइल",
+  },
 };
 
 export function resolveReportCover(product: Pick<ReportProduct, "slug" | "cover_image_url">): string | null {
@@ -146,7 +151,8 @@ export function matchesReportCategory(
   cat: ReportCategoryId,
 ): boolean {
   if (cat === "all") return true;
-  if (cat === "life") return product.template === "kundli" || product.slug.includes("bhagya");
+  if (cat === "life")
+    return product.template === "kundli" || product.template === "numerology" || product.slug.includes("bhagya");
   if (cat === "marriage") return product.template === "milan" || product.slug.includes("marriage");
   if (cat === "remedies") return product.template === "lal_kitab" || product.slug.includes("karz");
   if (cat === "yearly") return product.template === "varshphal" || product.slug.includes("dhan");
