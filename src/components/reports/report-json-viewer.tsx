@@ -28,7 +28,7 @@ function SectionCard({ title, children }: { title: string; children: React.React
 
 /**
  * Renders the saved pure-JSON report snapshot directly inside User Profile (/account/reports/[id]),
- * covering kundli, lal_kitab, milan, and varshphal without storing any PDF file in the database.
+ * covering kundli, lal_kitab, milan, varshphal and numerology without storing any PDF file in the database.
  */
 export function ReportJsonViewer({
   template,
@@ -256,6 +256,10 @@ export function ReportJsonViewer({
     );
   }
 
+  if (template === "numerology") {
+    return <NumerologyView data={data} />;
+  }
+
   // Varshphal
   const months = asArr(data.months).map(asRec).filter(Boolean) as AnyRec[];
   const varshas = asArr(data.varshas).map(asRec).filter(Boolean) as AnyRec[];
@@ -303,6 +307,142 @@ export function ReportJsonViewer({
           </div>
         </SectionCard>
       )}
+    </div>
+  );
+}
+
+const NUM_LABELS = {
+  en: {
+    core: "Your Core Numbers",
+    mulank: "Mulank",
+    bhagyank: "Bhagyank",
+    kua: "Kua",
+    year: "Personal Year",
+    name: "Name Number",
+    mobile: "Mobile Total",
+    grid: "Vedic Lo Shu Grid",
+    yogas: "Grid Yogas Formed",
+    dasha: "Numerology Dasha (running now)",
+    to: "to",
+    pdf: "Download the PDF for the full reading: name corrections, mobile pairs and remedies.",
+  },
+  bn: {
+    core: "আপনার মূল সংখ্যা",
+    mulank: "মূলাঙ্ক",
+    bhagyank: "ভাগ্যাঙ্ক",
+    kua: "কুয়া",
+    year: "ব্যক্তিগত বর্ষ",
+    name: "নামাঙ্ক",
+    mobile: "মোবাইল যোগফল",
+    grid: "বৈদিক লো শু গ্রিড",
+    yogas: "গ্রিডে গঠিত যোগ",
+    dasha: "নিউমেরোলজি দশা (চলছে)",
+    to: "থেকে",
+    pdf: "নাম সংশোধন, মোবাইলের অঙ্কজোড়া ও প্রতিকারসহ সম্পূর্ণ বিশ্লেষণের জন্য PDF ডাউনলোড করুন।",
+  },
+  hi: {
+    core: "आपके मूल अंक",
+    mulank: "मूलांक",
+    bhagyank: "भाग्यांक",
+    kua: "कुआ",
+    year: "व्यक्तिगत वर्ष",
+    name: "नामांक",
+    mobile: "मोबाइल योग",
+    grid: "वैदिक लो शु ग्रिड",
+    yogas: "ग्रिड में बने योग",
+    dasha: "अंक दशा (चल रही)",
+    to: "से",
+    pdf: "नाम सुधार, मोबाइल अंक जोड़े और उपायों सहित पूरे विश्लेषण के लिए PDF डाउनलोड करें।",
+  },
+} as const;
+
+/** Numerology snapshot: numbers, grid, yogas and the running dasha in the report's language. */
+function NumerologyView({ data }: { data: Record<string, unknown> }) {
+  const lang = data.language === "bn" || data.language === "hi" ? data.language : "en";
+  const L = NUM_LABELS[lang];
+  const pick = (rec: AnyRec, key: string) => str(rec[`${key}_${lang}`] ?? rec[`${key}_en`]);
+  const nd = asRec(data.numerology) ?? {};
+  const vedic = asRec(nd.vedic_numerology) ?? {};
+  const name = asRec(nd.name_analysis) ?? {};
+  const mobile = asRec(nd.mobile_analysis);
+  const cells = asArr(vedic.grid_cells).map(asRec).filter(Boolean) as AnyRec[];
+  const yogas = (asArr(vedic.yogas).map(asRec).filter(Boolean) as AnyRec[]).filter((y) => y.is_active);
+  const current = (asArr(vedic.dasha_cycle).map(asRec).filter(Boolean) as AnyRec[]).find((d) => d.is_current);
+  const currentAd = current
+    ? (asArr(current.antardashas).map(asRec).filter(Boolean) as AnyRec[]).find((d) => d.is_current)
+    : undefined;
+
+  const tiles: [string, unknown][] = [
+    [L.mulank, asRec(nd.mulank)?.number],
+    [L.bhagyank, asRec(nd.bhagyank)?.number],
+    [L.kua, nd.kua_number],
+    [`${L.year} ${str(data.year, "")}`.trim(), nd.year_prediction_number],
+    [L.name, name.compound_number ? `${str(name.compound_number)} / ${str(name.single_number)}` : undefined],
+  ];
+  if (mobile) tiles.push([L.mobile, `${str(mobile.compound_number)} / ${str(mobile.single_digit)}`]);
+
+  return (
+    <div className="space-y-4">
+      <SectionCard title={L.core}>
+        <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 text-xs">
+          {tiles.map(([label, value]) => (
+            <div key={label} className="rounded-xl bg-amber-50/70 p-3">
+              <div className="text-stone-500">{label}</div>
+              <div className="text-lg font-black text-amber-950">{str(value)}</div>
+            </div>
+          ))}
+        </div>
+      </SectionCard>
+
+      {cells.length > 0 && (
+        <SectionCard title={`${L.grid} (${str(vedic.grid_sequence)})`}>
+          <div className="mx-auto grid max-w-xs grid-cols-3 gap-1.5">
+            {cells.map((c, idx) => (
+              <div
+                key={idx}
+                className={`rounded-lg border p-2 text-center ${
+                  Number(c.count) > 0 ? "border-amber-300 bg-amber-50" : "border-dashed border-stone-300 bg-stone-50"
+                }`}
+              >
+                <div className="text-lg font-black text-amber-950">{Number(c.count) > 0 ? str(c.repeated) : "—"}</div>
+                <div className="text-[10px] text-stone-600">
+                  {str(c.digit)} · {pick(c, "planet")}
+                </div>
+              </div>
+            ))}
+          </div>
+        </SectionCard>
+      )}
+
+      {yogas.length > 0 && (
+        <SectionCard title={L.yogas}>
+          <ul className="space-y-2 text-xs">
+            {yogas.map((y, idx) => (
+              <li key={idx} className="rounded-xl bg-stone-50 p-3">
+                <b className="text-amber-950">{pick(y, "name")}</b>
+                <p className="mt-0.5 text-stone-700">{pick(y, "desc")}</p>
+              </li>
+            ))}
+          </ul>
+        </SectionCard>
+      )}
+
+      {current && (
+        <SectionCard title={L.dasha}>
+          <p className="text-sm text-stone-700">
+            <b className="text-amber-950">{pick(current, "planet")}</b> ({str(current.number)}) ·{" "}
+            {str(current.start_date)} {L.to} {str(current.end_date)}
+          </p>
+          {currentAd && (
+            <p className="text-xs text-stone-600">
+              {pick(currentAd, "planet")} ({str(currentAd.number)}) · {str(currentAd.start_date)} {L.to}{" "}
+              {str(currentAd.end_date)} · {pick(currentAd, "synergy")}
+            </p>
+          )}
+        </SectionCard>
+      )}
+
+      <p className="text-xs text-stone-500">{L.pdf}</p>
     </div>
   );
 }

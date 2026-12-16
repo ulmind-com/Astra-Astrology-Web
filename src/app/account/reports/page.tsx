@@ -6,7 +6,7 @@ import Link from "next/link";
 import * as React from "react";
 
 import { ReportDownloadButton } from "@/components/reports/download-button";
-import { REPORT_COPY, reportLang, rupees } from "@/components/reports/report-copy";
+import { priceLabel, REPORT_COPY, reportLang } from "@/components/reports/report-copy";
 import { reportsApi } from "@/lib/api";
 import { useLanguage } from "@/providers/language-provider";
 
@@ -84,7 +84,7 @@ export default function AccountSavedReportsPage() {
                 </Link>
                 <p className="truncate text-xs text-stone-500">
                   {o.person.name}
-                  {o.partner ? ` & ${o.partner.name}` : ""} · {o.order_number} · {rupees(o.amount_paise)}
+                  {o.partner ? ` & ${o.partner.name}` : ""} · {o.order_number} · {priceLabel(o.amount_paise, lang)}
                 </p>
                 <p className="mt-1 text-xs font-semibold text-stone-700">{ui.stage[o.stage]}</p>
               </div>

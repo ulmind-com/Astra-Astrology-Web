@@ -2,7 +2,7 @@
 
 /** One person's birth details for a report order. */
 
-import { Calendar, Clock, User } from "lucide-react";
+import { Calendar, Clock, Smartphone, User } from "lucide-react";
 
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
 import type { AstrologyLanguage, ReportPersonInput } from "@/types";
@@ -20,6 +20,16 @@ export interface PersonDraft {
   minute: number;
   period: "AM" | "PM";
   place: SelectedPlace | null;
+  /** Numerology only; older saved drafts and calculator prefills leave it out. */
+  mobile?: string;
+}
+
+/** 10 digits after dropping spaces, dashes and a +91 / 0 prefix; null if that is not possible. */
+export function normaliseMobile(raw: string | undefined): string | null {
+  let digits = (raw ?? "").replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+  else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+  return digits.length === 10 ? digits : null;
 }
 
 export function emptyPerson(gender: PersonDraft["gender"] = "male"): PersonDraft {
@@ -34,11 +44,12 @@ export function emptyPerson(gender: PersonDraft["gender"] = "male"): PersonDraft
     minute: 0,
     period: "PM",
     place: null,
+    mobile: "",
   };
 }
 
 /** Problems that stop the order, or null. */
-export function personProblem(p: PersonDraft, lang: ReportLang): string | null {
+export function personProblem(p: PersonDraft, lang: ReportLang, numerology = false): string | null {
   const ui = REPORT_COPY[lang];
   if (!p.name.trim()) return ui.nameNeeded;
   const candidate = new Date(p.year, p.month - 1, p.day);
@@ -52,12 +63,27 @@ export function personProblem(p: PersonDraft, lang: ReportLang): string | null {
   const tomorrow = new Date();
   tomorrow.setDate(tomorrow.getDate() + 1);
   if (!validCalendarDate || candidate > tomorrow) return ui.dateInvalid;
+  if (numerology) return normaliseMobile(p.mobile) ? null : ui.mobileNeeded;
   if (!p.place) return ui.placeNeeded;
   if (!p.place.timezoneName) return ui.tzPending;
   return null;
 }
 
-export function toPersonInput(p: PersonDraft, allowUnknownTime = true): ReportPersonInput {
+export function toPersonInput(p: PersonDraft, allowUnknownTime = true, numerology = false): ReportPersonInput {
+  if (numerology) {
+    // Name, date of birth and mobile number are all numerology uses.
+    return {
+      name: p.name.trim(),
+      gender: p.gender,
+      day: p.day,
+      month: p.month,
+      year: p.year,
+      time_known: false,
+      hour: null,
+      minute: null,
+      mobile_number: normaliseMobile(p.mobile) ?? undefined,
+    };
+  }
   const place = p.place!;
   const effectiveTimeKnown = allowUnknownTime ? p.timeKnown : true;
   const hour12 = Number.isFinite(p.hour12) ? Math.min(12, Math.max(1, p.hour12)) : 12;
@@ -97,6 +123,7 @@ export function PersonFields({
   lang,
   allowUnknownTime,
   showInvalid,
+  numerology = false,
 }: {
   id: string;
   title: string;
@@ -105,6 +132,8 @@ export function PersonFields({
   lang: ReportLang;
   allowUnknownTime: boolean;
   showInvalid: boolean;
+  /** Ask for a mobile number instead of birth time and place. */
+  numerology?: boolean;
 }) {
   const ui = REPORT_COPY[lang];
   const set = <K extends keyof PersonDraft>(key: K, v: PersonDraft[K]) => onChange({ ...value, [key]: v });
@@ -195,6 +224,31 @@ export function PersonFields({
         </div>
       </div>
 
+      {numerology ? (
+        <div>
+          <label
+            htmlFor={`${id}-mobile`}
+            className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-stone-700"
+          >
+            <Smartphone className="size-3.5 text-amber-600" />
+            {ui.mobile}
+          </label>
+          <input
+            id={`${id}-mobile`}
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            maxLength={16}
+            placeholder="98765 43210"
+            value={value.mobile ?? ""}
+            onChange={(e) => set("mobile", e.target.value)}
+            aria-invalid={showInvalid && !normaliseMobile(value.mobile)}
+            className={INPUT}
+          />
+          <p className="mt-1 text-[11px] text-stone-500">{ui.mobileHint}</p>
+        </div>
+      ) : (
+      <>
       <div>
         <span className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-stone-700">
           <Clock className="size-3.5 text-amber-600" />
@@ -276,6 +330,8 @@ export function PersonFields({
           invalid={showInvalid && !value.place}
         />
       </div>
+      </>
+      )}
     </fieldset>
   );
 }

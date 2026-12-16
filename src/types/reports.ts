@@ -9,7 +9,7 @@ export interface ReportFaq {
 
 export interface ReportProduct {
   slug: string;
-  template: "kundli" | "lal_kitab" | "milan" | "varshphal" | string;
+  template: "kundli" | "lal_kitab" | "milan" | "varshphal" | "numerology" | string;
   title: string;
   subtitle: string;
   description: string;
@@ -38,10 +38,13 @@ export interface ReportPersonInput {
   /** 24-hour clock; omitted when the time is not known. */
   hour?: number | null;
   minute?: number | null;
-  place: string;
-  latitude: number;
-  longitude: number;
-  timezone_name: string;
+  /** Not sent for numerology, which needs no birth place. */
+  place?: string;
+  latitude?: number;
+  longitude?: number;
+  timezone_name?: string;
+  /** Numerology only: 10-digit mobile number. */
+  mobile_number?: string;
 }
 
 export interface ReportCheckoutRequest {
@@ -58,6 +61,8 @@ export interface ReportPerson {
   birth: string;
   time_known: boolean;
   place: string;
+  /** Numerology orders only. */
+  mobile?: string | null;
 }
 
 export type ReportOrderStage =
@@ -67,7 +72,9 @@ export type ReportOrderStage =
   | "preparing"
   | "ready"
   | "refund_in_progress"
-  | "refunded";
+  | "refunded"
+  /** A free report that could not be made (nothing was paid). */
+  | "failed";
 
 export interface ReportOrder {
   id: string;

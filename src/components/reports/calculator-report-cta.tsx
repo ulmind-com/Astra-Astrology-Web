@@ -7,7 +7,7 @@ import * as React from "react";
 
 import { reportsApi } from "@/lib/api";
 import { saveReportPrefill, type ReportPrefillPayload } from "@/lib/report-prefill";
-import { REPORT_COPY, reportLang, rupees } from "./report-copy";
+import { priceLabel, REPORT_COPY, reportLang } from "./report-copy";
 import { reportDepthLabel } from "./report-meta";
 
 /**
@@ -86,7 +86,7 @@ export function CalculatorReportCta({
           className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#f39419] to-amber-600 px-5 py-3 text-xs sm:text-sm font-black text-white shadow-md shadow-orange-500/20 transition hover:opacity-95"
         >
           <span>
-            {ui.orderNow} ({rupees(product.price_paise)})
+            {ui.orderNow} ({priceLabel(product.price_paise, rLang)})
           </span>
           <ArrowRight className="size-4" />
         </button>

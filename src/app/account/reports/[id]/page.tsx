@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 
 import { ReportDownloadButton } from "@/components/reports/download-button";
-import { REPORT_COPY, reportLang, rupees } from "@/components/reports/report-copy";
+import { priceLabel, REPORT_COPY, reportLang } from "@/components/reports/report-copy";
 import { ReportJsonViewer } from "@/components/reports/report-json-viewer";
 import { reportsApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
@@ -46,7 +46,7 @@ export default function AccountSavedReportDetailPage() {
   const icon =
     o?.stage === "ready" ? (
       <CheckCircle2 className="size-10 text-green-600" />
-    ) : o && ["payment_failed", "expired"].includes(o.stage) ? (
+    ) : o && ["payment_failed", "expired", "failed"].includes(o.stage) ? (
       <XCircle className="size-10 text-red-500" />
     ) : o && ["refund_in_progress", "refunded"].includes(o.stage) ? (
       <RotateCcw className="size-10 text-amber-600" />
@@ -104,7 +104,7 @@ export default function AccountSavedReportDetailPage() {
               <dt className="text-stone-500">{ui.orderNo}</dt>
               <dd className="font-mono text-xs">{o.order_number}</dd>
               <dt className="text-stone-500">{ui.amount}</dt>
-              <dd>{rupees(o.amount_paise)}</dd>
+              <dd>{priceLabel(o.amount_paise, lang)}</dd>
               {o.paid_at && (
                 <>
                   <dt className="text-stone-500">{ui.paidOn}</dt>
@@ -115,7 +115,7 @@ export default function AccountSavedReportDetailPage() {
               <dd className="break-all">{o.email}</dd>
             </dl>
 
-            {["payment_failed", "expired"].includes(o.stage) && (
+            {["payment_failed", "expired", "failed"].includes(o.stage) && (
               <Link
                 href={`/shop/reports/${o.product_slug}`}
                 className="block rounded-full border border-amber-300 py-3 text-center text-sm font-bold text-amber-900 hover:bg-amber-50"

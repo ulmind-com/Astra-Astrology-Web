@@ -17,7 +17,14 @@ import {
   type PersonDraft,
 } from "@/components/reports/person-fields";
 import { loadRazorpay, razorpayConstructor, type RazorpaySuccess } from "@/components/reports/razorpay";
-import { LANGUAGE_NAMES, REPORT_COPY, reportLang, rupees, type ReportLang } from "@/components/reports/report-copy";
+import {
+  LANGUAGE_NAMES,
+  priceLabel,
+  REPORT_COPY,
+  reportLang,
+  rupees,
+  type ReportLang,
+} from "@/components/reports/report-copy";
 import { reportDepthLabel, resolveReportCover, resolveReportSamples } from "@/components/reports/report-meta";
 import { ReportSampleGallery } from "@/components/reports/sample-gallery";
 import { useProfile } from "@/hooks/use-profile";
@@ -141,12 +148,15 @@ export function ReportProductView({ slug }: { slug: string }) {
       ? ((p.languages[0] as ReportLang) ?? "en")
       : draft.reportLanguage;
   const email = draft.email ?? user?.email ?? "";
+  const numerology = p?.template === "numerology";
+  const free = p?.price_paise === 0;
 
   async function handleBuy(e: React.FormEvent) {
     e.preventDefault();
     if (!p || busy) return;
     const problem =
-      personProblem(draft.person, lang) ?? (p.couple ? personProblem(draft.partner, lang) : null);
+      personProblem(draft.person, lang, numerology) ??
+      (p.couple ? personProblem(draft.partner, lang, numerology) : null);
     if (problem) {
       setShowInvalid(true);
       toast.error(problem);
@@ -175,8 +185,8 @@ export function ReportProductView({ slug }: { slug: string }) {
       const checkout = await reportsApi.checkout({
         product_slug: p.slug,
         language: reportLanguage as AstrologyLanguage,
-        person: toPersonInput(draft.person, p.allow_unknown_time),
-        partner: p.couple ? toPersonInput(draft.partner, p.allow_unknown_time) : null,
+        person: toPersonInput(draft.person, p.allow_unknown_time, numerology),
+        partner: p.couple ? toPersonInput(draft.partner, p.allow_unknown_time, numerology) : null,
         email: trimmedEmail || null,
       });
       try {
@@ -291,7 +301,7 @@ export function ReportProductView({ slug }: { slug: string }) {
             <p className="mt-2 text-base text-stone-700">{p.subtitle}</p>
           </div>
           <div className="flex flex-wrap items-end gap-3">
-            <span className="text-3xl font-black text-amber-950">{rupees(p.price_paise)}</span>
+            <span className="text-3xl font-black text-amber-950">{priceLabel(p.price_paise, lang)}</span>
             {p.mrp_paise && (
               <span className="pb-1 text-sm text-stone-500">
                 {ui.mrp} <s>{rupees(p.mrp_paise)}</s> · <span className="font-bold text-green-700">{ui.off(off)}</span>
@@ -378,6 +388,7 @@ export function ReportProductView({ slug }: { slug: string }) {
             lang={lang}
             allowUnknownTime={p.allow_unknown_time}
             showInvalid={showInvalid}
+            numerology={numerology}
           />
           {p.couple && (
             <PersonFields
@@ -388,6 +399,7 @@ export function ReportProductView({ slug }: { slug: string }) {
               lang={lang}
               allowUnknownTime={p.allow_unknown_time}
               showInvalid={showInvalid}
+              numerology={numerology}
             />
           )}
 
@@ -437,11 +449,15 @@ export function ReportProductView({ slug }: { slug: string }) {
             >
               {busy ? <Loader2 className="size-5 animate-spin" /> : <Lock className="size-4" />}
               {busy === "paying"
-                ? ui.paying
+                ? free
+                  ? ui.creating
+                  : ui.paying
                 : busy === "verifying"
                   ? ui.verifying
                   : isSignedIn
-                    ? ui.pay(rupees(p.price_paise))
+                    ? free
+                      ? ui.getFree
+                      : ui.pay(rupees(p.price_paise))
                     : ui.signInToPay}
             </button>
           </div>

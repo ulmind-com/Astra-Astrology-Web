@@ -8,6 +8,11 @@ export function reportLang(language: AstrologyLanguage | string | undefined): Re
   return language === "bn" || language === "hi" ? language : "en";
 }
 
+/** "Free" for a ₹0 report, otherwise the rupee amount. */
+export function priceLabel(paise: number, lang: ReportLang): string {
+  return paise === 0 ? REPORT_COPY[lang].free : rupees(paise);
+}
+
 export function rupees(paise: number): string {
   return new Intl.NumberFormat("en-IN", {
     style: "currency",
@@ -55,6 +60,12 @@ const EN = {
   email: "Send the report to",
   emailNote: "The PDF link is emailed here. Leave as is to use your account email.",
   pay: (amount: string) => `Pay ${amount}`,
+  free: "Free",
+  getFree: "Get my free report",
+  creating: "Creating your report…",
+  mobile: "Mobile number",
+  mobileHint: "10 digits. Used for the mobile number analysis.",
+  mobileNeeded: "Enter a 10-digit mobile number.",
   signInToPay: "Sign in to continue",
   paying: "Opening payment…",
   verifying: "Confirming payment…",
@@ -85,6 +96,7 @@ const EN = {
     ready: "Ready",
     refund_in_progress: "Refund in progress",
     refunded: "Refunded",
+    failed: "Could not be made",
   } satisfies Record<ReportOrderStage, string>,
   stageNote: {
     awaiting_payment:
@@ -96,6 +108,7 @@ const EN = {
     refund_in_progress:
       "We could not make this report, so the full amount is being refunded to your original payment method. Banks take 5–7 working days.",
     refunded: "The full amount was refunded to your original payment method.",
+    failed: "We could not make this free report. Please try again from the report page.",
   } satisfies Record<ReportOrderStage, string>,
 };
 
@@ -140,6 +153,12 @@ const BN: Copy = {
   email: "রিপোর্ট পাঠানো হবে",
   emailNote: "PDF-এর লিংক এই ইমেলে যাবে। না বদলালে অ্যাকাউন্টের ইমেল ব্যবহার হবে।",
   pay: (amount) => `${amount} পেমেন্ট করুন`,
+  free: "বিনামূল্যে",
+  getFree: "বিনামূল্যে রিপোর্ট নিন",
+  creating: "রিপোর্ট তৈরি হচ্ছে…",
+  mobile: "মোবাইল নম্বর",
+  mobileHint: "১০ অঙ্ক। মোবাইল নম্বর বিশ্লেষণে ব্যবহার হবে।",
+  mobileNeeded: "১০ অঙ্কের মোবাইল নম্বর দিন।",
   signInToPay: "চালিয়ে যেতে লগইন করুন",
   paying: "পেমেন্ট খুলছে…",
   verifying: "পেমেন্ট যাচাই হচ্ছে…",
@@ -169,6 +188,7 @@ const BN: Copy = {
     ready: "তৈরি",
     refund_in_progress: "টাকা ফেরত চলছে",
     refunded: "টাকা ফেরত হয়েছে",
+    failed: "তৈরি করা যায়নি",
   },
   stageNote: {
     awaiting_payment: "অ্যাকাউন্ট থেকে টাকা কাটা হলে এক মিনিটের মধ্যে এই পেজ নিজেই বদলাবে। আবার পেমেন্ট করবেন না।",
@@ -179,6 +199,7 @@ const BN: Copy = {
     refund_in_progress:
       "রিপোর্টটি তৈরি করা যায়নি, তাই পুরো টাকা আপনার পেমেন্টের মাধ্যমে ফেরত যাচ্ছে। ব্যাংকে ৫–৭ কাজের দিন লাগে।",
     refunded: "পুরো টাকা আপনার পেমেন্টের মাধ্যমে ফেরত দেওয়া হয়েছে।",
+    failed: "এই বিনামূল্যের রিপোর্টটি তৈরি করা যায়নি। রিপোর্টের পেজ থেকে আবার চেষ্টা করুন।",
   },
 };
 
@@ -221,6 +242,12 @@ const HI: Copy = {
   email: "रिपोर्ट भेजी जाएगी",
   emailNote: "PDF का लिंक इस ईमेल पर जाएगा। न बदलें तो खाते का ईमेल इस्तेमाल होगा।",
   pay: (amount) => `${amount} भुगतान करें`,
+  free: "निःशुल्क",
+  getFree: "निःशुल्क रिपोर्ट पाएँ",
+  creating: "रिपोर्ट बन रही है…",
+  mobile: "मोबाइल नंबर",
+  mobileHint: "10 अंक। मोबाइल नंबर विश्लेषण में उपयोग होगा।",
+  mobileNeeded: "10 अंकों का मोबाइल नंबर दर्ज करें।",
   signInToPay: "आगे बढ़ने के लिए लॉगिन करें",
   paying: "भुगतान खुल रहा है…",
   verifying: "भुगतान की पुष्टि हो रही है…",
@@ -250,6 +277,7 @@ const HI: Copy = {
     ready: "तैयार",
     refund_in_progress: "रिफंड जारी है",
     refunded: "रिफंड हो गया",
+    failed: "नहीं बन सकी",
   },
   stageNote: {
     awaiting_payment: "अगर खाते से पैसा कटा है तो यह पेज एक मिनट में अपने आप बदल जाएगा। दोबारा भुगतान न करें।",
@@ -260,6 +288,7 @@ const HI: Copy = {
     refund_in_progress:
       "यह रिपोर्ट नहीं बन सकी, इसलिए पूरी राशि आपके भुगतान माध्यम में वापस जा रही है। बैंक में 5–7 कार्य दिवस लगते हैं।",
     refunded: "पूरी राशि आपके भुगतान माध्यम में वापस कर दी गई है।",
+    failed: "यह निःशुल्क रिपोर्ट नहीं बन सकी। रिपोर्ट के पेज से फिर कोशिश करें।",
   },
 };
 
