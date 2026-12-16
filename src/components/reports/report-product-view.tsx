@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, CheckCircle2, Clock, Loader2, Lock, ShieldCheck, Sparkles, UserCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -28,6 +28,7 @@ import {
 import { reportDepthLabel, resolveReportCover, resolveReportSamples } from "@/components/reports/report-meta";
 import { ReportSampleGallery } from "@/components/reports/sample-gallery";
 import { useProfile } from "@/hooks/use-profile";
+import { useWallet, WALLET_KEY } from "@/hooks/use-wallet";
 import { reportsApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
 import { parseProfileBirthDetails } from "@/lib/birth-details";
@@ -52,6 +53,7 @@ const draftKey = (slug: string) => `report-draft:${slug}`;
  */
 export function ReportProductView({ slug }: { slug: string }) {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const { language } = useLanguage();
   const lang = reportLang(language);
   const ui = REPORT_COPY[lang];
@@ -149,7 +151,12 @@ export function ReportProductView({ slug }: { slug: string }) {
       : draft.reportLanguage;
   const email = draft.email ?? user?.email ?? "";
   const numerology = p?.template === "numerology";
-  const free = p?.price_paise === 0;
+  const priceCoins = p?.price_coins ?? 0;
+  const coinMode = priceCoins > 0;
+  const free = !coinMode && p?.price_paise === 0;
+  const wallet = useWallet(isSignedIn && coinMode);
+  const balance = wallet.data?.wallet?.balance_coins;
+  const shortOfCoins = coinMode && isSignedIn && balance !== undefined && balance < priceCoins;
 
   async function handleBuy(e: React.FormEvent) {
     e.preventDefault();
@@ -180,6 +187,12 @@ export function ReportProductView({ slug }: { slug: string }) {
       return;
     }
 
+    if (shortOfCoins) {
+      toast.error(ui.notEnoughCoins(priceCoins));
+      router.push("/account/wallet");
+      return;
+    }
+
     setBusy("paying");
     try {
       const checkout = await reportsApi.checkout({
@@ -196,6 +209,7 @@ export function ReportProductView({ slug }: { slug: string }) {
       }
       const orderUrl = `/account/reports/${checkout.order.id}`;
       if (checkout.already_paid) {
+        if (coinMode) void queryClient.invalidateQueries({ queryKey: WALLET_KEY });
         router.push(orderUrl);
         return;
       }
@@ -237,6 +251,7 @@ export function ReportProductView({ slug }: { slug: string }) {
       rzp.open();
     } catch (err) {
       toast.error(err instanceof ApiError ? err.message : ui.gatewayFailed);
+      if (err instanceof ApiError && err.code === "insufficient_coins") router.push("/account/wallet");
       setBusy(null);
     }
   }
@@ -301,8 +316,8 @@ export function ReportProductView({ slug }: { slug: string }) {
             <p className="mt-2 text-base text-stone-700">{p.subtitle}</p>
           </div>
           <div className="flex flex-wrap items-end gap-3">
-            <span className="text-3xl font-black text-amber-950">{priceLabel(p.price_paise, lang)}</span>
-            {p.mrp_paise && (
+            <span className="text-3xl font-black text-amber-950">{priceLabel(p.price_paise, lang, priceCoins)}</span>
+            {p.mrp_paise && !coinMode && (
               <span className="pb-1 text-sm text-stone-500">
                 {ui.mrp} <s>{rupees(p.mrp_paise)}</s> · <span className="font-bold text-green-700">{ui.off(off)}</span>
               </span>
@@ -442,6 +457,21 @@ export function ReportProductView({ slug }: { slug: string }) {
                 <p className="mt-1 text-[11px] text-stone-500">{ui.emailNote}</p>
               </div>
             )}
+            {coinMode && (
+              <div className="rounded-xl bg-amber-50/70 px-3 py-2.5 text-xs text-stone-700">
+                {isSignedIn && balance !== undefined && (
+                  <p className={`font-bold ${shortOfCoins ? "text-red-700" : "text-amber-950"}`}>
+                    {ui.walletBalance(balance)}
+                    {shortOfCoins && (
+                      <Link href="/account/wallet" className="ml-2 underline">
+                        {ui.recharge}
+                      </Link>
+                    )}
+                  </p>
+                )}
+                <p className="mt-0.5 text-[11px] text-stone-500">{ui.coinsNote}</p>
+              </div>
+            )}
             <button
               type="submit"
               disabled={Boolean(busy) || authLoading}
@@ -449,15 +479,19 @@ export function ReportProductView({ slug }: { slug: string }) {
             >
               {busy ? <Loader2 className="size-5 animate-spin" /> : <Lock className="size-4" />}
               {busy === "paying"
-                ? free
+                ? free || coinMode
                   ? ui.creating
                   : ui.paying
                 : busy === "verifying"
                   ? ui.verifying
                   : isSignedIn
-                    ? free
-                      ? ui.getFree
-                      : ui.pay(rupees(p.price_paise))
+                    ? shortOfCoins
+                      ? ui.recharge
+                      : coinMode
+                        ? ui.payCoins(priceCoins)
+                        : free
+                          ? ui.getFree
+                          : ui.pay(rupees(p.price_paise))
                     : ui.signInToPay}
             </button>
           </div>

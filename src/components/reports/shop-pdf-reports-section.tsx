@@ -207,8 +207,8 @@ export function ShopPdfReportsSection() {
                   </div>
                   <div className="mt-auto flex items-center justify-between border-t border-stone-100 pt-3">
                     <div>
-                      <span className="text-lg font-black text-amber-950">{priceLabel(p.price_paise, lang)}</span>
-                      {p.mrp_paise && (
+                      <span className="text-lg font-black text-amber-950">{priceLabel(p.price_paise, lang, p.price_coins)}</span>
+                      {p.mrp_paise && !p.price_coins && (
                         <span className="ml-1.5 text-[11px] text-stone-500">
                           <s>{rupees(p.mrp_paise)}</s> · {ui.off(off)}
                         </span>

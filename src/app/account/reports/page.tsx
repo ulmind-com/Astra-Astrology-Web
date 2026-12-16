@@ -84,7 +84,7 @@ export default function AccountSavedReportsPage() {
                 </Link>
                 <p className="truncate text-xs text-stone-500">
                   {o.person.name}
-                  {o.partner ? ` & ${o.partner.name}` : ""} · {o.order_number} · {priceLabel(o.amount_paise, lang)}
+                  {o.partner ? ` & ${o.partner.name}` : ""} · {o.order_number} · {priceLabel(o.amount_paise, lang, o.amount_coins)}
                 </p>
                 <p className="mt-1 text-xs font-semibold text-stone-700">{ui.stage[o.stage]}</p>
               </div>

@@ -8,8 +8,9 @@ export function reportLang(language: AstrologyLanguage | string | undefined): Re
   return language === "bn" || language === "hi" ? language : "en";
 }
 
-/** "Free" for a ₹0 report, otherwise the rupee amount. */
-export function priceLabel(paise: number, lang: ReportLang): string {
+/** "50 coins" for a coin report, "Free" for a ₹0 report, otherwise the rupee amount. */
+export function priceLabel(paise: number, lang: ReportLang, coins = 0): string {
+  if (coins > 0) return REPORT_COPY[lang].coins(coins);
   return paise === 0 ? REPORT_COPY[lang].free : rupees(paise);
 }
 
@@ -61,6 +62,12 @@ const EN = {
   emailNote: "The PDF link is emailed here. Leave as is to use your account email.",
   pay: (amount: string) => `Pay ${amount}`,
   free: "Free",
+  coins: (n: number) => `${n} coins`,
+  payCoins: (n: number) => `Get report for ${n} coins`,
+  walletBalance: (n: number) => `Your wallet: ${n} coins`,
+  coinsNote: "Coins are taken only when your report is ready. If it cannot be made, nothing is taken.",
+  notEnoughCoins: (n: number) => `This report needs ${n} coins. Please recharge your wallet.`,
+  recharge: "Recharge wallet",
   getFree: "Get my free report",
   creating: "Creating your report…",
   mobile: "Mobile number",
@@ -154,6 +161,12 @@ const BN: Copy = {
   emailNote: "PDF-এর লিংক এই ইমেলে যাবে। না বদলালে অ্যাকাউন্টের ইমেল ব্যবহার হবে।",
   pay: (amount) => `${amount} পেমেন্ট করুন`,
   free: "বিনামূল্যে",
+  coins: (n) => `${n} কয়েন`,
+  payCoins: (n) => `${n} কয়েনে রিপোর্ট নিন`,
+  walletBalance: (n) => `আপনার ওয়ালেট: ${n} কয়েন`,
+  coinsNote: "রিপোর্ট তৈরি হলে তবেই কয়েন কাটা হয়। তৈরি না হলে কিছু কাটা হয় না।",
+  notEnoughCoins: (n) => `এই রিপোর্টে ${n} কয়েন লাগে। ওয়ালেট রিচার্জ করুন।`,
+  recharge: "ওয়ালেট রিচার্জ",
   getFree: "বিনামূল্যে রিপোর্ট নিন",
   creating: "রিপোর্ট তৈরি হচ্ছে…",
   mobile: "মোবাইল নম্বর",
@@ -243,6 +256,12 @@ const HI: Copy = {
   emailNote: "PDF का लिंक इस ईमेल पर जाएगा। न बदलें तो खाते का ईमेल इस्तेमाल होगा।",
   pay: (amount) => `${amount} भुगतान करें`,
   free: "निःशुल्क",
+  coins: (n) => `${n} कॉइन`,
+  payCoins: (n) => `${n} कॉइन में रिपोर्ट पाएँ`,
+  walletBalance: (n) => `आपका वॉलेट: ${n} कॉइन`,
+  coinsNote: "रिपोर्ट तैयार होने पर ही कॉइन कटते हैं। न बन पाए तो कुछ नहीं कटता।",
+  notEnoughCoins: (n) => `इस रिपोर्ट के लिए ${n} कॉइन चाहिए। वॉलेट रिचार्ज करें।`,
+  recharge: "वॉलेट रिचार्ज",
   getFree: "निःशुल्क रिपोर्ट पाएँ",
   creating: "रिपोर्ट बन रही है…",
   mobile: "मोबाइल नंबर",

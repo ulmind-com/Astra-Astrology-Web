@@ -16,6 +16,8 @@ export interface ReportProduct {
   whats_inside: string[];
   faq: ReportFaq[];
   price_paise: number;
+  /** Above 0: bought with wallet coins (taken when the report is ready); price_paise is ignored. */
+  price_coins?: number;
   /** Only sent when it is higher than the price. */
   mrp_paise: number | null;
   languages: AstrologyLanguage[];
@@ -87,6 +89,9 @@ export interface ReportOrder {
   person: ReportPerson;
   partner: ReportPerson | null;
   amount_paise: number;
+  /** Wallet coins for a coin-bought report. */
+  amount_coins?: number;
+  coins_charged?: boolean;
   currency: string;
   status: string;
   stage: ReportOrderStage;
@@ -112,6 +117,7 @@ export interface ReportCheckoutResponse {
   razorpay_order_id: string | null;
   razorpay_key_id: string | null;
   amount_paise: number;
+  amount_coins?: number;
   currency: string;
   name: string;
   description: string;

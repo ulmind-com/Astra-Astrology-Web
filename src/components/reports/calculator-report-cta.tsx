@@ -86,7 +86,7 @@ export function CalculatorReportCta({
           className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#f39419] to-amber-600 px-5 py-3 text-xs sm:text-sm font-black text-white shadow-md shadow-orange-500/20 transition hover:opacity-95"
         >
           <span>
-            {ui.orderNow} ({priceLabel(product.price_paise, rLang)})
+            {ui.orderNow} ({priceLabel(product.price_paise, rLang, product.price_coins)})
           </span>
           <ArrowRight className="size-4" />
         </button>

@@ -104,7 +104,7 @@ export default function AccountSavedReportDetailPage() {
               <dt className="text-stone-500">{ui.orderNo}</dt>
               <dd className="font-mono text-xs">{o.order_number}</dd>
               <dt className="text-stone-500">{ui.amount}</dt>
-              <dd>{priceLabel(o.amount_paise, lang)}</dd>
+              <dd>{priceLabel(o.amount_paise, lang, o.amount_coins)}</dd>
               {o.paid_at && (
                 <>
                   <dt className="text-stone-500">{ui.paidOn}</dt>
