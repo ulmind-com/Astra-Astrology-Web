@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   Flame,
   ShoppingBag,
-  Scroll,
   CalendarDays,
   Clock,
   PartyPopper,
@@ -49,15 +48,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     icon: Flame,
     route: "/purohits",
     badge: { en: "LIVE", bn: "লাইভ", hi: "लाइव" },
-  },
-  {
-    key: "annual_horoscope",
-    title: { en: "Annual Horoscope", bn: "বার্ষিক রাশিফল ২০২৬", hi: "वार्षिक राशिफल 2026" },
-    short: { en: "Solar Return", bn: "সোলার রিটার্ন", hi: "सोलर रिटर्न" },
-    desc: { en: "1-year Solar Return chart, quarters & remedies", bn: "১ বছরের সোলার রিটার্ন ছক ও প্রতিকার", hi: "1-वर्षीय सोलर रिटर्न कुंडली व उपाय" },
-    icon: Scroll,
-    route: "/annual-horoscope",
-    badge: { en: "HOT", bn: "সেরা", hi: "खास" },
   },
   {
     key: "lal_kitab",

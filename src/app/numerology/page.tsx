@@ -1363,6 +1363,10 @@ export default function NumerologyPage() {
                     place: null,
                     mobile: mobileNumber.trim() || undefined,
                   },
+                  options: {
+                    calling_names_count: callingNamesCount > 1 ? callingNamesCount : undefined,
+                    prediction_year: predictionYear || undefined,
+                  },
                 };
               }}
             />

@@ -1,7 +1,7 @@
 import type { ReportProduct } from "@/types";
 import type { ReportLang } from "./report-copy";
 
-export type ReportCategoryId = "all" | "life" | "marriage" | "remedies" | "yearly";
+export type ReportCategoryId = "all" | "life" | "marriage" | "remedies" | "numerology";
 
 export interface ReportCategoryTab {
   id: ReportCategoryId;
@@ -13,7 +13,7 @@ export const REPORT_CATEGORY_TABS: ReportCategoryTab[] = [
   { id: "life", label: { en: "Complete Life Kundli", bn: "সম্পূর্ণ জীবন কুণ্ডলী", hi: "सम्पूर्ण जीवन कुंडली" } },
   { id: "marriage", label: { en: "Marriage & Match", bn: "বিবাহ ও যোটক মিলন", hi: "विवाह एवं मिलान" } },
   { id: "remedies", label: { en: "Lal Kitab & Remedies", bn: "লাল কিতাব ও প্রতিকার", hi: "लाल किताब व उपाय" } },
-  { id: "yearly", label: { en: "Year Ahead 2027", bn: "বার্ষিক ফল ২০২৭", hi: "वर्षफल 2027" } },
+  { id: "numerology", label: { en: "Name & Numerology", bn: "নাম ও নিউমেরোলজি", hi: "नाम एवं अंक ज्योतिष" } },
 ];
 
 export interface QuickQuestionPrompt {
@@ -55,14 +55,14 @@ export const QUICK_FINDER_QUESTIONS: QuickQuestionPrompt[] = [
     badge: { en: "1952 Lal Kitab", bn: "১৯৫২ লাল কিতাব", hi: "1952 लाल किताब" },
   },
   {
-    id: "year-2027",
-    slug: "varshphal-2027",
+    id: "numerology-luck",
+    slug: "numerology-report",
     question: {
-      en: "Month-by-month 2027 predictions & transits?",
-      bn: "২০২৭-এর মাস অনুযায়ী ভাগ্য ও শনি-বৃহস্পতি গোচর?",
-      hi: "2027 का महीने-दर-महीने भविष्य और गोचर?",
+      en: "Lucky name spelling, mobile number, Lo Shu grid & business fit?",
+      bn: "শুভ নামের বানান, মোবাইল নম্বর, লো শু গ্রিড ও ব্যবসার ভাগ্য?",
+      hi: "शुभ नाम वर्तनी, मोबाइल नंबर, लो शु ग्रिड और व्यवसाय तालमेल?",
     },
-    badge: { en: "12 Months Mudda", bn: "১২ মাসের বর্ষফল", hi: "12 महीने वर्षफल" },
+    badge: { en: "Lo Shu + Mobile", bn: "লো শু + মোবাইল", hi: "लो शु + मोबाइल" },
   },
 ];
 
@@ -70,7 +70,7 @@ const DEFAULT_COVERS: Record<string, string> = {
   "kundli-report": "/reports/covers/kundli-report.webp",
   "lal-kitab-report": "/reports/covers/lal-kitab-report.webp",
   "kundli-milan-report": "/reports/covers/kundli-milan-report.webp",
-  "varshphal-2027": "/reports/covers/varshphal-2027.webp",
+  "numerology-report": "/reports/covers/numerology-report.webp",
 };
 
 const DEFAULT_SAMPLES: Record<string, string[]> = {
@@ -92,11 +92,11 @@ const DEFAULT_SAMPLES: Record<string, string[]> = {
     "/reports/samples/kundli-milan-report-p3.webp",
     "/reports/samples/kundli-milan-report-p4.webp",
   ],
-  "varshphal-2027": [
-    "/reports/samples/varshphal-2027-p1.webp",
-    "/reports/samples/varshphal-2027-p2.webp",
-    "/reports/samples/varshphal-2027-p3.webp",
-    "/reports/samples/varshphal-2027-p4.webp",
+  "numerology-report": [
+    "/reports/samples/numerology-report-p1.webp",
+    "/reports/samples/numerology-report-p2.webp",
+    "/reports/samples/numerology-report-p3.webp",
+    "/reports/samples/numerology-report-p4.webp",
   ],
 };
 
@@ -122,9 +122,9 @@ const DEPTH_BADGES: Record<string, Record<ReportLang, string>> = {
     hi: "7 पेज · ताजिक, मुद्दा और गोचर",
   },
   numerology: {
-    en: "8 Pages · Lo Shu Grid, Name & Mobile",
-    bn: "৮ পাতা · লো শু গ্রিড, নাম ও মোবাইল",
-    hi: "8 पेज · लो शु ग्रिड, नाम और मोबाइल",
+    en: "9+ Pages · Lo Shu, Name, Mobile & Business",
+    bn: "৯+ পাতা · লো শু, নাম, মোবাইল ও ব্যবসা",
+    hi: "9+ पेज · लो शु, नाम, मोबाइल और व्यवसाय",
   },
 };
 
@@ -151,10 +151,9 @@ export function matchesReportCategory(
   cat: ReportCategoryId,
 ): boolean {
   if (cat === "all") return true;
-  if (cat === "life")
-    return product.template === "kundli" || product.template === "numerology" || product.slug.includes("bhagya");
+  if (cat === "life") return product.template === "kundli" || product.slug.includes("bhagya");
   if (cat === "marriage") return product.template === "milan" || product.slug.includes("marriage");
   if (cat === "remedies") return product.template === "lal_kitab" || product.slug.includes("karz");
-  if (cat === "yearly") return product.template === "varshphal" || product.slug.includes("dhan");
+  if (cat === "numerology") return product.template === "numerology";
   return true;
 }

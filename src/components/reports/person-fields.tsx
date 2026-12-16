@@ -3,10 +3,10 @@
 /** One person's birth details for a report order. */
 
 import * as React from "react";
-import { Calendar, Clock, Smartphone, User } from "lucide-react";
+import { Building2, Calendar, ChevronDown, ChevronUp, Clock, Smartphone, User } from "lucide-react";
 
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
-import type { AstrologyLanguage, ReportPersonInput } from "@/types";
+import type { AstrologyLanguage, NumerologyOptionsInput, ReportPersonInput } from "@/types";
 
 import { REPORT_COPY, type ReportLang } from "./report-copy";
 
@@ -379,5 +379,318 @@ export function PersonFields({
       </>
       )}
     </fieldset>
+  );
+}
+
+export interface NumerologyExtrasDraft {
+  callingNamesText: string;
+  compareMobilesText: string;
+  profession: string;
+  businessName: string;
+  businessIndustry: string;
+  vehicleNumber: string;
+  bankAccountNumber: string;
+  predictionYear: number;
+}
+
+export function emptyNumerologyExtras(): NumerologyExtrasDraft {
+  return {
+    callingNamesText: "",
+    compareMobilesText: "",
+    profession: "",
+    businessName: "",
+    businessIndustry: "technology",
+    vehicleNumber: "",
+    bankAccountNumber: "",
+    predictionYear: new Date().getFullYear(),
+  };
+}
+
+export function numerologyExtrasProblem(extras: NumerologyExtrasDraft, lang: ReportLang): string | null {
+  const rawMobiles = extras.compareMobilesText
+    .split(/[,\s]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  for (const token of rawMobiles) {
+    if (!normaliseMobile(token)) {
+      return lang === "bn"
+        ? `অতিরিক্ত মোবাইল নম্বর "${token}" ১০ অঙ্কের হতে হবে।`
+        : lang === "hi"
+          ? `अतिरिक्त मोबाइल नंबर "${token}" 10 अंकों का होना चाहिए।`
+          : `Compare mobile number "${token}" must be 10 digits.`;
+    }
+  }
+  return null;
+}
+
+export function toNumerologyOptionsInput(
+  extras: NumerologyExtrasDraft,
+  primaryMobile?: string,
+): NumerologyOptionsInput | null {
+  const callingNames = extras.callingNamesText
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .slice(0, 5);
+  const normPrimary = normaliseMobile(primaryMobile);
+  const compareMobiles = Array.from(
+    new Set(
+      extras.compareMobilesText
+        .split(/[,\s]+/)
+        .map((s) => normaliseMobile(s.trim()))
+        .filter((x): x is string => Boolean(x) && x !== normPrimary),
+    ),
+  ).slice(0, 5);
+
+  const hasAny =
+    callingNames.length > 0 ||
+    compareMobiles.length > 0 ||
+    Boolean(extras.profession.trim()) ||
+    Boolean(extras.businessName.trim()) ||
+    Boolean(extras.vehicleNumber.trim()) ||
+    Boolean(extras.bankAccountNumber.trim()) ||
+    extras.predictionYear !== new Date().getFullYear();
+
+  if (!hasAny) return null;
+
+  return {
+    calling_names: callingNames.length ? callingNames : undefined,
+    compare_mobiles: compareMobiles.length ? compareMobiles : undefined,
+    profession: extras.profession.trim() || undefined,
+    business_name: extras.businessName.trim() || undefined,
+    business_industry: extras.businessName.trim() ? extras.businessIndustry || "technology" : undefined,
+    vehicle_number: extras.vehicleNumber.trim() || undefined,
+    bank_account_number: extras.bankAccountNumber.trim() || undefined,
+    prediction_year: extras.predictionYear,
+  };
+}
+
+const EXTRA_LABELS = {
+  en: {
+    toggle: "Optional Audits: Calling Names, Compare Numbers, Business, Vehicle & Bank",
+    sub: "Add any extra details you want evaluated inside this PDF report (no extra charge).",
+    calling: "Calling / Nicknames (comma-separated)",
+    callingPh: "e.g. Sam, Sunny",
+    compare: "Extra 10-digit Mobile Numbers to Compare",
+    comparePh: "e.g. 9123456780, 9988776655",
+    prof: "Profession / Career Field",
+    bizName: "Business / Brand Name",
+    bizPh: "e.g. Surya Ventures",
+    bizInd: "Industry",
+    vehicle: "Vehicle Plate Number",
+    vehiclePh: "e.g. WB02AB1234",
+    bank: "Bank Account Number (summed & masked)",
+    bankPh: "Optional digits only",
+    year: "Target Prediction Year",
+  },
+  bn: {
+    toggle: "ঐচ্ছিক বিশ্লেষণ: ডাকনাম, একাধিক মোবাইল তুলনা, ব্যবসা, গাড়ি ও ব্যাংক",
+    sub: "রিপোর্টে যুক্ত করতে চাইলে নিচের তথ্যগুলো দিন (অতিরিক্ত কোনো চার্জ নেই)।",
+    calling: "ডাকনাম / প্রচলিত নাম (কমা দিয়ে)",
+    callingPh: "যেমন: সোনা, বাবু",
+    compare: "তুলনার জন্য অতিরিক্ত ১০ অঙ্কের মোবাইল নম্বর",
+    comparePh: "যেমন: 9123456780, 9988776655",
+    prof: "পেশা / কর্মক্ষেত্র",
+    bizName: "ব্যবসা বা ব্র্যান্ডের নাম",
+    bizPh: "যেমন: Surya Ventures",
+    bizInd: "ব্যবসার ধরন",
+    vehicle: "গাড়ির নম্বর প্লেট",
+    vehiclePh: "যেমন: WB02AB1234",
+    bank: "ব্যাংক অ্যাকাউন্ট নম্বর (গোপন ও মাস্কড থাকবে)",
+    bankPh: "ঐচ্ছিক অ্যাকাউন্ট অঙ্ক",
+    year: "ভবিষ্যৎবাণীর বছর",
+  },
+  hi: {
+    toggle: "वैकल्पिक जाँच: उपनाम, अतिरिक्त मोबाइल तुलना, व्यवसाय, वाहन और बैंक",
+    sub: "इस PDF रिपोर्ट में शामिल करने के लिए अतिरिक्त विवरण जोड़ें (कोई अतिरिक्त शुल्क नहीं)।",
+    calling: "पुकारने के नाम / उपनाम (कॉमा से अलग)",
+    callingPh: "जैसे: सोनू, सैम",
+    compare: "तुलना के लिए अतिरिक्त 10-अंकीय मोबाइल नंबर",
+    comparePh: "जैसे: 9123456780, 9988776655",
+    prof: "व्यवसाय / करियर क्षेत्र",
+    bizName: "व्यापार या ब्रांड का नाम",
+    bizPh: "जैसे: Surya Ventures",
+    bizInd: "उद्योग श्रेणी",
+    vehicle: "वाहन नंबर प्लेट",
+    vehiclePh: "जैसे: DL01AB1234",
+    bank: "बैंक खाता संख्या (सुरक्षित और मास्क किया हुआ)",
+    bankPh: "वैकल्पिक केवल अंक",
+    year: "भविष्यफल वर्ष",
+  },
+} as const;
+
+export function NumerologyExtraFields({
+  value,
+  onChange,
+  lang,
+}: {
+  value: NumerologyExtrasDraft;
+  onChange: (next: NumerologyExtrasDraft) => void;
+  lang: ReportLang;
+}) {
+  const [open, setOpen] = React.useState(false);
+  const L = EXTRA_LABELS[lang];
+  const set = <K extends keyof NumerologyExtrasDraft>(key: K, v: NumerologyExtrasDraft[K]) =>
+    onChange({ ...value, [key]: v });
+  const baseYear = new Date().getFullYear();
+
+  return (
+    <div className="rounded-2xl border border-amber-200/80 bg-white p-4 sm:p-5">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full cursor-pointer items-center justify-between gap-2 text-left"
+      >
+        <div className="flex items-start gap-2.5">
+          <Building2 className="mt-0.5 size-4 shrink-0 text-amber-600" />
+          <div>
+            <p className="text-xs sm:text-sm font-bold text-amber-950">{L.toggle}</p>
+            <p className="text-[11px] text-stone-500">{L.sub}</p>
+          </div>
+        </div>
+        {open ? <ChevronUp className="size-4 shrink-0 text-amber-700" /> : <ChevronDown className="size-4 shrink-0 text-amber-700" />}
+      </button>
+
+      {open && (
+        <div className="mt-4 space-y-3 border-t border-amber-100 pt-4 text-xs">
+          <div>
+            <label htmlFor="num-calling" className="mb-1 block font-semibold text-stone-700">
+              {L.calling}
+            </label>
+            <input
+              id="num-calling"
+              type="text"
+              maxLength={120}
+              placeholder={L.callingPh}
+              value={value.callingNamesText}
+              onChange={(e) => set("callingNamesText", e.target.value)}
+              className={INPUT}
+            />
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="num-compare" className="mb-1 block font-semibold text-stone-700">
+                {L.compare}
+              </label>
+              <input
+                id="num-compare"
+                type="text"
+                maxLength={100}
+                placeholder={L.comparePh}
+                value={value.compareMobilesText}
+                onChange={(e) => set("compareMobilesText", e.target.value)}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label htmlFor="num-prof" className="mb-1 block font-semibold text-stone-700">
+                {L.prof}
+              </label>
+              <select
+                id="num-prof"
+                value={value.profession}
+                onChange={(e) => set("profession", e.target.value)}
+                className={INPUT}
+              >
+                <option value="">—</option>
+                <option value="it">IT / Tech</option>
+                <option value="business">Business / Trade</option>
+                <option value="finance">Finance / Banking</option>
+                <option value="medicine">Healthcare / Medicine</option>
+                <option value="real_estate">Real Estate</option>
+                <option value="luxury">Luxury / Creative</option>
+                <option value="education">Education / Advisory</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="num-biz" className="mb-1 block font-semibold text-stone-700">
+                {L.bizName}
+              </label>
+              <input
+                id="num-biz"
+                type="text"
+                maxLength={100}
+                placeholder={L.bizPh}
+                value={value.businessName}
+                onChange={(e) => set("businessName", e.target.value)}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label htmlFor="num-ind" className="mb-1 block font-semibold text-stone-700">
+                {L.bizInd}
+              </label>
+              <select
+                id="num-ind"
+                value={value.businessIndustry}
+                onChange={(e) => set("businessIndustry", e.target.value)}
+                className={INPUT}
+              >
+                <option value="technology">Technology & Software</option>
+                <option value="finance">Banking & Finance</option>
+                <option value="luxury_fashion">Luxury, Fashion & Media</option>
+                <option value="real_estate">Real Estate & Construction</option>
+                <option value="health">Healthcare & Wellness</option>
+                <option value="food">Food & Hospitality</option>
+                <option value="education">Education & Coaching</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label htmlFor="num-vehicle" className="mb-1 block font-semibold text-stone-700">
+                {L.vehicle}
+              </label>
+              <input
+                id="num-vehicle"
+                type="text"
+                maxLength={32}
+                placeholder={L.vehiclePh}
+                value={value.vehicleNumber}
+                onChange={(e) => set("vehicleNumber", e.target.value)}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label htmlFor="num-bank" className="mb-1 block font-semibold text-stone-700">
+                {L.bank}
+              </label>
+              <input
+                id="num-bank"
+                type="text"
+                inputMode="numeric"
+                maxLength={32}
+                placeholder={L.bankPh}
+                value={value.bankAccountNumber}
+                onChange={(e) => set("bankAccountNumber", e.target.value)}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label htmlFor="num-year" className="mb-1 block font-semibold text-stone-700">
+                {L.year}
+              </label>
+              <select
+                id="num-year"
+                value={value.predictionYear}
+                onChange={(e) => set("predictionYear", parseInt(e.target.value, 10))}
+                className={INPUT}
+              >
+                {[baseYear - 1, baseYear, baseYear + 1, baseYear + 2, baseYear + 3].map((yr) => (
+                  <option key={yr} value={yr}>
+                    {yr}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

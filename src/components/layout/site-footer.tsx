@@ -20,7 +20,6 @@ function getFooterColumns(lang: AstrologyLanguage): Column[] {
         title: "রাশিফল ও পঞ্চাঙ্গ",
         links: [
           { href: "/daily-horoscope", label: "দৈনিক রাশিফল" },
-          { href: "/annual-horoscope", label: "বার্ষিক রাশিফল" },
           { href: "/lal-kitab", label: "লাল কিতাব কুণ্ডলী" },
           { href: "/shop#pdf-reports", label: "ব্যক্তিগত PDF রিপোর্ট" },
           { href: "/panchang", label: "আজকের পঞ্চাঙ্গ" },
@@ -70,7 +69,6 @@ function getFooterColumns(lang: AstrologyLanguage): Column[] {
         title: "राशिफल एवं पंचांग",
         links: [
           { href: "/daily-horoscope", label: "दैनिक राशिफल" },
-          { href: "/annual-horoscope", label: "वार्षिक राशिफल" },
           { href: "/lal-kitab", label: "लाल किताब कुंडली" },
           { href: "/shop#pdf-reports", label: "व्यक्तिगत PDF रिपोर्ट" },
           { href: "/panchang", label: "आज का पंचांग" },
@@ -119,7 +117,6 @@ function getFooterColumns(lang: AstrologyLanguage): Column[] {
       title: "Horoscope & Panchang",
       links: [
         { href: "/daily-horoscope", label: "Daily Horoscope" },
-        { href: "/annual-horoscope", label: "Annual Horoscope" },
         { href: "/lal-kitab", label: "Lal Kitab Kundli" },
         { href: "/shop#pdf-reports", label: "Personal PDF Reports" },
         { href: "/panchang", label: "Today's Panchang" },

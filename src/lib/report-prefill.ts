@@ -1,20 +1,22 @@
 import type { SelectedPlace } from "@/components/astrology/birth-place-field";
 import type { PersonDraft } from "@/components/reports/person-fields";
 import type { ReportLang } from "@/components/reports/report-copy";
+import type { NumerologyOptionsInput } from "@/types";
 
 /**
  * Birth details handed from a calculator page (/kundli, /lal-kitab,
- * /kundli-matching, /annual-horoscope) into /reports/[slug].
+ * /kundli-matching, /numerology) into /shop/reports/[slug].
  *
  * Stored in sessionStorage (never URL query params) so personal birth data
  * stays out of browser history and analytics logs, expires after 15 minutes,
- * and is consumed once on arrival at /reports/[slug].
+ * and is consumed once on arrival at /shop/reports/[slug].
  */
 export interface ReportPrefillPayload {
   targetSlug: string;
   person: PersonDraft;
   partner?: PersonDraft | null;
   reportLanguage?: ReportLang;
+  options?: NumerologyOptionsInput | null;
 }
 
 const KEY = "divinlink_report_prefill_v1";

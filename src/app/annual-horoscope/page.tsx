@@ -291,7 +291,7 @@ export default function AnnualHoroscopePage() {
 
   const handleRedirectPdf = () => {
     saveReportPrefill({
-      targetSlug: "varshphal-2027",
+      targetSlug: "lal-kitab-report",
       person: {
         name: clientName.trim() || report?.personal_details.name || "",
         gender,
@@ -306,7 +306,7 @@ export default function AnnualHoroscopePage() {
       },
       reportLanguage: lang,
     });
-    router.push("/shop/reports/varshphal-2027?prefill=1");
+    router.push("/shop/reports/lal-kitab-report?prefill=1");
   };
 
   const handlePrint = () => {
@@ -689,19 +689,12 @@ export default function AnnualHoroscopePage() {
               </div>
             </div>
 
-            {/* Score & Personal Details Card */}
+            {/* Personal Details & Solar Return Summary Card */}
             <div className="rounded-3xl border-2 border-amber-300 bg-gradient-to-br from-white via-amber-50/40 to-white p-6 sm:p-8 shadow-md">
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-                <div className="size-24 rounded-full border-4 border-amber-400 bg-amber-100/80 flex flex-col items-center justify-center shadow-inner shrink-0">
-                  <span className="text-2xl font-black text-amber-950">{report.overall_score}%</span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800">
-                    {lang === "bn" ? "শুভত্ব সূচক" : "Auspicious"}
-                  </span>
-                </div>
-
                 <div className="flex-1 text-center sm:text-left space-y-1">
                   <span className="inline-block px-3 py-0.5 rounded-full bg-amber-200/70 text-[11px] font-bold text-amber-900 mb-1">
-                    {report.target_year} {lang === "bn" ? "বার্ষিক বর্ষফল" : "Annual Varshphal"}
+                    {report.target_year} {lang === "bn" ? "সোলার রিটার্ন ছক" : lang === "hi" ? "सोलर रिटर्न कुंडली" : "Solar Return Overview"}
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-black text-stone-900">
                     {report.personal_details.name}
@@ -729,12 +722,12 @@ export default function AnnualHoroscopePage() {
             </div>
 
             <CalculatorReportCta
-              slug="varshphal-2027"
+              slug="lal-kitab-report"
               lang={lang}
               highlight={{
-                en: "Get the Varshphal 2027 PDF with Tajika Year Chart, Mudda Dasha, month-by-month outlook, Sahams & remedies.",
-                bn: "তাজিক বর্ষকুণ্ডলী, মুদ্দা দশা, ১২ মাসের বিস্তারিত ফল, সহম ও প্রতিকারসহ বর্ষফল ২০২৭ PDF পান।",
-                hi: "ताजिक वर्ष कुंडली, मुद्दा दशा, 12 महीनों का फल, सहम व उपाय सहित वर्षफल 2027 PDF पाएँ।",
+                en: "Get the complete 1952 Lal Kitab PDF with Tewa, Rin (karmic debts), sleeping planets & authentic year-by-year Varshphal.",
+                bn: "১৯৫২ লাল কিতাব টেবা, ঋণ, সুপ্ত গ্রহ এবং আসল বার্ষিক বর্ষফল ছকসহ সম্পূর্ণ PDF রিপোর্ট পান।",
+                hi: "1952 लाल किताब टेवा, ऋण, सोए ग्रह और प्रामाणिक वार्षिक वर्षफल सहित सम्पूर्ण PDF रिपोर्ट पाएँ।",
               }}
               buildPrefill={() => ({
                 person: {

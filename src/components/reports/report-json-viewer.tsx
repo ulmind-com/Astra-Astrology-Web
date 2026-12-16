@@ -345,6 +345,11 @@ const NUM_LABELS = {
     grid: "Vedic Lo Shu Grid",
     yogas: "Grid Yogas Formed",
     dasha: "Numerology Dasha (running now)",
+    calling: "Calling Names",
+    compare: "Mobile Number Comparison",
+    business: "Business & Brand Name Alignment",
+    assets: "Vehicle & Bank Audit",
+    best: "Best",
     to: "to",
     pdf: "Download the PDF for the full reading: name corrections, mobile pairs and remedies.",
   },
@@ -359,6 +364,11 @@ const NUM_LABELS = {
     grid: "বৈদিক লো শু গ্রিড",
     yogas: "গ্রিডে গঠিত যোগ",
     dasha: "নিউমেরোলজি দশা (চলছে)",
+    calling: "ডাকনাম বিশ্লেষণ",
+    compare: "মোবাইল নম্বর তুলনা",
+    business: "ব্যবসা ও ব্র্যান্ড নাম বিচার",
+    assets: "গাড়ি ও ব্যাংক অডিট",
+    best: "সেরা",
     to: "থেকে",
     pdf: "নাম সংশোধন, মোবাইলের অঙ্কজোড়া ও প্রতিকারসহ সম্পূর্ণ বিশ্লেষণের জন্য PDF ডাউনলোড করুন।",
   },
@@ -373,6 +383,11 @@ const NUM_LABELS = {
     grid: "वैदिक लो शु ग्रिड",
     yogas: "ग्रिड में बने योग",
     dasha: "अंक दशा (चल रही)",
+    calling: "उपनाम विश्लेषण",
+    compare: "मोबाइल नंबर तुलना",
+    business: "व्यवसाय व ब्रांड नाम मिलान",
+    assets: "वाहन व बैंक ऑडिट",
+    best: "सर्वश्रेष्ठ",
     to: "से",
     pdf: "नाम सुधार, मोबाइल अंक जोड़े और उपायों सहित पूरे विश्लेषण के लिए PDF डाउनलोड करें।",
   },
@@ -393,6 +408,12 @@ function NumerologyView({ data }: { data: Record<string, unknown> }) {
   const currentAd = current
     ? (asArr(current.antardashas).map(asRec).filter(Boolean) as AnyRec[]).find((d) => d.is_current)
     : undefined;
+  const callingNames = asArr(data.calling_names).map(asRec).filter(Boolean) as AnyRec[];
+  const mobileComp = asRec(data.mobile_comparison);
+  const compItems = mobileComp ? (asArr(mobileComp.items).map(asRec).filter(Boolean) as AnyRec[]) : [];
+  const biz = asRec(data.business_analysis);
+  const veh = asRec(data.vehicle_audit);
+  const bnk = asRec(data.bank_audit);
 
   const tiles: [string, unknown][] = [
     [L.mulank, asRec(nd.mulank)?.number],
@@ -461,6 +482,64 @@ function NumerologyView({ data }: { data: Record<string, unknown> }) {
               {str(currentAd.end_date)} · {pick(currentAd, "synergy")}
             </p>
           )}
+        </SectionCard>
+      )}
+
+      {callingNames.length > 0 && (
+        <SectionCard title={L.calling}>
+          <div className="grid gap-2 sm:grid-cols-2 text-xs">
+            {callingNames.map((cn, idx) => (
+              <div key={idx} className="rounded-xl bg-amber-50/60 p-3">
+                <b className="text-amber-950">{str(cn.name)}</b> · {str(cn.compound_number)} / {str(cn.single_number)}
+              </div>
+            ))}
+          </div>
+        </SectionCard>
+      )}
+
+      {compItems.length > 0 && (
+        <SectionCard title={L.compare}>
+          <div className="space-y-2 text-xs">
+            {compItems.map((it, idx) => (
+              <div key={idx} className="flex items-center justify-between rounded-xl bg-stone-50 p-3">
+                <span>
+                  <b className="text-amber-950">{str(it.mobile_number)}</b> ({str(it.compound_number)} / {str(it.single_digit)})
+                  {String(it.mobile_number) === String(mobileComp?.best_number) && (
+                    <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                      {L.best}
+                    </span>
+                  )}
+                </span>
+                <span className="font-bold text-amber-900">{str(it.compatibility_score)}/99</span>
+              </div>
+            ))}
+          </div>
+        </SectionCard>
+      )}
+
+      {biz && (
+        <SectionCard title={L.business}>
+          <p className="text-sm text-stone-700">
+            <b className="text-amber-950">{str(biz.brand_name)}</b> ({str(biz.industry)}) · {str(biz.chaldean_compound)} / {str(biz.single_digit)} ·{" "}
+            {str(biz.industry_fit_score)}/100
+          </p>
+        </SectionCard>
+      )}
+
+      {(veh || bnk) && (
+        <SectionCard title={L.assets}>
+          <div className="space-y-2 text-xs text-stone-700">
+            {veh && (
+              <p>
+                <b className="text-amber-950">{str(veh.input_string)}</b> · {str(veh.compound_number)} / {str(veh.single_digit)}
+              </p>
+            )}
+            {bnk && (
+              <p>
+                <b className="text-amber-950">{str(bnk.masked_account ?? bnk.input_string)}</b> · {str(bnk.compound_number)} / {str(bnk.single_digit)}
+              </p>
+            )}
+          </div>
         </SectionCard>
       )}
 

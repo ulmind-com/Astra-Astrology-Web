@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2, Clock, FileText, Languages, Sparkles } from "
 import Link from "next/link";
 import * as React from "react";
 
-import { LANGUAGE_NAMES, REPORT_COPY, reportLang, rupees } from "@/components/reports/report-copy";
+import { LANGUAGE_NAMES, priceLabel, REPORT_COPY, reportLang, rupees } from "@/components/reports/report-copy";
 import { reportDepthLabel, resolveReportCover } from "@/components/reports/report-meta";
 import { reportsApi } from "@/lib/api";
 import { useLanguage } from "@/providers/language-provider";
@@ -134,8 +134,10 @@ export function PdfReportsSection() {
 
                       <div className="mt-auto flex items-center justify-between border-t border-stone-100 pt-3.5">
                         <div>
-                          <span className="text-lg font-black text-amber-950">{rupees(p.price_paise)}</span>
-                          {p.mrp_paise && (
+                          <span className="text-lg font-black text-amber-950">
+                            {priceLabel(p.price_paise, lang, p.price_coins)}
+                          </span>
+                          {p.mrp_paise && !p.price_coins && (
                             <span className="ml-1.5 text-[11px] text-stone-500">
                               <s>{rupees(p.mrp_paise)}</s> · {ui.off(off)}
                             </span>

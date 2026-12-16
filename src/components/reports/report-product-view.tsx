@@ -10,10 +10,15 @@ import { toast } from "sonner";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import {
+  emptyNumerologyExtras,
   emptyPerson,
+  NumerologyExtraFields,
+  numerologyExtrasProblem,
   PersonFields,
   personProblem,
+  toNumerologyOptionsInput,
   toPersonInput,
+  type NumerologyExtrasDraft,
   type PersonDraft,
 } from "@/components/reports/person-fields";
 import { loadRazorpay, razorpayConstructor, type RazorpaySuccess } from "@/components/reports/razorpay";
@@ -43,6 +48,7 @@ interface Draft {
   reportLanguage: ReportLang;
   /** null: send to the account email. */
   email: string | null;
+  numerologyExtras?: NumerologyExtrasDraft;
 }
 
 const draftKey = (slug: string) => `report-draft:${slug}`;
@@ -72,6 +78,7 @@ export function ReportProductView({ slug }: { slug: string }) {
     partner: emptyPerson("female"),
     reportLanguage: "en",
     email: null,
+    numerologyExtras: emptyNumerologyExtras(),
   }));
   const [prefilledFromChart, setPrefilledFromChart] = React.useState(false);
   const [showInvalid, setShowInvalid] = React.useState(false);
@@ -89,11 +96,22 @@ export function ReportProductView({ slug }: { slug: string }) {
       const incoming = peekReportPrefill(slug);
       if (incoming) {
         clearReportPrefill();
+        const incOpts = incoming.options;
+        const nextExtras = emptyNumerologyExtras();
+        if (incOpts?.calling_names?.length) nextExtras.callingNamesText = incOpts.calling_names.join(", ");
+        if (incOpts?.compare_mobiles?.length) nextExtras.compareMobilesText = incOpts.compare_mobiles.join(", ");
+        if (incOpts?.profession) nextExtras.profession = incOpts.profession;
+        if (incOpts?.business_name) nextExtras.businessName = incOpts.business_name;
+        if (incOpts?.business_industry) nextExtras.businessIndustry = incOpts.business_industry;
+        if (incOpts?.vehicle_number) nextExtras.vehicleNumber = incOpts.vehicle_number;
+        if (incOpts?.bank_account_number) nextExtras.bankAccountNumber = incOpts.bank_account_number;
+        if (incOpts?.prediction_year) nextExtras.predictionYear = incOpts.prediction_year;
         setDraft({
           person: incoming.person,
           partner: incoming.partner ?? emptyPerson("female"),
           reportLanguage: incoming.reportLanguage ?? lang,
           email: null,
+          numerologyExtras: nextExtras,
         });
         setPrefilledFromChart(true);
         return;
@@ -168,8 +186,10 @@ export function ReportProductView({ slug }: { slug: string }) {
   async function handleBuy(e: React.FormEvent) {
     e.preventDefault();
     if (!p || busy) return;
+    const extras = draft.numerologyExtras ?? emptyNumerologyExtras();
     const problem =
       personProblem(draft.person, lang, numerology) ??
+      (numerology ? numerologyExtrasProblem(extras, lang) : null) ??
       (p.couple ? personProblem(draft.partner, lang, numerology) : null);
     if (problem) {
       setShowInvalid(true);
@@ -202,12 +222,16 @@ export function ReportProductView({ slug }: { slug: string }) {
 
     setBusy("paying");
     try {
+      const numOptions = numerology
+        ? toNumerologyOptionsInput(extras, draft.person.mobile)
+        : null;
       const checkout = await reportsApi.checkout({
         product_slug: p.slug,
         language: reportLanguage as AstrologyLanguage,
         person: toPersonInput(draft.person, p.allow_unknown_time, numerology),
         partner: p.couple ? toPersonInput(draft.partner, p.allow_unknown_time, numerology) : null,
         email: trimmedEmail || null,
+        options: numOptions,
       });
       try {
         sessionStorage.removeItem(draftKey(slug));
@@ -422,6 +446,13 @@ export function ReportProductView({ slug }: { slug: string }) {
               allowUnknownTime={p.allow_unknown_time}
               showInvalid={showInvalid}
               numerology={numerology}
+            />
+          )}
+          {numerology && (
+            <NumerologyExtraFields
+              value={draft.numerologyExtras ?? emptyNumerologyExtras()}
+              onChange={(numerologyExtras) => setDraft((d) => ({ ...d, numerologyExtras }))}
+              lang={lang}
             />
           )}
 

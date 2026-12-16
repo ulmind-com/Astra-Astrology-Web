@@ -12,8 +12,8 @@ import { reportDepthLabel } from "./report-meta";
 
 /**
  * Context-aware 1-click CTA placed on calculator result views
- * (/kundli, /lal-kitab, /kundli-matching, /annual-horoscope) so visitors can
- * jump straight to the matching paid PDF report with birth details prefilled.
+ * (/kundli, /lal-kitab, /kundli-matching, /numerology) so visitors can
+ * jump straight to the matching paid PDF report with details prefilled.
  */
 export function CalculatorReportCta({
   slug,
@@ -21,7 +21,7 @@ export function CalculatorReportCta({
   buildPrefill,
   highlight,
 }: {
-  slug: "kundli-report" | "lal-kitab-report" | "kundli-milan-report" | "varshphal-2027" | "numerology-report";
+  slug: "kundli-report" | "lal-kitab-report" | "kundli-milan-report" | "numerology-report";
   lang: string;
   buildPrefill: () => Omit<ReportPrefillPayload, "targetSlug"> | null;
   highlight?: {

@@ -49,12 +49,25 @@ export interface ReportPersonInput {
   mobile_number?: string;
 }
 
+export interface NumerologyOptionsInput {
+  calling_names?: string[];
+  calling_names_count?: number;
+  compare_mobiles?: string[];
+  profession?: string;
+  business_name?: string;
+  business_industry?: string;
+  vehicle_number?: string;
+  bank_account_number?: string;
+  prediction_year?: number;
+}
+
 export interface ReportCheckoutRequest {
   product_slug: string;
   language: AstrologyLanguage;
   person: ReportPersonInput;
   partner?: ReportPersonInput | null;
   email?: string | null;
+  options?: NumerologyOptionsInput | null;
 }
 
 export interface ReportPerson {
