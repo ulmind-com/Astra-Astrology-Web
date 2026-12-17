@@ -1269,6 +1269,26 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                   </div>
                 </div>
               )}
+              {horoscopeData.personalized_profile.bnn_age_cycle && (
+                <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  {horoscopeData.personalized_profile.bnn_age_cycle.jupiter_12y_cycles?.filter((c) => c.is_current).map((c) => (
+                    <div key={`j-${c.round}`} className="rounded-xl bg-[#fff8f3] border border-[#e5ccba] p-2.5">
+                      <span className="font-bold text-[#8c4f34] block">
+                        {language === "bn" ? `বৃহস্পতি ১২-বর্ষীয় চক্র #${c.round}` : language === "hi" ? `गुरु 12-वर्षीय चक्र #${c.round}` : `BNN Jupiter 12y Cycle #${c.round}`} ({c.age_range} · {c.progressed_sign})
+                      </span>
+                      <p className="text-[#5c5156] mt-0.5">{c.theme} ({c.activated_planets_local})</p>
+                    </div>
+                  ))}
+                  {horoscopeData.personalized_profile.bnn_age_cycle.saturn_30y_cycles?.filter((c) => c.is_current).map((c) => (
+                    <div key={`s-${c.round}`} className="rounded-xl bg-[#fff8f3] border border-[#e5ccba] p-2.5">
+                      <span className="font-bold text-[#8c4f34] block">
+                        {language === "bn" ? `শনি ৩০-বর্ষীয় কর্মচক্র #${c.round}` : language === "hi" ? `शनि 30-वर्षीय कर्म चक्र #${c.round}` : `BNN Saturn 30y Cycle #${c.round}`} ({c.age_range} · {c.progressed_sign})
+                      </span>
+                      <p className="text-[#5c5156] mt-0.5">{c.theme}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
 
@@ -1448,6 +1468,8 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                   <p className="mt-0.5 font-bold text-[#5c5156] truncate">{horoscopeData.panchang.nakshatra}</p>
                   <span className="text-[10px] text-[#a597b0] block">
                     {t.pada} {horoscopeData.panchang.nakshatra_pada}
+                    {horoscopeData.panchang.nakshatra_navamsha ? ` · ${horoscopeData.panchang.nakshatra_navamsha}` : ""}
+                    {horoscopeData.panchang.nakshatra_akshara ? ` (${horoscopeData.panchang.nakshatra_akshara})` : ""}
                     {horoscopeData.panchang.nakshatra_end_time ? ` · ${t.endsAt}: ${horoscopeData.panchang.nakshatra_end_time}` : ""}
                   </span>
                 </div>
@@ -1485,9 +1507,22 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         {r}
                       </span>
                     ))}
+                    {horoscopeData.panchang.chandrashtama_rashi && (
+                      <span className="px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-amber-900 font-semibold text-[11px]">
+                        {language === "bn" ? "চন্দ্রাষ্টম:" : language === "hi" ? "चंद्राष्टम:" : "Chandrashtama:"} {horoscopeData.panchang.chandrashtama_rashi}
+                      </span>
+                    )}
                   </div>
                 )}
               </div>
+              {horoscopeData.panchang.panchang_karma_verdict && (
+                <div className="mt-2.5 rounded-xl bg-[#fff8f3] border border-[#eedecf] px-3 py-2 text-[11px] text-[#5c5156]">
+                  <strong className="text-[#8c5035]">
+                    {language === "bn" ? "পঞ্চাঙ্গ কর্ম-যোগ বিচার:" : language === "hi" ? "पंचांग कर्म-योग फल:" : "Panchang Karma Guidance:"}
+                  </strong>{" "}
+                  {horoscopeData.panchang.panchang_karma_verdict}
+                </div>
+              )}
             </div>
           )}
 
@@ -2179,7 +2214,9 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <div key={mp.planet} className="rounded-xl bg-[#fff8f3] border border-[#eedecf] p-3">
                         <div className="flex items-center justify-between gap-2 mb-1">
                           <span className="font-bold text-[#5c5156]">
-                            {mp.planet_local}{mp.is_retrograde ? " (R)" : ""} · {mp.sign_local}
+                            {mp.planet_local}
+                            {mp.is_retrograde ? " (R)" : ""}
+                            {mp.is_combust ? (language === "bn" ? " (অস্ত)" : language === "hi" ? " (अस्त)" : " (C)") : ""} · {mp.sign_local}
                           </span>
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                             mp.status === "favourable"
@@ -2188,7 +2225,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                               ? "bg-amber-100 text-amber-800"
                               : "bg-stone-100 text-stone-700"
                           }`}>
-                            H{mp.house_from_moon}{mp.bav_bindus != null ? ` · ${mp.bav_bindus}/8` : ""}
+                            H{mp.house_from_moon}{mp.house_from_lagna ? ` / L${mp.house_from_lagna}` : ""}{mp.bav_bindus != null ? ` · ${mp.bav_bindus}/8` : ""}
                           </span>
                         </div>
                         <p className="text-[11px] text-[#6e5f7a] leading-snug">{mp.note}</p>
@@ -2276,6 +2313,33 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         </div>
                       ))}
                   </div>
+                  {(activeSignData.client_classifications.body_parts || activeSignData.client_classifications.places || activeSignData.client_classifications.guna?.is_disputed) && (
+                    <div className="mt-3 space-y-2 text-xs">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {activeSignData.client_classifications.body_parts && (
+                          <div className="rounded-xl bg-[#fff] border border-[#eedecf] p-2.5">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a7f83] block">
+                              {language === "bn" ? "শরীরের অঙ্গ (01.pdf)" : language === "hi" ? "शरीर के अंग (01.pdf)" : "Body Parts (01.pdf)"}
+                            </span>
+                            <p className="text-[#5c5156] mt-0.5">{activeSignData.client_classifications.body_parts}</p>
+                          </div>
+                        )}
+                        {Array.isArray(activeSignData.client_classifications.places) && activeSignData.client_classifications.places.length > 0 && (
+                          <div className="rounded-xl bg-[#fff] border border-[#eedecf] p-2.5">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a7f83] block">
+                              {language === "bn" ? "নির্দেশিত স্থানসমূহ (01.pdf)" : language === "hi" ? "संबंधित स्थान (01.pdf)" : "Signified Places (01.pdf)"}
+                            </span>
+                            <p className="text-[#5c5156] mt-0.5">{activeSignData.client_classifications.places.join(", ")}</p>
+                          </div>
+                        )}
+                      </div>
+                      {activeSignData.client_classifications.guna?.is_disputed && activeSignData.client_classifications.guna?.notice && (
+                        <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-2.5 text-[11px] text-amber-950">
+                          {activeSignData.client_classifications.guna.notice}
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
 

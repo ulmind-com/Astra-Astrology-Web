@@ -2779,9 +2779,16 @@ export interface PersonalizedNakshatraProfile {
   birth_nakshatra_pada?: number;
   running_mahadasha?: string;
   running_antardasha?: string;
+  running_pratyantardasha?: string;
   active_dasha_end_date?: string;
+  dasha_gochar_synergy_score?: number;
   running_dasha_lord_transit?: string;
   bnn_daily_triggers?: { type: string; link: string; description: string }[];
+  bnn_age_cycle?: {
+    evaluated_age_years?: number;
+    jupiter_12y_cycles?: { round: number; age_range: string; progressed_sign: string; is_current: boolean; activated_planets_local: string; theme: string }[];
+    saturn_30y_cycles?: { round: number; age_range: string; progressed_sign: string; is_current: boolean; theme: string }[];
+  } | null;
 }
 
 export interface MultiPlanetGocharItem {
@@ -2790,11 +2797,14 @@ export interface MultiPlanetGocharItem {
   sign_index: number;
   sign_local: string;
   house_from_moon: number;
+  house_from_lagna?: number | null;
   is_retrograde: boolean;
+  is_combust?: boolean;
   status: "favourable" | "obstructed" | "unfavourable" | string;
   vedha_by: string[];
   vedha_by_local: string[];
   bav_bindus?: number | null;
+  bav_grade?: string;
   note: string;
 }
 
@@ -2860,6 +2870,12 @@ export interface DailyPanchangSummary {
   moon_sign_end_time?: string;
   nakshatra_end_time?: string;
   tithi_end_time?: string;
+  nakshatra_navamsha?: string;
+  nakshatra_akshara?: string;
+  chandrashtama_rashi?: string;
+  panchang_karma_verdict?: string;
+  is_gandamoola_nakshatra?: boolean;
+  is_bhadra_karana?: boolean;
   disha_shoola?: string;
   disha_remedy?: string;
   favorable_chandra_rashis?: string[];
