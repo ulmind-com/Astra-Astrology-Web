@@ -179,6 +179,23 @@ const LABELS = {
 
 export function DashaMultiCanonTab({ extensions, language }: Props) {
   const L = LABELS[language] || LABELS.en;
+  const [section, setSection] = React.useState<
+    "all" | "kp" | "chara" | "kalachakra" | "ashtottari" | "mudda" | "lalkitab" | "numerology" | "bnn"
+  >("all");
+  const show = (key: typeof section) => section === "all" || section === key;
+
+  const switcherItems: Array<{ id: typeof section; label: string }> = [
+    { id: "all", label: language === "bn" ? "সবগুলো" : language === "hi" ? "सभी" : "All Systems" },
+    { id: "kp", label: "KP DBA + RP" },
+    { id: "chara", label: language === "bn" ? "জৈমিনি চর" : language === "hi" ? "जैमिनी चर" : "Jaimini Chara" },
+    { id: "kalachakra", label: language === "bn" ? "কালচক্র + গতি" : language === "hi" ? "कालचक्र + गति" : "Kalachakra + Gati" },
+    { id: "ashtottari", label: language === "bn" ? "অষ্টোত্তরী" : language === "hi" ? "अष्टोत्तरी" : "Ashtottari" },
+    { id: "mudda", label: language === "bn" ? "মুদ্দা বর্ষ" : language === "hi" ? "मुद्दा वर्ष" : "Mudda Annual" },
+    { id: "lalkitab", label: language === "bn" ? "লাল কিতাব ৩৫-বর্ষ" : language === "hi" ? "लाल किताब 35-वर्ष" : "Lal Kitab 35Y" },
+    { id: "numerology", label: language === "bn" ? "বৈদিক নিউমারোলজি" : language === "hi" ? "अंकशास्त्र दशा" : "Numerology" },
+    { id: "bnn", label: language === "bn" ? "BNN গোচর ও মেডিকেল" : language === "hi" ? "BNN गोचर व चिकित्सा" : "BNN & Medical" },
+  ];
+
   const kp = extensions.kp_dba_activation;
   const chara = extensions.chara_dasha;
   const kc = extensions.kalachakra_dasha;
@@ -261,10 +278,28 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             )}
           </div>
         </div>
+
+        {/* Multi-Dasha Switcher Pills */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-amber-100">
+          {switcherItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setSection(item.id)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                section === item.id
+                  ? "bg-amber-500 text-white border-amber-600 shadow-xs"
+                  : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50"
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* 1. KP DBA Activation + Sub-Lord Promise + Ruling Planets Match */}
-      {kp && (
+      {show("kp") && kp && (
         <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
           <h4 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
             <Activity className="size-5 text-amber-600" />
@@ -399,7 +434,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
       {/* 2. Classical Alternative Dashas Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Jaimini Chara Dasha + 7 Karakas + Active Antardashas */}
-        {chara && (chara.periods?.length || 0) > 0 && (
+        {show("chara") && chara && (chara.periods?.length || 0) > 0 && (
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
             <h4 className="font-display text-base font-bold text-slate-900 flex items-center gap-2">
               <Compass className="size-4 text-amber-600" />
@@ -485,7 +520,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
         )}
 
         {/* Kalachakra Dasha with Genuine BPHS Gati, Paramayus, Deha, Jeeva & Antardashas */}
-        {kc && (kc.periods?.length || 0) > 0 && (
+        {show("kalachakra") && kc && (kc.periods?.length || 0) > 0 && (
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
             <h4 className="font-display text-base font-bold text-slate-900 flex items-center gap-2">
               <Zap className="size-4 text-purple-600" />
@@ -563,7 +598,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
         )}
 
         {/* Ashtottari Dasha */}
-        {ash && (ash.periods?.length || 0) > 0 && (
+        {show("ashtottari") && ash && (ash.periods?.length || 0) > 0 && (
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
             <h4 className="font-display text-base font-bold text-slate-900 flex items-center gap-2">
               <Layers className="size-4 text-emerald-600" />
@@ -627,7 +662,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
         )}
 
         {/* Tajika Mudda Dasha */}
-        {mudda && (mudda.periods?.length || 0) > 0 && (
+        {show("mudda") && mudda && (mudda.periods?.length || 0) > 0 && (
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-3">
             <h4 className="font-display text-base font-bold text-slate-900 flex items-center gap-2">
               <Flame className="size-4 text-orange-600" />
@@ -664,7 +699,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
 
       {/* 3. Lal Kitab 35-Yr Cycle + Dormancy & Numerology */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {lk && lk.active_planet && (
+        {show("lalkitab") && lk && lk.active_planet && (
           <div className="rounded-2xl border border-rose-200 bg-white p-5 shadow-sm space-y-3">
             <h4 className="font-display text-base font-bold text-slate-900 flex items-center gap-2">
               <ShieldCheck className="size-4 text-rose-600" />
@@ -717,7 +752,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
           </div>
         )}
 
-        {num && num.mulank != null && (
+        {show("numerology") && num && num.mulank != null && (
           <div className="rounded-2xl border border-indigo-200 bg-white p-5 shadow-sm space-y-3">
             <h4 className="font-display text-base font-bold text-slate-900 flex items-center gap-2">
               <Sparkles className="size-4 text-indigo-600" />
@@ -783,7 +818,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
       </div>
 
       {/* 4. BNN Dasha-Lord x Live Gochar Overlays + Event Triggers */}
-      {bnn && ((bnn.dasha_transit_overlays?.length ?? 0) > 0 || (bnn.bnn_event_triggers?.length ?? 0) > 0) && (
+      {show("bnn") && bnn && ((bnn.dasha_transit_overlays?.length ?? 0) > 0 || (bnn.bnn_event_triggers?.length ?? 0) > 0) && (
         <div className="rounded-2xl border border-indigo-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
           <h4 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
             <Compass className="size-5 text-indigo-600" />
@@ -825,7 +860,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
       )}
 
       {/* 5. Medical Organ Watch, BNN Retrograde Karma, Medical Yogas & Siddh Sutras */}
-      {bnn && (
+      {show("bnn") && bnn && (
         <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
           <h4 className="font-display text-lg font-bold text-slate-900 flex items-center gap-2">
             <HeartPulse className="size-5 text-rose-600" />

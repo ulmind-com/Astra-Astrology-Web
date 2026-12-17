@@ -177,6 +177,45 @@ export default function DashaCalculatorPage() {
   const [result, setResult] = React.useState<KPCalculateResult | null>(null);
   const lastPayloadRef = React.useRef<KPCalculatePayload | null>(null);
 
+  const handleEvaluateTargetDate = React.useCallback(
+    async (nextDate: string, switchToRadar = false) => {
+      if (!lastPayloadRef.current || loading) return;
+      const trimmed = nextDate.trim();
+      setTargetDate(trimmed);
+      setLoading(true);
+      try {
+        const updatedPayload: KPCalculatePayload = {
+          ...lastPayloadRef.current,
+          language,
+          target_date: trimmed || null,
+        };
+        const resp = await astrologyApi.calculateDasha(updatedPayload);
+        setResult(resp);
+        lastPayloadRef.current = updatedPayload;
+        const curMD = resp.dashas?.find((d) => d.is_current) || resp.dashas?.[0];
+        if (curMD) {
+          setSelectedMD(curMD);
+          const curAD = curMD.sub_periods?.find((ad) => ad.is_current) || curMD.sub_periods?.[0];
+          if (curAD) setSelectedAD(curAD);
+        }
+        const curSdIdx = resp.current_running_dasha?.sookshma_periods?.findIndex((s) => s.is_current) ?? -1;
+        setSelectedSookshmaIndex(curSdIdx >= 0 ? curSdIdx : 0);
+        if (switchToRadar) setActiveTab("radar");
+      } catch {
+        toast.error(
+          language === "bn"
+            ? "নির্বাচিত তারিখের দশা লোড করা যায়নি।"
+            : language === "hi"
+            ? "चयनित तिथि की दशा लोड नहीं हो सकी।"
+            : "Could not evaluate Dasha for that date.",
+        );
+      } finally {
+        setLoading(false);
+      }
+    },
+    [language, loading],
+  );
+
   // Stepper Drilldown States for Vimshottari Tree (1 = MD, 2 = AD, 3 = PD)
   const [activeTreeStep, setActiveTreeStep] = React.useState<1 | 2 | 3>(1);
   const [selectedMD, setSelectedMD] = React.useState<KPDashaPeriod | null>(null);
@@ -985,6 +1024,56 @@ export default function DashaCalculatorPage() {
               </div>
             </div>
 
+            {/* Inline Check Any Target Date Bar */}
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/40 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-950">
+                <Calendar className="size-4 text-amber-600 shrink-0" />
+                <span>
+                  {language === "bn"
+                    ? "যেকোনো তারিখ অনুযায়ী ৫-স্তর দশা, KP DBA ও গোচর দেখুন:"
+                    : language === "hi"
+                    ? "किसी भी तिथि के अनुसार 5-स्तरीय दशा, KP DBA व गोचर देखें:"
+                    : "Evaluate 5-Level Dasha, KP DBA & Transits for Any Target Date:"}
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  type="date"
+                  value={targetDate}
+                  onChange={(e) => handleEvaluateTargetDate(e.target.value)}
+                  disabled={loading}
+                  className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-amber-600"
+                />
+                {([
+                  { label: language === "bn" ? "আজ" : language === "hi" ? "आज" : "Today", years: 0 },
+                  { label: "+1Y", years: 1 },
+                  { label: "+5Y", years: 5 },
+                ] as const).map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    disabled={loading}
+                    onClick={() => {
+                      if (preset.years === 0) {
+                        handleEvaluateTargetDate("");
+                      } else {
+                        const dt = new Date();
+                        dt.setFullYear(dt.getFullYear() + preset.years);
+                        handleEvaluateTargetDate(dt.toISOString().slice(0, 10));
+                      }
+                    }}
+                    className={`rounded-xl px-2.5 py-1.5 text-xs font-bold border transition-colors cursor-pointer ${
+                      (preset.years === 0 && !targetDate)
+                        ? "bg-amber-500 text-white border-amber-600"
+                        : "bg-white text-slate-700 border-stone-200 hover:bg-amber-100"
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* 7-Tab Navigation Bar */}
             <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-slate-200 [scrollbar-width:thin]">
               {([
@@ -1497,13 +1586,30 @@ export default function DashaCalculatorPage() {
                               {toLocalizedDigits(pad.duration, language)}
                             </td>
                             <td className="py-3.5 px-4 text-center">
-                              {pad.is_current ? (
-                                <span className="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-xs font-bold border border-emerald-300">
-                                  {ui.currentTag}
-                                </span>
-                              ) : (
-                                "—"
-                              )}
+                              <div className="inline-flex items-center gap-2 justify-center">
+                                {pad.is_current && (
+                                  <span className="rounded-full bg-emerald-100 text-emerald-800 px-2 py-0.5 text-xs font-bold border border-emerald-300">
+                                    {ui.currentTag}
+                                  </span>
+                                )}
+                                {/^\d{2}-\d{2}-\d{4}$/.test(pad.start_date) && (
+                                  <button
+                                    type="button"
+                                    disabled={loading}
+                                    onClick={() => {
+                                      const [dd, mm, yyyy] = pad.start_date.split("-");
+                                      handleEvaluateTargetDate(`${yyyy}-${mm}-${dd}`, true);
+                                    }}
+                                    className="rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 px-2 py-1 text-[11px] font-bold cursor-pointer transition-colors"
+                                  >
+                                    {language === "bn"
+                                      ? "সূক্ষ্ম/প্রাণ →"
+                                      : language === "hi"
+                                      ? "सूक्ष्म/प्राण →"
+                                      : "Pran →"}
+                                  </button>
+                                )}
+                              </div>
                             </td>
                           </tr>
                         ))}
