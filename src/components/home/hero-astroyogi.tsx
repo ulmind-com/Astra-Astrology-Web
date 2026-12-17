@@ -38,7 +38,7 @@ const DEFAULT_SLIDES: HeroSlide[] = [
     cta_text: "Generate Free Kundli",
     cta_link: "/kundli",
     badge_text: "100% Free Janam Kundli",
-    badge_rating: "Swiss Ephemeris",
+    badge_rating: "NASA JPL Ephemeris",
     image_url: "/images/hero/hero-parchment-kundli.png",
   },
   {

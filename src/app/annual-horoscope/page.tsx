@@ -261,10 +261,10 @@ export default function AnnualHoroscopePage() {
     setLoading(true);
     setLoadingStep(
       lang === "bn"
-        ? "সুইস এফিমেরিস দিয়ে সোলার রিটার্ন গোচর লগ্ন গণনা হচ্ছে..."
+        ? "নাসা জেপিএল এফিমেরিস দিয়ে সোলার রিটার্ন গোচর লগ্ন গণনা হচ্ছে..."
         : lang === "hi"
-        ? "स्विस एफेमेरिस द्वारा सोलर रिटर्न वर्ष लग्न की गणना हो रही है..."
-        : "Computing Solar Return & planetary longitudes via Swiss Ephemeris..."
+        ? "नासा जेपीएल एफ़ेमेरिस द्वारा सोलर रिटर्न वर्ष लग्न की गणना हो रही है..."
+        : "Computing Solar Return & planetary longitudes via NASA JPL Ephemeris..."
     );
 
     try {
@@ -346,10 +346,10 @@ export default function AnnualHoroscopePage() {
                 <Sparkles className="size-3.5 text-amber-600" />
                 <span>
                   {lang === "bn"
-                    ? "সুইস এফিমেরিস • সোলার রিটার্ন (বর্ষপ্রবেশ)"
+                    ? "নাসা জেপিএল এফিমেরিস • সোলার রিটার্ন (বর্ষপ্রবেশ)"
                     : lang === "hi"
-                    ? "स्विस एफेमेरिस • सोलर रिटर्न (वर्षप्रवेश)"
-                    : "Swiss Ephemeris • Solar Return (Varshpravesh)"}
+                    ? "नासा जेपीएल एफ़ेमेरिस • सोलर रिटर्न (वर्षप्रवेश)"
+                    : "NASA JPL Ephemeris • Solar Return (Varshpravesh)"}
                 </span>
               </div>
 

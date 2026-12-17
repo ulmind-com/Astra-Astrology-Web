@@ -1,6 +1,6 @@
 /**
  * Authentic Vedic Festivals Calendar Master Data (2025 - 2029)
- * Precomputed directly using Swiss Ephemeris 2.10 (Lahiri Ayanamsha)
+ * Precomputed directly using NASA JPL DE440 (Lahiri Ayanamsha)
  * Zero dependency, instant offline fallback, perfect accuracy for any selected year.
  */
 

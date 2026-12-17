@@ -101,7 +101,7 @@ export function HomeTrustSections({ language, liveAstrologerCount }: TrustProps)
     },
     {
       value: "100%",
-      label: pick(language, "Swiss Ephemeris accuracy", "সুইস এফিমেরিস সঠিক গণনা", "स्विस एफेमेरिस शुद्ध गणना"),
+      label: pick(language, "NASA JPL Ephemeris accuracy", "নাসা জেপিএল এফিমেরিস সঠিক গণনা", "नासा जेपीएल एफ़ेमेरिस शुद्ध गणना"),
     },
     {
       value: "4.8★",

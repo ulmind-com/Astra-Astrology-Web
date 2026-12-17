@@ -75,7 +75,7 @@ export default function PanchangPage() {
 
   const fallbackHoroscope = initialHoroscopeFallback as unknown as import("@/types").DailyHoroscopeResult;
 
-  // Real-time backend API query with lightweight placeholder data while Swiss Ephemeris resolves
+  // Real-time backend API query with lightweight placeholder data while NASA JPL Ephemeris resolves
   const { data: fetchedHoroscope, isLoading, error } = useQuery({
     queryKey: ["panchang", "daily", lang, selectedDate],
     queryFn: () =>
@@ -149,10 +149,10 @@ export default function PanchangPage() {
                 <Sparkles className="size-3.5 text-amber-400" />
                 <span>
                   {isBn
-                    ? "সুইস এফিমেরিস দ্বারা নিখুঁত জ্যোতিষীয় কাল-গণনা"
+                    ? "নাসা জেপিএল এফিমেরিস দ্বারা নিখুঁত জ্যোতিষীয় কাল-গণনা"
                     : isHi
-                    ? "स्विस एफिमेरिस द्वारा प्रामाणिक पंचांग गणना"
-                    : "Swiss Ephemeris Vedic Precision Engine"}
+                    ? "नासा जेपीएल एफ़ेमेरिस द्वारा प्रामाणिक पंचांग गणना"
+                    : "NASA JPL Ephemeris Vedic Precision Engine"}
                 </span>
               </div>
 
@@ -250,7 +250,7 @@ export default function PanchangPage() {
 
           {isLoading && !panchang ? (
             <div className="py-24 text-center rounded-3xl border border-slate-200 bg-white shadow-sm">
-              <LoadingBlock label={isBn ? "সুইস এফিমেরিস বৈদিক পঞ্চাঙ্গ গণনা করা হচ্ছে…" : "Calculating Swiss Ephemeris Vedic Panchang…"} />
+              <LoadingBlock label={isBn ? "নাসা জেপিএল এফিমেরিস বৈদিক পঞ্চাঙ্গ গণনা করা হচ্ছে…" : "Calculating NASA JPL Ephemeris Vedic Panchang…"} />
             </div>
           ) : error && !panchang ? (
             <div className="rounded-3xl border border-dashed border-rose-300 bg-rose-50/50 p-10 text-center space-y-3">

@@ -49,7 +49,7 @@ const AYANAMSA_OPTIONS = [
 
 const UI = {
   en: {
-    badge: "Live Swiss Ephemeris • Real-Time Planetary Transit",
+    badge: "Live NASA JPL Ephemeris • Real-Time Planetary Transit",
     title: "Live Gochar (Planetary Transit Today)",
     subtitle:
       "Real-time positions of all 9 Grahas in the zodiac right now — exact degrees (DMS), Nakshatra & Pada, upcoming sign ingresses, and optional Janma Rashi Gochar & Vedha.",
@@ -87,12 +87,12 @@ const UI = {
     vedhaBy: "Vedha by",
     saturnTitle: "Saturn Sade Sati & Dhaiya Status",
     ingressTitle: "Upcoming Sign Ingresses (Next 6 Months)",
-    loading: "Calculating live Swiss Ephemeris positions...",
+    loading: "Calculating live NASA JPL Ephemeris positions...",
     errorMsg: "Could not load live Gochar data.",
     retry: "Retry",
   },
   bn: {
-    badge: "লাইভ সুইস এফিমেরিস • বর্তমান গ্রহ গোচর",
+    badge: "লাইভ নাসা জেপিএল এফিমেরিস • বর্তমান গ্রহ গোচর",
     title: "আজকের লাইভ গোচর চক্র (Live Planetary Transit)",
     subtitle:
       "এই মুহূর্তে আকাশে ৯টি গ্রহের সঠিক অবস্থান — ডিগ্রি (DMS), নক্ষত্র ও পদ, আসন্ন রাশি পরিবর্তন এবং জন্মরাশি অনুযায়ী ফলদীপিকা গোচর ও বেধ বিচার।",
@@ -130,12 +130,12 @@ const UI = {
     vedhaBy: "বেধ:",
     saturnTitle: "শনির সাড়ে সাতি ও ঢাইয়া অবস্থা",
     ingressTitle: "আসন্ন রাশি পরিবর্তন (আগামী ৬ মাস)",
-    loading: "লাইভ সুইস এফিমেরিস গোচর গণনা করা হচ্ছে...",
+    loading: "লাইভ নাসা জেপিএল এফিমেরিস গোচর গণনা করা হচ্ছে...",
     errorMsg: "লাইভ গোচর ডেটা লোড করা যায়নি।",
     retry: "আবার চেষ্টা করুন",
   },
   hi: {
-    badge: "लाइव स्विस पंचांग • वर्तमान ग्रह गोचर",
+    badge: "लाइव नासा जेपीएल एफ़ेमेरिस • वर्तमान ग्रह गोचर",
     title: "आज का लाइव गोचर चक्र (Live Planetary Transit)",
     subtitle:
       "इस समय आकाश में सभी 9 ग्रहों की सटीक स्थिति — अंश (DMS), नक्षत्र व पद, आगामी राशि परिवर्तन और आपकी चंद्र राशि के अनुसार फलदीपिका गोचर व वेध विचार।",
@@ -173,7 +173,7 @@ const UI = {
     vedhaBy: "वेध:",
     saturnTitle: "शनि साढ़े साती और ढैया स्थिति",
     ingressTitle: "आगामी राशि परिवर्तन (अगले 6 माह)",
-    loading: "लाइव स्विस पंचांग गोचर की गणना हो रही है...",
+    loading: "लाइव नासा जेपीएल एफ़ेमेरिस गोचर की गणना हो रही है...",
     errorMsg: "लाइव गोचर डेटा लोड नहीं हो सका।",
     retry: "पुनः प्रयास करें",
   },

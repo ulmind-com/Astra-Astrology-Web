@@ -783,7 +783,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
         {
           label: "Daily Vedic Panchang",
           href: "/panchang",
-          desc: "Swiss Ephemeris Tithi, Nakshatra, Yoga, Karana & Day Lord",
+          desc: "NASA JPL Ephemeris Tithi, Nakshatra, Yoga, Karana & Day Lord",
           icon: Compass,
         },
         {

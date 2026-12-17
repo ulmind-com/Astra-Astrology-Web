@@ -231,9 +231,9 @@ export function AnnualHoroscopeGeneratorModal({
     setLoading(true);
     setLoadingStep(
       selectedLanguage === "bn"
-        ? "সুইস এফিমেরিস দিয়ে সোলার রিটার্ন গোচর লগ্ন গণনা হচ্ছে..."
+        ? "নাসা জেপিএল এফিমেরিস দিয়ে সোলার রিটার্ন গোচর লগ্ন গণনা হচ্ছে..."
         : selectedLanguage === "hi"
-        ? "स्विस एफेमेरिस द्वारा सोलर रिटर्न वर्ष लग्न की गणना हो रही है..."
+        ? "नासा जेपीएल एफ़ेमेरिस द्वारा सोलर रिटर्न वर्ष लग्न की गणना हो रही है..."
         : "Computing Solar Return & Varshphal planetary longitudes..."
     );
 
@@ -335,10 +335,10 @@ export function AnnualHoroscopeGeneratorModal({
             </h4>
             <p className="text-xs text-stone-500 max-w-md mx-auto">
               {selectedLanguage === "bn"
-                ? "সুইস এফিমেরিস ও লাল কিতাব ক্যানন অনুসারে আপনার কুষ্ঠি ও মহাপ্রতিকার প্রস্তুত হচ্ছে..."
+                ? "নাসা জেপিএল এফিমেরিস ও লাল কিতাব ক্যানন অনুসারে আপনার কুষ্ঠি ও মহাপ্রতিকার প্রস্তুত হচ্ছে..."
                 : selectedLanguage === "hi"
-                ? "स्विस एफेमेरिस एवं लाल किताब शास्त्र के अनुसार आपकी कुंडली व महा-उपाय तैयार हो रहे हैं..."
-                : "Synthesizing Swiss Ephemeris Solar Return & authentic Lal Kitab canon..."}
+                ? "नासा जेपीएल एफ़ेमेरिस एवं लाल किताब शास्त्र के अनुसार आपकी कुंडली व महा-उपाय तैयार हो रहे हैं..."
+                : "Synthesizing NASA JPL Ephemeris Solar Return & authentic Lal Kitab canon..."}
             </p>
           </div>
         ) : (

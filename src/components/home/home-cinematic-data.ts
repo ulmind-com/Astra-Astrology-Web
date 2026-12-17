@@ -173,9 +173,9 @@ export const READINGS: Reading[] = [
     reviews: 284,
     href: "/kundli",
     about: {
-      en: "Your Lagna chart, Navamsa (D9) and Vimshottari Mahadasha read together by a verified Vedic astrologer. Built on the Swiss Ephemeris, explained in plain words, with the yogas and doshas that actually matter for the years ahead.",
-      bn: "যাচাই করা বৈদিক জ্যোতিষী একসঙ্গে পড়বেন আপনার লগ্ন কুণ্ডলী, নবাংশ (D9) ও বিংশোত্তরী মহাদশা। সুইস এফিমেরিস নির্ভর গণনা, সহজ ভাষায় ব্যাখ্যা, আর সামনের বছরগুলোর জন্য যে যোগ ও দোষ সত্যিই গুরুত্বপূর্ণ।",
-      hi: "सत्यापित वैदिक ज्योतिषी आपकी लग्न कुंडली, नवांश (D9) और विंशोत्तरी महादशा को साथ पढ़ते हैं। स्विस एफ़ेमेरिस पर आधारित गणना, सरल भाषा में व्याख्या, और आने वाले वर्षों के लिए वे योग और दोष जो वास्तव में मायने रखते हैं।",
+      en: "Your Lagna chart, Navamsa (D9) and Vimshottari Mahadasha read together by a verified Vedic astrologer. Built on the NASA JPL Ephemeris, explained in plain words, with the yogas and doshas that actually matter for the years ahead.",
+      bn: "যাচাই করা বৈদিক জ্যোতিষী একসঙ্গে পড়বেন আপনার লগ্ন কুণ্ডলী, নবাংশ (D9) ও বিংশোত্তরী মহাদশা। নাসা জেপিএল এফিমেরিস নির্ভর গণনা, সহজ ভাষায় ব্যাখ্যা, আর সামনের বছরগুলোর জন্য যে যোগ ও দোষ সত্যিই গুরুত্বপূর্ণ।",
+      hi: "सत्यापित वैदिक ज्योतिषी आपकी लग्न कुंडली, नवांश (D9) और विंशोत्तरी महादशा को साथ पढ़ते हैं। नासा जेपीएल एफ़ेमेरिस पर आधारित गणना, सरल भाषा में व्याख्या, और आने वाले वर्षों के लिए वे योग और दोष जो वास्तव में मायने रखते हैं।",
     },
   },
   {

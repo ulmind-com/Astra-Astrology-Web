@@ -93,7 +93,7 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     key: "ai_astrologer",
     title: { en: "AI Astrologer", bn: "এআই জ্যোতিষী", hi: "एआई ज्योतिषी" },
     short: { en: "AI Guru", bn: "এআই গুরু", hi: "एआई गुरु" },
-    desc: { en: "24/7 Vedic RAG & Swiss Ephemeris", bn: "তাৎক্ষণিক শাস্ত্রীয় গণনা", hi: "24/7 वैदिक विश्लेषण" },
+    desc: { en: "24/7 Vedic RAG & NASA JPL Ephemeris", bn: "তাৎক্ষণিক শাস্ত্রীয় গণনা", hi: "24/7 वैदिक विश्लेषण" },
     icon: Bot,
     route: "/ai-astrologer",
     badge: { en: "AI", bn: "এআই", hi: "एआई" },

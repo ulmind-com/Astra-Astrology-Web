@@ -91,8 +91,8 @@ const TOOLS_CATALOG: ToolItem[] = [
     category: "daily",
     title: { en: "Vedic Daily Panchang", bn: "দৈনিক বৈদিক পঞ্জিকা ও পঞ্চাঙ্গ", hi: "दैनिक वैदिक पंचांग" },
     subtitle: {
-      en: "Swiss Ephemeris authentic Tithi, Nakshatra, Yoga, Karana, Vara, Panchak & 24 Horas",
-      bn: "সুইস এফিমেরিস ভিত্তিক তিথি, নক্ষত্র, যোগ, করণ, পঞ্চক দোষ, শুভ মুহূর্ত ও হোরা",
+      en: "NASA JPL Ephemeris authentic Tithi, Nakshatra, Yoga, Karana, Vara, Panchak & 24 Horas",
+      bn: "নাসা জেপিএল এফিমেরিস ভিত্তিক তিথি, নক্ষত্র, যোগ, করণ, পঞ্চক দোষ, শুভ মুহূর্ত ও হোরা",
       hi: "प्रामाणिक तिथि, नक्षत्र, योग, करण, पंचक व चौघड़िया मुहूर्त",
     },
     href: "/panchang",
@@ -302,10 +302,10 @@ export default function FreeReadingsPage() {
 
             <p className="mt-3 text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
               {language === "bn"
-                ? "সুইস এফিমেরিস দ্বারা চালিত জন্মকুন্ডলী, যোটক বিচার, দৈনিক পঞ্জিকা, শুভ মুহূর্ত ও সংখ্যাতত্ত্বের পূর্ণাঙ্গ সম্ভার।"
+                ? "নাসা জেপিএল এফিমেরিস দ্বারা চালিত জন্মকুন্ডলী, যোটক বিচার, দৈনিক পঞ্জিকা, শুভ মুহূর্ত ও সংখ্যাতত্ত্বের পূর্ণাঙ্গ সম্ভার।"
                 : language === "hi"
-                ? "स्विस एफिमेरिस द्वारा संचालित जन्म कुंडली, मिलान, दैनिक पंचांग, मुहूर्त एवं अंकशास्त्र का संपूर्ण संग्रह।"
-                : "Explore authentic traditional Vedic charts, planetary transits, matchmaking, panchang and biometric readings powered by Swiss Ephemeris."}
+                ? "नासा जेपीएल एफ़ेमेरिस द्वारा संचालित जन्म कुंडली, मिलान, दैनिक पंचांग, मुहूर्त एवं अंकशास्त्र का संपूर्ण संग्रह।"
+                : "Explore authentic traditional Vedic charts, planetary transits, matchmaking, panchang and biometric readings powered by NASA JPL Ephemeris."}
             </p>
 
             {/* Category Filter Pills */}
@@ -400,10 +400,10 @@ export default function FreeReadingsPage() {
               <div>
                 <h4 className="font-display font-bold text-base text-stone-900">
                   {language === "bn"
-                    ? "সুইস এফিমেরিস ও বৈদিক শাস্ত্রের বিশুদ্ধ হিসাব"
+                    ? "নাসা জেপিএল এফিমেরিস ও বৈদিক শাস্ত্রের বিশুদ্ধ হিসাব"
                     : language === "hi"
-                    ? "स्विस एफिमेरिस एवं वैदिक शास्त्रों की शुद्ध गणना"
-                    : "Swiss Ephemeris & Pure Vedic Precision"}
+                    ? "नासा जेपीएल एफ़ेमेरिस एवं वैदिक शास्त्रों की शुद्ध गणना"
+                    : "NASA JPL Ephemeris & Pure Vedic Precision"}
                 </h4>
                 <p className="text-xs text-stone-600 mt-0.5">
                   {language === "bn"

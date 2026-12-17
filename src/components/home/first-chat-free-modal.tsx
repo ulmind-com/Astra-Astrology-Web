@@ -577,7 +577,7 @@ export function FirstChatFreeModal({
               <div className="mt-2 pt-2 border-t border-amber-200/60 dark:border-amber-500/20 w-full flex items-center justify-between text-[10px] text-amber-800/90 dark:text-amber-300/80">
                 <span className="inline-flex items-center gap-1 font-medium">
                   <Zap className="size-3 text-amber-500 fill-amber-500" />
-                  Calculated with Swiss Ephemeris
+                  Calculated with NASA JPL Ephemeris
                 </span>
                 <Link
                   href="/kundli"

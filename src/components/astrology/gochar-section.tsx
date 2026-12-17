@@ -49,7 +49,7 @@ const SIGN_NAMES: Record<"en" | "bn" | "hi", string[]> = {
 
 const LABELS = {
   en: {
-    badge: "Swiss Ephemeris • Phaladeepika & BPHS",
+    badge: "NASA JPL Ephemeris • Phaladeepika & BPHS",
     title: "Gochar (Planetary Transit) & Ashtakavarga",
     subtitle: "Live transit positions relative to your Janma Lagna & Chandra Rashi with classical Vedha & 337-bindu BPHS Ashtakavarga.",
     transitDate: "Transit Date",
@@ -79,7 +79,7 @@ const LABELS = {
     savHint: "28+ bindus in a sign indicate strong supportive transit results.",
     ingressTitle: "Upcoming Sign Ingresses (Next 6 Months)",
     noIngresses: "No major sign ingresses in this window.",
-    loading: "Calculating Swiss Ephemeris Gochar & BPHS Ashtakavarga...",
+    loading: "Calculating NASA JPL Ephemeris Gochar & BPHS Ashtakavarga...",
     errorFallback: "Unable to calculate Gochar transit right now.",
     retry: "Retry",
     strengthStrong: "Strong",
@@ -87,7 +87,7 @@ const LABELS = {
     strengthWeak: "Weak",
   },
   bn: {
-    badge: "সুইস এফিমেরিস • ফলদীপিকা ও পরাশর অষ্টকবর্গ",
+    badge: "নাসা জেপিএল এফিমেরিস • ফলদীপিকা ও পরাশর অষ্টকবর্গ",
     title: "গোচর চক্র ও অষ্টকবর্গ (৩৩৭ বিন্দু)",
     subtitle: "আপনার জন্ম লগ্ন ও জন্ম রাশি সাপেক্ষে গ্রহের বর্তমান গোচর, শাস্ত্রীয় বেধ বিচার এবং ৩৩৭-বিন্দু পরাশর অষ্টকবর্গ।",
     transitDate: "গোচরের তারিখ",
@@ -117,7 +117,7 @@ const LABELS = {
     savHint: "কোনো রাশিতে ২৮+ বিন্দু থাকলে সেই রাশিতে গ্রহের গোচর অত্যন্ত শুভ ফল দেয়।",
     ingressTitle: "আসন্ন রাশি পরিবর্তন (আগামী ৬ মাস)",
     noIngresses: "এই সময়ের মধ্যে বড় কোনো রাশি পরিবর্তন নেই।",
-    loading: "সুইস এফিমেরিস গোচর ও অষ্টকবর্গ গণনা করা হচ্ছে...",
+    loading: "নাসা জেপিএল এফিমেরিস গোচর ও অষ্টকবর্গ গণনা করা হচ্ছে...",
     errorFallback: "এই মুহূর্তে গোচর গণনা করা সম্ভব হয়নি।",
     retry: "আবার চেষ্টা করুন",
     strengthStrong: "বলবান",
@@ -125,7 +125,7 @@ const LABELS = {
     strengthWeak: "দুর্বল",
   },
   hi: {
-    badge: "स्विस पंचांग • फलदीपिका एवं पराशर अष्टकवर्ग",
+    badge: "नासा जेपीएल एफ़ेमेरिस • फलदीपिका एवं पराशर अष्टकवर्ग",
     title: "गोचर चक्र एवं अष्टकवर्ग (337 बिंदु)",
     subtitle: "आपके जन्म लग्न और चंद्र राशि के सापेक्ष ग्रहों का वर्तमान गोचर, शास्त्रीय वेध विचार और 337-बिंदु पराशर अष्टकवर्ग।",
     transitDate: "गोचर तिथि",
@@ -155,7 +155,7 @@ const LABELS = {
     savHint: "किसी राशि में 28+ बिंदु गोचर के लिए अत्यंत शुभ और बलवान माने जाते हैं।",
     ingressTitle: "आगामी राशि परिवर्तन (अगले 6 माह)",
     noIngresses: "इस अवधि में कोई प्रमुख राशि परिवर्तन नहीं है।",
-    loading: "स्विस पंचांग गोचर और अष्टकवर्ग की गणना हो रही है...",
+    loading: "नासा जेपीएल एफ़ेमेरिस गोचर और अष्टकवर्ग की गणना हो रही है...",
     errorFallback: "अभी गोचर गणना करने में समस्या हुई।",
     retry: "पुनः प्रयास करें",
     strengthStrong: "बलवान",

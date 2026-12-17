@@ -118,7 +118,7 @@ export default function FestivalsPage() {
     staleTime: 1000 * 60 * 60 * 6,
   });
 
-  // Active festivals list dynamically populated with Swiss Ephemeris data
+  // Active festivals list dynamically populated with NASA JPL Ephemeris data
   const activeFestivals = React.useMemo(() => {
     if (
       calendarData?.festivals &&
@@ -298,10 +298,10 @@ export default function FestivalsPage() {
                 <PartyPopper className="size-3.5 text-amber-400" />
                 <span>
                   {isBn
-                    ? "সুইস এফিমেরিস দ্বারা ২০২৫-২০২৯ নিখুঁত পঞ্জিকা"
+                    ? "নাসা জেপিএল এফিমেরিস দ্বারা ২০২৫-২০২৯ নিখুঁত পঞ্জিকা"
                     : isHi
-                    ? "स्विस एफिमेरिस द्वारा २०२५-२०२९ प्रामाणिक पंचांग"
-                    : "Swiss Ephemeris Vedic Almanac (2025 – 2029)"}
+                    ? "नासा जेपीएल एफ़ेमेरिस द्वारा २०२५-२०२९ प्रामाणिक पंचांग"
+                    : "NASA JPL Ephemeris Vedic Almanac (2025 – 2029)"}
                 </span>
               </div>
 

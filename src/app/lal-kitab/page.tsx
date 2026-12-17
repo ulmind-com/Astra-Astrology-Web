@@ -63,7 +63,7 @@ const PLANET_CODE: Record<AstrologyLanguage, Record<LalKitabPlanetId, string>> =
 
 const UI = {
   en: {
-    badge: "1952 Lal Kitab rules · Swiss Ephemeris",
+    badge: "1952 Lal Kitab rules · NASA JPL Ephemeris",
     title: "Lal Kitab Kundli & Varshphal",
     subtitle:
       "Your Lal Kitab chart (Teva) with pakka ghar, sleeping planets, debts (Rin), takkar and the age-table annual chart, every rule traced to its page in the book.",
@@ -101,7 +101,7 @@ const UI = {
     pdfIncluded: "Included with your chart",
   },
   bn: {
-    badge: "১৯৫২ লাল কিতাবের নিয়ম · সুইস এফিমেরিস",
+    badge: "১৯৫২ লাল কিতাবের নিয়ম · নাসা জেপিএল এফিমেরিস",
     title: "লাল কিতাব কুণ্ডলী ও বর্ষফল",
     subtitle:
       "আপনার লাল কিতাব ছক (টেবা): পাকা ঘর, সুপ্ত গ্রহ, ঋণ, টক্কর আর বয়স-সারণির বর্ষফল। প্রতিটি নিয়মের পাশে বইয়ের পাতা দেওয়া আছে।",
@@ -139,7 +139,7 @@ const UI = {
     pdfIncluded: "চার্টের সাথে বিনামূল্যে",
   },
   hi: {
-    badge: "1952 लाल किताब के नियम · स्विस एफेमेरिस",
+    badge: "1952 लाल किताब के नियम · नासा जेपीएल एफ़ेमेरिस",
     title: "लाल किताब कुंडली और वर्षफल",
     subtitle:
       "आपका लाल किताब टेवा: पक्का घर, सोए ग्रह, ऋण, टकराव और आयु-सारणी का वर्षफल। हर नियम के साथ किताब का पृष्ठ दिया है।",

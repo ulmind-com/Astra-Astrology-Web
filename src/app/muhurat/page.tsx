@@ -387,7 +387,7 @@ export default function MuhuratPage() {
     return getPanchangKaalTimes(new Date());
   }, []);
 
-  // Live Swiss Ephemeris Backend Query
+  // Live NASA JPL Ephemeris Backend Query
   const { data: apiData, isLoading: isMuhuratLoading } = useQuery<MuhuratData>({
     queryKey: ["vedic-muhurat-data", lang],
     queryFn: () => astrologyApi.getMuhurat({ language: lang }),
@@ -414,7 +414,7 @@ export default function MuhuratPage() {
   }, [apiData, choghadiyaPeriod]);
 
   const t = {
-    badge: lang === "bn" ? "সুইস এফিমেরিস দ্বারা গণিত বৈদিক শুভ মুহূর্ত" : lang === "hi" ? "स्विस एफेमेरिस आधारित वैदिक शुभ मुहूर्त" : "Vedic Muhurat & Swiss Ephemeris Astrometry",
+    badge: lang === "bn" ? "নাসা জেপিএল এফিমেরিস দ্বারা গণিত বৈদিক শুভ মুহূর্ত" : lang === "hi" ? "नासा जेपीएल एफ़ेमेरिस आधारित वैदिक शुभ मुहूर्त" : "Vedic Muhurat & NASA JPL Ephemeris Astrometry",
     title: lang === "bn" ? "পবিত্র বৈদিক মুহূর্ত ও কালচক্র" : lang === "hi" ? "पावन वैदिक मुहूर्त एवं कालचक्र" : "Vedic Sacred Muhurat & Timings",
     subtitle:
       lang === "bn"
@@ -422,7 +422,7 @@ export default function MuhuratPage() {
         : lang === "hi"
         ? "महर्षि पराशर व वराहमिहिर के ज्योतिष शास्त्र अनुसार प्रत्येक शुभ संस्कार का सटीक लग्न, नक्षत्र, तिथि एवं विजय मुहूर्त।"
         : "Ancient Vedic canons derived from Brihat Samhita & Muhurta Chintamani to identify planetary alignments for milestone ventures.",
-    todayKaalTitle: lang === "bn" ? "আজকের মুখ্য সময় ও কাল চক্র (Swiss Ephemeris)" : lang === "hi" ? "आज के मुख्य समय एवं काल चक्र (Swiss Ephemeris)" : "Today's Core Kaal Windows (Swiss Ephemeris)",
+    todayKaalTitle: lang === "bn" ? "আজকের মুখ্য সময় ও কাল চক্র (NASA JPL Ephemeris)" : lang === "hi" ? "आज के मुख्य समय एवं काल चक्र (NASA JPL Ephemeris)" : "Today's Core Kaal Windows (NASA JPL Ephemeris)",
     abhijitLabel: lang === "bn" ? "অভিজিৎ মুহূর্ত (বিজয় ক্ষণ)" : lang === "hi" ? "अभिजित मुहूर्त (विजय काल)" : "Abhijit Muhurat (Victory Hour)",
     abhijitDesc:
       lang === "bn"

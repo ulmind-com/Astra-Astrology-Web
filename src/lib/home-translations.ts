@@ -467,7 +467,7 @@ export const HERO_SLIDES_TRANSLATIONS: Record<
         description: "Accurate planetary calculations, dosha analysis, and personalized remedies by Vedic experts.",
         cta_text: "Generate Free Kundli",
         badge_text: "100% Free Janam Kundli",
-        badge_rating: "Swiss Ephemeris",
+        badge_rating: "NASA JPL Ephemeris",
       },
       {
         id: "slide-3",
@@ -533,7 +533,7 @@ export const HERO_SLIDES_TRANSLATIONS: Record<
         description: "সুইশ এফিমেরিস ভিত্তিক নির্ভুল গ্রহের অবস্থান, দোষ বিচার এবং অভিজ্ঞ বিশেষজ্ঞদের ব্যক্তিগত প্রতিকার।",
         cta_text: "ফ্রি কুণ্ডলী তৈরি করুন",
         badge_text: "১০০% নির্ভুল জন্ম কুণ্ডলী",
-        badge_rating: "সুইস এফিমেরিস",
+        badge_rating: "নাসা জেপিএল এফিমেরিস",
       },
       {
         id: "slide-3",
@@ -599,7 +599,7 @@ export const HERO_SLIDES_TRANSLATIONS: Record<
         description: "सटीक ग्रह गणना, दोष विश्लेषण एवं वैदिक विशेषज्ञों द्वारा व्यक्तिगत अचूक उपाय।",
         cta_text: "मुफ़्त कुंडली बनाएं",
         badge_text: "100% सटीक वैदिक जन्म कुंडली",
-        badge_rating: "स्विस एफिमेरिस",
+        badge_rating: "नासा जेपीएल एफ़ेमेरिस",
       },
       {
         id: "slide-3",

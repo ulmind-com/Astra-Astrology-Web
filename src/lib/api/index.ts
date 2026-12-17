@@ -1198,7 +1198,7 @@ export const astrologyApi = {
       { auth: false },
     ),
 
-  /** 100% Swiss Ephemeris Vedic Muhurat, Core Kaals, Choghadiya & Horas. */
+  /** 100% NASA JPL Ephemeris Vedic Muhurat, Core Kaals, Choghadiya & Horas. */
   getMuhurat: (params?: { date?: string; latitude?: number; longitude?: number; timezone?: number; language?: string }) => {
     const sp = new URLSearchParams();
     if (params?.date) sp.append("date", params.date);
@@ -1214,7 +1214,7 @@ export const astrologyApi = {
   featuresPricing: () =>
     api.get<Record<string, FeaturePricingItem>>(endpoints.astrology.featuresPricing, { auth: false }),
 
-  /** Dynamic Vedic Festival Calendar calculated via Swiss Ephemeris. */
+  /** Dynamic Vedic Festival Calendar calculated via NASA JPL Ephemeris. */
   festivals: (year?: number, category?: string) => {
     const params = new URLSearchParams();
     if (year) params.append("year", String(year));
