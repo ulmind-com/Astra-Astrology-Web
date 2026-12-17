@@ -29,6 +29,7 @@ import {
   BookOpen,
   Award,
   Scale,
+  MapPin,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -44,11 +45,7 @@ import {
   FeatureDisabledAlert,
   FeatureCoinModal,
 } from "@/components/astrology/feature-pricing-banner";
-import {
-  AnnualHoroscopeHeroBanner,
-  AnnualHoroscopeGeneratorModal,
-  AnnualHoroscopeDossierModal,
-} from "@/components/astrology/annual-horoscope-dossier";
+import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
 import type {
   AstrologyLanguage,
   DailyHoroscopeResult,
@@ -56,7 +53,6 @@ import type {
   HoraItem,
   ChoghadiyaItem,
   BiorhythmHour,
-  AnnualHoroscopeResponse,
 } from "@/types";
 
 // 12 Zodiac signs metadata (with modern illustrated colorful icons)
@@ -75,36 +71,27 @@ const ZODIAC_LIST = [
   { id: "pisces", index: 11, en: "Pisces", bn: "মীন", hi: "मीन", sa: "Meena", symbol: "♓", element: "Water", ruler: "Jupiter", icon: "/images/zodiac/medallions/pisces.png" },
 ];
 
-// Western date ranges per sign — shown on each zodiac card (Astrotalk-style).
-const SIGN_DATES: Record<string, string> = {
-  aries: "Mar 21 – Apr 19",
-  taurus: "Apr 20 – May 20",
-  gemini: "May 21 – Jun 20",
-  cancer: "Jun 21 – Jul 22",
-  leo: "Jul 23 – Aug 22",
-  virgo: "Aug 23 – Sep 22",
-  libra: "Sep 23 – Oct 22",
-  scorpio: "Oct 23 – Nov 21",
-  sagittarius: "Nov 22 – Dec 21",
-  capricorn: "Dec 22 – Jan 19",
-  aquarius: "Jan 20 – Feb 18",
-  pisces: "Feb 19 – Mar 20",
-};
-
-// Lucky-colour name (en/bn/hi) → a swatch hex for the colour dot.
+// Lucky-colour name (en/bn/hi including client_rules.COLOURS) → a swatch hex for the colour dot.
 function colorHex(name?: string): string {
   if (!name) return "#f2d94a";
   const n = name.toLowerCase();
   const map: [string, string][] = [
+    ["blood red", "#b91c1c"], ["রক্তলাল", "#b91c1c"], ["रक्त लाल", "#b91c1c"],
+    ["pale red", "#fca5a5"], ["ফ্যাকাশে লাল", "#fca5a5"], ["हल्का लाल", "#fca5a5"],
+    ["reddish brown", "#9a3412"], ["লালচে বাদামি", "#9a3412"], ["लालिमायुक्त भूरा", "#9a3412"],
     ["red", "#e4572e"], ["লাল", "#e4572e"], ["लाल", "#e4572e"],
     ["orange", "#f28c28"], ["কমলা", "#f28c28"], ["नारंगी", "#f28c28"],
     ["saffron", "#f4a300"], ["গেরুয়া", "#f4a300"], ["केसरी", "#f4a300"],
     ["gold", "#e0b43a"], ["সোনালি", "#e0b43a"], ["सोना", "#e0b43a"],
     ["yellow", "#f2d94a"], ["হলুদ", "#f2d94a"], ["पीला", "#f2d94a"],
+    ["grass green", "#16a34a"], ["ঘাসের সবুজ", "#16a34a"], ["घास जैसा हरा", "#16a34a"],
+    ["husk of grass", "#a3a352"], ["ঘাসের তুষ", "#a3a352"], ["घास की भूसी", "#a3a352"],
     ["green", "#2cb459"], ["সবুজ", "#2cb459"], ["हरा", "#2cb459"],
+    ["colour of fish", "#60a5fa"], ["মৎস্যবর্ণ", "#60a5fa"], ["मत्स्य वर्ण", "#60a5fa"],
     ["blue", "#3b82f6"], ["নীল", "#3b82f6"], ["नीला", "#3b82f6"],
-    ["white", "#f5f5f4"], ["সাদা", "#f5f5f4"], ["सफेद", "#f5f5f4"],
+    ["white", "#f5f5f4"], ["সাদা", "#f5f5f4"], ["श्वेत", "#f5f5f4"], ["सफेद", "#f5f5f4"],
     ["black", "#44403c"], ["কালো", "#44403c"], ["काला", "#44403c"],
+    ["variegated", "#d97706"], ["চিত্রবিচিত্র", "#d97706"], ["चित्र-विचित्र", "#d97706"],
     ["pink", "#ec4899"], ["গোলাপি", "#ec4899"], ["गुलाबी", "#ec4899"],
     ["purple", "#8b5cf6"], ["বেগুনি", "#8b5cf6"], ["बैंगनी", "#8b5cf6"],
     ["brown", "#92400e"], ["বাদামি", "#92400e"], ["भूरा", "#92400e"],
@@ -207,9 +194,9 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
   const [coinModalOpen, setCoinModalOpen] = React.useState(false);
   const [coinModalReason, setCoinModalReason] = React.useState<"unauthorized" | "insufficient_coins" | "disabled">("insufficient_coins");
 
-  // 1-Year Annual Horoscope & Lal Kitab Varshphal Dossier State
-  const [annualGenModalOpen, setAnnualGenModalOpen] = React.useState<boolean>(false);
-  const [annualReportData, setAnnualReportData] = React.useState<AnnualHoroscopeResponse | null>(null);
+  // Observer City Location State (defaults to Kolkata, customizable worldwide)
+  const [observerPlace, setObserverPlace] = React.useState<SelectedPlace | null>(null);
+  const [selectedGender, setSelectedGender] = React.useState<"male" | "female" | "other">("male");
 
   // Centralized Language & State
   const { language, setLanguage } = useLanguage();
@@ -295,14 +282,16 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
         const payload: any = {
           date,
           language: lang,
-          latitude: 22.5726,
-          longitude: 88.3639,
-          timezone: 5.5,
+          latitude: observerPlace?.latitude ?? 22.5726,
+          longitude: observerPlace?.longitude ?? 88.3639,
+          timezone: observerPlace?.timezoneOffset ?? 5.5,
+          gender: selectedGender,
         };
 
         if (nakIdx !== null && nakIdx !== undefined) {
           payload.birth_nakshatra_index = nakIdx;
-        } else if (bDate) {
+        }
+        if (bDate) {
           payload.birth_date = bDate;
           if (bTime) payload.birth_time = bTime;
         }
@@ -330,7 +319,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
         setLoading(false);
       }
     },
-    [horoscopeFeature]
+    [horoscopeFeature, observerPlace, selectedGender]
   );
 
   React.useEffect(() => {
@@ -352,6 +341,8 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
     birthTimeInput,
     selectedLagna,
     activeSignIndex,
+    observerPlace,
+    selectedGender,
   ]);
 
   // Sync active sign from query param if changed
@@ -492,6 +483,18 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
       directionWest: "পশ্চিম",
       directionNorth: "উত্তর",
       directionSouth: "দক্ষিণ",
+      observerCityLabel: "পঞ্চাঙ্গ ও সূর্যোদয়ের শহর",
+      yamaganda: "যমগণ্ড কাল",
+      gulika: "গুলিকা কাল",
+      endsAt: "শেষ",
+      multiPlanetTitle: "নবগ্রহ গোচর বিশ্লেষণ (৯ গ্রহের প্রভাব ও বেধ)",
+      lalKitabUpayTitle: "১৯৫২ লাল কিতাব দৈনিক উপায়",
+      siddhSutraTitle: "সিদ্ধ জ্যোতিষ গোচর সূত্র",
+      transitNakshatraTitle: "আজকের গোচর নক্ষত্র ও পদ ফল",
+      runningDashaTitle: "চলমান বিংশোত্তরী দশা ও গোচর প্রভাব",
+      bnnTriggersTitle: "ভৃগু নন্দী নাড়ী (BNN) দৈনিক সংকেত",
+      natalChartTag: "আপনার জন্মকুণ্ডলীর প্রকৃত হিসাব",
+      genderLabel: "লিঙ্গ (BNN ফলাদেশ)",
     },
     hi: {
       title: "दैनिक राशिफल",
@@ -612,6 +615,18 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
       directionWest: "पश्चिम",
       directionNorth: "उत्तर",
       directionSouth: "दक्षिण",
+      observerCityLabel: "पंचांग व सूर्योदय का शहर",
+      yamaganda: "यमगण्ड काल",
+      gulika: "गुलिक काल",
+      endsAt: "समाप्त",
+      multiPlanetTitle: "नवग्रह गोचर विश्लेषण (9 ग्रह और वेध)",
+      lalKitabUpayTitle: "1952 लाल किताब दैनिक उपाय",
+      siddhSutraTitle: "सिद्ध ज्योतिष गोचर सूत्र",
+      transitNakshatraTitle: "आज का गोचर नक्षत्र व पाद फल",
+      runningDashaTitle: "वर्तमान विंशोत्तरी दशा व गोचर प्रभाव",
+      bnnTriggersTitle: "भृगु नंदी नाड़ी (BNN) दैनिक संकेत",
+      natalChartTag: "आपकी जन्म कुंडली पर आधारित",
+      genderLabel: "लिंग (BNN फल)",
     },
     en: {
       title: "Daily Horoscope",
@@ -732,6 +747,18 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
       directionWest: "West",
       directionNorth: "North",
       directionSouth: "South",
+      observerCityLabel: "Observer City (Sunrise & Panchang)",
+      yamaganda: "Yamaganda",
+      gulika: "Gulika Kaal",
+      endsAt: "Ends",
+      multiPlanetTitle: "9-Planet Gochar Matrix (Transits & Vedha)",
+      lalKitabUpayTitle: "1952 Lal Kitab Daily Upay",
+      siddhSutraTitle: "Siddh Jyotish Gochar Sutra",
+      transitNakshatraTitle: "Today's Transit Nakshatra & Pada",
+      runningDashaTitle: "Running Vimshottari Dasha × Gochar",
+      bnnTriggersTitle: "Bhrigu Nandi Nadi (BNN) Daily Triggers",
+      natalChartTag: "Computed from Your Natal Chart",
+      genderLabel: "Gender (for BNN Transit)",
     },
   }[language];
 
@@ -874,12 +901,6 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
               />
             </div>
           )}
-
-          {/* 1-Year Annual Horoscope & Lal Kitab Varshphal Banner */}
-          <AnnualHoroscopeHeroBanner
-            onGenerateClick={() => setAnnualGenModalOpen(true)}
-            language={language}
-          />
 
           {/* Toolbar: Language Switcher + Date Navigation */}
           <div className="mb-8 flex flex-col md:flex-row items-center justify-between gap-4 rounded-2xl border border-[#ebd7c8] bg-[#fbf5ee]/90 p-3 sm:p-4 shadow-sm backdrop-blur-xs">
@@ -1031,7 +1052,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     <p className="text-xs text-[#8a7f83]">{t.personalizeSub}</p>
                   </div>
                 </div>
-                {(selectedNakshatra !== null || birthDateInput !== "" || selectedLagna !== null) && (
+                {(selectedNakshatra !== null || birthDateInput !== "" || selectedLagna !== null || observerPlace !== null) && (
                   <button
                     type="button"
                     onClick={() => {
@@ -1039,6 +1060,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       setBirthDateInput("");
                       setBirthTimeInput("");
                       setSelectedLagna(null);
+                      setObserverPlace(null);
                     }}
                     className="text-xs font-semibold text-rose-700 hover:underline"
                   >
@@ -1097,27 +1119,63 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                   </div>
                 </div>
 
-                {/* Method 3: Birth Lagna Selector for Dual Transit */}
-                <div className="md:col-span-2 pt-2 border-t border-[#ebd7c8]/60">
-                  <label htmlFor="dh-lagna" className="block text-xs font-bold text-[#5c5156] mb-1">
-                    {t.personalizeStep3}
-                  </label>
-                  <select
-                    id="dh-lagna"
-                    value={selectedLagna !== null ? selectedLagna : ""}
-                    onChange={(e) => {
-                      const val = e.target.value === "" ? null : Number(e.target.value);
-                      setSelectedLagna(val);
-                    }}
-                    className="w-full sm:w-1/2 rounded-xl border border-[#e2d0bf] bg-[#fff8f3] px-3 py-2 text-xs text-[#5c5156] focus:outline-none focus:ring-1 focus:ring-[#b06d4e]"
-                  >
-                    <option value="">-- {t.selectLagna} --</option>
-                    {ZODIAC_LIST.map((z) => (
-                      <option key={z.index} value={z.index}>
-                        {z.symbol} {language === "bn" ? z.bn : language === "hi" ? z.hi : z.en} ({z.sa} • {z.ruler})
-                      </option>
-                    ))}
-                  </select>
+                {/* Method 3: Birth Lagna Selector + Observer City Location Picker */}
+                <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[#ebd7c8]/60">
+                  <div>
+                    <label htmlFor="dh-lagna" className="block text-xs font-bold text-[#5c5156] mb-1">
+                      {t.personalizeStep3}
+                    </label>
+                    <select
+                      id="dh-lagna"
+                      value={selectedLagna !== null ? selectedLagna : ""}
+                      onChange={(e) => {
+                        const val = e.target.value === "" ? null : Number(e.target.value);
+                        setSelectedLagna(val);
+                      }}
+                      className="w-full rounded-xl border border-[#e2d0bf] bg-[#fff8f3] px-3 py-2 text-xs text-[#5c5156] focus:outline-none focus:ring-1 focus:ring-[#b06d4e]"
+                    >
+                      <option value="">-- {t.selectLagna} --</option>
+                      {ZODIAC_LIST.map((z) => (
+                        <option key={z.index} value={z.index}>
+                          {z.symbol} {language === "bn" ? z.bn : language === "hi" ? z.hi : z.en} ({z.sa} • {z.ruler})
+                        </option>
+                      ))}
+                    </select>
+                    <div className="mt-2 flex items-center gap-2">
+                      <span className="text-[11px] font-semibold text-[#6f637b]">{t.genderLabel}:</span>
+                      {(["male", "female"] as const).map((g) => (
+                        <button
+                          key={g}
+                          type="button"
+                          onClick={() => setSelectedGender(g)}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                            selectedGender === g
+                              ? "bg-[#b06d4e] text-white border-[#b06d4e]"
+                              : "bg-[#fff8f3] text-[#5c5156] border-[#e2d0bf]"
+                          }`}
+                        >
+                          {g === "male"
+                            ? language === "bn" ? "পুরুষ" : language === "hi" ? "पुरुष" : "Male"
+                            : language === "bn" ? "নারী" : language === "hi" ? "महिला" : "Female"}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-[#5c5156] mb-1">
+                      {t.observerCityLabel}
+                    </label>
+                    <BirthPlaceField
+                      value={observerPlace}
+                      onChange={setObserverPlace}
+                      birthDate={{
+                        year: Number(selectedDate.split("-")[0]) || 2026,
+                        month: Number(selectedDate.split("-")[1]) || 1,
+                        day: Number(selectedDate.split("-")[2]) || 1,
+                      }}
+                      language={language}
+                    />
+                  </div>
                 </div>
 
               </div>
@@ -1190,6 +1248,27 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     : horoscopeData.personalized_profile.tara_bala.guidance}
                 </p>
               </div>
+
+              {/* Running Dasha × Transit + BNN Daily Triggers */}
+              {horoscopeData.personalized_profile.running_dasha_lord_transit && (
+                <div className="mt-3 rounded-xl bg-[#fff8f3] border border-[#e5ccba] p-3 text-xs text-[#5c5156]">
+                  <strong className="text-[#8c4f34] block mb-0.5">{t.runningDashaTitle}:</strong>
+                  <p>{horoscopeData.personalized_profile.running_dasha_lord_transit}</p>
+                </div>
+              )}
+              {horoscopeData.personalized_profile.bnn_daily_triggers && horoscopeData.personalized_profile.bnn_daily_triggers.length > 0 && (
+                <div className="mt-3 space-y-2">
+                  <strong className="text-xs text-[#8c4f34] block">{t.bnnTriggersTitle}:</strong>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {horoscopeData.personalized_profile.bnn_daily_triggers.map((bnn, bIdx) => (
+                      <div key={bIdx} className="rounded-xl bg-white/90 border border-[#e5ccba] p-2.5 text-xs">
+                        <span className="font-bold text-[#b06d4e] block">{bnn.type} · {bnn.link}</span>
+                        <p className="text-[#5c5156] mt-0.5 leading-relaxed">{bnn.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
 
@@ -1214,14 +1293,28 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     <h2 className="font-cinzel text-base font-bold text-[#5c5156]">
                       {t.panchangTitle} • {horoscopeData.date} ({horoscopeData.day_of_week})
                     </h2>
-                    <p className="text-xs text-[#8a7f83]">
-                      {t.rulingLord}: <span className="font-semibold text-[#5c5156]">{horoscopeData.vara_lord}</span> • {t.moonPosition}: <span className="font-semibold text-[#b06d4e]">{horoscopeData.moon_sign} ({horoscopeData.moon_degree})</span>
+                    <p className="text-xs text-[#8a7f83] flex flex-wrap items-center gap-x-2">
+                      <span>{t.rulingLord}: <span className="font-semibold text-[#5c5156]">{horoscopeData.vara_lord}</span></span>
+                      <span>•</span>
+                      <span>
+                        {t.moonPosition}: <span className="font-semibold text-[#b06d4e]">{horoscopeData.moon_sign} ({horoscopeData.moon_degree})</span>
+                        {horoscopeData.panchang.moon_sign_end_time ? ` (${t.endsAt}: ${horoscopeData.panchang.moon_sign_end_time})` : ""}
+                      </span>
+                      <span>•</span>
+                      <button
+                        type="button"
+                        onClick={() => setShowPersonalize(true)}
+                        className="inline-flex items-center gap-1 font-semibold text-[#b06d4e] hover:underline"
+                      >
+                        <MapPin className="size-3" />
+                        {observerPlace?.displayName?.split(",")[0] || "Kolkata, IST"}
+                      </button>
                     </p>
                   </div>
                 </div>
 
                 {/* Muhurat Quick Badges + Horas / Choghadiya / Biorhythm Toggles */}
-                <div className="flex items-center gap-2.5 flex-wrap text-xs">
+                <div className="flex items-center gap-2 flex-wrap text-xs">
                   <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-800 border border-emerald-500/25">
                     <CheckCircle2 className="size-3.5 text-emerald-600" />
                     <span>{t.abhijit}: <strong className="font-semibold">{horoscopeData.panchang.abhijit_muhurat}</strong></span>
@@ -1230,6 +1323,16 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     <AlertTriangle className="size-3.5 text-rose-600" />
                     <span>{t.rahuKaal}: <strong className="font-semibold">{horoscopeData.panchang.rahu_kaal}</strong></span>
                   </div>
+                  {horoscopeData.panchang.yamaganda && (
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-900 border border-amber-500/25">
+                      <span>{t.yamaganda}: <strong>{horoscopeData.panchang.yamaganda}</strong></span>
+                    </div>
+                  )}
+                  {horoscopeData.panchang.gulika_kaal && (
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-stone-500/10 text-stone-800 border border-stone-500/20">
+                      <span>{t.gulika}: <strong>{horoscopeData.panchang.gulika_kaal}</strong></span>
+                    </div>
+                  )}
                   <button
                     type="button"
                     onClick={() => {
@@ -1335,12 +1438,18 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                 <div className="rounded-xl bg-[#fff8f3] border border-[#f0dfd2] p-2.5">
                   <span className="text-[#8a7f83] block font-medium">{t.tithi}</span>
                   <p className="mt-0.5 font-bold text-[#5c5156] truncate">{horoscopeData.panchang.tithi}</p>
-                  <span className="text-[10px] text-[#a597b0] block">{horoscopeData.panchang.paksha}</span>
+                  <span className="text-[10px] text-[#a597b0] block">
+                    {horoscopeData.panchang.paksha}
+                    {horoscopeData.panchang.tithi_end_time ? ` · ${t.endsAt}: ${horoscopeData.panchang.tithi_end_time}` : ""}
+                  </span>
                 </div>
                 <div className="rounded-xl bg-[#fff8f3] border border-[#f0dfd2] p-2.5">
                   <span className="text-[#8a7f83] block font-medium">{t.nakshatra}</span>
                   <p className="mt-0.5 font-bold text-[#5c5156] truncate">{horoscopeData.panchang.nakshatra}</p>
-                  <span className="text-[10px] text-[#a597b0] block">{t.pada} {horoscopeData.panchang.nakshatra_pada}</span>
+                  <span className="text-[10px] text-[#a597b0] block">
+                    {t.pada} {horoscopeData.panchang.nakshatra_pada}
+                    {horoscopeData.panchang.nakshatra_end_time ? ` · ${t.endsAt}: ${horoscopeData.panchang.nakshatra_end_time}` : ""}
+                  </span>
                 </div>
                 <div className="rounded-xl bg-[#fff8f3] border border-[#f0dfd2] p-2.5">
                   <span className="text-[#8a7f83] block font-medium">{t.yoga}</span>
@@ -1653,7 +1762,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         <h3 className="text-base font-bold leading-tight text-[#1d1a1c] group-hover:text-[#b06d4e] transition-colors">
                           {name}
                         </h3>
-                        <p className="text-xs text-[#8a7f83]">{SIGN_DATES[sign.id]}</p>
+                        <p className="text-xs text-[#8a7f83]">{sign.sa} • {sign.ruler}</p>
                       </div>
                       {typeof score === "number" && (
                         <span
@@ -2016,10 +2125,15 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
               {/* Ashtakavarga & KP Nakshatra Sub-Lord Transit Card */}
               {activeSignData.ashtakavarga && (
                 <div className="rounded-2xl border border-[#ebd7c8] bg-[#fbf5ee] p-5 sm:p-6 shadow-2xs">
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div className="flex items-center gap-2 text-[#8c5035]">
                       <Award className="size-5 text-[#b06d4e]" />
                       <h3 className="font-cinzel text-base font-bold text-[#5c5156]">{t.ashtakavargaTitle}</h3>
+                      {activeSignData.ashtakavarga.is_natal_chart_based && (
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                          {t.natalChartTag}
+                        </span>
+                      )}
                     </div>
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
                       {language === "bn"
@@ -2046,9 +2160,40 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         {activeSignData.nakshatra_pada_shift?.kp_sub_lord || "Active"}
                       </strong>
                       <span className="text-[10px] text-[#8a7f83] block">
-                        Lord: {activeSignData.nakshatra_pada_shift?.nakshatra_lord || "Active"}
+                        {t.lord}: {activeSignData.nakshatra_pada_shift?.nakshatra_lord || "Active"}
                       </span>
                     </div>
+                  </div>
+                </div>
+              )}
+
+              {/* 9-Planet Multi-Planet Gochar & Vedha Matrix */}
+              {activeSignData.multi_planet_gochar && activeSignData.multi_planet_gochar.length > 0 && (
+                <div className="rounded-2xl border border-[#ebd7c8] bg-[#fbf5ee] p-5 sm:p-6 shadow-2xs">
+                  <div className="flex items-center gap-2 text-[#8c5035] mb-3">
+                    <Compass className="size-5 text-[#b06d4e]" />
+                    <h3 className="font-cinzel text-base font-bold text-[#5c5156]">{t.multiPlanetTitle}</h3>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                    {activeSignData.multi_planet_gochar.map((mp) => (
+                      <div key={mp.planet} className="rounded-xl bg-[#fff8f3] border border-[#eedecf] p-3">
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span className="font-bold text-[#5c5156]">
+                            {mp.planet_local}{mp.is_retrograde ? " (R)" : ""} · {mp.sign_local}
+                          </span>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            mp.status === "favourable"
+                              ? "bg-emerald-100 text-emerald-800"
+                              : mp.status === "obstructed"
+                              ? "bg-amber-100 text-amber-800"
+                              : "bg-stone-100 text-stone-700"
+                          }`}>
+                            H{mp.house_from_moon}{mp.bav_bindus != null ? ` · ${mp.bav_bindus}/8` : ""}
+                          </span>
+                        </div>
+                        <p className="text-[11px] text-[#6e5f7a] leading-snug">{mp.note}</p>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
@@ -2312,6 +2457,24 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <p>{activeSignData.charity_dana}</p>
                     </div>
                   )}
+
+                  {/* 1952 Lal Kitab + Siddh Sutra + Transit Nakshatra Insights */}
+                  {(activeSignData.transit_nakshatra_insight || activeSignData.siddh_sutra_note) && (
+                    <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                      {activeSignData.transit_nakshatra_insight && (
+                        <div className="rounded-xl border border-[#edd7c4] bg-[#fffaf5] p-3 text-[#5c5156]">
+                          <span className="font-bold text-[#8c5035] block mb-0.5">{t.transitNakshatraTitle}</span>
+                          <p className="leading-relaxed">{activeSignData.transit_nakshatra_insight}</p>
+                        </div>
+                      )}
+                      {activeSignData.siddh_sutra_note && (
+                        <div className="rounded-xl border border-[#edd7c4] bg-[#fffaf5] p-3 text-[#5c5156]">
+                          <span className="font-bold text-[#8c5035] block mb-0.5">{t.siddhSutraTitle}</span>
+                          <p className="leading-relaxed">{activeSignData.siddh_sutra_note}</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
                   
                   {/* CTA Banner inside remedy */}
                   <div className="mt-4 pt-4 border-t border-[#e2cdbf] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -2364,21 +2527,6 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
         walletBalance={walletBalance}
         reason={coinModalReason}
         language={language}
-      />
-
-      <AnnualHoroscopeGeneratorModal
-        open={annualGenModalOpen}
-        onClose={() => setAnnualGenModalOpen(false)}
-        onReportGenerated={(report) => setAnnualReportData(report)}
-        onOpenWalletRecharge={() => {
-          setCoinModalReason("insufficient_coins");
-          setCoinModalOpen(true);
-        }}
-      />
-
-      <AnnualHoroscopeDossierModal
-        report={annualReportData}
-        onClose={() => setAnnualReportData(null)}
       />
 
       <SiteFooter />

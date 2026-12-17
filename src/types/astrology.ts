@@ -2629,8 +2629,12 @@ export interface DailyHoroscopePayload {
   birth_nakshatra_index?: number | null;
   birth_date?: string | null;
   birth_time?: string | null;
+  birth_latitude?: number | null;
+  birth_longitude?: number | null;
+  birth_timezone?: number | null;
   birth_rashi_index?: number | null;
   birth_lagna_index?: number | null;
+  gender?: "male" | "female" | "other";
 }
 
 export interface ChoghadiyaItem {
@@ -2683,6 +2687,7 @@ export interface AshtakavargaTransitPoints {
   strength_grade_bn: string;
   strength_grade_hi: string;
   score_multiplier: number;
+  is_natal_chart_based?: boolean;
 }
 
 export interface NumerologyDailySynergy {
@@ -2771,6 +2776,26 @@ export interface PersonalizedNakshatraProfile {
   sacred_tree: string;
   beej_mantra: string;
   tara_bala: TaraBalaSummary;
+  birth_nakshatra_pada?: number;
+  running_mahadasha?: string;
+  running_antardasha?: string;
+  active_dasha_end_date?: string;
+  running_dasha_lord_transit?: string;
+  bnn_daily_triggers?: { type: string; link: string; description: string }[];
+}
+
+export interface MultiPlanetGocharItem {
+  planet: string;
+  planet_local: string;
+  sign_index: number;
+  sign_local: string;
+  house_from_moon: number;
+  is_retrograde: boolean;
+  status: "favourable" | "obstructed" | "unfavourable" | string;
+  vedha_by: string[];
+  vedha_by_local: string[];
+  bav_bindus?: number | null;
+  note: string;
 }
 
 export interface DailySignHoroscope {
@@ -2811,12 +2836,17 @@ export interface DailySignHoroscope {
   client_classifications?: Record<string, any>;
   nakshatra_pada_shift?: Record<string, any>;
   planetary_drishtis?: PlanetaryDrishtiItem[];
+  multi_planet_gochar?: MultiPlanetGocharItem[];
+  lal_kitab_daily_upay?: string;
+  siddh_sutra_note?: string;
+  transit_nakshatra_insight?: string;
 }
 
 export interface DailyPanchangSummary {
   tithi: string;
   paksha: string;
   nakshatra: string;
+  nakshatra_name_en?: string;
   nakshatra_pada: number;
   yoga: string;
   karana: string;
@@ -2825,6 +2855,11 @@ export interface DailyPanchangSummary {
   sunset: string;
   abhijit_muhurat: string;
   rahu_kaal: string;
+  yamaganda?: string;
+  gulika_kaal?: string;
+  moon_sign_end_time?: string;
+  nakshatra_end_time?: string;
+  tithi_end_time?: string;
   disha_shoola?: string;
   disha_remedy?: string;
   favorable_chandra_rashis?: string[];
@@ -2853,6 +2888,7 @@ export interface DailyHoroscopeResult {
     calculation_method: string;
     precision: string;
     observer_coordinates: string;
+    is_natal_chart_based?: boolean;
   };
 }
 

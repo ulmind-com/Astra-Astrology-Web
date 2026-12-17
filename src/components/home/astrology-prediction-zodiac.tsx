@@ -241,14 +241,20 @@ function moodFromScores(sign?: DailySignHoroscope, lang: string = "en"): { emoji
 }
 
 const COLOR_MAP: Record<string, string> = {
-  red: "#ef4444", crimson: "#dc143c", scarlet: "#ff2400",
+  red: "#ef4444", crimson: "#dc143c", scarlet: "#ff2400", "blood red": "#b91c1c", "pale red": "#fca5a5", "reddish brown": "#9a3412",
   pink: "#ec4899", rose: "#f43f5e", magenta: "#d946ef",
   orange: "#f97316", amber: "#f59e0b", gold: "#d4af37", yellow: "#eab308",
-  green: "#22c55e", emerald: "#10b981", lime: "#84cc16", olive: "#808000",
+  green: "#22c55e", emerald: "#10b981", lime: "#84cc16", olive: "#808000", "grass green": "#16a34a", "husk of grass": "#a3a352",
   teal: "#14b8a6", cyan: "#06b6d4", blue: "#3b82f6", navy: "#1e3a8a", indigo: "#6366f1",
-  purple: "#a855f7", violet: "#8b5cf6", lavender: "#b57edc",
+  purple: "#a855f7", violet: "#8b5cf6", lavender: "#b57edc", variegated: "#d97706",
   brown: "#92400e", maroon: "#800000", white: "#f8fafc", cream: "#fdf6e3",
-  silver: "#cbd5e1", grey: "#94a3b8", gray: "#94a3b8", black: "#1f2937",
+  silver: "#cbd5e1", "colour of fish": "#60a5fa", grey: "#94a3b8", gray: "#94a3b8", black: "#1f2937",
+  "রক্তলাল": "#b91c1c", "ফ্যাকাশে লাল": "#fca5a5", "লালচে বাদামি": "#9a3412", "লাল": "#ef4444",
+  "সাদা": "#f8fafc", "ঘাসের সবুজ": "#16a34a", "সবুজ": "#22c55e", "চিত্রবিচিত্র": "#d97706",
+  "কালো": "#1f2937", "ঘাসের তুষের বর্ণ": "#a3a352", "বাদামি": "#92400e", "মৎস্যবর্ণ": "#60a5fa",
+  "रक्त लाल": "#b91c1c", "हल्का लाल": "#fca5a5", "लालिमायुक्त भूरा": "#9a3412", "लाल": "#ef4444",
+  "श्वेत": "#f8fafc", "घास जैसा हरा": "#16a34a", "हरा": "#22c55e", "चित्र-विचित्र": "#d97706",
+  "काला": "#1f2937", "घास की भूसी का रंग": "#a3a352", "भूरा": "#92400e", "मत्स्य वर्ण": "#60a5fa",
 };
 
 function resolveColor(raw?: string): string {
@@ -428,9 +434,9 @@ export function AstrologyPredictionZodiac() {
                   {language === "bn" ? sign.bengaliName : language === "hi" ? sign.hindiName : sign.name}
                 </span>
 
-                {/* Subtitle / Dates */}
+                {/* Subtitle / Vedic Sanskrit Rashi (not Western Sun dates) */}
                 <span className="text-[10px] sm:text-[11px] text-stone-500 font-medium mt-0.5 whitespace-nowrap">
-                  {language === "bn" ? sign.name : sign.dates}
+                  {sign.sanskrit}
                 </span>
               </button>
             );
@@ -461,10 +467,12 @@ export function AstrologyPredictionZodiac() {
                       : activeMeta.name}
                   </h3>
                   <span className="text-sm font-semibold text-amber-700">
-                    {language === "bn" ? activeMeta.sanskrit : activeMeta.dates}
+                    {activeMeta.sanskrit}
                   </span>
                 </div>
-                <p className="mt-0.5 text-xs font-medium text-stone-500">{activeMeta.dates}</p>
+                <p className="mt-0.5 text-xs font-medium text-stone-500">
+                  {language === "bn" ? "চন্দ্র রাশি (বৈদিক গোচর)" : language === "hi" ? "चंद्र राशि (वैदिक गोचर)" : "Janma Rashi (Vedic Moon Sign)"}
+                </p>
               </div>
             </div>
 
@@ -547,10 +555,10 @@ export function AstrologyPredictionZodiac() {
                 >
                   <span>
                     {language === "bn"
-                      ? "১২ মাসের বিস্তারিত ভাগ্যফল"
+                      ? "সম্পূর্ণ দৈনিক রাশিফল দেখুন"
                       : language === "hi"
-                      ? "12 महीने का विस्तृत फलादेश"
-                      : "Detailed 12-Month Forecast"}
+                      ? "संपूर्ण दैनिक राशिफल देखें"
+                      : "Full Daily Horoscope"}
                   </span>
                   <ArrowRight className="size-3.5" />
                 </Link>
