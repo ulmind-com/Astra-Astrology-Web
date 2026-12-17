@@ -56,6 +56,8 @@ export interface KundliMatchingTranslations {
     planetDetails: string;
     lagnaCharts: string;
     personality: string;
+    dashaSync: string;
+    synastry: string;
   };
 
   metricCards: {
@@ -328,6 +330,8 @@ export const KUNDLI_MATCHING_STRINGS: Record<AstrologyLanguage, KundliMatchingTr
       planetDetails: "গ্রহের অবস্থান",
       lagnaCharts: "কুন্ডলী চক্র (D1/D9)",
       personality: "স্বভাব ও ব্যক্তিত্ব",
+      dashaSync: "দশা ও সন্ধি বিচার",
+      synastry: "BNN · KP · D9 · সিদ্ধ মিলন",
     },
 
     metricCards: {
@@ -698,6 +702,8 @@ export const KUNDLI_MATCHING_STRINGS: Record<AstrologyLanguage, KundliMatchingTr
       planetDetails: "ग्रह स्थिति",
       lagnaCharts: "कुंडली चक्र (D1/D9)",
       personality: "स्वभाव व व्यक्तित्व",
+      dashaSync: "दशा एवं संधि संतुलन",
+      synastry: "BNN · KP · D9 · सिद्ध मिलान",
     },
 
     metricCards: {
@@ -1068,6 +1074,8 @@ export const KUNDLI_MATCHING_STRINGS: Record<AstrologyLanguage, KundliMatchingTr
       planetDetails: "Planetary Positions",
       lagnaCharts: "Kundli Charts (D1/D9)",
       personality: "Traits & Mindset",
+      dashaSync: "Dasha & Sandhi Sync",
+      synastry: "Advanced Synastry (BNN/KP/D9)",
     },
 
     metricCards: {

@@ -484,7 +484,17 @@ export default function KundliMatchingPage() {
   const [isLoading, setIsLoading] = React.useState(false);
   const [result, setResult] = React.useState<KundliMatchingResult | null>(null);
   const [activeTab, setActiveTab] = React.useState<
-    "dosha" | "dashakoot" | "cancellations" | "papasamya" | "charts" | "avakahada" | "forecast" | "personality" | "planets"
+    | "dosha"
+    | "dashakoot"
+    | "cancellations"
+    | "papasamya"
+    | "charts"
+    | "avakahada"
+    | "forecast"
+    | "personality"
+    | "planets"
+    | "dasha"
+    | "synastry"
   >("dosha");
   const [selectedChartType, setSelectedChartType] = React.useState<"d1" | "d9" | "chalit" | "moon">("d1");
   const [chartStyle, setChartStyle] = React.useState<ChartStyleType>("north");
@@ -2102,6 +2112,30 @@ export default function KundliMatchingPage() {
                   <Sparkles className="size-4" />
                   <span>{t.tabs.planetDetails}</span>
                 </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("dasha")}
+                  className={`py-2.5 px-3.5 sm:px-4 text-xs sm:text-sm font-bold rounded-xl press transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
+                    activeTab === "dasha"
+                      ? "bg-amber-500 text-white shadow-xs font-extrabold"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-amber-50/60"
+                  }`}
+                >
+                  <Clock className="size-4 text-sky-600" />
+                  <span>{t.tabs.dashaSync}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("synastry")}
+                  className={`py-2.5 px-3.5 sm:px-4 text-xs sm:text-sm font-bold rounded-xl press transition-all flex items-center gap-1.5 shrink-0 cursor-pointer ${
+                    activeTab === "synastry"
+                      ? "bg-amber-500 text-white shadow-xs font-extrabold"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-amber-50/60"
+                  }`}
+                >
+                  <HeartHandshake className="size-4 text-amber-600" />
+                  <span>{t.tabs.synastry}</span>
+                </button>
               </div>
 
               {/* =================================================================
@@ -3475,6 +3509,430 @@ export default function KundliMatchingPage() {
                   })()}
                 </div>
               )}
+
+              {/* =================================================================
+                  TAB 10: VIMSHOTTARI DASHA & SANDHI SYNC (4-TIER + TIMELINE)
+                 ================================================================= */}
+              {activeTab === "dasha" && result.dasha_comparison && (
+                <div className="space-y-6 fade-in">
+                  {/* Dasha Sandhi Banner */}
+                  <div
+                    className={`rounded-2xl border p-5 shadow-xs ${
+                      result.dasha_comparison.dasha_sandhi_present
+                        ? "bg-amber-50/90 border-amber-300 text-amber-950"
+                        : "bg-emerald-50/80 border-emerald-200 text-emerald-950"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <h3 className="text-base sm:text-lg font-serif font-bold flex items-center gap-2">
+                        <Clock className="size-5" />
+                        <span>{result.dasha_comparison.dasha_compatibility_verdict}</span>
+                      </h3>
+                      <span
+                        className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
+                          result.dasha_comparison.dasha_sandhi_present
+                            ? "bg-amber-200 text-amber-950"
+                            : "bg-emerald-200 text-emerald-900"
+                        }`}
+                      >
+                        {result.dasha_comparison.dasha_sandhi_present
+                          ? language === "bn"
+                            ? "দশা সন্ধি সতর্কতা"
+                            : language === "hi"
+                            ? "दशा संधि सतर्कता"
+                            : "Sandhi Caution"
+                          : language === "bn"
+                          ? "সন্ধি মুক্ত"
+                          : language === "hi"
+                          ? "संधि मुक्त"
+                          : "No Sandhi Overlap"}
+                      </span>
+                    </div>
+                    <p className="text-xs sm:text-sm leading-relaxed">
+                      {result.dasha_comparison.dasha_compatibility_description}
+                    </p>
+                  </div>
+
+                  {/* Side-by-side 4-tier active dasha + Mahadasha schedules */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {[
+                      {
+                        label: result.groom.name,
+                        dasha: result.dasha_comparison.groom_dasha,
+                        sookshma: result.dasha_comparison.groom_sookshma,
+                        role: t.groomTitle,
+                      },
+                      {
+                        label: result.bride.name,
+                        dasha: result.dasha_comparison.bride_dasha,
+                        sookshma: result.dasha_comparison.bride_sookshma,
+                        role: t.brideTitle,
+                      },
+                    ].map((side) => (
+                      <div
+                        key={side.role}
+                        className="bg-white rounded-2xl border border-amber-200/80 p-5 shadow-xs space-y-4"
+                      >
+                        <div>
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                            {side.role}
+                          </span>
+                          <h4 className="text-base font-serif font-bold text-slate-900">
+                            {side.label}
+                          </h4>
+                          <div className="mt-2 inline-flex flex-wrap items-center gap-1.5 bg-amber-50 border border-amber-200 rounded-xl px-3 py-1.5 text-xs font-bold text-amber-950">
+                            <span>
+                              {language === "bn"
+                                ? "চলমান দশা:"
+                                : language === "hi"
+                                ? "वर्तमान दशा:"
+                                : "Active (MD › AD › PD › Sookshma):"}
+                            </span>
+                            <span className="text-amber-700">
+                              {side.dasha.current_mahadasha} › {side.dasha.current_antardasha} ›{" "}
+                              {side.dasha.current_pratyantardasha}
+                              {side.sookshma ? ` › ${side.sookshma}` : ""}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-left border-collapse text-xs">
+                            <thead>
+                              <tr className="border-b border-amber-200 text-slate-500">
+                                <th className="py-2 pr-3 font-semibold">
+                                  {language === "bn"
+                                    ? "মহাদশা গ্রহ"
+                                    : language === "hi"
+                                    ? "महादशा स्वामी"
+                                    : "Mahadasha"}
+                                </th>
+                                <th className="py-2 pr-3 font-semibold">
+                                  {language === "bn" ? "শুরু" : language === "hi" ? "आरंभ" : "From"}
+                                </th>
+                                <th className="py-2 font-semibold">
+                                  {language === "bn" ? "শেষ" : language === "hi" ? "समाप्ति" : "To"}
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-amber-100">
+                              {side.dasha.dasha_sequence.map((row, rIdx) => {
+                                const isActive = row.planet === side.dasha.current_mahadasha;
+                                return (
+                                  <tr
+                                    key={`${side.role}-${rIdx}`}
+                                    className={isActive ? "bg-amber-50 font-bold text-amber-950" : "text-slate-700"}
+                                  >
+                                    <td className="py-1.5 pr-3">{row.planet}</td>
+                                    <td className="py-1.5 pr-3 tabular-nums">
+                                      {toLocalizedDigits(row.start_date, language)}
+                                    </td>
+                                    <td className="py-1.5 tabular-nums">
+                                      {toLocalizedDigits(row.end_date, language)}
+                                    </td>
+                                  </tr>
+                                );
+                              })}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* =================================================================
+                  TAB 11: ADVANCED MULTI-CANON SYNASTRY (BNN, KP, D9, SIDDH, LAL KITAB, NUMEROLOGY)
+                 ================================================================= */}
+              {activeTab === "synastry" && result.advanced_synastry && (
+                <div className="space-y-6 fade-in">
+                  {/* 1. BNN Cross-Chart Synastry & Joint Progeny */}
+                  {result.advanced_synastry.bnn && (
+                    <div className="bg-white rounded-2xl border border-amber-200/80 p-5 shadow-xs space-y-4">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-base sm:text-lg font-serif font-bold text-slate-900">
+                          {language === "bn"
+                            ? "ভৃগু নন্দী নাড়ী (BNN) ক্রস-চার্ট ও সন্তান প্রমিস"
+                            : language === "hi"
+                            ? "भृगु नंदी नाड़ी (BNN) क्रॉस-कुंडली एवं संतान प्रॉमिस"
+                            : "Bhrigu Nandi Nadi (BNN) Cross-Chart & Progeny Synastry"}
+                        </h3>
+                        <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+                          {toLocalizedDigits(result.advanced_synastry.bnn.synastry_score, language)} /{" "}
+                          {toLocalizedDigits(100, language)}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        {result.advanced_synastry.bnn.links.map((lk, idx) => (
+                          <div
+                            key={idx}
+                            className={`rounded-xl border p-3.5 text-xs ${
+                              lk.tone === "positive"
+                                ? "bg-emerald-50/70 border-emerald-200 text-emerald-950"
+                                : lk.tone === "caution"
+                                ? "bg-rose-50/70 border-rose-200 text-rose-950"
+                                : "bg-amber-50/60 border-amber-200 text-slate-800"
+                            }`}
+                          >
+                            <div className="font-bold mb-1">{lk.label}</div>
+                            <p className="leading-relaxed opacity-90">{lk.detail}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div
+                        className={`rounded-xl border p-3.5 text-xs sm:text-sm ${
+                          result.advanced_synastry.bnn.progeny_verified
+                            ? "bg-emerald-50 border-emerald-200 text-emerald-950"
+                            : "bg-amber-50 border-amber-200 text-amber-950"
+                        }`}
+                      >
+                        <strong className="block mb-0.5">
+                          {language === "bn"
+                            ? "যৌথ সন্তান প্রমিস (সূর্য/শুক্র-বৃহস্পতি যোগ):"
+                            : language === "hi"
+                            ? "संयुक्त संतान प्रॉमिस (सूर्य/शुक्र-गुरु योग):"
+                            : "Joint BNN Progeny Verification (Sun/Venus from Jupiter):"}
+                        </strong>
+                        {result.advanced_synastry.bnn.progeny_summary}
+                      </div>
+
+                      {(result.advanced_synastry.bnn.groom_marriage_insights.length > 0 ||
+                        result.advanced_synastry.bnn.bride_marriage_insights.length > 0) && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                          {[
+                            {
+                              title: `${result.groom.name} — BNN`,
+                              items: result.advanced_synastry.bnn.groom_marriage_insights,
+                            },
+                            {
+                              title: `${result.bride.name} — BNN`,
+                              items: result.advanced_synastry.bnn.bride_marriage_insights,
+                            },
+                          ].map((blk) => (
+                            <div key={blk.title} className="bg-amber-50/40 rounded-xl border border-amber-100 p-3.5 space-y-2">
+                              <h4 className="text-xs font-bold text-amber-900">{blk.title}</h4>
+                              <ul className="space-y-1.5 text-xs text-slate-700">
+                                {blk.items.map((it, idx) => (
+                                  <li key={idx}>
+                                    <span className="font-semibold text-slate-900">{it.headline}: </span>
+                                    <span>{it.detail}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* 2. KP 7th Cuspal Sub-Lord Promise & D9/Jaimini */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {result.advanced_synastry.kp && (
+                      <div className="bg-white rounded-2xl border border-amber-200/80 p-5 shadow-xs space-y-3">
+                        <h3 className="text-base font-serif font-bold text-slate-900">
+                          {language === "bn"
+                            ? "KP ৭ম কাস্পাল সাব-লর্ড (বিবাহ ও প্রেম প্রমিস)"
+                            : language === "hi"
+                            ? "KP 7वां कस्पल सब-लॉर्ड (विवाह एवं प्रेम प्रॉमिस)"
+                            : "KP 7th Cuspal Sub-Lord Marriage Promise"}
+                        </h3>
+                        <div className="space-y-3">
+                          {[
+                            { name: result.groom.name, d: result.advanced_synastry.kp.groom },
+                            { name: result.bride.name, d: result.advanced_synastry.kp.bride },
+                          ].map(
+                            (p) =>
+                              p.d && (
+                                <div
+                                  key={p.name}
+                                  className="rounded-xl border border-amber-100 bg-amber-50/40 p-3.5 text-xs space-y-1.5"
+                                >
+                                  <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <span className="font-bold text-slate-900">{p.name}</span>
+                                    <span className="px-2 py-0.5 rounded-full bg-white border border-amber-200 font-bold text-amber-900">
+                                      7th CSL: {p.d.cusp7_sub_lord}
+                                    </span>
+                                  </div>
+                                  <div className="text-slate-600">
+                                    {p.d.marriage_style} •{" "}
+                                    {language === "bn" ? "ভাব:" : language === "hi" ? "भाव:" : "Houses:"}{" "}
+                                    {toLocalizedDigits(p.d.signified_houses.join(", "), language)}
+                                  </div>
+                                  <p className="text-slate-800">{p.d.verdict}</p>
+                                </div>
+                              )
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {result.advanced_synastry.d9_jaimini && (
+                      <div className="bg-white rounded-2xl border border-amber-200/80 p-5 shadow-xs space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-base font-serif font-bold text-slate-900">
+                            {language === "bn"
+                              ? "নবাংশ (D9) ও জৈমিনি (দারকারক / উপপদ)"
+                              : language === "hi"
+                              ? "नवांश (D9) एवं जैमिनी (दारकारक / उपपद)"
+                              : "Navamsa (D9) & Jaimini (Darakaraka / Upapada)"}
+                          </h3>
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                            {toLocalizedDigits(result.advanced_synastry.d9_jaimini.score, language)} /{" "}
+                            {toLocalizedDigits(100, language)}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-2.5 text-xs">
+                          <div className="rounded-xl bg-amber-50/50 border border-amber-100 p-3">
+                            <span className="text-slate-500 block">
+                              {result.groom.name} — {language === "bn" ? "দারকারক" : language === "hi" ? "दारकारक" : "Darakaraka"}
+                            </span>
+                            <strong className="text-slate-900">
+                              {result.advanced_synastry.d9_jaimini.groom_darakaraka}
+                            </strong>
+                          </div>
+                          <div className="rounded-xl bg-amber-50/50 border border-amber-100 p-3">
+                            <span className="text-slate-500 block">
+                              {result.bride.name} — {language === "bn" ? "দারকারক" : language === "hi" ? "दारकारक" : "Darakaraka"}
+                            </span>
+                            <strong className="text-slate-900">
+                              {result.advanced_synastry.d9_jaimini.bride_darakaraka}
+                            </strong>
+                          </div>
+                          <div className="rounded-xl bg-amber-50/50 border border-amber-100 p-3">
+                            <span className="text-slate-500 block">
+                              {result.groom.name} — {language === "bn" ? "উপপদ লগ্ন" : language === "hi" ? "उपपद लग्न" : "Upapada (UL)"}
+                            </span>
+                            <strong className="text-slate-900">
+                              {result.advanced_synastry.d9_jaimini.groom_upapada}
+                            </strong>
+                          </div>
+                          <div className="rounded-xl bg-amber-50/50 border border-amber-100 p-3">
+                            <span className="text-slate-500 block">
+                              {result.bride.name} — {language === "bn" ? "উপপদ লগ্ন" : language === "hi" ? "उपपद लग्न" : "Upapada (UL)"}
+                            </span>
+                            <strong className="text-slate-900">
+                              {result.advanced_synastry.d9_jaimini.bride_upapada}
+                            </strong>
+                          </div>
+                        </div>
+                        <p className="text-xs text-slate-700 leading-relaxed">
+                          {result.advanced_synastry.d9_jaimini.lagna_synastry_note}
+                        </p>
+                        <p className="text-xs text-slate-700 leading-relaxed">
+                          {result.advanced_synastry.d9_jaimini.d9_note}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 3. Siddh Sutras, Lal Kitab Couple Upay & Vedic Numerology */}
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {result.advanced_synastry.siddh_sutras && (
+                      <div className="bg-white rounded-2xl border border-amber-200/80 p-5 shadow-xs space-y-3">
+                        <h3 className="text-base font-serif font-bold text-slate-900">
+                          {language === "bn"
+                            ? "সিদ্ধ জ্যোতিষ বিবাহ সূত্র"
+                            : language === "hi"
+                            ? "सिद्ध ज्योतिष विवाह सूत्र"
+                            : "Siddh Jyotish Marriage Sutras"}
+                        </h3>
+                        <ul className="space-y-2 text-xs text-slate-700">
+                          {[
+                            ...result.advanced_synastry.siddh_sutras.groom_sutras.slice(0, 3),
+                            ...result.advanced_synastry.siddh_sutras.bride_sutras.slice(0, 3),
+                          ].map((s, idx) => (
+                            <li key={idx} className="rounded-xl bg-amber-50/40 border border-amber-100 p-2.5">
+                              <strong className="block text-slate-900">{s.title}</strong>
+                              <span>{s.description}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {result.advanced_synastry.lal_kitab && (
+                      <div className="bg-white rounded-2xl border border-amber-200/80 p-5 shadow-xs space-y-3">
+                        <h3 className="text-base font-serif font-bold text-slate-900">
+                          {language === "bn"
+                            ? "১৯৫২ লাল কিতাব যৌথ কর্মঋণ ও উপায়"
+                            : language === "hi"
+                            ? "1952 लाल किताब युगल कर्म व उपाय"
+                            : "1952 Lal Kitab Couple Karma & Upay"}
+                        </h3>
+                        <p className="text-xs text-slate-700">
+                          {result.advanced_synastry.lal_kitab.seventh_house_note}
+                        </p>
+                        {result.advanced_synastry.lal_kitab.couple_remedies.length > 0 && (
+                          <ul className="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
+                            {result.advanced_synastry.lal_kitab.couple_remedies.map((rem, idx) => (
+                              <li key={idx}>{rem}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+
+                    {result.advanced_synastry.numerology && (
+                      <div className="bg-white rounded-2xl border border-amber-200/80 p-5 shadow-xs space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-base font-serif font-bold text-slate-900">
+                            {language === "bn"
+                              ? "বৈদিক নিউমেরোলজি সামঞ্জস্য"
+                              : language === "hi"
+                              ? "वैदिक अंकज्योतिष सामंजस्य"
+                              : "Vedic Numerology Harmony"}
+                          </h3>
+                          <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">
+                            {toLocalizedDigits(result.advanced_synastry.numerology.compatibility_score, language)}%
+                          </span>
+                        </div>
+                        <div className="space-y-2 text-xs">
+                          <div className="rounded-xl bg-amber-50/40 border border-amber-100 p-2.5 flex justify-between">
+                            <span>
+                              {language === "bn" ? "মূলাঙ্ক" : language === "hi" ? "मूलांक" : "Mulank"}:{" "}
+                              <strong>
+                                {toLocalizedDigits(result.advanced_synastry.numerology.groom_mulank, language)} ↔{" "}
+                                {toLocalizedDigits(result.advanced_synastry.numerology.bride_mulank, language)}
+                              </strong>
+                            </span>
+                            <span className="font-semibold text-amber-900">
+                              {result.advanced_synastry.numerology.mulank_relation}
+                            </span>
+                          </div>
+                          <div className="rounded-xl bg-amber-50/40 border border-amber-100 p-2.5 flex justify-between">
+                            <span>
+                              {language === "bn" ? "ভাগ্যাঙ্ক" : language === "hi" ? "भाग्यांक" : "Bhagyank"}:{" "}
+                              <strong>
+                                {toLocalizedDigits(result.advanced_synastry.numerology.groom_bhagyank, language)} ↔{" "}
+                                {toLocalizedDigits(result.advanced_synastry.numerology.bride_bhagyank, language)}
+                              </strong>
+                            </span>
+                            <span className="font-semibold text-amber-900">
+                              {result.advanced_synastry.numerology.bhagyank_relation}
+                            </span>
+                          </div>
+                          <div className="rounded-xl bg-amber-50/40 border border-amber-100 p-2.5 flex justify-between">
+                            <span>
+                              {language === "bn" ? "নাম সংখ্যা" : language === "hi" ? "नाम अंक" : "Name No."}:{" "}
+                              <strong>
+                                {toLocalizedDigits(result.advanced_synastry.numerology.groom_name_number, language)} ↔{" "}
+                                {toLocalizedDigits(result.advanced_synastry.numerology.bride_name_number, language)}
+                              </strong>
+                            </span>
+                            <span className="font-semibold text-amber-900">
+                              {result.advanced_synastry.numerology.name_relation}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* =========================================================================
@@ -3495,7 +3953,9 @@ export default function KundliMatchingPage() {
                       : "bg-rose-100 text-rose-800"
                   }`}
                 >
-                  {result.is_compatible
+                  {result.compatibility_grade
+                    ? result.compatibility_grade
+                    : result.is_compatible
                     ? t.floatingFavorable
                     : t.floatingCaution}
                 </span>

@@ -1863,6 +1863,9 @@ export interface DashaComparisonResult {
   groom_dasha: PersonDashaOverview;
   bride_dasha: PersonDashaOverview;
   dasha_sandhi_present: boolean;
+  dasha_sandhi_details?: string;
+  groom_sookshma?: string;
+  bride_sookshma?: string;
   dasha_compatibility_verdict: string;
   dasha_compatibility_description: string;
 }
@@ -1886,6 +1889,7 @@ export interface KundliMatchingResult {
   total_received: number;
   total_out_of: number;
   is_compatible: boolean;
+  compatibility_grade?: string;
   verdict: string;
   selected_language: AstrologyLanguage;
   translations?: Record<string, any>;
@@ -1901,6 +1905,78 @@ export interface KundliMatchingResult {
   bride_charts?: ChartPlanetSet | null;
   manglik_detail?: Record<string, any>;
   classical_recommendation?: string;
+  advanced_synastry?: {
+    bnn?: {
+      synastry_score: number;
+      links: { label: string; tone: string; detail: string }[];
+      groom_marriage_insights: { headline?: string; detail?: string; rule_ref?: string }[];
+      bride_marriage_insights: { headline?: string; detail?: string; rule_ref?: string }[];
+      progeny_verified: boolean;
+      progeny_summary: string;
+      bride_progeny_insights: { headline?: string; detail?: string; rule_ref?: string }[];
+      groom_progeny_insights: { headline?: string; detail?: string; rule_ref?: string }[];
+    } | null;
+    kp?: {
+      groom?: {
+        cusp7_sign: string;
+        cusp7_star_lord: string;
+        cusp7_sub_lord: string;
+        signified_houses: number[];
+        favorable_houses: number[];
+        love_houses: number[];
+        caution_houses: number[];
+        promise_band: string;
+        marriage_style: string;
+        verdict: string;
+      };
+      bride?: {
+        cusp7_sign: string;
+        cusp7_star_lord: string;
+        cusp7_sub_lord: string;
+        signified_houses: number[];
+        favorable_houses: number[];
+        love_houses: number[];
+        caution_houses: number[];
+        promise_band: string;
+        marriage_style: string;
+        verdict: string;
+      };
+    } | null;
+    d9_jaimini?: {
+      score: number;
+      d1_lagna_distance: number;
+      lagna_synastry_note: string;
+      groom_darakaraka: string;
+      bride_darakaraka: string;
+      groom_upapada: string;
+      bride_upapada: string;
+      ul_cross_good: boolean;
+      d9_venus_mars_distance: number;
+      d9_note: string;
+    } | null;
+    siddh_sutras?: {
+      groom_sutras: { title: string; description: string; rule_ref: string }[];
+      bride_sutras: { title: string; description: string; rule_ref: string }[];
+    } | null;
+    lal_kitab?: {
+      groom_debts: { name: string; remedy: string; source: string }[];
+      bride_debts: { name: string; remedy: string; source: string }[];
+      seventh_house_note: string;
+      couple_remedies: string[];
+    } | null;
+    numerology?: {
+      groom_mulank: number;
+      groom_bhagyank: number;
+      groom_name_number: number;
+      bride_mulank: number;
+      bride_bhagyank: number;
+      bride_name_number: number;
+      mulank_relation: string;
+      bhagyank_relation: string;
+      name_relation: string;
+      compatibility_score: number;
+    } | null;
+  } | null;
 }
 
 
