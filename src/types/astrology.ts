@@ -2873,7 +2873,8 @@ export interface DailyPanchangSummary {
   brahma_muhurat?: string;
   vijaya_muhurat?: string;
   godhuli_muhurat?: string;
-  durmuhurat?: string[];
+  durmuhurat?: string;
+  amrit_kaal?: string;
   moon_sign_end_time?: string;
   nakshatra_end_time?: string;
   tithi_end_time?: string;
@@ -2888,10 +2889,90 @@ export interface DailyPanchangSummary {
   vikram_samvat?: number | null;
   shaka_samvat?: number | null;
   bengali_year?: number | null;
+  kaliyuga_year?: number | null;
+  bengali_solar_month?: string;
   ritu?: string;
   ayana?: string;
-  special_yogas?: Array<{ name?: string; name_bn?: string; name_hi?: string; effect?: string; effect_bn?: string; effect_hi?: string }>;
-  daily_vrat_festival?: { name?: string; name_bn?: string; name_hi?: string; category?: string; note?: string; note_bn?: string; note_hi?: string } | null;
+  special_yogas?: string[];
+  special_yoga_details?: Array<{ name: string; effect: string }>;
+  daily_vrat_festival?: string;
+  daily_vrat_details?: {
+    name?: string;
+    category?: string;
+    tithi_desc?: string;
+    muhurat?: string;
+    parana_time?: string;
+    shloka?: string;
+    desc?: string;
+    rituals?: string[];
+  } | null;
+  upcoming_festivals?: Array<{
+    id?: string;
+    name?: string;
+    date?: string;
+    date_formatted?: string;
+    tithi?: string;
+    category?: string;
+    days_remaining?: string;
+  }>;
+  lagna_timings?: Array<{
+    sign_index: number;
+    sign_name: string;
+    lord: string;
+    start_time: string;
+    end_time: string;
+    is_udaya_lagna?: boolean;
+  }>;
+  milestone_muhurats?: Array<{
+    id: string;
+    name: string;
+    today_compatibility: "Favorable" | "Moderate" | "Avoid" | string;
+    today_reason: string;
+    best_choghadiya?: string;
+    shloka?: string;
+  }>;
+  daily_scriptural_guidance?: {
+    daily_message?: string;
+    lal_kitab_daily_upay?: string;
+    siddh_sutra_note?: string;
+    vastu_caution?: string;
+    nakshatra_tree?: string;
+    nakshatra_mantra?: string;
+  } | null;
+  personalized_panchang?: {
+    tarabala?: {
+      birth_nakshatra?: string;
+      today_nakshatra?: string;
+      tara_number?: number;
+      tara_name?: string;
+      is_auspicious?: boolean;
+      score_percent?: number;
+      verdict?: string;
+      guidance?: string;
+    } | null;
+    chandrabala?: {
+      birth_rashi?: string;
+      today_moon_rashi?: string;
+      house_from_janma?: number;
+      is_favorable?: boolean;
+      is_chandrashtama?: boolean;
+      verdict?: string;
+    } | null;
+    ghataka_chakra?: {
+      janma_rashi?: string;
+      maasa?: string;
+      tithi?: string;
+      vara?: string;
+      nakshatra?: string;
+      yoga?: string;
+      karana?: string;
+      prahara?: string;
+      chandra?: string;
+      note?: string;
+      active_triggers?: string[];
+      is_ghataka_today?: boolean;
+    } | null;
+  } | null;
   chandrashtama_rashi?: string;
   panchang_karma_verdict?: string;
   is_gandamoola_nakshatra?: boolean;

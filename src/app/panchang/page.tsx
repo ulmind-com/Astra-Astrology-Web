@@ -28,6 +28,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { LoadingBlock } from "@/components/ui";
 import { astrologyApi } from "@/lib/api";
 import initialHoroscopeFallback from "@/components/home/initial-horoscope.json";
+import { useAuth } from "@/providers/auth-provider";
+import { useProfile } from "@/hooks/use-profile";
 import { useLanguage } from "@/providers/language-provider";
 import {
   BirthPlaceField,
@@ -116,6 +118,85 @@ const AYANAMSA_OPTIONS: Array<{
   { id: "yukteshwar", en: "Sri Yukteshwar", bn: "শ্রী যুক্তেশ্বর", hi: "श्री युक्तेश्वर" },
 ];
 
+const QUICK_CITIES: Array<{
+  label: { en: string; bn: string; hi: string };
+  place: SelectedPlace;
+}> = [
+  {
+    label: { en: "Kolkata", bn: "কলকাতা", hi: "कोलकाता" },
+    place: { place: "Kolkata, India", displayName: "Kolkata, West Bengal, India", latitude: 22.5726, longitude: 88.3639, timezoneName: "Asia/Kolkata", timezoneOffset: 5.5, timezoneLabel: "IST", timezoneAbbreviation: "IST", isDst: false },
+  },
+  {
+    label: { en: "New Delhi", bn: "নতুন দিল্লি", hi: "नई दिल्ली" },
+    place: { place: "New Delhi, India", displayName: "New Delhi, India", latitude: 28.6139, longitude: 77.2090, timezoneName: "Asia/Kolkata", timezoneOffset: 5.5, timezoneLabel: "IST", timezoneAbbreviation: "IST", isDst: false },
+  },
+  {
+    label: { en: "Mumbai", bn: "মুম্বই", hi: "मुंबई" },
+    place: { place: "Mumbai, India", displayName: "Mumbai, Maharashtra, India", latitude: 19.0760, longitude: 72.8777, timezoneName: "Asia/Kolkata", timezoneOffset: 5.5, timezoneLabel: "IST", timezoneAbbreviation: "IST", isDst: false },
+  },
+  {
+    label: { en: "Varanasi", bn: "বারাণসী", hi: "वाराणसी" },
+    place: { place: "Varanasi, India", displayName: "Varanasi, Uttar Pradesh, India", latitude: 25.3176, longitude: 82.9739, timezoneName: "Asia/Kolkata", timezoneOffset: 5.5, timezoneLabel: "IST", timezoneAbbreviation: "IST", isDst: false },
+  },
+  {
+    label: { en: "Bengaluru", bn: "বেঙ্গালুরু", hi: "बेंगलुरु" },
+    place: { place: "Bengaluru, India", displayName: "Bengaluru, Karnataka, India", latitude: 12.9716, longitude: 77.5946, timezoneName: "Asia/Kolkata", timezoneOffset: 5.5, timezoneLabel: "IST", timezoneAbbreviation: "IST", isDst: false },
+  },
+  {
+    label: { en: "Chennai", bn: "চেন্নাই", hi: "चेन्नई" },
+    place: { place: "Chennai, India", displayName: "Chennai, Tamil Nadu, India", latitude: 13.0827, longitude: 80.2707, timezoneName: "Asia/Kolkata", timezoneOffset: 5.5, timezoneLabel: "IST", timezoneAbbreviation: "IST", isDst: false },
+  },
+  {
+    label: { en: "Dhaka", bn: "ঢাকা", hi: "ढाका" },
+    place: { place: "Dhaka, Bangladesh", displayName: "Dhaka, Bangladesh", latitude: 23.8103, longitude: 90.4125, timezoneName: "Asia/Dhaka", timezoneOffset: 6.0, timezoneLabel: "BST", timezoneAbbreviation: "BST", isDst: false },
+  },
+];
+
+const RASHIS_12 = [
+  { en: "Aries (Mesha)", bn: "মেষ (Mesha)", hi: "मेष (Aries)" },
+  { en: "Taurus (Vrishabha)", bn: "বৃষ (Vrishabha)", hi: "वृषभ (Taurus)" },
+  { en: "Gemini (Mithuna)", bn: "মিথুন (Mithuna)", hi: "मिथुन (Gemini)" },
+  { en: "Cancer (Karka)", bn: "কর্কট (Karka)", hi: "कर्क (Cancer)" },
+  { en: "Leo (Simha)", bn: "সিংহ (Simha)", hi: "सिंह (Leo)" },
+  { en: "Virgo (Kanya)", bn: "কন্যা (Kanya)", hi: "कन्या (Virgo)" },
+  { en: "Libra (Tula)", bn: "তুলা (Tula)", hi: "तुला (Libra)" },
+  { en: "Scorpio (Vrishchika)", bn: "বৃশ্চিক (Vrishchika)", hi: "वृश्चिक (Scorpio)" },
+  { en: "Sagittarius (Dhanu)", bn: "ধনু (Dhanu)", hi: "धनु (Sagittarius)" },
+  { en: "Capricorn (Makara)", bn: "মকর (Makara)", hi: "मकर (Capricorn)" },
+  { en: "Aquarius (Kumbha)", bn: "কুম্ভ (Kumbha)", hi: "कुंभ (Aquarius)" },
+  { en: "Pisces (Meena)", bn: "মীন (Meena)", hi: "मीन (Pisces)" },
+];
+
+const NAKSHATRAS_27 = [
+  { en: "Ashwini", bn: "অশ্বিনী", hi: "अश्विनी" },
+  { en: "Bharani", bn: "ভরণী", hi: "भरणी" },
+  { en: "Krittika", bn: "কৃত্তিকা", hi: "कृत्तिका" },
+  { en: "Rohini", bn: "রোহিণী", hi: "रोहिणी" },
+  { en: "Mrigashira", bn: "মৃগশিরা", hi: "मृगशिरा" },
+  { en: "Ardra", bn: "আর্দ্রা", hi: "आर्द्रा" },
+  { en: "Punarvasu", bn: "পুনর্বসু", hi: "पुनर्वसु" },
+  { en: "Pushya", bn: "পুষ্যা", hi: "पुष्य" },
+  { en: "Ashlesha", bn: "অশ্লেষা", hi: "आश्लेषा" },
+  { en: "Magha", bn: "মঘা", hi: "मघा" },
+  { en: "Purva Phalguni", bn: "পূর্বফল্গুনী", hi: "पूर्वाफाल्गुनी" },
+  { en: "Uttara Phalguni", bn: "উত্তরফল্গুনী", hi: "उत्तराफाल्गुनी" },
+  { en: "Hasta", bn: "হস্তা", hi: "हस्त" },
+  { en: "Chitra", bn: "চিত্রা", hi: "चित्रा" },
+  { en: "Swati", bn: "স্বাতী", hi: "स्वाति" },
+  { en: "Vishakha", bn: "বিশাখা", hi: "विशाखा" },
+  { en: "Anuradha", bn: "অনুরাধা", hi: "अनुराधा" },
+  { en: "Jyeshtha", bn: "জ্যেষ্ঠা", hi: "ज्येष्ठा" },
+  { en: "Mula", bn: "মূলা", hi: "मूल" },
+  { en: "Purva Ashadha", bn: "পূর্বাষাঢ়া", hi: "पूर्वाषाढ़ा" },
+  { en: "Uttara Ashadha", bn: "উত্তরাষাঢ়া", hi: "उत्तराषाढ़ा" },
+  { en: "Shravana", bn: "শ্রবণা", hi: "श्रवण" },
+  { en: "Dhanishta", bn: "ধনিষ্ঠা", hi: "धनिष्ठा" },
+  { en: "Shatabhisha", bn: "শতভিষা", hi: "शतभिषा" },
+  { en: "Purva Bhadrapada", bn: "পূর্বভাদ্রপদ", hi: "पूर्वभाद्रपद" },
+  { en: "Uttara Bhadrapada", bn: "উত্তরভাদ্রপদ", hi: "उत्तरभाद्रपद" },
+  { en: "Revati", bn: "রেবতী", hi: "रेवती" },
+];
+
 function formatDateToYMD(d: Date): string {
   const year = d.getFullYear();
   const month = String(d.getMonth() + 1).padStart(2, "0");
@@ -160,9 +241,17 @@ export default function PanchangPage() {
     timezoneAbbreviation: "IST",
     isDst: false,
   });
-  const [activeTab, setActiveTab] = React.useState<"limbs" | "horas" | "choghadiya">("limbs");
+  const [activeTab, setActiveTab] = React.useState<"limbs" | "lagna" | "horas" | "choghadiya">("limbs");
   const [horaPeriod, setHoraPeriod] = React.useState<"day" | "night">("day");
   const [choghadiyaPeriod, setChoghadiyaPeriod] = React.useState<"day" | "night">("day");
+  const [birthRashi, setBirthRashi] = React.useState<number | null>(null);
+  const [birthNakshatra, setBirthNakshatra] = React.useState<number | null>(null);
+  const [useSavedBirth, setUseSavedBirth] = React.useState<boolean>(true);
+
+  const { isSignedIn } = useAuth();
+  const { data: profile } = useProfile({ enabled: isSignedIn });
+  const savedDob = useSavedBirth ? (profile?.birth?.date_of_birth ?? null) : null;
+  const savedTob = useSavedBirth ? (profile?.birth?.time_of_birth ?? null) : null;
 
   const obsLat = selectedPlace?.latitude ?? 22.5726;
   const obsLon = selectedPlace?.longitude ?? 88.3639;
@@ -176,7 +265,20 @@ export default function PanchangPage() {
 
   // Real-time backend API query with lightweight placeholder data while NASA JPL Ephemeris resolves
   const { data: fetchedHoroscope, isLoading, error } = useQuery({
-    queryKey: ["panchang", "daily", lang, selectedDate, obsLat, obsLon, obsTz, ayanamsa],
+    queryKey: [
+      "panchang",
+      "daily",
+      lang,
+      selectedDate,
+      obsLat,
+      obsLon,
+      obsTz,
+      ayanamsa,
+      birthRashi,
+      birthNakshatra,
+      savedDob,
+      savedTob,
+    ],
     queryFn: () =>
       astrologyApi.dailyHoroscope({
         language: lang,
@@ -185,6 +287,11 @@ export default function PanchangPage() {
         latitude: obsLat,
         longitude: obsLon,
         timezone: obsTz,
+        ...(birthRashi != null ? { birth_rashi_index: birthRashi } : {}),
+        ...(birthNakshatra != null ? { birth_nakshatra_index: birthNakshatra } : {}),
+        ...(savedDob && birthRashi == null && birthNakshatra == null
+          ? { birth_date: savedDob, ...(savedTob ? { birth_time: savedTob } : {}) }
+          : {}),
       }),
     placeholderData: (previousData) => previousData ?? fallbackHoroscope,
     staleTime: 1000 * 60 * 15,
@@ -385,6 +492,26 @@ export default function PanchangPage() {
                   birthDate={parsedDateObj}
                   language={lang}
                 />
+                <div className="flex flex-wrap gap-1 pt-1">
+                  {QUICK_CITIES.map((city) => {
+                    const isCityActive = Math.abs((selectedPlace?.latitude ?? 0) - city.place.latitude) < 0.05;
+                    return (
+                      <button
+                        key={city.label.en}
+                        type="button"
+                        onClick={() => setSelectedPlace(city.place)}
+                        className={cn(
+                          "px-2 py-0.5 rounded-lg text-[10px] font-bold border cursor-pointer transition-colors",
+                          isCityActive
+                            ? "bg-amber-100 text-amber-950 border-amber-400"
+                            : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-amber-50"
+                        )}
+                      >
+                        {pick(lang, city.label.en, city.label.bn, city.label.hi)}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <div className="space-y-1">
@@ -414,6 +541,74 @@ export default function PanchangPage() {
                     );
                   })}
                 </div>
+              </div>
+            </div>
+
+            {/* Personalised Tarabala / Chandrabala / Ghataka Strip */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+              <div className="space-y-1">
+                <label className="text-[11px] font-bold text-slate-600 flex items-center justify-between gap-2">
+                  <span>
+                    {pick(
+                      lang,
+                      "Your Janma Rashi (Optional — Chandrabala & Ghataka)",
+                      "আপনার জন্মরাশি (ঐচ্ছিক — চন্দ্রবল ও ঘাতক চক্র)",
+                      "आपकी जन्मराशि (वैकल्पिक — चंद्रबल व घातक चक्र)"
+                    )}
+                  </span>
+                  {savedDob && birthRashi == null && (
+                    <span className="text-[10px] text-emerald-700 font-bold">
+                      {pick(lang, "Synced from profile", "প্রোফাইল থেকে যুক্ত", "प्रोफ़ाइल से जुड़ा")}
+                    </span>
+                  )}
+                </label>
+                <select
+                  value={birthRashi ?? ""}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    setBirthRashi(v === "" ? null : Number(v));
+                    setUseSavedBirth(false);
+                  }}
+                  className="w-full rounded-xl border border-amber-900/15 bg-white px-3 py-2 text-xs font-semibold text-slate-800"
+                >
+                  <option value="">
+                    {pick(lang, "Select Janma Rashi (Moon Sign)…", "জন্মরাশি নির্বাচন করুন…", "जन्मराशि चुनें…")}
+                  </option>
+                  {RASHIS_12.map((r, idx) => (
+                    <option key={r.en} value={idx}>
+                      {pick(lang, r.en, r.bn, r.hi)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="space-y-1">
+                <label className="text-[11px] font-bold text-slate-600 block">
+                  {pick(
+                    lang,
+                    "Your Janma Nakshatra (Optional — Navatara Tarabala)",
+                    "আপনার জন্ম নক্ষত্র (ঐচ্ছিক — নবতারা বল)",
+                    "आपका जन्म नक्षत्र (वैकल्पिक — नवतारा बल)"
+                  )}
+                </label>
+                <select
+                  value={birthNakshatra ?? ""}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    setBirthNakshatra(v === "" ? null : Number(v));
+                    setUseSavedBirth(false);
+                  }}
+                  className="w-full rounded-xl border border-amber-900/15 bg-white px-3 py-2 text-xs font-semibold text-slate-800"
+                >
+                  <option value="">
+                    {pick(lang, "Select Janma Nakshatra…", "জন্ম নক্ষত্র নির্বাচন করুন…", "जन्म नक्षत्र चुनें…")}
+                  </option>
+                  {NAKSHATRAS_27.map((n, idx) => (
+                    <option key={n.en} value={idx}>
+                      {idx + 1}. {pick(lang, n.en, n.bn, n.hi)}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
           </div>
@@ -446,42 +641,197 @@ export default function PanchangPage() {
             </div>
           ) : (
             <div className="space-y-8">
-              {/* Daily Vrat / Festival Spotlight */}
-              {panchang.daily_vrat_festival?.name && (
-                <div className="rounded-3xl border border-amber-400/50 bg-gradient-to-r from-amber-500/15 via-orange-50 to-rose-50/60 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="space-y-1">
-                    <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5">
-                      <Star className="size-3" />
+              {/* Personalised Panchang (Tarabala · Chandrabala · Ghataka Chakra) */}
+              {panchang.personalized_panchang && (
+                <div className="rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-50/70 via-white to-amber-50/50 p-5 sm:p-6 shadow-sm space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h2 className="font-display font-bold text-base text-slate-900 flex items-center gap-2">
+                      <Sparkles className="size-4 text-indigo-600" />
                       <span>
-                        {pick(lang, "Today's Sacred Vrat / Festival", "আজকের পবিত্র ব্রত ও উৎসব", "आज का पवित्र व्रत / पर्व")}
-                      </span>
-                    </div>
-                    <h3 className="font-display text-lg sm:text-xl font-extrabold text-amber-950">
-                      {pick(
-                        lang,
-                        panchang.daily_vrat_festival.name,
-                        panchang.daily_vrat_festival.name_bn || panchang.daily_vrat_festival.name,
-                        panchang.daily_vrat_festival.name_hi || panchang.daily_vrat_festival.name
-                      )}
-                    </h3>
-                    {(panchang.daily_vrat_festival.note || panchang.daily_vrat_festival.note_bn || panchang.daily_vrat_festival.note_hi) && (
-                      <p className="text-xs text-amber-900/85">
                         {pick(
                           lang,
-                          panchang.daily_vrat_festival.note || "",
-                          panchang.daily_vrat_festival.note_bn || panchang.daily_vrat_festival.note || "",
-                          panchang.daily_vrat_festival.note_hi || panchang.daily_vrat_festival.note || ""
+                          "Your Personalised Panchang (Tarabala · Chandrabala · Ghataka)",
+                          "আপনার ব্যক্তিগত পঞ্চাঙ্গ (তারাবল · চন্দ্রবল · ঘাতক চক্র)",
+                          "आपका व्यक्तिगत पंचांग (ताराबल · चंद्रबल · घातक चक्र)"
                         )}
-                      </p>
+                      </span>
+                    </h2>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    {panchang.personalized_panchang.tarabala && (
+                      <div
+                        className={cn(
+                          "rounded-2xl border p-4 space-y-1.5",
+                          panchang.personalized_panchang.tarabala.is_auspicious
+                            ? "bg-emerald-50/70 border-emerald-200"
+                            : "bg-rose-50/70 border-rose-200"
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                            {pick(lang, "Navatara Tarabala", "নবতারা বল", "नवतारा बल")}
+                          </span>
+                          <span
+                            className={cn(
+                              "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                              panchang.personalized_panchang.tarabala.is_auspicious
+                                ? "bg-emerald-100 text-emerald-900"
+                                : "bg-rose-100 text-rose-900"
+                            )}
+                          >
+                            {panchang.personalized_panchang.tarabala.tara_name} ({panchang.personalized_panchang.tarabala.score_percent}%)
+                          </span>
+                        </div>
+                        <p className="font-bold text-slate-900">
+                          {panchang.personalized_panchang.tarabala.birth_nakshatra} → {panchang.personalized_panchang.tarabala.today_nakshatra}
+                        </p>
+                        <p className="text-slate-700 leading-relaxed">
+                          {panchang.personalized_panchang.tarabala.verdict} — {panchang.personalized_panchang.tarabala.guidance}
+                        </p>
+                      </div>
+                    )}
+
+                    {panchang.personalized_panchang.chandrabala && (
+                      <div
+                        className={cn(
+                          "rounded-2xl border p-4 space-y-1.5",
+                          panchang.personalized_panchang.chandrabala.is_chandrashtama
+                            ? "bg-rose-50/80 border-rose-300"
+                            : panchang.personalized_panchang.chandrabala.is_favorable
+                            ? "bg-emerald-50/70 border-emerald-200"
+                            : "bg-amber-50/70 border-amber-200"
+                        )}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                            {pick(lang, "Chandrabala Status", "চন্দ্রবল বিচার", "चंद्रबल विचार")}
+                          </span>
+                          <span className="rounded-full bg-white/90 border border-slate-200 px-2.5 py-0.5 text-[10px] font-bold text-slate-800">
+                            {pick(lang, "House", "ভাব", "भाव")} {panchang.personalized_panchang.chandrabala.house_from_janma}
+                          </span>
+                        </div>
+                        <p className="font-bold text-slate-900">
+                          {panchang.personalized_panchang.chandrabala.birth_rashi} → {panchang.personalized_panchang.chandrabala.today_moon_rashi}
+                        </p>
+                        <p className="text-slate-700 leading-relaxed">
+                          {panchang.personalized_panchang.chandrabala.verdict}
+                        </p>
+                      </div>
                     )}
                   </div>
-                  <Link
-                    href="/festivals"
-                    className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-4 py-2.5 shadow-xs transition-colors"
-                  >
-                    <span>{pick(lang, "Full Festival Guide", "সম্পূর্ণ পঞ্জিকা", "पूर्ण पर्व विवरण")}</span>
-                    <ArrowRight className="size-3.5" />
-                  </Link>
+
+                  {panchang.personalized_panchang.ghataka_chakra && (
+                    <div
+                      className={cn(
+                        "rounded-2xl border p-4 text-xs space-y-2.5",
+                        panchang.personalized_panchang.ghataka_chakra.is_ghataka_today
+                          ? "bg-rose-50/80 border-rose-300"
+                          : "bg-white/90 border-slate-200"
+                      )}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="font-bold text-slate-900">
+                          {pick(lang, "Ghataka Chakra (Caution Matrix)", "ঘাতক চক্র (ব্যক্তিগত সতর্কতা সারণি)", "घातक चक्र (सावधानी तालिका)")} — {panchang.personalized_panchang.ghataka_chakra.janma_rashi}
+                        </span>
+                        <span
+                          className={cn(
+                            "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                            panchang.personalized_panchang.ghataka_chakra.is_ghataka_today
+                              ? "bg-rose-100 text-rose-900"
+                              : "bg-emerald-100 text-emerald-900"
+                          )}
+                        >
+                          {panchang.personalized_panchang.ghataka_chakra.is_ghataka_today
+                            ? pick(
+                                lang,
+                                `Ghataka Match: ${panchang.personalized_panchang.ghataka_chakra.active_triggers?.join(", ")}`,
+                                `সতর্কতা সক্রিয়: ${panchang.personalized_panchang.ghataka_chakra.active_triggers?.join(", ")}`,
+                                `सावधानी सक्रिय: ${panchang.personalized_panchang.ghataka_chakra.active_triggers?.join(", ")}`
+                              )
+                            : pick(lang, "No Ghataka Trigger Today", "আজ কোনো ঘাতক দোষ নেই", "आज कोई घातक दोष नहीं")}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                        <div><span className="text-[10px] text-slate-500 block">{pick(lang, "Ghataka Vara", "ঘাতক বার", "घातक वार")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.vara}</strong></div>
+                        <div><span className="text-[10px] text-slate-500 block">{pick(lang, "Ghataka Tithi", "ঘাতক তিথি", "घातक तिथि")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.tithi}</strong></div>
+                        <div><span className="text-[10px] text-slate-500 block">{pick(lang, "Ghataka Nakshatra", "ঘাতক নক্ষত্র", "घातक नक्षत्र")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.nakshatra}</strong></div>
+                        <div><span className="text-[10px] text-slate-500 block">{pick(lang, "Ghataka Chandra", "ঘাতক চন্দ্র", "घातक चंद्र")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.chandra}</strong></div>
+                        <div><span className="text-[10px] text-slate-500 block">{pick(lang, "Ghataka Month", "ঘাতক মাস", "घातक मास")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.maasa}</strong></div>
+                      </div>
+                      {panchang.personalized_panchang.ghataka_chakra.note && (
+                        <p className="text-[11px] text-slate-600">{panchang.personalized_panchang.ghataka_chakra.note}</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Daily Vrat / Festival / Ekadashi Parana & Puja Vidhi Spotlight */}
+              {(panchang.daily_vrat_details?.name || panchang.daily_vrat_festival) && (
+                <div className="rounded-3xl border border-amber-400/50 bg-gradient-to-br from-amber-500/15 via-orange-50 to-rose-50/50 p-5 sm:p-6 shadow-sm space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5">
+                        <Star className="size-3" />
+                        <span>
+                          {pick(lang, "Today's Sacred Vrat, Ekadashi & Puja Vidhi", "আজকের পবিত্র ব্রত, একাদশী ও পূজাবিধি", "आज का पावन व्रत, एकादशी व पूजा विधि")}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-lg sm:text-xl font-extrabold text-amber-950">
+                        {panchang.daily_vrat_details?.name || panchang.daily_vrat_festival}
+                      </h3>
+                      {panchang.daily_vrat_details?.desc && (
+                        <p className="text-xs text-amber-900/90 leading-relaxed max-w-2xl">
+                          {panchang.daily_vrat_details.desc}
+                        </p>
+                      )}
+                    </div>
+                    <Link
+                      href="/festivals"
+                      className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-4 py-2.5 shadow-xs transition-colors"
+                    >
+                      <span>{pick(lang, "Full Festival Guide", "সম্পূর্ণ পঞ্জিকা", "पूर्ण पर्व विवरण")}</span>
+                      <ArrowRight className="size-3.5" />
+                    </Link>
+                  </div>
+
+                  {panchang.daily_vrat_details && (
+                    <div className="space-y-3 pt-2 border-t border-amber-300/50 text-xs">
+                      <div className="flex flex-wrap gap-2">
+                        {panchang.daily_vrat_details.muhurat && (
+                          <span className="rounded-xl bg-white border border-amber-200 px-3 py-1 font-bold text-amber-950">
+                            {pick(lang, "Puja Muhurat:", "পূজা মুহূর্ত:", "पूजा मुहूर्त:")} {panchang.daily_vrat_details.muhurat}
+                          </span>
+                        )}
+                        {panchang.daily_vrat_details.parana_time && (
+                          <span className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1 font-bold text-emerald-950">
+                            {panchang.daily_vrat_details.parana_time}
+                          </span>
+                        )}
+                      </div>
+                      {panchang.daily_vrat_details.shloka && (
+                        <p className="font-semibold italic text-amber-950 bg-white/80 rounded-2xl px-4 py-2.5 border border-amber-200/80">
+                          {panchang.daily_vrat_details.shloka}
+                        </p>
+                      )}
+                      {panchang.daily_vrat_details.rituals && panchang.daily_vrat_details.rituals.length > 0 && (
+                        <div className="space-y-1">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900">
+                            {pick(lang, "Puja Vidhi & Vrat Sankalpa:", "পূজাবিধি ও ব্রত নিয়মাবলি:", "पूजा विधि व व्रत नियम:")}
+                          </span>
+                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            {panchang.daily_vrat_details.rituals.map((step, idx) => (
+                              <li key={idx} className="rounded-xl bg-white/80 border border-amber-200/60 px-3 py-2 text-[11px] text-slate-700 flex items-start gap-2">
+                                <span className="font-bold text-amber-700">{idx + 1}.</span>
+                                <span>{step}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -495,8 +845,8 @@ export default function PanchangPage() {
                         {pick(
                           lang,
                           "Hindu Samvat, Solar-Lunar Calendar & Siddhi Yogas",
-                          "হিন্দু সম্ভৎ, বাংলা সন, ঋতু-অয়ন ও বিশেষ সিদ্ধি যোগ",
-                          "हिन्दू संवत्सर, मास, ऋतु-अयन एवं विशेष सिद्धि योग"
+                          "হিন্দু সম্ভৎ, কলিযুগ, বঙ্গাব্দ, ঋতু-অয়ন ও সিদ্ধি যোগ",
+                          "हिन्दू संवत्सर, कलियुग, मास, ऋतु-अयन एवं सिद्धि योग"
                         )}
                       </span>
                     </h2>
@@ -507,7 +857,7 @@ export default function PanchangPage() {
                     )}
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                     {panchang.vikram_samvat ? (
                       <div className="rounded-2xl bg-amber-50/70 border border-amber-200/70 p-3">
                         <span className="block text-[10px] font-bold uppercase text-amber-800">
@@ -528,29 +878,44 @@ export default function PanchangPage() {
                         </span>
                       </div>
                     ) : null}
+                    {panchang.kaliyuga_year ? (
+                      <div className="rounded-2xl bg-amber-50/70 border border-amber-200/70 p-3">
+                        <span className="block text-[10px] font-bold uppercase text-amber-800">
+                          {pick(lang, "Kaliyuga Year", "কলিযুগ অব্দ", "कलियुग वर्ष")}
+                        </span>
+                        <span className="font-display font-extrabold text-sm text-slate-900">
+                          {panchang.kaliyuga_year}
+                        </span>
+                      </div>
+                    ) : null}
                     {panchang.bengali_year ? (
                       <div className="rounded-2xl bg-amber-50/70 border border-amber-200/70 p-3">
                         <span className="block text-[10px] font-bold uppercase text-amber-800">
-                          {pick(lang, "Bangabda Year", "বঙ্গাব্দ", "बंगाब्द वर्ष")}
+                          {pick(lang, "Bangabda & Solar", "বঙ্গাব্দ ও সৌর মাস", "बंगाब्द व सौर मास")}
                         </span>
-                        <span className="font-display font-extrabold text-sm text-slate-900">
-                          {panchang.bengali_year}
+                        <span className="font-display font-extrabold text-sm text-slate-900 block">
+                          {panchang.bengali_year} {panchang.bengali_solar_month ? `· ${panchang.bengali_solar_month}` : ""}
                         </span>
                       </div>
                     ) : null}
                     {panchang.hindu_month_purnimanta ? (
                       <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3">
                         <span className="block text-[10px] font-bold uppercase text-slate-500">
-                          {pick(lang, "Lunar Month", "চান্দ্র মাস", "चन्द्र मास")}
+                          {pick(lang, "Purnimanta Month", "পূর্ণিমান্ত মাস", "पूर्णिमांत मास")}
                         </span>
                         <span className="font-bold text-slate-900 block truncate">
                           {panchang.hindu_month_purnimanta}
                         </span>
-                        {panchang.hindu_month_amanta && panchang.hindu_month_amanta !== panchang.hindu_month_purnimanta && (
-                          <span className="text-[10px] text-slate-500 block">
-                            {pick(lang, "Amanta:", "অমান্ত:", "अमांत:")} {panchang.hindu_month_amanta}
-                          </span>
-                        )}
+                      </div>
+                    ) : null}
+                    {panchang.hindu_month_amanta ? (
+                      <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3">
+                        <span className="block text-[10px] font-bold uppercase text-slate-500">
+                          {pick(lang, "Amanta Month", "অমান্ত মাস", "अमांत मास")}
+                        </span>
+                        <span className="font-bold text-slate-900 block truncate">
+                          {panchang.hindu_month_amanta}
+                        </span>
                       </div>
                     ) : null}
                     {panchang.ritu ? (
@@ -571,21 +936,23 @@ export default function PanchangPage() {
                     ) : null}
                   </div>
 
-                  {panchang.special_yogas && panchang.special_yogas.length > 0 && (
+                  {((panchang.special_yoga_details && panchang.special_yoga_details.length > 0) ||
+                    (panchang.special_yogas && panchang.special_yogas.length > 0)) && (
                     <div className="flex flex-wrap gap-2 pt-1">
-                      {panchang.special_yogas.map((sy, idx) => (
+                      {(panchang.special_yoga_details && panchang.special_yoga_details.length > 0
+                        ? panchang.special_yoga_details
+                        : (panchang.special_yogas || []).map((name) => ({ name, effect: "" }))
+                      ).map((sy, idx) => (
                         <div
                           key={idx}
                           className="inline-flex items-center gap-2 rounded-2xl bg-emerald-50 border border-emerald-300/80 px-3.5 py-2 text-xs text-emerald-950"
                         >
                           <Sparkles className="size-3.5 text-emerald-600 shrink-0" />
                           <div>
-                            <span className="font-extrabold">
-                              {pick(lang, sy.name || "", sy.name_bn || sy.name || "", sy.name_hi || sy.name || "")}
-                            </span>
-                            {(sy.effect || sy.effect_bn || sy.effect_hi) && (
+                            <span className="font-extrabold">{sy.name}</span>
+                            {sy.effect && (
                               <span className="text-emerald-800 ml-1.5 text-[11px]">
-                                — {pick(lang, sy.effect || "", sy.effect_bn || sy.effect || "", sy.effect_hi || sy.effect || "")}
+                                — {sy.effect}
                               </span>
                             )}
                           </div>
@@ -770,36 +1137,107 @@ export default function PanchangPage() {
                       </span>
                     </div>
                   )}
-                  {panchang.durmuhurat && panchang.durmuhurat.length > 0 && (
+                  {panchang.amrit_kaal && (
+                    <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
+                      <span className="block text-[10px] font-bold uppercase text-emerald-800">
+                        {pick(lang, "Amrit Kaal (Super Auspicious)", "অমৃত কাল (পরম শুভ)", "अमृत काल (अति शुभ)")}
+                      </span>
+                      <span className="font-bold text-sm text-emerald-950 tabular-nums">
+                        {panchang.amrit_kaal}
+                      </span>
+                    </div>
+                  )}
+                  {panchang.durmuhurat && (
                     <div className="rounded-2xl border border-rose-200 bg-rose-50/50 p-3.5">
                       <span className="block text-[10px] font-bold uppercase text-rose-800">
                         {pick(lang, "Durmuhurat (Caution)", "দুর্মুহূর্ত (সতর্কতা)", "दुर्मुहूर्त (सावधानी)")}
                       </span>
                       <span className="font-bold text-sm text-rose-950 tabular-nums">
-                        {panchang.durmuhurat.join(" · ")}
+                        {panchang.durmuhurat}
                       </span>
                     </div>
                   )}
                 </div>
               </div>
 
-              {/* 2. Tab Switcher: 5 Limbs / 24 Horas / Choghadiya */}
-              <div className="flex items-center gap-2 rounded-2xl border border-amber-900/15 bg-white/95 p-1.5 shadow-2xs">
+              {/* Daily Scriptural Guidance (Siddh Sutra + 1952 Lal Kitab + Nakshatra Sacred Tree & Mantra) */}
+              {panchang.daily_scriptural_guidance?.daily_message && (
+                <div className="rounded-3xl border border-amber-900/15 bg-white/95 p-5 sm:p-6 shadow-sm space-y-3">
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="size-4 text-amber-600" />
+                    <h2 className="font-display font-bold text-base text-slate-900">
+                      {pick(
+                        lang,
+                        "Today's Scriptural Message, Lal Kitab Upay & Siddh Sutra",
+                        "আজকের শাস্ত্রীয় বার্তা, ১৯৫২ লাল কিতাব উপায় ও সিদ্ধ সূত্র",
+                        "आज का शास्त्रीय संदेश, १९५२ लाल किताब उपाय व सिद्ध सूत्र"
+                      )}
+                    </h2>
+                  </div>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    {panchang.daily_scriptural_guidance.daily_message}
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    {panchang.daily_scriptural_guidance.lal_kitab_daily_upay && (
+                      <div className="rounded-2xl bg-amber-50/70 border border-amber-200 p-3.5 space-y-1">
+                        <span className="text-[10px] font-bold uppercase text-amber-800 block">
+                          {pick(lang, "1952 Lal Kitab Daily Remedy & Daan", "লাল কিতাব দৈনিক উপায় ও দান", "लाल किताब दैनिक उपाय एवं दान")}
+                        </span>
+                        <p className="text-slate-700 leading-relaxed">
+                          {panchang.daily_scriptural_guidance.lal_kitab_daily_upay}
+                        </p>
+                      </div>
+                    )}
+                    {panchang.daily_scriptural_guidance.siddh_sutra_note && (
+                      <div className="rounded-2xl bg-indigo-50/60 border border-indigo-200 p-3.5 space-y-1">
+                        <span className="text-[10px] font-bold uppercase text-indigo-800 block">
+                          {pick(lang, "Siddh Jyotish Sutra & Vastu Guidance", "সিদ্ধ জ্যোতিষ সূত্র ও বাস্তু নির্দেশনা", "सिद्ध ज्योतिष सूत्र एवं वास्तु मार्गदर्शन")}
+                        </span>
+                        <p className="text-slate-700 leading-relaxed">
+                          {panchang.daily_scriptural_guidance.siddh_sutra_note}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                  {(panchang.daily_scriptural_guidance.nakshatra_tree || panchang.daily_scriptural_guidance.nakshatra_mantra) && (
+                    <div className="flex flex-wrap gap-2 text-[11px] pt-1">
+                      {panchang.daily_scriptural_guidance.nakshatra_tree && (
+                        <span className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1 font-bold text-emerald-950">
+                          🌳 {pick(lang, "Sacred Tree:", "নক্ষত্র বৃক্ষ:", "पवित्र वृक्ष:")} {panchang.daily_scriptural_guidance.nakshatra_tree}
+                        </span>
+                      )}
+                      {panchang.daily_scriptural_guidance.nakshatra_mantra && (
+                        <span className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-1 font-bold text-amber-950">
+                          🕉️ {pick(lang, "Nakshatra Mantra:", "বীজ মন্ত্র:", "बीज मंत्र:")} {panchang.daily_scriptural_guidance.nakshatra_mantra}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* 2. Tab Switcher: 5 Limbs / Lagna & Karya Muhurat / 24 Horas / Choghadiya */}
+              <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-amber-900/15 bg-white/95 p-1.5 shadow-2xs">
                 {(
                   [
                     {
                       id: "limbs",
-                      label: isBn ? "৫টি বৈদিক অঙ্গ (পঞ্জিকা)" : isHi ? "५ अंग (पंचांग)" : "5 Vedic Limbs",
+                      label: pick(lang, "5 Vedic Limbs", "৫টি বৈদিক অঙ্গ", "५ पंचांग अंग"),
                       icon: Sparkles,
                     },
                     {
+                      id: "lagna",
+                      label: pick(lang, "Lagna & Karya Muhurat", "১২ লগ্ন ও কার্য মুহূর্ত", "१२ लग्न व कार्य मुहूर्त"),
+                      icon: CalendarDays,
+                    },
+                    {
                       id: "horas",
-                      label: isBn ? "২৪ হোরা চক্র" : isHi ? "२४ होरा चक्र" : "24 Planetary Horas",
+                      label: pick(lang, "24 Planetary Horas", "২৪ হোরা চক্র", "२४ होरा चक्र"),
                       icon: Clock,
                     },
                     {
                       id: "choghadiya",
-                      label: isBn ? "চোঘড়িয়া মুহূর্ত" : isHi ? "चौघड़िया मुहूर्त" : "Choghadiya Muhurat",
+                      label: pick(lang, "Choghadiya Muhurat", "চোঘড়িয়া মুহূর্ত", "चौघड़िया मुहूर्त"),
                       icon: Compass,
                     },
                   ] as const
@@ -1197,6 +1635,160 @@ export default function PanchangPage() {
                           >
                             ✨ {rashi}
                           </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* TAB 1B: 12 DAILY UDAYA & LAGNA PRAVESH TIMINGS + MILESTONE COMPATIBILITY */}
+              {activeTab === "lagna" && (
+                <div className="space-y-6">
+                  {/* Milestone Compatibility (Vivah, Griha Pravesh, Vehicle, Business, Travel, Namakaran) */}
+                  {panchang.milestone_muhurats && panchang.milestone_muhurats.length > 0 && (
+                    <div className="rounded-3xl border border-amber-900/15 bg-white/95 p-5 sm:p-6 shadow-sm space-y-4">
+                      <div>
+                        <h3 className="font-display font-bold text-lg text-slate-900">
+                          {pick(
+                            lang,
+                            "Today's Ceremony & Karya Muhurat Compatibility",
+                            "আজকের শুভকার্য, বিবাহ, গৃহপ্রবেশ ও ব্যবসা উপযোগিতা",
+                            "आज के शुभ कार्य, विवाह, गृह प्रवेश एवं व्यापार विचार"
+                          )}
+                        </h3>
+                        <p className="text-xs text-slate-500">
+                          {pick(
+                            lang,
+                            "Evaluated from today's Vara, Tithi, Nakshatra, and Bhadra/Amavasya canons.",
+                            "আজকের বার, তিথি, নক্ষত্র ও ভদ্রা/অমাবস্যা শাস্ত্র অনুসারে নির্ণীত।",
+                            "आज के वार, तिथि, नक्षत्र व भद्रा/अमावस्या नियम से मूल्यांकित।"
+                          )}
+                        </p>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                        {panchang.milestone_muhurats.map((m) => {
+                          const isFav = m.today_compatibility === "Favorable";
+                          const isAvoid = m.today_compatibility === "Avoid";
+                          const badgeText = isFav
+                            ? pick(lang, "Favorable", "শুভ", "शुभ")
+                            : isAvoid
+                            ? pick(lang, "Avoid", "বর্জনীয়", "त्याज्य")
+                            : pick(lang, "Moderate", "মধ্যম", "मध्यम");
+                          return (
+                            <div
+                              key={m.id}
+                              className={cn(
+                                "rounded-2xl border p-4 space-y-1.5",
+                                isFav
+                                  ? "bg-emerald-50/50 border-emerald-200"
+                                  : isAvoid
+                                  ? "bg-rose-50/60 border-rose-200"
+                                  : "bg-amber-50/40 border-amber-200"
+                              )}
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-bold text-sm text-slate-900">{m.name}</span>
+                                <span
+                                  className={cn(
+                                    "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                                    isFav
+                                      ? "bg-emerald-100 text-emerald-900"
+                                      : isAvoid
+                                      ? "bg-rose-100 text-rose-900"
+                                      : "bg-amber-100 text-amber-900"
+                                  )}
+                                >
+                                  {badgeText}
+                                </span>
+                              </div>
+                              <p className="text-slate-700 leading-relaxed">{m.today_reason}</p>
+                              {m.best_choghadiya && (
+                                <p className="text-[11px] text-slate-500">
+                                  {pick(lang, "Best Window:", "উত্তম সময়:", "उत्तम समय:")} {m.best_choghadiya}
+                                </p>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Daily 12 Lagna Pravesh Timings */}
+                  {panchang.lagna_timings && panchang.lagna_timings.length > 0 && (
+                    <div className="rounded-3xl border border-amber-900/15 bg-white/95 p-5 sm:p-6 shadow-sm space-y-4">
+                      <div>
+                        <h3 className="font-display font-bold text-lg text-slate-900">
+                          {pick(
+                            lang,
+                            "Today's 12 Udaya & Lagna Pravesh Timings",
+                            "আজকের উদয় ও ১২ লগ্ন প্রবেশ সময়সারণি",
+                            "आज की उदय व १२ लग्न प्रवेश समय सारणी"
+                          )}
+                        </h3>
+                        <p className="text-xs text-slate-500">
+                          {pick(
+                            lang,
+                            "Ascendant sign transitions from local Sunrise to next Sunrise at selected city.",
+                            "নির্বাচিত শহরের সূর্যোদয় থেকে পরবর্তী সূর্যোদয় পর্যন্ত ১২টি লগ্নের প্রকৃত সময়সীমা।",
+                            "चयनित शहर में सूर्योदय से अगले सूर्योदय तक १२ लग्नों की सटीक समय सारणी।"
+                          )}
+                        </p>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                        {panchang.lagna_timings.map((lag, idx) => (
+                          <div
+                            key={`${lag.sign_index}-${idx}`}
+                            className={cn(
+                              "rounded-2xl border p-3.5 flex items-center justify-between gap-2",
+                              lag.is_udaya_lagna
+                                ? "bg-amber-50 border-amber-300"
+                                : "bg-slate-50/70 border-slate-200"
+                            )}
+                          >
+                            <div>
+                              <span className="font-bold text-slate-900 block">
+                                {lag.sign_name}
+                              </span>
+                              <span className="text-[11px] text-slate-500">
+                                {pick(lang, "Lord:", "অধিপতি:", "स्वामी:")} {lag.lord}
+                              </span>
+                            </div>
+                            <div className="text-right">
+                              <span className="font-mono font-bold text-slate-800 block tabular-nums">
+                                {lag.start_time} – {lag.end_time}
+                              </span>
+                              {lag.is_udaya_lagna && (
+                                <span className="inline-block mt-0.5 rounded-full bg-amber-600 text-white text-[9px] font-bold px-2 py-0.5">
+                                  {pick(lang, "Udaya Lagna", "উদয় লগ্ন", "उदय लग्न")}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Next 5 Upcoming Festivals & Vrats Preview */}
+                  {panchang.upcoming_festivals && panchang.upcoming_festivals.length > 0 && (
+                    <div className="rounded-3xl border border-amber-900/15 bg-white/95 p-5 sm:p-6 shadow-sm space-y-3">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-display font-bold text-base text-slate-900">
+                          {pick(lang, "Upcoming Vedic Festivals & Vrats", "আসন্ন পবিত্র উৎসব ও ব্রত", "आगामी पावन पर्व एवं व्रत")}
+                        </h3>
+                        <Link href="/festivals" className="text-xs font-bold text-amber-700 hover:text-amber-900">
+                          {pick(lang, "View All →", "সব দেখুন →", "सभी देखें →")}
+                        </Link>
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                        {panchang.upcoming_festivals.map((uf, i) => (
+                          <div key={`${uf.id || i}`} className="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-3 space-y-0.5">
+                            <span className="font-bold text-slate-900 block">{uf.name}</span>
+                            <span className="text-[11px] text-amber-800 font-semibold block">{uf.date_formatted || uf.date}</span>
+                            {uf.tithi && <span className="text-[10px] text-slate-500 block">{uf.tithi}</span>}
+                          </div>
                         ))}
                       </div>
                     </div>
