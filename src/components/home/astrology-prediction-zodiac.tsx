@@ -19,7 +19,6 @@ interface ZodiacSignItem {
   bengaliName: string;
   hindiName: string;
   sanskrit: string;
-  dates: string;
   image: string;
 }
 
@@ -32,7 +31,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "মেষ",
     hindiName: "मेष",
     sanskrit: "Mesha",
-    dates: "Mar 21 - Apr 19",
     image: "/images/zodiac/medallions/aries.png",
   },
   {
@@ -42,7 +40,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "বৃষ",
     hindiName: "वृषभ",
     sanskrit: "Vrishabha",
-    dates: "Apr 20 - May 20",
     image: "/images/zodiac/medallions/taurus.png",
   },
   {
@@ -52,7 +49,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "মিথুন",
     hindiName: "मिथुन",
     sanskrit: "Mithuna",
-    dates: "May 21 - Jun 21",
     image: "/images/zodiac/medallions/gemini.png",
   },
   {
@@ -62,7 +58,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "কর্কট",
     hindiName: "कर्क",
     sanskrit: "Karka",
-    dates: "Jun 22 - Jul 22",
     image: "/images/zodiac/medallions/cancer.png",
   },
   {
@@ -72,7 +67,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "সিংহ",
     hindiName: "सिंह",
     sanskrit: "Simha",
-    dates: "Jul 23 - Aug 22",
     image: "/images/zodiac/medallions/leo.png",
   },
   {
@@ -82,7 +76,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "কন্যা",
     hindiName: "कन्या",
     sanskrit: "Kanya",
-    dates: "Aug 23 - Sept 22",
     image: "/images/zodiac/medallions/virgo.png",
   },
   {
@@ -92,7 +85,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "তুলা",
     hindiName: "तुला",
     sanskrit: "Tula",
-    dates: "Sept 23 - Oct 23",
     image: "/images/zodiac/medallions/libra.png",
   },
   {
@@ -102,7 +94,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "বৃশ্চিক",
     hindiName: "वृश्चिक",
     sanskrit: "Vrishchika",
-    dates: "Oct 24 - Nov 22",
     image: "/images/zodiac/medallions/scorpio.png",
   },
   {
@@ -112,7 +103,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "ধনু",
     hindiName: "धनु",
     sanskrit: "Dhanu",
-    dates: "Nov 23 - Dec 21",
     image: "/images/zodiac/medallions/sagittarius.png",
   },
   {
@@ -122,7 +112,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "মকর",
     hindiName: "मकर",
     sanskrit: "Makara",
-    dates: "Dec 22 - Jan 19",
     image: "/images/zodiac/medallions/capricorn.png",
   },
   {
@@ -132,7 +121,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "কুম্ভ",
     hindiName: "कुंभ",
     sanskrit: "Kumbha",
-    dates: "Jan 20 - Feb 18",
     image: "/images/zodiac/medallions/aquarius.png",
   },
   {
@@ -142,7 +130,6 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "মীন",
     hindiName: "मीन",
     sanskrit: "Meena",
-    dates: "Feb 19 - Mar 20",
     image: "/images/zodiac/medallions/pisces.png",
   },
 ];
@@ -367,6 +354,8 @@ export function AstrologyPredictionZodiac() {
             <p className="mt-2 text-xs sm:text-sm text-[#5c5156] font-medium max-w-xl">
               {language === "bn"
                 ? "আজকের গ্রহের প্রভাব, শুভ রং এবং বিশদ রাশিফল দেখতে যেকোনো রাশিতে ক্লিক করুন।"
+                : language === "hi"
+                ? "आज के ग्रह गोचर, शुभ रंग और विस्तृत राशिफल देखने के लिए अपनी राशि चुनें।"
                 : "Select your rashi below to discover today's planetary transit, cosmic scores, and guidance."}
             </p>
           </div>
@@ -543,7 +532,7 @@ export function AstrologyPredictionZodiac() {
                     title={activeSign?.lucky_color || undefined}
                   />
                   <span className="font-medium text-stone-700 capitalize">
-                    {activeSign?.lucky_color || (language === "bn" ? "সোনালী" : "Gold")}
+                    {activeSign?.lucky_color || (language === "bn" ? "সোনালী" : language === "hi" ? "सुनहरा" : "Gold")}
                   </span>
                 </span>
               </div>

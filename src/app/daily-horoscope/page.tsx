@@ -55,6 +55,59 @@ import type {
   BiorhythmHour,
 } from "@/types";
 
+const PLANET_LOCAL_MAP: Record<string, { bn: string; hi: string }> = {
+  Sun: { bn: "সূর্য", hi: "सूर्य" },
+  Moon: { bn: "চন্দ্র", hi: "चंद्र" },
+  Mars: { bn: "মঙ্গল", hi: "मंगल" },
+  Mercury: { bn: "বুধ", hi: "बुध" },
+  Jupiter: { bn: "বৃহস্পতি", hi: "गुरु" },
+  Venus: { bn: "শুক্র", hi: "शुक्र" },
+  Saturn: { bn: "শনি", hi: "शनि" },
+  Rahu: { bn: "রাহু", hi: "राहु" },
+  Ketu: { bn: "কেতু", hi: "केतु" },
+};
+
+const ELEMENT_LOCAL_MAP: Record<string, { bn: string; hi: string }> = {
+  Fire: { bn: "অগ্নি", hi: "अग्नि" },
+  Earth: { bn: "পৃথ্বী", hi: "पृथ्वी" },
+  Air: { bn: "বায়ু", hi: "वायु" },
+  Water: { bn: "জল", hi: "जल" },
+};
+
+function localizePlanet(name: string | undefined, lang: string): string {
+  if (!name) return "";
+  if (lang !== "bn" && lang !== "hi") return name;
+  return PLANET_LOCAL_MAP[name]?.[lang] ?? name;
+}
+
+function localizeElement(el: string | undefined, lang: string): string {
+  if (!el) return "";
+  if (lang !== "bn" && lang !== "hi") return el;
+  return ELEMENT_LOCAL_MAP[el]?.[lang] ?? el;
+}
+
+function localizeChogStatus(status: string | undefined, lang: string): string {
+  if (!status) return "";
+  if (lang === "bn") {
+    return status === "auspicious" ? "শুভ" : status === "inauspicious" ? "সতর্কতা" : "সাধারণ";
+  }
+  if (lang === "hi") {
+    return status === "auspicious" ? "शुभ" : status === "inauspicious" ? "सावधानी" : "सामान्य";
+  }
+  return status;
+}
+
+function localizeSeverity(sev: string | undefined, lang: string): string {
+  if (!sev) return "";
+  if (lang === "bn") {
+    return sev === "high" ? "উচ্চ সতর্কতা" : sev === "medium" ? "মাঝারি সতর্কতা" : "মৃদু প্রভাব";
+  }
+  if (lang === "hi") {
+    return sev === "high" ? "उच्च सावधानी" : sev === "medium" ? "मध्यम सावधानी" : "सामान्य प्रभाव";
+  }
+  return `${sev} severity`;
+}
+
 // 12 Zodiac signs metadata (with modern illustrated colorful icons)
 const ZODIAC_LIST = [
   { id: "aries", index: 0, en: "Aries", bn: "মেষ", hi: "मेष", sa: "Mesha", symbol: "♈", element: "Fire", ruler: "Mars", icon: "/images/zodiac/medallions/aries.png" },
@@ -495,6 +548,12 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
       bnnTriggersTitle: "ভৃগু নন্দী নাড়ী (BNN) দৈনিক সংকেত",
       natalChartTag: "আপনার জন্মকুণ্ডলীর প্রকৃত হিসাব",
       genderLabel: "লিঙ্গ (BNN ফলাদেশ)",
+      harmonySuffix: "সুরসংগতি",
+      matchSuffix: "মিল",
+      engineLabel: "ইঞ্জিন",
+      ayanamshaLabel: "অয়নাংশ",
+      precisionLabel: "নির্ভুলতা",
+      observerFallback: "কলকাতা (IST)",
     },
     hi: {
       title: "दैनिक राशिफल",
@@ -627,6 +686,12 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
       bnnTriggersTitle: "भृगु नंदी नाड़ी (BNN) दैनिक संकेत",
       natalChartTag: "आपकी जन्म कुंडली पर आधारित",
       genderLabel: "लिंग (BNN फल)",
+      harmonySuffix: "सामंजस्य",
+      matchSuffix: "मिलान",
+      engineLabel: "इंजन",
+      ayanamshaLabel: "अयनांश",
+      precisionLabel: "सटीकता",
+      observerFallback: "कोलकाता (IST)",
     },
     en: {
       title: "Daily Horoscope",
@@ -759,6 +824,12 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
       bnnTriggersTitle: "Bhrigu Nandi Nadi (BNN) Daily Triggers",
       natalChartTag: "Computed from Your Natal Chart",
       genderLabel: "Gender (for BNN Transit)",
+      harmonySuffix: "Harmony",
+      matchSuffix: "Match",
+      engineLabel: "Engine",
+      ayanamshaLabel: "Ayanamsha",
+      precisionLabel: "Precision",
+      observerFallback: "Kolkata, IST",
     },
   }[language];
 
@@ -1088,7 +1159,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     <option value="">-- {t.selectNakshatra} --</option>
                     {NAKSHATRA_OPTIONS.map((n) => (
                       <option key={n.index} value={n.index}>
-                        #{n.index + 1} {language === "bn" ? n.bn : language === "hi" ? n.hi : n.en} ({n.en} • {n.lord})
+                        {n.index + 1} {language === "bn" ? n.bn : language === "hi" ? n.hi : n.en} ({localizePlanet(n.lord, language)})
                       </option>
                     ))}
                   </select>
@@ -1137,7 +1208,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <option value="">-- {t.selectLagna} --</option>
                       {ZODIAC_LIST.map((z) => (
                         <option key={z.index} value={z.index}>
-                          {z.symbol} {language === "bn" ? z.bn : language === "hi" ? z.hi : z.en} ({z.sa} • {z.ruler})
+                          {z.symbol} {language === "bn" ? z.bn : language === "hi" ? z.hi : z.en} ({z.sa} • {localizePlanet(z.ruler, language)})
                         </option>
                       ))}
                     </select>
@@ -1206,7 +1277,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       </span>
                     </div>
                     <p className="text-xs text-[#594c65] mt-0.5">
-                      {t.lord}: <strong className="text-[#5c5156]">{horoscopeData.personalized_profile.birth_nakshatra_lord}</strong> • {t.deity}: <strong className="text-[#5c5156]">{horoscopeData.personalized_profile.birth_nakshatra_deity}</strong> • {t.tree}: <strong className="text-[#5c5156]">{horoscopeData.personalized_profile.sacred_tree}</strong>
+                      {t.lord}: <strong className="text-[#5c5156]">{localizePlanet(horoscopeData.personalized_profile.birth_nakshatra_lord, language)}</strong> • {t.deity}: <strong className="text-[#5c5156]">{horoscopeData.personalized_profile.birth_nakshatra_deity}</strong> • {t.tree}: <strong className="text-[#5c5156]">{horoscopeData.personalized_profile.sacred_tree}</strong>
                     </p>
                   </div>
                 </div>
@@ -1314,7 +1385,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       {t.panchangTitle} • {horoscopeData.date} ({horoscopeData.day_of_week})
                     </h2>
                     <p className="text-xs text-[#8a7f83] flex flex-wrap items-center gap-x-2">
-                      <span>{t.rulingLord}: <span className="font-semibold text-[#5c5156]">{horoscopeData.vara_lord}</span></span>
+                      <span>{t.rulingLord}: <span className="font-semibold text-[#5c5156]">{localizePlanet(horoscopeData.vara_lord, language)}</span></span>
                       <span>•</span>
                       <span>
                         {t.moonPosition}: <span className="font-semibold text-[#b06d4e]">{horoscopeData.moon_sign} ({horoscopeData.moon_degree})</span>
@@ -1327,7 +1398,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         className="inline-flex items-center gap-1 font-semibold text-[#b06d4e] hover:underline"
                       >
                         <MapPin className="size-3" />
-                        {observerPlace?.displayName?.split(",")[0] || "Kolkata, IST"}
+                        {observerPlace?.displayName?.split(",")[0] || t.observerFallback}
                       </button>
                     </p>
                   </div>
@@ -1433,7 +1504,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.2 rounded-full ${
                           horoscopeData.panchang.panchak.severity === "high" ? "bg-rose-200 text-rose-900" : "bg-amber-200 text-amber-900"
                         }`}>
-                          {horoscopeData.panchang.panchak.severity} severity
+                          {localizeSeverity(horoscopeData.panchang.panchak.severity, language)}
                         </span>
                       </div>
                       <p className="mt-1 leading-relaxed">
@@ -1678,7 +1749,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                             chog.status
                           )}`}
                         >
-                          {chog.status}
+                          {localizeChogStatus(chog.status, language)}
                         </span>
                       </div>
 
@@ -1686,7 +1757,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         <span>
                           {language === "bn" ? chog.name_bn : language === "hi" ? chog.name_hi || chog.name : chog.name}
                         </span>
-                        <span className="text-[11px] font-normal text-[#8a7f83]">{chog.ruler_planet}</span>
+                        <span className="text-[11px] font-normal text-[#8a7f83]">{localizePlanet(chog.ruler_planet, language)}</span>
                       </div>
 
                       <p className="text-[11px] leading-relaxed text-[#5c5156] mt-1">
@@ -1744,7 +1815,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       {language === "bn" ? bio.status_bn : language === "hi" ? bio.status_hi || bio.status : bio.status}
                     </span>
                     <span className="text-[9px] text-[#8a7f83] block">
-                      {bio.dominant_graha}
+                      {localizePlanet(bio.dominant_graha, language)}
                     </span>
                   </div>
                 ))}
@@ -1797,7 +1868,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         <h3 className="text-base font-bold leading-tight text-[#1d1a1c] group-hover:text-[#b06d4e] transition-colors">
                           {name}
                         </h3>
-                        <p className="text-xs text-[#8a7f83]">{sign.sa} • {sign.ruler}</p>
+                        <p className="text-xs text-[#8a7f83]">{sign.sa} • {localizePlanet(sign.ruler, language)}</p>
                       </div>
                       {typeof score === "number" && (
                         <span
@@ -1944,7 +2015,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       </div>
 
                       <p className="mt-1 text-xs sm:text-sm text-[#736780]">
-                        <strong>{activeSignData.transit_house_name}</strong> • {t.rulingLord}: <strong className="text-[#5c5156]">{currentMeta.ruler}</strong> • {t.element}: <strong className="text-[#5c5156]">{currentMeta.element}</strong>
+                        <strong>{activeSignData.transit_house_name}</strong> • {t.rulingLord}: <strong className="text-[#5c5156]">{localizePlanet(currentMeta.ruler, language)}</strong> • {t.element}: <strong className="text-[#5c5156]">{localizeElement(currentMeta.element, language)}</strong>
                       </p>
 
                       {/* Saturn Sade Sati & Jupiter Status Badges */}
@@ -2058,7 +2129,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <h3 className="font-cinzel text-base font-bold text-[#5c5156]">{t.dualTransitTitle}</h3>
                     </div>
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                      {horoscopeData.dual_transit.dual_harmony_score}% Harmony
+                      {horoscopeData.dual_transit.dual_harmony_score}% {t.harmonySuffix}
                     </span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -2120,7 +2191,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <h3 className="font-cinzel text-base font-bold text-[#5c5156]">{t.numerologySynergyTitle}</h3>
                     </div>
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
-                      {horoscopeData.numerology_synergy.synergy_score_pct}% Match
+                      {horoscopeData.numerology_synergy.synergy_score_pct}% {t.matchSuffix}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mb-3">
@@ -2134,7 +2205,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     </div>
                     <div className="rounded-xl bg-[#fff] border border-[#f0dfd2] p-2.5 text-center">
                       <span className="text-[#8a7f83] block">{t.ruler}</span>
-                      <strong className="text-sm text-[#5c5156]">{horoscopeData.numerology_synergy.ruling_planet}</strong>
+                      <strong className="text-sm text-[#5c5156]">{localizePlanet(horoscopeData.numerology_synergy.ruling_planet, language)}</strong>
                     </div>
                     <div className="rounded-xl bg-[#fff] border border-[#f0dfd2] p-2.5 text-center">
                       <span className="text-[#8a7f83] block">{t.dayHarmony}</span>
@@ -2192,10 +2263,10 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     <div className="rounded-xl bg-[#fff8f3] border border-[#edd7c4] p-3 text-center">
                       <span className="text-[#8a7f83] block">{t.kpSubLord}</span>
                       <strong className="text-sm text-[#5c5156] block mt-1">
-                        {activeSignData.nakshatra_pada_shift?.kp_sub_lord || "Active"}
+                        {localizePlanet(activeSignData.nakshatra_pada_shift?.kp_sub_lord, language) || "—"}
                       </strong>
                       <span className="text-[10px] text-[#8a7f83] block">
-                        {t.lord}: {activeSignData.nakshatra_pada_shift?.nakshatra_lord || "Active"}
+                        {t.lord}: {localizePlanet(activeSignData.nakshatra_pada_shift?.nakshatra_lord, language) || "—"}
                       </span>
                     </div>
                   </div>
@@ -2252,7 +2323,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                               : language === "hi"
                               ? d.yoga_name_hi || d.yoga_name
                               : d.yoga_name}{" "}
-                            ({d.aspecting_planet})
+                            ({localizePlanet(d.aspecting_planet, language)})
                           </span>
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                             d.is_positive ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
@@ -2568,11 +2639,11 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                 </p>
                 {horoscopeData?.calculation_meta && (
                   <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#9b8d9f]">
-                    <span>Engine: {horoscopeData.calculation_meta.engine}</span>
+                    <span>{t.engineLabel}: {horoscopeData.calculation_meta.engine}</span>
                     <span>•</span>
-                    <span>Ayanamsha: {horoscopeData.calculation_meta.ayanamsha}</span>
+                    <span>{t.ayanamshaLabel}: {horoscopeData.calculation_meta.ayanamsha}</span>
                     <span>•</span>
-                    <span>Precision: {horoscopeData.calculation_meta.precision}</span>
+                    <span>{t.precisionLabel}: {horoscopeData.calculation_meta.precision}</span>
                   </div>
                 )}
               </div>
