@@ -156,9 +156,10 @@ export default function KPCalculatorPage() {
   }, []);
   const [showAdvance, setShowAdvance] = React.useState(false);
 
-  // KP Horary Mode (1 to 249) + Optional Query Timezone
+  // KP Horary Mode (1 to 249) + Interactive Question Topic + Optional Query Timezone
   const [isHoraryMode, setIsHoraryMode] = React.useState(false);
   const [horaryNumber, setHoraryNumber] = React.useState("1");
+  const [focusedTopic, setFocusedTopic] = React.useState("");
   const [queryTimezone, setQueryTimezone] = React.useState("");
 
   // Loading & Result
@@ -829,21 +830,60 @@ export default function KPCalculatorPage() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
+              <div className="flex flex-wrap items-center gap-2 shrink-0 self-end sm:self-center">
                 {isHoraryMode && (
-                  <div className="flex items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-amber-300 shadow-2xs">
-                    <label className="text-xs font-bold text-amber-900 whitespace-nowrap">
-                      {ui.horaryNumberLabel}:
-                    </label>
-                    <input
-                      type="number"
-                      min={1}
-                      max={249}
-                      value={horaryNumber}
-                      onChange={(e) => setHoraryNumber(e.target.value)}
-                      className="w-16 py-1 px-1 bg-amber-50 border border-amber-200 rounded-lg text-sm font-black text-amber-900 text-center focus:ring-2 focus:ring-amber-500 outline-none"
-                    />
-                  </div>
+                  <>
+                    <select
+                      aria-label="Horary Question Topic"
+                      value={focusedTopic}
+                      onChange={(e) => setFocusedTopic(e.target.value)}
+                      className="py-1.5 px-2.5 bg-white border border-amber-300 rounded-xl text-xs font-bold text-amber-950 focus:ring-2 focus:ring-amber-500 outline-none"
+                    >
+                      <option value="">
+                        {language === "bn" ? "সকল প্রশ্ন / সাধারণ" : language === "hi" ? "सभी प्रश्न / सामान्य" : "All Topics / General"}
+                      </option>
+                      {[
+                        ["marriage", "Marriage & Partner", "বিবাহ ও জীবনসঙ্গী", "विवाह एवं जीवनसाथी"],
+                        ["love_marriage", "Love Marriage", "প্রেম বিবাহ", "प्रेम विवाह"],
+                        ["job_steady", "Salaried Job", "স্থায়ী চাকরি", "स्थायी नौकरी"],
+                        ["job_promotion", "Job Promotion", "চাকরিতে পদোন্নতি", "पदोन्नति"],
+                        ["job_transfer", "Transfer / Change", "বদলি / পরিবর্তন", "तबादला"],
+                        ["biz_main", "Business & Profit", "ব্যবসা ও লাভ", "व्यापार लाभ"],
+                        ["bank_loan", "Bank Loan Approval", "ব্যাংক লোন", "बैंक ऋण"],
+                        ["litigation", "Court Case / Litigation", "মামলা জয়", "मुकदमा विजय"],
+                        ["childbirth", "Childbirth / Progeny", "সন্তান যোগ", "संतान योग"],
+                        ["property_buy", "Buy Home / Land", "বাড়ি/জমি ক্রয়", "संपत्ति क्रय"],
+                        ["property_sell", "Sell Property", "সম্পত্তি বিক্রি", "संपत्ति बिक्री"],
+                        ["foreign_pr", "Foreign Visa / PR", "বিদেশ / ভিসা / PR", "विदेश / वीजा"],
+                        ["health_cure", "Health & Recovery", "স্বাস্থ্য ও রোগমুক্তি", "स्वास्थ्य लाभ"],
+                        ["lost_recovery", "Recover Lost Money/Item", "হারানো অর্থ/জিনিস ফেরা", "खोया धन वापसी"],
+                      ].map(([k, en, bn, hi]) => (
+                        <option key={k} value={k}>
+                          {language === "bn" ? bn : language === "hi" ? hi : en}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-xl border border-amber-300 shadow-2xs">
+                      <label className="text-xs font-bold text-amber-900 whitespace-nowrap">
+                        {ui.horaryNumberLabel}:
+                      </label>
+                      <input
+                        type="number"
+                        min={1}
+                        max={249}
+                        value={horaryNumber}
+                        onChange={(e) => setHoraryNumber(e.target.value)}
+                        className="w-14 py-0.5 px-1 bg-amber-50 border border-amber-200 rounded-lg text-sm font-black text-amber-900 text-center focus:ring-2 focus:ring-amber-500 outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setHoraryNumber(String(Math.floor(Math.random() * 249) + 1))}
+                        className="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-[10px] font-extrabold text-amber-900 cursor-pointer"
+                      >
+                        🎲
+                      </button>
+                    </div>
+                  </>
                 )}
                 <button
                   type="button"
@@ -1037,6 +1077,42 @@ export default function KPCalculatorPage() {
                 </div>
               )}
             </div>
+
+            {/* Interactive Focused Question Instant Verdict Banner */}
+            {focusedTopic && result.kp_extensions?.comprehensive_queries && (() => {
+              const fq = result.kp_extensions.comprehensive_queries!.find((q) => q.key === focusedTopic);
+              if (!fq) return null;
+              return (
+                <div className="bg-gradient-to-r from-amber-50 via-white to-indigo-50/40 rounded-2xl border-2 border-amber-400 p-4 sm:p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-black uppercase tracking-wider text-amber-800">
+                        {language === "bn" ? "নির্বাচিত প্রশ্নের উত্তর" : language === "hi" ? "चयनित प्रश्न निर्णय" : "Focused Question Verdict"}
+                      </span>
+                      <span className={`px-2.5 py-0.5 rounded-full text-xs font-black border ${
+                        fq.tone === "positive" ? "bg-emerald-100 text-emerald-900 border-emerald-300" :
+                        fq.tone === "caution" ? "bg-rose-100 text-rose-900 border-rose-300" :
+                        "bg-amber-100 text-amber-900 border-amber-300"
+                      }`}>
+                        {fq.status}
+                      </span>
+                    </div>
+                    <h3 className="text-base font-extrabold text-slate-900">{fq.title}</h3>
+                    <p className="text-xs text-slate-700">
+                      {language === "bn" ? "কাস্প" : language === "hi" ? "कस्प" : "Cusp"} {toLocalizedDigits(fq.primary_cusp, language)}: <strong>{fq.csl}</strong> → {fq.csl_star} → {fq.csl_sub}
+                      {fq.book_note ? ` · ${fq.book_note}` : ""}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab("canon_tools")}
+                    className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shrink-0 cursor-pointer"
+                  >
+                    {language === "bn" ? "সম্পূর্ণ ৫০ প্রশ্ন ও গোচর দেখুন →" : language === "hi" ? "सभी 50 प्रश्न व गोचर देखें →" : "Open 50 Queries & RP Timing →"}
+                  </button>
+                </div>
+              );
+            })()}
 
             {/* 7 Modern Tabs Navigation Bar */}
             <div className="flex items-center gap-1.5 p-1.5 bg-slate-100 rounded-2xl overflow-x-auto no-scrollbar border border-slate-200">
@@ -2143,12 +2219,13 @@ export default function KPCalculatorPage() {
               </div>
             )}
 
-            {/* TAB 8: KP CANON SCRIPTS, 24 QUERIES, RP PINPOINT, PRAVESH & ROTATION */}
+            {/* TAB 8: KP CANON SCRIPTS, 50 QUERIES, RP PINPOINT, PRAVESH & ROTATION */}
             {activeTab === "canon_tools" && result.kp_extensions && (
               <div className="fade-in">
                 <KpCanonExtensionsPanel
                   extensions={result.kp_extensions}
                   language={language === "bn" || language === "hi" ? language : "en"}
+                  focusedQueryKey={focusedTopic || undefined}
                 />
               </div>
             )}

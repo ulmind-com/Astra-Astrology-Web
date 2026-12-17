@@ -9,6 +9,7 @@ import {
   Flame,
   HeartHandshake,
   Layers,
+  Search,
   ShieldCheck,
   Sparkles,
   Stethoscope,
@@ -20,6 +21,7 @@ import { toLocalizedDigits } from "@/lib/kundli-translations";
 interface Props {
   extensions: KPExtensionsData;
   language: AstrologyLanguage;
+  focusedQueryKey?: string;
 }
 
 const LABELS = {
@@ -31,11 +33,16 @@ const LABELS = {
     colStar: "Results (Star Lord)",
     colSub: "Decision (Sub Lord)",
     colAll: "All Houses",
+    housePrefix: "H",
+    cuspLabel: "Cusp",
+    agentsLabel: "Agents",
     untenanted: "Untenanted ★",
     retro: "Retro",
     queriesTitle: "50 Classical KP Book House-Grouping Evaluators",
     queriesSub: "Covers Job, Loan, Marriage, Love, Property Sale/Rent, Study Streams, Legal & Health with Untenanted CSL (P55) & Horary Retrograde Rules.",
+    searchPlaceholder: "Search 50 KP questions (loan, court, visa, job...)",
     allCategories: "All 50",
+    focusedTag: "Focused Question",
     rpPinTitle: "Ruling Planets Hierarchy & 4-Scale Transit Pinpointer (Year / Month / Day / Hour)",
     jupWin: "Jupiter Year Windows (Next 5 Years)",
     sunWin: "Sun Month Windows (Within 1 Year)",
@@ -51,6 +58,24 @@ const LABELS = {
     book43Title: "9 Planetary Disease Profiles & 43-Day Remedies (Book P66–69)",
     karakaOk: "Karaka Linked",
     untenCsl: "Untenanted CSL",
+    goldenRule: "Golden Rule 1",
+    fourthCsl: "4th CSL",
+    sixthCsl: "6th CSL",
+    seventhCsl: "7th CSL",
+    firstCsl: "1st CSL",
+    fifthPathy: "5th CSL Pathy",
+    sixthOrgans: "6th CSL",
+    workingPartner: "✓ Working Partner Yoga Active (4th CSL 4/8/12)",
+    homePartner: "Homemaker / Balanced Domestic Partner",
+    pillAll: "All KP Canon",
+    pillScripts: "Planet Scripts",
+    pillQueries: "50 Book Queries",
+    pillInsights: "Career & Partner",
+    pillClinical: "Clinical & Karma",
+    pillRp: "RP Pinpointer",
+    pillPravesh: "Dasha Pravesh",
+    pillRot: "12 Rotations",
+    pillRem: "43-Day & Gayatri",
   },
   bn: {
     scriptsTitle: "কেপি ৩-স্তর গ্রহ স্ক্রিপ্ট (গ্রহ → নক্ষত্র পতি → সাব লর্ড)",
@@ -60,11 +85,16 @@ const LABELS = {
     colStar: "ফল (নক্ষত্র পতি)",
     colSub: "সিদ্ধান্ত (সাব লর্ড)",
     colAll: "সক্রিয় ভাব",
+    housePrefix: "ভাব ",
+    cuspLabel: "কাস্প",
+    agentsLabel: "প্রতিনিধি গ্রহ",
     untenanted: "আনটেন্যান্টেড ★",
     retro: "বক্রী",
     queriesTitle: "৫০টি শাস্ত্রীয় কেপি হাউস-গ্রুপিং প্রশ্ন বিশ্লেষণ",
     queriesSub: "চাকরি/পদোন্নতি, লোন, বিয়ে/প্রেম, সম্পত্তি কেনাবেচা/ভাড়া, শিক্ষা, মামলা ও স্বাস্থ্য — Untenanted CSL ও হোরারি বক্রী বিধি সহ।",
+    searchPlaceholder: "৫০টি প্রশ্ন খুঁজুন (লোন, মামলা, ভিসা, চাকরি, বিয়ে...)",
     allCategories: "সব ৫০টি",
+    focusedTag: "নির্বাচিত প্রশ্ন",
     rpPinTitle: "রুলিং প্ল্যানেটস হায়ারার্কি ও ৪-স্তরের ট্রানজিট সময়-নির্ণায়ক (বছর/মাস/দিন/ঘণ্টা)",
     jupWin: "বৃহস্পতি গোচর বছর উইন্ডো (আগামী ৫ বছর)",
     sunWin: "সূর্য গোচর মাস উইন্ডো (আগামী ১ বছর)",
@@ -79,7 +109,25 @@ const LABELS = {
     gayatriTitle: "৯ গ্রহের নিজস্ব গায়ত্রী মন্ত্র (পৃষ্ঠা ৭০–৭১)",
     book43Title: "৯ গ্রহের রোগ-লক্ষণ ও ৪৩ দিনের প্রতিকার (পৃষ্ঠা ৬৬–৬৯)",
     karakaOk: "কারক যুক্ত",
-    untenCsl: "Untenanted CSL",
+    untenCsl: "আনটেন্যান্টেড CSL",
+    goldenRule: "গোল্ডেন রুল ১",
+    fourthCsl: "৪র্থ CSL",
+    sixthCsl: "৬ষ্ঠ CSL",
+    seventhCsl: "৭ম CSL",
+    firstCsl: "১ম CSL",
+    fifthPathy: "৫ম CSL চিকিৎসা",
+    sixthOrgans: "৬ষ্ঠ CSL",
+    workingPartner: "✓ কর্মজীবী জীবনসঙ্গী যোগ (৪র্থ CSL ৪/৮/১২)",
+    homePartner: "গৃহ/পারিবারিক-কেন্দ্রিক জীবনসঙ্গী",
+    pillAll: "সবগুলো",
+    pillScripts: "গ্রহ স্ক্রিপ্ট",
+    pillQueries: "৫০ প্রশ্ন-উত্তর",
+    pillInsights: "ক্যারিয়ার/গৃহ/সঙ্গী",
+    pillClinical: "স্বাস্থ্য ও কর্ম",
+    pillRp: "RP সময়-নির্ণয়",
+    pillPravesh: "দশা প্রবেশ",
+    pillRot: "১২ ভাব রোটেশন",
+    pillRem: "৪৩-দিন ও গায়ত্রী",
   },
   hi: {
     scriptsTitle: "केपी 3-स्तरीय ग्रह स्क्रिप्ट (ग्रह → नक्षत्र स्वामी → सब लार्ड)",
@@ -89,11 +137,16 @@ const LABELS = {
     colStar: "फल (नक्षत्र स्वामी)",
     colSub: "निर्णय (सब लार्ड)",
     colAll: "सक्रिय भाव",
+    housePrefix: "भाव ",
+    cuspLabel: "कस्प",
+    agentsLabel: "प्रतिनिधि ग्रह",
     untenanted: "अनटेनेंटेड ★",
     retro: "वक्री",
     queriesTitle: "50 शास्त्रीय केपी हाउस-ग्रुपिंग प्रश्न विश्लेषण",
     queriesSub: "नौकरी/पदोन्नति, ऋण, विवाह/प्रेम, संपत्ति खरीद-बिक्री/किराया, शिक्षा, मुकदमा व स्वास्थ्य — होरारी वक्री नियमों सहित।",
+    searchPlaceholder: "50 प्रश्न खोजें (ऋण, मुकदमा, वीजा, नौकरी, विवाह...)",
     allCategories: "सभी 50",
+    focusedTag: "चयनित प्रश्न",
     rpPinTitle: "रूलिंग प्लैनेट्स व 4-स्तरीय गोचर समय निर्धारण (वर्ष / मास / दिन / घंटा)",
     jupWin: "गुरु गोचर वर्ष अवधि (आगामी 5 वर्ष)",
     sunWin: "सूर्य गोचर मास अवधि (आगामी 1 वर्ष)",
@@ -108,29 +161,48 @@ const LABELS = {
     gayatriTitle: "नवग्रह गायत्री मंत्र (पृष्ठ 70–71)",
     book43Title: "नवग्रह रोग व 43-दिवसीय उपाय (पृष्ठ 66–69)",
     karakaOk: "कारक युक्त",
-    untenCsl: "Untenanted CSL",
+    untenCsl: "अनटेनेंटेड CSL",
+    goldenRule: "गोल्डन रूल 1",
+    fourthCsl: "4था CSL",
+    sixthCsl: "6ठा CSL",
+    seventhCsl: "7वां CSL",
+    firstCsl: "1ला CSL",
+    fifthPathy: "5वां CSL चिकित्सा",
+    sixthOrgans: "6ठा CSL",
+    workingPartner: "✓ कार्यरत जीवनसाथी योग (4था CSL)",
+    homePartner: "पारिवारिक जीवनसाथी योग",
+    pillAll: "सभी",
+    pillScripts: "ग्रह स्क्रिप्ट",
+    pillQueries: "50 प्रश्न",
+    pillInsights: "करियर/संपत्ति/साथी",
+    pillClinical: "स्वास्थ्य व कर्म",
+    pillRp: "RP समय निर्धारण",
+    pillPravesh: "दशा प्रवेश",
+    pillRot: "12 भाव रोटेशन",
+    pillRem: "43-दिन व गायत्री",
   },
 } as const;
 
-export function KpCanonExtensionsPanel({ extensions, language }: Props) {
+export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }: Props) {
   const L = LABELS[language] || LABELS.en;
   const [section, setSection] = React.useState<
     "all" | "scripts" | "queries" | "insights" | "clinical" | "rp" | "pravesh" | "rotations" | "remedies"
   >("all");
   const [queryCat, setQueryCat] = React.useState<string>("all");
+  const [searchTerm, setSearchTerm] = React.useState<string>("");
   const [pivotHouse, setPivotHouse] = React.useState<number>(7);
   const show = (k: typeof section) => section === "all" || section === k;
 
   const pills: Array<{ id: typeof section; label: string }> = [
-    { id: "all", label: language === "bn" ? "সবগুলো" : language === "hi" ? "सभी" : "All KP Canon" },
-    { id: "scripts", label: language === "bn" ? "গ্রহ স্ক্রিপ্ট" : language === "hi" ? "ग्रह स्क्रिप्ट" : "Planet Scripts" },
-    { id: "queries", label: language === "bn" ? "৫০ প্রশ্ন-উত্তর" : language === "hi" ? "50 प्रश्न" : "50 Book Queries" },
-    { id: "insights", label: language === "bn" ? "ক্যারিয়ার/গৃহ/সঙ্গী" : language === "hi" ? "करियर/संपत्ति" : "Career & Partner" },
-    { id: "clinical", label: language === "bn" ? "স্বাস্থ্য ও কর্ম" : language === "hi" ? "स्वास्थ्य व कर्म" : "Clinical & Karma" },
-    { id: "rp", label: "RP Pinpointer" },
-    { id: "pravesh", label: "Dasha Pravesh" },
-    { id: "rotations", label: language === "bn" ? "১২ ভাব রোটেশন" : language === "hi" ? "12 भाव रोटेशन" : "12 Rotations" },
-    { id: "remedies", label: language === "bn" ? "৪৩-দিন ও গায়ত্রী" : language === "hi" ? "43-दिन व गायत्री" : "43-Day & Gayatri" },
+    { id: "all", label: L.pillAll },
+    { id: "scripts", label: L.pillScripts },
+    { id: "queries", label: L.pillQueries },
+    { id: "insights", label: L.pillInsights },
+    { id: "clinical", label: L.pillClinical },
+    { id: "rp", label: L.pillRp },
+    { id: "pravesh", label: L.pillPravesh },
+    { id: "rotations", label: L.pillRot },
+    { id: "remedies", label: L.pillRem },
   ];
 
   const categories = React.useMemo(() => {
@@ -145,8 +217,20 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
 
   const filteredQueries = React.useMemo(() => {
     const all = extensions.comprehensive_queries || [];
-    return queryCat === "all" ? all : all.filter((q) => q.category === queryCat);
-  }, [extensions.comprehensive_queries, queryCat]);
+    const term = searchTerm.trim().toLowerCase();
+    const list = all.filter((q) => {
+      if (queryCat !== "all" && q.category !== queryCat) return false;
+      if (!term) return true;
+      return (
+        q.title.toLowerCase().includes(term) ||
+        q.key.toLowerCase().includes(term) ||
+        q.status.toLowerCase().includes(term) ||
+        q.csl.toLowerCase().includes(term)
+      );
+    });
+    if (!focusedQueryKey) return list;
+    return [...list].sort((a, b) => (a.key === focusedQueryKey ? -1 : b.key === focusedQueryKey ? 1 : 0));
+  }, [extensions.comprehensive_queries, queryCat, searchTerm, focusedQueryKey]);
 
   const selectedRotation = React.useMemo(() => {
     const all = extensions.house_rotations || [];
@@ -198,7 +282,7 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
                   <tr key={idx} className={ps.is_untenanted ? "bg-amber-50/40" : "hover:bg-slate-50"}>
                     <td className="py-2.5 px-3 font-bold text-slate-900">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span>{ps.planet} (H{toLocalizedDigits(ps.bhav_house, language)})</span>
+                        <span>{ps.planet} ({L.housePrefix}{toLocalizedDigits(ps.bhav_house, language)})</span>
                         {ps.is_untenanted && (
                           <span className="rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-[10px] font-extrabold">
                             {L.untenanted}
@@ -212,7 +296,7 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
                       </div>
                       {ps.node_agents.length > 0 && (
                         <div className="text-[10px] text-indigo-700 font-medium mt-0.5">
-                          Agents: {ps.node_agents.join(", ")}
+                          {L.agentsLabel}: {ps.node_agents.join(", ")}
                         </div>
                       )}
                     </td>
@@ -247,15 +331,27 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
         </div>
       )}
 
-      {/* 2. 50 Categorized Classical KP Book Queries */}
+      {/* 2. 50 Categorized Classical KP Book Queries with Live Search */}
       {show("queries") && (extensions.comprehensive_queries?.length ?? 0) > 0 && (
         <div className="bg-white rounded-2xl border border-amber-200 p-5 sm:p-6 shadow-xs space-y-4">
-          <div>
-            <h3 className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-amber-600" />
-              <span>{L.queriesTitle}</span>
-            </h3>
-            <p className="text-xs text-slate-600 mt-0.5">{L.queriesSub}</p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-amber-600" />
+                <span>{L.queriesTitle}</span>
+              </h3>
+              <p className="text-xs text-slate-600 mt-0.5">{L.queriesSub}</p>
+            </div>
+            <div className="relative w-full sm:w-72">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder={L.searchPlaceholder}
+                className="w-full pl-8 pr-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400"
+              />
+            </div>
           </div>
           {categories.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
@@ -283,50 +379,65 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
             </div>
           )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-            {filteredQueries.map((q) => (
-              <div key={q.key} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2">
-                <div className="flex items-start justify-between gap-2">
-                  <span className="font-bold text-slate-900">{q.title}</span>
-                  <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold border shrink-0 ${
-                      q.tone === "positive"
-                        ? "bg-emerald-100 text-emerald-800 border-emerald-300"
-                        : q.tone === "caution"
-                        ? "bg-rose-100 text-rose-800 border-rose-300"
-                        : "bg-amber-100 text-amber-900 border-amber-300"
-                    }`}
-                  >
-                    {q.status}
-                  </span>
-                </div>
-                <div className="text-[11px] text-slate-600">
-                  Cusp {toLocalizedDigits(q.primary_cusp, language)}: <strong>{q.csl}</strong> → {q.csl_star} → {q.csl_sub}
-                </div>
-                <div className="text-[11px] text-slate-700 flex flex-wrap gap-2">
-                  <span>+{q.fav_hits.map((h) => toLocalizedDigits(h, language)).join(",") || "—"}</span>
-                  {q.neg_hits.length > 0 && (
-                    <span className="text-rose-700">
-                      -{q.neg_hits.map((h) => toLocalizedDigits(h, language)).join(",")}
+            {filteredQueries.map((q) => {
+              const isFocused = Boolean(focusedQueryKey && q.key === focusedQueryKey);
+              return (
+                <div
+                  key={q.key}
+                  className={`p-3.5 rounded-xl border space-y-2 ${
+                    isFocused ? "border-amber-500 bg-amber-50/70 ring-1 ring-amber-400" : "border-slate-200 bg-slate-50/40"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <span className="font-bold text-slate-900">{q.title}</span>
+                      {isFocused && (
+                        <span className="ml-1.5 rounded bg-amber-500 text-white px-1.5 py-0.5 text-[9px] font-black">
+                          {L.focusedTag}
+                        </span>
+                      )}
+                    </div>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold border shrink-0 ${
+                        q.tone === "positive"
+                          ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                          : q.tone === "caution"
+                          ? "bg-rose-100 text-rose-800 border-rose-300"
+                          : "bg-amber-100 text-amber-900 border-amber-300"
+                      }`}
+                    >
+                      {q.status}
                     </span>
-                  )}
-                  {q.karaka_linked && (
-                    <span className="rounded bg-emerald-100 text-emerald-800 px-1.5 py-0.5 text-[10px] font-bold">
-                      {L.karakaOk} ({q.karaka})
-                    </span>
-                  )}
-                  {q.untenanted_csl && (
-                    <span className="rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-[10px] font-bold">
-                      {L.untenCsl}
-                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-600">
+                    {L.cuspLabel} {toLocalizedDigits(q.primary_cusp, language)}: <strong>{q.csl}</strong> → {q.csl_star} → {q.csl_sub}
+                  </div>
+                  <div className="text-[11px] text-slate-700 flex flex-wrap gap-2">
+                    <span>+{q.fav_hits.map((h) => toLocalizedDigits(h, language)).join(",") || "—"}</span>
+                    {q.neg_hits.length > 0 && (
+                      <span className="text-rose-700">
+                        -{q.neg_hits.map((h) => toLocalizedDigits(h, language)).join(",")}
+                      </span>
+                    )}
+                    {q.karaka_linked && (
+                      <span className="rounded bg-emerald-100 text-emerald-800 px-1.5 py-0.5 text-[10px] font-bold">
+                        {L.karakaOk} ({q.karaka})
+                      </span>
+                    )}
+                    {q.untenanted_csl && (
+                      <span className="rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-[10px] font-bold">
+                        {L.untenCsl}
+                      </span>
+                    )}
+                  </div>
+                  {q.book_note && (
+                    <p className="text-[10px] text-indigo-800 bg-indigo-50/60 px-2 py-1 rounded border border-indigo-100">
+                      {q.book_note}
+                    </p>
                   )}
                 </div>
-                {q.book_note && (
-                  <p className="text-[10px] text-indigo-800 bg-indigo-50/60 px-2 py-1 rounded border border-indigo-100">
-                    {q.book_note}
-                  </p>
-                )}
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       )}
@@ -342,9 +453,9 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
             {extensions.deep_life_insights.career_selector && (
               <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/30 space-y-2">
                 <p className="font-bold text-amber-950">
-                  Golden Rule 1: {extensions.deep_life_insights.career_selector.tenth_csl} → {extensions.deep_life_insights.career_selector.star_lord}
+                  {L.goldenRule}: {extensions.deep_life_insights.career_selector.tenth_csl} → {extensions.deep_life_insights.career_selector.star_lord}
                   {extensions.deep_life_insights.career_selector.golden_house
-                    ? ` (H${toLocalizedDigits(extensions.deep_life_insights.career_selector.golden_house, language)})`
+                    ? ` (${L.housePrefix}${toLocalizedDigits(extensions.deep_life_insights.career_selector.golden_house, language)})`
                     : ""}
                 </p>
                 {extensions.deep_life_insights.career_selector.golden_domain && (
@@ -360,7 +471,7 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
             {extensions.deep_life_insights.property_loan && (
               <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 space-y-2">
                 <p className="font-bold text-emerald-950">
-                  4th CSL: {extensions.deep_life_insights.property_loan.fourth_csl} · 6th CSL: {extensions.deep_life_insights.property_loan.sixth_csl}
+                  {L.fourthCsl}: {extensions.deep_life_insights.property_loan.fourth_csl} · {L.sixthCsl}: {extensions.deep_life_insights.property_loan.sixth_csl}
                 </p>
                 <p className="text-slate-700 leading-relaxed">{extensions.deep_life_insights.property_loan.property_profile}</p>
                 <p className="text-[11px] text-slate-600">{extensions.deep_life_insights.property_loan.ambience_note}</p>
@@ -377,13 +488,11 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
               <div className="p-4 rounded-xl border border-indigo-200 bg-indigo-50/30 space-y-2">
                 <p className="font-bold text-indigo-950 flex items-center gap-1.5">
                   <HeartHandshake className="w-4 h-4 text-indigo-600" />
-                  <span>7th CSL: {extensions.deep_life_insights.relationship_profile.seventh_csl}</span>
+                  <span>{L.seventhCsl}: {extensions.deep_life_insights.relationship_profile.seventh_csl}</span>
                 </p>
                 <p className="text-slate-700 leading-relaxed">{extensions.deep_life_insights.relationship_profile.age_difference_note}</p>
                 <p className="text-[11px] font-semibold text-indigo-900">
-                  {extensions.deep_life_insights.relationship_profile.working_partner
-                    ? language === "bn" ? "✓ কর্মজীবী জীবনসঙ্গী যোগ (৪র্থ CSL ৪/৮/১২)" : language === "hi" ? "✓ कार्यरत जीवनसाथी योग (4था CSL)" : "✓ Working Partner Yoga Active (4th CSL 4/8/12)"
-                    : language === "bn" ? "গৃহ/পারিবারিক-কেন্দ্রিক জীবনসঙ্গী" : language === "hi" ? "पारिवारिक जीवनसाथी योग" : "Homemaker / Balanced Domestic Partner"}
+                  {extensions.deep_life_insights.relationship_profile.working_partner ? L.workingPartner : L.homePartner}
                 </p>
                 <div className="flex flex-wrap gap-1">
                   {extensions.deep_life_insights.relationship_profile.meeting_mediums.map((mm, idx) => (
@@ -408,7 +517,9 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
             {extensions.clinical_profile.longevity && (
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5">
-                <p className="font-bold text-slate-900">1st CSL ({extensions.clinical_profile.longevity.csl} → {extensions.clinical_profile.longevity.star})</p>
+                <p className="font-bold text-slate-900">
+                  {L.firstCsl} ({extensions.clinical_profile.longevity.csl} → {extensions.clinical_profile.longevity.star})
+                </p>
                 <p className="font-extrabold text-amber-900">{extensions.clinical_profile.longevity.label}</p>
                 <p className="text-[11px] text-slate-600">
                   +[{extensions.clinical_profile.longevity.favorable_hits.map((h) => toLocalizedDigits(h, language)).join(",") || "—"}]
@@ -417,13 +528,17 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
             )}
             {extensions.clinical_profile.recommended_pathy && (
               <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-1.5">
-                <p className="font-bold text-emerald-950">5th CSL Pathy ({extensions.clinical_profile.recommended_pathy.guiding_planet})</p>
+                <p className="font-bold text-emerald-950">
+                  {L.fifthPathy} ({extensions.clinical_profile.recommended_pathy.guiding_planet})
+                </p>
                 <p className="font-semibold text-emerald-900">{extensions.clinical_profile.recommended_pathy.pathy}</p>
               </div>
             )}
             {extensions.clinical_profile.disease_profile && (
               <div className="p-4 rounded-xl border border-rose-200 bg-rose-50/30 space-y-1.5">
-                <p className="font-bold text-rose-950">6th CSL ({extensions.clinical_profile.disease_profile.sixth_csl})</p>
+                <p className="font-bold text-rose-950">
+                  {L.sixthOrgans} ({extensions.clinical_profile.disease_profile.sixth_csl})
+                </p>
                 <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-700">
                   {extensions.clinical_profile.disease_profile.vulnerabilities.map((v, i) => (
                     <li key={i}>{v}</li>
@@ -563,7 +678,7 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
                     : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50"
                 }`}
               >
-                H{toLocalizedDigits(rot.pivot_house, language)}
+                {L.housePrefix}{toLocalizedDigits(rot.pivot_house, language)}
               </button>
             ))}
           </div>
@@ -574,7 +689,7 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
                 {selectedRotation.rows.map((r) => (
                   <div key={r.relative_house} className="p-2 rounded bg-white border border-slate-200 text-center">
                     <div className="font-bold text-amber-800">
-                      {toLocalizedDigits(r.relative_house, language)} → H{toLocalizedDigits(r.natal_house, language)}
+                      {toLocalizedDigits(r.relative_house, language)} → {L.housePrefix}{toLocalizedDigits(r.natal_house, language)}
                     </div>
                     <div className="text-slate-800 font-semibold truncate">{r.csl}</div>
                   </div>
