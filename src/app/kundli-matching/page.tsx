@@ -3766,6 +3766,62 @@ export default function KundliMatchingPage() {
                         {result.advanced_synastry.bnn.progeny_summary}
                       </div>
 
+                      {result.advanced_synastry.bnn.relationship_nature_tags &&
+                        result.advanced_synastry.bnn.relationship_nature_tags.length > 0 && (
+                          <div className="flex flex-wrap gap-2">
+                            {result.advanced_synastry.bnn.relationship_nature_tags.map((tg, tidx) => (
+                              <span
+                                key={tidx}
+                                className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 border border-amber-200 text-amber-900"
+                              >
+                                {tg}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                      {((result.advanced_synastry.bnn.joint_timing_windows &&
+                        result.advanced_synastry.bnn.joint_timing_windows.length > 0) ||
+                        result.advanced_synastry.bnn.bnn_jupiter_rounds) && (
+                        <div className="rounded-xl border border-indigo-200 bg-indigo-50/40 p-4 space-y-2.5">
+                          <h4 className="text-xs font-bold text-indigo-950">
+                            {language === "bn"
+                              ? "যৌথ বিবাহ সময়-উইন্ডো (Double-Transit ও বৃহস্পতি চক্র)"
+                              : language === "hi"
+                              ? "संयुक्त विवाह समय-अवधि (Double-Transit व गुरु चक्र)"
+                              : "Joint Marriage Timing Windows (Double-Transit & BNN Jupiter Rounds)"}
+                          </h4>
+                          {result.advanced_synastry.bnn.bnn_jupiter_rounds && (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-indigo-900">
+                              <div className="bg-white/80 rounded-lg border border-indigo-100 p-2">
+                                <strong>{result.groom.name}: </strong>
+                                {result.advanced_synastry.bnn.bnn_jupiter_rounds.groom_round}
+                              </div>
+                              <div className="bg-white/80 rounded-lg border border-indigo-100 p-2">
+                                <strong>{result.bride.name}: </strong>
+                                {result.advanced_synastry.bnn.bnn_jupiter_rounds.bride_round}
+                              </div>
+                            </div>
+                          )}
+                          {result.advanced_synastry.bnn.joint_timing_windows &&
+                            result.advanced_synastry.bnn.joint_timing_windows.length > 0 && (
+                              <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+                                {result.advanced_synastry.bnn.joint_timing_windows.map((w, wIdx) => (
+                                  <div key={wIdx} className="bg-white rounded-lg border border-indigo-100 p-2.5">
+                                    <div className="flex items-center justify-between gap-2 mb-0.5">
+                                      <strong className="text-indigo-950">{w.date_range}</strong>
+                                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">
+                                        {w.strength}
+                                      </span>
+                                    </div>
+                                    <p className="text-[11px] text-slate-600">{w.detail}</p>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                        </div>
+                      )}
+
                       {(result.advanced_synastry.bnn.groom_marriage_insights.length > 0 ||
                         result.advanced_synastry.bnn.bride_marriage_insights.length > 0) && (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
@@ -3893,6 +3949,9 @@ export default function KundliMatchingPage() {
                                   {p.d.partner_profession_note && (
                                     <div className="text-[11px] text-slate-600">• {p.d.partner_profession_note}</div>
                                   )}
+                                  {p.d.reunion_stability_note && (
+                                    <div className="text-[11px] text-emerald-800">• {p.d.reunion_stability_note}</div>
+                                  )}
                                   {p.d.risk_flags && p.d.risk_flags.length > 0 && (
                                     <div className="text-[11px] text-rose-700 font-semibold">
                                       ⚠ {p.d.risk_flags.join(" · ")}
@@ -3977,6 +4036,11 @@ export default function KundliMatchingPage() {
                         <p className="text-xs text-slate-700 leading-relaxed">
                           {result.advanced_synastry.d9_jaimini.lagna_synastry_note}
                         </p>
+                        {result.advanced_synastry.d9_jaimini.dk_partner_sync && (
+                          <p className="text-xs font-medium text-indigo-900 leading-relaxed">
+                            {result.advanced_synastry.d9_jaimini.dk_partner_sync}
+                          </p>
+                        )}
                         <p className="text-xs text-slate-700 leading-relaxed">
                           {result.advanced_synastry.d9_jaimini.d9_note}
                         </p>

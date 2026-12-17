@@ -1912,6 +1912,9 @@ export interface KundliMatchingResult {
     bnn?: {
       synastry_score: number;
       links: { label: string; tone: string; detail: string }[];
+      relationship_nature_tags?: string[];
+      bnn_jupiter_rounds?: { groom_round?: string; bride_round?: string };
+      joint_timing_windows?: { date_range: string; strength: string; detail: string }[];
       groom_marriage_insights: { headline?: string; detail?: string; rule_ref?: string }[];
       bride_marriage_insights: { headline?: string; detail?: string; rule_ref?: string }[];
       groom_love_insights?: { headline?: string; detail?: string; rule_ref?: string }[];
@@ -1937,6 +1940,7 @@ export interface KundliMatchingResult {
         age_difference_note?: string;
         meeting_channel_note?: string;
         partner_profession_note?: string;
+        reunion_stability_note?: string;
         risk_flags?: string[];
         verdict: string;
       };
@@ -1953,6 +1957,7 @@ export interface KundliMatchingResult {
         age_difference_note?: string;
         meeting_channel_note?: string;
         partner_profession_note?: string;
+        reunion_stability_note?: string;
         risk_flags?: string[];
         verdict: string;
       };
@@ -1961,6 +1966,7 @@ export interface KundliMatchingResult {
       score: number;
       d1_lagna_distance: number;
       lagna_synastry_note: string;
+      dk_partner_sync?: string;
       groom_darakaraka: string;
       bride_darakaraka: string;
       groom_upapada: string;
