@@ -50,6 +50,7 @@ import {
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
 import { KPChartViewer } from "@/components/astrology/kp-chart-viewer";
+import { KpCanonExtensionsPanel } from "@/components/astrology/kp-canon-extensions";
 import { UnifiedEventTimingCard } from "@/components/astrology/unified-event-timing-card";
 import {
   KP_UI_TRANSLATIONS,
@@ -98,7 +99,8 @@ type KPTab =
   | "cusps_planets"
   | "ruling_horary"
   | "aspects_badhaka"
-  | "remedies";
+  | "remedies"
+  | "canon_tools";
 
 export default function KPCalculatorPage() {
   const { user, isSignedIn } = useAuth();
@@ -154,9 +156,10 @@ export default function KPCalculatorPage() {
   }, []);
   const [showAdvance, setShowAdvance] = React.useState(false);
 
-  // KP Horary Mode (1 to 249)
+  // KP Horary Mode (1 to 249) + Optional Query Timezone
   const [isHoraryMode, setIsHoraryMode] = React.useState(false);
   const [horaryNumber, setHoraryNumber] = React.useState("1");
+  const [queryTimezone, setQueryTimezone] = React.useState("");
 
   // Loading & Result
   const [loading, setLoading] = React.useState(false);
@@ -449,6 +452,10 @@ export default function KPCalculatorPage() {
       ayanamsa,
       language,
       horary_number: isHoraryMode ? Math.max(1, Math.min(249, parseInt(horaryNumber, 10) || 1)) : undefined,
+      query_timezone:
+        queryTimezone.trim() !== "" && !Number.isNaN(parseFloat(queryTimezone))
+          ? parseFloat(queryTimezone)
+          : null,
     };
 
     const access = checkAccess("kp_calculator");
@@ -879,12 +886,33 @@ export default function KPCalculatorPage() {
                       onChange={(e) => setAyanamsa(e.target.value as AyanamsaType)}
                       className="w-full py-2 px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
                     >
-                      <option value="krishnamurti">KP Krishnamurti (Standard)</option>
+                      <option value="krishnamurti">KP Krishnamurti (Original)</option>
+                      <option value="kp_new">KP New (Straight-Line / VP291)</option>
                       <option value="lahiri">Lahiri / Chitra Paksha</option>
                       <option value="bv_raman">B.V. Raman</option>
                       <option value="yukteshwar">Sri Yukteshwar</option>
                       <option value="suryasiddhanta">Surya Siddhanta</option>
+                      <option value="true_pushya">True Pushya</option>
                     </select>
+                  </div>
+                  <div>
+                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                      {language === "bn"
+                        ? "প্রশ্ন/কাস্টিং টাইমজোন (ঐচ্ছিক)"
+                        : language === "hi"
+                        ? "प्रश्न/कास्टिंग समयक्षेत्र (वैकल्पिक)"
+                        : "Query / Casting TZ Offset (Opt)"}
+                    </label>
+                    <input
+                      type="number"
+                      step="0.5"
+                      min="-12"
+                      max="14"
+                      value={queryTimezone}
+                      onChange={(e) => setQueryTimezone(e.target.value)}
+                      placeholder="e.g. 5.5"
+                      className="w-full py-2 px-3 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-800"
+                    />
                   </div>
                   <div>
                     <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
@@ -1020,6 +1048,16 @@ export default function KPCalculatorPage() {
                 { id: "ruling_horary", label: ui.tabRulingHorary, icon: Sparkles },
                 { id: "aspects_badhaka", label: ui.tabAspectsBadhaka, icon: ShieldCheck },
                 { id: "remedies", label: ui.tabRemedies, icon: Flame },
+                {
+                  id: "canon_tools",
+                  label:
+                    language === "bn"
+                      ? "স্ক্রিপ্ট, ২৪ প্রশ্ন ও প্রবেশ"
+                      : language === "hi"
+                      ? "स्क्रिप्ट, 24 प्रश्न व प्रवेश"
+                      : "Scripts, 24 Queries & Pravesh",
+                  icon: BookOpen,
+                },
               ].map((tab) => {
                 const Icon = tab.icon;
                 const isActive = activeTab === tab.id;
@@ -2102,6 +2140,16 @@ export default function KPCalculatorPage() {
                     })}
                   </div>
                 </div>
+              </div>
+            )}
+
+            {/* TAB 8: KP CANON SCRIPTS, 24 QUERIES, RP PINPOINT, PRAVESH & ROTATION */}
+            {activeTab === "canon_tools" && result.kp_extensions && (
+              <div className="fade-in">
+                <KpCanonExtensionsPanel
+                  extensions={result.kp_extensions}
+                  language={language === "bn" || language === "hi" ? language : "en"}
+                />
               </div>
             )}
           </div>

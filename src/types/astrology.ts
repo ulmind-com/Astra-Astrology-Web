@@ -2,6 +2,7 @@ export type AyanamsaType =
   | "lahiri"
   | "bv_raman"
   | "krishnamurti"
+  | "kp_new"
   | "yukteshwar"
   | "suryasiddhanta"
   | "true_pushya"
@@ -595,6 +596,7 @@ export interface KPCalculatePayload {
   house_system?: HouseSystemType;
   language?: AstrologyLanguage;
   horary_number?: number;
+  query_timezone?: number | null;
   target_date?: string | null;
 }
 
@@ -1105,6 +1107,89 @@ export interface DashaExtensionsData {
   };
 }
 
+export interface KPExtensionsData {
+  planet_scripts?: Array<{
+    planet: string;
+    planet_key: string;
+    bhav_house: number;
+    rashi_house: number;
+    star_lord: string;
+    star_houses: number[];
+    sub_lord: string;
+    sub_houses: number[];
+    sub_quality: string;
+    tone: "positive" | "neutral" | "caution";
+    all_houses: number[];
+    is_untenanted: boolean;
+    is_retrograde: boolean;
+    star_lord_retrograde: boolean;
+    node_agents: string[];
+  }>;
+  comprehensive_queries?: Array<{
+    key: string;
+    title: string;
+    primary_cusp: number;
+    csl: string;
+    csl_star: string;
+    csl_sub: string;
+    karaka: string;
+    karaka_linked: boolean;
+    untenanted_csl: boolean;
+    csl_retrograde: boolean;
+    star_retrograde: boolean;
+    fav_hits: number[];
+    neg_hits: number[];
+    status: string;
+    tone: "positive" | "neutral" | "caution";
+  }>;
+  rp_transit_pinpointer?: {
+    hierarchy?: Array<{
+      rank: number;
+      role: string;
+      planet: string;
+      planet_key: string;
+      is_fruitful: boolean;
+    }>;
+    sun_month_windows?: Array<{
+      start_date: string;
+      end_date: string;
+      sign: string;
+      sign_lord: string;
+      star_lord: string;
+    }>;
+    moon_day_windows?: Array<{
+      start_date: string;
+      end_date: string;
+      sign: string;
+      sign_lord: string;
+      star_lord: string;
+    }>;
+    lagna_hour_rule?: string;
+  };
+  dasha_pravesh?: Array<{
+    md_lord: string;
+    ad_lord: string;
+    start_date: string;
+    end_date: string;
+    is_current: boolean;
+    pravesh_sign: string;
+    pravesh_sign_lord: string;
+    pravesh_star_lord: string;
+    natal_houses_activated: number[];
+    tone: "positive" | "neutral" | "caution";
+    verdict: string;
+  }>;
+  house_rotations?: Array<{
+    pivot_house: number;
+    title: string;
+    rows: Array<{ relative_house: number; natal_house: number; csl: string }>;
+  }>;
+  special_remedies_and_gayatri?: {
+    protocols?: Array<{ id: string; title: string; description: string }>;
+    gayatri_9?: Array<{ planet: string; mantra: string }>;
+  };
+}
+
 export interface KPCalculateResult {
   name: string;
   gender: string;
@@ -1131,6 +1216,7 @@ export interface KPCalculateResult {
   badhaka_maraka?: KPBadhakaMarakaInfo;
   horary_details?: KPHoraryInfo;
   remedies?: KPRemedyItem[];
+  kp_extensions?: KPExtensionsData;
 
   // Advanced Dasha Capabilities
   current_running_dasha?: CurrentRunningDashaInfo;
