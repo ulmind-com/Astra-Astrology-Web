@@ -541,9 +541,35 @@ export interface NakshatraCalculateResult {
     facial_prana_bindu_en?: string | null;
     facial_prana_bindu_bn?: string | null;
   } | null;
+  medical_astro_profile?: {
+    source: string;
+    planet_alerts: {
+      planet: string;
+      planet_local: string;
+      role_local: string;
+      house: number;
+      is_activated: boolean;
+      reason_en: string;
+      reason_bn: string;
+      reason_hi: string;
+      summary_en: string;
+      summary_bn: string;
+      summary_hi: string;
+      summary_local: string;
+    }[];
+    moon_rashi_medical_en: string;
+    moon_rashi_medical_bn: string;
+    moon_rashi_medical_hi: string;
+    moon_rashi_medical_local: string;
+  } | null;
   panchak_status?: {
     natal: Record<string, unknown>;
     today: Record<string, unknown>;
+    next_window?: {
+      start_date: string;
+      end_date: string;
+      start_type_local: string;
+    } | null;
   } | null;
   abhijit_status?: {
     is_abhijit: boolean;
@@ -561,18 +587,42 @@ export interface NakshatraCalculateResult {
     kalachakra_balance_text: string;
     kalachakra_active_sign: string;
     kalachakra_active_gati: string;
+    kalachakra_mahadashas?: {
+      sign: string;
+      sign_local: string;
+      years: number;
+      start: string;
+      end: string;
+      is_current: boolean;
+      gati_local: string;
+    }[];
     ashtottari_balance_planet: string;
     ashtottari_balance_text: string;
     ashtottari_active_lord: string;
+    ashtottari_mahadashas?: {
+      lord: string;
+      lord_local: string;
+      years: number;
+      start: string;
+      end: string;
+      is_current: boolean;
+    }[];
   } | null;
-  partner_compatibility?: Array<{
+  partner_compatibility?: {
+    nakshatra_index?: number;
     nakshatra: string;
     nakshatra_local: string;
+    yoni_local?: string;
+    gana_local?: string;
+    nadi_local?: string;
+    rajju?: string;
+    has_vedha?: boolean;
+    has_rajju?: boolean;
     gunas: number;
     doshas: string;
     verdict: string;
-  }>;
-  thirty_day_tara_calendar?: Array<{
+  }[];
+  thirty_day_tara_calendar?: {
     date_iso: string;
     date_label: string;
     weekday_en: string;
@@ -582,6 +632,12 @@ export interface NakshatraCalculateResult {
     moon_nakshatra_en: string;
     moon_nakshatra_bn: string;
     moon_nakshatra_hi: string;
+    moon_rashi_en?: string;
+    moon_rashi_bn?: string;
+    moon_rashi_hi?: string;
+    chandrabala_house?: number;
+    is_chandra_shuddha?: boolean;
+    is_sarva_shreshtha?: boolean;
     tara_step: number;
     tara_name_en: string;
     tara_name_bn: string;
@@ -591,8 +647,8 @@ export interface NakshatraCalculateResult {
     panchak_type_en: string;
     panchak_type_bn: string;
     panchak_type_hi: string;
-  }>;
-  other_planet_nakshatra_insights?: Array<{
+  }[];
+  other_planet_nakshatra_insights?: {
     nakshatra_index: number;
     nakshatra_name_en: string;
     nakshatra_name_bn: string;
@@ -605,7 +661,7 @@ export interface NakshatraCalculateResult {
     is_afflicted: boolean;
     affliction_reasons: string[];
     techniques: NakshatraTechnique[];
-  }>;
+  }[];
   namakshar_sound_profile?: {
     syllable: string;
     initial_letter: string;
@@ -628,6 +684,18 @@ export interface NakshatraCalculateResult {
     sound_element_local: string;
     archetype_title_local: string;
     vastu_tip_local: string;
+    entered_first_name?: string | null;
+    entered_sound_score?: number | null;
+    entered_auspicious_clusters?: string[];
+    entered_inauspicious_clusters?: string[];
+    name_matches_namakshar?: boolean | null;
+    all_padas_resonance?: {
+      pada: string;
+      syllable_local: string;
+      syllable_en: string;
+      ruling_graha_local: string;
+      sound_element_local: string;
+    }[];
   } | null;
 }
 

@@ -1526,6 +1526,7 @@ export default function NakshatraCalculatorPage() {
                 {/* Kalapurusha Body Seat + Namakshar Sound Resonance */}
                 <KalapurushaBodyNamaksharSection
                   bodyPart={result.kalapurusha_body_part}
+                  medicalProfile={result.medical_astro_profile}
                   namaksharSound={result.namakshar_sound_profile}
                   language={language}
                 />

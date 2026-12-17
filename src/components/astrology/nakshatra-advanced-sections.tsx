@@ -6,9 +6,11 @@ import {
   Activity,
   BookOpen,
   Calendar,
+  ChevronDown,
   Compass,
   Heart,
   ShieldAlert,
+  Sparkles,
   Volume2,
 } from "lucide-react";
 import type { AstrologyLanguage, NakshatraCalculateResult } from "@/types";
@@ -30,6 +32,7 @@ export function PanchakAlertCard({
   if (!panchakStatus) return null;
   const natal = panchakStatus.natal || {};
   const today = panchakStatus.today || {};
+  const nextWin = panchakStatus.next_window;
 
   const renderBox = (label: string, item: Record<string, unknown>) => {
     const active = Boolean(item.is_panchak);
@@ -45,13 +48,14 @@ export function PanchakAlertCard({
       item.description_hi ? String(item.description_hi) : null,
       language,
     );
+    const prohibited = item.prohibited_local ? String(item.prohibited_local) : null;
     return (
       <div
-        className={`rounded-2xl border p-4 ${
+        className={`rounded-2xl border p-4 space-y-2 ${
           active ? "border-amber-300 bg-amber-50/70" : "border-emerald-200 bg-emerald-50/50"
         }`}
       >
-        <div className="mb-1.5 flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-bold uppercase tracking-wider text-stone-600">{label}</span>
           <span
             className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
@@ -62,32 +66,48 @@ export function PanchakAlertCard({
           </span>
         </div>
         <p className="text-xs leading-relaxed text-stone-700">{desc}</p>
+        {active && prohibited && (
+          <div className="rounded-xl bg-white/80 px-3 py-2 text-[11px] font-semibold text-amber-950 border border-amber-200">
+            {prohibited}
+          </div>
+        )}
       </div>
     );
   };
 
   return (
     <div className="rounded-3xl border border-border/80 bg-surface-elevated p-6 sm:p-8 shadow-sm space-y-4">
-      <div className="flex items-center gap-3">
-        <div className="size-11 rounded-2xl bg-amber-500/15 text-amber-700 flex items-center justify-center">
-          <ShieldAlert className="size-6" />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="size-11 rounded-2xl bg-amber-500/15 text-amber-700 flex items-center justify-center">
+            <ShieldAlert className="size-6" />
+          </div>
+          <div>
+            <h4 className="font-display text-lg sm:text-xl font-bold text-foreground">
+              {language === "bn"
+                ? "বৈদিক পঞ্চক বিচার (ধনিষ্ঠা ৩য় পদ – রেবতী)"
+                : language === "hi"
+                ? "वैदिक पंचक विचार (धनिष्ठा ३रा पाद – रेवती)"
+                : "Vedic Panchak Status (Natal & Live Transit)"}
+            </h4>
+            <p className="text-xs text-muted-foreground">
+              {language === "bn"
+                ? "জন্মকালীন চন্দ্র ও আজকের গোচর চন্দ্র পঞ্চক অঞ্চলে রয়েছে কি না ও বর্জনীয় কাজ"
+                : language === "hi"
+                ? "जन्म चंद्र एवं आज के गोचर चंद्र की पंचक स्थिति और वर्जित कार्य"
+                : "Evaluates whether Natal or Live Moon sits inside the 5-constellation Panchak zone (296°40'–360°)"}
+            </p>
+          </div>
         </div>
-        <div>
-          <h4 className="font-display text-lg sm:text-xl font-bold text-foreground">
+        {nextWin && (
+          <span className="rounded-xl bg-amber-100 px-3 py-1.5 text-[11px] font-bold text-amber-950 border border-amber-200">
             {language === "bn"
-              ? "বৈদিক পঞ্চক বিচার (ধনিষ্ঠা ৩য় পদ – রেবতী)"
+              ? `আসন্ন পঞ্চক: ${nextWin.start_date} – ${nextWin.end_date} (${nextWin.start_type_local})`
               : language === "hi"
-              ? "वैदिक पंचक विचार (धनिष्ठा ३रा पाद – रेवती)"
-              : "Vedic Panchak Status (Natal & Live Transit)"}
-          </h4>
-          <p className="text-xs text-muted-foreground">
-            {language === "bn"
-              ? "জন্মকালীন চন্দ্র ও আজকের গোচর চন্দ্র পঞ্চক অঞ্চলে রয়েছে কি না তাৎক্ষণিক যাচাই"
-              : language === "hi"
-              ? "जन्म चंद्र एवं आज के गोचर चंद्र की पंचक स्थिति का विश्लेषण"
-              : "Evaluates whether Natal or Live Moon sits inside the 5-constellation Panchak zone (296°40'–360°)"}
-          </p>
-        </div>
+              ? `आगामी पंचक: ${nextWin.start_date} – ${nextWin.end_date} (${nextWin.start_type_local})`
+              : `Next Panchak: ${nextWin.start_date} – ${nextWin.end_date} (${nextWin.start_type_local})`}
+          </span>
+        )}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -111,6 +131,7 @@ export function AbhijitKalachakraCard({
   abhijitStatus?: NakshatraCalculateResult["abhijit_status"];
   language: AstrologyLanguage;
 }) {
+  const [showTimelines, setShowTimelines] = React.useState(false);
   if (!abhijitStatus) return null;
   const note = pickLang(
     abhijitStatus.abhijit_note_en,
@@ -118,6 +139,8 @@ export function AbhijitKalachakraCard({
     abhijitStatus.abhijit_note_hi,
     language,
   );
+  const kcList = abhijitStatus.kalachakra_mahadashas ?? [];
+  const ashList = abhijitStatus.ashtottari_mahadashas ?? [];
 
   return (
     <div className="rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-50/70 via-card to-amber-50/40 p-6 sm:p-8 shadow-sm space-y-5">
@@ -191,62 +214,181 @@ export function AbhijitKalachakraCard({
 
         <div className="rounded-2xl border border-indigo-200/70 bg-white/80 p-3.5">
           <div className="text-[10px] font-bold uppercase text-stone-500">
-            {language === "bn" ? "অষ্টোত্তরী (১০৮ বছর)" : language === "hi" ? "अष्टोत्तरी (१०८ वर्ष)" : "Ashtottari Balance"}
+            {language === "bn" ? "অষ্টোত্তরী (১০৮ বছর)" : language === "hi" ? "अष्टोत्तरी (१०८ वर्ष)" : "Ashtottari Active"}
           </div>
           <div className="text-sm font-extrabold text-indigo-950 mt-1">
-            {abhijitStatus.ashtottari_balance_planet} ({abhijitStatus.ashtottari_balance_text})
+            {abhijitStatus.ashtottari_active_lord || abhijitStatus.ashtottari_balance_planet} ({abhijitStatus.ashtottari_balance_text})
           </div>
         </div>
       </div>
+
+      {(kcList.length > 0 || ashList.length > 0) && (
+        <div className="pt-2 border-t border-indigo-200/60">
+          <button
+            type="button"
+            onClick={() => setShowTimelines((v) => !v)}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-300 bg-white px-3.5 py-2 text-xs font-bold text-indigo-900 hover:bg-indigo-50 cursor-pointer"
+          >
+            <span>
+              {showTimelines
+                ? language === "bn"
+                  ? "কালচক্র ও অষ্টোত্তরী পূর্ণ মহাদশা তালিকা লুকান"
+                  : language === "hi"
+                  ? "कालचक्र व अष्टोत्तरी महादशा तालिका छिपाएं"
+                  : "Hide Full Kalachakra & Ashtottari Timelines"
+                : language === "bn"
+                ? "কালচক্র ও অষ্টোত্তরী পূর্ণ মহাদশা তালিকা দেখুন"
+                : language === "hi"
+                ? "कालचक्र व अष्टोत्तरी पूर्ण महादशा तालिका देखें"
+                : "View Full Kalachakra & Ashtottari Timelines"}
+            </span>
+            <ChevronDown className={`size-3.5 transition-transform ${showTimelines ? "rotate-180" : ""}`} />
+          </button>
+
+          {showTimelines && (
+            <div className="mt-4 grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {kcList.length > 0 && (
+                <div className="rounded-2xl border border-indigo-200 bg-white p-4 space-y-2">
+                  <div className="text-xs font-extrabold uppercase text-indigo-900">
+                    {language === "bn" ? "কালচক্র মহাদশা (রাশি ও গতি)" : language === "hi" ? "कालचक्र महादशा (राशि व गति)" : "Kalachakra Mahadasha & Gati"}
+                  </div>
+                  <div className="space-y-1.5 text-xs">
+                    {kcList.map((m, idx) => (
+                      <div
+                        key={idx}
+                        className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 border ${
+                          m.is_current ? "border-indigo-400 bg-indigo-50 font-bold" : "border-stone-100 bg-stone-50/50"
+                        }`}
+                      >
+                        <div>
+                          <span className="text-stone-900">{m.sign_local}</span>
+                          <span className="ml-1.5 text-[10px] text-indigo-700">({m.gati_local})</span>
+                        </div>
+                        <span className="text-[11px] text-stone-600">{m.start} – {m.end}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {ashList.length > 0 && (
+                <div className="rounded-2xl border border-amber-200 bg-white p-4 space-y-2">
+                  <div className="text-xs font-extrabold uppercase text-amber-900">
+                    {language === "bn" ? "১০৮-বর্ষীয় অষ্টোত্তরী মহাদশা (২৮ নক্ষত্র)" : language === "hi" ? "१०८-वर्षीय अष्टोत्तरी महादशा" : "108-Year Ashtottari Mahadasha"}
+                  </div>
+                  <div className="space-y-1.5 text-xs">
+                    {ashList.map((m, idx) => (
+                      <div
+                        key={idx}
+                        className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 border ${
+                          m.is_current ? "border-amber-400 bg-amber-50 font-bold" : "border-stone-100 bg-stone-50/50"
+                        }`}
+                      >
+                        <span className="text-stone-900">
+                          {m.lord_local} ({toLocalizedDigits(m.years, language)}y)
+                        </span>
+                        <span className="text-[11px] text-stone-600">{m.start} – {m.end}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
 
 export function KalapurushaBodyNamaksharSection({
   bodyPart,
+  medicalProfile,
   namaksharSound,
   language,
 }: {
   bodyPart?: NakshatraCalculateResult["kalapurusha_body_part"];
+  medicalProfile?: NakshatraCalculateResult["medical_astro_profile"];
   namaksharSound?: NakshatraCalculateResult["namakshar_sound_profile"];
   language: AstrologyLanguage;
 }) {
-  if (!bodyPart && !namaksharSound) return null;
+  if (!bodyPart && !medicalProfile && !namaksharSound) return null;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {bodyPart && (
+      {(bodyPart || medicalProfile) && (
         <div className="rounded-3xl border border-rose-200/80 bg-rose-50/40 p-6 shadow-sm space-y-3">
-          <div className="flex items-center gap-2.5">
-            <div className="size-10 rounded-xl bg-rose-500/15 text-rose-700 flex items-center justify-center">
-              <Activity className="size-5" />
-            </div>
-            <div>
-              <h4 className="font-display text-base font-bold text-stone-900">
-                {language === "bn"
-                  ? "কালপুরুষ দেহ-অঙ্গ ও স্বাস্থ্য প্রবণতা"
-                  : language === "hi"
-                  ? "कालपुरुष अंग एवं स्वास्थ्य संकेत"
-                  : "Kalapurusha Body Seat & Medical Care"}
-              </h4>
-              <p className="text-xs font-bold text-rose-800">
-                {pickLang(bodyPart.body_part_en, bodyPart.body_part_bn, bodyPart.body_part_hi, language)}
+          {bodyPart && (
+            <>
+              <div className="flex items-center gap-2.5">
+                <div className="size-10 rounded-xl bg-rose-500/15 text-rose-700 flex items-center justify-center">
+                  <Activity className="size-5" />
+                </div>
+                <div>
+                  <h4 className="font-display text-base font-bold text-stone-900">
+                    {language === "bn"
+                      ? "কালপুরুষ দেহ-অঙ্গ ও মেডিকেল জ্যোতিষ"
+                      : language === "hi"
+                      ? "कालपुरुष अंग एवं मेडिकल ज्योतिष"
+                      : "Kalapurusha Body Seat & Medical Astrology"}
+                  </h4>
+                  <p className="text-xs font-bold text-rose-800">
+                    {pickLang(bodyPart.body_part_en, bodyPart.body_part_bn, bodyPart.body_part_hi, language)}
+                  </p>
+                </div>
+              </div>
+              {bodyPart.facial_prana_bindu_en && (
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-rose-900 border border-rose-200">
+                  <span>
+                    {language === "bn" ? "মুখমণ্ডল প্রাণ-বিন্দু:" : language === "hi" ? "मुख प्राण-बिंदु:" : "Facial Prana Bindu:"}
+                  </span>
+                  <span>
+                    {language === "bn" ? bodyPart.facial_prana_bindu_bn || bodyPart.facial_prana_bindu_en : bodyPart.facial_prana_bindu_en}
+                  </span>
+                </div>
+              )}
+              <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                {pickLang(bodyPart.health_care_en, bodyPart.health_care_bn, bodyPart.health_care_hi, language)}
               </p>
-            </div>
-          </div>
-          {bodyPart.facial_prana_bindu_en && (
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-rose-900 border border-rose-200">
-              <span>
-                {language === "bn" ? "মুখমণ্ডল প্রাণ-বিন্দু:" : language === "hi" ? "मुख प्राण-बिंदु:" : "Facial Prana Bindu:"}
-              </span>
-              <span>
-                {language === "bn" ? bodyPart.facial_prana_bindu_bn || bodyPart.facial_prana_bindu_en : bodyPart.facial_prana_bindu_en}
-              </span>
+            </>
+          )}
+
+          {medicalProfile && (
+            <div className="pt-3 border-t border-rose-200/70 space-y-2.5">
+              <div className="rounded-xl bg-white/80 p-3 border border-rose-200/80 text-xs">
+                <div className="font-extrabold text-rose-900 mb-0.5">
+                  {language === "bn" ? "রাশিগত স্বাস্থ্য প্রকৃতি:" : language === "hi" ? "राशिगत स्वास्थ्य प्रवृत्ति:" : "Moon Rashi Medical Profile:"}
+                </div>
+                <div className="text-stone-700 leading-relaxed">
+                  {pickLang(
+                    medicalProfile.moon_rashi_medical_en,
+                    medicalProfile.moon_rashi_medical_bn,
+                    medicalProfile.moon_rashi_medical_hi,
+                    language,
+                  )}
+                </div>
+              </div>
+
+              {medicalProfile.planet_alerts.map((al, idx) => (
+                <div
+                  key={idx}
+                  className={`rounded-xl p-3 border text-xs ${
+                    al.is_activated ? "border-amber-300 bg-amber-50/70" : "border-rose-100 bg-white/70"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2 font-bold">
+                    <span className="text-stone-900">{al.role_local}: {al.planet_local}</span>
+                    <span className="text-[10px] text-rose-800">
+                      {pickLang(al.reason_en, al.reason_bn, al.reason_hi, language)}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-stone-700 leading-relaxed">
+                    {pickLang(al.summary_en, al.summary_bn, al.summary_hi, language)}
+                  </p>
+                </div>
+              ))}
             </div>
           )}
-          <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-            {pickLang(bodyPart.health_care_en, bodyPart.health_care_bn, bodyPart.health_care_hi, language)}
-          </p>
         </div>
       )}
 
@@ -259,10 +401,10 @@ export function KalapurushaBodyNamaksharSection({
             <div>
               <h4 className="font-display text-base font-bold text-stone-900">
                 {language === "bn"
-                  ? `নামাক্ষর ধ্বনি-কম্পন ("${namaksharSound.syllable}" / ${namaksharSound.initial_letter})`
+                  ? `নামাক্ষর ও নেম-সাউন্ড কম্পন ("${namaksharSound.syllable}" / ${namaksharSound.initial_letter})`
                   : language === "hi"
-                  ? `नामाक्षर ध्वनि-स्पंदन ("${namaksharSound.syllable}" / ${namaksharSound.initial_letter})`
-                  : `Namakshar Sound Vibration ("${namaksharSound.syllable}" / ${namaksharSound.initial_letter})`}
+                  ? `नामाक्षर व नेम-साउंड स्पंदन ("${namaksharSound.syllable}" / ${namaksharSound.initial_letter})`
+                  : `Namakshar & Vedic Sound Vibration ("${namaksharSound.syllable}" / ${namaksharSound.initial_letter})`}
               </h4>
               <p className="text-xs font-bold text-amber-900">
                 {pickLang(namaksharSound.archetype_title_en, namaksharSound.archetype_title_bn, namaksharSound.archetype_title_hi, language)}
@@ -285,6 +427,51 @@ export function KalapurushaBodyNamaksharSection({
           <p className="text-xs text-stone-700 leading-relaxed">
             {pickLang(namaksharSound.vastu_tip_en, namaksharSound.vastu_tip_bn, namaksharSound.vastu_tip_hi, language)}
           </p>
+
+          {namaksharSound.entered_first_name && (
+            <div className="rounded-xl bg-white/85 border border-amber-200 p-3 text-xs space-y-1">
+              <div className="flex items-center justify-between font-bold text-stone-900">
+                <span>
+                  {language === "bn"
+                    ? `প্রদত্ত নাম (${namaksharSound.entered_first_name}) সাউন্ড স্কোর:`
+                    : language === "hi"
+                    ? `प्रदत्त नाम (${namaksharSound.entered_first_name}) ध्वनि स्कोर:`
+                    : `Entered Name (${namaksharSound.entered_first_name}) Vibration:`}
+                </span>
+                <span className="text-amber-800">
+                  {toLocalizedDigits(namaksharSound.entered_sound_score ?? 75, language)}/100
+                </span>
+              </div>
+              {namaksharSound.entered_auspicious_clusters && namaksharSound.entered_auspicious_clusters.length > 0 && (
+                <div className="text-[11px] text-emerald-700 font-semibold">
+                  {language === "bn" ? "শুভ ধ্বনি-গুচ্ছ:" : language === "hi" ? "शुभ ध्वनि-समूह:" : "Auspicious Clusters:"}{" "}
+                  {namaksharSound.entered_auspicious_clusters.join(", ")}
+                </div>
+              )}
+              {namaksharSound.entered_inauspicious_clusters && namaksharSound.entered_inauspicious_clusters.length > 0 && (
+                <div className="text-[11px] text-rose-700 font-semibold">
+                  {language === "bn" ? "সতর্ক ধ্বনি-গুচ্ছ:" : language === "hi" ? "सावधानी ध्वनि:" : "Caution Clusters:"}{" "}
+                  {namaksharSound.entered_inauspicious_clusters.join(", ")}
+                </div>
+              )}
+            </div>
+          )}
+
+          {namaksharSound.all_padas_resonance && namaksharSound.all_padas_resonance.length > 0 && (
+            <div className="pt-2 border-t border-amber-200/60">
+              <div className="text-[10px] font-bold uppercase text-amber-900 mb-1.5">
+                {language === "bn" ? "৪ পদের নামাক্ষর ও অধিপতি:" : language === "hi" ? "४ चरणों के नामाक्षर व स्वामी:" : "All 4 Padas Baby-Name Syllables:"}
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-[11px]">
+                {namaksharSound.all_padas_resonance.map((pr) => (
+                  <div key={pr.pada} className="rounded-lg bg-white/80 px-2.5 py-1.5 border border-amber-200/70">
+                    <span className="font-bold text-stone-900">P{pr.pada}: &ldquo;{pr.syllable_local}&rdquo;</span>
+                    <span className="block text-[10px] text-stone-600 truncate">{pr.ruling_graha_local}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -298,10 +485,15 @@ export function ThirtyDayTaraCalendarCard({
   rows?: NakshatraCalculateResult["thirty_day_tara_calendar"];
   language: AstrologyLanguage;
 }) {
-  const [onlyAuspicious, setOnlyAuspicious] = React.useState(false);
+  const [filterMode, setFilterMode] = React.useState<"all" | "sarva" | "auspicious">("all");
   if (!rows || rows.length === 0) return null;
 
-  const visible = onlyAuspicious ? rows.filter((r) => r.is_auspicious) : rows;
+  const visible =
+    filterMode === "sarva"
+      ? rows.filter((r) => r.is_sarva_shreshtha)
+      : filterMode === "auspicious"
+      ? rows.filter((r) => r.is_auspicious)
+      : rows;
 
   return (
     <div className="rounded-3xl border border-border/80 bg-surface-elevated p-6 sm:p-8 shadow-sm space-y-5">
@@ -311,56 +503,60 @@ export function ThirtyDayTaraCalendarCard({
             <Calendar className="size-5 text-amber-500" />
             <span>
               {language === "bn"
-                ? "আগামী ৩০ দিনের ব্যক্তিগত তারা-মুহূর্ত ক্যালেন্ডার"
+                ? "আগামী ৩০ দিনের তারা বল, চন্দ্রবল ও পঞ্চক মুহূর্ত ক্যালেন্ডার"
                 : language === "hi"
-                ? "आगामी ३० दिनों का व्यक्तिगत तारा-मुहूर्त कैलेंडर"
-                : "Next 30-Day Personal Tara & Panchak Muhurat Planner"}
+                ? "आगामी ३० दिनों का तारा बल, चंद्रबल व पंचक कैलेंडर"
+                : "Next 30-Day Personal Tara, Chandrabala & Panchak Planner"}
             </span>
           </h3>
           <p className="text-xs text-muted-foreground mt-1">
             {language === "bn"
-              ? "আপনার নির্বাচিত অয়নামশা অনুযায়ী আগামী এক মাসের শুভ ও সতর্কতার দিনসমূহ"
+              ? "আপনার নির্বাচিত অয়নামশা অনুযায়ী তারাবল, গোচর চন্দ্রবল (৪/৮/১২ বাদে শুভ) ও পঞ্চক যাচাই"
               : language === "hi"
-              ? "आपके चुने हुए अयनांश के अनुसार आगामी एक माह के शुभ व सावधानी के दिन"
-              : "Day-by-day lunar nakshatra transit, 9-Tara favorability, and Panchak check in your selected ayanamsa"}
+              ? "आपके चुने अयनांश अनुसार ताराबल, चंद्रबल एवं पंचक विश्लेषण"
+              : "Day-by-day lunar nakshatra transit, Chandrabala (moon house), 9-Tara favorability, and Panchak check"}
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOnlyAuspicious((v) => !v)}
-          className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-            onlyAuspicious
-              ? "bg-emerald-600 text-white border-emerald-600"
-              : "bg-white text-stone-700 border-stone-200 hover:border-amber-400"
-          }`}
-        >
-          {onlyAuspicious
-            ? language === "bn"
-              ? "সব ৩০ দিন দেখান"
-              : language === "hi"
-              ? "सभी ३० दिन दिखाएं"
-              : "Show All 30 Days"
-            : language === "bn"
-            ? "শুধু শুভ দিন দেখান"
-            : language === "hi"
-            ? "केवल शुभ दिन दिखाएं"
-            : "Only Auspicious Days"}
-        </button>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(
+            [
+              { id: "all", bn: "সব ৩০ দিন", hi: "सभी ३०", en: "All 30" },
+              { id: "sarva", bn: "সর্বশ্রেষ্ঠ (তারা+চন্দ্র)", hi: "सर्वश्रेष्ठ", en: "Best (Tara+Chandra)" },
+              { id: "auspicious", bn: "শুভ তারা", hi: "शुभ तारा", en: "Good Tara" },
+            ] as const
+          ).map((btn) => (
+            <button
+              key={btn.id}
+              type="button"
+              onClick={() => setFilterMode(btn.id)}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                filterMode === btn.id
+                  ? "bg-emerald-600 text-white border-emerald-600"
+                  : "bg-white text-stone-700 border-stone-200 hover:border-amber-400"
+              }`}
+            >
+              {language === "bn" ? btn.bn : language === "hi" ? btn.hi : btn.en}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
         {visible.map((day) => {
           const wd = pickLang(day.weekday_en, day.weekday_bn, day.weekday_hi, language);
           const star = pickLang(day.moon_nakshatra_en, day.moon_nakshatra_bn, day.moon_nakshatra_hi, language);
+          const rashi = pickLang(day.moon_rashi_en, day.moon_rashi_bn, day.moon_rashi_hi, language);
           const tara = pickLang(day.tara_name_en, day.tara_name_bn, day.tara_name_hi, language);
           const pName = pickLang(day.panchak_type_en, day.panchak_type_bn, day.panchak_type_hi, language);
           return (
             <div
               key={day.date_iso}
               className={`rounded-2xl border p-3 text-xs transition-all ${
-                day.is_auspicious
-                  ? "border-emerald-200 bg-emerald-50/45"
+                day.is_sarva_shreshtha
+                  ? "border-emerald-400 bg-emerald-50/75 ring-1 ring-emerald-300/60"
+                  : day.is_auspicious
+                  ? "border-emerald-200 bg-emerald-50/35"
                   : "border-rose-200 bg-rose-50/45"
               }`}
             >
@@ -371,6 +567,11 @@ export function ThirtyDayTaraCalendarCard({
               <div className="mt-1 font-extrabold text-stone-900 truncate" title={star}>
                 {star}
               </div>
+              {rashi && day.chandrabala_house != null && (
+                <div className={`text-[10px] font-semibold ${day.is_chandra_shuddha ? "text-stone-600" : "text-amber-700"}`}>
+                  {rashi} ({toLocalizedDigits(day.chandrabala_house, language)}H)
+                </div>
+              )}
               <div
                 className={`mt-1 text-[11px] font-bold ${
                   day.is_auspicious ? "text-emerald-700" : "text-rose-700"
@@ -378,11 +579,19 @@ export function ThirtyDayTaraCalendarCard({
               >
                 {tara} ({toLocalizedDigits(day.tara_step, language)})
               </div>
-              {day.is_panchak && (
-                <div className="mt-1 inline-block rounded bg-amber-200/80 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-950">
-                  {pName}
-                </div>
-              )}
+              <div className="mt-1 flex flex-wrap gap-1">
+                {day.is_sarva_shreshtha && (
+                  <span className="inline-flex items-center gap-0.5 rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-extrabold text-white">
+                    <Sparkles className="size-2.5" />
+                    {language === "bn" ? "সর্বশ্রেষ্ঠ" : language === "hi" ? "सर्वश्रेष्ठ" : "Best"}
+                  </span>
+                )}
+                {day.is_panchak && (
+                  <span className="inline-block rounded bg-amber-200/80 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-950">
+                    {pName}
+                  </span>
+                )}
+              </div>
             </div>
           );
         })}
@@ -412,18 +621,18 @@ export function PartnerStarCompatibilityCard({
             <Heart className="size-5 text-rose-500" />
             <span>
               {language === "bn"
-                ? "২৭ নক্ষত্রে বিবাহ ও জীবনসঙ্গী মিলন সূচক"
+                ? "২৭ নক্ষত্রে বিবাহ ও অষ্টকূট মিলন সূচক (বেধ ও রজ্জুসহ)"
                 : language === "hi"
-                ? "२७ नक्षत्र विवाह एवं जीवनसाथी मिलान तालिका"
-                : "27-Star Marriage Compatibility Quick Matrix"}
+                ? "२७ नक्षत्र विवाह एवं अष्टकूट मिलान (वेध व रज्जु सहित)"
+                : "27-Star Marriage Compatibility Matrix (Ashtakoota, Vedha & Rajju)"}
             </span>
           </h3>
           <p className="text-xs text-muted-foreground mt-1">
             {language === "bn"
-              ? "আপনার জন্ম নক্ষত্রের বিপরীতে কোন নক্ষত্রের পাত্র/পাত্রী উত্তম এবং কোথায় নাড়ী বা গণ দোষ হয়"
+              ? "আপনার জন্ম নক্ষত্রের বিপরীতে যোনি, গণ, নাড়ী, ভকূট, বেধ ও রজ্জু দোষসহ পূর্ণ ৩৬-গুণ স্ক্রিনিং"
               : language === "hi"
-              ? "आपके जन्म नक्षत्र के अनुसार किन नक्षत्रों से श्रेष्ठ मिलान होता है और कहाँ नाड़ी या गण दोष बनता है"
-              : "Quick Ashtakoota screen (Nadi, Gana & Tara Dosha) against all 27 birth stars"}
+              ? "आपके जन्म नक्षत्र के अनुसार योनि, गण, नाड़ी, भकूट, वेध व रज्जु दोष सहित ३६-गुण मिलान"
+              : "Authentic 36-Guna screening (Varna, Vashya, Tara, Yoni, Maitri, Gana, Bhakoot, Nadi + Vedha/Rajju)"}
           </p>
         </div>
 
@@ -462,15 +671,20 @@ export function PartnerStarCompatibilityCard({
           >
             <div className="min-w-0">
               <div className="text-sm font-bold text-stone-900 truncate">{row.nakshatra_local}</div>
-              <div className="text-[11px] text-stone-500">
-                {row.verdict} {row.doshas !== "—" ? `• Dosha: ${row.doshas}` : "• Clean"}
+              <div className="text-[11px] text-stone-600">
+                {row.verdict} {row.doshas !== "—" ? `• ${row.doshas}` : ""}
               </div>
+              {row.yoni_local && (
+                <div className="text-[10px] text-stone-400 truncate">
+                  {row.yoni_local} · {row.nadi_local}
+                </div>
+              )}
             </div>
             <span
               className={`shrink-0 rounded-xl px-2.5 py-1 text-xs font-black ${
-                row.gunas >= 28
+                row.gunas >= 26 && !row.has_vedha
                   ? "bg-emerald-100 text-emerald-800"
-                  : row.gunas >= 21
+                  : row.gunas >= 18 && !row.has_vedha
                   ? "bg-amber-100 text-amber-900"
                   : "bg-rose-100 text-rose-800"
               }`}
@@ -508,10 +722,10 @@ export function OtherPlanetNakshatrasCard({
         </h3>
         <p className="text-xs text-muted-foreground mt-1">
           {language === "bn"
-            ? "শুধু চন্দ্র নক্ষত্র নয় — আপনার লগ্ন, সূর্য, মঙ্গল ও অন্যান্য গ্রহ যে নক্ষত্রে বসেছে তার প্রযোজ্য ফল"
+            ? "শুধু চন্দ্র নক্ষত্র নয় — আপনার লগ্ন, সূর্য, মঙ্গল ও অন্যান্য গ্রহ যে নক্ষত্রে বসেছে তার সব প্রযোজ্য ফল"
             : language === "hi"
-            ? "केवल चंद्र नक्षत्र ही नहीं — आपके लग्न, सूर्य, मंगल व अन्य ग्रहों के नक्षत्रों से सक्रिय फल"
-            : "Saptarishis & classical conditions satisfied by your Lagna and other grahas beyond the Moon"}
+            ? "केवल चंद्र नक्षत्र ही नहीं — आपके लग्न, सूर्य, मंगल व अन्य ग्रहों के नक्षत्रों से सक्रिय सभी फल"
+            : "All Saptarishis & classical conditions satisfied by your Lagna and other grahas beyond the Moon"}
         </p>
       </div>
 
