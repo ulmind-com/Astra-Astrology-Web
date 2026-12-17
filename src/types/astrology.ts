@@ -2623,7 +2623,7 @@ export interface DailyHoroscopePayload {
   date?: string | null;
   sign?: string | null;
   language?: AstrologyLanguage;
-  ayanamsa?: "lahiri" | "krishnamurti" | "bv_raman" | "yukteshwar";
+  ayanamsa?: "lahiri" | "krishnamurti" | "bv_raman" | "yukteshwar" | "true_pushya";
   latitude?: number;
   longitude?: number;
   timezone?: number;

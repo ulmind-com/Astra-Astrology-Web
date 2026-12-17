@@ -107,7 +107,7 @@ function localizeChoghadiyaStatus(status: string | undefined | null, name: strin
 }
 
 const AYANAMSA_OPTIONS: Array<{
-  id: "lahiri" | "krishnamurti" | "bv_raman" | "yukteshwar";
+  id: "lahiri" | "krishnamurti" | "bv_raman" | "yukteshwar" | "true_pushya";
   en: string;
   bn: string;
   hi: string;
@@ -116,6 +116,7 @@ const AYANAMSA_OPTIONS: Array<{
   { id: "krishnamurti", en: "KP (Krishnamurti)", bn: "কেপি (কৃষ্ণমূর্তি)", hi: "केपी (कृष्णमूर्ति)" },
   { id: "bv_raman", en: "B.V. Raman", bn: "বি.ভি. রমন", hi: "बी.वी. रमन" },
   { id: "yukteshwar", en: "Sri Yukteshwar", bn: "শ্রী যুক্তেশ্বর", hi: "श्री युक्तेश्वर" },
+  { id: "true_pushya", en: "True Pushya", bn: "ট্রু পুষ্যা", hi: "ट्रू पुष्य" },
 ];
 
 const QUICK_CITIES: Array<{
@@ -228,8 +229,9 @@ export default function PanchangPage() {
 
   const [selectedDate, setSelectedDate] = React.useState<string>(todayStr);
   const [ayanamsa, setAyanamsa] = React.useState<
-    "lahiri" | "krishnamurti" | "bv_raman" | "yukteshwar"
+    "lahiri" | "krishnamurti" | "bv_raman" | "yukteshwar" | "true_pushya"
   >("lahiri");
+  const [lunarTradition, setLunarTradition] = React.useState<"purnimanta" | "amanta">("purnimanta");
   const [selectedPlace, setSelectedPlace] = React.useState<SelectedPlace | null>({
     place: "Kolkata, West Bengal, India",
     displayName: "Kolkata, West Bengal, India",
@@ -851,9 +853,33 @@ export default function PanchangPage() {
                       </span>
                     </h2>
                     {panchang.panchang_karma_verdict && (
-                      <span className="rounded-full bg-amber-50 border border-amber-200 text-amber-950 font-bold text-[11px] px-3 py-1">
-                        {panchang.panchang_karma_verdict}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <div className="inline-flex rounded-xl bg-slate-100 p-0.5 text-[10px] font-bold">
+                          <button
+                            type="button"
+                            onClick={() => setLunarTradition("purnimanta")}
+                            className={cn(
+                              "px-2.5 py-1 rounded-lg cursor-pointer transition-colors",
+                              lunarTradition === "purnimanta" ? "bg-amber-600 text-white" : "text-slate-600"
+                            )}
+                          >
+                            {pick(lang, "Purnimanta (North)", "পূর্ণিমান্ত", "पूर्णिमांत")}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setLunarTradition("amanta")}
+                            className={cn(
+                              "px-2.5 py-1 rounded-lg cursor-pointer transition-colors",
+                              lunarTradition === "amanta" ? "bg-amber-600 text-white" : "text-slate-600"
+                            )}
+                          >
+                            {pick(lang, "Amanta (South/West)", "অমান্ত", "अमांत")}
+                          </button>
+                        </div>
+                        <span className="rounded-full bg-amber-50 border border-amber-200 text-amber-950 font-bold text-[11px] px-3 py-1">
+                          {panchang.panchang_karma_verdict}
+                        </span>
+                      </div>
                     )}
                   </div>
 
@@ -899,7 +925,10 @@ export default function PanchangPage() {
                       </div>
                     ) : null}
                     {panchang.hindu_month_purnimanta ? (
-                      <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3">
+                      <div className={cn(
+                        "rounded-2xl border p-3",
+                        lunarTradition === "purnimanta" ? "bg-amber-50/70 border-amber-300" : "bg-slate-50 border-slate-200/80"
+                      )}>
                         <span className="block text-[10px] font-bold uppercase text-slate-500">
                           {pick(lang, "Purnimanta Month", "পূর্ণিমান্ত মাস", "पूर्णिमांत मास")}
                         </span>
@@ -909,7 +938,10 @@ export default function PanchangPage() {
                       </div>
                     ) : null}
                     {panchang.hindu_month_amanta ? (
-                      <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3">
+                      <div className={cn(
+                        "rounded-2xl border p-3",
+                        lunarTradition === "amanta" ? "bg-amber-50/70 border-amber-300" : "bg-slate-50 border-slate-200/80"
+                      )}>
                         <span className="block text-[10px] font-bold uppercase text-slate-500">
                           {pick(lang, "Amanta Month", "অমান্ত মাস", "अमांत मास")}
                         </span>
