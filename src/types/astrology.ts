@@ -1127,6 +1127,8 @@ export interface KPExtensionsData {
   }>;
   comprehensive_queries?: Array<{
     key: string;
+    category?: string;
+    category_label?: string;
     title: string;
     primary_cusp: number;
     csl: string;
@@ -1141,6 +1143,7 @@ export interface KPExtensionsData {
     neg_hits: number[];
     status: string;
     tone: "positive" | "neutral" | "caution";
+    book_note?: string;
   }>;
   rp_transit_pinpointer?: {
     hierarchy?: Array<{
@@ -1150,6 +1153,13 @@ export interface KPExtensionsData {
       planet_key: string;
       is_fruitful: boolean;
     }>;
+    jupiter_year_windows?: Array<{
+      start_date: string;
+      end_date: string;
+      sign: string;
+      sign_lord: string;
+      star_lord: string;
+    }>;
     sun_month_windows?: Array<{
       start_date: string;
       end_date: string;
@@ -1158,6 +1168,13 @@ export interface KPExtensionsData {
       star_lord: string;
     }>;
     moon_day_windows?: Array<{
+      start_date: string;
+      end_date: string;
+      sign: string;
+      sign_lord: string;
+      star_lord: string;
+    }>;
+    lagna_hour_windows?: Array<{
       start_date: string;
       end_date: string;
       sign: string;
@@ -1186,7 +1203,58 @@ export interface KPExtensionsData {
   }>;
   special_remedies_and_gayatri?: {
     protocols?: Array<{ id: string; title: string; description: string }>;
+    planetary_43day_remedies?: Array<{
+      planet: string;
+      planet_key: string;
+      diseases: string;
+      remedy: string;
+    }>;
     gayatri_9?: Array<{ planet: string; mantra: string }>;
+  };
+  clinical_profile?: {
+    longevity?: {
+      csl: string;
+      star: string;
+      label: string;
+      tone: "positive" | "neutral" | "caution";
+      favorable_hits: number[];
+      sensitive_hits: number[];
+    };
+    recommended_pathy?: {
+      cusp_csl: string;
+      guiding_planet: string;
+      pathy: string;
+    };
+    disease_profile?: {
+      sixth_csl: string;
+      sixth_star: string;
+      signified: number[];
+      vulnerabilities: string[];
+      horary_doctor_note?: string;
+    };
+    karma_utilization?: Array<{ house: number; title: string; guidance: string }>;
+  };
+  deep_life_insights?: {
+    career_selector?: {
+      tenth_csl: string;
+      star_lord: string;
+      golden_house?: number | null;
+      golden_domain?: string;
+      md_ad_relation?: string;
+    };
+    property_loan?: {
+      fourth_csl: string;
+      property_profile: string;
+      ambience_note: string;
+      sixth_csl: string;
+      loan_mediums: string[];
+    };
+    relationship_profile?: {
+      seventh_csl: string;
+      working_partner: boolean;
+      age_difference_note: string;
+      meeting_mediums: string[];
+    };
   };
 }
 

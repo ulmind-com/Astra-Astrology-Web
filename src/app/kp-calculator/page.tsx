@@ -1052,10 +1052,10 @@ export default function KPCalculatorPage() {
                   id: "canon_tools",
                   label:
                     language === "bn"
-                      ? "স্ক্রিপ্ট, ২৪ প্রশ্ন ও প্রবেশ"
+                      ? "স্ক্রিপ্ট, ৫০ প্রশ্ন ও প্রবেশ"
                       : language === "hi"
-                      ? "स्क्रिप्ट, 24 प्रश्न व प्रवेश"
-                      : "Scripts, 24 Queries & Pravesh",
+                      ? "स्क्रिप्ट, 50 प्रश्न व प्रवेश"
+                      : "Scripts, 50 Queries & Pravesh",
                   icon: BookOpen,
                 },
               ].map((tab) => {

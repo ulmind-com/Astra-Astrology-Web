@@ -3,12 +3,15 @@
 import * as React from "react";
 import {
   Activity,
+  Briefcase,
   Calendar,
   Compass,
   Flame,
+  HeartHandshake,
   Layers,
   ShieldCheck,
   Sparkles,
+  Stethoscope,
   Sun,
 } from "lucide-react";
 import type { AstrologyLanguage, KPExtensionsData } from "@/types";
@@ -23,23 +26,29 @@ const LABELS = {
   en: {
     scriptsTitle: "KP 3-Tier Planet Scripts (Source → Star Lord → Sub Lord)",
     scriptsSub:
-      "Per KP Hidden Secrets Rule 1 (P53): Planet is the Source, Star Lord delivers the Result Houses, Sub-Lord decides Final Approval.",
+      "Per KP Hidden Secrets Rule 1 (P53): Planet is the Source, Star Lord delivers Result Houses, Sub-Lord decides Final Approval.",
     colPlanet: "Source Planet",
     colStar: "Results (Star Lord)",
     colSub: "Decision (Sub Lord)",
     colAll: "All Houses",
     untenanted: "Untenanted ★",
     retro: "Retro",
-    queriesTitle: "24 Classical KP Book Queries (Basics & Secrets)",
-    queriesSub: "Includes Untenanted CSL Boost (P55), Karaka Linkage (P54) & Horary Retrograde Rules.",
-    rpPinTitle: "Ruling Planets Hierarchy & Sun/Moon Transit Pinpointer",
-    sunWin: "Sun Transit Month Windows (Within 1 Year)",
-    moonWin: "Moon Transit Day Windows (Next 30 Days)",
+    queriesTitle: "50 Classical KP Book House-Grouping Evaluators",
+    queriesSub: "Covers Job, Loan, Marriage, Love, Property Sale/Rent, Study Streams, Legal & Health with Untenanted CSL (P55) & Horary Retrograde Rules.",
+    allCategories: "All 50",
+    rpPinTitle: "Ruling Planets Hierarchy & 4-Scale Transit Pinpointer (Year / Month / Day / Hour)",
+    jupWin: "Jupiter Year Windows (Next 5 Years)",
+    sunWin: "Sun Month Windows (Within 1 Year)",
+    moonWin: "Moon Day Windows (Next 30 Days)",
+    lagnaWin: "Lagna Hour Windows (Next 24 Hours)",
     praveshTitle: "Dasha Pravesh Paddhati (Antardasha Entry Signs)",
     praveshSub: "The sign & sign-lord occupied on Antardasha entry day sets the period's real flavor (P61).",
-    rotTitle: "Relative Bhava Rotation (Spouse, Progeny, Father & Career)",
-    specTitle: "KP Ch. 9 Special 43-Day Remedies & 9 Planetary Gayatri Mantras",
-    gayatriTitle: "9 Planetary Gayatri Mantras",
+    rotTitle: "All 12 Lagna Relative Bhava Rotations",
+    clinicalTitle: "Ch. 2 Health, Longevity, Medical Pathy & 6/8/12 Karma Utilization",
+    insightsTitle: "Ch. 3–5 Deep Personalized Synthesis (Career Golden Rule, Property & Partner)",
+    specTitle: "KP Ch. 9 Planetary 43-Day Remedies, Crisis Protocols & Exact 9 Gayatris",
+    gayatriTitle: "9 Planetary Gayatri Mantras (Book P70–71)",
+    book43Title: "9 Planetary Disease Profiles & 43-Day Remedies (Book P66–69)",
     karakaOk: "Karaka Linked",
     untenCsl: "Untenanted CSL",
   },
@@ -53,16 +62,22 @@ const LABELS = {
     colAll: "সক্রিয় ভাব",
     untenanted: "আনটেন্যান্টেড ★",
     retro: "বক্রী",
-    queriesTitle: "২৪টি শাস্ত্রীয় কেপি প্রশ্ন বিশ্লেষণ (চাকরি, লোন, বিয়ে, মামলা, শিক্ষা)",
-    queriesSub: "Untenanted CSL অগ্রাধিকার, কারক সংযোগ এবং হোরারি বক্রী নিয়মসহ।",
-    rpPinTitle: "রুলিং প্ল্যানেটস হায়ারার্কি ও সূর্য/চন্দ্র ট্রানজিট সময়-নির্ণায়ক",
+    queriesTitle: "৫০টি শাস্ত্রীয় কেপি হাউস-গ্রুপিং প্রশ্ন বিশ্লেষণ",
+    queriesSub: "চাকরি/পদোন্নতি, লোন, বিয়ে/প্রেম, সম্পত্তি কেনাবেচা/ভাড়া, শিক্ষা, মামলা ও স্বাস্থ্য — Untenanted CSL ও হোরারি বক্রী বিধি সহ।",
+    allCategories: "সব ৫০টি",
+    rpPinTitle: "রুলিং প্ল্যানেটস হায়ারার্কি ও ৪-স্তরের ট্রানজিট সময়-নির্ণায়ক (বছর/মাস/দিন/ঘণ্টা)",
+    jupWin: "বৃহস্পতি গোচর বছর উইন্ডো (আগামী ৫ বছর)",
     sunWin: "সূর্য গোচর মাস উইন্ডো (আগামী ১ বছর)",
     moonWin: "চন্দ্র গোচর দিন উইন্ডো (আগামী ৩০ দিন)",
+    lagnaWin: "লগ্ন গোচর ঘণ্টা উইন্ডো (আগামী ২৪ ঘণ্টা)",
     praveshTitle: "দশা প্রবেশ পদ্ধতি (অন্তর্দশা সূচনা ছক)",
     praveshSub: "প্রতিটি অন্তর্দশা শুরুর দিনে সেই গ্রহ যে রাশিতে থাকে, তার অধিপতির ভাবই পুরো অন্তর্দশায় ফল দেয় (পৃষ্ঠা ৬১)।",
-    rotTitle: "আপেক্ষিক ভাব রোটেশন (জীবনসঙ্গী, সন্তান, পিতা ও কর্ম)",
-    specTitle: "কেপি অধ্যায় ৯: বিশেষ ৪৩ দিনের লাল কিতাব উপায় ও ৯ গ্রহের গায়ত্রী মন্ত্র",
-    gayatriTitle: "৯ গ্রহের নিজস্ব গায়ত্রী মন্ত্র",
+    rotTitle: "১২টি ভাবের সম্পূর্ণ আপেক্ষিক লগ্ন রোটেশন",
+    clinicalTitle: "অধ্যায় ২: আয়ু, রোগ-সংকেত, উপযুক্ত চিকিৎসা পদ্ধতি (Pathy) ও ৬/৮/১২ কর্ম-সদ্ব্যবহার",
+    insightsTitle: "অধ্যায় ৩–৫: গোল্ডেন রুল ক্যারিয়ার, ৪র্থ CSL গৃহ-প্রকৃতি ও ৭ম CSL সঙ্গী বিশ্লেষণ",
+    specTitle: "কেপি অধ্যায় ৯: ৯ গ্রহের ৪৩ দিনের উপায়, জরুরি প্রোটোকল ও গায়ত্রী মন্ত্র",
+    gayatriTitle: "৯ গ্রহের নিজস্ব গায়ত্রী মন্ত্র (পৃষ্ঠা ৭০–৭১)",
+    book43Title: "৯ গ্রহের রোগ-লক্ষণ ও ৪৩ দিনের প্রতিকার (পৃষ্ঠা ৬৬–৬৯)",
     karakaOk: "কারক যুক্ত",
     untenCsl: "Untenanted CSL",
   },
@@ -76,16 +91,22 @@ const LABELS = {
     colAll: "सक्रिय भाव",
     untenanted: "अनटेनेंटेड ★",
     retro: "वक्री",
-    queriesTitle: "24 शास्त्रीय केपी प्रश्न विश्लेषण (नौकरी, ऋण, विवाह, मुकदमा, शिक्षा)",
-    queriesSub: "Untenanted CSL नियम, कारक लिंक एवं होरारी वक्री अस्वीकृति नियम सहित।",
-    rpPinTitle: "रूलिंग प्लैनेट्स पदानुक्रम व सूर्य/चंद्र गोचर तिथि निर्धारण",
+    queriesTitle: "50 शास्त्रीय केपी हाउस-ग्रुपिंग प्रश्न विश्लेषण",
+    queriesSub: "नौकरी/पदोन्नति, ऋण, विवाह/प्रेम, संपत्ति खरीद-बिक्री/किराया, शिक्षा, मुकदमा व स्वास्थ्य — होरारी वक्री नियमों सहित।",
+    allCategories: "सभी 50",
+    rpPinTitle: "रूलिंग प्लैनेट्स व 4-स्तरीय गोचर समय निर्धारण (वर्ष / मास / दिन / घंटा)",
+    jupWin: "गुरु गोचर वर्ष अवधि (आगामी 5 वर्ष)",
     sunWin: "सूर्य गोचर मास अवधि (आगामी 1 वर्ष)",
     moonWin: "चंद्र गोचर दिन अवधि (आगामी 30 दिन)",
+    lagnaWin: "लग्न गोचर घंटा अवधि (आगामी 24 घंटे)",
     praveshTitle: "दशा प्रवेश पद्धति (अंतर्दशा आरंभ राशि)",
     praveshSub: "अंतर्दशा आरंभ के दिन ग्रह जिस राशि में प्रवेश करता है, उस राशि स्वामी के भाव ही फल देते हैं (पृष्ठ 61)।",
-    rotTitle: "सापेक्ष भाव रोटेशन (जीवनसाथी, संतान, पिता व कर्म)",
-    specTitle: "केपी अध्याय 9: विशेष 43-दिवसीय लाल किताब उपाय व 9 ग्रह गायत्री मंत्र",
-    gayatriTitle: "नवग्रह गायत्री मंत्र",
+    rotTitle: "सभी 12 भावों का सापेक्ष लग्न रोटेशन",
+    clinicalTitle: "अध्याय 2: आयु, रोग संकेत, चिकित्सा पद्धति (Pathy) व 6/8/12 ऊर्जा सदुपयोग",
+    insightsTitle: "अध्याय 3–5: गोल्डन रूल करियर, 4था CSL संपत्ति व 7वां CSL जीवनसाथी विश्लेषण",
+    specTitle: "केपी अध्याय 9: नवग्रह 43-दिवसीय उपाय, संकट प्रोटोकॉल व गायत्री मंत्र",
+    gayatriTitle: "नवग्रह गायत्री मंत्र (पृष्ठ 70–71)",
+    book43Title: "नवग्रह रोग व 43-दिवसीय उपाय (पृष्ठ 66–69)",
     karakaOk: "कारक युक्त",
     untenCsl: "Untenanted CSL",
   },
@@ -94,19 +115,43 @@ const LABELS = {
 export function KpCanonExtensionsPanel({ extensions, language }: Props) {
   const L = LABELS[language] || LABELS.en;
   const [section, setSection] = React.useState<
-    "all" | "scripts" | "queries" | "rp" | "pravesh" | "rotations" | "remedies"
+    "all" | "scripts" | "queries" | "insights" | "clinical" | "rp" | "pravesh" | "rotations" | "remedies"
   >("all");
+  const [queryCat, setQueryCat] = React.useState<string>("all");
+  const [pivotHouse, setPivotHouse] = React.useState<number>(7);
   const show = (k: typeof section) => section === "all" || section === k;
 
   const pills: Array<{ id: typeof section; label: string }> = [
     { id: "all", label: language === "bn" ? "সবগুলো" : language === "hi" ? "सभी" : "All KP Canon" },
     { id: "scripts", label: language === "bn" ? "গ্রহ স্ক্রিপ্ট" : language === "hi" ? "ग्रह स्क्रिप्ट" : "Planet Scripts" },
-    { id: "queries", label: language === "bn" ? "২৪ প্রশ্ন-উত্তর" : language === "hi" ? "24 प्रश्न" : "24 Book Queries" },
-    { id: "rp", label: "RP Sun/Moon Pinpoint" },
+    { id: "queries", label: language === "bn" ? "৫০ প্রশ্ন-উত্তর" : language === "hi" ? "50 प्रश्न" : "50 Book Queries" },
+    { id: "insights", label: language === "bn" ? "ক্যারিয়ার/গৃহ/সঙ্গী" : language === "hi" ? "करियर/संपत्ति" : "Career & Partner" },
+    { id: "clinical", label: language === "bn" ? "স্বাস্থ্য ও কর্ম" : language === "hi" ? "स्वास्थ्य व कर्म" : "Clinical & Karma" },
+    { id: "rp", label: "RP Pinpointer" },
     { id: "pravesh", label: "Dasha Pravesh" },
-    { id: "rotations", label: language === "bn" ? "ভাব রোটেশন" : language === "hi" ? "भाव रोटेशन" : "House Rotations" },
-    { id: "remedies", label: language === "bn" ? "গায়ত্রী ও উপায়" : language === "hi" ? "गायत्री व उपाय" : "Special Remedies" },
+    { id: "rotations", label: language === "bn" ? "১২ ভাব রোটেশন" : language === "hi" ? "12 भाव रोटेशन" : "12 Rotations" },
+    { id: "remedies", label: language === "bn" ? "৪৩-দিন ও গায়ত্রী" : language === "hi" ? "43-दिन व गायत्री" : "43-Day & Gayatri" },
   ];
+
+  const categories = React.useMemo(() => {
+    const map = new Map<string, string>();
+    for (const q of extensions.comprehensive_queries || []) {
+      if (q.category && q.category_label && !map.has(q.category)) {
+        map.set(q.category, q.category_label);
+      }
+    }
+    return Array.from(map.entries());
+  }, [extensions.comprehensive_queries]);
+
+  const filteredQueries = React.useMemo(() => {
+    const all = extensions.comprehensive_queries || [];
+    return queryCat === "all" ? all : all.filter((q) => q.category === queryCat);
+  }, [extensions.comprehensive_queries, queryCat]);
+
+  const selectedRotation = React.useMemo(() => {
+    const all = extensions.house_rotations || [];
+    return all.find((r) => r.pivot_house === pivotHouse) || all[0];
+  }, [extensions.house_rotations, pivotHouse]);
 
   return (
     <div className="space-y-6">
@@ -202,7 +247,7 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
         </div>
       )}
 
-      {/* 2. 24 Classical KP Book Queries */}
+      {/* 2. 50 Categorized Classical KP Book Queries */}
       {show("queries") && (extensions.comprehensive_queries?.length ?? 0) > 0 && (
         <div className="bg-white rounded-2xl border border-amber-200 p-5 sm:p-6 shadow-xs space-y-4">
           <div>
@@ -212,8 +257,33 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
             </h3>
             <p className="text-xs text-slate-600 mt-0.5">{L.queriesSub}</p>
           </div>
+          {categories.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setQueryCat("all")}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                  queryCat === "all" ? "bg-indigo-600 text-white border-indigo-700" : "bg-slate-50 text-slate-700 border-slate-200"
+                }`}
+              >
+                {L.allCategories}
+              </button>
+              {categories.map(([cid, clabel]) => (
+                <button
+                  key={cid}
+                  type="button"
+                  onClick={() => setQueryCat(cid)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                    queryCat === cid ? "bg-indigo-600 text-white border-indigo-700" : "bg-slate-50 text-slate-700 border-slate-200"
+                  }`}
+                >
+                  {clabel}
+                </button>
+              ))}
+            </div>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
-            {extensions.comprehensive_queries!.map((q) => (
+            {filteredQueries.map((q) => (
               <div key={q.key} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/40 space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <span className="font-bold text-slate-900">{q.title}</span>
@@ -250,13 +320,137 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
                     </span>
                   )}
                 </div>
+                {q.book_note && (
+                  <p className="text-[10px] text-indigo-800 bg-indigo-50/60 px-2 py-1 rounded border border-indigo-100">
+                    {q.book_note}
+                  </p>
+                )}
               </div>
             ))}
           </div>
         </div>
       )}
 
-      {/* 3. RP Hierarchy & Sun / Moon Timing Pinpointer */}
+      {/* 3. Ch. 3-5 Deep Personalized Career, Property & Relationship Synthesis */}
+      {show("insights") && extensions.deep_life_insights && (
+        <div className="bg-white rounded-2xl border border-amber-200 p-5 sm:p-6 shadow-xs space-y-4">
+          <h3 className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <Briefcase className="w-5 h-5 text-amber-600" />
+            <span>{L.insightsTitle}</span>
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            {extensions.deep_life_insights.career_selector && (
+              <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/30 space-y-2">
+                <p className="font-bold text-amber-950">
+                  Golden Rule 1: {extensions.deep_life_insights.career_selector.tenth_csl} → {extensions.deep_life_insights.career_selector.star_lord}
+                  {extensions.deep_life_insights.career_selector.golden_house
+                    ? ` (H${toLocalizedDigits(extensions.deep_life_insights.career_selector.golden_house, language)})`
+                    : ""}
+                </p>
+                {extensions.deep_life_insights.career_selector.golden_domain && (
+                  <p className="text-slate-700 leading-relaxed">{extensions.deep_life_insights.career_selector.golden_domain}</p>
+                )}
+                {extensions.deep_life_insights.career_selector.md_ad_relation && (
+                  <p className="text-[11px] font-medium text-indigo-900 bg-white/80 p-2 rounded border border-amber-100">
+                    {extensions.deep_life_insights.career_selector.md_ad_relation}
+                  </p>
+                )}
+              </div>
+            )}
+            {extensions.deep_life_insights.property_loan && (
+              <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 space-y-2">
+                <p className="font-bold text-emerald-950">
+                  4th CSL: {extensions.deep_life_insights.property_loan.fourth_csl} · 6th CSL: {extensions.deep_life_insights.property_loan.sixth_csl}
+                </p>
+                <p className="text-slate-700 leading-relaxed">{extensions.deep_life_insights.property_loan.property_profile}</p>
+                <p className="text-[11px] text-slate-600">{extensions.deep_life_insights.property_loan.ambience_note}</p>
+                <div className="flex flex-wrap gap-1 pt-1">
+                  {extensions.deep_life_insights.property_loan.loan_mediums.map((m, idx) => (
+                    <span key={idx} className="rounded bg-white px-2 py-0.5 border border-emerald-200 text-[10px] font-semibold text-emerald-900">
+                      {m}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+            {extensions.deep_life_insights.relationship_profile && (
+              <div className="p-4 rounded-xl border border-indigo-200 bg-indigo-50/30 space-y-2">
+                <p className="font-bold text-indigo-950 flex items-center gap-1.5">
+                  <HeartHandshake className="w-4 h-4 text-indigo-600" />
+                  <span>7th CSL: {extensions.deep_life_insights.relationship_profile.seventh_csl}</span>
+                </p>
+                <p className="text-slate-700 leading-relaxed">{extensions.deep_life_insights.relationship_profile.age_difference_note}</p>
+                <p className="text-[11px] font-semibold text-indigo-900">
+                  {extensions.deep_life_insights.relationship_profile.working_partner
+                    ? language === "bn" ? "✓ কর্মজীবী জীবনসঙ্গী যোগ (৪র্থ CSL ৪/৮/১২)" : language === "hi" ? "✓ कार्यरत जीवनसाथी योग (4था CSL)" : "✓ Working Partner Yoga Active (4th CSL 4/8/12)"
+                    : language === "bn" ? "গৃহ/পারিবারিক-কেন্দ্রিক জীবনসঙ্গী" : language === "hi" ? "पारिवारिक जीवनसाथी योग" : "Homemaker / Balanced Domestic Partner"}
+                </p>
+                <div className="flex flex-wrap gap-1">
+                  {extensions.deep_life_insights.relationship_profile.meeting_mediums.map((mm, idx) => (
+                    <span key={idx} className="rounded bg-white px-2 py-0.5 border border-indigo-200 text-[10px] font-semibold text-indigo-900">
+                      {mm}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* 4. Clinical, Pathy & Positive 6/8/12 GST Karma Utilization */}
+      {show("clinical") && extensions.clinical_profile && (
+        <div className="bg-white rounded-2xl border border-amber-200 p-5 sm:p-6 shadow-xs space-y-4">
+          <h3 className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+            <Stethoscope className="w-5 h-5 text-amber-600" />
+            <span>{L.clinicalTitle}</span>
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            {extensions.clinical_profile.longevity && (
+              <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5">
+                <p className="font-bold text-slate-900">1st CSL ({extensions.clinical_profile.longevity.csl} → {extensions.clinical_profile.longevity.star})</p>
+                <p className="font-extrabold text-amber-900">{extensions.clinical_profile.longevity.label}</p>
+                <p className="text-[11px] text-slate-600">
+                  +[{extensions.clinical_profile.longevity.favorable_hits.map((h) => toLocalizedDigits(h, language)).join(",") || "—"}]
+                </p>
+              </div>
+            )}
+            {extensions.clinical_profile.recommended_pathy && (
+              <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-1.5">
+                <p className="font-bold text-emerald-950">5th CSL Pathy ({extensions.clinical_profile.recommended_pathy.guiding_planet})</p>
+                <p className="font-semibold text-emerald-900">{extensions.clinical_profile.recommended_pathy.pathy}</p>
+              </div>
+            )}
+            {extensions.clinical_profile.disease_profile && (
+              <div className="p-4 rounded-xl border border-rose-200 bg-rose-50/30 space-y-1.5">
+                <p className="font-bold text-rose-950">6th CSL ({extensions.clinical_profile.disease_profile.sixth_csl})</p>
+                <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-700">
+                  {extensions.clinical_profile.disease_profile.vulnerabilities.map((v, i) => (
+                    <li key={i}>{v}</li>
+                  ))}
+                </ul>
+                {extensions.clinical_profile.disease_profile.horary_doctor_note && (
+                  <p className="text-[10px] font-bold text-rose-800 pt-1">
+                    {extensions.clinical_profile.disease_profile.horary_doctor_note}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
+          {(extensions.clinical_profile.karma_utilization?.length ?? 0) > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
+              {extensions.clinical_profile.karma_utilization!.map((k) => (
+                <div key={k.house} className="p-3 rounded-xl border border-amber-200 bg-amber-50/50 space-y-1">
+                  <p className="font-bold text-amber-950">{k.title}</p>
+                  <p className="text-[11px] text-slate-700 leading-relaxed">{k.guidance}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 5. RP Hierarchy & 4-Scale Timing Pinpointer */}
       {show("rp") && extensions.rp_transit_pinpointer && (
         <div className="bg-white rounded-2xl border border-amber-200 p-5 sm:p-6 shadow-xs space-y-4">
           <h3 className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
@@ -280,41 +474,30 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/40 space-y-2">
-              <h4 className="font-bold text-amber-900">{L.sunWin}</h4>
-              {(extensions.rp_transit_pinpointer.sun_month_windows || []).length > 0 ? (
-                extensions.rp_transit_pinpointer.sun_month_windows!.map((w, idx) => (
-                  <div key={idx} className="p-2 rounded bg-white border border-amber-100 flex justify-between">
-                    <span className="font-semibold text-slate-900">
-                      {w.sign} ({w.sign_lord} / {w.star_lord})
-                    </span>
-                    <span className="tabular-nums text-amber-900 font-bold">
-                      {toLocalizedDigits(w.start_date, language)} – {toLocalizedDigits(w.end_date, language)}
-                    </span>
-                  </div>
-                ))
-              ) : (
-                <p className="text-slate-500">—</p>
-              )}
-            </div>
-
-            <div className="p-4 rounded-xl border border-indigo-200 bg-indigo-50/40 space-y-2">
-              <h4 className="font-bold text-indigo-900">{L.moonWin}</h4>
-              {(extensions.rp_transit_pinpointer.moon_day_windows || []).length > 0 ? (
-                extensions.rp_transit_pinpointer.moon_day_windows!.map((w, idx) => (
-                  <div key={idx} className="p-2 rounded bg-white border border-indigo-100 flex justify-between">
-                    <span className="font-semibold text-slate-900">
-                      {w.sign} ({w.sign_lord} / {w.star_lord})
-                    </span>
-                    <span className="tabular-nums text-indigo-900 font-bold">
-                      {toLocalizedDigits(w.start_date, language)} – {toLocalizedDigits(w.end_date, language)}
-                    </span>
-                  </div>
-                ))
-              ) : (
-                <p className="text-slate-500">—</p>
-              )}
-            </div>
+            {[
+              { title: L.jupWin, rows: extensions.rp_transit_pinpointer.jupiter_year_windows, cls: "border-emerald-200 bg-emerald-50/40", hdr: "text-emerald-900", badge: "text-emerald-900" },
+              { title: L.sunWin, rows: extensions.rp_transit_pinpointer.sun_month_windows, cls: "border-amber-200 bg-amber-50/40", hdr: "text-amber-900", badge: "text-amber-900" },
+              { title: L.moonWin, rows: extensions.rp_transit_pinpointer.moon_day_windows, cls: "border-indigo-200 bg-indigo-50/40", hdr: "text-indigo-900", badge: "text-indigo-900" },
+              { title: L.lagnaWin, rows: extensions.rp_transit_pinpointer.lagna_hour_windows, cls: "border-purple-200 bg-purple-50/40", hdr: "text-purple-900", badge: "text-purple-900" },
+            ].map((blk, bi) => (
+              <div key={bi} className={`p-4 rounded-xl border space-y-2 ${blk.cls}`}>
+                <h4 className={`font-bold ${blk.hdr}`}>{blk.title}</h4>
+                {(blk.rows || []).length > 0 ? (
+                  blk.rows!.map((w, idx) => (
+                    <div key={idx} className="p-2 rounded bg-white border border-slate-200/70 flex justify-between gap-2">
+                      <span className="font-semibold text-slate-900">
+                        {w.sign} ({w.sign_lord} / {w.star_lord})
+                      </span>
+                      <span className={`tabular-nums font-bold shrink-0 ${blk.badge}`}>
+                        {toLocalizedDigits(w.start_date, language)} – {toLocalizedDigits(w.end_date, language)}
+                      </span>
+                    </div>
+                  ))
+                ) : (
+                  <p className="text-slate-500">—</p>
+                )}
+              </div>
+            ))}
           </div>
 
           {extensions.rp_transit_pinpointer.lagna_hour_rule && (
@@ -325,7 +508,7 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
         </div>
       )}
 
-      {/* 4. Dasha Pravesh Paddhati */}
+      {/* 6. Dasha Pravesh Paddhati */}
       {show("pravesh") && (extensions.dasha_pravesh?.length ?? 0) > 0 && (
         <div className="bg-white rounded-2xl border border-amber-200 p-5 sm:p-6 shadow-xs space-y-4">
           <div>
@@ -335,7 +518,7 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
             </h3>
             <p className="text-xs text-slate-600 mt-0.5">{L.praveshSub}</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
             {extensions.dasha_pravesh!.map((dp, idx) => (
               <div
                 key={idx}
@@ -343,7 +526,7 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
                   dp.is_current ? "border-amber-400 bg-amber-50/60" : "border-slate-200 bg-white"
                 }`}
               >
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="font-bold text-slate-900">
                     {dp.md_lord} / {dp.ad_lord}
                   </span>
@@ -361,41 +544,55 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
         </div>
       )}
 
-      {/* 5. Relative Bhava Rotation */}
+      {/* 7. All 12 Lagna Relative Bhava Rotations */}
       {show("rotations") && (extensions.house_rotations?.length ?? 0) > 0 && (
         <div className="bg-white rounded-2xl border border-amber-200 p-5 sm:p-6 shadow-xs space-y-4">
           <h3 className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
             <Compass className="w-5 h-5 text-amber-600" />
             <span>{L.rotTitle}</span>
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div className="flex flex-wrap gap-1.5">
             {extensions.house_rotations!.map((rot) => (
-              <div key={rot.pivot_house} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
-                <h4 className="font-bold text-slate-900">{rot.title}</h4>
-                <div className="grid grid-cols-4 gap-1.5 text-[11px]">
-                  {rot.rows.map((r) => (
-                    <div key={r.relative_house} className="p-1.5 rounded bg-white border border-slate-200 text-center">
-                      <div className="font-bold text-amber-800">
-                        {toLocalizedDigits(r.relative_house, language)}→{toLocalizedDigits(r.natal_house, language)}
-                      </div>
-                      <div className="text-slate-700 font-semibold truncate">{r.csl}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
+              <button
+                key={rot.pivot_house}
+                type="button"
+                onClick={() => setPivotHouse(rot.pivot_house)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                  (selectedRotation?.pivot_house ?? 7) === rot.pivot_house
+                    ? "bg-amber-500 text-white border-amber-600"
+                    : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50"
+                }`}
+              >
+                H{toLocalizedDigits(rot.pivot_house, language)}
+              </button>
             ))}
           </div>
+          {selectedRotation && (
+            <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2.5">
+              <h4 className="font-bold text-sm text-slate-900">{selectedRotation.title}</h4>
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 text-xs">
+                {selectedRotation.rows.map((r) => (
+                  <div key={r.relative_house} className="p-2 rounded bg-white border border-slate-200 text-center">
+                    <div className="font-bold text-amber-800">
+                      {toLocalizedDigits(r.relative_house, language)} → H{toLocalizedDigits(r.natal_house, language)}
+                    </div>
+                    <div className="text-slate-800 font-semibold truncate">{r.csl}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
-      {/* 6. Special 43-Day Remedies & 9 Planetary Gayatri Mantras */}
+      {/* 8. Special 43-Day Book Remedies, Protocols & Exact 9 Gayatris */}
       {show("remedies") && extensions.special_remedies_and_gayatri && (
         <div className="bg-white rounded-2xl border border-amber-200 p-5 sm:p-6 shadow-xs space-y-5">
           <h3 className="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
             <Flame className="w-5 h-5 text-amber-600" />
             <span>{L.specTitle}</span>
           </h3>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
             {(extensions.special_remedies_and_gayatri.protocols || []).map((pr) => (
               <div key={pr.id} className="p-3.5 rounded-xl border border-amber-200 bg-amber-50/40 space-y-1">
                 <p className="font-bold text-amber-950 flex items-center gap-1.5">
@@ -406,6 +603,20 @@ export function KpCanonExtensionsPanel({ extensions, language }: Props) {
               </div>
             ))}
           </div>
+          {(extensions.special_remedies_and_gayatri.planetary_43day_remedies?.length ?? 0) > 0 && (
+            <div className="space-y-2">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-amber-900">{L.book43Title}</h4>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
+                {extensions.special_remedies_and_gayatri.planetary_43day_remedies!.map((pr) => (
+                  <div key={pr.planet_key} className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1">
+                    <p className="font-bold text-slate-900">{pr.planet}</p>
+                    <p className="text-[10px] text-rose-800 font-medium">{pr.diseases}</p>
+                    <p className="text-[11px] text-slate-700 leading-relaxed">{pr.remedy}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="space-y-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-900 flex items-center gap-1.5">
               <Activity className="w-4 h-4 text-indigo-600" />
