@@ -3636,6 +3636,73 @@ export default function KundliMatchingPage() {
                             </tbody>
                           </table>
                         </div>
+
+                        {[
+                          {
+                            title:
+                              language === "bn"
+                                ? "চলমান অন্তর্দশা (Minor Dasha)"
+                                : language === "hi"
+                                ? "सक्रिय अंतर्दशा (Minor Dasha)"
+                                : "Active Antardasha Periods (Minor)",
+                            rows: side.dasha.current_antardasha_periods,
+                            active: side.dasha.current_antardasha,
+                          },
+                          {
+                            title:
+                              language === "bn"
+                                ? "চলমান প্রত্যন্তর্দশা (Sub-Minor)"
+                                : language === "hi"
+                                ? "सक्रिय प्रत्यंतर्दशा (Sub-Minor)"
+                                : "Active Pratyantardasha Periods (Sub-Minor)",
+                            rows: side.dasha.current_pratyantardasha_periods,
+                            active: side.dasha.current_pratyantardasha,
+                          },
+                          {
+                            title:
+                              language === "bn"
+                                ? "চলমান সূক্ষ্ম দশা (Sookshma)"
+                                : language === "hi"
+                                ? "सक्रिय सूक्ष्म दशा (Sookshma)"
+                                : "Active Sookshma Dasha Periods",
+                            rows: side.dasha.current_sookshma_periods,
+                            active: side.sookshma || "",
+                          },
+                        ].map(
+                          (sub) =>
+                            sub.rows &&
+                            sub.rows.length > 0 && (
+                              <div key={sub.title} className="pt-2 border-t border-amber-100">
+                                <h5 className="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1.5">
+                                  {sub.title}
+                                </h5>
+                                <div className="overflow-x-auto">
+                                  <table className="w-full text-left border-collapse text-[11px]">
+                                    <tbody className="divide-y divide-amber-50">
+                                      {sub.rows.map((sr, sIdx) => (
+                                        <tr
+                                          key={`${sub.title}-${sIdx}`}
+                                          className={
+                                            sr.planet === sub.active
+                                              ? "bg-amber-50/90 font-bold text-amber-950"
+                                              : "text-slate-600"
+                                          }
+                                        >
+                                          <td className="py-1 pr-2">{sr.planet}</td>
+                                          <td className="py-1 pr-2 tabular-nums">
+                                            {toLocalizedDigits(sr.start_date, language)}
+                                          </td>
+                                          <td className="py-1 tabular-nums">
+                                            {toLocalizedDigits(sr.end_date, language)}
+                                          </td>
+                                        </tr>
+                                      ))}
+                                    </tbody>
+                                  </table>
+                                </div>
+                              </div>
+                            )
+                        )}
                       </div>
                     ))}
                   </div>
@@ -3726,6 +3793,60 @@ export default function KundliMatchingPage() {
                           ))}
                         </div>
                       )}
+
+                      {[
+                        {
+                          title:
+                            language === "bn"
+                              ? "প্রেম, বিশ্বস্ততা ও পুনর্মিলন (BNN Love)"
+                              : language === "hi"
+                              ? "प्रेम, निष्ठा व सुलह सूत्र (BNN Love)"
+                              : "BNN Love, Loyalty & Reconciliation",
+                          items: [
+                            ...(result.advanced_synastry.bnn.groom_love_insights || []),
+                            ...(result.advanced_synastry.bnn.bride_love_insights || []),
+                          ],
+                        },
+                        {
+                          title:
+                            language === "bn"
+                              ? "দাম্পত্য বিবাদ, আইনি সুরক্ষা ও মধ্যস্থতা (BNN Disputes)"
+                              : language === "hi"
+                              ? "दांपत्य विवाद, मध्यस्थता व सुरक्षा (BNN Disputes)"
+                              : "BNN Marital Disputes, Legal & Elders Shield",
+                          items: [
+                            ...(result.advanced_synastry.bnn.groom_disputes_insights || []),
+                            ...(result.advanced_synastry.bnn.bride_disputes_insights || []),
+                          ],
+                        },
+                        {
+                          title:
+                            language === "bn"
+                              ? "সন্তান যোগ, সময় ও চিকিৎসা সূত্র (BNN Progeny Deep-Dive)"
+                              : language === "hi"
+                              ? "संतान योग, समय व चिकित्सा सूत्र (BNN Progeny)"
+                              : "BNN Childbirth & Progeny Deep-Dive",
+                          items: [
+                            ...(result.advanced_synastry.bnn.bride_progeny_insights || []),
+                            ...(result.advanced_synastry.bnn.groom_progeny_insights || []),
+                          ],
+                        },
+                      ].map(
+                        (sec) =>
+                          sec.items.length > 0 && (
+                            <div key={sec.title} className="bg-amber-50/40 rounded-xl border border-amber-100 p-3.5 space-y-2">
+                              <h4 className="text-xs font-bold text-amber-900">{sec.title}</h4>
+                              <ul className="space-y-1.5 text-xs text-slate-700">
+                                {sec.items.slice(0, 6).map((it, idx) => (
+                                  <li key={idx}>
+                                    <span className="font-semibold text-slate-900">{it.headline}: </span>
+                                    <span>{it.detail}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )
+                      )}
                     </div>
                   )}
 
@@ -3763,6 +3884,20 @@ export default function KundliMatchingPage() {
                                     {toLocalizedDigits(p.d.signified_houses.join(", "), language)}
                                   </div>
                                   <p className="text-slate-800">{p.d.verdict}</p>
+                                  {p.d.age_difference_note && (
+                                    <div className="text-[11px] text-slate-600">• {p.d.age_difference_note}</div>
+                                  )}
+                                  {p.d.meeting_channel_note && (
+                                    <div className="text-[11px] text-slate-600">• {p.d.meeting_channel_note}</div>
+                                  )}
+                                  {p.d.partner_profession_note && (
+                                    <div className="text-[11px] text-slate-600">• {p.d.partner_profession_note}</div>
+                                  )}
+                                  {p.d.risk_flags && p.d.risk_flags.length > 0 && (
+                                    <div className="text-[11px] text-rose-700 font-semibold">
+                                      ⚠ {p.d.risk_flags.join(" · ")}
+                                    </div>
+                                  )}
                                 </div>
                               )
                           )}
@@ -3818,6 +3953,26 @@ export default function KundliMatchingPage() {
                               {result.advanced_synastry.d9_jaimini.bride_upapada}
                             </strong>
                           </div>
+                          {result.advanced_synastry.d9_jaimini.groom_d9_7th_lord && (
+                            <div className="rounded-xl bg-amber-50/50 border border-amber-100 p-3">
+                              <span className="text-slate-500 block">
+                                {result.groom.name} — D9 7th Lord
+                              </span>
+                              <strong className="text-slate-900">
+                                {result.advanced_synastry.d9_jaimini.groom_d9_7th_lord}
+                              </strong>
+                            </div>
+                          )}
+                          {result.advanced_synastry.d9_jaimini.bride_d9_7th_lord && (
+                            <div className="rounded-xl bg-amber-50/50 border border-amber-100 p-3">
+                              <span className="text-slate-500 block">
+                                {result.bride.name} — D9 7th Lord
+                              </span>
+                              <strong className="text-slate-900">
+                                {result.advanced_synastry.d9_jaimini.bride_d9_7th_lord}
+                              </strong>
+                            </div>
+                          )}
                         </div>
                         <p className="text-xs text-slate-700 leading-relaxed">
                           {result.advanced_synastry.d9_jaimini.lagna_synastry_note}
@@ -3842,8 +3997,8 @@ export default function KundliMatchingPage() {
                         </h3>
                         <ul className="space-y-2 text-xs text-slate-700">
                           {[
-                            ...result.advanced_synastry.siddh_sutras.groom_sutras.slice(0, 3),
-                            ...result.advanced_synastry.siddh_sutras.bride_sutras.slice(0, 3),
+                            ...result.advanced_synastry.siddh_sutras.groom_sutras,
+                            ...result.advanced_synastry.siddh_sutras.bride_sutras,
                           ].map((s, idx) => (
                             <li key={idx} className="rounded-xl bg-amber-50/40 border border-amber-100 p-2.5">
                               <strong className="block text-slate-900">{s.title}</strong>
@@ -3851,6 +4006,26 @@ export default function KundliMatchingPage() {
                             </li>
                           ))}
                         </ul>
+                        {result.advanced_synastry.siddh_sutras.astro_vastu_remedies &&
+                          result.advanced_synastry.siddh_sutras.astro_vastu_remedies.length > 0 && (
+                            <div className="pt-2 border-t border-amber-100">
+                              <h4 className="text-xs font-bold text-amber-900 mb-1.5">
+                                {language === "bn"
+                                  ? "অ্যাস্ট্রো-বাস্তু ও গৃহশান্তি"
+                                  : language === "hi"
+                                  ? "एस्ट्रो-वास्तु व गृह शांति"
+                                  : "Siddh Astro-Vastu & Peace"}
+                              </h4>
+                              <ul className="space-y-1.5 text-xs text-slate-700">
+                                {result.advanced_synastry.siddh_sutras.astro_vastu_remedies.slice(0, 4).map((v, vIdx) => (
+                                  <li key={vIdx} className="rounded-lg bg-emerald-50/50 border border-emerald-100 p-2">
+                                    <strong className="block text-emerald-950">{v.title}</strong>
+                                    <span>{v.description}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
                       </div>
                     )}
 
@@ -3866,6 +4041,12 @@ export default function KundliMatchingPage() {
                         <p className="text-xs text-slate-700">
                           {result.advanced_synastry.lal_kitab.seventh_house_note}
                         </p>
+                        {result.advanced_synastry.lal_kitab.stri_or_putra_rin &&
+                          result.advanced_synastry.lal_kitab.stri_or_putra_rin.length > 0 && (
+                            <p className="text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                              {result.advanced_synastry.lal_kitab.stri_or_putra_rin.join(" · ")}
+                            </p>
+                          )}
                         {result.advanced_synastry.lal_kitab.couple_remedies.length > 0 && (
                           <ul className="space-y-1.5 text-xs text-slate-700 list-disc pl-4">
                             {result.advanced_synastry.lal_kitab.couple_remedies.map((rem, idx) => (

@@ -1857,6 +1857,9 @@ export interface PersonDashaOverview {
   current_antardasha: string;
   current_pratyantardasha: string;
   dasha_sequence: DashaPeriodItem[];
+  current_antardasha_periods?: DashaPeriodItem[];
+  current_pratyantardasha_periods?: DashaPeriodItem[];
+  current_sookshma_periods?: DashaPeriodItem[];
 }
 
 export interface DashaComparisonResult {
@@ -1911,6 +1914,10 @@ export interface KundliMatchingResult {
       links: { label: string; tone: string; detail: string }[];
       groom_marriage_insights: { headline?: string; detail?: string; rule_ref?: string }[];
       bride_marriage_insights: { headline?: string; detail?: string; rule_ref?: string }[];
+      groom_love_insights?: { headline?: string; detail?: string; rule_ref?: string }[];
+      bride_love_insights?: { headline?: string; detail?: string; rule_ref?: string }[];
+      groom_disputes_insights?: { headline?: string; detail?: string; rule_ref?: string }[];
+      bride_disputes_insights?: { headline?: string; detail?: string; rule_ref?: string }[];
       progeny_verified: boolean;
       progeny_summary: string;
       bride_progeny_insights: { headline?: string; detail?: string; rule_ref?: string }[];
@@ -1927,6 +1934,10 @@ export interface KundliMatchingResult {
         caution_houses: number[];
         promise_band: string;
         marriage_style: string;
+        age_difference_note?: string;
+        meeting_channel_note?: string;
+        partner_profession_note?: string;
+        risk_flags?: string[];
         verdict: string;
       };
       bride?: {
@@ -1939,6 +1950,10 @@ export interface KundliMatchingResult {
         caution_houses: number[];
         promise_band: string;
         marriage_style: string;
+        age_difference_note?: string;
+        meeting_channel_note?: string;
+        partner_profession_note?: string;
+        risk_flags?: string[];
         verdict: string;
       };
     } | null;
@@ -1950,6 +1965,8 @@ export interface KundliMatchingResult {
       bride_darakaraka: string;
       groom_upapada: string;
       bride_upapada: string;
+      groom_d9_7th_lord?: string;
+      bride_d9_7th_lord?: string;
       ul_cross_good: boolean;
       d9_venus_mars_distance: number;
       d9_note: string;
@@ -1957,10 +1974,14 @@ export interface KundliMatchingResult {
     siddh_sutras?: {
       groom_sutras: { title: string; description: string; rule_ref: string }[];
       bride_sutras: { title: string; description: string; rule_ref: string }[];
+      astro_vastu_remedies?: { title: string; description: string; rule_ref: string }[];
     } | null;
     lal_kitab?: {
       groom_debts: { name: string; remedy: string; source: string }[];
       bride_debts: { name: string; remedy: string; source: string }[];
+      groom_chart_kinds?: string[];
+      bride_chart_kinds?: string[];
+      stri_or_putra_rin?: string[];
       seventh_house_note: string;
       couple_remedies: string[];
     } | null;
