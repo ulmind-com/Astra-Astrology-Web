@@ -1513,13 +1513,13 @@ export const numerologyApi = {
   calculate: (body: NumerologyCalculateRequest) =>
     api.post<NumerologyCalculateResponse>(endpoints.numerology.calculate, body),
 
-  analyzeName: (body: { name: string; mulank?: number; bhagyank?: number }) =>
+  analyzeName: (body: { name: string; mulank?: number; bhagyank?: number; language?: "en" | "bn" | "hi" }) =>
     api.post<NameAnalysisResponse>(endpoints.numerology.name, body),
 
   correctName: (body: NameCorrectionRequest) =>
     api.post<NameCorrectionResponse>(endpoints.numerology.nameCorrect, body),
 
-  analyzeMobile: (body: { mobile_number: string; mulank?: number; bhagyank?: number; birth_date?: string }) =>
+  analyzeMobile: (body: { mobile_number: string; mulank?: number; bhagyank?: number; birth_date?: string; language?: "en" | "bn" | "hi" }) =>
     api.post<MobileAnalysisResponse>(endpoints.numerology.mobile, body),
 
   compareMobile: (body: MobileCompareRequest) =>
@@ -1530,6 +1530,9 @@ export const numerologyApi = {
 
   auditVehicleBank: (body: VehicleBankAuditRequest) =>
     api.post<VehicleBankAuditResponse>(endpoints.numerology.vehicleBank, body),
+
+  compatibility: (body: import("@/types/numerology").CoupleNumerologyRequest) =>
+    api.post<import("@/types/numerology").CoupleNumerologyResponse>(endpoints.numerology.compatibility, body),
 
   getProfile: (number: number) =>
     api.get<MulankProfile>(endpoints.numerology.profile(number)),

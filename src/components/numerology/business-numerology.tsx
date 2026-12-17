@@ -46,6 +46,7 @@ export function BusinessNumerologySection({
         industry,
         owner_mulank: mNum,
         owner_bhagyank: bNum,
+        language,
       });
       if (res) {
         setResult(res);

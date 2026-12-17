@@ -138,10 +138,31 @@ export interface NameAnalysisResponse {
   first_letter_vibration: string;
   active_sutras?: ActiveMasterSutra[];
   calling_names_warning?: string | null;
+  component_breakdown?: NameComponentItem[];
+  calling_names_analyses?: CallingNameAnalysisItem[];
+  name_number_eligibility?: string | null;
   harmony_with_mulank: string;
   harmony_with_bhagyank: string;
   overall_name_verdict: string;
   recommendation: string;
+}
+
+export interface NameComponentItem {
+  role: string;
+  text: string;
+  compound: number;
+  root: number;
+  harmony: string;
+}
+
+export interface CallingNameAnalysisItem {
+  calling_name: string;
+  chaldean_total: number;
+  single_number: number;
+  compound_number: number;
+  compound_name: string;
+  harmony_with_mulank: string;
+  sound_vibration_score: number;
 }
 
 export interface MobileConjunctionPair {
@@ -161,6 +182,28 @@ export interface MobileLShape {
   meaning: string;
 }
 
+export interface MobileFourthAspect {
+  pair_code: string;
+  from_digit: number;
+  to_digit: number;
+  meaning: string;
+}
+
+export interface MissingDobCompensation {
+  dob_missing_digits: number[];
+  filled_by_mobile: number[];
+  still_missing: number[];
+  summary: string;
+}
+
+export interface LuckyPinSuggestion {
+  length: number;
+  pin_suggestion: string;
+  root_total: number;
+  missing_dob_included: number[];
+  note: string;
+}
+
 export interface MobileAnalysisResponse {
   mobile_number: string;
   total_sum: number;
@@ -178,6 +221,12 @@ export interface MobileAnalysisResponse {
   profession_affinity: string[];
   warnings_avoid: string[];
   overall_verdict: string;
+  fourth_aspects?: MobileFourthAspect[];
+  missing_dob_compensation?: MissingDobCompensation | null;
+  charging_direction?: string | null;
+  lucky_pins?: LuckyPinSuggestion[];
+  last_six_summary?: string | null;
+  last_two_digits_alert?: string | null;
 }
 
 export interface NumerologyCalculateRequest {
@@ -187,6 +236,8 @@ export interface NumerologyCalculateRequest {
   mobile_number?: string;
   prediction_year?: number;
   calling_names_count?: number;
+  calling_names?: string[];
+  language?: "en" | "bn" | "hi";
 }
 
 export interface VedicGridCell {
@@ -267,6 +318,26 @@ export interface VedicNumerologyReport {
   dasha_cycle: VedicDashaPeriod[];
 }
 
+export interface ActiveDashaInsight {
+  sd: {
+    level: string;
+    number: number;
+    planet: string;
+    start_datetime: string;
+    end_datetime: string;
+    duration_hours: number;
+  };
+  synergy_band_pct: number;
+  synergy_band_label: string;
+  four_domains: {
+    pair_title: string;
+    business: string;
+    relationships: string;
+    health: string;
+    career: string;
+  };
+}
+
 export interface NumerologyCalculateResponse {
   name: string;
   birth_date: string;
@@ -281,6 +352,7 @@ export interface NumerologyCalculateResponse {
   digit_repetitions: DigitRepetitionItem[];
   missing_numbers_remedies: MissingNumberRemedy[];
   dasha_timeline: NumerologyDashaPeriod[];
+  active_dasha_insight?: ActiveDashaInsight | null;
   name_analysis: NameAnalysisResponse;
   mobile_analysis: MobileAnalysisResponse | null;
   vedic_numerology?: VedicNumerologyReport | null;
@@ -320,6 +392,7 @@ export interface MobileCompareRequest {
   bhagyank?: number;
   profession?: string;
   birth_date?: string;
+  language?: "en" | "bn" | "hi";
 }
 
 export interface MobileComparisonItem {
@@ -346,6 +419,7 @@ export interface BusinessNumerologyRequest {
   industry: string;
   owner_mulank?: number;
   owner_bhagyank?: number;
+  language?: "en" | "bn" | "hi";
 }
 
 export interface BusinessNumerologyResponse {
@@ -366,6 +440,36 @@ export interface VehicleBankAuditRequest {
   input_string: string;
   mulank?: number;
   bhagyank?: number;
+  language?: "en" | "bn" | "hi";
+}
+
+export interface CoupleNumerologyRequest {
+  partner_a_name: string;
+  partner_a_dob: string;
+  partner_b_name: string;
+  partner_b_dob: string;
+  language?: "en" | "bn" | "hi";
+}
+
+export interface CouplePartnerProfile {
+  name: string;
+  mulank: number;
+  bhagyank: number;
+  planet: string;
+  missing_digits: number[];
+}
+
+export interface CoupleNumerologyResponse {
+  partner_a: CouplePartnerProfile;
+  partner_b: CouplePartnerProfile;
+  compatibility_score: number;
+  verdict: string;
+  mulank_relation: string;
+  bhagyank_relation: string;
+  name_relation: string;
+  partner_b_fills_a_missing: number[];
+  partner_a_fills_b_missing: number[];
+  summary: string;
 }
 
 export interface VehicleBankAuditResponse {

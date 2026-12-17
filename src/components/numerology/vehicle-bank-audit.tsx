@@ -50,6 +50,7 @@ export function VehicleBankAuditSection({
         audit_type: auditType,
         mulank: currentMulank,
         bhagyank: currentBhagyank,
+        language,
       });
       if (res) {
         setResult(res);

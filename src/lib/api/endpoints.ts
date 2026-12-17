@@ -239,6 +239,7 @@ export const endpoints = {
     mobileCompare: "/numerology/mobile/compare",
     business: "/numerology/business",
     vehicleBank: "/numerology/vehicle-bank",
+    compatibility: "/numerology/compatibility",
     profile: (num: number) => `/numerology/profile/${num}`,
   },
 

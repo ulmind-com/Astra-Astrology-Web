@@ -76,6 +76,7 @@ export function MobileComparisonSection({
         bhagyank: currentBhagyank,
         profession,
         birth_date: birthDate || undefined,
+        language,
       });
       if (res) {
         setResult(res);

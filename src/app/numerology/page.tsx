@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Sparkles,
   Hash,
@@ -31,6 +32,8 @@ import {
   Activity,
   ShieldCheck,
   Home,
+  Users,
+  Bot,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -51,6 +54,13 @@ import { NameCorrectionSection } from "@/components/numerology/name-correction";
 import { MobileComparisonSection } from "@/components/numerology/mobile-comparison";
 import { BusinessNumerologySection } from "@/components/numerology/business-numerology";
 import { VehicleBankAuditSection } from "@/components/numerology/vehicle-bank-audit";
+import {
+  CoupleNumerologySection,
+  NumerologyDashaDeepPanel,
+  NumerologyDobBhagyankPanel,
+  NumerologyMobileAdvancedPanel,
+  NumerologyNameAdvancedPanel,
+} from "@/components/numerology/numerology-advanced-sections";
 import { NUMEROLOGY_I18N } from "@/lib/numerology-translations";
 import { cn } from "@/lib/utils";
 import type { NumerologyCalculateResponse } from "@/types/numerology";
@@ -92,6 +102,7 @@ export default function NumerologyPage() {
   const [coinModalOpen, setCoinModalOpen] = React.useState(false);
   const [coinModalReason, setCoinModalReason] = React.useState<"unauthorized" | "insufficient_coins" | "disabled">("insufficient_coins");
 
+  const router = useRouter();
   const { language, setLanguage } = useLanguage();
   const t = NUMEROLOGY_I18N[language] || NUMEROLOGY_I18N.en;
   const [fullName, setFullName] = React.useState("Samiran Sasmal");
@@ -100,6 +111,7 @@ export default function NumerologyPage() {
   const [mobileNumber, setMobileNumber] = React.useState("9876543210");
   const [predictionYear, setPredictionYear] = React.useState<number>(new Date().getFullYear());
   const [callingNamesCount, setCallingNamesCount] = React.useState<number>(1);
+  const [callingNamesInput, setCallingNamesInput] = React.useState<string>("");
 
   const [loading, setLoading] = React.useState(false);
   const [data, setData] = React.useState<NumerologyCalculateResponse | null>(null);
@@ -114,6 +126,7 @@ export default function NumerologyPage() {
     | "vehicle_bank"
     | "remedies"
     | "profile"
+    | "couple"
   >("loshu");
   const hasAutoFilled = React.useRef(false);
 
@@ -156,6 +169,12 @@ export default function NumerologyPage() {
       return;
     }
 
+    const parsedCallingNames = callingNamesInput
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .slice(0, 5);
+
     setLoading(true);
     try {
       const res = await numerologyApi.calculate({
@@ -164,7 +183,9 @@ export default function NumerologyPage() {
         gender,
         mobile_number: mobileNumber.trim() ? mobileNumber.trim() : undefined,
         prediction_year: predictionYear || undefined,
-        calling_names_count: callingNamesCount,
+        calling_names_count: Math.max(callingNamesCount, parsedCallingNames.length ? 1 + parsedCallingNames.length : 1),
+        calling_names: parsedCallingNames.length ? parsedCallingNames : undefined,
+        language,
       });
       if (res) {
         setData(res);
@@ -196,6 +217,54 @@ export default function NumerologyPage() {
       setLoading(false);
     }
   };
+
+  const handleAskAiAboutNumerology = React.useCallback(() => {
+    if (!data) return;
+    const parts = birthDate.split("-");
+    const py = parseInt(parts[0] || "1995", 10) || 1995;
+    const pm = parseInt(parts[1] || "1", 10) || 1;
+    const pd = parseInt(parts[2] || "1", 10) || 1;
+    const birthDetails = {
+      name: data.name || fullName.trim() || "Seeker",
+      gender,
+      day: pd,
+      month: pm,
+      year: py,
+      hour: 12,
+      minute: 0,
+      place: "Kolkata, India",
+      lat: 22.5726,
+      lon: 88.3639,
+      timezone: 5.5,
+    };
+    const kundliContext = {
+      source_tool: "numerology_calculator",
+      numerology: {
+        mulank: data.mulank.number,
+        bhagyank: data.bhagyank.number,
+        kua_number: data.kua_number,
+        personal_year: data.year_prediction_number,
+        personal_year_summary: data.year_prediction_summary,
+        name_compound: data.name_analysis.compound_number,
+        name_single: data.name_analysis.single_number,
+        mobile_compound: data.mobile_analysis?.compound_number ?? null,
+        mobile_single: data.mobile_analysis?.single_digit ?? null,
+        active_dasha: data.dasha_timeline,
+        active_dasha_insight: data.active_dasha_insight ?? null,
+        vedic_yogas: (data.vedic_numerology?.yogas || []).filter((y) => y.is_active).map((y) => y.name_en),
+      },
+    };
+    const label = `${birthDetails.name} • M:${data.mulank.number} / D:${data.bhagyank.number}`;
+    try {
+      sessionStorage.setItem(
+        "astra_kundli_ai_context",
+        JSON.stringify({ birthDetails, kundliContext, label }),
+      );
+      router.push(`/ai-astrologer?source=kundli&k=${Date.now()}`);
+    } catch {
+      toast.error(language === "bn" ? "AI চ্যাট খুলতে সমস্যা হয়েছে" : "Failed to open AI Astrologer");
+    }
+  }, [data, birthDate, fullName, gender, language, router]);
 
   return (
     <div className="min-h-screen bg-[#fbf6f3]/70 text-stone-900 flex flex-col font-sans pb-24 selection:bg-amber-100 selection:text-amber-900">
@@ -345,10 +414,24 @@ export default function NumerologyPage() {
             <Building2 className="size-4 text-indigo-600 dark:text-indigo-400" />
             {t.suiteBusiness}
           </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab("couple")}
+            className={cn(
+              "flex items-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all shrink-0 cursor-pointer",
+              activeTab === "couple"
+                ? "bg-brand-500 text-ink-950 shadow-xs font-black"
+                : "text-muted-foreground hover:text-foreground hover:bg-surface-muted",
+            )}
+          >
+            <Users className="size-4 text-rose-500" />
+            {language === "bn" ? "দাম্পত্য মিলন (Couple)" : language === "hi" ? "दांपत्य मिलान (Couple)" : "Couple Match"}
+          </button>
         </div>
 
         {/* If data is present, show the Top 4 Quick Stat Cards */}
         {data && (
+          <div className="space-y-3">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
             <div className="rounded-2xl border border-border/80 bg-surface p-4 sm:p-5 shadow-xs relative overflow-hidden">
               <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
@@ -384,15 +467,24 @@ export default function NumerologyPage() {
 
             <div className="rounded-2xl border border-border/80 bg-surface p-4 sm:p-5 shadow-xs relative overflow-hidden">
               <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                {t.personalYear}
+                {t.personalYear} ({predictionYear})
               </div>
               <div className="text-3xl sm:text-4xl font-serif font-black text-emerald-500 mt-1.5">
                 {data.year_prediction_number}
               </div>
               <div className="text-xs font-medium text-foreground mt-1 truncate">
-                {data.year_prediction_summary.slice(0, 24)}...
+                {data.year_prediction_summary}
               </div>
             </div>
+          </div>
+          {data.year_prediction_summary && (
+            <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs text-emerald-950 dark:text-emerald-200 leading-relaxed">
+              <strong className="font-bold">
+                {language === "bn" ? `${predictionYear} ব্যক্তিগত বর্ষ ফল: ` : language === "hi" ? `${predictionYear} व्यक्तिगत वर्ष फल: ` : `${predictionYear} Personal Year Outlook: `}
+              </strong>
+              {data.year_prediction_summary}
+            </div>
+          )}
           </div>
         )}
 
@@ -430,6 +522,14 @@ export default function NumerologyPage() {
             <BusinessNumerologySection
               ownerMulank={derivedNumbers.mulank}
               ownerBhagyank={derivedNumbers.bhagyank}
+              language={language}
+            />
+          </div>
+        ) : activeTab === "couple" ? (
+          <div className="space-y-6">
+            <CoupleNumerologySection
+              defaultName={fullName}
+              defaultDob={birthDate}
               language={language}
             />
           </div>
@@ -537,6 +637,39 @@ export default function NumerologyPage() {
                     </Button>
                   </div>
                 </div>
+
+                {/* Secondary Optional Precision Inputs: Target Year + Actual Calling Names */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 pt-1">
+                  <div className="lg:col-span-2">
+                    <label className="block text-[11px] font-semibold text-foreground-muted mb-1">
+                      {language === "bn" ? "টার্গেট বছর (বর্ষফল)" : language === "hi" ? "लक्ष्य वर्ष (Personal Year)" : "Prediction Target Year"}
+                    </label>
+                    <input
+                      type="number"
+                      min={1950}
+                      max={2100}
+                      value={predictionYear}
+                      onChange={(e) => setPredictionYear(Number(e.target.value) || new Date().getFullYear())}
+                      className="w-full bg-surface border border-border/80 rounded-xl px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-brand-500"
+                    />
+                  </div>
+                  <div className="sm:col-span-1 lg:col-span-4">
+                    <label className="block text-[11px] font-semibold text-foreground-muted mb-1">
+                      {language === "bn"
+                        ? "ব্যবহৃত ডাকনাম (কমা দিয়ে লিখুন, ঐচ্ছিক — যেমন Sunny, Raja)"
+                        : language === "hi"
+                        ? "पुकारू नाम (कॉमा से लिखें, वैकल्पिक — जैसे Sunny, Raja)"
+                        : "Calling Names / Nicknames (comma-separated, optional — e.g. Sunny, Raja)"}
+                    </label>
+                    <input
+                      type="text"
+                      value={callingNamesInput}
+                      onChange={(e) => setCallingNamesInput(e.target.value)}
+                      placeholder={language === "bn" ? "ডাকনাম লিখলে আলাদা কম্পাউন্ড বিচার হবে" : "Separate Chaldean vibration per nickname"}
+                      className="w-full bg-surface border border-border/80 rounded-xl px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-brand-500"
+                    />
+                  </div>
+                </div>
               </form>
             </div>
 
@@ -556,6 +689,7 @@ export default function NumerologyPage() {
                     { id: "vehicle_bank", label: t.tabVehicleBank, icon: Car },
                     { id: "remedies", label: t.tabRemedies, icon: BookOpen },
                     { id: "profile", label: t.tabProfile, icon: Award },
+                    { id: "couple", label: language === "bn" ? "দাম্পত্য মিলন" : language === "hi" ? "दांपत्य मिलान" : "Couple Match", icon: Users },
                   ].map((tab) => {
                     const Icon = tab.icon;
                     return (
@@ -792,6 +926,7 @@ export default function NumerologyPage() {
                   </div>
                 </div>
               </div>
+              <NumerologyDobBhagyankPanel data={data} language={language} />
               </div>
             )}
 
@@ -896,6 +1031,8 @@ export default function NumerologyPage() {
                     </div>
                   </div>
                 )}
+
+                <NumerologyDashaDeepPanel data={data} language={language} />
               </div>
             )}
 
@@ -922,6 +1059,22 @@ export default function NumerologyPage() {
                     <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
                       {data.name_analysis.overall_name_verdict}
                     </div>
+                  </div>
+                </div>
+
+                {/* Harmony with Mulank & Bhagyank Badges */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div className="p-3 rounded-xl bg-surface-muted/40 border border-border/70">
+                    <span className="text-muted-foreground font-semibold">
+                      {language === "bn" ? "মূলাঙ্কের সাথে সমন্বয়: " : language === "hi" ? "मूलांक समन्वय: " : "Harmony with Mulank: "}
+                    </span>
+                    <span className="font-bold text-foreground">{data.name_analysis.harmony_with_mulank}</span>
+                  </div>
+                  <div className="p-3 rounded-xl bg-surface-muted/40 border border-border/70">
+                    <span className="text-muted-foreground font-semibold">
+                      {language === "bn" ? "ভাগ্যাঙ্কের সাথে সমন্বয়: " : language === "hi" ? "भाग्यांक समन्वय: " : "Harmony with Bhagyank: "}
+                    </span>
+                    <span className="font-bold text-foreground">{data.name_analysis.harmony_with_bhagyank}</span>
                   </div>
                 </div>
 
@@ -1163,6 +1316,8 @@ export default function NumerologyPage() {
                   </div>
                 </div>
 
+                <NumerologyNameAdvancedPanel nameAnalysis={data.name_analysis} language={language} />
+
                 {/* Final Recommendation */}
                 <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs text-amber-950 dark:text-amber-200">
                   <span className="font-bold">{t.recommendationLabel} </span>
@@ -1219,15 +1374,22 @@ export default function NumerologyPage() {
                       >
                         <div className="flex items-center justify-between font-bold">
                           <span className="text-sm font-serif">{p.pair} {t.pairSuffix}</span>
-                          <span className={`px-2 py-0.5 rounded text-[10px] ${
-                            p.category === "Good"
-                              ? "bg-emerald-500 text-white"
-                              : p.category === "Malefic"
-                              ? "bg-red-500 text-white"
-                              : "bg-surface border border-border/80 text-muted-foreground"
-                          }`}>
-                            {p.category}
-                          </span>
+                          <div className="flex items-center gap-1.5">
+                            {p.dob_resonance && (
+                              <span className="px-1.5 py-0.5 rounded bg-amber-400 text-amber-950 text-[9px] font-black">
+                                {language === "bn" ? "জন্ম-মিল" : language === "hi" ? "जन्म-मेल" : "DOB Match"}
+                              </span>
+                            )}
+                            <span className={`px-2 py-0.5 rounded text-[10px] ${
+                              p.category === "Good"
+                                ? "bg-emerald-500 text-white"
+                                : p.category === "Malefic"
+                                ? "bg-red-500 text-white"
+                                : "bg-surface border border-border/80 text-muted-foreground"
+                            }`}>
+                              {p.category}
+                            </span>
+                          </div>
                         </div>
                         <p className="text-[11px] opacity-90 leading-relaxed">{p.manifestation}</p>
                       </div>
@@ -1251,6 +1413,8 @@ export default function NumerologyPage() {
                     </div>
                   </div>
                 )}
+
+                <NumerologyMobileAdvancedPanel mobile={data.mobile_analysis} language={language} />
               </div>
             )}
 
@@ -1365,13 +1529,16 @@ export default function NumerologyPage() {
                   },
                   options: {
                     calling_names_count: callingNamesCount > 1 ? callingNamesCount : undefined,
+                    calling_names: callingNamesInput.trim()
+                      ? callingNamesInput.split(",").map((s) => s.trim()).filter(Boolean).slice(0, 5)
+                      : undefined,
                     prediction_year: predictionYear || undefined,
                   },
                 };
               }}
             />
 
-            {/* Bottom Actions: Recalculate & Consult CTA */}
+            {/* Bottom Actions: Ask AI, Recalculate & Consult CTA */}
             <div className="rounded-2xl border border-border/80 bg-surface p-5 shadow-2xs flex flex-col sm:flex-row items-center justify-between gap-4">
               <button
                 type="button"
@@ -1385,7 +1552,17 @@ export default function NumerologyPage() {
                 <span>{t.recalculateBtn}</span>
               </button>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={handleAskAiAboutNumerology}
+                  className="font-bold border-amber-500/40 text-amber-900 dark:text-amber-200 hover:bg-amber-500/10 cursor-pointer flex items-center gap-1.5"
+                >
+                  <Bot className="size-3.5" />
+                  {language === "bn" ? "এই নিউমারোলজি নিয়ে AI-কে প্রশ্ন করুন" : language === "hi" ? "इस अंक ज्योतिष पर AI से पूछें" : "Ask AI About This Numerology"}
+                </Button>
                 <Link href="/appointments">
                   <Button size="sm" className="bg-amber-500 text-amber-950 font-black hover:bg-amber-400">
                     {t.consultAstrologerBtn}

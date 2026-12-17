@@ -156,8 +156,8 @@ export const NUMEROLOGY_I18N: Record<AstrologyLanguage, NumerologyTranslations> 
     suiteVehicleBank: "গাড়ি ও ব্যাংক অডিট (Vehicle/Bank Audit)",
     suiteBusiness: "ব্যবসা ও ব্র্যান্ড অডিট",
 
-    loShuGridTitle: "বৈদিক ৩×৩ লো-শু গ্রিড",
-    loShuSequence: "৩-১-৯ / ৬-৭-৫ / ২-৮-৪",
+    loShuGridTitle: "চীনা ৩×৩ লো-শু গ্রিড",
+    loShuSequence: "৪-৯-২ / ৩-৫-৭ / ৮-১-৬",
     rajYogasTitle: "সক্রিয় রাজযোগ (Special Raj Yogas)",
     activeStatus: "সক্রিয় (Active)",
     inactiveStatus: "অনুপস্থিত",
@@ -259,8 +259,8 @@ export const NUMEROLOGY_I18N: Record<AstrologyLanguage, NumerologyTranslations> 
     suiteVehicleBank: "वाहन व बैंक ऑडिट (Vehicle/Bank Audit)",
     suiteBusiness: "व्यापार एवं ब्रांड ऑडिट",
 
-    loShuGridTitle: "वैदिक ३×३ लो-शु ग्रिड",
-    loShuSequence: "३-१-९ / ६-७-५ / २-८-४",
+    loShuGridTitle: "चीनी ३×३ लो-शु ग्रिड",
+    loShuSequence: "४-९-२ / ३-५-७ / ८-१-६",
     rajYogasTitle: "सक्रिय राजयोग (Special Raj Yogas)",
     activeStatus: "सक्रिय (Active)",
     inactiveStatus: "अनुपस्थित",
@@ -362,8 +362,8 @@ export const NUMEROLOGY_I18N: Record<AstrologyLanguage, NumerologyTranslations> 
     suiteVehicleBank: "Vehicle/Bank Audit",
     suiteBusiness: "Business & Brand",
 
-    loShuGridTitle: "Vedic 3x3 Lo Shu Grid",
-    loShuSequence: "3-1-9 / 6-7-5 / 2-8-4",
+    loShuGridTitle: "Chinese 3x3 Lo Shu Grid",
+    loShuSequence: "4-9-2 / 3-5-7 / 8-1-6",
     rajYogasTitle: "Active Special Raj Yogas",
     activeStatus: "Active",
     inactiveStatus: "Inactive",
