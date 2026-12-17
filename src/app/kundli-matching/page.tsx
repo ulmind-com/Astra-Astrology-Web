@@ -55,6 +55,7 @@ import { fireCelestialConfetti } from "@/components/ui/confetti";
 import { AshtakootaRadarChart } from "@/components/astrology/ashtakoota-radar-chart";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
 import { inferPlaceWithTimezone, parseTimeStringsToDraft, saveReportPrefill } from "@/lib/report-prefill";
+import { takeMatchingPrefill } from "@/lib/kundli-prefill";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import { useProfile } from "@/hooks/use-profile";
@@ -479,6 +480,31 @@ export default function KundliMatchingPage() {
       name: prev.name || user?.full_name || prev.name,
     }));
   }
+
+  // Honor explicit cross-tool handoff (e.g. from /nakshatra-calculator) over profile default.
+  React.useEffect(() => {
+    const prefill = takeMatchingPrefill();
+    if (!prefill) return;
+    setGroom((prev) => ({
+      ...prev,
+      name: prefill.name || prev.name,
+      gender: prefill.gender || prev.gender,
+      day: String(prefill.day).padStart(2, "0"),
+      month: String(prefill.month).padStart(2, "0"),
+      year: String(prefill.year),
+      hour: prefill.time ? String(prefill.time.hour).padStart(2, "0") : prev.hour,
+      minute: prefill.time ? String(prefill.time.minute).padStart(2, "0") : prev.minute,
+      period: prefill.time ? prefill.time.period : prev.period,
+      place: prefill.place?.place || prev.place,
+      selectedPlace: prefill.place || prev.selectedPlace,
+      latitude: prefill.place?.latitude ?? prev.latitude,
+      longitude: prefill.place?.longitude ?? prev.longitude,
+      timezone:
+        prefill.place?.timezoneOffset != null
+          ? String(prefill.place.timezoneOffset)
+          : prev.timezone,
+    }));
+  }, []);
 
   // Results & Tabs State
   const [isLoading, setIsLoading] = React.useState(false);

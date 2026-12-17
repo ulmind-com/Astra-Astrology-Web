@@ -56,12 +56,15 @@ import { PanchangStrip } from "@/components/astrology/panchang-strip";
 import { NakshatraTechniquesPanel } from "@/components/astrology/nakshatra-techniques-panel";
 import {
   AbhijitKalachakraCard,
+  KPNakshatraProfileCard,
   KalapurushaBodyNamaksharSection,
   OtherPlanetNakshatrasCard,
   PanchakAlertCard,
   PartnerStarCompatibilityCard,
   ThirtyDayTaraCalendarCard,
 } from "@/components/astrology/nakshatra-advanced-sections";
+import { saveKundliPrefill, saveMatchingPrefill } from "@/lib/kundli-prefill";
+import { buildSelectedPlaceFallback, saveReportPrefill } from "@/lib/report-prefill";
 import { ClientRulesPanel } from "@/components/astrology/client-rules-panel";
 import { CalculationDetails } from "@/components/astrology/calculation-details";
 import { NakshatraWheel } from "@/components/astrology/nakshatra-wheel";
@@ -665,6 +668,93 @@ export default function NakshatraCalculatorPage() {
       );
     }
   }, [result, language, router]);
+
+  const buildCrossToolBirthData = React.useCallback(() => {
+    const p = lastPayloadRef.current;
+    const rawHour = Number(p?.hour ?? 12);
+    let hour12 = rawHour;
+    let period12: "AM" | "PM" = p?.period === "PM" ? "PM" : "AM";
+    if (p?.period === "24H") {
+      period12 = rawHour >= 12 ? "PM" : "AM";
+      hour12 = rawHour % 12 || 12;
+    } else if (hour12 === 0) {
+      hour12 = 12;
+      period12 = "AM";
+    } else if (hour12 > 12) {
+      hour12 = hour12 % 12;
+      period12 = "PM";
+    }
+    const placeObj =
+      selectedPlace ??
+      buildSelectedPlaceFallback({
+        place: result?.birth_place || p?.place,
+        latitude: result?.latitude ?? p?.latitude,
+        longitude: result?.longitude ?? p?.longitude,
+        timezone: result?.timezone ?? p?.timezone,
+        timezoneName: p?.timezone_name ?? null,
+      });
+    return {
+      name: result?.name || p?.name || "Seeker",
+      gender: (p?.gender as "male" | "female" | "other") || "male",
+      day: p?.day ?? 1,
+      month: p?.month ?? 1,
+      year: p?.year ?? 2000,
+      hour12,
+      minute: p?.minute ?? 0,
+      period12,
+      timeKnown: !(p?.unknown_time ?? false),
+      placeObj,
+    };
+  }, [result, selectedPlace]);
+
+  const handleOpenPrefilledKundli = React.useCallback(() => {
+    const d = buildCrossToolBirthData();
+    saveKundliPrefill({
+      name: d.name,
+      gender: d.gender,
+      day: d.day,
+      month: d.month,
+      year: d.year,
+      time: d.timeKnown ? { hour: d.hour12, minute: d.minute, period: d.period12 } : null,
+      place: d.placeObj,
+    });
+    router.push("/kundli");
+  }, [buildCrossToolBirthData, router]);
+
+  const handleOpenPrefilledMatching = React.useCallback(() => {
+    const d = buildCrossToolBirthData();
+    saveMatchingPrefill({
+      name: d.name,
+      gender: d.gender,
+      day: d.day,
+      month: d.month,
+      year: d.year,
+      time: d.timeKnown ? { hour: d.hour12, minute: d.minute, period: d.period12 } : null,
+      place: d.placeObj,
+    });
+    router.push("/kundli-matching");
+  }, [buildCrossToolBirthData, router]);
+
+  const handleOpenPrefilledPdfReport = React.useCallback(() => {
+    const d = buildCrossToolBirthData();
+    saveReportPrefill({
+      targetSlug: "kundli-report",
+      person: {
+        name: d.name,
+        gender: d.gender,
+        day: d.day,
+        month: d.month,
+        year: d.year,
+        timeKnown: d.timeKnown,
+        hour12: d.hour12,
+        minute: d.minute,
+        period: d.period12,
+        place: d.placeObj,
+      },
+      reportLanguage: language,
+    });
+    router.push("/shop/reports/kundli-report?prefill=1");
+  }, [buildCrossToolBirthData, language, router]);
 
   // Get active localized texts for result
   const activeStarName = result
@@ -1915,6 +2005,9 @@ export default function NakshatraCalculatorPage() {
 
                 {/* 4. 28th Star Abhijit + Ashtottari 108y + BPHS Kalachakra */}
                 <AbhijitKalachakraCard abhijitStatus={result.abhijit_status} language={language} />
+
+                {/* 5. KP Star-Lord -> Sub-Lord -> Sub-Sub-Lord Profile & 9-Graha Table */}
+                <KPNakshatraProfileCard profile={result.kp_nakshatra_profile} language={language} />
               </div>
             )}
 
@@ -2292,15 +2385,45 @@ export default function NakshatraCalculatorPage() {
                     ? "इस नक्षत्र पर AI से पूछें"
                     : "Ask AI About This Star"}
                 </Button>
-                <Link href="/reports/kundli-report">
-                  <Button size="sm" variant="outline" className="border-amber-400 text-amber-900 font-bold hover:bg-amber-50">
-                    {language === "bn"
-                      ? "পূর্ণ কুণ্ডলী PDF রিপোর্ট"
-                      : language === "hi"
-                      ? "पूर्ण कुंडली PDF रिपोर्ट"
-                      : "Full Kundli PDF Report"}
-                  </Button>
-                </Link>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={handleOpenPrefilledKundli}
+                  className="border-cyan-400 text-cyan-900 font-bold hover:bg-cyan-50"
+                >
+                  {language === "bn"
+                    ? "পূর্ণ কুণ্ডলী চার্ট খুলুন"
+                    : language === "hi"
+                    ? "पूर्ण कुंडली चार्ट खोलें"
+                    : "Open Full Kundli"}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={handleOpenPrefilledMatching}
+                  className="border-rose-300 text-rose-800 font-bold hover:bg-rose-50"
+                >
+                  {language === "bn"
+                    ? "বিবাহ মিলন (৩৬ গুণ)"
+                    : language === "hi"
+                    ? "विवाह मिलान (36 गुण)"
+                    : "Match This Star"}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={handleOpenPrefilledPdfReport}
+                  className="border-amber-400 text-amber-900 font-bold hover:bg-amber-50"
+                >
+                  {language === "bn"
+                    ? "পূর্ণ কুণ্ডলী PDF রিপোর্ট"
+                    : language === "hi"
+                    ? "पूर्ण कुंडली PDF रिपोर्ट"
+                    : "Full Kundli PDF Report"}
+                </Button>
                 <Link href="/appointments">
                   <Button size="sm" className="bg-amber-500 text-amber-950 font-black hover:bg-amber-400">
                     {language === "bn"

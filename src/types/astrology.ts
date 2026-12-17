@@ -697,6 +697,87 @@ export interface NakshatraCalculateResult {
       sound_element_local: string;
     }[];
   } | null;
+  kp_nakshatra_profile?: KPNakshatraProfile | null;
+}
+
+export interface KPNakshatraPointProfile {
+  point: string;
+  nakshatra_index: number;
+  nakshatra_en: string;
+  nakshatra_bn: string;
+  nakshatra_hi: string;
+  nakshatra_local: string;
+  pada: number;
+  star_lord: string;
+  star_lord_en: string;
+  star_lord_bn: string;
+  star_lord_hi: string;
+  star_lord_local: string;
+  star_lord_houses: number[];
+  sub_lord: string;
+  sub_lord_en: string;
+  sub_lord_bn: string;
+  sub_lord_hi: string;
+  sub_lord_local: string;
+  sub_lord_houses: number[];
+  sub_sub_lord: string;
+  sub_sub_lord_en: string;
+  sub_sub_lord_bn: string;
+  sub_sub_lord_hi: string;
+  sub_sub_lord_local: string;
+  promise_en: string;
+  promise_bn: string;
+  promise_hi: string;
+  promise_local: string;
+}
+
+export interface KPNakshatraPlanetRow {
+  planet: string;
+  planet_en: string;
+  planet_bn: string;
+  planet_hi: string;
+  planet_local: string;
+  sign_en: string;
+  sign_bn: string;
+  sign_hi: string;
+  sign_local: string;
+  house: number;
+  degree_formatted: string;
+  is_retrograde: boolean;
+  nakshatra_index: number;
+  nakshatra_en: string;
+  nakshatra_bn: string;
+  nakshatra_hi: string;
+  nakshatra_local: string;
+  pada: number;
+  star_lord: string;
+  star_lord_en: string;
+  star_lord_bn: string;
+  star_lord_hi: string;
+  star_lord_local: string;
+  star_lord_houses: number[];
+  sub_lord: string;
+  sub_lord_en: string;
+  sub_lord_bn: string;
+  sub_lord_hi: string;
+  sub_lord_local: string;
+  sub_lord_houses: number[];
+  sub_sub_lord: string;
+  sub_sub_lord_en: string;
+  sub_sub_lord_bn: string;
+  sub_sub_lord_hi: string;
+  sub_sub_lord_local: string;
+  signified_houses: number[];
+  script_en: string;
+  script_bn: string;
+  script_hi: string;
+  script_local: string;
+}
+
+export interface KPNakshatraProfile {
+  lagna: KPNakshatraPointProfile;
+  moon: KPNakshatraPointProfile;
+  planets_table: KPNakshatraPlanetRow[];
 }
 
 export interface PanchangElement {

@@ -773,3 +773,183 @@ export function OtherPlanetNakshatrasCard({
     </div>
   );
 }
+
+export function KPNakshatraProfileCard({
+  profile,
+  language,
+}: {
+  profile?: NakshatraCalculateResult["kp_nakshatra_profile"];
+  language: AstrologyLanguage;
+}) {
+  const [showTable, setShowTable] = React.useState(true);
+  if (!profile) return null;
+
+  const points = [
+    {
+      key: "lagna",
+      title: language === "bn" ? "লগ্ন (Ascendant)" : language === "hi" ? "लग्न (Ascendant)" : "Lagna (Ascendant)",
+      data: profile.lagna,
+    },
+    {
+      key: "moon",
+      title: language === "bn" ? "চন্দ্র (Moon)" : language === "hi" ? "चंद्र (Moon)" : "Moon (Janma Tara)",
+      data: profile.moon,
+    },
+  ];
+
+  const fmtHouses = (hs: number[]) =>
+    hs && hs.length > 0
+      ? hs.map((h) => (language === "en" ? `H${h}` : toLocalizedDigits(h, language))).join(", ")
+      : "—";
+
+  return (
+    <div className="rounded-3xl border border-cyan-300/70 bg-gradient-to-br from-cyan-50/60 via-white to-sky-50/40 p-6 sm:p-8 shadow-sm space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span className="inline-flex items-center gap-1 rounded-full bg-cyan-600/10 border border-cyan-300 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-cyan-900">
+            Krishnamurti Paddhati (KP 249 Sub-Division)
+          </span>
+          <h4 className="font-display text-lg sm:text-xl font-bold text-stone-900 mt-1 flex items-center gap-2">
+            <Compass className="size-5 text-cyan-700" />
+            <span>
+              {language === "bn"
+                ? "কেপি নক্ষত্র → সাব-লর্ড → সাব-সাব প্রমিস ও ৯-গ্রহ সারণি"
+                : language === "hi"
+                ? "केपी नक्षत्र → सब-लॉर्ड → सब-सब प्रॉमिस एवं नवग्रह तालिका"
+                : "KP Star-Lord → Sub-Lord → Sub-Sub Promise & 9-Graha Table"}
+            </span>
+          </h4>
+          <p className="text-xs text-stone-500 mt-0.5">
+            {language === "bn"
+              ? "কেপি নিয়ম: গ্রহ উৎস দেখায়, নক্ষত্র অধিপতি (Star-Lord) ফলাফল দেয়, আর সাব-লর্ড চূড়ান্ত অনুমোদন নির্ধারণ করে"
+              : language === "hi"
+              ? "केपी सिद्धांत: ग्रह स्रोत, नक्षत्र स्वामी (Star-Lord) फल, तथा सब-लॉर्ड (Sub-Lord) अंतिम स्वीकृति देता है"
+              : "KP Script Rule: Planet gives Source, Star-Lord delivers Result Houses, Sub-Lord gives Final Approval"}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowTable((prev) => !prev)}
+          className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-300 bg-white px-3 py-1.5 text-xs font-bold text-cyan-900 hover:bg-cyan-50 cursor-pointer self-start sm:self-center"
+        >
+          <span>
+            {showTable
+              ? language === "bn"
+                ? "৯-গ্রহ টেবিল লুকান"
+                : language === "hi"
+                ? "9-ग्रह तालिका छिपाएं"
+                : "Hide 9-Graha Table"
+              : language === "bn"
+              ? "৯-গ্রহ টেবিল দেখুন"
+              : language === "hi"
+              ? "9-ग्रह तालिका देखें"
+              : "Show 9-Graha Table"}
+          </span>
+          <ChevronDown className={`size-3.5 transition-transform ${showTable ? "rotate-180" : ""}`} />
+        </button>
+      </div>
+
+      {/* Ascendant & Moon 3-Tier Chain */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {points.map(({ key, title, data }) => (
+          <div key={key} className="rounded-2xl border border-cyan-200 bg-white p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-black uppercase tracking-wide text-cyan-900">{title}</span>
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200">
+                {pickLang(data.nakshatra_en, data.nakshatra_bn, data.nakshatra_hi, language)} · Pada{" "}
+                {toLocalizedDigits(data.pada, language)}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <div className="rounded-xl bg-stone-50 border border-stone-200 p-2.5">
+                <span className="block text-[10px] font-bold uppercase text-stone-500">
+                  {language === "bn" ? "স্টার লর্ড" : language === "hi" ? "स्टार लॉर्ड" : "Star Lord"}
+                </span>
+                <span className="text-xs font-extrabold text-stone-900">
+                  {pickLang(data.star_lord_en, data.star_lord_bn, data.star_lord_hi, language)}
+                </span>
+                <span className="block text-[10px] font-semibold text-cyan-700 mt-0.5">
+                  {fmtHouses(data.star_lord_houses)}
+                </span>
+              </div>
+              <div className="rounded-xl bg-cyan-50 border border-cyan-300 p-2.5">
+                <span className="block text-[10px] font-bold uppercase text-cyan-800">
+                  {language === "bn" ? "সাব-লর্ড" : language === "hi" ? "सब-लॉर्ड" : "Sub-Lord"}
+                </span>
+                <span className="text-xs font-extrabold text-cyan-950">
+                  {pickLang(data.sub_lord_en, data.sub_lord_bn, data.sub_lord_hi, language)}
+                </span>
+                <span className="block text-[10px] font-semibold text-cyan-800 mt-0.5">
+                  {fmtHouses(data.sub_lord_houses)}
+                </span>
+              </div>
+              <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-2.5">
+                <span className="block text-[10px] font-bold uppercase text-amber-800">
+                  {language === "bn" ? "সাব-সাব" : language === "hi" ? "सब-सब" : "Sub-Sub"}
+                </span>
+                <span className="text-xs font-extrabold text-amber-950">
+                  {pickLang(data.sub_sub_lord_en, data.sub_sub_lord_bn, data.sub_sub_lord_hi, language)}
+                </span>
+              </div>
+            </div>
+
+            <p className="text-xs text-stone-700 leading-relaxed">
+              {pickLang(data.promise_en, data.promise_bn, data.promise_hi, language)}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* 9-Planet KP Nakshatra Table */}
+      {showTable && profile.planets_table?.length > 0 && (
+        <div className="overflow-x-auto rounded-2xl border border-cyan-200/80 bg-white">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className="bg-cyan-50/80 text-cyan-950 border-b border-cyan-200">
+                <th className="py-2.5 px-3 font-bold">{language === "bn" ? "গ্রহ" : language === "hi" ? "ग्रह" : "Graha"}</th>
+                <th className="py-2.5 px-3 font-bold">{language === "bn" ? "রাশি (ভাব)" : language === "hi" ? "राशि (भाव)" : "Sign (House)"}</th>
+                <th className="py-2.5 px-3 font-bold">{language === "bn" ? "নক্ষত্র / পদ" : language === "hi" ? "नक्षत्र / पाद" : "Nakshatra / Pada"}</th>
+                <th className="py-2.5 px-3 font-bold">{language === "bn" ? "স্টার লর্ড" : language === "hi" ? "नक्षत्र स्वामी" : "Star Lord"}</th>
+                <th className="py-2.5 px-3 font-bold">{language === "bn" ? "সাব-লর্ড" : language === "hi" ? "सब-लॉर्ड" : "Sub-Lord"}</th>
+                <th className="py-2.5 px-3 font-bold">{language === "bn" ? "সাব-সাব" : language === "hi" ? "सब-सब" : "Sub-Sub"}</th>
+                <th className="py-2.5 px-3 font-bold">{language === "bn" ? "কেপি কারক ভাব স্ক্রিপ্ট" : language === "hi" ? "केपी भाव स्क्रिप्ट" : "KP Signification Script"}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-100">
+              {profile.planets_table.map((row) => (
+                <tr key={row.planet} className="hover:bg-cyan-50/30">
+                  <td className="py-2.5 px-3 font-extrabold text-stone-900 whitespace-nowrap">
+                    {pickLang(row.planet_en, row.planet_bn, row.planet_hi, language)}
+                    {row.is_retrograde ? <span className="ml-1 text-[10px] text-rose-600">(R)</span> : null}
+                  </td>
+                  <td className="py-2.5 px-3 text-stone-700 whitespace-nowrap">
+                    {pickLang(row.sign_en, row.sign_bn, row.sign_hi, language)} ({toLocalizedDigits(row.house, language)}) ·{" "}
+                    <span className="text-[11px] text-stone-500">{row.degree_formatted}</span>
+                  </td>
+                  <td className="py-2.5 px-3 font-semibold text-stone-800 whitespace-nowrap">
+                    {pickLang(row.nakshatra_en, row.nakshatra_bn, row.nakshatra_hi, language)} · P{toLocalizedDigits(row.pada, language)}
+                  </td>
+                  <td className="py-2.5 px-3 font-bold text-indigo-800 whitespace-nowrap">
+                    {pickLang(row.star_lord_en, row.star_lord_bn, row.star_lord_hi, language)}
+                  </td>
+                  <td className="py-2.5 px-3 font-extrabold text-cyan-900 whitespace-nowrap">
+                    {pickLang(row.sub_lord_en, row.sub_lord_bn, row.sub_lord_hi, language)}
+                  </td>
+                  <td className="py-2.5 px-3 font-bold text-amber-800 whitespace-nowrap">
+                    {pickLang(row.sub_sub_lord_en, row.sub_sub_lord_bn, row.sub_sub_lord_hi, language)}
+                  </td>
+                  <td className="py-2.5 px-3 text-[11px] text-stone-600 min-w-[240px]">
+                    {pickLang(row.script_en, row.script_bn, row.script_hi, language)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}
+

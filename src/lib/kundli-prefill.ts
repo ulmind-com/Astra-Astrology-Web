@@ -21,46 +21,50 @@ export interface KundliPrefill {
 
 const KEY = "divinlink_kundli_prefill";
 const RASHI_KEY = "divinlink_rashi_prefill";
+const MATCHING_KEY = "divinlink_matching_prefill";
 const TTL_MS = 10 * 60 * 1000;
 
-export function saveKundliPrefill(data: KundliPrefill): void {
+function saveStoragePrefill(storageKey: string, data: KundliPrefill): void {
   try {
-    sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), data }));
+    sessionStorage.setItem(storageKey, JSON.stringify({ at: Date.now(), data }));
   } catch {
-    /* storage unavailable: the Kundli form simply starts empty */
+    /* storage unavailable: the target form simply starts empty */
   }
+}
+
+function takeStoragePrefill(storageKey: string): KundliPrefill | null {
+  try {
+    const raw = sessionStorage.getItem(storageKey);
+    if (!raw) return null;
+    sessionStorage.removeItem(storageKey);
+    const parsed = JSON.parse(raw) as { at: number; data: KundliPrefill };
+    if (!parsed?.data || Date.now() - parsed.at > TTL_MS) return null;
+    return parsed.data;
+  } catch {
+    return null;
+  }
+}
+
+export function saveKundliPrefill(data: KundliPrefill): void {
+  saveStoragePrefill(KEY, data);
 }
 
 export function takeKundliPrefill(): KundliPrefill | null {
-  try {
-    const raw = sessionStorage.getItem(KEY);
-    if (!raw) return null;
-    sessionStorage.removeItem(KEY);
-    const parsed = JSON.parse(raw) as { at: number; data: KundliPrefill };
-    if (!parsed?.data || Date.now() - parsed.at > TTL_MS) return null;
-    return parsed.data;
-  } catch {
-    return null;
-  }
+  return takeStoragePrefill(KEY);
 }
 
 export function saveRashiPrefill(data: KundliPrefill): void {
-  try {
-    sessionStorage.setItem(RASHI_KEY, JSON.stringify({ at: Date.now(), data }));
-  } catch {
-    /* storage unavailable */
-  }
+  saveStoragePrefill(RASHI_KEY, data);
 }
 
 export function takeRashiPrefill(): KundliPrefill | null {
-  try {
-    const raw = sessionStorage.getItem(RASHI_KEY);
-    if (!raw) return null;
-    sessionStorage.removeItem(RASHI_KEY);
-    const parsed = JSON.parse(raw) as { at: number; data: KundliPrefill };
-    if (!parsed?.data || Date.now() - parsed.at > TTL_MS) return null;
-    return parsed.data;
-  } catch {
-    return null;
-  }
+  return takeStoragePrefill(RASHI_KEY);
+}
+
+export function saveMatchingPrefill(data: KundliPrefill): void {
+  saveStoragePrefill(MATCHING_KEY, data);
+}
+
+export function takeMatchingPrefill(): KundliPrefill | null {
+  return takeStoragePrefill(MATCHING_KEY);
 }
