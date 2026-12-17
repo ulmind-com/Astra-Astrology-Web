@@ -595,6 +595,7 @@ export interface KPCalculatePayload {
   house_system?: HouseSystemType;
   language?: AstrologyLanguage;
   horary_number?: number;
+  target_date?: string | null;
 }
 
 export interface KPPanchang {
@@ -922,6 +923,111 @@ export interface UnifiedEventTimingItem {
   timing_verdict: string;
 }
 
+export interface DashaExtensionsData {
+  evaluated_date?: string;
+  kp_dba_activation?: {
+    roles?: Array<{
+      level: string;
+      planet: string;
+      planet_key: string;
+      houses: number[];
+      strong_houses: number[];
+      is_untenanted: boolean;
+      is_retrograde: boolean;
+      star_lord_retrograde: boolean;
+    }>;
+    joint_houses?: number[];
+    strong_houses?: number[];
+    retrograde_note?: string;
+    events?: Array<{
+      domain: string;
+      status: string;
+      tone: "positive" | "neutral" | "caution";
+      matched_houses: number[];
+      caution_houses: number[];
+    }>;
+  };
+  chara_dasha?: {
+    direction?: string;
+    current_sign?: string;
+    current_lord?: string;
+    current_antar_sign?: string;
+    periods?: Array<{
+      sign: string;
+      lord: string;
+      years: number;
+      start_date: string;
+      end_date: string;
+      is_current: boolean;
+    }>;
+  };
+  kalachakra_dasha?: {
+    direction?: string;
+    deha?: string;
+    jeeva?: string;
+    gati?: string;
+    current_md?: string;
+    current_ad?: string;
+    periods?: Array<Record<string, any>>;
+  };
+  ashtottari_dasha?: {
+    current_md?: string;
+    current_ad?: string;
+    periods?: Array<Record<string, any>>;
+  };
+  mudda_dasha?: {
+    varsha_year?: number;
+    current_lord?: string;
+    periods?: Array<{
+      lord: string;
+      units: number;
+      start_date: string;
+      end_date: string;
+      is_current: boolean;
+    }>;
+  };
+  lal_kitab_cycle_35?: {
+    active_planet?: string;
+    round?: number;
+    from_age?: number;
+    to_age?: number;
+    sequence?: Array<{ planet: string; years: number }>;
+  };
+  numerology_dasha?: {
+    mulank?: number;
+    bhagyank?: number;
+    md?: number;
+    ad?: number;
+    pd?: number;
+    sd?: number;
+    md_planet?: string;
+    ad_planet?: string;
+    synergy_label?: string;
+    timeline?: Array<Record<string, any>>;
+  };
+  bnn_and_medical?: {
+    guru_round?: number;
+    retrograde_karma_alerts?: string[];
+    medical_yogas?: Array<Record<string, any>>;
+    astro_vastu?: Array<Record<string, any>>;
+    siddh_sutras?: Array<{ title: string; description: string; rule_ref?: string }>;
+  };
+  dynamic_remedies?: {
+    md_planet?: string;
+    md_beej_mantra?: string;
+    md_day?: string;
+    md_charity?: string;
+    md_organ_focus?: string;
+    ad_planet?: string;
+    ad_beej_mantra?: string;
+    ad_day?: string;
+    ad_charity?: string;
+    ad_organ_focus?: string;
+    lal_kitab_debts?: Array<{ name: string; remedy: string; source?: string }>;
+    asc_sign_name?: string;
+  };
+}
+
 export interface KPCalculateResult {
   name: string;
   gender: string;
@@ -956,6 +1062,7 @@ export interface KPCalculateResult {
   yogini_dasha?: YoginiDashaSystem;
   dasha_transit_synergy?: DashaTransitSynergy;
   dasha_life_timeline?: DashaTimelineSegment[];
+  dasha_extensions?: DashaExtensionsData;
 
   selected_language: AstrologyLanguage;
   translations: Record<string, any>;
