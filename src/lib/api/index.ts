@@ -1150,6 +1150,7 @@ export const astrologyApi = {
           date: p.date ?? undefined,
           sign: p.sign ?? undefined,
           language: p.language ?? "en",
+          ayanamsa: p.ayanamsa ?? "lahiri",
           latitude: p.latitude ?? 22.5726,
           longitude: p.longitude ?? 88.3639,
           timezone: p.timezone ?? 5.5,

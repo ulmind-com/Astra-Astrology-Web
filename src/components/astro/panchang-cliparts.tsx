@@ -295,20 +295,23 @@ export function VedicCompassClipart({
   size = 110,
   blockedDirection = "North",
   isBn = false,
+  lang,
 }: {
   size?: number;
   blockedDirection?: string;
   isBn?: boolean;
+  lang?: "en" | "bn" | "hi";
 }) {
+  const effLang = lang ?? (isBn ? "bn" : "en");
   const norm = (blockedDirection || "").toLowerCase();
-  const isNorth = norm.includes("north") || norm.includes("উত্তর");
-  const isSouth = norm.includes("south") || norm.includes("দক্ষিণ");
-  const isEast = norm.includes("east") || norm.includes("পূর্ব");
-  const isWest = norm.includes("west") || norm.includes("পশ্চিম");
-  const isNE = norm.includes("north-east") || norm.includes("northeast") || norm.includes("ঈশান");
-  const isSE = norm.includes("south-east") || norm.includes("southeast") || norm.includes("অগ্নি");
-  const isSW = norm.includes("south-west") || norm.includes("southwest") || norm.includes("নৈঋত");
-  const isNW = norm.includes("north-west") || norm.includes("northwest") || norm.includes("বায়ু");
+  const isNorth = norm.includes("north") || norm.includes("উত্তর") || norm.includes("उत्तर");
+  const isSouth = norm.includes("south") || norm.includes("দক্ষিণ") || norm.includes("दक्षिण");
+  const isEast = norm.includes("east") || norm.includes("পূর্ব") || norm.includes("पूर्व");
+  const isWest = norm.includes("west") || norm.includes("পশ্চিম") || norm.includes("पश्चिम");
+  const isNE = norm.includes("north-east") || norm.includes("northeast") || norm.includes("ঈশান") || norm.includes("ईशान");
+  const isSE = norm.includes("south-east") || norm.includes("southeast") || norm.includes("অগ্নি") || norm.includes("अग्नि");
+  const isSW = norm.includes("south-west") || norm.includes("southwest") || norm.includes("নৈঋত") || norm.includes("नैऋत्य");
+  const isNW = norm.includes("north-west") || norm.includes("northwest") || norm.includes("বায়ু") || norm.includes("वायव्य");
 
   const gold = palette.gold500;
   const darkGold = palette.gold700;
@@ -394,7 +397,7 @@ export function VedicCompassClipart({
           fontWeight="bold"
           textAnchor="middle"
         >
-          {isBn ? "উ (N)" : "N"}
+          {effLang === "bn" ? "উ (N)" : effLang === "hi" ? "उ (N)" : "N"}
         </text>
 
         <text
@@ -405,7 +408,7 @@ export function VedicCompassClipart({
           fontWeight="bold"
           textAnchor="middle"
         >
-          {isBn ? "দ (S)" : "S"}
+          {effLang === "bn" ? "দ (S)" : effLang === "hi" ? "द (S)" : "S"}
         </text>
 
         <text
@@ -416,7 +419,7 @@ export function VedicCompassClipart({
           fontWeight="bold"
           textAnchor="middle"
         >
-          {isBn ? "পূ" : "E"}
+          {effLang === "bn" ? "পূ" : effLang === "hi" ? "पू" : "E"}
         </text>
 
         <text
@@ -427,7 +430,7 @@ export function VedicCompassClipart({
           fontWeight="bold"
           textAnchor="middle"
         >
-          {isBn ? "প" : "W"}
+          {effLang === "bn" ? "প" : effLang === "hi" ? "प" : "W"}
         </text>
       </svg>
     </div>
@@ -445,13 +448,20 @@ export function SuryaChandraHorizonArc({
   abhijit = "11:38 AM - 12:24 PM",
   rahuKaal = "04:15 PM - 05:40 PM",
   isBn = false,
+  lang,
 }: {
   sunrise?: string;
   sunset?: string;
   abhijit?: string;
   rahuKaal?: string;
   isBn?: boolean;
+  lang?: "en" | "bn" | "hi";
 }) {
+  const effLang = lang ?? (isBn ? "bn" : "en");
+  const tSunrise = effLang === "bn" ? "সূর্যোদয়" : effLang === "hi" ? "सूर्योदय" : "Sunrise";
+  const tSunset = effLang === "bn" ? "সূর্যাস্ত" : effLang === "hi" ? "सूर्यास्त" : "Sunset";
+  const tAbhijit = effLang === "bn" ? "অভিজিৎ মুহূর্ত" : effLang === "hi" ? "अभिजीत मुहूर्त" : "Abhijit Muhurat";
+  const tRahu = effLang === "bn" ? "রাহু কাল" : effLang === "hi" ? "राहु काल" : "Rahu Kaal";
   return (
     <div className="w-full flex items-center justify-center">
       <svg width="100%" height={155} viewBox="0 0 360 155">
@@ -509,7 +519,7 @@ export function SuryaChandraHorizonArc({
 
         {/* Sunrise Label */}
         <text x="32" y="150" fill="#92400E" fontSize="10" fontWeight="bold" textAnchor="middle">
-          {isBn ? "সূর্যোদয়" : "Sunrise"} {sunrise}
+          {tSunrise} {sunrise}
         </text>
 
         {/* ================= ZENITH / ABHIJIT MUHURAT (Apex Center) ================= */}
@@ -523,7 +533,7 @@ export function SuryaChandraHorizonArc({
         </g>
 
         <text x="180" y="44" fill="#065F46" fontSize="10" fontWeight="bold" textAnchor="middle">
-          ✨ {isBn ? "অভিজিৎ মুহূর্ত" : "Abhijit Muhurat"}
+          ✨ {tAbhijit}
         </text>
         <text x="180" y="56" fill="#047857" fontSize="9" fontWeight="600" textAnchor="middle">
           {abhijit}
@@ -543,14 +553,14 @@ export function SuryaChandraHorizonArc({
 
         {/* Sunset Label */}
         <text x="328" y="150" fill="#9A3412" fontSize="10" fontWeight="bold" textAnchor="middle">
-          {isBn ? "সূর্যাস্ত" : "Sunset"} {sunset}
+          {tSunset} {sunset}
         </text>
 
         {/* ================= RAHU KAAL BADGE ON ARC ================= */}
         <g transform="translate(268, 70)">
           <rect x="-42" y="-10" width="84" height="20" rx="10" fill="#EF4444" opacity={0.92} />
           <text x="0" y="3" fill="#FFF" fontSize="8.5" fontWeight="bold" textAnchor="middle">
-            ⚠ {isBn ? "রাহু কাল" : "Rahu Kaal"}
+            ⚠ {tRahu}
           </text>
         </g>
         <text x="268" y="93" fill="#B91C1C" fontSize="8.5" fontWeight="600" textAnchor="middle">
