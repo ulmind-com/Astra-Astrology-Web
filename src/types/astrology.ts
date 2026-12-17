@@ -923,6 +923,21 @@ export interface UnifiedEventTimingItem {
   timing_verdict: string;
 }
 
+export interface LalKitabDashaPlanetInfo {
+  name: string;
+  natal_house?: number;
+  annual_house?: number;
+  pakka_ghar?: number;
+  dormant?: boolean;
+  dormant_reasons?: string[];
+  dignity_name?: string | null;
+  nature?: string;
+  title?: string;
+  precautions?: string[];
+  remedies?: string[];
+  annual_remedies?: string[];
+}
+
 export interface DashaExtensionsData {
   evaluated_date?: string;
   kp_dba_activation?: {
@@ -932,6 +947,11 @@ export interface DashaExtensionsData {
       planet_key: string;
       houses: number[];
       strong_houses: number[];
+      star_lord?: string;
+      sub_lord?: string;
+      sub_lord_houses?: number[];
+      sub_verdict?: string;
+      in_rp?: boolean;
       is_untenanted: boolean;
       is_retrograde: boolean;
       star_lord_retrograde: boolean;
@@ -939,6 +959,10 @@ export interface DashaExtensionsData {
     joint_houses?: number[];
     strong_houses?: number[];
     retrograde_note?: string;
+    rp_verdict?: string;
+    rp_matched?: string[];
+    dob_fruitful?: string[];
+    casting_fruitful?: string[];
     events?: Array<{
       domain: string;
       status: string;
@@ -952,6 +976,22 @@ export interface DashaExtensionsData {
     current_sign?: string;
     current_lord?: string;
     current_antar_sign?: string;
+    karakas?: Array<{
+      abbr: string;
+      karaka_name: string;
+      planet: string;
+      sign: string;
+      degree: string;
+      role: string;
+      in_active_md_or_ad: boolean;
+    }>;
+    active_antardashas?: Array<{
+      sign: string;
+      lord: string;
+      start_date: string;
+      end_date: string;
+      is_current: boolean;
+    }>;
     periods?: Array<{
       sign: string;
       lord: string;
@@ -966,13 +1006,22 @@ export interface DashaExtensionsData {
     deha?: string;
     jeeva?: string;
     gati?: string;
+    nakshatra?: string;
+    pada?: number;
+    paramayus?: number;
+    balance_text?: string;
     current_md?: string;
     current_ad?: string;
+    active_antardashas?: Array<Record<string, any>>;
     periods?: Array<Record<string, any>>;
   };
   ashtottari_dasha?: {
+    balance_planet?: string;
+    balance_text?: string;
+    applicability?: string;
     current_md?: string;
     current_ad?: string;
+    active_antardashas?: Array<Record<string, any>>;
     periods?: Array<Record<string, any>>;
   };
   mudda_dasha?: {
@@ -992,6 +1041,11 @@ export interface DashaExtensionsData {
     from_age?: number;
     to_age?: number;
     sequence?: Array<{ planet: string; years: number }>;
+    varshphal_year_no?: number;
+    chart_kinds?: Array<{ name: string; source?: string; detail?: string }>;
+    md_planet_lk?: LalKitabDashaPlanetInfo;
+    ad_planet_lk?: LalKitabDashaPlanetInfo;
+    top_remedies?: Array<Record<string, any>>;
   };
   numerology_dasha?: {
     mulank?: number;
@@ -1003,11 +1057,34 @@ export interface DashaExtensionsData {
     md_planet?: string;
     ad_planet?: string;
     synergy_label?: string;
+    relationship_band?: string;
     timeline?: Array<Record<string, any>>;
   };
   bnn_and_medical?: {
     guru_round?: number;
     retrograde_karma_alerts?: string[];
+    dasha_transit_overlays?: Array<{
+      transit_planet: string;
+      natal_planet: string;
+      relation_label: string;
+      strength: string;
+      strength_label: string;
+      source: string;
+      effect: string;
+      touches_md?: boolean;
+      touches_ad?: boolean;
+    }>;
+    bnn_event_triggers?: Array<Record<string, any>>;
+    medical_organ_watch?: Array<{
+      planet: string;
+      sign: string;
+      house: number;
+      status: string;
+      elevated: boolean;
+      organ_focus: string;
+      sign_anatomy: string;
+      reasons: string[];
+    }>;
     medical_yogas?: Array<Record<string, any>>;
     astro_vastu?: Array<Record<string, any>>;
     siddh_sutras?: Array<{ title: string; description: string; rule_ref?: string }>;
