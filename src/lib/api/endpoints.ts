@@ -240,6 +240,7 @@ export const endpoints = {
     business: "/numerology/business",
     vehicleBank: "/numerology/vehicle-bank",
     compatibility: "/numerology/compatibility",
+    pinAudit: "/numerology/pin-audit",
     profile: (num: number) => `/numerology/profile/${num}`,
   },
 

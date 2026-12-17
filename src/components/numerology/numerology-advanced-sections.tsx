@@ -27,6 +27,7 @@ import type { AstrologyLanguage } from "@/types";
 import type {
   CoupleNumerologyResponse,
   MobileAnalysisResponse,
+  MobilePinAuditResponse,
   NameAnalysisResponse,
   NumerologyCalculateResponse,
 } from "@/types/numerology";
@@ -235,6 +236,45 @@ export function NumerologyDashaDeepPanel({
               <p className="text-muted-foreground leading-relaxed">{insight.four_domains.health}</p>
             </div>
           </div>
+
+          {/* 9-Slot Hourly Sukshma Dasha Schedule inside active PD */}
+          {insight.sd_schedule && insight.sd_schedule.length > 0 && (
+            <div className="pt-2 space-y-2">
+              <div className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                <Sparkles className="size-3.5 text-amber-600" />
+                {pick(
+                  language,
+                  "All 9 Hourly Sukshma Dasha Windows (Active PD)",
+                  "চলতি প্রত্যন্তর্দশার ৯টি ঘণ্টা-ভিত্তিক সূক্ষ্ম দশা সূচি",
+                  "सक्रिय प्रत्यंतर्दशा की 9 घंटे-वार सूक्ष्म दशा विंडो",
+                )}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+                {insight.sd_schedule.map((slot, idx) => (
+                  <div
+                    key={`sdslot-${idx}`}
+                    className={`p-2.5 rounded-xl border space-y-0.5 ${
+                      slot.is_current
+                        ? "bg-amber-500/15 border-amber-500/50 font-semibold"
+                        : "bg-surface/80 border-border/70"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-foreground">
+                        #{slot.number} {slot.planet}
+                      </span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface border border-border/70">
+                        {slot.relation} · {slot.duration_hours}h
+                      </span>
+                    </div>
+                    <div className="font-mono text-[10px] text-muted-foreground">
+                      {slot.start_datetime} → {slot.end_datetime}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -418,10 +458,50 @@ const SEPHARIAL_ORDER = [3, 1, 9, 6, 7, 5, 2, 8, 4];
 export function NumerologyMobileAdvancedPanel({
   mobile,
   language,
+  mulank = 1,
+  bhagyank = 1,
+  birthDate = "",
 }: {
   mobile: MobileAnalysisResponse;
   language: AstrologyLanguage;
+  mulank?: number;
+  bhagyank?: number;
+  birthDate?: string;
 }) {
+  const [pinInput, setPinInput] = React.useState("");
+  const [pinLoading, setPinLoading] = React.useState(false);
+  const [pinAudit, setPinAudit] = React.useState<MobilePinAuditResponse | null>(null);
+
+  const handleAuditPin = async () => {
+    const clean = pinInput.replace(/\D/g, "");
+    if (clean.length < 4 || clean.length > 6) {
+      toast.error(
+        pick(
+          language,
+          "Enter a 4 or 6-digit Mobile / ATM PIN.",
+          "৪ বা ৬ অঙ্কের সঠিক মোবাইল / ATM পিন দিন।",
+          "4 या 6 अंकों का वैध मोबाइल / ATM पिन दर्ज करें।",
+        ),
+      );
+      return;
+    }
+    setPinLoading(true);
+    try {
+      const res = await numerologyApi.pinAudit({
+        pin: clean,
+        mulank,
+        bhagyank,
+        birth_date: birthDate || undefined,
+        language,
+      });
+      if (res) setPinAudit(res);
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Failed to audit PIN.");
+    } finally {
+      setPinLoading(false);
+    }
+  };
+
   return (
     <div className="space-y-6 pt-4 border-t border-border/70">
       {/* Mulank & Bhagyank Compatibility + Last-6 / Last-2 + Charging Dir */}
@@ -660,6 +740,103 @@ export function NumerologyMobileAdvancedPanel({
           )}
         </div>
       )}
+
+      {/* Existing PIN Auditor + Purpose PIN Library + Switching Protocol (`03.pdf` pp.149, 169-176) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
+        <div className="lg:col-span-6 p-4 rounded-xl bg-surface-muted/40 border border-border/80 space-y-3">
+          <div className="font-bold text-foreground flex items-center gap-1.5">
+            <KeyRound className="size-4 text-brand-600" />
+            {pick(
+              language,
+              "Audit Your Existing 4 / 6-Digit Mobile or ATM PIN",
+              "আপনার বর্তমান ৪ / ৬-অঙ্কের মোবাইল বা ATM পিন যাচাই করুন",
+              "अपना वर्तमान 4 / 6-अंकीय मोबाइल या ATM पिन जाँचें",
+            )}
+          </div>
+          <div className="flex gap-2">
+            <input
+              type="text"
+              maxLength={6}
+              value={pinInput}
+              onChange={(e) => setPinInput(e.target.value.replace(/\D/g, ""))}
+              placeholder={pick(language, "e.g. 3569 or 5151", "যেমন 3569 বা 5151", "जैसे 3569 या 5151")}
+              className="flex-1 bg-surface border border-border/80 rounded-xl px-3 py-1.5 text-sm font-mono text-foreground"
+            />
+            <Button type="button" size="sm" onClick={handleAuditPin} disabled={pinLoading} className="font-bold text-ink-950 cursor-pointer">
+              {pinLoading ? "..." : pick(language, "Audit PIN", "যাচাই করুন", "जाँचें")}
+            </Button>
+          </div>
+          {pinAudit && (
+            <div
+              className={`p-3 rounded-xl border space-y-1.5 ${
+                pinAudit.is_auspicious
+                  ? "bg-emerald-500/10 border-emerald-500/35"
+                  : "bg-red-500/10 border-red-500/35"
+              }`}
+            >
+              <div className="flex items-center justify-between font-bold">
+                <span>
+                  PIN {pinAudit.pin} (Total {pinAudit.total_sum} → Root {pinAudit.root_total})
+                </span>
+                <span className="px-2 py-0.5 rounded bg-surface text-[10px] border border-border/70">
+                  {pinAudit.status}
+                </span>
+              </div>
+              <ul className="space-y-0.5 list-disc list-inside text-[11px] text-muted-foreground">
+                {pinAudit.notes.map((n, i) => (
+                  <li key={i}>{n}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {mobile.purpose_pins && mobile.purpose_pins.length > 0 && (
+            <div className="pt-2 space-y-1.5">
+              <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+                {pick(language, "Purpose-Matched PIN Blueprints (03.pdf)", "উদ্দেশ্যভিত্তিক শুভ পিন তালিকা", "उद्देश्य अनुसार शुभ पिन")}
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {mobile.purpose_pins.map((pp, idx) => (
+                  <span
+                    key={`pp-${idx}`}
+                    className={`px-2 py-1 rounded-lg border text-[11px] ${
+                      pp.friendly_for_mulank
+                        ? "bg-emerald-500/10 border-emerald-500/30 text-foreground"
+                        : "bg-surface border-border/70 text-muted-foreground"
+                    }`}
+                  >
+                    <strong>{pp.purpose}:</strong> {pp.pins.join("/")}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {mobile.switching_protocol && mobile.switching_protocol.length > 0 && (
+          <div className="lg:col-span-6 p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-2">
+            <div className="font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
+              <Sparkles className="size-4" />
+              {pick(
+                language,
+                "Protocol for Switching to a New Mobile Number (03.pdf p.149)",
+                "নতুন মোবাইল নম্বরে পরিবর্তনের প্রোটোকল (০৩.পিডিএফ পৃ.১৪৯)",
+                "नया मोबाइल नंबर अपनाने का प्रोटोकॉल (03.pdf पृ.149)",
+              )}
+            </div>
+            <ul className="space-y-1.5 text-amber-950/90 dark:text-amber-100 leading-relaxed">
+              {mobile.switching_protocol.map((step, i) => (
+                <li key={`sw-${i}`}>{step}</li>
+              ))}
+            </ul>
+            {mobile.dob_unknown_note && (
+              <div className="p-2.5 rounded-lg bg-surface/80 border border-amber-500/30 text-[11px] font-medium">
+                {mobile.dob_unknown_note}
+              </div>
+            )}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -225,8 +225,29 @@ export interface MobileAnalysisResponse {
   missing_dob_compensation?: MissingDobCompensation | null;
   charging_direction?: string | null;
   lucky_pins?: LuckyPinSuggestion[];
+  purpose_pins?: { purpose: string; pins: string[]; root: number; friendly_for_mulank: boolean }[];
+  switching_protocol?: string[];
+  dob_unknown_note?: string | null;
   last_six_summary?: string | null;
   last_two_digits_alert?: string | null;
+}
+
+export interface MobilePinAuditRequest {
+  pin: string;
+  mulank?: number;
+  bhagyank?: number;
+  birth_date?: string;
+  language?: "en" | "bn" | "hi";
+}
+
+export interface MobilePinAuditResponse {
+  pin: string;
+  total_sum: number;
+  root_total: number;
+  is_auspicious: boolean;
+  status: string;
+  missing_dob_activated: number[];
+  notes: string[];
 }
 
 export interface NumerologyCalculateRequest {
@@ -318,6 +339,16 @@ export interface VedicNumerologyReport {
   dasha_cycle: VedicDashaPeriod[];
 }
 
+export interface SdScheduleSlot {
+  number: number;
+  planet: string;
+  start_datetime: string;
+  end_datetime: string;
+  duration_hours: number;
+  relation: string;
+  is_current: boolean;
+}
+
 export interface ActiveDashaInsight {
   sd: {
     level: string;
@@ -327,6 +358,7 @@ export interface ActiveDashaInsight {
     end_datetime: string;
     duration_hours: number;
   };
+  sd_schedule?: SdScheduleSlot[];
   synergy_band_pct: number;
   synergy_band_label: string;
   four_domains: {

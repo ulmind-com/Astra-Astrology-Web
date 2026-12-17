@@ -27,6 +27,7 @@ export function MobileComparisonSection({
   const [currentMulank, setCurrentMulank] = React.useState<number>(mulank || 1);
   const [currentBhagyank, setCurrentBhagyank] = React.useState<number>(bhagyank || 1);
   const [profession, setProfession] = React.useState<string>("business");
+  const [dobUnknown, setDobUnknown] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [result, setResult] = React.useState<MobileCompareResponse | null>(null);
 
@@ -72,10 +73,10 @@ export function MobileComparisonSection({
     try {
       const res = await numerologyApi.compareMobile({
         numbers: cleanList,
-        mulank: currentMulank,
-        bhagyank: currentBhagyank,
+        mulank: dobUnknown ? 5 : currentMulank,
+        bhagyank: dobUnknown ? 5 : currentBhagyank,
         profession,
-        birth_date: birthDate || undefined,
+        birth_date: dobUnknown ? undefined : (birthDate || undefined),
         language,
       });
       if (res) {
@@ -192,8 +193,29 @@ export function MobileComparisonSection({
                   <option value="luxury">{t.sectorLuxury}</option>
                   <option value="real_estate">{t.sectorRealEstate}</option>
                   <option value="education">{t.sectorEducation}</option>
+                  <option value="lawyer">Lawyer / Judge (38, 17, 31)</option>
+                  <option value="politician">Politician (11, 17, 71, 57, 19)</option>
+                  <option value="govt_job">Govt Job / Civil Exams (11, 17, 19)</option>
+                  <option value="army">Army / Police / Defense (19, 91, 94)</option>
+                  <option value="occult">Occult / Astrology (371, 75, 57, 25)</option>
+                  <option value="sports">Sports (19, 91, 99, 7, 319)</option>
+                  <option value="hospital">Hospital / Court Staff (54, 13, 17, 9)</option>
+                  <option value="consultant">Consultant (57, 37)</option>
+                  <option value="healing">Healing / Wellness (87, 25, 52)</option>
+                  <option value="events">Events / Wedding Planner (69, 96, 319)</option>
+                  <option value="travel">Tour &amp; Travel (5, 7, 6)</option>
+                  <option value="marriage">Marriage Harmony (2, 5, 6, 15, 51)</option>
                 </select>
               </div>
+              <label className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground cursor-pointer px-2">
+                <input
+                  type="checkbox"
+                  checked={dobUnknown}
+                  onChange={(e) => setDobUnknown(e.target.checked)}
+                  className="rounded border-border"
+                />
+                {language === "bn" ? "জন্মতারিখ অজানা (মোট ৫ রুল)" : language === "hi" ? "जन्म तिथि अज्ञात (कुल 5 नियम)" : "DOB Unknown (Total 5 Rule)"}
+              </label>
             </div>
 
             <Button

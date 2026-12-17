@@ -1414,7 +1414,13 @@ export default function NumerologyPage() {
                   </div>
                 )}
 
-                <NumerologyMobileAdvancedPanel mobile={data.mobile_analysis} language={language} />
+                <NumerologyMobileAdvancedPanel
+                  mobile={data.mobile_analysis}
+                  language={language}
+                  mulank={data.mulank.number}
+                  bhagyank={data.bhagyank.number}
+                  birthDate={data.birth_date}
+                />
               </div>
             )}
 

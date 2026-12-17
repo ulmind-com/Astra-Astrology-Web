@@ -1534,6 +1534,9 @@ export const numerologyApi = {
   compatibility: (body: import("@/types/numerology").CoupleNumerologyRequest) =>
     api.post<import("@/types/numerology").CoupleNumerologyResponse>(endpoints.numerology.compatibility, body),
 
+  pinAudit: (body: import("@/types/numerology").MobilePinAuditRequest) =>
+    api.post<import("@/types/numerology").MobilePinAuditResponse>(endpoints.numerology.pinAudit, body),
+
   getProfile: (number: number) =>
     api.get<MulankProfile>(endpoints.numerology.profile(number)),
 };
