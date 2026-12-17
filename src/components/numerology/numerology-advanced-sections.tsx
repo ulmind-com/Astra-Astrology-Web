@@ -859,6 +859,7 @@ export function CoupleNumerologySection({
   const p1Dob = p1DobOverride ?? (defaultDob || "1990-05-30");
   const [p2Name, setP2Name] = React.useState("Priya Das");
   const [p2Dob, setP2Dob] = React.useState("1992-08-14");
+  const [coupleProfession, setCoupleProfession] = React.useState<string>("business");
   const [loading, setLoading] = React.useState(false);
   const [result, setResult] = React.useState<CoupleNumerologyResponse | null>(null);
 
@@ -882,6 +883,7 @@ export function CoupleNumerologySection({
         partner_a_dob: p1Dob,
         partner_b_name: p2Name.trim(),
         partner_b_dob: p2Dob,
+        profession: coupleProfession || undefined,
         language,
       });
       if (res) {
@@ -969,11 +971,27 @@ export function CoupleNumerologySection({
             </div>
           </div>
 
-          <Button type="submit" disabled={loading} variant="primary" className="font-bold text-ink-950 cursor-pointer">
-            {loading
-              ? pick(language, "Checking...", "যাচাই হচ্ছে...", "जाँच हो रही है...")
-              : pick(language, "Check Couple Compatibility", "দাম্পত্য সামঞ্জস্য দেখুন", "अनुकूलता जाँचें")}
-          </Button>
+          <div className="flex flex-wrap items-center gap-3">
+            <select
+              value={coupleProfession}
+              onChange={(e) => setCoupleProfession(e.target.value)}
+              className="h-9 px-3 rounded-xl border border-border/80 bg-surface text-xs text-foreground"
+            >
+              <option value="marriage">{pick(language, "Marriage & Domestic Peace", "দাম্পত্য ও সংসার শান্তি", "विवाह एवं परिवार")}</option>
+              <option value="business">{pick(language, "Joint Business / Finance", "যৌথ ব্যবসা / অর্থ", "संयुक्त व्यापार")}</option>
+              <option value="it">{pick(language, "IT / Engineering", "আইটি / প্রযুক্তি", "आईटी / इंजीनियरिंग")}</option>
+              <option value="medicine">{pick(language, "Medical / Healthcare", "চিকিৎসা", "चिकित्सा")}</option>
+              <option value="lawyer">{pick(language, "Law / Advisory", "আইন / পরামর্শ", "कानून / सलाहकार")}</option>
+              <option value="real_estate">{pick(language, "Real Estate / Property", "রিয়েল এস্টেট", "रियल एस्टेट")}</option>
+              <option value="education">{pick(language, "Education / Teaching", "শিক্ষা / অধ্যাপনা", "शिक्षा")}</option>
+            </select>
+
+            <Button type="submit" disabled={loading} variant="primary" className="font-bold text-ink-950 cursor-pointer">
+              {loading
+                ? pick(language, "Checking...", "যাচাই হচ্ছে...", "जाँच हो रही है...")
+                : pick(language, "Check Couple Compatibility", "দাম্পত্য সামঞ্জস্য দেখুন", "अनुकूलता जाँचें")}
+            </Button>
+          </div>
         </form>
       </div>
 
@@ -1030,6 +1048,12 @@ export function CoupleNumerologySection({
               </div>
             </div>
           </div>
+
+          {result.profession_note && (
+            <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs font-medium text-amber-950 dark:text-amber-100">
+              {result.profession_note}
+            </div>
+          )}
 
           <p className="text-xs sm:text-sm text-foreground leading-relaxed bg-surface-muted/40 p-3.5 rounded-xl border border-border/70">
             {result.summary}

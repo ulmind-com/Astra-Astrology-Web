@@ -480,6 +480,7 @@ export interface CoupleNumerologyRequest {
   partner_a_dob: string;
   partner_b_name: string;
   partner_b_dob: string;
+  profession?: string;
   language?: "en" | "bn" | "hi";
 }
 
@@ -501,6 +502,7 @@ export interface CoupleNumerologyResponse {
   name_relation: string;
   partner_b_fills_a_missing: number[];
   partner_a_fills_b_missing: number[];
+  profession_note?: string | null;
   summary: string;
 }
 
