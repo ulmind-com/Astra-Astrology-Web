@@ -301,6 +301,8 @@ export interface NakshatraCalculatePayload {
   timezone_name?: string | null;
   ayanamsa: AyanamsaType;
   language?: AstrologyLanguage;
+  unknown_time?: boolean;
+  node_type?: "mean" | "true";
 }
 
 export interface AvakahadaChakra {
@@ -321,6 +323,8 @@ export interface NakshatraPadaDetail {
   rashi_name_bn: string;
   rashi_name_hi: string;
   navamsha_sign: string;
+  navamsha_sign_bn?: string | null;
+  navamsha_sign_hi?: string | null;
   namakshar: string;
   namakshar_en: string;
   namakshar_bn: string;
@@ -331,11 +335,18 @@ export interface NakshatraPadaDetail {
 export interface TarabalaItem {
   tara_index: number;
   tara_name: string;
+  tara_name_en?: string | null;
   tara_name_bn: string;
   tara_name_hi: string;
   is_auspicious: boolean;
   significance: string;
+  significance_en?: string | null;
+  significance_bn?: string | null;
+  significance_hi?: string | null;
   nakshatras: string[];
+  nakshatras_en?: string[];
+  nakshatras_bn?: string[];
+  nakshatras_hi?: string[];
 }
 
 export interface NakshatraTraits {
@@ -507,8 +518,117 @@ export interface NakshatraCalculateResult {
 
   planets?: PlanetPosition[];
   ascendant_longitude?: number | null;
+  ascendant_rashi_index?: number | null;
   ascendant_rashi_name_en?: string | null;
+  ascendant_rashi_name_bn?: string | null;
+  ascendant_rashi_name_hi?: string | null;
+  ascendant_nakshatra_index?: number | null;
   ascendant_nakshatra_name?: string | null;
+  ascendant_nakshatra_name_bn?: string | null;
+  ascendant_nakshatra_name_hi?: string | null;
+  ascendant_pada?: number | null;
+  is_birth_time_estimated?: boolean;
+  kalapurusha_body_part?: {
+    nakshatra_number: number;
+    body_part_en: string;
+    body_part_bn: string;
+    body_part_hi: string;
+    body_part_local: string;
+    health_care_en: string;
+    health_care_bn: string;
+    health_care_hi: string;
+    health_care_local: string;
+    facial_prana_bindu_en?: string | null;
+    facial_prana_bindu_bn?: string | null;
+  } | null;
+  panchak_status?: {
+    natal: Record<string, unknown>;
+    today: Record<string, unknown>;
+  } | null;
+  abhijit_status?: {
+    is_abhijit: boolean;
+    abhijit_span_label: string;
+    abhijit_note_en: string;
+    abhijit_note_bn: string;
+    abhijit_note_hi: string;
+    kalachakra_varga: string;
+    kalachakra_paramayus: number;
+    kalachakra_deha: string;
+    kalachakra_deha_local: string;
+    kalachakra_jeeva: string;
+    kalachakra_jeeva_local: string;
+    kalachakra_balance_sign: string;
+    kalachakra_balance_text: string;
+    kalachakra_active_sign: string;
+    kalachakra_active_gati: string;
+    ashtottari_balance_planet: string;
+    ashtottari_balance_text: string;
+    ashtottari_active_lord: string;
+  } | null;
+  partner_compatibility?: Array<{
+    nakshatra: string;
+    nakshatra_local: string;
+    gunas: number;
+    doshas: string;
+    verdict: string;
+  }>;
+  thirty_day_tara_calendar?: Array<{
+    date_iso: string;
+    date_label: string;
+    weekday_en: string;
+    weekday_bn: string;
+    weekday_hi: string;
+    moon_nakshatra_index: number;
+    moon_nakshatra_en: string;
+    moon_nakshatra_bn: string;
+    moon_nakshatra_hi: string;
+    tara_step: number;
+    tara_name_en: string;
+    tara_name_bn: string;
+    tara_name_hi: string;
+    is_auspicious: boolean;
+    is_panchak: boolean;
+    panchak_type_en: string;
+    panchak_type_bn: string;
+    panchak_type_hi: string;
+  }>;
+  other_planet_nakshatra_insights?: Array<{
+    nakshatra_index: number;
+    nakshatra_name_en: string;
+    nakshatra_name_bn: string;
+    nakshatra_name_hi: string;
+    occupants_en: string[];
+    occupants_bn: string[];
+    occupants_hi: string[];
+    occupants_local: string[];
+    has_client_source: boolean;
+    is_afflicted: boolean;
+    affliction_reasons: string[];
+    techniques: NakshatraTechnique[];
+  }>;
+  namakshar_sound_profile?: {
+    syllable: string;
+    initial_letter: string;
+    ruling_graha_en: string;
+    ruling_graha_bn: string;
+    ruling_graha_hi: string;
+    sound_element_en: string;
+    sound_element_bn: string;
+    sound_element_hi: string;
+    direction_affinity_en: string;
+    direction_affinity_bn: string;
+    direction_affinity_hi: string;
+    archetype_title_en: string;
+    archetype_title_bn: string;
+    archetype_title_hi: string;
+    vastu_tip_en: string;
+    vastu_tip_bn: string;
+    vastu_tip_hi: string;
+    ruling_graha_local: string;
+    sound_element_local: string;
+    archetype_title_local: string;
+    vastu_tip_local: string;
+  } | null;
 }
 
 export interface PanchangElement {
@@ -543,11 +663,13 @@ export interface DisputedValue {
 export interface NakshatraTechnique {
   technique_no: number;
   theme: string;
+  theme_local?: string | null;
   rule: string;
   /** Book and technique number, so it can be checked against the original. */
   source: string;
   /** Why this technique applies to this particular chart. */
   because: string[];
+  because_local?: string[];
 }
 
 export interface NakshatraBookReference {
@@ -561,6 +683,7 @@ export interface NakshatraBookReference {
 export interface ClientNakshatraRules {
   nakshatra_index: number;
   nakshatra_name: string;
+  nakshatra_name_local?: string | null;
   /** False for Mula to Revati: the volume covering them was never supplied. */
   has_client_source: boolean;
   matched: NakshatraTechnique[];
@@ -568,7 +691,9 @@ export interface ClientNakshatraRules {
   total_available: number;
   is_afflicted: boolean;
   affliction_reasons: string[];
+  affliction_reasons_local?: string[];
   book_reference?: NakshatraBookReference | null;
+  classical_techniques?: NakshatraTechnique[];
   unavailable_note?: string | null;
 }
 

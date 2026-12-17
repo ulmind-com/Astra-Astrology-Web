@@ -108,7 +108,7 @@ function TechniqueCard({
     >
       <div className="flex items-start justify-between gap-2">
         <span className="rounded-md bg-brand-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-900">
-          {technique.theme}
+          {technique.theme_local || technique.theme}
         </span>
         {!muted && <CircleCheck className="size-4 shrink-0 text-emerald-600" aria-hidden />}
       </div>
@@ -121,14 +121,17 @@ function TechniqueCard({
         {technique.rule}
       </p>
 
-      {technique.because.length > 0 && (
+      {(technique.because_local && technique.because_local.length > 0 ? technique.because_local : technique.because).length > 0 && (
         <div className="mt-3 rounded-xl bg-brand-50 p-2.5">
           <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-brand-800">
             <Sparkles className="size-3" />
             {labels.because}
           </p>
           <ul className="mt-1 space-y-0.5">
-            {technique.because.map((reason, index) => (
+            {(technique.because_local && technique.because_local.length > 0
+              ? technique.because_local
+              : technique.because
+            ).map((reason, index) => (
               <li key={index} className="text-[11px] leading-relaxed text-brand-950">
                 {reason}
               </li>
@@ -158,20 +161,52 @@ export function NakshatraTechniquesPanel({
   // No techniques exist for Mula to Revati, so say that rather than show an
   // empty panel that looks like a loading failure.
   if (!rules.has_client_source) {
+    const classicalList = rules.classical_techniques ?? [];
+    const classicalHeading =
+      language === "bn"
+        ? "শাস্ত্রীয় বৈদিক নক্ষত্র সূত্র (পরাশর / বৃহৎ জাতক)"
+        : language === "hi"
+        ? "शास्त्रीय वैदिक नक्षत्र सूत्र (पाराशर / बृहत् जातक)"
+        : "Classical Vedic Star Reference (BPHS / Brihat Jataka)";
     return (
-      <section className="rounded-3xl border border-amber-300 bg-amber-50 p-5 sm:p-7">
-        <h3 className="flex items-center gap-2 text-base font-extrabold text-amber-950">
-          <Info className="size-5 shrink-0 text-amber-600" />
-          {copy.notSupplied}
-        </h3>
-        {rules.unavailable_note && (
-          <p className="mt-2 max-w-3xl text-xs leading-relaxed text-amber-900">
-            {rules.unavailable_note}
-          </p>
+      <section className="space-y-4 rounded-3xl border border-amber-300 bg-amber-50/70 p-5 sm:p-7">
+        <div>
+          <h3 className="flex items-center gap-2 text-base font-extrabold text-amber-950">
+            <Info className="size-5 shrink-0 text-amber-600" />
+            {copy.notSupplied}
+          </h3>
+          {rules.unavailable_note && (
+            <p className="mt-2 max-w-3xl text-xs leading-relaxed text-amber-900">
+              {rules.unavailable_note}
+            </p>
+          )}
+        </div>
+
+        {classicalList.length > 0 && (
+          <div className="border-t border-amber-200/80 pt-4">
+            <h4 className="mb-3 flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-amber-900">
+              <BookOpen className="size-4 text-amber-700" />
+              {classicalHeading}
+            </h4>
+            <div className="grid grid-cols-1 items-start gap-3 md:grid-cols-2">
+              {classicalList.map((technique) => (
+                <TechniqueCard
+                  key={`cl-${technique.technique_no}`}
+                  technique={technique}
+                  labels={copy}
+                />
+              ))}
+            </div>
+          </div>
         )}
       </section>
     );
   }
+
+  const afflictionList =
+    rules.affliction_reasons_local && rules.affliction_reasons_local.length > 0
+      ? rules.affliction_reasons_local
+      : rules.affliction_reasons;
 
   const reference = rules.book_reference;
 
@@ -210,7 +245,7 @@ export function NakshatraTechniquesPanel({
         >
           {rules.is_afflicted ? copy.starAfflicted : copy.starClear}
         </span>
-        {rules.affliction_reasons.map((reason) => (
+        {afflictionList.map((reason) => (
           <span
             key={reason}
             className="rounded-md bg-white/70 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900"

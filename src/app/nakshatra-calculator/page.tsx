@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Sparkles,
   Calendar,
@@ -40,6 +41,7 @@ import {
   Search,
   HelpCircle,
   Check,
+  MessageSquare,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -52,6 +54,14 @@ import {
 } from "@/components/astrology/birth-place-field";
 import { PanchangStrip } from "@/components/astrology/panchang-strip";
 import { NakshatraTechniquesPanel } from "@/components/astrology/nakshatra-techniques-panel";
+import {
+  AbhijitKalachakraCard,
+  KalapurushaBodyNamaksharSection,
+  OtherPlanetNakshatrasCard,
+  PanchakAlertCard,
+  PartnerStarCompatibilityCard,
+  ThirtyDayTaraCalendarCard,
+} from "@/components/astrology/nakshatra-advanced-sections";
 import { ClientRulesPanel } from "@/components/astrology/client-rules-panel";
 import { CalculationDetails } from "@/components/astrology/calculation-details";
 import { NakshatraWheel } from "@/components/astrology/nakshatra-wheel";
@@ -90,6 +100,7 @@ import type {
 } from "@/types";
 
 export default function NakshatraCalculatorPage() {
+  const router = useRouter();
   const { user, isSignedIn } = useAuth();
   const { data: profile } = useProfile({ enabled: isSignedIn });
   const { getFeature, checkAccess, walletBalance, refresh: refreshWallet } = useFeaturePricing();
@@ -147,6 +158,7 @@ export default function NakshatraCalculatorPage() {
     if (next.timezoneOffset != null) setTimezone(String(next.timezoneOffset));
   }, []);
   const [ayanamsa, setAyanamsa] = React.useState<AyanamsaType>("lahiri");
+  const [nodeType, setNodeType] = React.useState<"mean" | "true">("mean");
   const [showAdvance, setShowAdvance] = React.useState(false);
 
   // Astrotalk Redesign States
@@ -186,26 +198,9 @@ export default function NakshatraCalculatorPage() {
   const hasAutoFilled = React.useRef(false);
   const lastPayloadRef = React.useRef<NakshatraCalculatePayload | null>(null);
 
-  // Automatically reload results when language preference changes
-  React.useEffect(() => {
-    if (!result || !lastPayloadRef.current) return;
-    if (lastPayloadRef.current.language === language) return;
-
-    const updatedPayload: NakshatraCalculatePayload = {
-      ...lastPayloadRef.current,
-      language,
-    };
-    lastPayloadRef.current = updatedPayload;
-
-    astrologyApi
-      .calculateNakshatra(updatedPayload)
-      .then((resp) => {
-        setResult(resp);
-      })
-      .catch((err) => {
-        console.error("Failed to re-fetch Nakshatra calculation in new language:", err);
-      });
-  }, [language, result]);
+  // Note: Language switching must NOT re-trigger `astrologyApi.calculateNakshatra`
+  // automatically (that caused duplicate 10-coin charges). `handleLanguageSwitch`
+  // updates translations instantaneously from `result.translations` and localized fields.
 
   // Focus navigation refs
   const dayRef = React.useRef<HTMLInputElement>(null);
@@ -486,6 +481,8 @@ export default function NakshatraCalculatorPage() {
       timezone_name: selectedPlace?.timezoneName ?? null,
       ayanamsa,
       language,
+      unknown_time: unknownTime,
+      node_type: nodeType,
     };
 
     const access = checkAccess("nakshatra_calculator");
@@ -548,6 +545,9 @@ export default function NakshatraCalculatorPage() {
   // Switch language instantly without network round-trip using result translations
   const handleLanguageSwitch = (newLang: AstrologyLanguage) => {
     setLanguage(newLang);
+    if (lastPayloadRef.current) {
+      lastPayloadRef.current = { ...lastPayloadRef.current, language: newLang };
+    }
     if (result && result.translations && result.translations[newLang]) {
       const t = result.translations[newLang];
       setResult((prev) => {
@@ -570,6 +570,21 @@ export default function NakshatraCalculatorPage() {
             tatva: t.tatva,
             paya: t.paya,
           },
+          tarabala: (prev.tarabala || []).map((item) => ({
+            ...item,
+            tara_name:
+              newLang === "bn"
+                ? item.tara_name_bn || item.tara_name
+                : newLang === "hi"
+                ? item.tara_name_hi || item.tara_name
+                : item.tara_name_en || item.tara_name,
+            significance:
+              newLang === "bn"
+                ? item.significance_bn || item.significance
+                : newLang === "hi"
+                ? item.significance_hi || item.significance
+                : item.significance_en || item.significance,
+          })),
           traits: {
             ...prev.traits,
             overview: t.overview,
@@ -587,6 +602,69 @@ export default function NakshatraCalculatorPage() {
       });
     }
   };
+
+  // Hand off Nakshatra & Birth Chart context cleanly to /ai-astrologer
+  const handleAskAiAboutNakshatra = React.useCallback(() => {
+    if (!result) return;
+    const p = lastPayloadRef.current;
+    let h24 = Number(p?.hour ?? 12);
+    if (p?.period === "PM" && h24 < 12) h24 += 12;
+    else if (p?.period === "AM" && h24 === 12) h24 = 0;
+
+    const birthDetails = {
+      name: result.name || "Seeker",
+      gender: (p?.gender || "male") as "male" | "female" | "other",
+      day: p?.day ?? 1,
+      month: p?.month ?? 1,
+      year: p?.year ?? 2000,
+      hour: h24,
+      minute: p?.minute ?? 0,
+      place: result.birth_place || "Kolkata",
+      lat: result.latitude,
+      lon: result.longitude,
+      timezone: result.timezone,
+      timezone_name: p?.timezone_name ?? undefined,
+    };
+
+    const kundliContext = {
+      source_tool: "nakshatra_calculator",
+      nakshatra: {
+        name_en: result.nakshatra_name_en,
+        name_bn: result.nakshatra_name_bn,
+        name_hi: result.nakshatra_name_hi,
+        pada: result.pada,
+        star_lord: result.star_lord,
+        kp_sub_lord: result.kp_sub_lord,
+        rashi: result.rashi_name_en,
+        ascendant_rashi: result.ascendant_rashi_name_en,
+        ascendant_nakshatra: result.ascendant_nakshatra_name,
+        gandanta: result.gandanta,
+        pushkara: result.pushkara,
+        dasha_balance: result.dasha_balance,
+        avakahada: result.avakahada,
+        panchak_status: result.panchak_status,
+        abhijit_status: result.abhijit_status,
+      },
+      planets: result.planets || [],
+    };
+
+    const label = `${birthDetails.name} • ${result.nakshatra_name_en} (Pada ${result.pada})`;
+    try {
+      sessionStorage.setItem(
+        "astra_kundli_ai_context",
+        JSON.stringify({ birthDetails, kundliContext, label }),
+      );
+      router.push(`/ai-astrologer?source=kundli&k=${result.nakshatra_index}-${result.pada}`);
+    } catch {
+      toast.error(
+        language === "bn"
+          ? "AI চ্যাট খুলতে সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন"
+          : language === "hi"
+          ? "AI चैट खोलने में समस्या आई, कृपया पुनः प्रयास करें"
+          : "Could not open AI Astrologer with this Nakshatra.",
+      );
+    }
+  }, [result, language, router]);
 
   // Get active localized texts for result
   const activeStarName = result
@@ -1004,7 +1082,7 @@ export default function NakshatraCalculatorPage() {
               </button>
 
               {showAdvance && (
-                <div className="mt-2 p-4 rounded-2xl border border-stone-200/80 bg-stone-50/60 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="mt-2 p-4 rounded-2xl border border-stone-200/80 bg-stone-50/60 grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="space-y-1">
                     <label className="block text-xs font-bold text-stone-700">
                       {ui.ayanamsaLabel}
@@ -1018,7 +1096,22 @@ export default function NakshatraCalculatorPage() {
                       <option value="krishnamurti">KP (Krishnamurti Standard)</option>
                       <option value="bv_raman">BV Raman</option>
                       <option value="yukteshwar">Sri Yukteshwar</option>
+                      <option value="suryasiddhanta">Surya Siddhanta</option>
                       <option value="true_pushya">True Pushya (PVRN Rao)</option>
+                      <option value="true_mula">True Mula (Chandra Hari)</option>
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="block text-xs font-bold text-stone-700">
+                      {language === "bn" ? "রাহু-কেতু নোড" : language === "hi" ? "राहु-केतु नोड" : "Lunar Node Convention"}
+                    </label>
+                    <select
+                      value={nodeType}
+                      onChange={(e) => setNodeType(e.target.value as "mean" | "true")}
+                      className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-800 outline-none focus:border-amber-500 shadow-2xs cursor-pointer"
+                    >
+                      <option value="mean">Mean Node (Standard Vedic)</option>
+                      <option value="true">True Node (Oscillating)</option>
                     </select>
                   </div>
                   <div className="space-y-1">
@@ -1213,11 +1306,11 @@ export default function NakshatraCalculatorPage() {
               {/* Progress bar of Star elapsed */}
               <div className="mt-8 pt-6 border-t border-white/10">
                 <div className="flex justify-between text-xs text-slate-300 mb-1.5 font-medium">
-                  <span>0° 00&apos; (Start)</span>
+                  <span>{language === "bn" ? "০° ০০' (শুরু)" : language === "hi" ? "०° ००' (प्रारंभ)" : "0° 00' (Start)"}</span>
                   <span className="text-amber-300 font-bold">
-                    {result.moon_degree_in_nakshatra_formatted} ({result.nakshatra_elapsed_percentage}%)
+                    {result.moon_degree_in_nakshatra_formatted} ({toLocalizedDigits(result.nakshatra_elapsed_percentage, language)}%)
                   </span>
-                  <span>13° 20&apos; (Full Star)</span>
+                  <span>{language === "bn" ? "১৩° ২০' (পূর্ণ নক্ষত্র)" : language === "hi" ? "१३° २०' (पूर्ण नक्षत्र)" : "13° 20' (Full Star)"}</span>
                 </div>
                 <div className="w-full h-3 rounded-full bg-slate-800/80 overflow-hidden border border-white/10">
                   <div
@@ -1227,6 +1320,19 @@ export default function NakshatraCalculatorPage() {
                 </div>
               </div>
             </div>
+
+            {result.is_birth_time_estimated && (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50/90 px-4 py-3 text-xs text-amber-950 flex items-start gap-2.5">
+                <AlertTriangle className="size-4 text-amber-600 shrink-0 mt-0.5" />
+                <span>
+                  {language === "bn"
+                    ? "সতর্কতা: সঠিক জন্ম-সময় অজানা থাকায় দুপুর ১২:০০ ধরে হিসাব করা হয়েছে। লগ্ন, পদ সীমান্ত এবং দশা ভোগ্যাংশ সঠিক জন্ম-সময়ের ওপর নির্ভরশীল।"
+                    : language === "hi"
+                    ? "सूचना: सटीक जन्म समय न होने से दोपहर 12:00 मानकर गणना की गई है। लग्न, चरण सीमा और दशा शेष समय-संवेदनशील हैं।"
+                    : "Note: Exact birth time was marked unknown (12:00 PM fallback used). Ascendant, boundary Pada/Namakshar, and exact Dasha balance are time-sensitive."}
+                </span>
+              </div>
+            )}
 
             {/* Tab Navigation Pill Bar */}
             <div className="flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-border/80 bg-card/90 p-2 shadow-sm backdrop-blur-md">
@@ -1390,7 +1496,7 @@ export default function NakshatraCalculatorPage() {
 
                           <div className="text-center space-y-2">
                             <div className="text-xs font-semibold text-muted-foreground uppercase">
-                              {ui.padaLabel} {p.pada}
+                              {ui.padaLabel} {toLocalizedDigits(p.pada, language)}
                             </div>
 
                             <div className="text-3xl font-extrabold text-foreground tracking-tight">
@@ -1402,7 +1508,12 @@ export default function NakshatraCalculatorPage() {
                                 {language === "bn" ? p.rashi_name_bn : language === "hi" ? p.rashi_name_hi : p.rashi_name_en}
                               </div>
                               <div className="font-semibold text-indigo-600">
-                                {ui.navamshaSignLabel}: {p.navamsha_sign}
+                                {ui.navamshaSignLabel}:{" "}
+                                {language === "bn"
+                                  ? p.navamsha_sign_bn || translateRashiName(p.navamsha_sign, "bn")
+                                  : language === "hi"
+                                  ? p.navamsha_sign_hi || translateRashiName(p.navamsha_sign, "hi")
+                                  : p.navamsha_sign}
                               </div>
                             </div>
                           </div>
@@ -1411,6 +1522,13 @@ export default function NakshatraCalculatorPage() {
                     })}
                   </div>
                 </div>
+
+                {/* Kalapurusha Body Seat + Namakshar Sound Resonance */}
+                <KalapurushaBodyNamaksharSection
+                  bodyPart={result.kalapurusha_body_part}
+                  namaksharSound={result.namakshar_sound_profile}
+                  language={language}
+                />
               </div>
             )}
 
@@ -1487,11 +1605,19 @@ export default function NakshatraCalculatorPage() {
                       <div className="break-words text-sm font-bold leading-snug text-amber-900">
                         {result.paya?.value ?? result.avakahada.paya}
                       </div>
+                      {result.paya?.is_disputed && result.paya.notice && (
+                        <p className="mt-1.5 text-[11px] leading-relaxed text-amber-800/90">
+                          {result.paya.notice}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
 
-                {/* Birth Kundali Chart with Moon Placement */}
+                {/* Panchak Check (Birth & Live Transit) */}
+                <PanchakAlertCard panchakStatus={result.panchak_status} language={language} />
+
+                {/* Birth Kundali Chart (True Lagna Ascendant + Planetary Placements) */}
                 {result.planets && (
                   <div className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-sm space-y-6">
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -1500,16 +1626,18 @@ export default function NakshatraCalculatorPage() {
                           <Eye className="size-5 text-amber-500" />
                           <span>
                             {language === "bn"
-                              ? "জন্ম কুষ্ঠী চক্রে চন্দ্রের নক্ষত্র অবস্থান"
+                              ? "জন্ম কুষ্ঠী ছক (প্রকৃত লগ্ন ও ৯ গ্রহের অবস্থান)"
                               : language === "hi"
-                              ? "जन्म कुंडली चक्र में चंद्र व नक्षत्र स्थिति"
-                              : "Birth Kundali Chart (Moon & Nakshatra Placement)"}
+                              ? "जन्म कुंडली चक्र (वास्तविक लग्न व ९ ग्रह)"
+                              : "Birth Kundali Chart (True Lagna & 9 Planets)"}
                           </span>
                         </h3>
                         <p className="text-xs text-muted-foreground mt-0.5">
                           {language === "bn"
-                            ? `${result.ayanamsa_name} অয়নামশা অনুযায়ী লগ্ন ও ৯টি গ্রহের অবস্থান`
-                            : `${result.ayanamsa_name} ayanamsa sidereal planetary chart`}
+                            ? `${result.ayanamsa_name} অয়নামশা · লগ্ন: ${result.ascendant_rashi_name_bn || result.ascendant_rashi_name_en} (${result.ascendant_nakshatra_name_bn || result.ascendant_nakshatra_name})`
+                            : language === "hi"
+                            ? `${result.ayanamsa_name} अयनांश · लग्न: ${result.ascendant_rashi_name_hi || result.ascendant_rashi_name_en} (${result.ascendant_nakshatra_name_hi || result.ascendant_nakshatra_name})`
+                            : `${result.ayanamsa_name} · Ascendant: ${result.ascendant_rashi_name_en || activeRashiName} (${result.ascendant_nakshatra_name || ""})`}
                         </p>
                       </div>
 
@@ -1535,7 +1663,7 @@ export default function NakshatraCalculatorPage() {
                     <div className="py-2 flex justify-center">
                       <KundaliChart
                         planets={result.planets}
-                        ascendantRashiIndex={result.rashi_index}
+                        ascendantRashiIndex={result.ascendant_rashi_index ?? result.rashi_index}
                         chartStyle={chartStyle}
                         language={language}
                       />
@@ -1582,6 +1710,8 @@ export default function NakshatraCalculatorPage() {
                         <p className="text-xs text-muted-foreground">
                           {language === "bn"
                             ? "জল ও অগ্নি রাশির সূক্ষ্ম সংযোগস্থলের বৈদিক বিশ্লেষণ"
+                            : language === "hi"
+                            ? "जल और अग्नि राशियों के संधि-स्थल का वैदिक विश्लेषण"
                             : "Vedic analysis of the water-fire elemental junction"}
                         </p>
                       </div>
@@ -1652,6 +1782,8 @@ export default function NakshatraCalculatorPage() {
                       <p className="text-xs text-muted-foreground">
                         {language === "bn"
                           ? "২৪টি পবিত্র পুষ্টিকর নবাংশ পদ ও পরম রাজযোগকারী ডিগ্রির বিচার"
+                          : language === "hi"
+                          ? "२४ पवित्र पुष्टिकर नवांश पद व राजयोगकारी अंश का विचार"
                           : "24 sacred nourishing navamsha padas and royal degree analysis"}
                       </p>
                     </div>
@@ -1660,34 +1792,38 @@ export default function NakshatraCalculatorPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
                     <div className="p-4 rounded-2xl bg-surface-muted/50 border border-border/60">
                       <div className="text-xs font-semibold text-muted-foreground uppercase mb-1">
-                        {language === "bn" ? "পুষ্কর নবাংশ স্থিতি" : "Pushkara Navamsha"}
+                        {language === "bn" ? "পুষ্কর নবাংশ স্থিতি" : language === "hi" ? "पुष्कर नवांश स्थिति" : "Pushkara Navamsha"}
                       </div>
                       <div className="text-base font-extrabold text-foreground flex items-center gap-2">
                         {result.pushkara?.is_pushkara_navamsha ? (
                           <span className="text-emerald-700 flex items-center gap-1.5">
                             <CheckCircle2 className="size-4 text-emerald-600" />
-                            {language === "bn" ? "হ্যাঁ (উপস্থিত — পরম শুভ)" : "Present (Sacred Placement)"}
+                            {language === "bn" ? "হ্যাঁ (উপস্থিত — পরম শুভ)" : language === "hi" ? "हाँ (उपस्थित — परम शुभ)" : "Present (Sacred Placement)"}
                           </span>
                         ) : (
                           <span className="text-muted-foreground font-medium">
-                            {language === "bn" ? "সাধারণ নবাংশ" : "Standard Navamsha"}
+                            {language === "bn" ? "সাধারণ নবাংশ" : language === "hi" ? "सामान्य नवांश" : "Standard Navamsha"}
                           </span>
                         )}
                       </div>
                       <div className="text-xs text-muted-foreground mt-1">
-                        নবাংশ রাশি: {result.pushkara?.navamsha_sign_bn || result.pushkara?.navamsha_sign_en} (পদ {result.pada})
+                        {language === "bn"
+                          ? `নবাংশ রাশি: ${result.pushkara?.navamsha_sign_bn || translateRashiName(result.pushkara?.navamsha_sign_en || "", "bn")} (পদ ${toLocalizedDigits(result.pada, "bn")})`
+                          : language === "hi"
+                          ? `नवांश राशि: ${result.pushkara?.navamsha_sign_hi || translateRashiName(result.pushkara?.navamsha_sign_en || "", "hi")} (पाद ${toLocalizedDigits(result.pada, "hi")})`
+                          : `Navamsha Sign: ${result.pushkara?.navamsha_sign_en} (Pada ${result.pada})`}
                       </div>
                     </div>
 
                     <div className="p-4 rounded-2xl bg-surface-muted/50 border border-border/60">
                       <div className="text-xs font-semibold text-muted-foreground uppercase mb-1">
-                        {language === "bn" ? "পুষ্কর ভাগ ডিগ্রি" : "Pushkara Bhaga Degree"}
+                        {language === "bn" ? "পুষ্কর ভাগ ডিগ্রি" : language === "hi" ? "पुष्कर भाग अंश" : "Pushkara Bhaga Degree"}
                       </div>
                       <div className="text-base font-extrabold text-foreground flex items-center gap-2">
                         {result.pushkara?.is_pushkara_bhaga ? (
                           <span className="text-purple-700 flex items-center gap-1.5">
                             <Sparkles className="size-4 text-purple-600" />
-                            {language === "bn" ? "হ্যাঁ (১° সীমার মধ্যে অবস্থিত)" : "Active Pushkara Bhaga"}
+                            {language === "bn" ? "হ্যাঁ (১° সীমার মধ্যে অবস্থিত)" : language === "hi" ? "हाँ (१° सीमा में सक्रिय)" : "Active Pushkara Bhaga"}
                           </span>
                         ) : (
                           <span className="text-muted-foreground font-medium">
@@ -1696,7 +1832,11 @@ export default function NakshatraCalculatorPage() {
                         )}
                       </div>
                       <div className="text-xs text-muted-foreground mt-1">
-                        রাশিতে ভোগাংশ: {result.pushkara?.degree_in_sign_formatted}
+                        {language === "bn"
+                          ? `রাশিতে ভোগাংশ: ${result.pushkara?.degree_in_sign_formatted}`
+                          : language === "hi"
+                          ? `राशि में अंश: ${result.pushkara?.degree_in_sign_formatted}`
+                          : `Sign Degree: ${result.pushkara?.degree_in_sign_formatted}`}
                       </div>
                     </div>
                   </div>
@@ -1728,6 +1868,8 @@ export default function NakshatraCalculatorPage() {
                         <p className="text-xs text-muted-foreground">
                           {language === "bn"
                             ? "জন্ম নক্ষত্রের ভুঞ্জাংশ থেকে অবশিষ্ট মহাদশার নিখুঁত সময়কাল"
+                            : language === "hi"
+                            ? "जन्म नक्षत्र के शेष अंश से प्राप्त महादशा अवधि"
                             : "Calculated from the remaining degree arc of the Janma Nakshatra"}
                         </p>
                       </div>
@@ -1735,7 +1877,7 @@ export default function NakshatraCalculatorPage() {
 
                     <div className="p-5 rounded-2xl bg-gradient-to-r from-indigo-500/10 via-purple-500/10 to-amber-500/10 border border-indigo-200">
                       <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">
-                        {language === "bn" ? "মহাদশা অধিপতি ও অবশিষ্ট কাল" : "Mahadasha Lord & Balance"}
+                        {language === "bn" ? "মহাদশা অধিপতি ও অবশিষ্ট কাল" : language === "hi" ? "महादशा स्वामी एवं शेष काल" : "Mahadasha Lord & Balance"}
                       </div>
                       <div className="text-xl sm:text-2xl font-black text-indigo-950">
                         {language === "bn"
@@ -1746,10 +1888,18 @@ export default function NakshatraCalculatorPage() {
                       </div>
                       <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
                         <span>
-                          মোট চক্র: {result.dasha_balance.total_cycle_years} বছর ({result.dasha_balance.dasha_lord_bn})
+                          {language === "bn"
+                            ? `মোট চক্র: ${toLocalizedDigits(result.dasha_balance.total_cycle_years, "bn")} বছর (${result.dasha_balance.dasha_lord_bn})`
+                            : language === "hi"
+                            ? `कुल चक्र: ${toLocalizedDigits(result.dasha_balance.total_cycle_years, "hi")} वर्ष (${result.dasha_balance.dasha_lord_hi})`
+                            : `Total Cycle: ${result.dasha_balance.total_cycle_years} Years (${result.dasha_balance.dasha_lord_en})`}
                         </span>
                         <span className="font-bold text-indigo-700">
-                          অবশিষ্ট: {result.dasha_balance.remaining_percentage}%
+                          {language === "bn"
+                            ? `অবশিষ্ট: ${toLocalizedDigits(result.dasha_balance.remaining_percentage, "bn")}%`
+                            : language === "hi"
+                            ? `शेष: ${toLocalizedDigits(result.dasha_balance.remaining_percentage, "hi")}%`
+                            : `Remaining: ${result.dasha_balance.remaining_percentage}%`}
                         </span>
                       </div>
                       <div className="w-full h-2.5 rounded-full bg-slate-200 mt-1.5 overflow-hidden">
@@ -1761,6 +1911,9 @@ export default function NakshatraCalculatorPage() {
                     </div>
                   </div>
                 )}
+
+                {/* 4. 28th Star Abhijit + Ashtottari 108y + BPHS Kalachakra */}
+                <AbhijitKalachakraCard abhijitStatus={result.abhijit_status} language={language} />
               </div>
             )}
 
@@ -1790,7 +1943,7 @@ export default function NakshatraCalculatorPage() {
                         <div>
                           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-muted text-xs font-bold text-muted-foreground mb-1">
                             <span className="size-2 rounded-full bg-emerald-500 animate-ping" />
-                            {language === "bn" ? "লাইভ মহাজাগতিক ট্রানজিট" : "Live Ephemeris Transit"}
+                            {language === "bn" ? "লাইভ মহাজাগতিক ট্রানজিট" : language === "hi" ? "लाइव गोचर स्थिति" : "Live Ephemeris Transit"}
                           </div>
                           <h4 className="font-display text-xl sm:text-2xl font-black text-foreground">
                             {language === "bn"
@@ -1801,7 +1954,9 @@ export default function NakshatraCalculatorPage() {
                           </h4>
                           <p className="text-xs text-muted-foreground">
                             {language === "bn"
-                              ? `বর্তমান আকাশে চন্দ্র ${result.daily_tara_bala.current_moon_nakshatra_name_bn} নক্ষত্রে সঞ্চার করছে (তারা নং ${result.daily_tara_bala.tara_step})`
+                              ? `বর্তমান আকাশে চন্দ্র ${result.daily_tara_bala.current_moon_nakshatra_name_bn} নক্ষত্রে সঞ্চার করছে (তারা নং ${toLocalizedDigits(result.daily_tara_bala.tara_step, "bn")})`
+                              : language === "hi"
+                              ? `वर्तमान गोचर में चंद्रमा ${result.daily_tara_bala.current_moon_nakshatra_name_hi} नक्षत्र में संचरण कर रहे हैं (तारा क्रम ${toLocalizedDigits(result.daily_tara_bala.tara_step, "hi")})`
                               : `Current Moon transiting in ${result.daily_tara_bala.current_moon_nakshatra_name_en} star (Tara Step ${result.daily_tara_bala.tara_step})`}
                           </p>
                         </div>
@@ -1824,7 +1979,7 @@ export default function NakshatraCalculatorPage() {
 
                     <div className="mt-4 p-4 rounded-2xl bg-card/80 border border-border/80">
                       <div className="text-xs font-bold text-muted-foreground uppercase mb-1">
-                        {language === "bn" ? "দৈনিক কর্মপরামর্শ ও সতর্কতা" : "Daily Guidance & Advisory"}
+                        {language === "bn" ? "দৈনিক কর্মপরামর্শ ও সতর্কতা" : language === "hi" ? "दैनिक कार्यपरामर्श एवं सावधानी" : "Daily Guidance & Advisory"}
                       </div>
                       <p className="text-sm font-medium text-foreground leading-relaxed">
                         {language === "bn"
@@ -1871,17 +2026,34 @@ export default function NakshatraCalculatorPage() {
                         </div>
 
                         <p className="text-xs text-muted-foreground leading-relaxed mb-3">
-                          {t.significance}
+                          {language === "bn"
+                            ? t.significance_bn || t.significance
+                            : language === "hi"
+                            ? t.significance_hi || t.significance
+                            : t.significance_en || t.significance}
                         </p>
 
                         <div className="pt-2 border-t border-border/40 text-[11px] font-semibold text-foreground/80">
-                          <span className="text-muted-foreground font-normal">Stars: </span>
-                          {t.nakshatras.join(", ")}
+                          <span className="text-muted-foreground font-normal">
+                            {language === "bn" ? "নক্ষত্রসমূহ: " : language === "hi" ? "नक्षत्र: " : "Stars: "}
+                          </span>
+                          {(language === "bn" && t.nakshatras_bn?.length
+                            ? t.nakshatras_bn
+                            : language === "hi" && t.nakshatras_hi?.length
+                            ? t.nakshatras_hi
+                            : t.nakshatras
+                          ).join(", ")}
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
+
+                {/* 3. Next 30-Day Personal Tara & Panchak Muhurat Planner */}
+                <ThirtyDayTaraCalendarCard rows={result.thirty_day_tara_calendar} language={language} />
+
+                {/* 4. 27-Star Marriage Partner Compatibility Matrix */}
+                <PartnerStarCompatibilityCard milanRows={result.partner_compatibility} language={language} />
               </div>
             )}
 
@@ -2068,6 +2240,12 @@ export default function NakshatraCalculatorPage() {
                   <NakshatraTechniquesPanel rules={result.client_rules} language={language} />
                 )}
 
+                {/* 4b. Other Planet & Ascendant Nakshatra Insights */}
+                <OtherPlanetNakshatrasCard
+                  insights={result.other_planet_nakshatra_insights}
+                  language={language}
+                />
+
                 {/* 5. Moon Sign Rules from 01.pdf */}
                 {result.rashi_client_rules && (
                   <ClientRulesPanel
@@ -2099,7 +2277,29 @@ export default function NakshatraCalculatorPage() {
                 </span>
               </button>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={handleAskAiAboutNakshatra}
+                  className="bg-indigo-600 text-white font-bold hover:bg-indigo-700"
+                >
+                  <MessageSquare className="size-3.5 mr-1.5" />
+                  {language === "bn"
+                    ? "এই নক্ষত্র নিয়ে AI-কে প্রশ্ন করুন"
+                    : language === "hi"
+                    ? "इस नक्षत्र पर AI से पूछें"
+                    : "Ask AI About This Star"}
+                </Button>
+                <Link href="/reports/kundli-report">
+                  <Button size="sm" variant="outline" className="border-amber-400 text-amber-900 font-bold hover:bg-amber-50">
+                    {language === "bn"
+                      ? "পূর্ণ কুণ্ডলী PDF রিপোর্ট"
+                      : language === "hi"
+                      ? "पूर्ण कुंडली PDF रिपोर्ट"
+                      : "Full Kundli PDF Report"}
+                  </Button>
+                </Link>
                 <Link href="/appointments">
                   <Button size="sm" className="bg-amber-500 text-amber-950 font-black hover:bg-amber-400">
                     {language === "bn"
