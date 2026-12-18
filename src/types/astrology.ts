@@ -3144,6 +3144,8 @@ export type FestivalCategory =
   | "ekadashi"
   | "pradosh"
   | "sankranti"
+  | "purnima"
+  | "amavasya"
   | "eclipse";
 
 export interface FestivalItemData {

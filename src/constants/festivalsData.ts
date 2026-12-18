@@ -11,6 +11,8 @@ export type StaticFestivalCategory =
   | "ekadashi"
   | "pradosh"
   | "sankranti"
+  | "purnima"
+  | "amavasya"
   | "eclipse";
 
 export interface StaticFestivalItem {
@@ -614,6 +616,164 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "nil-shashthi",
+      "name": {
+        "en": "Nil Shashthi (Nil Puja)",
+        "bn": "নীলষষ্ঠী ও নীলপূজা",
+        "hi": "नील षष्ठी (बंगाल लोकपर्व)"
+      },
+      "dateStr": "2025-04-12",
+      "date": {
+        "en": "April 12, 2025",
+        "bn": "১২ এপ্রিল, ২০২৫",
+        "hi": "१२ अप्रैल २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Chaitra Sankranti Purva Dina",
+        "bn": "চৈত্র সংক্রান্তির পূর্বদিন (শিব-নীলাবতী ব্রত)",
+        "hi": "चैत्र संक्रांति पूर्व दिवस"
+      },
+      "tithi_window": "5:55 PM – 8:19 PM",
+      "category": "vrat",
+      "badge": {
+        "en": "Children & Shiva Vrat",
+        "bn": "সন্তান মঙ্গল ব্রত",
+        "hi": "संतान कल्याण व्रत"
+      },
+      "accentColor": "#0284C7",
+      "muhurat": {
+        "en": "Evening Pradosh Puja: 5:55 PM – 8:19 PM",
+        "bn": "সন্ধ্যা প্রদোষ নীলপূজা: 5:55 PM – 8:19 PM",
+        "hi": "प्रदोष शिव पूजा: 5:55 PM – 8:19 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1431",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Shiva & Progeny Shield: Mothers observe fast, light ghee diya on Shivling in evening, and offer Bilva leaves & Sabudana/fruits.",
+        "bn": "সন্তান রক্ষা ও চন্দ্র-শনি শান্তি: সন্ধ্যায় শিবলিঙ্গে নীলকণ্ঠ/আকন্দ ফুল, বেলপাতা ও ঘিয়ের প্রদীপ দিয়ে মায়েরা সন্তানের মঙ্গলকামনা করেন।",
+        "hi": "संतान रक्षा उपाय: प्रदोष काल में शिवलिंग पर बेलपत्र, आक पुष्प व घी का दीपक अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नीलकण्ठाय शर्वाय विरुपाक्षाय ते नमः ॥",
+      "desc": {
+        "en": "Beloved Bengali maternal fast observed one day before Chaitra Sankranti/Charak, worshipping Lord Shiva and Nilavati for the health and longevity of children.",
+        "bn": "সন্তানের দীর্ঘায়ু ও মঙ্গল কামনায় বাংলার ঘরে ঘরে পালিত মায়েদের পবিত্র নীলষষ্ঠী ব্রত; সারা দিন উপবাস রেখে সন্ধ্যায় শিব-মাথায় জল ঢেলে প্রদীপ জ্বালানো হয়।",
+        "hi": "संतान की दीर्घायु व आरोग्य के लिए चैत्र माह के अंत में भगवान शिव व नीलवती की विशेष आराधना।"
+      },
+      "rituals": {
+        "en": [
+          "Observe daytime fast for children's wellbeing",
+          "Pour Ganges water & milk on Shivling in Pradosh Kaal",
+          "Light earthen diya beside Shiva & break fast with non-grain fruit meal"
+        ],
+        "bn": [
+          "সন্তানের মঙ্গলকামনায় নির্জলা বা ফলাহার উপবাস",
+          "সন্ধ্যায় শিবলিঙ্গে জল-দুধ ও বেলপাতা অর্পণ করে প্রদীপ জ্বালানো",
+          "সাবু, ফল ও মিষ্টান্ন দিয়ে ব্রত ভঙ্গ"
+        ],
+        "hi": [
+          "संतान कल्याण हेतु दिन भर व्रत",
+          "प्रदोष काल में शिवलिंग अभिषेक व दीप प्रज्वलन",
+          "सात्विक फलाहार से पारण"
+        ]
+      }
+    },
+    {
+      "id": "charak-puja",
+      "name": {
+        "en": "Charak Puja & Chaitra Sankranti (Gajan)",
+        "bn": "চড়ক পূজা ও চৈত্র সংক্রান্তি (গাজন)",
+        "hi": "चड़क पूजा व चैत्र संक्रांति"
+      },
+      "dateStr": "2025-04-13",
+      "date": {
+        "en": "April 13, 2025",
+        "bn": "১৩ এপ্রিল, ২০২৫",
+        "hi": "१३ अप्रैल २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Last Day of Chaitra (Sankranti)",
+        "bn": "চৈত্র সংক্রান্তি ও গাজন সমাপ্তি",
+        "hi": "चैत्र माह का अंतिम दिन (संक्रांति)"
+      },
+      "tithi_window": "5:18 AM – 5:56 PM",
+      "category": "major",
+      "badge": {
+        "en": "Shiva Gajan",
+        "bn": "চৈত্র সংক্রান্তি",
+        "hi": "चैत्र संक्रांति"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Sankranti & Puja Kaal: 5:18 AM – 5:56 PM",
+        "bn": "সংক্রান্তি ও চড়ক পূজা: 5:18 AM – 5:56 PM",
+        "hi": "पुण्य व गजन काल: 5:18 AM – 5:56 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1431",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Year-End Karmic Cleansing & Shani Relief: Take Chhatu/Neem-bitter herbs cleanly, donate earthen water pots, and chant Om Namah Shivaya.",
+        "bn": "বর্ষশেষের শুদ্ধি ও শনি শান্তি: ছাতু-গুড়, নিম ও তিক্ত শাক সেবন এবং গাজন সন্ন্যাসীদের জল-দান পুরোনো বছর-দোষ কাটায়।",
+        "hi": "वर्षांत शुद्धि व शनि शांति: सत्तू-गुड़ व नीम सेवन तथा शिव पूजन से पुरानी नकारात्मकता समाप्त होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । ॐ नमः शिवाय ॥",
+      "desc": {
+        "en": "Closing day of the Bengali solar year (Chaitra Sankranti) and culmination of Shiva Gajan rituals welcoming the New Year with purification and austerity.",
+        "bn": "বাংলা সনের শেষ দিন চৈত্র সংক্রান্তি ও শিবের গাজন-চড়ক উৎসব। পুরাতন বছরের সব গ্লানি দূর করে নববর্ষ বরণের পবিত্র প্রস্তুতি।",
+        "hi": "सौर वर्ष का अंतिम दिन व भगवान शिव के गजन-चड़क अनुष्ठान का समापन पर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Purify home & sprinkle holy water before New Year",
+          "Participate in Shiva Gajan & temple arati",
+          "Eat traditional bitter/herbal meal (Panta/Chhatu) & donate water pots"
+        ],
+        "bn": [
+          "ঘরদোর ধুয়ে-মুছে নতুন বছরের জন্য শুদ্ধিকরণ",
+          "শিব-মন্দিরে গাজন ও চড়ক পূজা দর্শন",
+          "তিক্ত ব্যঞ্জন, ছাতু-গুড় গ্রহণ ও জলদান"
+        ],
+        "hi": [
+          "गृह शुद्धि व नवीन वर्ष का स्वागत",
+          "शिव मंदिर में गजन-आरती व दर्शन",
+          "पारंपरिक आहार व जल पात्र दान"
+        ]
+      }
+    },
+    {
       "id": "pohela-boishakh",
       "name": {
         "en": "Pohela Boishakh & Baisakhi (Mesha Sankranti)",
@@ -778,6 +938,88 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "vat-savitri",
+      "name": {
+        "en": "Vat Savitri Vrat & Savitri Amavasya",
+        "bn": "সাবিত্রী ব্রত ও বট সাবিত্রী অমাবস্যা",
+        "hi": "वट सावित्री व्रत (ज्येष्ठ अमावस्या)"
+      },
+      "dateStr": "2025-05-26",
+      "date": {
+        "en": "May 26, 2025",
+        "bn": "২৬ মে, ২০২৫",
+        "hi": "२६ मई २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Jyeshtha Amavasya (Savitri Vrat)",
+        "bn": "জ্যৈষ্ঠ কৃষ্ণা চতুর্দশী-অমাবস্যা (সাবিত্রী ব্রত)",
+        "hi": "ज्येष्ठ कृष्ण अमावस्या (वट सावित्री)"
+      },
+      "tithi_window": "12:12 PM – 8:32 AM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Marital Longevity",
+        "bn": "সাবিত্রী ব্রত",
+        "hi": "वट सावित्री"
+      },
+      "accentColor": "#059669",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:53 PM – 3:34 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:53 PM – 3:34 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:53 PM – 3:34 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Vaishakha",
+        "bn": "বৈশাখ",
+        "hi": "वैशाख"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Krittika",
+        "bn": "কৃত্তিকা",
+        "hi": "कृत्तिका"
+      },
+      "remedy": {
+        "en": "Shani, Pitru & Marital Harmony: Wrap raw cotton thread 7 times around a Banyan (Vat) tree, offer Pitru Tarpan, and light a mustard-oil diya in the evening.",
+        "bn": "শনি-পিতৃ ও দাম্পত্য সুরক্ষা: বটগাছের তলায় কাঁচা সুতো বেঁধে জল অর্পণ ও সন্ধ্যায় অশ্বত্থ বা বটমূলে প্রদীপ জ্বালান।",
+        "hi": "शनि व अखंड सौभाग्य उपाय: बरगद वृक्ष पर कच्चा सूत 7 बार लपेटकर जल अर्पित करें व सायंकाल दीपक जलाएं।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ वट वृक्ष महाभाग महापाप विनाशन । सावित्री सहितं देवं ब्रह्म-विष्णु-शिवं भजे ॥",
+      "desc": {
+        "en": "Sacred observance honoring Sati Savitri's devotion that restored Satyavan's life from Yama. Married women worship the Banyan tree (Vat Vriksha) for marital longevity and Shani-Pitru peace.",
+        "bn": "সতী সাবিত্রীর অটল ব্রতের পুণ্য তিথি। বটবৃক্ষ মূলে পূজা ও হলুদ-সাদা সুতো পরিক্রমার মাধ্যমে স্বামীর দীর্ঘায়ু ও পারিবারিক কল্যাণ কামনা করা হয়।",
+        "hi": "सती सावित्री की अखंड पतिव्रता भक्ति का पावन पर्व। वट (बरगद) वृक्ष की पूजा व सात परिक्रमा कर सौभाग्य व दीर्घायु की कामना की जाती है।"
+      },
+      "rituals": {
+        "en": [
+          "Bathe cleanly & wear traditional red/yellow attire",
+          "Worship Banyan tree with sandalwood, vermilion, seasonal mangoes & soaked gram",
+          "Tie raw cotton thread around trunk 7 times",
+          "Recite Savitri-Satyavan Katha and donate summer fruits/fan"
+        ],
+        "bn": [
+          "স্নান সেরে বটবৃক্ষ বা সাবিত্রী ঘট স্থাপন",
+          "আম-জাম-কাঁঠাল, ভেজানো ছোলা ও সিঁদুর নিবেদন",
+          "বটগাছে কাঁচা সুতো জড়িয়ে সাতবার পরিক্রমা",
+          "সাবিত্রী-সত্যবান ব্রতকথা শ্রবণ ও ফল দান"
+        ],
+        "hi": [
+          "स्नान के बाद लाल या पीले वस्त्र धारण करें",
+          "वट वृक्ष को जल, चंदन, भीगा चना व आम अर्पित करें",
+          "कच्चा सूत लपेटकर 7 परिक्रमा करें",
+          "वट सावित्री कथा सुनें व पंखा-फल दान करें"
+        ]
+      }
+    },
+    {
       "id": "jamai-shashthi",
       "name": {
         "en": "Jamai Shashthi & Aranya Shashthi",
@@ -938,6 +1180,252 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
           "छप्पन भोग, मालपुआ व खाजा अर्पण",
           "भजन-संकीर्तन में सहभागिता",
           "महाप्रसाद ग्रहण व वितरण"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Saturday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (শনিবার)",
+        "hi": "मां विपत्तारिणी व्रत (शनिवार)"
+      },
+      "dateStr": "2025-06-28",
+      "date": {
+        "en": "June 28, 2025",
+        "bn": "২৮ জুন, ২০২৫",
+        "hi": "२८ जून २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "4:54 AM – 8:24 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 4:54 AM – 8:24 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 4:54 AM – 8:24 AM",
+        "hi": "प्रातः देवी पूजन: 4:54 AM – 8:24 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Pushya",
+        "bn": "পুষ্যা",
+        "hi": "पुष्य"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat-2",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Tuesday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (মঙ্গলবার)",
+        "hi": "मां विपत्तारिणी व्रत (मंगलवार)"
+      },
+      "dateStr": "2025-07-01",
+      "date": {
+        "en": "July 1, 2025",
+        "bn": "১ জুলাই, ২০২৫",
+        "hi": "१ जुलाई २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "4:55 AM – 8:25 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 4:55 AM – 8:25 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 4:55 AM – 8:25 AM",
+        "hi": "प्रातः देवी पूजन: 4:55 AM – 8:25 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Purva Phalguni",
+        "bn": "পূর্বফল্গুনী",
+        "hi": "पूर्व फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat-3",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Saturday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (শনিবার)",
+        "hi": "मां विपत्तारिणी व्रत (शनिवार)"
+      },
+      "dateStr": "2025-07-05",
+      "date": {
+        "en": "July 5, 2025",
+        "bn": "৫ জুলাই, ২০২৫",
+        "hi": "५ जुलाई २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "4:56 AM – 8:26 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 4:56 AM – 8:26 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 4:56 AM – 8:26 AM",
+        "hi": "प्रातः देवी पूजन: 4:56 AM – 8:26 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Swati",
+        "bn": "স্বাতী",
+        "hi": "स्वाति"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
         ]
       }
     },
@@ -1473,7 +1961,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "সন্ধিপূজা ক্ষণ (৪৮ মি.): 5:42 PM – 6:30 PM",
         "hi": "संधि पूजा (48 मिनट): 5:42 PM – 6:30 PM"
       },
-      "parana": {},
+      "parana": {
+        "en": "Sashthi: Sep 28 · Saptami: Sep 29 · Ashtami: Sep 30 · Navami: Oct 01 · Dashami: Oct 02",
+        "bn": "মহাষষ্ঠী: Sep 28 · মহাসপ্তমী: Sep 29 · মহাষ্টমী: Sep 30 · মহানবমী: Oct 01 · বিজয়া: Oct 02",
+        "hi": "महाषष्ठी: Sep 28 · महासप्तमी: Sep 29 · महाष्टमी: Sep 30 · महानवमी: Oct 01 · विजयादशमी: Oct 02"
+      },
       "hindu_month": {
         "en": "Ashvina",
         "bn": "আশ্বিন",
@@ -1495,7 +1987,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
       "desc": {
         "en": "Pinnacle of Durga Puja featuring Maha Ashtami Pushpanjali, Kumari Puja, and the sacred 48-minute Sandhi Puja at the exact astronomical Ashtami–Navami junction.",
-        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর exact ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
+        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর নিখুঁত ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
         "hi": "शारदीय दुर्गा पूजा का चरम पर्व महाष्टमी व कन्या पूजन। अष्टमी-नवमी के सटीक 48 मिनट के संधिकाल में 108 कमल व दीपों से संधि पूजा।"
       },
       "rituals": {
@@ -1854,8 +2346,8 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
     {
       "id": "diwali",
       "name": {
-        "en": "Diwali (Lakshmi Puja) & Kali Puja",
-        "bn": "দীপাবলি (মহালক্ষ্মী ও শ্যামা কালীপূজা)",
+        "en": "Diwali (Lakshmi-Ganesha Puja)",
+        "bn": "দীপাবলি ও মহালক্ষ্মী পূজা",
         "hi": "दीपावली (महालक्ष्मी पूजन)"
       },
       "dateStr": "2025-10-20",
@@ -1870,8 +2362,8 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "सोमवार"
       },
       "tithi": {
-        "en": "Amavasya (Pradosh Lakshmi / Nishita Kali)",
-        "bn": "দীপাবলি অমাবস্যা (প্রদোষ ও নিশীথ)",
+        "en": "Kartika Amavasya (Pradosh Kaal)",
+        "bn": "কার্তিক অমাবস্যা (প্রদোষ কাল)",
         "hi": "कार्तिक अमावस्या (प्रदोष काल)"
       },
       "tithi_window": "3:45 PM – 5:55 PM (+1d)",
@@ -1900,36 +2392,118 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "हस्त"
       },
       "remedy": {
-        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen mustard/ghee diyas in every corner & worship Shri Yantra in Pradosh/Nishita.",
-        "bn": "সর্বগ্রহ ও লক্ষ্মী-কালী কৃপা: প্রতিটি ঘরে ঘি ও সর্ষের তেলের প্রদীপ জ্বেলে শ্রীসূক্ত বা শ্যামা সঙ্গীতে গভীর কল্যাণ লাভ হয়।",
-        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाकर श्री सूक्त व कनकधारा स्तोत्र का पाठ करें।"
+        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen ghee/mustard diyas in every corner and keep a clay piggy bank in the West direction.",
+        "bn": "সর্বগ্রহ ও লক্ষ্মী কৃপা: প্রতিটি ঘরে ঘিয়ের প্রদীপ ও পশ্চিম কোণে মাটির ভাঁড়ে সঞ্চয় স্থাপন করলে অর্থ-স্থায়িত্ব বাড়ে।",
+        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाएं तथा पश्चिम दिशा में मिट्टी की गुल्लक में धन संचय प्रारंभ करें।"
       },
       "caution": {},
       "is_adhika": false,
       "shloka": "॥ तमसो मा ज्योतिर्गमय । ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॥",
       "desc": {
-        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya, Pradosh Lakshmi-Ganesh-Kuber Puja, and Midnight Shyama Kali Puja across Bengal.",
-        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষে মা মহালক্ষ্মী-গণেশ পূজা, গৃহ জুড়ে দীপাবলির প্রদীপ এবং গভীর নিশীথে মা শ্যামা কালীর মহাপূজা।",
+        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya and Pradosh Kaal Lakshmi-Ganesha-Kuber Puja for auspicious wealth and wisdom.",
+        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষ কালে মা মহালক্ষ্মী, গণেশ ও কুবের পূজা এবং গৃহ জুড়ে সারিবদ্ধ দীপাবলির প্রদীপ প্রজ্বলন।",
         "hi": "श्री राम के अयोध्या आगमन का महापर्व। प्रदोष व स्थिर लग्न में महालक्ष्मी, गणेश व कुबेर पूजन तथा संपूर्ण घर का दीप-अलंकृतीकरण।"
       },
       "rituals": {
         "en": [
           "Illuminate residence with rows of earthen oil/ghee Diyas",
           "Perform Lakshmi-Ganesha-Kuber Puja in Pradosh Kaal",
-          "Worship Ma Shyama Kali in Nishita Kaal",
+          "Recite Shri Suktam & Kanakadhara Stotram",
           "Draw door rangoli/Alpona & share sweets"
         ],
         "bn": [
-          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্জ্বলন",
+          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্বলন",
           "প্রদোষে অলক্ষ্মী বিদায় ও লক্ষ্মী-গণেশ পূজা",
-          "নিশীথ কালে শ্রীশ্রী শ্যামা কালীর মহাপূজা",
-          "দরজায় আলপনা ও মিষ্টি বিতরণ"
+          "শ্রীসূক্ত ও লক্ষ্মী পাঁচালি পাঠ",
+          "দরজায় আলপনা ও মিষ্টি বিতরণ"
         ],
         "hi": [
           "प्रदोष व स्थिर लग्न में लक्ष्मी-गणेश-कुबेर पूजन",
           "घर के प्रत्येक कोने में मिट्टी के दीपक प्रज्वलित करें",
           "द्वार पर शुभ लाभ, स्वास्तिक व रंगोली सजाएं",
           "श्री सूक्त व आरती उपरांत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "kali-puja",
+      "name": {
+        "en": "Shyama Kali Puja (Nishita Kaal)",
+        "bn": "শ্রীশ্রী শ্যামা কালীপূজা (নিশীথ কাল)",
+        "hi": "श्यामा काली पूजा (निशीथ काल)"
+      },
+      "dateStr": "2025-10-20",
+      "date": {
+        "en": "October 20, 2025",
+        "bn": "২০ অক্টোবর, ২০২৫",
+        "hi": "२० अक्टूबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Amavasya Nishita Kaal (Shyama Puja)",
+        "bn": "অমাবস্যা নিশীথ কাল (শ্যামা পূজা)",
+        "hi": "अमावस्या निशीथ काल (काली पूजा)"
+      },
+      "tithi_window": "3:45 PM – 5:55 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Shyama Puja",
+        "bn": "শ্যামা কালীপূজা",
+        "hi": "निशीथ काली"
+      },
+      "accentColor": "#7C3AED",
+      "muhurat": {
+        "en": "Nishita Kaal: 10:57 PM – 11:45 PM",
+        "bn": "নিশীথ কাল পূজা: 10:57 PM – 11:45 PM",
+        "hi": "निशीथ काल पूजा: 10:57 PM – 11:45 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Rahu, Shani & Fear Removal (Lal Kitab): Offer 108 red hibiscus garland & mustard-oil lamp in Nishita Kaal; recite Kali Kavach.",
+        "bn": "রাহু-শনি ও অশুভ নাশ: নিশীথ কালে ১০৮ রক্তজবার মালা ও সর্ষের তেলের প্রদীপ নিবেদন করে কালী কবচ পাঠ করুন।",
+        "hi": "राहु-शनि व भय मुक्ति: निशीथ काल में मां काली को लाल गुड़हल की माला व सरसों के तेल का दीप अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ क्रीं कालिकायै नमः । जयन्ती मङ्गला काली भद्रकाली कपालिनी ॥",
+      "desc": {
+        "en": "Revered Bengali & Tantrik worship of Dakshina Kali performed strictly in midnight Nishita Kaal when Amavasya prevails at midnight, destroying fear, Rahu-Shani affliction, and darkness.",
+        "bn": "বাঙালির অন্যতম শ্রেষ্ঠ মহোৎসব — অমাবস্যার নিশীথ কালে মা শ্যামা কালীর মহাপূজা, ১০৮ প্রদীপ ও রক্তজবা অর্পণ, চণ্ডীপাঠ ও অঞ্জলি।",
+        "hi": "बंगाल व तंत्र परंपरा की पावन निशीथ काली पूजा। अमावस्या की अर्धरात्रि में मां दक्षिणा काली की अर्चना राहु-शनि व सर्वबाधा का नाश करती है।"
+      },
+      "rituals": {
+        "en": [
+          "Fast during daytime & purify puja altar",
+          "Worship Dakshina Kali strictly in midnight Nishita Kaal",
+          "Offer red hibiscus flowers, sweets & lotus",
+          "Chant Kali Sahasranama or Adya Stotram"
+        ],
+        "bn": [
+          "দিনের বেলা উপবাস ও নিশীথে মহাপূজার সংকল্প",
+          "রক্তজবা মালা, বেলপাতা ও কারণ/পঞ্চমকার ভোগ অর্পণ",
+          "চৌদ্দ শাক ও চৌদ্দ প্রদীপ (ভূত চতুর্দশী পূর্বদিন) পালন",
+          "নিশীথে পুষ্পাঞ্জলি ও আরতি"
+        ],
+        "hi": [
+          "दिन में उपवास व रात्रि निशीथ काल में महापूजा",
+          "लाल गुड़हल की माला व नैवेद्य अर्पण",
+          "काली सहस्रनाम व स्तोत्र पाठ",
+          "अर्धरात्रि आरती व प्रसाद वितरण"
         ]
       }
     },
@@ -2850,6 +3424,164 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "nil-shashthi",
+      "name": {
+        "en": "Nil Shashthi (Nil Puja)",
+        "bn": "নীলষষ্ঠী ও নীলপূজা",
+        "hi": "नील षष्ठी (बंगाल लोकपर्व)"
+      },
+      "dateStr": "2026-04-13",
+      "date": {
+        "en": "April 13, 2026",
+        "bn": "১৩ এপ্রিল, ২০২৬",
+        "hi": "१३ अप्रैल २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Chaitra Sankranti Purva Dina",
+        "bn": "চৈত্র সংক্রান্তির পূর্বদিন (শিব-নীলাবতী ব্রত)",
+        "hi": "चैत्र संक्रांति पूर्व दिवस"
+      },
+      "tithi_window": "5:56 PM – 8:20 PM",
+      "category": "vrat",
+      "badge": {
+        "en": "Children & Shiva Vrat",
+        "bn": "সন্তান মঙ্গল ব্রত",
+        "hi": "संतान कल्याण व्रत"
+      },
+      "accentColor": "#0284C7",
+      "muhurat": {
+        "en": "Evening Pradosh Puja: 5:56 PM – 8:20 PM",
+        "bn": "সন্ধ্যা প্রদোষ নীলপূজা: 5:56 PM – 8:20 PM",
+        "hi": "प्रदोष शिव पूजा: 5:56 PM – 8:20 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Shatabhisha",
+        "bn": "শতভিষা",
+        "hi": "शतभिषा"
+      },
+      "remedy": {
+        "en": "Shiva & Progeny Shield: Mothers observe fast, light ghee diya on Shivling in evening, and offer Bilva leaves & Sabudana/fruits.",
+        "bn": "সন্তান রক্ষা ও চন্দ্র-শনি শান্তি: সন্ধ্যায় শিবলিঙ্গে নীলকণ্ঠ/আকন্দ ফুল, বেলপাতা ও ঘিয়ের প্রদীপ দিয়ে মায়েরা সন্তানের মঙ্গলকামনা করেন।",
+        "hi": "संतान रक्षा उपाय: प्रदोष काल में शिवलिंग पर बेलपत्र, आक पुष्प व घी का दीपक अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नीलकण्ठाय शर्वाय विरुपाक्षाय ते नमः ॥",
+      "desc": {
+        "en": "Beloved Bengali maternal fast observed one day before Chaitra Sankranti/Charak, worshipping Lord Shiva and Nilavati for the health and longevity of children.",
+        "bn": "সন্তানের দীর্ঘায়ু ও মঙ্গল কামনায় বাংলার ঘরে ঘরে পালিত মায়েদের পবিত্র নীলষষ্ঠী ব্রত; সারা দিন উপবাস রেখে সন্ধ্যায় শিব-মাথায় জল ঢেলে প্রদীপ জ্বালানো হয়।",
+        "hi": "संतान की दीर्घायु व आरोग्य के लिए चैत्र माह के अंत में भगवान शिव व नीलवती की विशेष आराधना।"
+      },
+      "rituals": {
+        "en": [
+          "Observe daytime fast for children's wellbeing",
+          "Pour Ganges water & milk on Shivling in Pradosh Kaal",
+          "Light earthen diya beside Shiva & break fast with non-grain fruit meal"
+        ],
+        "bn": [
+          "সন্তানের মঙ্গলকামনায় নির্জলা বা ফলাহার উপবাস",
+          "সন্ধ্যায় শিবলিঙ্গে জল-দুধ ও বেলপাতা অর্পণ করে প্রদীপ জ্বালানো",
+          "সাবু, ফল ও মিষ্টান্ন দিয়ে ব্রত ভঙ্গ"
+        ],
+        "hi": [
+          "संतान कल्याण हेतु दिन भर व्रत",
+          "प्रदोष काल में शिवलिंग अभिषेक व दीप प्रज्वलन",
+          "सात्विक फलाहार से पारण"
+        ]
+      }
+    },
+    {
+      "id": "charak-puja",
+      "name": {
+        "en": "Charak Puja & Chaitra Sankranti (Gajan)",
+        "bn": "চড়ক পূজা ও চৈত্র সংক্রান্তি (গাজন)",
+        "hi": "चड़क पूजा व चैत्र संक्रांति"
+      },
+      "dateStr": "2026-04-14",
+      "date": {
+        "en": "April 14, 2026",
+        "bn": "১৪ এপ্রিল, ২০২৬",
+        "hi": "१४ अप्रैल २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Last Day of Chaitra (Sankranti)",
+        "bn": "চৈত্র সংক্রান্তি ও গাজন সমাপ্তি",
+        "hi": "चैत्र माह का अंतिम दिन (संक्रांति)"
+      },
+      "tithi_window": "5:17 AM – 5:56 PM",
+      "category": "major",
+      "badge": {
+        "en": "Shiva Gajan",
+        "bn": "চৈত্র সংক্রান্তি",
+        "hi": "चैत्र संक्रांति"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Sankranti & Puja Kaal: 5:17 AM – 5:56 PM",
+        "bn": "সংক্রান্তি ও চড়ক পূজা: 5:17 AM – 5:56 PM",
+        "hi": "पुण्य व गजन काल: 5:17 AM – 5:56 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Shatabhisha",
+        "bn": "শতভিষা",
+        "hi": "शतभिषा"
+      },
+      "remedy": {
+        "en": "Year-End Karmic Cleansing & Shani Relief: Take Chhatu/Neem-bitter herbs cleanly, donate earthen water pots, and chant Om Namah Shivaya.",
+        "bn": "বর্ষশেষের শুদ্ধি ও শনি শান্তি: ছাতু-গুড়, নিম ও তিক্ত শাক সেবন এবং গাজন সন্ন্যাসীদের জল-দান পুরোনো বছর-দোষ কাটায়।",
+        "hi": "वर्षांत शुद्धि व शनि शांति: सत्तू-गुड़ व नीम सेवन तथा शिव पूजन से पुरानी नकारात्मकता समाप्त होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । ॐ नमः शिवाय ॥",
+      "desc": {
+        "en": "Closing day of the Bengali solar year (Chaitra Sankranti) and culmination of Shiva Gajan rituals welcoming the New Year with purification and austerity.",
+        "bn": "বাংলা সনের শেষ দিন চৈত্র সংক্রান্তি ও শিবের গাজন-চড়ক উৎসব। পুরাতন বছরের সব গ্লানি দূর করে নববর্ষ বরণের পবিত্র প্রস্তুতি।",
+        "hi": "सौर वर्ष का अंतिम दिन व भगवान शिव के गजन-चड़क अनुष्ठान का समापन पर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Purify home & sprinkle holy water before New Year",
+          "Participate in Shiva Gajan & temple arati",
+          "Eat traditional bitter/herbal meal (Panta/Chhatu) & donate water pots"
+        ],
+        "bn": [
+          "ঘরদোর ধুয়ে-মুছে নতুন বছরের জন্য শুদ্ধিকরণ",
+          "শিব-মন্দিরে গাজন ও চড়ক পূজা দর্শন",
+          "তিক্ত ব্যঞ্জন, ছাতু-গুড় গ্রহণ ও জলদান"
+        ],
+        "hi": [
+          "गृह शुद्धि व नवीन वर्ष का स्वागत",
+          "शिव मंदिर में गजन-आरती व दर्शन",
+          "पारंपरिक आहार व जल पात्र दान"
+        ]
+      }
+    },
+    {
       "id": "pohela-boishakh",
       "name": {
         "en": "Pohela Boishakh & Baisakhi (Mesha Sankranti)",
@@ -3014,6 +3746,88 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "vat-savitri",
+      "name": {
+        "en": "Vat Savitri Vrat & Savitri Amavasya",
+        "bn": "সাবিত্রী ব্রত ও বট সাবিত্রী অমাবস্যা",
+        "hi": "वट सावित्री व्रत (ज्येष्ठ अमावस्या)"
+      },
+      "dateStr": "2026-05-16",
+      "date": {
+        "en": "May 16, 2026",
+        "bn": "১৬ মে, ২০২৬",
+        "hi": "१६ मई २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Jyeshtha Amavasya (Savitri Vrat)",
+        "bn": "জ্যৈষ্ঠ কৃষ্ণা চতুর্দশী-অমাবস্যা (সাবিত্রী ব্রত)",
+        "hi": "ज्येष्ठ कृष्ण अमावस्या (वट सावित्री)"
+      },
+      "tithi_window": "5:11 AM – 1:31 AM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Marital Longevity",
+        "bn": "সাবিত্রী ব্রত",
+        "hi": "वट सावित्री"
+      },
+      "accentColor": "#059669",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:52 PM – 3:31 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:52 PM – 3:31 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:52 PM – 3:31 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Vaishakha",
+        "bn": "বৈশাখ",
+        "hi": "वैशाख"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Bharani",
+        "bn": "ভরণী",
+        "hi": "भरणी"
+      },
+      "remedy": {
+        "en": "Shani, Pitru & Marital Harmony: Wrap raw cotton thread 7 times around a Banyan (Vat) tree, offer Pitru Tarpan, and light a mustard-oil diya in the evening.",
+        "bn": "শনি-পিতৃ ও দাম্পত্য সুরক্ষা: বটগাছের তলায় কাঁচা সুতো বেঁধে জল অর্পণ ও সন্ধ্যায় অশ্বত্থ বা বটমূলে প্রদীপ জ্বালান।",
+        "hi": "शनि व अखंड सौभाग्य उपाय: बरगद वृक्ष पर कच्चा सूत 7 बार लपेटकर जल अर्पित करें व सायंकाल दीपक जलाएं।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ वट वृक्ष महाभाग महापाप विनाशन । सावित्री सहितं देवं ब्रह्म-विष्णु-शिवं भजे ॥",
+      "desc": {
+        "en": "Sacred observance honoring Sati Savitri's devotion that restored Satyavan's life from Yama. Married women worship the Banyan tree (Vat Vriksha) for marital longevity and Shani-Pitru peace.",
+        "bn": "সতী সাবিত্রীর অটল ব্রতের পুণ্য তিথি। বটবৃক্ষ মূলে পূজা ও হলুদ-সাদা সুতো পরিক্রমার মাধ্যমে স্বামীর দীর্ঘায়ু ও পারিবারিক কল্যাণ কামনা করা হয়।",
+        "hi": "सती सावित्री की अखंड पतिव्रता भक्ति का पावन पर्व। वट (बरगद) वृक्ष की पूजा व सात परिक्रमा कर सौभाग्य व दीर्घायु की कामना की जाती है।"
+      },
+      "rituals": {
+        "en": [
+          "Bathe cleanly & wear traditional red/yellow attire",
+          "Worship Banyan tree with sandalwood, vermilion, seasonal mangoes & soaked gram",
+          "Tie raw cotton thread around trunk 7 times",
+          "Recite Savitri-Satyavan Katha and donate summer fruits/fan"
+        ],
+        "bn": [
+          "স্নান সেরে বটবৃক্ষ বা সাবিত্রী ঘট স্থাপন",
+          "আম-জাম-কাঁঠাল, ভেজানো ছোলা ও সিঁদুর নিবেদন",
+          "বটগাছে কাঁচা সুতো জড়িয়ে সাতবার পরিক্রমা",
+          "সাবিত্রী-সত্যবান ব্রতকথা শ্রবণ ও ফল দান"
+        ],
+        "hi": [
+          "स्नान के बाद लाल या पीले वस्त्र धारण करें",
+          "वट वृक्ष को जल, चंदन, भीगा चना व आम अर्पित करें",
+          "कच्चा सूत लपेटकर 7 परिक्रमा करें",
+          "वट सावित्री कथा सुनें व पंखा-फल दान करें"
+        ]
+      }
+    },
+    {
       "id": "jamai-shashthi",
       "name": {
         "en": "Jamai Shashthi & Aranya Shashthi",
@@ -3174,6 +3988,170 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
           "छप्पन भोग, मालपुआ व खाजा अर्पण",
           "भजन-संकीर्तन में सहभागिता",
           "महाप्रसाद ग्रहण व वितरण"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Saturday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (শনিবার)",
+        "hi": "मां विपत्तारिणी व्रत (शनिवार)"
+      },
+      "dateStr": "2026-07-18",
+      "date": {
+        "en": "July 18, 2026",
+        "bn": "১৮ জুলাই, ২০২৬",
+        "hi": "१८ जुलाई २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "5:01 AM – 8:31 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 5:01 AM – 8:31 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 5:01 AM – 8:31 AM",
+        "hi": "प्रातः देवी पूजन: 5:01 AM – 8:31 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Purva Phalguni",
+        "bn": "পূর্বফল্গুনী",
+        "hi": "पूर्व फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat-2",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Tuesday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (মঙ্গলবার)",
+        "hi": "मां विपत्तारिणी व्रत (मंगलवार)"
+      },
+      "dateStr": "2026-07-21",
+      "date": {
+        "en": "July 21, 2026",
+        "bn": "২১ জুলাই, ২০২৬",
+        "hi": "२१ जुलाई २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "5:03 AM – 8:33 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 5:03 AM – 8:33 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 5:03 AM – 8:33 AM",
+        "hi": "प्रातः देवी पूजन: 5:03 AM – 8:33 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
         ]
       }
     },
@@ -3705,7 +4683,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "সন্ধিপূজা ক্ষণ (৪৮ মি.): 10:28 AM – 11:16 AM",
         "hi": "संधि पूजा (48 मिनट): 10:28 AM – 11:16 AM"
       },
-      "parana": {},
+      "parana": {
+        "en": "Sashthi: Oct 16 · Saptami: Oct 18 · Ashtami: Oct 19 · Navami: Oct 20 · Dashami: Oct 21",
+        "bn": "মহাষষ্ঠী: Oct 16 · মহাসপ্তমী: Oct 18 · মহাষ্টমী: Oct 19 · মহানবমী: Oct 20 · বিজয়া: Oct 21",
+        "hi": "महाषष्ठी: Oct 16 · महासप्तमी: Oct 18 · महाष्टमी: Oct 19 · महानवमी: Oct 20 · विजयादशमी: Oct 21"
+      },
       "hindu_month": {
         "en": "Ashvina",
         "bn": "আশ্বিন",
@@ -3727,7 +4709,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
       "desc": {
         "en": "Pinnacle of Durga Puja featuring Maha Ashtami Pushpanjali, Kumari Puja, and the sacred 48-minute Sandhi Puja at the exact astronomical Ashtami–Navami junction.",
-        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর exact ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
+        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর নিখুঁত ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
         "hi": "शारदीय दुर्गा पूजा का चरम पर्व महाष्टमी व कन्या पूजन। अष्टमी-नवमी के सटीक 48 मिनट के संधिकाल में 108 कमल व दीपों से संधि पूजा।"
       },
       "rituals": {
@@ -4086,8 +5068,8 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
     {
       "id": "diwali",
       "name": {
-        "en": "Diwali (Lakshmi Puja) & Kali Puja",
-        "bn": "দীপাবলি (মহালক্ষ্মী ও শ্যামা কালীপূজা)",
+        "en": "Diwali (Lakshmi-Ganesha Puja)",
+        "bn": "দীপাবলি ও মহালক্ষ্মী পূজা",
         "hi": "दीपावली (महालक्ष्मी पूजन)"
       },
       "dateStr": "2026-11-08",
@@ -4102,8 +5084,8 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "रविवार"
       },
       "tithi": {
-        "en": "Amavasya (Pradosh Lakshmi / Nishita Kali)",
-        "bn": "দীপাবলি অমাবস্যা (প্রদোষ ও নিশীথ)",
+        "en": "Kartika Amavasya (Pradosh Kaal)",
+        "bn": "কার্তিক অমাবস্যা (প্রদোষ কাল)",
         "hi": "कार्तिक अमावस्या (प्रदोष काल)"
       },
       "tithi_window": "11:28 AM – 12:32 PM (+1d)",
@@ -4132,36 +5114,118 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "स्वाति"
       },
       "remedy": {
-        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen mustard/ghee diyas in every corner & worship Shri Yantra in Pradosh/Nishita.",
-        "bn": "সর্বগ্রহ ও লক্ষ্মী-কালী কৃপা: প্রতিটি ঘরে ঘি ও সর্ষের তেলের প্রদীপ জ্বেলে শ্রীসূক্ত বা শ্যামা সঙ্গীতে গভীর কল্যাণ লাভ হয়।",
-        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाकर श्री सूक्त व कनकधारा स्तोत्र का पाठ करें।"
+        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen ghee/mustard diyas in every corner and keep a clay piggy bank in the West direction.",
+        "bn": "সর্বগ্রহ ও লক্ষ্মী কৃপা: প্রতিটি ঘরে ঘিয়ের প্রদীপ ও পশ্চিম কোণে মাটির ভাঁড়ে সঞ্চয় স্থাপন করলে অর্থ-স্থায়িত্ব বাড়ে।",
+        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाएं तथा पश्चिम दिशा में मिट्टी की गुल्लक में धन संचय प्रारंभ करें।"
       },
       "caution": {},
       "is_adhika": false,
       "shloka": "॥ तमसो मा ज्योतिर्गमय । ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॥",
       "desc": {
-        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya, Pradosh Lakshmi-Ganesh-Kuber Puja, and Midnight Shyama Kali Puja across Bengal.",
-        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষে মা মহালক্ষ্মী-গণেশ পূজা, গৃহ জুড়ে দীপাবলির প্রদীপ এবং গভীর নিশীথে মা শ্যামা কালীর মহাপূজা।",
+        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya and Pradosh Kaal Lakshmi-Ganesha-Kuber Puja for auspicious wealth and wisdom.",
+        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষ কালে মা মহালক্ষ্মী, গণেশ ও কুবের পূজা এবং গৃহ জুড়ে সারিবদ্ধ দীপাবলির প্রদীপ প্রজ্বলন।",
         "hi": "श्री राम के अयोध्या आगमन का महापर्व। प्रदोष व स्थिर लग्न में महालक्ष्मी, गणेश व कुबेर पूजन तथा संपूर्ण घर का दीप-अलंकृतीकरण।"
       },
       "rituals": {
         "en": [
           "Illuminate residence with rows of earthen oil/ghee Diyas",
           "Perform Lakshmi-Ganesha-Kuber Puja in Pradosh Kaal",
-          "Worship Ma Shyama Kali in Nishita Kaal",
+          "Recite Shri Suktam & Kanakadhara Stotram",
           "Draw door rangoli/Alpona & share sweets"
         ],
         "bn": [
-          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্জ্বলন",
+          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্বলন",
           "প্রদোষে অলক্ষ্মী বিদায় ও লক্ষ্মী-গণেশ পূজা",
-          "নিশীথ কালে শ্রীশ্রী শ্যামা কালীর মহাপূজা",
-          "দরজায় আলপনা ও মিষ্টি বিতরণ"
+          "শ্রীসূক্ত ও লক্ষ্মী পাঁচালি পাঠ",
+          "দরজায় আলপনা ও মিষ্টি বিতরণ"
         ],
         "hi": [
           "प्रदोष व स्थिर लग्न में लक्ष्मी-गणेश-कुबेर पूजन",
           "घर के प्रत्येक कोने में मिट्टी के दीपक प्रज्वलित करें",
           "द्वार पर शुभ लाभ, स्वास्तिक व रंगोली सजाएं",
           "श्री सूक्त व आरती उपरांत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "kali-puja",
+      "name": {
+        "en": "Shyama Kali Puja (Nishita Kaal)",
+        "bn": "শ্রীশ্রী শ্যামা কালীপূজা (নিশীথ কাল)",
+        "hi": "श्यामा काली पूजा (निशीथ काल)"
+      },
+      "dateStr": "2026-11-08",
+      "date": {
+        "en": "November 8, 2026",
+        "bn": "৮ নভেম্বর, ২০২৬",
+        "hi": "८ नवंबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Amavasya Nishita Kaal (Shyama Puja)",
+        "bn": "অমাবস্যা নিশীথ কাল (শ্যামা পূজা)",
+        "hi": "अमावस्या निशीथ काल (काली पूजा)"
+      },
+      "tithi_window": "11:28 AM – 12:32 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Shyama Puja",
+        "bn": "শ্যামা কালীপূজা",
+        "hi": "निशीथ काली"
+      },
+      "accentColor": "#7C3AED",
+      "muhurat": {
+        "en": "Nishita Kaal: 10:56 PM – 11:44 PM",
+        "bn": "নিশীথ কাল পূজা: 10:56 PM – 11:44 PM",
+        "hi": "निशीथ काल पूजा: 10:56 PM – 11:44 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Swati",
+        "bn": "স্বাতী",
+        "hi": "स्वाति"
+      },
+      "remedy": {
+        "en": "Rahu, Shani & Fear Removal (Lal Kitab): Offer 108 red hibiscus garland & mustard-oil lamp in Nishita Kaal; recite Kali Kavach.",
+        "bn": "রাহু-শনি ও অশুভ নাশ: নিশীথ কালে ১০৮ রক্তজবার মালা ও সর্ষের তেলের প্রদীপ নিবেদন করে কালী কবচ পাঠ করুন।",
+        "hi": "राहु-शनि व भय मुक्ति: निशीथ काल में मां काली को लाल गुड़हल की माला व सरसों के तेल का दीप अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ क्रीं कालिकायै नमः । जयन्ती मङ्गला काली भद्रकाली कपालिनी ॥",
+      "desc": {
+        "en": "Revered Bengali & Tantrik worship of Dakshina Kali performed strictly in midnight Nishita Kaal when Amavasya prevails at midnight, destroying fear, Rahu-Shani affliction, and darkness.",
+        "bn": "বাঙালির অন্যতম শ্রেষ্ঠ মহোৎসব — অমাবস্যার নিশীথ কালে মা শ্যামা কালীর মহাপূজা, ১০৮ প্রদীপ ও রক্তজবা অর্পণ, চণ্ডীপাঠ ও অঞ্জলি।",
+        "hi": "बंगाल व तंत्र परंपरा की पावन निशीथ काली पूजा। अमावस्या की अर्धरात्रि में मां दक्षिणा काली की अर्चना राहु-शनि व सर्वबाधा का नाश करती है।"
+      },
+      "rituals": {
+        "en": [
+          "Fast during daytime & purify puja altar",
+          "Worship Dakshina Kali strictly in midnight Nishita Kaal",
+          "Offer red hibiscus flowers, sweets & lotus",
+          "Chant Kali Sahasranama or Adya Stotram"
+        ],
+        "bn": [
+          "দিনের বেলা উপবাস ও নিশীথে মহাপূজার সংকল্প",
+          "রক্তজবা মালা, বেলপাতা ও কারণ/পঞ্চমকার ভোগ অর্পণ",
+          "চৌদ্দ শাক ও চৌদ্দ প্রদীপ (ভূত চতুর্দশী পূর্বদিন) পালন",
+          "নিশীথে পুষ্পাঞ্জলি ও আরতি"
+        ],
+        "hi": [
+          "दिन में उपवास व रात्रि निशीथ काल में महापूजा",
+          "लाल गुड़हल की माला व नैवेद्य अर्पण",
+          "काली सहस्रनाम व स्तोत्र पाठ",
+          "अर्धरात्रि आरती व प्रसाद वितरण"
         ]
       }
     },
@@ -4918,6 +5982,164 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "nil-shashthi",
+      "name": {
+        "en": "Nil Shashthi (Nil Puja)",
+        "bn": "নীলষষ্ঠী ও নীলপূজা",
+        "hi": "नील षष्ठी (बंगाल लोकपर्व)"
+      },
+      "dateStr": "2027-04-13",
+      "date": {
+        "en": "April 13, 2027",
+        "bn": "১৩ এপ্রিল, ২০২৭",
+        "hi": "१३ अप्रैल २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Chaitra Sankranti Purva Dina",
+        "bn": "চৈত্র সংক্রান্তির পূর্বদিন (শিব-নীলাবতী ব্রত)",
+        "hi": "चैत्र संक्रांति पूर्व दिवस"
+      },
+      "tithi_window": "5:56 PM – 8:20 PM",
+      "category": "vrat",
+      "badge": {
+        "en": "Children & Shiva Vrat",
+        "bn": "সন্তান মঙ্গল ব্রত",
+        "hi": "संतान कल्याण व्रत"
+      },
+      "accentColor": "#0284C7",
+      "muhurat": {
+        "en": "Evening Pradosh Puja: 5:56 PM – 8:20 PM",
+        "bn": "সন্ধ্যা প্রদোষ নীলপূজা: 5:56 PM – 8:20 PM",
+        "hi": "प्रदोष शिव पूजा: 5:56 PM – 8:20 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Punarvasu",
+        "bn": "পুনর্বসু",
+        "hi": "पुनर्वसु"
+      },
+      "remedy": {
+        "en": "Shiva & Progeny Shield: Mothers observe fast, light ghee diya on Shivling in evening, and offer Bilva leaves & Sabudana/fruits.",
+        "bn": "সন্তান রক্ষা ও চন্দ্র-শনি শান্তি: সন্ধ্যায় শিবলিঙ্গে নীলকণ্ঠ/আকন্দ ফুল, বেলপাতা ও ঘিয়ের প্রদীপ দিয়ে মায়েরা সন্তানের মঙ্গলকামনা করেন।",
+        "hi": "संतान रक्षा उपाय: प्रदोष काल में शिवलिंग पर बेलपत्र, आक पुष्प व घी का दीपक अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नीलकण्ठाय शर्वाय विरुपाक्षाय ते नमः ॥",
+      "desc": {
+        "en": "Beloved Bengali maternal fast observed one day before Chaitra Sankranti/Charak, worshipping Lord Shiva and Nilavati for the health and longevity of children.",
+        "bn": "সন্তানের দীর্ঘায়ু ও মঙ্গল কামনায় বাংলার ঘরে ঘরে পালিত মায়েদের পবিত্র নীলষষ্ঠী ব্রত; সারা দিন উপবাস রেখে সন্ধ্যায় শিব-মাথায় জল ঢেলে প্রদীপ জ্বালানো হয়।",
+        "hi": "संतान की दीर्घायु व आरोग्य के लिए चैत्र माह के अंत में भगवान शिव व नीलवती की विशेष आराधना।"
+      },
+      "rituals": {
+        "en": [
+          "Observe daytime fast for children's wellbeing",
+          "Pour Ganges water & milk on Shivling in Pradosh Kaal",
+          "Light earthen diya beside Shiva & break fast with non-grain fruit meal"
+        ],
+        "bn": [
+          "সন্তানের মঙ্গলকামনায় নির্জলা বা ফলাহার উপবাস",
+          "সন্ধ্যায় শিবলিঙ্গে জল-দুধ ও বেলপাতা অর্পণ করে প্রদীপ জ্বালানো",
+          "সাবু, ফল ও মিষ্টান্ন দিয়ে ব্রত ভঙ্গ"
+        ],
+        "hi": [
+          "संतान कल्याण हेतु दिन भर व्रत",
+          "प्रदोष काल में शिवलिंग अभिषेक व दीप प्रज्वलन",
+          "सात्विक फलाहार से पारण"
+        ]
+      }
+    },
+    {
+      "id": "charak-puja",
+      "name": {
+        "en": "Charak Puja & Chaitra Sankranti (Gajan)",
+        "bn": "চড়ক পূজা ও চৈত্র সংক্রান্তি (গাজন)",
+        "hi": "चड़क पूजा व चैत्र संक्रांति"
+      },
+      "dateStr": "2027-04-14",
+      "date": {
+        "en": "April 14, 2027",
+        "bn": "১৪ এপ্রিল, ২০২৭",
+        "hi": "१४ अप्रैल २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
+      },
+      "tithi": {
+        "en": "Last Day of Chaitra (Sankranti)",
+        "bn": "চৈত্র সংক্রান্তি ও গাজন সমাপ্তি",
+        "hi": "चैत्र माह का अंतिम दिन (संक्रांति)"
+      },
+      "tithi_window": "5:17 AM – 5:56 PM",
+      "category": "major",
+      "badge": {
+        "en": "Shiva Gajan",
+        "bn": "চৈত্র সংক্রান্তি",
+        "hi": "चैत्र संक्रांति"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Sankranti & Puja Kaal: 5:17 AM – 5:56 PM",
+        "bn": "সংক্রান্তি ও চড়ক পূজা: 5:17 AM – 5:56 PM",
+        "hi": "पुण्य व गजन काल: 5:17 AM – 5:56 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Punarvasu",
+        "bn": "পুনর্বসু",
+        "hi": "पुनर्वसु"
+      },
+      "remedy": {
+        "en": "Year-End Karmic Cleansing & Shani Relief: Take Chhatu/Neem-bitter herbs cleanly, donate earthen water pots, and chant Om Namah Shivaya.",
+        "bn": "বর্ষশেষের শুদ্ধি ও শনি শান্তি: ছাতু-গুড়, নিম ও তিক্ত শাক সেবন এবং গাজন সন্ন্যাসীদের জল-দান পুরোনো বছর-দোষ কাটায়।",
+        "hi": "वर्षांत शुद्धि व शनि शांति: सत्तू-गुड़ व नीम सेवन तथा शिव पूजन से पुरानी नकारात्मकता समाप्त होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । ॐ नमः शिवाय ॥",
+      "desc": {
+        "en": "Closing day of the Bengali solar year (Chaitra Sankranti) and culmination of Shiva Gajan rituals welcoming the New Year with purification and austerity.",
+        "bn": "বাংলা সনের শেষ দিন চৈত্র সংক্রান্তি ও শিবের গাজন-চড়ক উৎসব। পুরাতন বছরের সব গ্লানি দূর করে নববর্ষ বরণের পবিত্র প্রস্তুতি।",
+        "hi": "सौर वर्ष का अंतिम दिन व भगवान शिव के गजन-चड़क अनुष्ठान का समापन पर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Purify home & sprinkle holy water before New Year",
+          "Participate in Shiva Gajan & temple arati",
+          "Eat traditional bitter/herbal meal (Panta/Chhatu) & donate water pots"
+        ],
+        "bn": [
+          "ঘরদোর ধুয়ে-মুছে নতুন বছরের জন্য শুদ্ধিকরণ",
+          "শিব-মন্দিরে গাজন ও চড়ক পূজা দর্শন",
+          "তিক্ত ব্যঞ্জন, ছাতু-গুড় গ্রহণ ও জলদান"
+        ],
+        "hi": [
+          "गृह शुद्धि व नवीन वर्ष का स्वागत",
+          "शिव मंदिर में गजन-आरती व दर्शन",
+          "पारंपरिक आहार व जल पात्र दान"
+        ]
+      }
+    },
+    {
       "id": "pohela-boishakh",
       "name": {
         "en": "Pohela Boishakh & Baisakhi (Mesha Sankranti)",
@@ -5246,6 +6468,88 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "vat-savitri",
+      "name": {
+        "en": "Vat Savitri Vrat & Savitri Amavasya",
+        "bn": "সাবিত্রী ব্রত ও বট সাবিত্রী অমাবস্যা",
+        "hi": "वट सावित्री व्रत (ज्येष्ठ अमावस्या)"
+      },
+      "dateStr": "2027-06-04",
+      "date": {
+        "en": "June 4, 2027",
+        "bn": "৪ জুন, ২০২৭",
+        "hi": "४ जून २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
+      },
+      "tithi": {
+        "en": "Jyeshtha Amavasya (Savitri Vrat)",
+        "bn": "জ্যৈষ্ঠ কৃষ্ণা চতুর্দশী-অমাবস্যা (সাবিত্রী ব্রত)",
+        "hi": "ज्येष्ठ कृष्ण अमावस्या (वट सावित्री)"
+      },
+      "tithi_window": "4:05 AM – 1:10 AM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Marital Longevity",
+        "bn": "সাবিত্রী ব্রত",
+        "hi": "वट सावित्री"
+      },
+      "accentColor": "#059669",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:55 PM – 3:37 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:55 PM – 3:37 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:55 PM – 3:37 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Vaishakha",
+        "bn": "বৈশাখ",
+        "hi": "वैशाख"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Rohini",
+        "bn": "রোহিণী",
+        "hi": "रोहिणी"
+      },
+      "remedy": {
+        "en": "Shani, Pitru & Marital Harmony: Wrap raw cotton thread 7 times around a Banyan (Vat) tree, offer Pitru Tarpan, and light a mustard-oil diya in the evening.",
+        "bn": "শনি-পিতৃ ও দাম্পত্য সুরক্ষা: বটগাছের তলায় কাঁচা সুতো বেঁধে জল অর্পণ ও সন্ধ্যায় অশ্বত্থ বা বটমূলে প্রদীপ জ্বালান।",
+        "hi": "शनि व अखंड सौभाग्य उपाय: बरगद वृक्ष पर कच्चा सूत 7 बार लपेटकर जल अर्पित करें व सायंकाल दीपक जलाएं।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ वट वृक्ष महाभाग महापाप विनाशन । सावित्री सहितं देवं ब्रह्म-विष्णु-शिवं भजे ॥",
+      "desc": {
+        "en": "Sacred observance honoring Sati Savitri's devotion that restored Satyavan's life from Yama. Married women worship the Banyan tree (Vat Vriksha) for marital longevity and Shani-Pitru peace.",
+        "bn": "সতী সাবিত্রীর অটল ব্রতের পুণ্য তিথি। বটবৃক্ষ মূলে পূজা ও হলুদ-সাদা সুতো পরিক্রমার মাধ্যমে স্বামীর দীর্ঘায়ু ও পারিবারিক কল্যাণ কামনা করা হয়।",
+        "hi": "सती सावित्री की अखंड पतिव्रता भक्ति का पावन पर्व। वट (बरगद) वृक्ष की पूजा व सात परिक्रमा कर सौभाग्य व दीर्घायु की कामना की जाती है।"
+      },
+      "rituals": {
+        "en": [
+          "Bathe cleanly & wear traditional red/yellow attire",
+          "Worship Banyan tree with sandalwood, vermilion, seasonal mangoes & soaked gram",
+          "Tie raw cotton thread around trunk 7 times",
+          "Recite Savitri-Satyavan Katha and donate summer fruits/fan"
+        ],
+        "bn": [
+          "স্নান সেরে বটবৃক্ষ বা সাবিত্রী ঘট স্থাপন",
+          "আম-জাম-কাঁঠাল, ভেজানো ছোলা ও সিঁদুর নিবেদন",
+          "বটগাছে কাঁচা সুতো জড়িয়ে সাতবার পরিক্রমা",
+          "সাবিত্রী-সত্যবান ব্রতকথা শ্রবণ ও ফল দান"
+        ],
+        "hi": [
+          "स्नान के बाद लाल या पीले वस्त्र धारण करें",
+          "वट वृक्ष को जल, चंदन, भीगा चना व आम अर्पित करें",
+          "कच्चा सूत लपेटकर 7 परिक्रमा करें",
+          "वट सावित्री कथा सुनें व पंखा-फल दान करें"
+        ]
+      }
+    },
+    {
       "id": "jamai-shashthi",
       "name": {
         "en": "Jamai Shashthi & Aranya Shashthi",
@@ -5406,6 +6710,252 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
           "छप्पन भोग, मालपुआ व खाजा अर्पण",
           "भजन-संकीर्तन में सहभागिता",
           "महाप्रसाद ग्रहण व वितरण"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Tuesday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (মঙ্গলবার)",
+        "hi": "मां विपत्तारिणी व्रत (मंगलवार)"
+      },
+      "dateStr": "2027-07-06",
+      "date": {
+        "en": "July 6, 2027",
+        "bn": "৬ জুলাই, ২০২৭",
+        "hi": "६ जुलाई २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "4:56 AM – 8:26 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 4:56 AM – 8:26 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 4:56 AM – 8:26 AM",
+        "hi": "प्रातः देवी पूजन: 4:56 AM – 8:26 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Pushya",
+        "bn": "পুষ্যা",
+        "hi": "पुष्य"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat-2",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Saturday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (শনিবার)",
+        "hi": "मां विपत्तारिणी व्रत (शनिवार)"
+      },
+      "dateStr": "2027-07-10",
+      "date": {
+        "en": "July 10, 2027",
+        "bn": "১০ জুলাই, ২০২৭",
+        "hi": "१० जुलाई २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "4:58 AM – 8:28 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 4:58 AM – 8:28 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 4:58 AM – 8:28 AM",
+        "hi": "प्रातः देवी पूजन: 4:58 AM – 8:28 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat-3",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Tuesday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (মঙ্গলবার)",
+        "hi": "मां विपत्तारिणी व्रत (मंगलवार)"
+      },
+      "dateStr": "2027-07-13",
+      "date": {
+        "en": "July 13, 2027",
+        "bn": "১৩ জুলাই, ২০২৭",
+        "hi": "१३ जुलाई २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "4:59 AM – 8:29 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 4:59 AM – 8:29 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 4:59 AM – 8:29 AM",
+        "hi": "प्रातः देवी पूजन: 4:59 AM – 8:29 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Vishakha",
+        "bn": "বিশাখা",
+        "hi": "विशाखा"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
         ]
       }
     },
@@ -5941,7 +7491,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "সন্ধিপূজা ক্ষণ (৪৮ মি.): 6:04 AM – 6:52 AM",
         "hi": "संधि पूजा (48 मिनट): 6:04 AM – 6:52 AM"
       },
-      "parana": {},
+      "parana": {
+        "en": "Sashthi: Oct 05 · Saptami: Oct 06 · Ashtami: Oct 07 · Navami: Oct 09 · Dashami: Oct 10",
+        "bn": "মহাষষ্ঠী: Oct 05 · মহাসপ্তমী: Oct 06 · মহাষ্টমী: Oct 07 · মহানবমী: Oct 09 · বিজয়া: Oct 10",
+        "hi": "महाषष्ठी: Oct 05 · महासप्तमी: Oct 06 · महाष्टमी: Oct 07 · महानवमी: Oct 09 · विजयादशमी: Oct 10"
+      },
       "hindu_month": {
         "en": "Ashvina",
         "bn": "আশ্বিন",
@@ -5963,7 +7517,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
       "desc": {
         "en": "Pinnacle of Durga Puja featuring Maha Ashtami Pushpanjali, Kumari Puja, and the sacred 48-minute Sandhi Puja at the exact astronomical Ashtami–Navami junction.",
-        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর exact ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
+        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর নিখুঁত ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
         "hi": "शारदीय दुर्गा पूजा का चरम पर्व महाष्टमी व कन्या पूजन। अष्टमी-नवमी के सटीक 48 मिनट के संधिकाल में 108 कमल व दीपों से संधि पूजा।"
       },
       "rituals": {
@@ -6320,10 +7874,92 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "kali-puja",
+      "name": {
+        "en": "Shyama Kali Puja (Nishita Kaal)",
+        "bn": "শ্রীশ্রী শ্যামা কালীপূজা (নিশীথ কাল)",
+        "hi": "श्यामा काली पूजा (निशीथ काल)"
+      },
+      "dateStr": "2027-10-28",
+      "date": {
+        "en": "October 28, 2027",
+        "bn": "২৮ অক্টোবর, ২০২৭",
+        "hi": "२८ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
+      },
+      "tithi": {
+        "en": "Amavasya Nishita Kaal (Shyama Puja)",
+        "bn": "অমাবস্যা নিশীথ কাল (শ্যামা পূজা)",
+        "hi": "अमावस्या निशीथ काल (काली पूजा)"
+      },
+      "tithi_window": "8:48 PM – 7:06 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Shyama Puja",
+        "bn": "শ্যামা কালীপূজা",
+        "hi": "निशीथ काली"
+      },
+      "accentColor": "#7C3AED",
+      "muhurat": {
+        "en": "Nishita Kaal: 10:56 PM – 11:44 PM",
+        "bn": "নিশীথ কাল পূজা: 10:56 PM – 11:44 PM",
+        "hi": "निशीथ काल पूजा: 10:56 PM – 11:44 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Rahu, Shani & Fear Removal (Lal Kitab): Offer 108 red hibiscus garland & mustard-oil lamp in Nishita Kaal; recite Kali Kavach.",
+        "bn": "রাহু-শনি ও অশুভ নাশ: নিশীথ কালে ১০৮ রক্তজবার মালা ও সর্ষের তেলের প্রদীপ নিবেদন করে কালী কবচ পাঠ করুন।",
+        "hi": "राहु-शनि व भय मुक्ति: निशीथ काल में मां काली को लाल गुड़हल की माला व सरसों के तेल का दीप अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ क्रीं कालिकायै नमः । जयन्ती मङ्गला काली भद्रकाली कपालिनी ॥",
+      "desc": {
+        "en": "Revered Bengali & Tantrik worship of Dakshina Kali performed strictly in midnight Nishita Kaal when Amavasya prevails at midnight, destroying fear, Rahu-Shani affliction, and darkness.",
+        "bn": "বাঙালির অন্যতম শ্রেষ্ঠ মহোৎসব — অমাবস্যার নিশীথ কালে মা শ্যামা কালীর মহাপূজা, ১০৮ প্রদীপ ও রক্তজবা অর্পণ, চণ্ডীপাঠ ও অঞ্জলি।",
+        "hi": "बंगाल व तंत्र परंपरा की पावन निशीथ काली पूजा। अमावस्या की अर्धरात्रि में मां दक्षिणा काली की अर्चना राहु-शनि व सर्वबाधा का नाश करती है।"
+      },
+      "rituals": {
+        "en": [
+          "Fast during daytime & purify puja altar",
+          "Worship Dakshina Kali strictly in midnight Nishita Kaal",
+          "Offer red hibiscus flowers, sweets & lotus",
+          "Chant Kali Sahasranama or Adya Stotram"
+        ],
+        "bn": [
+          "দিনের বেলা উপবাস ও নিশীথে মহাপূজার সংকল্প",
+          "রক্তজবা মালা, বেলপাতা ও কারণ/পঞ্চমকার ভোগ অর্পণ",
+          "চৌদ্দ শাক ও চৌদ্দ প্রদীপ (ভূত চতুর্দশী পূর্বদিন) পালন",
+          "নিশীথে পুষ্পাঞ্জলি ও আরতি"
+        ],
+        "hi": [
+          "दिन में उपवास व रात्रि निशीथ काल में महापूजा",
+          "लाल गुड़हल की माला व नैवेद्य अर्पण",
+          "काली सहस्रनाम व स्तोत्र पाठ",
+          "अर्धरात्रि आरती व प्रसाद वितरण"
+        ]
+      }
+    },
+    {
       "id": "diwali",
       "name": {
-        "en": "Diwali (Lakshmi Puja) & Kali Puja",
-        "bn": "দীপাবলি (মহালক্ষ্মী ও শ্যামা কালীপূজা)",
+        "en": "Diwali (Lakshmi-Ganesha Puja)",
+        "bn": "দীপাবলি ও মহালক্ষ্মী পূজা",
         "hi": "दीपावली (महालक्ष्मी पूजन)"
       },
       "dateStr": "2027-10-29",
@@ -6338,8 +7974,8 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "शुक्रवार"
       },
       "tithi": {
-        "en": "Amavasya (Pradosh Lakshmi / Nishita Kali)",
-        "bn": "দীপাবলি অমাবস্যা (প্রদোষ ও নিশীথ)",
+        "en": "Kartika Amavasya (Pradosh Kaal)",
+        "bn": "কার্তিক অমাবস্যা (প্রদোষ কাল)",
         "hi": "कार्तिक अमावस्या (प्रदोष काल)"
       },
       "tithi_window": "8:48 PM – 7:06 PM (+1d)",
@@ -6368,30 +8004,30 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "स्वाति"
       },
       "remedy": {
-        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen mustard/ghee diyas in every corner & worship Shri Yantra in Pradosh/Nishita.",
-        "bn": "সর্বগ্রহ ও লক্ষ্মী-কালী কৃপা: প্রতিটি ঘরে ঘি ও সর্ষের তেলের প্রদীপ জ্বেলে শ্রীসূক্ত বা শ্যামা সঙ্গীতে গভীর কল্যাণ লাভ হয়।",
-        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाकर श्री सूक्त व कनकधारा स्तोत्र का पाठ करें।"
+        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen ghee/mustard diyas in every corner and keep a clay piggy bank in the West direction.",
+        "bn": "সর্বগ্রহ ও লক্ষ্মী কৃপা: প্রতিটি ঘরে ঘিয়ের প্রদীপ ও পশ্চিম কোণে মাটির ভাঁড়ে সঞ্চয় স্থাপন করলে অর্থ-স্থায়িত্ব বাড়ে।",
+        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाएं तथा पश्चिम दिशा में मिट्टी की गुल्लक में धन संचय प्रारंभ करें।"
       },
       "caution": {},
       "is_adhika": false,
       "shloka": "॥ तमसो मा ज्योतिर्गमय । ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॥",
       "desc": {
-        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya, Pradosh Lakshmi-Ganesh-Kuber Puja, and Midnight Shyama Kali Puja across Bengal.",
-        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষে মা মহালক্ষ্মী-গণেশ পূজা, গৃহ জুড়ে দীপাবলির প্রদীপ এবং গভীর নিশীথে মা শ্যামা কালীর মহাপূজা।",
+        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya and Pradosh Kaal Lakshmi-Ganesha-Kuber Puja for auspicious wealth and wisdom.",
+        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষ কালে মা মহালক্ষ্মী, গণেশ ও কুবের পূজা এবং গৃহ জুড়ে সারিবদ্ধ দীপাবলির প্রদীপ প্রজ্বলন।",
         "hi": "श्री राम के अयोध्या आगमन का महापर्व। प्रदोष व स्थिर लग्न में महालक्ष्मी, गणेश व कुबेर पूजन तथा संपूर्ण घर का दीप-अलंकृतीकरण।"
       },
       "rituals": {
         "en": [
           "Illuminate residence with rows of earthen oil/ghee Diyas",
           "Perform Lakshmi-Ganesha-Kuber Puja in Pradosh Kaal",
-          "Worship Ma Shyama Kali in Nishita Kaal",
+          "Recite Shri Suktam & Kanakadhara Stotram",
           "Draw door rangoli/Alpona & share sweets"
         ],
         "bn": [
-          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্জ্বলন",
+          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্বলন",
           "প্রদোষে অলক্ষ্মী বিদায় ও লক্ষ্মী-গণেশ পূজা",
-          "নিশীথ কালে শ্রীশ্রী শ্যামা কালীর মহাপূজা",
-          "দরজায় আলপনা ও মিষ্টি বিতরণ"
+          "শ্রীসূক্ত ও লক্ষ্মী পাঁচালি পাঠ",
+          "দরজায় আলপনা ও মিষ্টি বিতরণ"
         ],
         "hi": [
           "प्रदोष व स्थिर लग्न में लक्ष्मी-गणेश-कुबेर पूजन",
@@ -7314,6 +8950,164 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "nil-shashthi",
+      "name": {
+        "en": "Nil Shashthi (Nil Puja)",
+        "bn": "নীলষষ্ঠী ও নীলপূজা",
+        "hi": "नील षष्ठी (बंगाल लोकपर्व)"
+      },
+      "dateStr": "2028-04-12",
+      "date": {
+        "en": "April 12, 2028",
+        "bn": "১২ এপ্রিল, ২০২৮",
+        "hi": "१२ अप्रैल २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
+      },
+      "tithi": {
+        "en": "Chaitra Sankranti Purva Dina",
+        "bn": "চৈত্র সংক্রান্তির পূর্বদিন (শিব-নীলাবতী ব্রত)",
+        "hi": "चैत्र संक्रांति पूर्व दिवस"
+      },
+      "tithi_window": "5:56 PM – 8:20 PM",
+      "category": "vrat",
+      "badge": {
+        "en": "Children & Shiva Vrat",
+        "bn": "সন্তান মঙ্গল ব্রত",
+        "hi": "संतान कल्याण व्रत"
+      },
+      "accentColor": "#0284C7",
+      "muhurat": {
+        "en": "Evening Pradosh Puja: 5:56 PM – 8:20 PM",
+        "bn": "সন্ধ্যা প্রদোষ নীলপূজা: 5:56 PM – 8:20 PM",
+        "hi": "प्रदोष शिव पूजा: 5:56 PM – 8:20 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Anuradha",
+        "bn": "অনুরাধা",
+        "hi": "अनुराधा"
+      },
+      "remedy": {
+        "en": "Shiva & Progeny Shield: Mothers observe fast, light ghee diya on Shivling in evening, and offer Bilva leaves & Sabudana/fruits.",
+        "bn": "সন্তান রক্ষা ও চন্দ্র-শনি শান্তি: সন্ধ্যায় শিবলিঙ্গে নীলকণ্ঠ/আকন্দ ফুল, বেলপাতা ও ঘিয়ের প্রদীপ দিয়ে মায়েরা সন্তানের মঙ্গলকামনা করেন।",
+        "hi": "संतान रक्षा उपाय: प्रदोष काल में शिवलिंग पर बेलपत्र, आक पुष्प व घी का दीपक अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नीलकण्ठाय शर्वाय विरुपाक्षाय ते नमः ॥",
+      "desc": {
+        "en": "Beloved Bengali maternal fast observed one day before Chaitra Sankranti/Charak, worshipping Lord Shiva and Nilavati for the health and longevity of children.",
+        "bn": "সন্তানের দীর্ঘায়ু ও মঙ্গল কামনায় বাংলার ঘরে ঘরে পালিত মায়েদের পবিত্র নীলষষ্ঠী ব্রত; সারা দিন উপবাস রেখে সন্ধ্যায় শিব-মাথায় জল ঢেলে প্রদীপ জ্বালানো হয়।",
+        "hi": "संतान की दीर्घायु व आरोग्य के लिए चैत्र माह के अंत में भगवान शिव व नीलवती की विशेष आराधना।"
+      },
+      "rituals": {
+        "en": [
+          "Observe daytime fast for children's wellbeing",
+          "Pour Ganges water & milk on Shivling in Pradosh Kaal",
+          "Light earthen diya beside Shiva & break fast with non-grain fruit meal"
+        ],
+        "bn": [
+          "সন্তানের মঙ্গলকামনায় নির্জলা বা ফলাহার উপবাস",
+          "সন্ধ্যায় শিবলিঙ্গে জল-দুধ ও বেলপাতা অর্পণ করে প্রদীপ জ্বালানো",
+          "সাবু, ফল ও মিষ্টান্ন দিয়ে ব্রত ভঙ্গ"
+        ],
+        "hi": [
+          "संतान कल्याण हेतु दिन भर व्रत",
+          "प्रदोष काल में शिवलिंग अभिषेक व दीप प्रज्वलन",
+          "सात्विक फलाहार से पारण"
+        ]
+      }
+    },
+    {
+      "id": "charak-puja",
+      "name": {
+        "en": "Charak Puja & Chaitra Sankranti (Gajan)",
+        "bn": "চড়ক পূজা ও চৈত্র সংক্রান্তি (গাজন)",
+        "hi": "चड़क पूजा व चैत्र संक्रांति"
+      },
+      "dateStr": "2028-04-13",
+      "date": {
+        "en": "April 13, 2028",
+        "bn": "১৩ এপ্রিল, ২০২৮",
+        "hi": "१३ अप्रैल २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
+      },
+      "tithi": {
+        "en": "Last Day of Chaitra (Sankranti)",
+        "bn": "চৈত্র সংক্রান্তি ও গাজন সমাপ্তি",
+        "hi": "चैत्र माह का अंतिम दिन (संक्रांति)"
+      },
+      "tithi_window": "5:17 AM – 5:56 PM",
+      "category": "major",
+      "badge": {
+        "en": "Shiva Gajan",
+        "bn": "চৈত্র সংক্রান্তি",
+        "hi": "चैत्र संक्रांति"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Sankranti & Puja Kaal: 5:17 AM – 5:56 PM",
+        "bn": "সংক্রান্তি ও চড়ক পূজা: 5:17 AM – 5:56 PM",
+        "hi": "पुण्य व गजन काल: 5:17 AM – 5:56 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Anuradha",
+        "bn": "অনুরাধা",
+        "hi": "अनुराधा"
+      },
+      "remedy": {
+        "en": "Year-End Karmic Cleansing & Shani Relief: Take Chhatu/Neem-bitter herbs cleanly, donate earthen water pots, and chant Om Namah Shivaya.",
+        "bn": "বর্ষশেষের শুদ্ধি ও শনি শান্তি: ছাতু-গুড়, নিম ও তিক্ত শাক সেবন এবং গাজন সন্ন্যাসীদের জল-দান পুরোনো বছর-দোষ কাটায়।",
+        "hi": "वर्षांत शुद्धि व शनि शांति: सत्तू-गुड़ व नीम सेवन तथा शिव पूजन से पुरानी नकारात्मकता समाप्त होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । ॐ नमः शिवाय ॥",
+      "desc": {
+        "en": "Closing day of the Bengali solar year (Chaitra Sankranti) and culmination of Shiva Gajan rituals welcoming the New Year with purification and austerity.",
+        "bn": "বাংলা সনের শেষ দিন চৈত্র সংক্রান্তি ও শিবের গাজন-চড়ক উৎসব। পুরাতন বছরের সব গ্লানি দূর করে নববর্ষ বরণের পবিত্র প্রস্তুতি।",
+        "hi": "सौर वर्ष का अंतिम दिन व भगवान शिव के गजन-चड़क अनुष्ठान का समापन पर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Purify home & sprinkle holy water before New Year",
+          "Participate in Shiva Gajan & temple arati",
+          "Eat traditional bitter/herbal meal (Panta/Chhatu) & donate water pots"
+        ],
+        "bn": [
+          "ঘরদোর ধুয়ে-মুছে নতুন বছরের জন্য শুদ্ধিকরণ",
+          "শিব-মন্দিরে গাজন ও চড়ক পূজা দর্শন",
+          "তিক্ত ব্যঞ্জন, ছাতু-গুড় গ্রহণ ও জলদান"
+        ],
+        "hi": [
+          "गृह शुद्धि व नवीन वर्ष का स्वागत",
+          "शिव मंदिर में गजन-आरती व दर्शन",
+          "पारंपरिक आहार व जल पात्र दान"
+        ]
+      }
+    },
+    {
       "id": "pohela-boishakh",
       "name": {
         "en": "Pohela Boishakh & Baisakhi (Mesha Sankranti)",
@@ -7478,6 +9272,88 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "vat-savitri",
+      "name": {
+        "en": "Vat Savitri Vrat & Savitri Amavasya",
+        "bn": "সাবিত্রী ব্রত ও বট সাবিত্রী অমাবস্যা",
+        "hi": "वट सावित्री व्रत (ज्येष्ठ अमावस्या)"
+      },
+      "dateStr": "2028-05-23",
+      "date": {
+        "en": "May 23, 2028",
+        "bn": "২৩ মে, ২০২৮",
+        "hi": "२३ मई २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Jyeshtha Amavasya (Savitri Vrat)",
+        "bn": "জ্যৈষ্ঠ কৃষ্ণা চতুর্দশী-অমাবস্যা (সাবিত্রী ব্রত)",
+        "hi": "ज्येष्ठ कृष्ण अमावस्या (वट सावित्री)"
+      },
+      "tithi_window": "2:10 PM – 1:46 PM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Marital Longevity",
+        "bn": "সাবিত্রী ব্রত",
+        "hi": "वट सावित्री"
+      },
+      "accentColor": "#059669",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 2:10 PM – 3:33 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 2:10 PM – 3:33 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 2:10 PM – 3:33 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Vaishakha",
+        "bn": "বৈশাখ",
+        "hi": "वैशाख"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Krittika",
+        "bn": "কৃত্তিকা",
+        "hi": "कृत्तिका"
+      },
+      "remedy": {
+        "en": "Shani, Pitru & Marital Harmony: Wrap raw cotton thread 7 times around a Banyan (Vat) tree, offer Pitru Tarpan, and light a mustard-oil diya in the evening.",
+        "bn": "শনি-পিতৃ ও দাম্পত্য সুরক্ষা: বটগাছের তলায় কাঁচা সুতো বেঁধে জল অর্পণ ও সন্ধ্যায় অশ্বত্থ বা বটমূলে প্রদীপ জ্বালান।",
+        "hi": "शनि व अखंड सौभाग्य उपाय: बरगद वृक्ष पर कच्चा सूत 7 बार लपेटकर जल अर्पित करें व सायंकाल दीपक जलाएं।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ वट वृक्ष महाभाग महापाप विनाशन । सावित्री सहितं देवं ब्रह्म-विष्णु-शिवं भजे ॥",
+      "desc": {
+        "en": "Sacred observance honoring Sati Savitri's devotion that restored Satyavan's life from Yama. Married women worship the Banyan tree (Vat Vriksha) for marital longevity and Shani-Pitru peace.",
+        "bn": "সতী সাবিত্রীর অটল ব্রতের পুণ্য তিথি। বটবৃক্ষ মূলে পূজা ও হলুদ-সাদা সুতো পরিক্রমার মাধ্যমে স্বামীর দীর্ঘায়ু ও পারিবারিক কল্যাণ কামনা করা হয়।",
+        "hi": "सती सावित्री की अखंड पतिव्रता भक्ति का पावन पर्व। वट (बरगद) वृक्ष की पूजा व सात परिक्रमा कर सौभाग्य व दीर्घायु की कामना की जाती है।"
+      },
+      "rituals": {
+        "en": [
+          "Bathe cleanly & wear traditional red/yellow attire",
+          "Worship Banyan tree with sandalwood, vermilion, seasonal mangoes & soaked gram",
+          "Tie raw cotton thread around trunk 7 times",
+          "Recite Savitri-Satyavan Katha and donate summer fruits/fan"
+        ],
+        "bn": [
+          "স্নান সেরে বটবৃক্ষ বা সাবিত্রী ঘট স্থাপন",
+          "আম-জাম-কাঁঠাল, ভেজানো ছোলা ও সিঁদুর নিবেদন",
+          "বটগাছে কাঁচা সুতো জড়িয়ে সাতবার পরিক্রমা",
+          "সাবিত্রী-সত্যবান ব্রতকথা শ্রবণ ও ফল দান"
+        ],
+        "hi": [
+          "स्नान के बाद लाल या पीले वस्त्र धारण करें",
+          "वट वृक्ष को जल, चंदन, भीगा चना व आम अर्पित करें",
+          "कच्चा सूत लपेटकर 7 परिक्रमा करें",
+          "वट सावित्री कथा सुनें व पंखा-फल दान करें"
+        ]
+      }
+    },
+    {
       "id": "jamai-shashthi",
       "name": {
         "en": "Jamai Shashthi & Aranya Shashthi",
@@ -7638,6 +9514,170 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
           "छप्पन भोग, मालपुआ व खाजा अर्पण",
           "भजन-संकीर्तन में सहभागिता",
           "महाप्रसाद ग्रहण व वितरण"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Tuesday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (মঙ্গলবার)",
+        "hi": "मां विपत्तारिणी व्रत (मंगलवार)"
+      },
+      "dateStr": "2028-06-27",
+      "date": {
+        "en": "June 27, 2028",
+        "bn": "২৭ জুন, ২০২৮",
+        "hi": "२७ जून २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "4:54 AM – 8:24 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 4:54 AM – 8:24 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 4:54 AM – 8:24 AM",
+        "hi": "प्रातः देवी पूजन: 4:54 AM – 8:24 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Magha",
+        "bn": "মঘা",
+        "hi": "मघा"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat-2",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Saturday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (শনিবার)",
+        "hi": "मां विपत्तारिणी व्रत (शनिवार)"
+      },
+      "dateStr": "2028-07-01",
+      "date": {
+        "en": "July 1, 2028",
+        "bn": "১ জুলাই, ২০২৮",
+        "hi": "१ जुलाई २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "4:55 AM – 8:25 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 4:55 AM – 8:25 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 4:55 AM – 8:25 AM",
+        "hi": "प्रातः देवी पूजन: 4:55 AM – 8:25 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
         ]
       }
     },
@@ -8173,7 +10213,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "সন্ধিপূজা ক্ষণ (৪৮ মি.): 6:34 AM – 7:22 AM",
         "hi": "संधि पूजा (48 मिनट): 6:34 AM – 7:22 AM"
       },
-      "parana": {},
+      "parana": {
+        "en": "Sashthi: Sep 24 · Saptami: Sep 25 · Ashtami: Sep 26 · Navami: Sep 27 · Dashami: Sep 28",
+        "bn": "মহাষষ্ঠী: Sep 24 · মহাসপ্তমী: Sep 25 · মহাষ্টমী: Sep 26 · মহানবমী: Sep 27 · বিজয়া: Sep 28",
+        "hi": "महाषष्ठी: Sep 24 · महासप्तमी: Sep 25 · महाष्टमी: Sep 26 · महानवमी: Sep 27 · विजयादशमी: Sep 28"
+      },
       "hindu_month": {
         "en": "Ashvina",
         "bn": "আশ্বিন",
@@ -8195,7 +10239,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
       "desc": {
         "en": "Pinnacle of Durga Puja featuring Maha Ashtami Pushpanjali, Kumari Puja, and the sacred 48-minute Sandhi Puja at the exact astronomical Ashtami–Navami junction.",
-        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর exact ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
+        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর নিখুঁত ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
         "hi": "शारदीय दुर्गा पूजा का चरम पर्व महाष्टमी व कन्या पूजन। अष्टमी-नवमी के सटीक 48 मिनट के संधिकाल में 108 कमल व दीपों से संधि पूजा।"
       },
       "rituals": {
@@ -8554,8 +10598,8 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
     {
       "id": "diwali",
       "name": {
-        "en": "Diwali (Lakshmi Puja) & Kali Puja",
-        "bn": "দীপাবলি (মহালক্ষ্মী ও শ্যামা কালীপূজা)",
+        "en": "Diwali (Lakshmi-Ganesha Puja)",
+        "bn": "দীপাবলি ও মহালক্ষ্মী পূজা",
         "hi": "दीपावली (महालक्ष्मी पूजन)"
       },
       "dateStr": "2028-10-17",
@@ -8570,8 +10614,8 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "मंगलवार"
       },
       "tithi": {
-        "en": "Amavasya (Pradosh Lakshmi / Nishita Kali)",
-        "bn": "দীপাবলি অমাবস্যা (প্রদোষ ও নিশীথ)",
+        "en": "Kartika Amavasya (Pradosh Kaal)",
+        "bn": "কার্তিক অমাবস্যা (প্রদোষ কাল)",
         "hi": "कार्तिक अमावस्या (प्रदोष काल)"
       },
       "tithi_window": "12:05 PM – 8:26 AM (+1d)",
@@ -8600,36 +10644,118 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "हस्त"
       },
       "remedy": {
-        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen mustard/ghee diyas in every corner & worship Shri Yantra in Pradosh/Nishita.",
-        "bn": "সর্বগ্রহ ও লক্ষ্মী-কালী কৃপা: প্রতিটি ঘরে ঘি ও সর্ষের তেলের প্রদীপ জ্বেলে শ্রীসূক্ত বা শ্যামা সঙ্গীতে গভীর কল্যাণ লাভ হয়।",
-        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाकर श्री सूक्त व कनकधारा स्तोत्र का पाठ करें।"
+        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen ghee/mustard diyas in every corner and keep a clay piggy bank in the West direction.",
+        "bn": "সর্বগ্রহ ও লক্ষ্মী কৃপা: প্রতিটি ঘরে ঘিয়ের প্রদীপ ও পশ্চিম কোণে মাটির ভাঁড়ে সঞ্চয় স্থাপন করলে অর্থ-স্থায়িত্ব বাড়ে।",
+        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाएं तथा पश्चिम दिशा में मिट्टी की गुल्लक में धन संचय प्रारंभ करें।"
       },
       "caution": {},
       "is_adhika": false,
       "shloka": "॥ तमसो मा ज्योतिर्गमय । ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॥",
       "desc": {
-        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya, Pradosh Lakshmi-Ganesh-Kuber Puja, and Midnight Shyama Kali Puja across Bengal.",
-        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষে মা মহালক্ষ্মী-গণেশ পূজা, গৃহ জুড়ে দীপাবলির প্রদীপ এবং গভীর নিশীথে মা শ্যামা কালীর মহাপূজা।",
+        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya and Pradosh Kaal Lakshmi-Ganesha-Kuber Puja for auspicious wealth and wisdom.",
+        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষ কালে মা মহালক্ষ্মী, গণেশ ও কুবের পূজা এবং গৃহ জুড়ে সারিবদ্ধ দীপাবলির প্রদীপ প্রজ্বলন।",
         "hi": "श्री राम के अयोध्या आगमन का महापर्व। प्रदोष व स्थिर लग्न में महालक्ष्मी, गणेश व कुबेर पूजन तथा संपूर्ण घर का दीप-अलंकृतीकरण।"
       },
       "rituals": {
         "en": [
           "Illuminate residence with rows of earthen oil/ghee Diyas",
           "Perform Lakshmi-Ganesha-Kuber Puja in Pradosh Kaal",
-          "Worship Ma Shyama Kali in Nishita Kaal",
+          "Recite Shri Suktam & Kanakadhara Stotram",
           "Draw door rangoli/Alpona & share sweets"
         ],
         "bn": [
-          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্জ্বলন",
+          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্বলন",
           "প্রদোষে অলক্ষ্মী বিদায় ও লক্ষ্মী-গণেশ পূজা",
-          "নিশীথ কালে শ্রীশ্রী শ্যামা কালীর মহাপূজা",
-          "দরজায় আলপনা ও মিষ্টি বিতরণ"
+          "শ্রীসূক্ত ও লক্ষ্মী পাঁচালি পাঠ",
+          "দরজায় আলপনা ও মিষ্টি বিতরণ"
         ],
         "hi": [
           "प्रदोष व स्थिर लग्न में लक्ष्मी-गणेश-कुबेर पूजन",
           "घर के प्रत्येक कोने में मिट्टी के दीपक प्रज्वलित करें",
           "द्वार पर शुभ लाभ, स्वास्तिक व रंगोली सजाएं",
           "श्री सूक्त व आरती उपरांत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "kali-puja",
+      "name": {
+        "en": "Shyama Kali Puja (Nishita Kaal)",
+        "bn": "শ্রীশ্রী শ্যামা কালীপূজা (নিশীথ কাল)",
+        "hi": "श्यामा काली पूजा (निशीथ काल)"
+      },
+      "dateStr": "2028-10-17",
+      "date": {
+        "en": "October 17, 2028",
+        "bn": "১৭ অক্টোবর, ২০২৮",
+        "hi": "१७ अक्टूबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Amavasya Nishita Kaal (Shyama Puja)",
+        "bn": "অমাবস্যা নিশীথ কাল (শ্যামা পূজা)",
+        "hi": "अमावस्या निशीथ काल (काली पूजा)"
+      },
+      "tithi_window": "12:05 PM – 8:26 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Shyama Puja",
+        "bn": "শ্যামা কালীপূজা",
+        "hi": "निशीथ काली"
+      },
+      "accentColor": "#7C3AED",
+      "muhurat": {
+        "en": "Nishita Kaal: 10:57 PM – 11:45 PM",
+        "bn": "নিশীথ কাল পূজা: 10:57 PM – 11:45 PM",
+        "hi": "निशीथ काल पूजा: 10:57 PM – 11:45 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Rahu, Shani & Fear Removal (Lal Kitab): Offer 108 red hibiscus garland & mustard-oil lamp in Nishita Kaal; recite Kali Kavach.",
+        "bn": "রাহু-শনি ও অশুভ নাশ: নিশীথ কালে ১০৮ রক্তজবার মালা ও সর্ষের তেলের প্রদীপ নিবেদন করে কালী কবচ পাঠ করুন।",
+        "hi": "राहु-शनि व भय मुक्ति: निशीथ काल में मां काली को लाल गुड़हल की माला व सरसों के तेल का दीप अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ क्रीं कालिकायै नमः । जयन्ती मङ्गला काली भद्रकाली कपालिनी ॥",
+      "desc": {
+        "en": "Revered Bengali & Tantrik worship of Dakshina Kali performed strictly in midnight Nishita Kaal when Amavasya prevails at midnight, destroying fear, Rahu-Shani affliction, and darkness.",
+        "bn": "বাঙালির অন্যতম শ্রেষ্ঠ মহোৎসব — অমাবস্যার নিশীথ কালে মা শ্যামা কালীর মহাপূজা, ১০৮ প্রদীপ ও রক্তজবা অর্পণ, চণ্ডীপাঠ ও অঞ্জলি।",
+        "hi": "बंगाल व तंत्र परंपरा की पावन निशीथ काली पूजा। अमावस्या की अर्धरात्रि में मां दक्षिणा काली की अर्चना राहु-शनि व सर्वबाधा का नाश करती है।"
+      },
+      "rituals": {
+        "en": [
+          "Fast during daytime & purify puja altar",
+          "Worship Dakshina Kali strictly in midnight Nishita Kaal",
+          "Offer red hibiscus flowers, sweets & lotus",
+          "Chant Kali Sahasranama or Adya Stotram"
+        ],
+        "bn": [
+          "দিনের বেলা উপবাস ও নিশীথে মহাপূজার সংকল্প",
+          "রক্তজবা মালা, বেলপাতা ও কারণ/পঞ্চমকার ভোগ অর্পণ",
+          "চৌদ্দ শাক ও চৌদ্দ প্রদীপ (ভূত চতুর্দশী পূর্বদিন) পালন",
+          "নিশীথে পুষ্পাঞ্জলি ও আরতি"
+        ],
+        "hi": [
+          "दिन में उपवास व रात्रि निशीथ काल में महापूजा",
+          "लाल गुड़हल की माला व नैवेद्य अर्पण",
+          "काली सहस्रनाम व स्तोत्र पाठ",
+          "अर्धरात्रि आरती व प्रसाद वितरण"
         ]
       }
     },
@@ -9304,6 +11430,164 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "nil-shashthi",
+      "name": {
+        "en": "Nil Shashthi (Nil Puja)",
+        "bn": "নীলষষ্ঠী ও নীলপূজা",
+        "hi": "नील षष्ठी (बंगाल लोकपर्व)"
+      },
+      "dateStr": "2029-04-12",
+      "date": {
+        "en": "April 12, 2029",
+        "bn": "১২ এপ্রিল, ২০২৯",
+        "hi": "१२ अप्रैल २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
+      },
+      "tithi": {
+        "en": "Chaitra Sankranti Purva Dina",
+        "bn": "চৈত্র সংক্রান্তির পূর্বদিন (শিব-নীলাবতী ব্রত)",
+        "hi": "चैत्र संक्रांति पूर्व दिवस"
+      },
+      "tithi_window": "5:56 PM – 8:20 PM",
+      "category": "vrat",
+      "badge": {
+        "en": "Children & Shiva Vrat",
+        "bn": "সন্তান মঙ্গল ব্রত",
+        "hi": "संतान कल्याण व्रत"
+      },
+      "accentColor": "#0284C7",
+      "muhurat": {
+        "en": "Evening Pradosh Puja: 5:56 PM – 8:20 PM",
+        "bn": "সন্ধ্যা প্রদোষ নীলপূজা: 5:56 PM – 8:20 PM",
+        "hi": "प्रदोष शिव पूजा: 5:56 PM – 8:20 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Uttara Bhadrapada",
+        "bn": "উত্তরভাদ্রপদ",
+        "hi": "उत्तरभाद्रपद"
+      },
+      "remedy": {
+        "en": "Shiva & Progeny Shield: Mothers observe fast, light ghee diya on Shivling in evening, and offer Bilva leaves & Sabudana/fruits.",
+        "bn": "সন্তান রক্ষা ও চন্দ্র-শনি শান্তি: সন্ধ্যায় শিবলিঙ্গে নীলকণ্ঠ/আকন্দ ফুল, বেলপাতা ও ঘিয়ের প্রদীপ দিয়ে মায়েরা সন্তানের মঙ্গলকামনা করেন।",
+        "hi": "संतान रक्षा उपाय: प्रदोष काल में शिवलिंग पर बेलपत्र, आक पुष्प व घी का दीपक अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नीलकण्ठाय शर्वाय विरुपाक्षाय ते नमः ॥",
+      "desc": {
+        "en": "Beloved Bengali maternal fast observed one day before Chaitra Sankranti/Charak, worshipping Lord Shiva and Nilavati for the health and longevity of children.",
+        "bn": "সন্তানের দীর্ঘায়ু ও মঙ্গল কামনায় বাংলার ঘরে ঘরে পালিত মায়েদের পবিত্র নীলষষ্ঠী ব্রত; সারা দিন উপবাস রেখে সন্ধ্যায় শিব-মাথায় জল ঢেলে প্রদীপ জ্বালানো হয়।",
+        "hi": "संतान की दीर्घायु व आरोग्य के लिए चैत्र माह के अंत में भगवान शिव व नीलवती की विशेष आराधना।"
+      },
+      "rituals": {
+        "en": [
+          "Observe daytime fast for children's wellbeing",
+          "Pour Ganges water & milk on Shivling in Pradosh Kaal",
+          "Light earthen diya beside Shiva & break fast with non-grain fruit meal"
+        ],
+        "bn": [
+          "সন্তানের মঙ্গলকামনায় নির্জলা বা ফলাহার উপবাস",
+          "সন্ধ্যায় শিবলিঙ্গে জল-দুধ ও বেলপাতা অর্পণ করে প্রদীপ জ্বালানো",
+          "সাবু, ফল ও মিষ্টান্ন দিয়ে ব্রত ভঙ্গ"
+        ],
+        "hi": [
+          "संतान कल्याण हेतु दिन भर व्रत",
+          "प्रदोष काल में शिवलिंग अभिषेक व दीप प्रज्वलन",
+          "सात्विक फलाहार से पारण"
+        ]
+      }
+    },
+    {
+      "id": "charak-puja",
+      "name": {
+        "en": "Charak Puja & Chaitra Sankranti (Gajan)",
+        "bn": "চড়ক পূজা ও চৈত্র সংক্রান্তি (গাজন)",
+        "hi": "चड़क पूजा व चैत्र संक्रांति"
+      },
+      "dateStr": "2029-04-13",
+      "date": {
+        "en": "April 13, 2029",
+        "bn": "১৩ এপ্রিল, ২০২৯",
+        "hi": "१३ अप्रैल २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
+      },
+      "tithi": {
+        "en": "Last Day of Chaitra (Sankranti)",
+        "bn": "চৈত্র সংক্রান্তি ও গাজন সমাপ্তি",
+        "hi": "चैत्र माह का अंतिम दिन (संक्रांति)"
+      },
+      "tithi_window": "5:18 AM – 5:56 PM",
+      "category": "major",
+      "badge": {
+        "en": "Shiva Gajan",
+        "bn": "চৈত্র সংক্রান্তি",
+        "hi": "चैत्र संक्रांति"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Sankranti & Puja Kaal: 5:18 AM – 5:56 PM",
+        "bn": "সংক্রান্তি ও চড়ক পূজা: 5:18 AM – 5:56 PM",
+        "hi": "पुण्य व गजन काल: 5:18 AM – 5:56 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Revati",
+        "bn": "রেবতী",
+        "hi": "रेवती"
+      },
+      "remedy": {
+        "en": "Year-End Karmic Cleansing & Shani Relief: Take Chhatu/Neem-bitter herbs cleanly, donate earthen water pots, and chant Om Namah Shivaya.",
+        "bn": "বর্ষশেষের শুদ্ধি ও শনি শান্তি: ছাতু-গুড়, নিম ও তিক্ত শাক সেবন এবং গাজন সন্ন্যাসীদের জল-দান পুরোনো বছর-দোষ কাটায়।",
+        "hi": "वर्षांत शुद्धि व शनि शांति: सत्तू-गुड़ व नीम सेवन तथा शिव पूजन से पुरानी नकारात्मकता समाप्त होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । ॐ नमः शिवाय ॥",
+      "desc": {
+        "en": "Closing day of the Bengali solar year (Chaitra Sankranti) and culmination of Shiva Gajan rituals welcoming the New Year with purification and austerity.",
+        "bn": "বাংলা সনের শেষ দিন চৈত্র সংক্রান্তি ও শিবের গাজন-চড়ক উৎসব। পুরাতন বছরের সব গ্লানি দূর করে নববর্ষ বরণের পবিত্র প্রস্তুতি।",
+        "hi": "सौर वर्ष का अंतिम दिन व भगवान शिव के गजन-चड़क अनुष्ठान का समापन पर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Purify home & sprinkle holy water before New Year",
+          "Participate in Shiva Gajan & temple arati",
+          "Eat traditional bitter/herbal meal (Panta/Chhatu) & donate water pots"
+        ],
+        "bn": [
+          "ঘরদোর ধুয়ে-মুছে নতুন বছরের জন্য শুদ্ধিকরণ",
+          "শিব-মন্দিরে গাজন ও চড়ক পূজা দর্শন",
+          "তিক্ত ব্যঞ্জন, ছাতু-গুড় গ্রহণ ও জলদান"
+        ],
+        "hi": [
+          "गृह शुद्धि व नवीन वर्ष का स्वागत",
+          "शिव मंदिर में गजन-आरती व दर्शन",
+          "पारंपरिक आहार व जल पात्र दान"
+        ]
+      }
+    },
+    {
       "id": "chaitra-navratri",
       "name": {
         "en": "Chaitra Navratri, Ugadi & Gudi Padwa",
@@ -9714,6 +11998,88 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "vat-savitri",
+      "name": {
+        "en": "Vat Savitri Vrat & Savitri Amavasya",
+        "bn": "সাবিত্রী ব্রত ও বট সাবিত্রী অমাবস্যা",
+        "hi": "वट सावित्री व्रत (ज्येष्ठ अमावस्या)"
+      },
+      "dateStr": "2029-06-11",
+      "date": {
+        "en": "June 11, 2029",
+        "bn": "১১ জুন, ২০২৯",
+        "hi": "११ जून २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Jyeshtha Amavasya (Savitri Vrat)",
+        "bn": "জ্যৈষ্ঠ কৃষ্ণা চতুর্দশী-অমাবস্যা (সাবিত্রী ব্রত)",
+        "hi": "ज्येष्ठ कृष्ण अमावस्या (वट सावित्री)"
+      },
+      "tithi_window": "8:17 AM – 9:20 AM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Marital Longevity",
+        "bn": "সাবিত্রী ব্রত",
+        "hi": "वट सावित्री"
+      },
+      "accentColor": "#059669",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:57 PM – 3:39 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:57 PM – 3:39 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:57 PM – 3:39 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Vaishakha",
+        "bn": "বৈশাখ",
+        "hi": "वैशाख"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Rohini",
+        "bn": "রোহিণী",
+        "hi": "रोहिणी"
+      },
+      "remedy": {
+        "en": "Shani, Pitru & Marital Harmony: Wrap raw cotton thread 7 times around a Banyan (Vat) tree, offer Pitru Tarpan, and light a mustard-oil diya in the evening.",
+        "bn": "শনি-পিতৃ ও দাম্পত্য সুরক্ষা: বটগাছের তলায় কাঁচা সুতো বেঁধে জল অর্পণ ও সন্ধ্যায় অশ্বত্থ বা বটমূলে প্রদীপ জ্বালান।",
+        "hi": "शनि व अखंड सौभाग्य उपाय: बरगद वृक्ष पर कच्चा सूत 7 बार लपेटकर जल अर्पित करें व सायंकाल दीपक जलाएं।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ वट वृक्ष महाभाग महापाप विनाशन । सावित्री सहितं देवं ब्रह्म-विष्णु-शिवं भजे ॥",
+      "desc": {
+        "en": "Sacred observance honoring Sati Savitri's devotion that restored Satyavan's life from Yama. Married women worship the Banyan tree (Vat Vriksha) for marital longevity and Shani-Pitru peace.",
+        "bn": "সতী সাবিত্রীর অটল ব্রতের পুণ্য তিথি। বটবৃক্ষ মূলে পূজা ও হলুদ-সাদা সুতো পরিক্রমার মাধ্যমে স্বামীর দীর্ঘায়ু ও পারিবারিক কল্যাণ কামনা করা হয়।",
+        "hi": "सती सावित्री की अखंड पतिव्रता भक्ति का पावन पर्व। वट (बरगद) वृक्ष की पूजा व सात परिक्रमा कर सौभाग्य व दीर्घायु की कामना की जाती है।"
+      },
+      "rituals": {
+        "en": [
+          "Bathe cleanly & wear traditional red/yellow attire",
+          "Worship Banyan tree with sandalwood, vermilion, seasonal mangoes & soaked gram",
+          "Tie raw cotton thread around trunk 7 times",
+          "Recite Savitri-Satyavan Katha and donate summer fruits/fan"
+        ],
+        "bn": [
+          "স্নান সেরে বটবৃক্ষ বা সাবিত্রী ঘট স্থাপন",
+          "আম-জাম-কাঁঠাল, ভেজানো ছোলা ও সিঁদুর নিবেদন",
+          "বটগাছে কাঁচা সুতো জড়িয়ে সাতবার পরিক্রমা",
+          "সাবিত্রী-সত্যবান ব্রতকথা শ্রবণ ও ফল দান"
+        ],
+        "hi": [
+          "स्नान के बाद लाल या पीले वस्त्र धारण करें",
+          "वट वृक्ष को जल, चंदन, भीगा चना व आम अर्पित करें",
+          "कच्चा सूत लपेटकर 7 परिक्रमा करें",
+          "वट सावित्री कथा सुनें व पंखा-फल दान करें"
+        ]
+      }
+    },
+    {
       "id": "jamai-shashthi",
       "name": {
         "en": "Jamai Shashthi & Aranya Shashthi",
@@ -9874,6 +12240,170 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
           "छप्पन भोग, मालपुआ व खाजा अर्पण",
           "भजन-संकीर्तन में सहभागिता",
           "महाप्रसाद ग्रहण व वितरण"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Saturday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (শনিবার)",
+        "hi": "मां विपत्तारिणी व्रत (शनिवार)"
+      },
+      "dateStr": "2029-07-14",
+      "date": {
+        "en": "July 14, 2029",
+        "bn": "১৪ জুলাই, ২০২৯",
+        "hi": "१४ जुलाई २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "5:00 AM – 8:30 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 5:00 AM – 8:30 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 5:00 AM – 8:30 AM",
+        "hi": "प्रातः देवी पूजन: 5:00 AM – 8:30 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Ashlesha",
+        "bn": "অশ্লেষা",
+        "hi": "आश्लेषा"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
+        ]
+      }
+    },
+    {
+      "id": "vipattarini-vrat-2",
+      "name": {
+        "en": "Bipattarini Devi Vrat (Tuesday)",
+        "bn": "মা বিপত্তারিণী পূজা ও ব্রত (মঙ্গলবার)",
+        "hi": "मां विपत्तारिणी व्रत (मंगलवार)"
+      },
+      "dateStr": "2029-07-17",
+      "date": {
+        "en": "July 17, 2029",
+        "bn": "১৭ জুলাই, ২০২৯",
+        "hi": "१७ जुलाई २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashadha Shukla Paksha (Rath–Ulta Rath)",
+        "bn": "আষাঢ় শুক্ল পক্ষ (রথ ও উল্টোরথের মধ্যবর্তী)",
+        "hi": "आषाढ़ शुक्ल पक्ष (रथयात्रा मध्य)"
+      },
+      "tithi_window": "5:01 AM – 8:31 AM",
+      "category": "vrat",
+      "badge": {
+        "en": "Crisis Protection",
+        "bn": "বিপত্তারিণী ব্রত",
+        "hi": "संकट निवारण"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Morning Brata Puja: 5:01 AM – 8:31 AM",
+        "bn": "প্রাতঃ বিপত্তারিণী পূজা: 5:01 AM – 8:31 AM",
+        "hi": "प्रातः देवी पूजन: 5:01 AM – 8:31 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Uttara Phalguni",
+        "bn": "উত্তরফল্গুনী",
+        "hi": "उत्तर फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
+        "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
+        "hi": "संकट रक्षा उपाय: 13 प्रकार के फल, 13 पान-फूल अर्पित कर 13 गांठ वाला लाल रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ विपत्तारिणी देव्यै नमः । रक्ष रक्ष जगन्माते विपद्भ्यो नः सदा शिवे ॥",
+      "desc": {
+        "en": "Sacred Bengali Devi Vrat observed strictly on the Tuesday and Saturday falling between Rath Yatra and Ulta Rath, invoking Goddess Bipattarini to remove acute crises and obstacles.",
+        "bn": "রথযাত্রা ও উল্টোরথের মধ্যবর্তী শুক্লপক্ষের শনি ও মঙ্গলবারে পালিত বাংলার অন্যতম শ্রেষ্ঠ ব্রত — ১৩ ফলের নৈবেদ্য ও ১৩ গিঁটের লাল তাগা ধারণে সর্ববিপদ দূর হয়।",
+        "hi": "रथयात्रा व उल्टा रथ के मध्य आने वाले मंगल व शनिवार को संकटों से रक्षा हेतु मां विपत्तारिणी की विशेष पूजा व 13 फलों का अर्पण।"
+      },
+      "rituals": {
+        "en": [
+          "Offer 13 seasonal fruits, 13 betel leaves & 13 flowers",
+          "Tie 13-knotted red sacred thread (Dora) consecrated by priest",
+          "Observe fruit/luchi sattvic meal avoiding rice/meat",
+          "Recite Bipattarini Brata Katha"
+        ],
+        "bn": [
+          "১৩ রকম ফল, ১৩ পান-সুপারি ও ১৩ জবাফুল অর্পণ",
+          "১৩ গিঁটের পবিত্র লাল ডোরা (তাগা) বাহুতে ধারণ",
+          "অন্ন বর্জন করে লুচি ও ফল-নৈবেদ্য গ্রহণ",
+          "মা বিপত্তারিণীর ব্রতকথা পাঠ ও অঞ্জলি"
+        ],
+        "hi": [
+          "13 प्रकार के फल, पान व लाल फूल अर्पित करें",
+          "13 गांठ वाला लाल रक्षा धागा धारण करें",
+          "अन्न त्यागकर सात्विक फलहार लें",
+          "विपत्तारिणी व्रत कथा का श्रवण करें"
         ]
       }
     },
@@ -10405,7 +12935,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "সন্ধিপূজা ক্ষণ (৪৮ মি.): 4:04 AM – 4:52 AM",
         "hi": "संधि पूजा (48 मिनट): 4:04 AM – 4:52 AM"
       },
-      "parana": {},
+      "parana": {
+        "en": "Sashthi: Oct 13 · Saptami: Oct 13 · Ashtami: Oct 14 · Navami: Oct 15 · Dashami: Oct 16",
+        "bn": "মহাষষ্ঠী: Oct 13 · মহাসপ্তমী: Oct 13 · মহাষ্টমী: Oct 14 · মহানবমী: Oct 15 · বিজয়া: Oct 16",
+        "hi": "महाषष्ठी: Oct 13 · महासप्तमी: Oct 13 · महाष्टमी: Oct 14 · महानवमी: Oct 15 · विजयादशमी: Oct 16"
+      },
       "hindu_month": {
         "en": "Ashvina",
         "bn": "আশ্বিন",
@@ -10427,7 +12961,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
       "desc": {
         "en": "Pinnacle of Durga Puja featuring Maha Ashtami Pushpanjali, Kumari Puja, and the sacred 48-minute Sandhi Puja at the exact astronomical Ashtami–Navami junction.",
-        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর exact ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
+        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর নিখুঁত ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
         "hi": "शारदीय दुर्गा पूजा का चरम पर्व महाष्टमी व कन्या पूजन। अष्टमी-नवमी के सटीक 48 मिनट के संधिकाल में 108 कमल व दीपों से संधि पूजा।"
       },
       "rituals": {
@@ -10786,8 +13320,8 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
     {
       "id": "diwali",
       "name": {
-        "en": "Diwali (Lakshmi Puja) & Kali Puja",
-        "bn": "দীপাবলি (মহালক্ষ্মী ও শ্যামা কালীপূজা)",
+        "en": "Diwali (Lakshmi-Ganesha Puja)",
+        "bn": "দীপাবলি ও মহালক্ষ্মী পূজা",
         "hi": "दीपावली (महालक्ष्मी पूजन)"
       },
       "dateStr": "2029-11-05",
@@ -10802,8 +13336,8 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "सोमवार"
       },
       "tithi": {
-        "en": "Amavasya (Pradosh Lakshmi / Nishita Kali)",
-        "bn": "দীপাবলি অমাবস্যা (প্রদোষ ও নিশীথ)",
+        "en": "Kartika Amavasya (Pradosh Kaal)",
+        "bn": "কার্তিক অমাবস্যা (প্রদোষ কাল)",
         "hi": "कार्तिक अमावस्या (प्रदोष काल)"
       },
       "tithi_window": "1:45 PM – 9:54 AM (+1d)",
@@ -10832,36 +13366,118 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "स्वाति"
       },
       "remedy": {
-        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen mustard/ghee diyas in every corner & worship Shri Yantra in Pradosh/Nishita.",
-        "bn": "সর্বগ্রহ ও লক্ষ্মী-কালী কৃপা: প্রতিটি ঘরে ঘি ও সর্ষের তেলের প্রদীপ জ্বেলে শ্রীসূক্ত বা শ্যামা সঙ্গীতে গভীর কল্যাণ লাভ হয়।",
-        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाकर श्री सूक्त व कनकधारा स्तोत्र का पाठ करें।"
+        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen ghee/mustard diyas in every corner and keep a clay piggy bank in the West direction.",
+        "bn": "সর্বগ্রহ ও লক্ষ্মী কৃপা: প্রতিটি ঘরে ঘিয়ের প্রদীপ ও পশ্চিম কোণে মাটির ভাঁড়ে সঞ্চয় স্থাপন করলে অর্থ-স্থায়িত্ব বাড়ে।",
+        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाएं तथा पश्चिम दिशा में मिट्टी की गुल्लक में धन संचय प्रारंभ करें।"
       },
       "caution": {},
       "is_adhika": false,
       "shloka": "॥ तमसो मा ज्योतिर्गमय । ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॥",
       "desc": {
-        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya, Pradosh Lakshmi-Ganesh-Kuber Puja, and Midnight Shyama Kali Puja across Bengal.",
-        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষে মা মহালক্ষ্মী-গণেশ পূজা, গৃহ জুড়ে দীপাবলির প্রদীপ এবং গভীর নিশীথে মা শ্যামা কালীর মহাপূজা।",
+        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya and Pradosh Kaal Lakshmi-Ganesha-Kuber Puja for auspicious wealth and wisdom.",
+        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষ কালে মা মহালক্ষ্মী, গণেশ ও কুবের পূজা এবং গৃহ জুড়ে সারিবদ্ধ দীপাবলির প্রদীপ প্রজ্বলন।",
         "hi": "श्री राम के अयोध्या आगमन का महापर्व। प्रदोष व स्थिर लग्न में महालक्ष्मी, गणेश व कुबेर पूजन तथा संपूर्ण घर का दीप-अलंकृतीकरण।"
       },
       "rituals": {
         "en": [
           "Illuminate residence with rows of earthen oil/ghee Diyas",
           "Perform Lakshmi-Ganesha-Kuber Puja in Pradosh Kaal",
-          "Worship Ma Shyama Kali in Nishita Kaal",
+          "Recite Shri Suktam & Kanakadhara Stotram",
           "Draw door rangoli/Alpona & share sweets"
         ],
         "bn": [
-          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্জ্বলন",
+          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্বলন",
           "প্রদোষে অলক্ষ্মী বিদায় ও লক্ষ্মী-গণেশ পূজা",
-          "নিশীথ কালে শ্রীশ্রী শ্যামা কালীর মহাপূজা",
-          "দরজায় আলপনা ও মিষ্টি বিতরণ"
+          "শ্রীসূক্ত ও লক্ষ্মী পাঁচালি পাঠ",
+          "দরজায় আলপনা ও মিষ্টি বিতরণ"
         ],
         "hi": [
           "प्रदोष व स्थिर लग्न में लक्ष्मी-गणेश-कुबेर पूजन",
           "घर के प्रत्येक कोने में मिट्टी के दीपक प्रज्वलित करें",
           "द्वार पर शुभ लाभ, स्वास्तिक व रंगोली सजाएं",
           "श्री सूक्त व आरती उपरांत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "kali-puja",
+      "name": {
+        "en": "Shyama Kali Puja (Nishita Kaal)",
+        "bn": "শ্রীশ্রী শ্যামা কালীপূজা (নিশীথ কাল)",
+        "hi": "श्यामा काली पूजा (निशीथ काल)"
+      },
+      "dateStr": "2029-11-05",
+      "date": {
+        "en": "November 5, 2029",
+        "bn": "৫ নভেম্বর, ২০২৯",
+        "hi": "५ नवंबर २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Amavasya Nishita Kaal (Shyama Puja)",
+        "bn": "অমাবস্যা নিশীথ কাল (শ্যামা পূজা)",
+        "hi": "अमावस्या निशीथ काल (काली पूजा)"
+      },
+      "tithi_window": "1:45 PM – 9:54 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Shyama Puja",
+        "bn": "শ্যামা কালীপূজা",
+        "hi": "निशीथ काली"
+      },
+      "accentColor": "#7C3AED",
+      "muhurat": {
+        "en": "Nishita Kaal: 10:56 PM – 11:44 PM",
+        "bn": "নিশীথ কাল পূজা: 10:56 PM – 11:44 PM",
+        "hi": "निशीथ काल पूजा: 10:56 PM – 11:44 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Swati",
+        "bn": "স্বাতী",
+        "hi": "स्वाति"
+      },
+      "remedy": {
+        "en": "Rahu, Shani & Fear Removal (Lal Kitab): Offer 108 red hibiscus garland & mustard-oil lamp in Nishita Kaal; recite Kali Kavach.",
+        "bn": "রাহু-শনি ও অশুভ নাশ: নিশীথ কালে ১০৮ রক্তজবার মালা ও সর্ষের তেলের প্রদীপ নিবেদন করে কালী কবচ পাঠ করুন।",
+        "hi": "राहु-शनि व भय मुक्ति: निशीथ काल में मां काली को लाल गुड़हल की माला व सरसों के तेल का दीप अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ क्रीं कालिकायै नमः । जयन्ती मङ्गला काली भद्रकाली कपालिनी ॥",
+      "desc": {
+        "en": "Revered Bengali & Tantrik worship of Dakshina Kali performed strictly in midnight Nishita Kaal when Amavasya prevails at midnight, destroying fear, Rahu-Shani affliction, and darkness.",
+        "bn": "বাঙালির অন্যতম শ্রেষ্ঠ মহোৎসব — অমাবস্যার নিশীথ কালে মা শ্যামা কালীর মহাপূজা, ১০৮ প্রদীপ ও রক্তজবা অর্পণ, চণ্ডীপাঠ ও অঞ্জলি।",
+        "hi": "बंगाल व तंत्र परंपरा की पावन निशीथ काली पूजा। अमावस्या की अर्धरात्रि में मां दक्षिणा काली की अर्चना राहु-शनि व सर्वबाधा का नाश करती है।"
+      },
+      "rituals": {
+        "en": [
+          "Fast during daytime & purify puja altar",
+          "Worship Dakshina Kali strictly in midnight Nishita Kaal",
+          "Offer red hibiscus flowers, sweets & lotus",
+          "Chant Kali Sahasranama or Adya Stotram"
+        ],
+        "bn": [
+          "দিনের বেলা উপবাস ও নিশীথে মহাপূজার সংকল্প",
+          "রক্তজবা মালা, বেলপাতা ও কারণ/পঞ্চমকার ভোগ অর্পণ",
+          "চৌদ্দ শাক ও চৌদ্দ প্রদীপ (ভূত চতুর্দশী পূর্বদিন) পালন",
+          "নিশীথে পুষ্পাঞ্জলি ও আরতি"
+        ],
+        "hi": [
+          "दिन में उपवास व रात्रि निशीथ काल में महापूजा",
+          "लाल गुड़हल की माला व नैवेद्य अर्पण",
+          "काली सहस्रनाम व स्तोत्र पाठ",
+          "अर्धरात्रि आरती व प्रसाद वितरण"
         ]
       }
     },

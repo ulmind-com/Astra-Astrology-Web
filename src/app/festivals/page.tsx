@@ -29,6 +29,10 @@ import {
 
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import {
+  BirthPlaceField,
+  type SelectedPlace,
+} from "@/components/astrology/birth-place-field";
 import { astrologyApi } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/providers/language-provider";
@@ -136,11 +140,16 @@ const FESTIVAL_CLIPART_MAP: Record<string, ClipartComponentType> = {
   "chaitra-navratri": NavratriGhatSthapanaClipart,
   "ram-navami": KrishnaFluteFeatherClipart,
   "hanuman-jayanti": HanumanGadaSanjeevaniClipart,
+  "nil-shashthi": ShivaratriTrishulDamruClipart,
+  "charak-puja": ShivaratriTrishulDamruClipart,
   "pohela-boishakh": PohelaBoishakhHaalkhataClipart,
   "akshaya-tritiya": AkshayaTritiyaGoldKalashClipart,
+  "vat-savitri": NavratriGhatSthapanaClipart,
   "jamai-shashthi": NavratriGhatSthapanaClipart,
   "jagannath-rath-yatra": RathYatraChariotWheelClipart,
   "rath-yatra": RathYatraChariotWheelClipart,
+  "vipattarini-vrat": DurgaPujaTrishulClipart,
+  "vipattarini-vrat-2": DurgaPujaTrishulClipart,
   "guru-purnima": GuruPurnimaPadukaClipart,
   "raksha-bandhan": RakshaBandhanSacredThreadClipart,
   "krishna-janmashtami": KrishnaFluteFeatherClipart,
@@ -163,10 +172,12 @@ const FESTIVAL_CLIPART_MAP: Record<string, ClipartComponentType> = {
 function resolveFestivalClipart(id: string, category: FestivalCategory): ClipartComponentType {
   if (FESTIVAL_CLIPART_MAP[id]) return FESTIVAL_CLIPART_MAP[id];
   if (id.includes("ekadashi") || category === "ekadashi") return KrishnaFluteFeatherClipart;
-  if (id.includes("pradosh") || category === "pradosh") return ShivaratriTrishulDamruClipart;
-  if (id.includes("sankashti")) return PohelaBoishakhHaalkhataClipart;
+  if (id.includes("pradosh") || id.includes("shivaratri") || category === "pradosh") return ShivaratriTrishulDamruClipart;
+  if (id.includes("sankashti") || id.includes("vinayaka")) return PohelaBoishakhHaalkhataClipart;
   if (id.includes("sankranti") || category === "sankranti") return SankrantiSunKiteClipart;
   if (id.includes("grahan") || category === "eclipse") return ChhathPujaSuryaArghyaClipart;
+  if (category === "purnima") return ChhathPujaSuryaArghyaClipart;
+  if (category === "amavasya") return DiwaliLakshmiDiyaClipart;
   if (category === "jayanti") return GuruPurnimaPadukaClipart;
   if (category === "vrat") return NavratriGhatSthapanaClipart;
   return SankrantiSunKiteClipart;
@@ -248,13 +259,32 @@ export default function FestivalsPage() {
   });
   const [category, setCategory] = React.useState<CategoryFilter>("all");
   const [selectedMonth, setSelectedMonth] = React.useState<number>(0);
-  const [cityIdx, setCityIdx] = React.useState<number>(0);
+  const [selectedPlace, setSelectedPlace] = React.useState<SelectedPlace>({
+    place: CITY_PRESETS[0].name,
+    displayName: CITY_PRESETS[0].name,
+    latitude: CITY_PRESETS[0].lat,
+    longitude: CITY_PRESETS[0].lon,
+    timezoneName: CITY_PRESETS[0].tz,
+    timezoneOffset: 5.5,
+    timezoneLabel: "UTC+05:30",
+    timezoneAbbreviation: "IST",
+    isDst: false,
+  });
   const [tradition, setTradition] = React.useState<"amanta" | "purnimanta">("amanta");
   const [ayanamsa, setAyanamsa] = React.useState<string>("lahiri");
   const [search, setSearch] = React.useState<string>("");
   const [expandedId, setExpandedId] = React.useState<string | null>(null);
 
-  const selectedCity = CITY_PRESETS[cityIdx] || CITY_PRESETS[0];
+  const selectedCity = React.useMemo(
+    () => ({
+      name: selectedPlace.place || selectedPlace.displayName || "Kolkata, India",
+      lat: selectedPlace.latitude,
+      lon: selectedPlace.longitude,
+      tz: selectedPlace.timezoneName || "Asia/Kolkata",
+    }),
+    [selectedPlace],
+  );
+  const cityBirthRef = React.useMemo(() => ({ year: selectedYear, month: 6, day: 15 }), [selectedYear]);
 
   const todayIso = React.useMemo(() => {
     try {
@@ -332,6 +362,8 @@ export default function FestivalsPage() {
       ekadashi: 0,
       pradosh: 0,
       sankranti: 0,
+      purnima: 0,
+      amavasya: 0,
       eclipse: 0,
     };
     for (const f of activeFestivals) {
@@ -339,8 +371,25 @@ export default function FestivalsPage() {
       if (f.id === "gita-jayanti" || f.id === "devutthana-ekadashi") {
         counts.ekadashi += 1;
       }
-      if (f.id === "makar-sankranti" || f.id === "pohela-boishakh") {
+      if (f.id === "makar-sankranti" || f.id === "pohela-boishakh" || f.id === "charak-puja") {
         counts.sankranti += 1;
+      }
+      if (
+        f.id === "hanuman-jayanti" ||
+        f.id === "holi" ||
+        f.id === "guru-purnima" ||
+        f.id === "raksha-bandhan" ||
+        f.id === "kojagari-lakshmi-puja"
+      ) {
+        counts.purnima += 1;
+      }
+      if (
+        f.id === "mahalaya" ||
+        f.id === "diwali" ||
+        f.id === "kali-puja" ||
+        f.id === "vat-savitri"
+      ) {
+        counts.amavasya += 1;
       }
     }
     return counts;
@@ -355,7 +404,22 @@ export default function FestivalsPage() {
         if (category === "ekadashi" && (f.id === "gita-jayanti" || f.id === "devutthana-ekadashi")) {
           return true;
         }
-        if (category === "sankranti" && (f.id === "makar-sankranti" || f.id === "pohela-boishakh")) {
+        if (
+          category === "sankranti" &&
+          (f.id === "makar-sankranti" || f.id === "pohela-boishakh" || f.id === "charak-puja")
+        ) {
+          return true;
+        }
+        if (
+          category === "purnima" &&
+          ["hanuman-jayanti", "holi", "guru-purnima", "raksha-bandhan", "kojagari-lakshmi-puja"].includes(f.id)
+        ) {
+          return true;
+        }
+        if (
+          category === "amavasya" &&
+          ["mahalaya", "diwali", "kali-puja", "vat-savitri"].includes(f.id)
+        ) {
           return true;
         }
         return false;
@@ -531,71 +595,101 @@ export default function FestivalsPage() {
               </span>
             </div>
 
-            {/* City + Tradition + Ayanamsa Bar */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-amber-900/10">
-              <label className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs">
-                <MapPin className="size-3.5 text-amber-600 shrink-0" />
-                <span className="font-bold text-slate-600 shrink-0">
-                  {tr("City:", "শহর:", "शहर:")}
-                </span>
-                <select
-                  aria-label="City"
-                  value={cityIdx}
-                  onChange={(e) => setCityIdx(Number(e.target.value))}
-                  className="flex-1 bg-transparent font-bold text-slate-900 focus:outline-hidden cursor-pointer"
-                >
-                  {CITY_PRESETS.map((c, idx) => (
-                    <option key={c.name} value={idx}>
-                      {c.label[lang] || c.label.en}
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs">
-                <span className="font-bold text-slate-600 flex items-center gap-1.5 shrink-0">
-                  <Moon className="size-3.5 text-amber-600" />
-                  {tr("Calendar:", "পঞ্জিকা রীতি:", "पंचांग पद्धति:")}
-                </span>
-                <div className="flex rounded-lg bg-white border border-slate-200 p-0.5">
-                  {(["amanta", "purnimanta"] as const).map((trad) => (
-                    <button
-                      key={trad}
-                      type="button"
-                      onClick={() => setTradition(trad)}
-                      className={cn(
-                        "px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer",
-                        tradition === trad
-                          ? "bg-amber-600 text-white"
-                          : "text-slate-600 hover:text-slate-900",
-                      )}
-                    >
-                      {trad === "amanta"
-                        ? tr("Amanta", "অমান্ত", "अमांत")
-                        : tr("Purnimanta", "পূর্ণিমান্ত", "पूर्णिमांत")}
-                    </button>
-                  ))}
+            {/* City Search + Presets, Tradition & Ayanamsa Bar */}
+            <div className="space-y-3 pt-3 border-t border-amber-900/10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+                <div className="lg:col-span-6 space-y-1.5">
+                  <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1.5">
+                    <MapPin className="size-3.5 text-amber-600" />
+                    {tr("Search Any City (Sunrise & Muhurat):", "যেকোনো শহর খুঁজুন (সূর্যোদয় ও মুহূর্ত):", "कोई भी शहर चुनें (सूर्योदय व मुहूर्त):")}
+                  </span>
+                  <BirthPlaceField
+                    value={selectedPlace}
+                    onChange={(p) => {
+                      if (p) setSelectedPlace(p);
+                    }}
+                    birthDate={cityBirthRef}
+                    language={lang}
+                  />
+                  <div className="flex flex-wrap gap-1 pt-0.5">
+                    {CITY_PRESETS.map((c) => {
+                      const isActive = Math.abs(selectedPlace.latitude - c.lat) < 0.05 && Math.abs(selectedPlace.longitude - c.lon) < 0.05;
+                      return (
+                        <button
+                          key={c.name}
+                          type="button"
+                          onClick={() =>
+                            setSelectedPlace({
+                              place: c.name,
+                              displayName: c.name,
+                              latitude: c.lat,
+                              longitude: c.lon,
+                              timezoneName: c.tz,
+                              timezoneOffset: null,
+                              timezoneLabel: null,
+                              timezoneAbbreviation: null,
+                              isDst: false,
+                            })
+                          }
+                          className={cn(
+                            "px-2 py-0.5 rounded-lg text-[10px] font-bold border cursor-pointer transition-colors",
+                            isActive
+                              ? "bg-amber-100 text-amber-950 border-amber-400"
+                              : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-amber-50",
+                          )}
+                        >
+                          {c.label[lang] || c.label.en}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
-              </div>
 
-              <label className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs">
-                <Globe2 className="size-3.5 text-amber-600 shrink-0" />
-                <span className="font-bold text-slate-600 shrink-0">
-                  {tr("Ayanamsa:", "অয়নাংশ:", "अयनांश:")}
-                </span>
-                <select
-                  aria-label="Ayanamsa"
-                  value={ayanamsa}
-                  onChange={(e) => setAyanamsa(e.target.value)}
-                  className="flex-1 bg-transparent font-bold text-slate-900 focus:outline-hidden cursor-pointer"
-                >
-                  {AYANAMSA_OPTIONS.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.label[lang] || a.label.en}
-                    </option>
-                  ))}
-                </select>
-              </label>
+                <div className="lg:col-span-3 flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs">
+                  <span className="font-bold text-slate-600 flex items-center gap-1.5 shrink-0">
+                    <Moon className="size-3.5 text-amber-600" />
+                    {tr("Calendar:", "পঞ্জিকা:", "पंचांग:")}
+                  </span>
+                  <div className="flex rounded-lg bg-white border border-slate-200 p-0.5">
+                    {(["amanta", "purnimanta"] as const).map((trad) => (
+                      <button
+                        key={trad}
+                        type="button"
+                        onClick={() => setTradition(trad)}
+                        className={cn(
+                          "px-2 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer",
+                          tradition === trad
+                            ? "bg-amber-600 text-white"
+                            : "text-slate-600 hover:text-slate-900",
+                        )}
+                      >
+                        {trad === "amanta"
+                          ? tr("Amanta", "অমান্ত", "अमांत")
+                          : tr("Purnimanta", "পূর্ণিমান্ত", "पूर्णिमांत")}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <label className="lg:col-span-3 flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5 text-xs">
+                  <Globe2 className="size-3.5 text-amber-600 shrink-0" />
+                  <span className="font-bold text-slate-600 shrink-0">
+                    {tr("Ayanamsa:", "অয়নাংশ:", "अयनांश:")}
+                  </span>
+                  <select
+                    aria-label="Ayanamsa"
+                    value={ayanamsa}
+                    onChange={(e) => setAyanamsa(e.target.value)}
+                    className="flex-1 bg-transparent font-bold text-slate-900 focus:outline-hidden cursor-pointer"
+                  >
+                    {AYANAMSA_OPTIONS.map((a) => (
+                      <option key={a.id} value={a.id}>
+                        {a.label[lang] || a.label.en}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
             </div>
           </div>
 
@@ -723,9 +817,11 @@ export default function FestivalsPage() {
                 [
                   { id: "all", label: tr("All Dates", "সকল উৎসব", "सभी पर्व") },
                   { id: "major", label: tr("Major Festivals", "প্রধান মহোৎসব", "प्रमुख महापर्व") },
-                  { id: "vrat", label: tr("Vrats & Pradosh", "ব্রত ও উপবাস", "व्रत व उपवास") },
+                  { id: "vrat", label: tr("Vrats & Shivaratri", "ব্রত ও শিবরাত্রি", "व्रत व शिवरात्रि") },
                   { id: "ekadashi", label: tr("Ekadashi", "একাদশী", "एकादशी") },
                   { id: "pradosh", label: tr("Pradosh", "প্রদোষ", "प्रदोष") },
+                  { id: "purnima", label: tr("Purnima", "পূর্ণিমা", "पूर्णिमा") },
+                  { id: "amavasya", label: tr("Amavasya", "অমাবস্যা", "अमावस्या") },
                   { id: "sankranti", label: tr("Sankranti", "সংক্রান্তি", "संक्रांति") },
                   { id: "jayanti", label: tr("Jayanti", "জয়ন্তী", "जयंती") },
                   { id: "eclipse", label: tr("Grahan (Eclipse)", "সূর্য ও চন্দ্রগ্রহণ", "ग्रहण") },
