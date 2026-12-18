@@ -5,20 +5,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
   CalendarDays,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Compass,
+  Flame,
+  Globe2,
+  MapPin,
+  Moon,
   PartyPopper,
   Search,
   Sparkles,
-  Sun,
-  Flame,
   Star,
-  ChevronDown,
-  ChevronUp,
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
+  Sun,
   Video,
   X,
 } from "lucide-react";
@@ -49,11 +53,80 @@ import {
   SaraswatiVeenaBookClipart,
   ShivaratriTrishulDamruClipart,
 } from "@/components/astro/festival-cliparts";
-import type { FestivalItemData } from "@/types";
+import type { FestivalCategory, FestivalItemData } from "@/types";
 
-type FestivalCategory = "all" | "major" | "vrat" | "jayanti";
+type CategoryFilter = "all" | FestivalCategory;
+type ClipartComponentType = React.ComponentType<{
+  size?: number;
+  color?: string;
+  secondaryColor?: string;
+  className?: string;
+}>;
 
-const FESTIVAL_CLIPART_MAP: Record<string, React.ComponentType<{ size?: number; color?: string; secondaryColor?: string; className?: string }>> = {
+interface FestivalViewModel {
+  id: string;
+  name: Record<string, string>;
+  dateStr: string;
+  date: Record<string, string>;
+  dayOfWeek: Record<string, string>;
+  tithi: Record<string, string>;
+  tithiWindow?: string;
+  category: FestivalCategory;
+  badge: Record<string, string>;
+  accentColor: string;
+  clipart: ClipartComponentType;
+  muhurat: Record<string, string>;
+  parana?: Record<string, string>;
+  hinduMonth?: Record<string, string>;
+  samvatInfo?: string;
+  nakshatra?: Record<string, string>;
+  remedy?: Record<string, string>;
+  caution?: Record<string, string>;
+  isAdhika?: boolean;
+  shloka: string;
+  desc: Record<string, string>;
+  rituals: Record<string, string[]>;
+  daysRemaining?: number;
+  isPast?: boolean;
+  isToday?: boolean;
+}
+
+const CITY_PRESETS = [
+  { name: "Kolkata, India", label: { en: "Kolkata", bn: "কলকাতা", hi: "कोलकाता" }, lat: 22.5726, lon: 88.3639, tz: "Asia/Kolkata" },
+  { name: "New Delhi, India", label: { en: "New Delhi", bn: "নয়াদিল্লি", hi: "नई दिल्ली" }, lat: 28.6139, lon: 77.2090, tz: "Asia/Kolkata" },
+  { name: "Mumbai, India", label: { en: "Mumbai", bn: "মুম্বাই", hi: "मुंबई" }, lat: 19.0760, lon: 72.8777, tz: "Asia/Kolkata" },
+  { name: "Varanasi, India", label: { en: "Varanasi", bn: "বারাণসী", hi: "वाराणसी" }, lat: 25.3176, lon: 82.9739, tz: "Asia/Kolkata" },
+  { name: "Bengaluru, India", label: { en: "Bengaluru", bn: "বেঙ্গালুরু", hi: "बेंगलुरु" }, lat: 12.9716, lon: 77.5946, tz: "Asia/Kolkata" },
+  { name: "Chennai, India", label: { en: "Chennai", bn: "চেন্নাই", hi: "चेन्नई" }, lat: 13.0827, lon: 80.2707, tz: "Asia/Kolkata" },
+  { name: "Dhaka, Bangladesh", label: { en: "Dhaka", bn: "ঢাকা", hi: "ढाका" }, lat: 23.8103, lon: 90.4125, tz: "Asia/Dhaka" },
+  { name: "London, UK", label: { en: "London", bn: "লন্ডন", hi: "लंदन" }, lat: 51.5072, lon: -0.1276, tz: "Europe/London" },
+  { name: "New York, USA", label: { en: "New York", bn: "নিউ ইয়র্ক", hi: "न्यूयॉर्क" }, lat: 40.7128, lon: -74.0060, tz: "America/New_York" },
+] as const;
+
+const AYANAMSA_OPTIONS = [
+  { id: "lahiri", label: { en: "Lahiri (Chitrapaksha)", bn: "লাহিড়ী (চিত্রপক্ষ)", hi: "लाहिड़ी (चित्रपक्ष)" } },
+  { id: "kp", label: { en: "KP (Krishnamurti)", bn: "কেপি (কৃষ্ণমূর্তি)", hi: "केपी (कृष्णमूर्ति)" } },
+  { id: "bv_raman", label: { en: "B.V. Raman", bn: "বি.ভি. রমন", hi: "बी.वी. रमन" } },
+  { id: "true_pushya", label: { en: "True Pushya", bn: "ট্রু পুষ্যা", hi: "ट्रू पुष्या" } },
+] as const;
+
+const MONTH_OPTIONS = [
+  { id: 0, en: "All Months", bn: "সব মাস", hi: "सभी माह" },
+  { id: 1, en: "Jan", bn: "জানু", hi: "जन" },
+  { id: 2, en: "Feb", bn: "ফেব্রু", hi: "फ़र" },
+  { id: 3, en: "Mar", bn: "মার্চ", hi: "मार्च" },
+  { id: 4, en: "Apr", bn: "এপ্রিল", hi: "अप्रै" },
+  { id: 5, en: "May", bn: "মে", hi: "मई" },
+  { id: 6, en: "Jun", bn: "জুন", hi: "जून" },
+  { id: 7, en: "Jul", bn: "জুলাই", hi: "जुला" },
+  { id: 8, en: "Aug", bn: "আগস্ট", hi: "अग" },
+  { id: 9, en: "Sep", bn: "সেপ্টে", hi: "सितं" },
+  { id: 10, en: "Oct", bn: "অক্টো", hi: "अक्टू" },
+  { id: 11, en: "Nov", bn: "নভে", hi: "नवं" },
+  { id: 12, en: "Dec", bn: "ডিসে", hi: "दिसं" },
+] as const;
+
+const FESTIVAL_CLIPART_MAP: Record<string, ClipartComponentType> = {
   "makar-sankranti": SankrantiSunKiteClipart,
   "vasant-panchami": SaraswatiVeenaBookClipart,
   "saraswati-puja": SaraswatiVeenaBookClipart,
@@ -61,21 +134,23 @@ const FESTIVAL_CLIPART_MAP: Record<string, React.ComponentType<{ size?: number; 
   "holi": HoliColorsPitchkariClipart,
   "holi-dol-yatra": HoliColorsPitchkariClipart,
   "chaitra-navratri": NavratriGhatSthapanaClipart,
-  "chaitra-navratri-ram-navami": NavratriGhatSthapanaClipart,
-  "shardiya-navratri": NavratriGhatSthapanaClipart,
   "ram-navami": KrishnaFluteFeatherClipart,
   "hanuman-jayanti": HanumanGadaSanjeevaniClipart,
   "pohela-boishakh": PohelaBoishakhHaalkhataClipart,
   "akshaya-tritiya": AkshayaTritiyaGoldKalashClipart,
+  "jamai-shashthi": NavratriGhatSthapanaClipart,
   "jagannath-rath-yatra": RathYatraChariotWheelClipart,
   "rath-yatra": RathYatraChariotWheelClipart,
   "guru-purnima": GuruPurnimaPadukaClipart,
   "raksha-bandhan": RakshaBandhanSacredThreadClipart,
   "krishna-janmashtami": KrishnaFluteFeatherClipart,
   "ganesh-chaturthi": PohelaBoishakhHaalkhataClipart,
+  "mahalaya": DurgaPujaTrishulClipart,
+  "sharad-navratri": NavratriGhatSthapanaClipart,
   "durga-puja": DurgaPujaTrishulClipart,
   "dussehra-vijayadashami": DurgaPujaTrishulClipart,
-  "karwa-chauth": ShivaratriTrishulDamruClipart,
+  "kojagari-lakshmi-puja": DiwaliLakshmiDiyaClipart,
+  "karwa-chauth": ChhathPujaSuryaArghyaClipart,
   "dhanteras": AkshayaTritiyaGoldKalashClipart,
   "diwali": DiwaliLakshmiDiyaClipart,
   "kali-puja": DiwaliLakshmiDiyaClipart,
@@ -84,6 +159,75 @@ const FESTIVAL_CLIPART_MAP: Record<string, React.ComponentType<{ size?: number; 
   "devutthana-ekadashi": AkshayaTritiyaGoldKalashClipart,
   "gita-jayanti": KrishnaFluteFeatherClipart,
 };
+
+function resolveFestivalClipart(id: string, category: FestivalCategory): ClipartComponentType {
+  if (FESTIVAL_CLIPART_MAP[id]) return FESTIVAL_CLIPART_MAP[id];
+  if (id.includes("ekadashi") || category === "ekadashi") return KrishnaFluteFeatherClipart;
+  if (id.includes("pradosh") || category === "pradosh") return ShivaratriTrishulDamruClipart;
+  if (id.includes("sankashti")) return PohelaBoishakhHaalkhataClipart;
+  if (id.includes("sankranti") || category === "sankranti") return SankrantiSunKiteClipart;
+  if (id.includes("grahan") || category === "eclipse") return ChhathPujaSuryaArghyaClipart;
+  if (category === "jayanti") return GuruPurnimaPadukaClipart;
+  if (category === "vrat") return NavratriGhatSthapanaClipart;
+  return SankrantiSunKiteClipart;
+}
+
+function mapApiFestival(f: FestivalItemData): FestivalViewModel {
+  return {
+    id: f.id,
+    name: f.name,
+    dateStr: f.date,
+    date: f.date_formatted,
+    dayOfWeek: f.day_of_week,
+    tithi: f.tithi,
+    tithiWindow: f.tithi_window,
+    category: f.category,
+    badge: f.badge,
+    accentColor: f.accent_color,
+    clipart: resolveFestivalClipart(f.id, f.category),
+    muhurat: f.muhurat,
+    parana: f.parana,
+    hinduMonth: f.hindu_month,
+    samvatInfo: f.samvat_info,
+    nakshatra: f.nakshatra,
+    remedy: f.remedy,
+    caution: f.caution,
+    isAdhika: f.is_adhika,
+    shloka: f.shloka,
+    desc: f.desc,
+    rituals: f.rituals,
+    daysRemaining: f.days_remaining,
+    isPast: f.is_past,
+    isToday: f.is_today,
+  };
+}
+
+function mapStaticFestival(f: StaticFestivalItem): FestivalViewModel {
+  return {
+    id: f.id,
+    name: f.name,
+    dateStr: f.dateStr,
+    date: f.date,
+    dayOfWeek: f.dayOfWeek,
+    tithi: f.tithi,
+    tithiWindow: f.tithi_window,
+    category: f.category,
+    badge: f.badge,
+    accentColor: f.accentColor,
+    clipart: resolveFestivalClipart(f.id, f.category),
+    muhurat: f.muhurat,
+    parana: f.parana,
+    hinduMonth: f.hindu_month,
+    samvatInfo: f.samvat_info,
+    nakshatra: f.nakshatra,
+    remedy: f.remedy,
+    caution: f.caution,
+    isAdhika: f.is_adhika,
+    shloka: f.shloka,
+    desc: f.desc,
+    rituals: f.rituals,
+  };
+}
 
 const AVAILABLE_YEARS = [2025, 2026, 2027, 2028, 2029] as const;
 
@@ -96,147 +240,171 @@ export default function FestivalsPage() {
 
   const isBn = lang === "bn";
   const isHi = lang === "hi";
+  const tr = (en: string, bn: string, hi: string) => (isBn ? bn : isHi ? hi : en);
 
-  const [selectedYear, setSelectedYear] = React.useState<number>(2026);
-  const [category, setCategory] = React.useState<FestivalCategory>("all");
+  const [selectedYear, setSelectedYear] = React.useState<number>(() => {
+    const yr = new Date().getFullYear();
+    return yr >= 2025 && yr <= 2029 ? yr : 2026;
+  });
+  const [category, setCategory] = React.useState<CategoryFilter>("all");
+  const [selectedMonth, setSelectedMonth] = React.useState<number>(0);
+  const [cityIdx, setCityIdx] = React.useState<number>(0);
+  const [tradition, setTradition] = React.useState<"amanta" | "purnimanta">("amanta");
+  const [ayanamsa, setAyanamsa] = React.useState<string>("lahiri");
   const [search, setSearch] = React.useState<string>("");
   const [expandedId, setExpandedId] = React.useState<string | null>(null);
 
-  const todayIso = React.useMemo(() => new Date().toISOString().split("T")[0], []);
+  const selectedCity = CITY_PRESETS[cityIdx] || CITY_PRESETS[0];
 
-  // Real-time backend query for selected year
+  const todayIso = React.useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: selectedCity.tz,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+    } catch {
+      return new Date().toISOString().split("T")[0];
+    }
+  }, [selectedCity.tz]);
+
   const { data: calendarData, isLoading } = useQuery({
-    queryKey: ["festivals", "calendar", selectedYear, category],
-    queryFn: () => astrologyApi.festivals(selectedYear, category),
-    staleTime: 1000 * 60 * 60 * 24,
+    queryKey: [
+      "festivals",
+      "calendar",
+      selectedYear,
+      selectedCity.name,
+      tradition,
+      ayanamsa,
+    ],
+    queryFn: () =>
+      astrologyApi.festivals(selectedYear, undefined, {
+        city: selectedCity.name,
+        latitude: selectedCity.lat,
+        longitude: selectedCity.lon,
+        timezone_name: selectedCity.tz,
+        ayanamsa,
+        tradition,
+        include_all: true,
+        ref_date: todayIso,
+      }),
+    staleTime: 1000 * 60 * 60 * 12,
   });
 
-  // Real-time upcoming festivals query relative to current date
   const { data: upcomingData } = useQuery({
-    queryKey: ["festivals", "upcoming"],
-    queryFn: () => astrologyApi.upcomingFestivals(15),
+    queryKey: ["festivals", "upcoming", selectedCity.name, tradition, ayanamsa],
+    queryFn: () =>
+      astrologyApi.upcomingFestivals(10, {
+        city: selectedCity.name,
+        latitude: selectedCity.lat,
+        longitude: selectedCity.lon,
+        timezone_name: selectedCity.tz,
+        ayanamsa,
+        tradition,
+        include_all: false,
+      }),
     staleTime: 1000 * 60 * 60 * 6,
   });
 
-  // Active festivals list dynamically populated with NASA JPL Ephemeris data
-  const activeFestivals = React.useMemo(() => {
+  const activeFestivals = React.useMemo<FestivalViewModel[]>(() => {
     if (
       calendarData?.festivals &&
       calendarData.festivals.length > 0 &&
       calendarData.year === selectedYear
     ) {
-      return calendarData.festivals.map((f: FestivalItemData) => ({
-        id: f.id,
-        name: f.name,
-        dateStr: f.date,
-        date: f.date_formatted,
-        dayOfWeek: f.day_of_week,
-        tithi: f.tithi,
-        category: f.category,
-        badge: f.badge,
-        accentColor: f.accent_color,
-        clipart: FESTIVAL_CLIPART_MAP[f.id] || SankrantiSunKiteClipart,
-        muhurat: f.muhurat,
-        shloka: f.shloka,
-        desc: f.desc,
-        rituals: f.rituals,
-      }));
+      return calendarData.festivals.map(mapApiFestival);
     }
 
-    // Instant fallback from VEDIC_FESTIVALS_BY_YEAR
     const staticList =
       VEDIC_FESTIVALS_BY_YEAR[selectedYear] ||
       VEDIC_FESTIVALS_BY_YEAR[2026] ||
       [];
-
-    return staticList.map((f: StaticFestivalItem) => ({
-      id: f.id,
-      name: f.name,
-      dateStr: f.dateStr,
-      date: f.date,
-      dayOfWeek: f.dayOfWeek,
-      tithi: f.tithi,
-      category: f.category,
-      badge: f.badge,
-      accentColor: f.accentColor,
-      clipart: FESTIVAL_CLIPART_MAP[f.id] || SankrantiSunKiteClipart,
-      muhurat: f.muhurat,
-      shloka: f.shloka,
-      desc: f.desc,
-      rituals: f.rituals,
-    }));
+    return staticList.map(mapStaticFestival);
   }, [calendarData, selectedYear]);
 
-  // Filtered list by category & search
+  const categoryCounts = React.useMemo(() => {
+    const counts: Record<string, number> = {
+      all: activeFestivals.length,
+      major: 0,
+      vrat: 0,
+      jayanti: 0,
+      ekadashi: 0,
+      pradosh: 0,
+      sankranti: 0,
+      eclipse: 0,
+    };
+    for (const f of activeFestivals) {
+      counts[f.category] = (counts[f.category] || 0) + 1;
+      if (f.id === "gita-jayanti" || f.id === "devutthana-ekadashi") {
+        counts.ekadashi += 1;
+      }
+      if (f.id === "makar-sankranti" || f.id === "pohela-boishakh") {
+        counts.sankranti += 1;
+      }
+    }
+    return counts;
+  }, [activeFestivals]);
+
   const filteredFestivals = React.useMemo(() => {
     let list = activeFestivals;
 
     if (category !== "all") {
-      list = list.filter((f) => f.category === category);
+      list = list.filter((f) => {
+        if (f.category === category) return true;
+        if (category === "ekadashi" && (f.id === "gita-jayanti" || f.id === "devutthana-ekadashi")) {
+          return true;
+        }
+        if (category === "sankranti" && (f.id === "makar-sankranti" || f.id === "pohela-boishakh")) {
+          return true;
+        }
+        return false;
+      });
+    }
+
+    if (selectedMonth > 0) {
+      const mStr = String(selectedMonth).padStart(2, "0");
+      list = list.filter((f) => f.dateStr.slice(5, 7) === mStr);
     }
 
     if (search.trim()) {
       const q = search.toLowerCase().trim();
       list = list.filter((f) => {
-        const nameEn = (f.name.en || "").toLowerCase();
-        const nameBn = (f.name.bn || "").toLowerCase();
-        const nameHi = (f.name.hi || "").toLowerCase();
+        const nameAll = `${f.name.en || ""} ${f.name.bn || ""} ${f.name.hi || ""}`.toLowerCase();
         const tithiStr = (f.tithi[lang] || f.tithi.en || "").toLowerCase();
-        return (
-          nameEn.includes(q) ||
-          nameBn.includes(q) ||
-          nameHi.includes(q) ||
-          tithiStr.includes(q)
-        );
+        const monthStr = (f.hinduMonth?.[lang] || f.hinduMonth?.en || "").toLowerCase();
+        return nameAll.includes(q) || tithiStr.includes(q) || monthStr.includes(q);
       });
     }
 
     return list;
-  }, [activeFestivals, category, search, lang]);
+  }, [activeFestivals, category, selectedMonth, search, lang]);
 
-  // Next Upcoming Festival Spotlight
-  const nextUpcoming = React.useMemo(() => {
-    // Check upcoming data from backend first
+  const nextUpcoming = React.useMemo<FestivalViewModel | null>(() => {
     if (upcomingData && upcomingData.length > 0) {
-      const first = upcomingData[0];
-      return {
-        id: first.id,
-        name: first.name,
-        dateStr: first.date,
-        date: first.date_formatted,
-        dayOfWeek: first.day_of_week,
-        tithi: first.tithi,
-        category: first.category,
-        badge: first.badge,
-        accentColor: first.accent_color,
-        clipart: FESTIVAL_CLIPART_MAP[first.id] || SankrantiSunKiteClipart,
-        muhurat: first.muhurat,
-        shloka: first.shloka,
-        desc: first.desc,
-        rituals: first.rituals,
-        daysRemaining: first.days_remaining,
-      };
+      return mapApiFestival(upcomingData[0]);
+    }
+    if (calendarData?.next_upcoming) {
+      return mapApiFestival(calendarData.next_upcoming);
     }
 
-    // Find next festival from active list relative to todayIso
     const allKnown = Object.values(VEDIC_FESTIVALS_BY_YEAR).flat();
     const sorted = [...allKnown].sort((a, b) => a.dateStr.localeCompare(b.dateStr));
     const future = sorted.filter((f) => f.dateStr >= todayIso);
     const target = future[0] || sorted[0];
     if (!target) return null;
 
-    const targetDate = new Date(target.dateStr);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const diffTime = targetDate.getTime() - today.getTime();
-    const daysRemaining = Math.max(0, Math.ceil(diffTime / (1000 * 60 * 60 * 24)));
+    const [ty, tm, td] = target.dateStr.split("-").map(Number);
+    const [cy, cm, cd] = todayIso.split("-").map(Number);
+    const diffMs = Date.UTC(ty, tm - 1, td) - Date.UTC(cy, cm - 1, cd);
+    const daysRemaining = Math.max(0, Math.round(diffMs / 86400000));
 
     return {
-      ...target,
-      clipart: FESTIVAL_CLIPART_MAP[target.id] || SankrantiSunKiteClipart,
+      ...mapStaticFestival(target),
       daysRemaining,
+      isToday: daysRemaining === 0,
     };
-  }, [upcomingData, todayIso]);
+  }, [upcomingData, calendarData, todayIso]);
 
   return (
     <div className="min-h-screen bg-[#fff8f3] text-slate-900 flex flex-col font-sans">
@@ -263,11 +431,11 @@ export default function FestivalsPage() {
             <div className="flex items-center gap-2">
               <Link href="/" className="hover:text-amber-700 transition-colors flex items-center gap-1.5">
                 <Compass className="size-3.5 text-amber-600" />
-                <span>Astra Home</span>
+                <span>{tr("Astra Home", "অ্যাস্ট্রা হোম", "एस्ट्रा होम")}</span>
               </Link>
               <span className="text-amber-900/30">/</span>
               <span className="text-slate-900 font-bold">
-                {isBn ? "বৈদিক উৎসব ও ব্রত পঞ্জিকা" : "Vedic Festival Calendar"}
+                {tr("Vedic Festival Calendar", "বৈদিক উৎসব ও ব্রত পঞ্জিকা", "वैदिक उत्सव एवं व्रत पंचांग")}
               </span>
             </div>
 
@@ -276,13 +444,18 @@ export default function FestivalsPage() {
               className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-950 bg-amber-500/10 border border-amber-500/25 px-3 py-1.5 rounded-xl transition-all"
             >
               <Sun className="size-3.5 text-amber-600" />
-              <span>{isBn ? "দৈনিক পঞ্চাঙ্গ ও হোরা দেখুন →" : "View Daily Panchang & Horas →"}</span>
+              <span>
+                {tr(
+                  "View Daily Panchang & Horas →",
+                  "দৈনিক পঞ্চাঙ্গ ও হোরা দেখুন →",
+                  "दैनिक पंचांग एवं होरा देखें →",
+                )}
+              </span>
             </Link>
           </div>
 
           {/* Luxury Vedic Cosmic Hero Banner */}
           <section className="relative overflow-hidden rounded-3xl border border-amber-900/15 bg-gradient-to-br from-[#1A1224] via-[#0D0A17] to-[#08060E] p-6 sm:p-10 text-white shadow-[0_20px_50px_rgba(20,10,35,0.4)]">
-            {/* Background Watermark */}
             <div className="pointer-events-none absolute -right-16 -bottom-16 w-80 h-80 opacity-15">
               <Image
                 src="/images/panchang/zodiac-wheel-gold.png"
@@ -297,63 +470,133 @@ export default function FestivalsPage() {
               <div className="inline-flex items-center gap-2 rounded-full bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 text-xs font-bold text-amber-300 shadow-2xs">
                 <PartyPopper className="size-3.5 text-amber-400" />
                 <span>
-                  {isBn
-                    ? "নাসা জেপিএল এফিমেরিস দ্বারা ২০২৫-২০২৯ নিখুঁত পঞ্জিকা"
-                    : isHi
-                    ? "नासा जेपीएल एफ़ेमेरिस द्वारा २०२५-२०२९ प्रामाणिक पंचांग"
-                    : "NASA JPL Ephemeris Vedic Almanac (2025 – 2029)"}
+                  {tr(
+                    "Drik Ganita Ephemeris Almanac (2025 – 2029)",
+                    "দৃক্‌গণিত ও নাসা এফিমেরিস পঞ্জিকা (২০২৫ – ২০২৯)",
+                    "दृक गणित एवं एफ़ेमेरिस पंचांग (2025 – 2029)",
+                  )}
                 </span>
               </div>
 
               <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-[#FFF8E7] leading-tight">
-                {isBn
-                  ? `সনাতন বৈদিক উৎসব পঞ্জিকা · ${selectedYear}`
-                  : isHi
-                  ? `सनातन वैदिक उत्सव पंचांग · ${selectedYear}`
-                  : `Vedic Festivals & Vrats · ${selectedYear}`}
+                {tr(
+                  `Vedic Festivals, Ekadashi & Vrats · ${selectedYear}`,
+                  `সনাতন উৎসব, একাদশী ও ব্রত পঞ্জিকা · ${selectedYear}`,
+                  `सनातन पर्व, एकादशी एवं व्रत पंचांग · ${selectedYear}`,
+                )}
               </h1>
 
               <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-                {isBn
-                  ? "সূর্য ও চন্দ্রের গতিবিধি এবং নিখুঁত তিথি সমন্বয়ে গণনাকৃত হিন্দু সনাতন উৎসব, ব্রত, পার্বণ ও জন্মজয়ন্তী।"
-                  : isHi
-                  ? "सूर्य-चंद्र गोचर एवं प्रामाणिक तिथि गणना अनुसार प्रमुख हिन्दू त्योहार, व्रत, पर्व एवं जयंती।"
-                  : "Authentic Vedic festivals, fasting days (vrats), sacred muhurats, and divine appearance days."}
+                {tr(
+                  "Drik-verified lunar tithis, Adhika Masa adjustments, Ekadashi Parana, Pradosh, Solar Sankrantis, Bhadra/Sutak alerts & Sidh Upay.",
+                  "শাস্ত্রীয় তিথি-ব্যাপ্তি, মলমাস সমন্বয়, একাদশী পারণ সময়, প্রদোষ, সংক্রান্তি, গ্রহণ সূতক ও সিদ্ধ উপায়সহ নিখুঁত পঞ্জিকা।",
+                  "शास्त्रीय तिथि-व्याप्ति, अधिक मास समन्वय, एकादशी पारण समय, प्रदोष, संक्रांति, ग्रहण सूतक व सिद्ध उपाय सहित प्रामाणिक पंचांग।",
+                )}
               </p>
             </div>
           </section>
 
-          {/* Dynamic Year Switcher Ribbon (2025 - 2029) */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl border border-amber-900/15 bg-white/95 p-3.5 sm:p-4 shadow-sm backdrop-blur-md">
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
-              <span className="text-xs font-bold text-slate-500 mr-1 shrink-0 flex items-center gap-1.5">
-                <CalendarDays className="size-4 text-amber-600" />
-                <span>{isBn ? "বছর নির্বাচন করুন:" : "Select Year:"}</span>
-              </span>
+          {/* Dynamic Year, Location, Tradition & Ayanamsa Controls */}
+          <div className="rounded-2xl border border-amber-900/15 bg-white/95 p-4 shadow-sm backdrop-blur-md space-y-3.5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
+                <span className="text-xs font-bold text-slate-500 mr-1 shrink-0 flex items-center gap-1.5">
+                  <CalendarDays className="size-4 text-amber-600" />
+                  <span>{tr("Select Year:", "বছর নির্বাচন:", "वर्ष चुनें:")}</span>
+                </span>
 
-              {AVAILABLE_YEARS.map((yr) => {
-                const active = selectedYear === yr;
-                return (
-                  <button
-                    key={yr}
-                    type="button"
-                    onClick={() => setSelectedYear(yr)}
-                    className={cn(
-                      "px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all border cursor-pointer shrink-0",
-                      active
-                        ? "bg-gradient-to-r from-[#D97706] to-[#EA580C] text-white border-[#B45309] shadow-md scale-105"
-                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50 hover:border-amber-300"
-                    )}
-                  >
-                    {yr}
-                  </button>
-                );
-              })}
+                {AVAILABLE_YEARS.map((yr) => {
+                  const active = selectedYear === yr;
+                  return (
+                    <button
+                      key={yr}
+                      type="button"
+                      onClick={() => setSelectedYear(yr)}
+                      className={cn(
+                        "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all border cursor-pointer shrink-0",
+                        active
+                          ? "bg-gradient-to-r from-[#D97706] to-[#EA580C] text-white border-[#B45309] shadow-md"
+                          : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50 hover:border-amber-300",
+                      )}
+                    >
+                      {yr}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="text-xs font-semibold text-amber-900/80 shrink-0">
+                {filteredFestivals.length}{" "}
+                {tr("Sacred Dates Listed", "টি তিথি ও উৎসব তালিকাভুক্ত", "पर्व व तिथियाँ सूचीबद्ध")}
+              </span>
             </div>
 
-            <span className="text-xs font-semibold text-amber-900/70">
-              {filteredFestivals.length} {isBn ? "টি উৎসব ও ব্রত তালিকাভুক্ত" : "Festivals Listed"}
-            </span>
+            {/* City + Tradition + Ayanamsa Bar */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-amber-900/10">
+              <label className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs">
+                <MapPin className="size-3.5 text-amber-600 shrink-0" />
+                <span className="font-bold text-slate-600 shrink-0">
+                  {tr("City:", "শহর:", "शहर:")}
+                </span>
+                <select
+                  aria-label="City"
+                  value={cityIdx}
+                  onChange={(e) => setCityIdx(Number(e.target.value))}
+                  className="flex-1 bg-transparent font-bold text-slate-900 focus:outline-hidden cursor-pointer"
+                >
+                  {CITY_PRESETS.map((c, idx) => (
+                    <option key={c.name} value={idx}>
+                      {c.label[lang] || c.label.en}
+                    </option>
+                  ))}
+                </select>
+              </label>
+
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-1.5 text-xs">
+                <span className="font-bold text-slate-600 flex items-center gap-1.5 shrink-0">
+                  <Moon className="size-3.5 text-amber-600" />
+                  {tr("Calendar:", "পঞ্জিকা রীতি:", "पंचांग पद्धति:")}
+                </span>
+                <div className="flex rounded-lg bg-white border border-slate-200 p-0.5">
+                  {(["amanta", "purnimanta"] as const).map((trad) => (
+                    <button
+                      key={trad}
+                      type="button"
+                      onClick={() => setTradition(trad)}
+                      className={cn(
+                        "px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer",
+                        tradition === trad
+                          ? "bg-amber-600 text-white"
+                          : "text-slate-600 hover:text-slate-900",
+                      )}
+                    >
+                      {trad === "amanta"
+                        ? tr("Amanta", "অমান্ত", "अमांत")
+                        : tr("Purnimanta", "পূর্ণিমান্ত", "पूर्णिमांत")}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <label className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs">
+                <Globe2 className="size-3.5 text-amber-600 shrink-0" />
+                <span className="font-bold text-slate-600 shrink-0">
+                  {tr("Ayanamsa:", "অয়নাংশ:", "अयनांश:")}
+                </span>
+                <select
+                  aria-label="Ayanamsa"
+                  value={ayanamsa}
+                  onChange={(e) => setAyanamsa(e.target.value)}
+                  className="flex-1 bg-transparent font-bold text-slate-900 focus:outline-hidden cursor-pointer"
+                >
+                  {AYANAMSA_OPTIONS.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.label[lang] || a.label.en}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
           </div>
 
           {/* Spotlight / Next Upcoming Festival Banner */}
@@ -369,16 +612,28 @@ export default function FestivalsPage() {
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="inline-flex items-center gap-1 rounded-full bg-amber-600 text-white px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-2xs">
                         <Flame className="size-3 fill-yellow-200 text-yellow-200" />
-                        <span>{isBn ? "পরবর্তী আসন্ন মহোৎসব" : "Next Upcoming Festival"}</span>
+                        <span>
+                          {tr("Next Upcoming Festival", "পরবর্তী আসন্ন মহোৎসব", "अगला आगामी महापर्व")}
+                        </span>
                       </span>
 
                       {nextUpcoming.daysRemaining !== undefined && (
                         <span className="rounded-full bg-white/90 border border-amber-300 px-2.5 py-0.5 text-[11px] font-bold text-amber-950">
                           {nextUpcoming.daysRemaining === 0
-                            ? isBn ? "🎉 আজ অনুষ্ঠিত হচ্ছে!" : "🎉 Happening Today!"
+                            ? tr("Today!", "আজ অনুষ্ঠিত হচ্ছে!", "आज पावन पर्व है!")
                             : nextUpcoming.daysRemaining === 1
-                            ? isBn ? "কাল অনুষ্ঠিত হবে" : "Tomorrow"
-                            : isBn ? `আর ${nextUpcoming.daysRemaining} দিন বাকি` : `In ${nextUpcoming.daysRemaining} days`}
+                            ? tr("Tomorrow", "আগামীকাল", "कल है")
+                            : tr(
+                                `In ${nextUpcoming.daysRemaining} days`,
+                                `আর ${nextUpcoming.daysRemaining} দিন বাকি`,
+                                `${nextUpcoming.daysRemaining} दिन शेष`,
+                              )}
+                        </span>
+                      )}
+
+                      {nextUpcoming.hinduMonth?.[lang] && (
+                        <span className="rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-[10px] font-bold text-amber-900">
+                          {nextUpcoming.hinduMonth[lang]}
                         </span>
                       )}
                     </div>
@@ -391,6 +646,7 @@ export default function FestivalsPage() {
                       {nextUpcoming.date[lang] || nextUpcoming.date.en} (
                       {nextUpcoming.dayOfWeek[lang] || nextUpcoming.dayOfWeek.en}) •{" "}
                       <span className="font-bold">{nextUpcoming.tithi[lang] || nextUpcoming.tithi.en}</span>
+                      {nextUpcoming.tithiWindow ? ` (${nextUpcoming.tithiWindow})` : ""}
                     </p>
                   </div>
                 </div>
@@ -400,76 +656,126 @@ export default function FestivalsPage() {
                   className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold text-xs shadow-md hover:shadow-lg transition-all"
                 >
                   <Video className="size-3.5" />
-                  <span>{isBn ? "পূজা ও মুহূর্তের পরামর্শ বুক করুন" : "Consult Astrologer for Muhurat"}</span>
+                  <span>
+                    {tr("Consult Astrologer for Muhurat", "পূজা ও মুহূর্তের পরামর্শ বুক করুন", "मुहूर्त व पूजा हेतु परामर्श लें")}
+                  </span>
                   <ArrowRight className="size-3.5" />
                 </Link>
               </div>
 
-              {nextUpcoming.muhurat?.[lang] && (
-                <div className="rounded-2xl bg-white/85 border border-amber-200/80 p-3.5 text-xs text-amber-950 flex items-center gap-2">
-                  <Clock className="size-4 text-amber-600 shrink-0" />
-                  <span>
-                    <strong className="text-amber-900">{isBn ? "শুভ পূজা মুহূর্ত:" : "Auspicious Muhurat:"}</strong>{" "}
-                    {nextUpcoming.muhurat[lang]}
-                  </span>
-                </div>
-              )}
-            </div>
-          )}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                {nextUpcoming.muhurat?.[lang] && (
+                  <div className="rounded-2xl bg-white/85 border border-amber-200/80 p-3.5 text-xs text-amber-950 flex items-center gap-2">
+                    <Clock className="size-4 text-amber-600 shrink-0" />
+                    <span>
+                      <strong className="text-amber-900">
+                        {tr("Auspicious Muhurat:", "শুভ পূজা মুহূর্ত:", "शुभ पूजा मुहूर्त:")}
+                      </strong>{" "}
+                      {nextUpcoming.muhurat[lang]}
+                    </span>
+                  </div>
+                )}
 
-          {/* Search & Category Filter Section */}
-          <div className="space-y-4">
-            <div className="flex flex-col sm:flex-row gap-3">
-              {/* Search Bar */}
-              <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
-                <input
-                  type="text"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder={
-                    isBn
-                      ? "উৎসবের নাম বা তিথি দিয়ে খুঁজুন (যেমন: সরস্বতী, শিবরাত্রি, দীপাবলি)..."
-                      : "Search festival by name or tithi (e.g. Diwali, Holi, Navratri)..."
-                  }
-                  className="w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-4 py-3 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-amber-500 shadow-2xs"
-                />
-                {search && (
-                  <button
-                    type="button"
-                    onClick={() => setSearch("")}
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
-                  >
-                    <X className="size-4" />
-                  </button>
+                {nextUpcoming.parana?.[lang] && (
+                  <div className="rounded-2xl bg-emerald-50/90 border border-emerald-200 p-3.5 text-xs text-emerald-950 flex items-center gap-2">
+                    <Star className="size-4 text-emerald-600 shrink-0" />
+                    <span>
+                      <strong className="text-emerald-900">
+                        {tr("Parana / Arghya:", "পারণ / অর্ঘ্য সময়:", "पारण / अर्घ्य समय:")}
+                      </strong>{" "}
+                      {nextUpcoming.parana[lang]}
+                    </span>
+                  </div>
                 )}
               </div>
             </div>
+          )}
 
-            {/* Category Pills */}
+          {/* Search, Category & Month Filter Section */}
+          <div className="space-y-3.5">
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={tr(
+                  "Search festival, Ekadashi, Grahan, Hindu month or tithi...",
+                  "উৎসব, একাদশী, গ্রহণ, হিন্দু মাস বা তিথি দিয়ে খুঁজুন...",
+                  "त्योहार, एकादशी, ग्रहण, हिन्दू मास या तिथि खोजें...",
+                )}
+                className="w-full rounded-2xl border border-slate-200 bg-white pl-11 pr-10 py-3 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-amber-500 shadow-2xs"
+              />
+              {search && (
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                >
+                  <X className="size-4" />
+                </button>
+              )}
+            </div>
+
+            {/* Category Pills with Dynamic Counts */}
             <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
               {(
                 [
-                  { id: "all", label: isBn ? "সকল উৎসব" : isHi ? "सभी पर्व" : "All Festivals" },
-                  { id: "major", label: isBn ? "প্রধান উৎসব" : isHi ? "प्रमुख पर्व" : "Major Celebrations" },
-                  { id: "vrat", label: isBn ? "ব্রত ও উপবাস" : isHi ? "व्रत व उपवास" : "Vrats & Fasting" },
-                  { id: "jayanti", label: isBn ? "জয়ন্তী ও আবির্ভাব" : isHi ? "जयंती व प्राकट्य" : "Jayanti & Avirbhav" },
+                  { id: "all", label: tr("All Dates", "সকল উৎসব", "सभी पर्व") },
+                  { id: "major", label: tr("Major Festivals", "প্রধান মহোৎসব", "प्रमुख महापर्व") },
+                  { id: "vrat", label: tr("Vrats & Pradosh", "ব্রত ও উপবাস", "व्रत व उपवास") },
+                  { id: "ekadashi", label: tr("Ekadashi", "একাদশী", "एकादशी") },
+                  { id: "pradosh", label: tr("Pradosh", "প্রদোষ", "प्रदोष") },
+                  { id: "sankranti", label: tr("Sankranti", "সংক্রান্তি", "संक्रांति") },
+                  { id: "jayanti", label: tr("Jayanti", "জয়ন্তী", "जयंती") },
+                  { id: "eclipse", label: tr("Grahan (Eclipse)", "সূর্য ও চন্দ্রগ্রহণ", "ग्रहण") },
                 ] as const
               ).map((cat) => {
                 const active = category === cat.id;
+                const count = categoryCounts[cat.id] ?? 0;
                 return (
                   <button
                     key={cat.id}
                     type="button"
                     onClick={() => setCategory(cat.id)}
                     className={cn(
-                      "rounded-xl px-4 py-2 text-xs font-bold transition-all border shrink-0 cursor-pointer",
+                      "rounded-xl px-3.5 py-2 text-xs font-bold transition-all border shrink-0 cursor-pointer flex items-center gap-1.5",
                       active
-                        ? "bg-amber-500 text-white border-amber-600 shadow-xs"
-                        : "bg-white text-slate-700 border-slate-200 hover:bg-amber-50"
+                        ? "bg-amber-600 text-white border-amber-700 shadow-xs"
+                        : "bg-white text-slate-700 border-slate-200 hover:bg-amber-50",
                     )}
                   >
-                    {cat.label}
+                    <span>{cat.label}</span>
+                    <span
+                      className={cn(
+                        "rounded-full px-1.5 py-0.5 text-[10px] font-extrabold",
+                        active ? "bg-white/20 text-white" : "bg-amber-50 text-amber-800",
+                      )}
+                    >
+                      {count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Month Filter Strip */}
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+              {MONTH_OPTIONS.map((m) => {
+                const active = selectedMonth === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setSelectedMonth(m.id)}
+                    className={cn(
+                      "rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all border shrink-0 cursor-pointer",
+                      active
+                        ? "bg-slate-900 text-amber-300 border-slate-900"
+                        : "bg-white/80 text-slate-600 border-slate-200 hover:bg-amber-50",
+                    )}
+                  >
+                    {m[lang]}
                   </button>
                 );
               })}
@@ -481,7 +787,7 @@ export default function FestivalsPage() {
             {isLoading && activeFestivals.length === 0 ? (
               <div className="py-24 text-center rounded-3xl border border-slate-200 bg-white shadow-sm">
                 <p className="text-sm font-bold text-slate-500">
-                  {isBn ? "পঞ্জিকা লোড হচ্ছে…" : "Loading festival almanac…"}
+                  {tr("Loading Drik festival almanac…", "পঞ্জিকা লোড হচ্ছে…", "पंचांग लोड हो रहा है…")}
                 </p>
               </div>
             ) : filteredFestivals.length === 0 ? (
@@ -491,23 +797,26 @@ export default function FestivalsPage() {
                 </div>
                 <div className="space-y-1">
                   <h4 className="font-display text-lg font-bold text-slate-900">
-                    {isBn ? "কোন উৎসব পাওয়া যায়নি" : "No festivals found"}
+                    {tr("No festivals found", "কোনো উৎসব পাওয়া যায়নি", "कोई पर्व नहीं मिला")}
                   </h4>
                   <p className="text-xs text-slate-500 max-w-md mx-auto">
-                    {isBn
-                      ? "অন্য কোনো নাম বা ফিল্টার নির্বাচন করে দেখুন।"
-                      : "Try clearing your search query or switching categories."}
+                    {tr(
+                      "Try clearing your search query, changing the month, or switching categories.",
+                      "অন্য কোনো মাস, নাম বা ফিল্টার নির্বাচন করে দেখুন।",
+                      "कृपया माह, खोज शब्द या श्रेणी बदलकर देखें।",
+                    )}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => {
                     setCategory("all");
+                    setSelectedMonth(0);
                     setSearch("");
                   }}
-                  className="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500 text-white shadow-xs cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold bg-amber-600 text-white shadow-xs cursor-pointer"
                 >
-                  {isBn ? "ফিল্টার রিসেট করুন" : "Reset Filter"}
+                  {tr("Reset All Filters", "সব ফিল্টার রিসেট করুন", "फ़िल्टर रीसेट करें")}
                 </button>
               </div>
             ) : (
@@ -521,14 +830,12 @@ export default function FestivalsPage() {
                       key={f.id}
                       className="group overflow-hidden rounded-3xl border border-amber-900/15 bg-white/95 backdrop-blur-md shadow-xs hover:shadow-md hover:border-amber-400 transition-all duration-300"
                     >
-                      {/* Main Clickable Header Row */}
                       <button
                         type="button"
                         onClick={() => setExpandedId(isExpanded ? null : f.id)}
                         className="w-full p-5 sm:p-6 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer"
                       >
                         <div className="flex items-center gap-4 min-w-0">
-                          {/* Distinct Vedic Clipart with ambient glow */}
                           <div className="size-16 sm:size-20 rounded-2xl bg-gradient-to-br from-[#FFFBF2] to-[#FAF3E0] border border-amber-200/80 p-2 shadow-2xs flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
                             <ClipartComponent size={56} />
                           </div>
@@ -538,9 +845,27 @@ export default function FestivalsPage() {
                               <span className="rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold px-2.5 py-0.5">
                                 {f.badge[lang] || f.badge.en}
                               </span>
+                              {f.hinduMonth?.[lang] && (
+                                <span
+                                  className={cn(
+                                    "rounded-full text-[10px] font-bold px-2 py-0.5",
+                                    f.isAdhika
+                                      ? "bg-purple-100 text-purple-900"
+                                      : "bg-slate-100 text-slate-700",
+                                  )}
+                                >
+                                  {f.hinduMonth[lang]}
+                                </span>
+                              )}
                               <span className="text-xs text-slate-500 font-medium">
                                 {f.dayOfWeek[lang] || f.dayOfWeek.en}
                               </span>
+                              {f.caution?.[lang] && (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5">
+                                  <AlertTriangle className="size-2.5" />
+                                  {tr("Caution", "সতর্কতা", "सावधानी")}
+                                </span>
+                              )}
                             </div>
 
                             <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 truncate">
@@ -556,33 +881,81 @@ export default function FestivalsPage() {
                           </div>
                         </div>
 
-                        {/* Right side Muhurat pill and expand button */}
                         <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                           {f.muhurat?.[lang] && (
                             <span className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold text-amber-950 flex items-center gap-1.5 shadow-2xs">
-                              <Clock className="size-3 text-amber-600" />
-                              <span className="truncate max-w-[150px]">{f.muhurat[lang]}</span>
+                              <Clock className="size-3 text-amber-600 shrink-0" />
+                              <span className="truncate max-w-[190px]">{f.muhurat[lang]}</span>
                             </span>
                           )}
 
-                          <span className="flex size-8 items-center justify-center rounded-xl bg-slate-100 text-slate-600 group-hover:bg-amber-100 group-hover:text-amber-900 transition-colors">
-                            {isExpanded ? (
-                              <ChevronUp className="size-4" />
-                            ) : (
-                              <ChevronDown className="size-4" />
-                            )}
+                          <span className="flex size-8 items-center justify-center rounded-xl bg-slate-100 text-slate-600 group-hover:bg-amber-100 group-hover:text-amber-900 transition-colors shrink-0">
+                            {isExpanded ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
                           </span>
                         </div>
                       </button>
 
-                      {/* Expandable Details Section */}
                       {isExpanded && (
                         <div className="border-t border-amber-900/10 bg-gradient-to-b from-[#fff8f3] to-[#FAF6EE]/50 p-5 sm:p-7 space-y-5 animate-in slide-in-from-top-2 duration-200">
-                          {/* Sacred Shloka in Golden Parchment Card */}
+                          {/* Panchang Metadata Strip: Tithi Window, Nakshatra, Samvat */}
+                          {(f.tithiWindow || f.nakshatra?.[lang] || f.samvatInfo || f.parana?.[lang]) && (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                              {f.tithiWindow && (
+                                <div className="rounded-xl bg-white border border-amber-200/80 p-3 text-xs">
+                                  <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                                    {tr("Exact Tithi Window", "তিথির সময়সীমা", "तिथि अवधि")}
+                                  </span>
+                                  <span className="font-bold text-slate-900">{f.tithiWindow}</span>
+                                </div>
+                              )}
+                              {f.nakshatra?.[lang] && (
+                                <div className="rounded-xl bg-white border border-amber-200/80 p-3 text-xs">
+                                  <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                                    {tr("Prevailing Nakshatra", "নক্ষত্র যোগ", "नक्षत्र")}
+                                  </span>
+                                  <span className="font-bold text-slate-900">{f.nakshatra[lang]}</span>
+                                </div>
+                              )}
+                              {f.samvatInfo && (
+                                <div className="rounded-xl bg-white border border-amber-200/80 p-3 text-xs">
+                                  <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                                    {tr("Samvat & Calendar", "সম্বৎ ও শকাব্দ", "संवत् एवं शक")}
+                                  </span>
+                                  <span className="font-bold text-slate-900">{f.samvatInfo}</span>
+                                </div>
+                              )}
+                              {f.parana?.[lang] && (
+                                <div className="sm:col-span-2 lg:col-span-3 rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-950 flex items-center gap-2">
+                                  <Star className="size-4 text-emerald-600 shrink-0" />
+                                  <span>
+                                    <strong>
+                                      {tr("Vrat Parana / Moonrise:", "ব্রত পারণ / চন্দ্রোদয়:", "व्रत पारण / चंद्रोदय:")}
+                                    </strong>{" "}
+                                    {f.parana[lang]}
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+                          )}
+
+                          {/* Bhadra / Eclipse Sutak Caution Banner */}
+                          {f.caution?.[lang] && (
+                            <div className="rounded-2xl border border-rose-300 bg-rose-50/90 p-3.5 text-xs text-rose-950 flex items-start gap-2.5">
+                              <AlertTriangle className="size-4 text-rose-600 shrink-0 mt-0.5" />
+                              <div>
+                                <span className="font-extrabold uppercase tracking-wider text-[10px] text-rose-700 block">
+                                  {tr("Shastric Caution (Bhadra / Sutak)", "শাস্ত্রীয় সতর্কতা (ভদ্রা / সূতক)", "शास्त्रीय सावधानी (भद्रा / सूतक)")}
+                                </span>
+                                <p className="font-semibold leading-relaxed">{f.caution[lang]}</p>
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Sacred Shloka */}
                           {f.shloka && (
                             <div className="relative rounded-2xl border border-amber-300/80 bg-gradient-to-r from-[#fdf3ec] via-[#fbdeca]/60 to-[#fdf3ec] p-4 text-center shadow-2xs">
                               <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-800 block mb-1">
-                                ॐ {isBn ? "পবিত্র বৈদিক শ্লোক ও স্তোত্র" : "Sacred Vedic Shloka"} ॐ
+                                ॐ {tr("Sacred Vedic Shloka", "পবিত্র বৈদিক শ্লোক ও স্তোত্র", "पावन वैदिक श्लोक एवं मंत्र")} ॐ
                               </span>
                               <p className="font-serif text-sm sm:text-base font-semibold text-amber-950 leading-relaxed italic">
                                 &ldquo;{f.shloka}&rdquo;
@@ -594,19 +967,38 @@ export default function FestivalsPage() {
                           <div className="space-y-1.5">
                             <h4 className="font-display font-bold text-xs uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
                               <BookOpen className="size-3.5 text-amber-600" />
-                              <span>{isBn ? "উৎসবের শাস্ত্রীয় মহিমা ও বিবরণ" : "Spiritual Significance"}</span>
+                              <span>
+                                {tr("Spiritual Significance", "উৎসবের শাস্ত্রীয় মহিমা ও বিবরণ", "आध्यात्मिक महत्व एवं विवरण")}
+                              </span>
                             </h4>
                             <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                               {f.desc[lang] || f.desc.en}
                             </p>
                           </div>
 
+                          {/* Sidh Sutra / Lal Kitab Remedy */}
+                          {f.remedy?.[lang] && (
+                            <div className="rounded-2xl border border-amber-300/70 bg-amber-50/70 p-4 space-y-1">
+                              <h4 className="font-display font-bold text-xs uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                                <Sparkles className="size-3.5 text-amber-600" />
+                                <span>
+                                  {tr("Sidh Remedy & Daan Upay", "সিদ্ধ প্রতিকার ও দান উপায়", "सिद्ध उपाय एवं दान विधि")}
+                                </span>
+                              </h4>
+                              <p className="text-xs text-amber-950 leading-relaxed font-medium">
+                                {f.remedy[lang]}
+                              </p>
+                            </div>
+                          )}
+
                           {/* Rituals / Puja Vidhi Checklist */}
                           {f.rituals?.[lang] && f.rituals[lang].length > 0 && (
                             <div className="space-y-2 pt-2 border-t border-amber-900/10">
                               <h4 className="font-display font-bold text-xs uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
                                 <Sparkles className="size-3.5 text-amber-600" />
-                                <span>{isBn ? "পূজা বিধি ও ভক্তিমূলক আচার" : "Sacred Rituals & Puja Vidhi"}</span>
+                                <span>
+                                  {tr("Sacred Rituals & Puja Vidhi", "পূজা বিধি ও ভক্তিমূলক আচার", "पूजा विधि एवं भक्ति नियम")}
+                                </span>
                               </h4>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 {f.rituals[lang].map((ritual: string, rIdx: number) => (
@@ -622,12 +1014,14 @@ export default function FestivalsPage() {
                             </div>
                           )}
 
-                          {/* Consult Astrologer CTA for this Festival */}
+                          {/* Consult Astrologer CTA */}
                           <div className="pt-3 border-t border-amber-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <span className="text-xs font-semibold text-slate-600">
-                              {isBn
-                                ? "এই তিথিতে বিশেষ পূজা, ব্রত বা সংকল্পের জন্য বৈদিক পরামর্শ নিন:"
-                                : "Book consultation for customized ritual muhurat and planetary remedies:"}
+                              {tr(
+                                "Book consultation for customized ritual muhurat and planetary remedies:",
+                                "এই তিথিতে বিশেষ পূজা, ব্রত বা সংকল্পের জন্য বৈদিক পরামর্শ নিন:",
+                                "इस तिथि पर विशेष पूजा, व्रत व ग्रह उपाय हेतु वैदिक परामर्श लें:",
+                              )}
                             </span>
 
                             <Link
@@ -635,7 +1029,9 @@ export default function FestivalsPage() {
                               className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold text-xs shadow-xs transition-all w-fit"
                             >
                               <Video className="size-3.5" />
-                              <span>{isBn ? "জ্যোতিষীর পরামর্শ বুক করুন" : "Consult Astrologer"}</span>
+                              <span>
+                                {tr("Consult Astrologer", "জ্যোতিষীর পরামর্শ বুক করুন", "ज्योतिषी से परामर्श लें")}
+                              </span>
                               <ArrowRight className="size-3.5" />
                             </Link>
                           </div>

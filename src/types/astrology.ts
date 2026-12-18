@@ -3137,6 +3137,15 @@ export interface AnnualHoroscopeResponse {
   store_recommendations?: StoreRemedyRecommendation[];
 }
 
+export type FestivalCategory =
+  | "major"
+  | "vrat"
+  | "jayanti"
+  | "ekadashi"
+  | "pradosh"
+  | "sankranti"
+  | "eclipse";
+
 export interface FestivalItemData {
   id: string;
   name: Record<string, string>;
@@ -3144,10 +3153,18 @@ export interface FestivalItemData {
   date_formatted: Record<string, string>;
   day_of_week: Record<string, string>;
   tithi: Record<string, string>;
-  category: "major" | "vrat" | "jayanti";
+  tithi_window?: string;
+  category: FestivalCategory;
   badge: Record<string, string>;
   accent_color: string;
   muhurat: Record<string, string>;
+  parana?: Record<string, string>;
+  hindu_month?: Record<string, string>;
+  samvat_info?: string;
+  nakshatra?: Record<string, string>;
+  remedy?: Record<string, string>;
+  caution?: Record<string, string>;
+  is_adhika?: boolean;
   shloka: string;
   desc: Record<string, string>;
   rituals: Record<string, string[]>;
@@ -3160,6 +3177,11 @@ export interface FestivalItemData {
 export interface FestivalCalendarData {
   year: number;
   total_count: number;
+  city?: string;
+  timezone_name?: string;
+  ayanamsa?: string;
+  tradition?: string;
+  categories_count?: Record<string, number>;
   next_upcoming: FestivalItemData | null;
   festivals: FestivalItemData[];
   engine: string;

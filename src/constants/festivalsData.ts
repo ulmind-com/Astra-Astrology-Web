@@ -1,8 +1,17 @@
 /**
  * Authentic Vedic Festivals Calendar Master Data (2025 - 2029)
- * Precomputed directly using NASA JPL DE440 (Lahiri Ayanamsha)
- * Zero dependency, instant offline fallback, perfect accuracy for any selected year.
+ * Precomputed directly using Drik Ganita Ephemeris (Lahiri Ayanamsha, Kolkata IST)
+ * Zero dependency, instant offline fallback, accurate Adhika Masa & Vyapti dates.
  */
+
+export type StaticFestivalCategory =
+  | "major"
+  | "vrat"
+  | "jayanti"
+  | "ekadashi"
+  | "pradosh"
+  | "sankranti"
+  | "eclipse";
 
 export interface StaticFestivalItem {
   id: string;
@@ -11,10 +20,18 @@ export interface StaticFestivalItem {
   date: Record<string, string>;
   dayOfWeek: Record<string, string>;
   tithi: Record<string, string>;
-  category: "major" | "vrat" | "jayanti";
+  tithi_window?: string;
+  category: StaticFestivalCategory;
   badge: Record<string, string>;
   accentColor: string;
   muhurat: Record<string, string>;
+  parana?: Record<string, string>;
+  hindu_month?: Record<string, string>;
+  samvat_info?: string;
+  nakshatra?: Record<string, string>;
+  remedy?: Record<string, string>;
+  caution?: Record<string, string>;
+  is_adhika?: boolean;
   shloka: string;
   desc: Record<string, string>;
   rituals: Record<string, string[]>;
@@ -23,90 +40,29 @@ export interface StaticFestivalItem {
 export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
   "2025": [
     {
-      "id": "vasant-panchami",
-      "name": {
-        "en": "Saraswati Puja (Vasant Panchami)",
-        "bn": "সরস্বতী পূজা (বসন্ত পঞ্চমী)",
-        "hi": "सरस्वती पूजा (बसंत पंचमी)"
-      },
-      "dateStr": "2025-01-04",
-      "date": {
-        "en": "January 4, 2025",
-        "bn": "৪ জানুয়ারি, ২০২৫",
-        "hi": "४ जनवरी २०२५"
-      },
-      "dayOfWeek": {
-        "en": "Saturday",
-        "bn": "শনিবার",
-        "hi": "शनिवार"
-      },
-      "tithi": {
-        "en": "Magha Shukla Panchami",
-        "bn": "মাঘ শুক্ল পঞ্চমী",
-        "hi": "माघ शुक्ल पंचमी"
-      },
-      "category": "major",
-      "badge": {
-        "en": "Wisdom & Arts",
-        "bn": "বিদ্যা ও কলা",
-        "hi": "विद्या व ज्ञान"
-      },
-      "accentColor": "#EAB308",
-      "muhurat": {
-        "en": "Puja Muhurat: 07:08 AM – 12:35 PM",
-        "bn": "পূজা ও অঞ্জলি মুহূর্ত: সকাল ০৭:০৮ – দুপুর ১২:৩৫",
-        "hi": "पूजा मुहूर्त: प्रातः 07:08 – दोपहर 12:35"
-      },
-      "shloka": "॥ ॐ ऐं सरस्वत्यै नमः । या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता ॥",
-      "desc": {
-        "en": "Adoration of Goddess Saraswati, divine embodiment of wisdom, music, arts, and speech. Marks the arrival of Vasant (Spring), initiation of Vidyarambha (Haathe-khori) for children.",
-        "bn": "জ্ঞান, বিদ্যা, সুর ও শিল্পের দেবী মা সরস্বতীর মহতী আরাধনা। বসন্ত ঋতুর শুভ আবাহন, শিশুদের বিদ্যারম্ভ বা হাতেখড়ি এবং হলুদ বাসন্তী সাজের মহোৎসব।",
-        "hi": "विद्या, बुद्धि, वाणी और संगीत की अधिष्ठात्री मां सरस्वती का पावन आविर्भाव दिवस। बच्चों का विद्यारंभ संस्कार और पीले वस्त्र धारण का विधान।"
-      },
-      "rituals": {
-        "en": [
-          "Wear yellow or white garments representing purity and sattva",
-          "Offer yellow marigold flowers, Palash blooms, and Ber (jujube fruit) to Goddess Saraswati",
-          "Consecrate books, pens, inkpots, and musical instruments at the lotus feet of the Devi",
-          "Perform Haathe-khori (chalk in hand) for toddlers beginning formal learning"
-        ],
-        "bn": [
-          "হলুদ বা শ্বেত বসন পরিধান করে শুদ্ধ চিত্তে মাতৃবন্দনা",
-          "পলাশ ফুল, গাঁদা ফুল এবং কুল ফল দিয়ে বাগদেবীর চরণে পুষ্পাঞ্জলি প্রদান",
-          "বই, খাতা, কলম ও বাদ্যযন্ত্র দেবীর চরণে স্পর্শ করিয়ে পবিত্র আশীর্বাদ গ্রহণ",
-          "শিশুদের হাতেখড়ি দিয়ে প্রথম আনুষ্ঠানিক অক্ষর জ্ঞানের শুভ সূচনা"
-        ],
-        "hi": [
-          "पीले या श्वेत वस्त्र धारण कर देवी सरस्वती का आवाहन",
-          "मां सरस्वती को पीले गेंदे के पुष्प, पलाश और बेर का नैवेद्य अर्पित करें",
-          "पुस्तकों, कलम और वाद्य यंत्रों की पूजा कर विद्या की प्रार्थना करें",
-          "छोटे बच्चों का विद्यारंभ या पाटी-पूजन संस्कार संपन्न कराएं"
-        ]
-      }
-    },
-    {
       "id": "makar-sankranti",
       "name": {
-        "en": "Makar Sankranti",
-        "bn": "মকর সংক্রান্তি (পৌষ সংক্রান্তি)",
+        "en": "Makar Sankranti (Pongal)",
+        "bn": "মকর সংক্রান্তি (পৌষ পার্বণ)",
         "hi": "मकर संक्रांति"
       },
-      "dateStr": "2025-01-15",
+      "dateStr": "2025-01-14",
       "date": {
-        "en": "January 15, 2025",
-        "bn": "১৫ জানুয়ারি, ২০২৫",
-        "hi": "१५ जनवरी २०२५"
+        "en": "January 14, 2025",
+        "bn": "১৪ জানুয়ারি, ২০২৫",
+        "hi": "१४ जनवरी २०२५"
       },
       "dayOfWeek": {
-        "en": "Wednesday",
-        "bn": "বুধবার",
-        "hi": "बुधवार"
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
       },
       "tithi": {
         "en": "Solar Ingress into Capricorn (Uttarayan)",
         "bn": "সূর্যের মকর রাশিতে উত্তরায়ণ প্রবেশ",
         "hi": "सूर्य का मकर राशि में उत्तरायण प्रवेश"
       },
+      "tithi_window": "Sankranti: 8:55 AM",
       "category": "major",
       "badge": {
         "en": "Harvest & Solar",
@@ -115,96 +71,135 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#F59E0B",
       "muhurat": {
-        "en": "Punya Kaal: 07:15 AM – 12:45 PM",
-        "bn": "পুণ্যকাল স্নান ও দান: সকাল ০৭:১৫ – দুপুর ১২:৪৫",
-        "hi": "पुण्य काल: प्रातः 07:15 – दोपहर 12:45"
+        "en": "Punya Kaal: 8:55 AM – 5:12 PM (Ingress 8:55 AM)",
+        "bn": "পুণ্যকাল: 8:55 AM – 5:12 PM (সংক্রান্তি 8:55 AM)",
+        "hi": "पुण्य काल: 8:55 AM – 5:12 PM (संक्रांति 8:55 AM)"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Pausha",
+        "bn": "পৌষ",
+        "hi": "पौष"
+      },
+      "samvat_info": "Vikram Samvat 2081 · Shaka 1946 · বঙ্গাব্দ 1431",
+      "nakshatra": {
+        "en": "Punarvasu",
+        "bn": "পুনর্বসু",
+        "hi": "पुनर्वसु"
+      },
+      "remedy": {
+        "en": "Lal Kitab & Sutra Remedy: Offer copper-vessel Surya Arghya with red sandalwood and donate black sesame + jaggery to elders.",
+        "bn": "সিদ্ধ সূত্র ও লাল কিতাব উপায়: তামার পাত্রে সূর্যার্ঘ্য ও কালো তিল-গুড় দান সূর্য ও শনি দোষ প্রশমন করে।",
+        "hi": "सिद्ध सूत्र व लाल किताब उपाय: तांबे के लोटे से सूर्य अर्घ्य व काले तिल-गुड़ का दान सूर्य-शनि दोष शांत करता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ सूर्याय नमः आदित्याय विद्महे प्रभाकराय धीमहि ॥",
       "desc": {
-        "en": "Sacred solar ingress into Makara (Capricorn) marking Uttarayan, the auspicious northern journey of the Sun. Celebrated with holy dips in sacred rivers, charity of sesame (til) & jaggery, and harvest kites.",
-        "bn": "সূর্যদেবের মকর রাশিতে উত্তরায়ণ গমন। পুণ্যস্নান, তিল-গুড় দান, পৌষ পার্বণের নতুন ধানের পিঠেপুলি উৎসব এবং পরম আধ্যাত্মিক শুভ সূচনা।",
-        "hi": "सूर्यदेव का मकर राशि में प्रवेश और उत्तरायण का शुभारंभ। गंगा स्नान, तिल-गुड़ का दान, पतंगबाजी और नव अन्न का पावन उत्सव।"
+        "en": "Sacred solar ingress into Makara (Capricorn) marking Uttarayan, the auspicious northern journey of the Sun. Celebrated with holy river dips, charity of sesame (til) & jaggery, and harvest feasts.",
+        "bn": "সূর্যদেবের মকর রাশিতে উত্তরায়ণ গমন। পুণ্যস্নান, তিল-গুড় দান, পৌষ পার্বণের নতুন ধানের পিঠেপুলি উৎসব এবং শুভ সূচনা।",
+        "hi": "सूर्यदेव का मकर राशि में प्रवेश और उत्तरायण का शुभारंभ। गंगा स्नान, तिल-गुड़ दान और नव अन्न का पावन उत्सव।"
       },
       "rituals": {
         "en": [
-          "Brahma Muhurta holy river dip or water infused with Ganga jal and sesame seeds",
-          "Surya Arghya with copper Kalash containing red sandalwood, Akshat, and flowers",
-          "Charity (Daan) of Til, Gur, warm blankets, and fresh grains to Brahmins and the needy",
-          "Consuming sesame-jaggery sweets (Til-Gud) for health and planetary harmony"
+          "Holy bath at dawn with sesame seeds in water",
+          "Surya Arghya in a copper Kalash facing East",
+          "Donate Til, jaggery, khichdi, and warm clothes",
+          "Share sesame-jaggery sweets for goodwill"
         ],
         "bn": [
-          "ব্রাহ্মমুহূর্তে গঙ্গাস্নান বা স্নানের জলে গঙ্গাজল ও তিল মিশিয়ে পবিত্র স্নান",
-          "তামার পাত্রে রক্তচন্দন, অক্ষত ও লাল ফুল সহযোগে ভগবান সূর্যকে অর্ঘ্য দান",
-          "তিল, গুড়, গরম বস্ত্র ও নতুন শস্য ব্রাহ্মণ ও দুঃস্থদের দান",
-          "পৌষ পার্বণের পিঠেপুলি ও তিলকুট ভক্ষণ এবং পারিবারিক সৌহার্দ্য রক্ষা"
+          "প্রাতঃকালে স্নানের জলে কালো তিল মিশিয়ে পুণ্যস্নান",
+          "তামার পাত্রে রক্তচন্দন ও লাল ফুল দিয়ে সূর্যার্ঘ্য",
+          "তিল, গুড়, খিচুড়ি ও শীতবস্ত্র দান",
+          "পৌষ পার্বণের পিঠেপুলি ও তিলকুট ভক্ষণ"
         ],
         "hi": [
-          "ब्रह्म मुहूर्त में पवित्र नदी में स्नान या गंगाजल-तिल मिश्रित जल से स्नान",
-          "तांबे के पात्र से रोली, अक्षत व लाल पुष्प डालकर सूर्यदेव को अर्घ्य दें",
-          "तिल, गुड़, कंबल, खिचड़ी और नए अन्न का ब्राह्मणों व जरूरतमंदों को दान",
-          "तिल-गुड़ का सेवन कर 'तिल-गुड़ घ्या आणि गोड गोड बोला' का सद्भाव फैलाना"
+          "प्रातः जल में तिल डालकर पवित्र स्नान",
+          "तांबे के पात्र में रोली व लाल पुष्प डालकर सूर्य को अर्घ्य",
+          "तिल, गुड़, खिचड़ी व ऊनी वस्त्रों का दान",
+          "तिल-गुड़ प्रसाद का वितरण"
         ]
       }
     },
     {
-      "id": "holi",
+      "id": "vasant-panchami",
       "name": {
-        "en": "Holi & Dol Yatra",
-        "bn": "দোলযাত্রা ও হোলি (রঙোৎসব)",
-        "hi": "होली एवं धुलेंडी"
+        "en": "Saraswati Puja (Vasant Panchami)",
+        "bn": "সরস্বতী পূজা (বসন্ত পঞ্চমী)",
+        "hi": "सरस्वती पूजा (बसंत पंचमी)"
       },
-      "dateStr": "2025-02-11",
+      "dateStr": "2025-02-02",
       "date": {
-        "en": "February 11, 2025",
-        "bn": "১১ ফেব্রুয়ারি, ২০২৫",
-        "hi": "११ फ़रवरी २०२५"
+        "en": "February 2, 2025",
+        "bn": "২ ফেব্রুয়ারি, ২০২৫",
+        "hi": "२ फ़रवरी २०२५"
       },
       "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
       },
       "tithi": {
-        "en": "Phalguna Purnima",
-        "bn": "ফাল্গুনী পূর্ণিমা",
-        "hi": "फाल्गुन पूर्णिमा"
+        "en": "Magha Shukla Panchami",
+        "bn": "মাঘ শুক্ল পঞ্চমী",
+        "hi": "माघ शुक्ल पंचमी"
       },
+      "tithi_window": "9:14 AM – 6:53 AM (+1d)",
       "category": "major",
       "badge": {
-        "en": "Festival of Colors",
-        "bn": "রঙের মহোৎসব",
-        "hi": "रंगोत्सव"
+        "en": "Wisdom & Arts",
+        "bn": "বিদ্যা ও কলা",
+        "hi": "विद्या व ज्ञान"
       },
-      "accentColor": "#EC4899",
+      "accentColor": "#EAB308",
       "muhurat": {
-        "en": "Holika Dahan: 06:28 PM – 08:54 PM",
-        "bn": "হোলিকা দহন / চাঁচর: সন্ধ্যা ০৬:২৮ – রাত ০৮:৫৪",
-        "hi": "होलिका दहन: सायं 06:28 – रात्रि 08:54"
+        "en": "Madhyahna Puja: 10:43 AM – 12:57 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:43 AM – 12:57 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:43 AM – 12:57 PM"
       },
-      "shloka": "॥ राधे राधे गोविन्द गोविन्द राधे । वन्दे वृन्दावनचरं वन्दे गोपीमनोहरम् ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Magha",
+        "bn": "মাঘ",
+        "hi": "माघ"
+      },
+      "samvat_info": "Vikram Samvat 2081 · Shaka 1946 · বঙ্গাব্দ 1431",
+      "nakshatra": {
+        "en": "Uttara Bhadrapada",
+        "bn": "উত্তরভাদ্রপদ",
+        "hi": "उत्तरभाद्रपद"
+      },
+      "remedy": {
+        "en": "Budha & Guru Strength (Sutra): Keep North-East study desk bright & clean; offer yellow flowers for focus and speech clarity.",
+        "bn": "বুধ ও বৃহস্পতি বলবর্ধক উপায়: ঈশান কোণে পড়ার টেবিল পরিষ্কার রেখে মা সরস্বতীকে পলাশ ও হলুদ ফুল নিবেদন করুন।",
+        "hi": "बुध व गुरु बल उपाय: ईशान कोण में अध्ययन कक्ष स्वच्छ रखकर मां सरस्वती को पीले पुष्प अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ ऐं सरस्वत्यै नमः । या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता ॥",
       "desc": {
-        "en": "The joyous festival of vibrant organic colors, divine love of Radha-Krishna, Dolotsav, and the burning of Holika symbolizing the triumph of righteousness and devotion over demonic hubris.",
-        "bn": "শ্রী শ্রী রাধাকৃষ্ণের ঝুলন ও দোলপূর্ণিমা মহোৎসব। অশুভ শক্তির বিনাশে ন্যায়ের জয় এবং আবির ও বসন্তের রঙের মাধ্যমে পরম প্রীতির আদান-প্রদান।",
-        "hi": "भक्त प्रह्लाद की भक्ति की विजय और होलिका दहन। राधा-कृष्ण के दिव्य प्रेम का रंगोत्सव, अबीर-गुलाल और सामाजिक सौहार्द का महापर्व।"
+        "en": "Adoration of Goddess Saraswati, divine embodiment of wisdom, music, arts, and speech. Marks the arrival of Spring and Vidyarambha (Haathe-khori) for young learners.",
+        "bn": "জ্ঞান, বিদ্যা, সুর ও শিল্পের দেবী মা সরস্বতীর মহতী আরাধনা। বসন্ত ঋতুর আবাহন ও শিশুদের বিদ্যারম্ভ বা হাতেখড়ির পুণ্য তিথি।",
+        "hi": "विद्या, बुद्धि, वाणी और संगीत की अधिष्ठात्री मां सरस्वती का पावन आविर्भाव दिवस। विद्यारंभ संस्कार और पीले वस्त्र धारण का विधान।"
       },
       "rituals": {
         "en": [
-          "Perform Holika Dahan bonfire with wood, cow dung cakes, and coconut offerings",
-          "Offer first organic Abir / Gulal at the lotus feet of Sri Radha Krishna and family elders",
-          "Play with herbal organic fragrant colors and flower petals",
-          "Distribute Gujiya, Thandai, and traditional festive delicacies"
+          "Wear yellow or white sattvic garments",
+          "Offer marigold, Palash blooms, and Ber fruit",
+          "Bless books, pens, and musical instruments at the altar",
+          "Initiate Haathe-khori for young children"
         ],
         "bn": [
-          "সন্ধ্যায় চাঁচর বা হোলিকা দহন করে অশুভ আসুরিক শক্তির প্রতীকী ভস্মীকরণ",
-          "শ্রীশ্রী রাধাগোবিন্দের চরণে লাল ও বাসন্তী আবির নিবেদন করে আশীর্বাদ গ্রহণ",
-          "গুরুজনদের চরণে আবির দিয়ে প্রণাম ও পারস্পরিক মৈত্রীর রঙখেলা",
-          "মালপোয়া, জিলিপি, ঠাণ্ডাই ইত্যাদি প্রসাদ বিতরণ ও মিষ্টিমুখ"
+          "হলুদ বা শ্বেত বসন পরিধান করে মাতৃবন্দনা",
+          "পলাশ ফুল, গাঁদা ও কুল ফল নিবেদন করে পুষ্পাঞ্জলি",
+          "বই, খাতা, কলম ও বাদ্যযন্ত্র দেবীর চরণে স্থাপন",
+          "শিশুদের শুভ হাতেখড়ি অনুষ্ঠান"
         ],
         "hi": [
-          "सायंकाल होलिका दहन में रोली, अक्षत, गेहूं की बालियां और नारियल अर्पित करें",
-          "भगवान श्री राधा-कृष्ण और कुलदेवता को प्रथम अबीर-गुलाल अर्पित करें",
-          "बड़ों के चरण स्पर्श कर आशीर्वाद लें और हर्बल रंगों से होली खेलें",
-          "गुझिया, ठंडाई और पारंपरिक पकवानों का परस्पर आदान-प्रदान करें"
+          "पीले या श्वेत वस्त्र पहनकर देवी सरस्वती का पूजन",
+          "पीले गेंदे के पुष्प, पलाश व बेर अर्पित करें",
+          "पुस्तकें, कलम व वाद्य यंत्रों का पूजन",
+          "बच्चों का विद्यारंभ संस्कार करें"
         ]
       }
     },
@@ -227,10 +222,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "बुधवार"
       },
       "tithi": {
-        "en": "Phalguna Krishna Chaturdashi",
-        "bn": "ফাল্গুন কৃষ্ণ চতুর্দশী",
-        "hi": "फाल्गुन कृष्ण चतुर्दशी"
+        "en": "Krishna Chaturdashi (Nishita Kaal)",
+        "bn": "কৃষ্ণ চতুর্দশী (নিশীথ কাল)",
+        "hi": "कृष्ण चतुर्दशी (निशीथ काल)"
       },
+      "tithi_window": "11:08 AM – 8:55 AM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Supreme Vrat",
@@ -239,49 +235,68 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#6366F1",
       "muhurat": {
-        "en": "Nishita Kaal Puja: 12:09 AM – 01:00 AM",
-        "bn": "নিশীথ কাল পূজা: রাত ১২:০৯ – রাত ০১:০০",
-        "hi": "निशीथ काल पूजा: रात्रि 12:09 – 01:00"
+        "en": "Nishita Kaal: 11:25 PM – 12:13 AM (+1d)",
+        "bn": "নিশীথ কাল পূজা: 11:25 PM – 12:13 AM (+1d)",
+        "hi": "निशीथ काल पूजा: 11:25 PM – 12:13 AM (+1d)"
       },
-      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्यsource ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Magha",
+        "bn": "মাঘ",
+        "hi": "माघ"
+      },
+      "samvat_info": "Vikram Samvat 2081 · Shaka 1946 · বঙ্গাব্দ 1431",
+      "nakshatra": {
+        "en": "Dhanishta",
+        "bn": "ধনিষ্ঠা",
+        "hi": "धनिष्ठा"
+      },
+      "remedy": {
+        "en": "Moon, Rahu & Saturn Shield (Sutra #441): Offer raw milk + water on Shivling with 3-leaf Belpatra and chant Om Namah Shivaya 108x.",
+        "bn": "চন্দ্র, রাহু ও শনি শান্তি (সূত্র #৪৪১): শিবলিঙ্গে কাঁচা দুধ-জল ও অখণ্ড বেলপাতা অর্পণ করে ১০৮ বার 'ওঁ নমঃ শিবায়' জপ করুন।",
+        "hi": "चंद्र, राहु व शनि शांति (सूत्र #441): शिवलिंग पर कच्चा दूध-जल व अखंड बेलपत्र चढ़ाकर 'ॐ नमः शिवाय' की 1 माला जपें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥",
       "desc": {
-        "en": "The sacred cosmic night of Lord Shiva and Mata Parvati's divine wedding. Devotees observe strict waterless fast, continuous Rudrabhishek across the four praharas of night, and chant Maha Mrityunjaya mantra.",
-        "bn": "দেবাদিদেব মহাদেব ও মা পার্বতীর দিব্য বিবাহ ও পরম শক্তির মিলন রাত্রি। অহোরাত্র নির্জলা উপবাস, চার প্রহরে শিবলিঙ্গে পঞ্চামৃত অভিষেক ও রুদ্রপাঠ।",
-        "hi": "देवाधिदेव महादेव और माता पार्वती के दिव्य विवाह की परम पावन महारात्रि। निर्जला व्रत, चारों प्रहर रुद्राभिषेक और महामृत्युंजय मंत्र जप।"
+        "en": "Cosmic night of Lord Shiva and Mata Parvati's sacred union. Observed with fasting, four-prahara Rudrabhishek, and Maha Mrityunjaya chanting during Nishita Kaal.",
+        "bn": "দেবাদিদেব মহাদেব ও মা পার্বতীর দিব্য মিলন রাত্রি। অহোরাত্র উপবাস, চার প্রহরে শিবলিঙ্গে পঞ্চামৃত অভিষেক ও মহামৃত্যুঞ্জয় জপ।",
+        "hi": "देवाधिदेव महादेव और माता पार्वती के दिव्य विवाह की परम पावन महारात्रि। निर्जला व्रत, चारों प्रहर रुद्राभिषेक एवं महामृत्युंजय मंत्र जप।"
       },
       "rituals": {
         "en": [
-          "Observe Nirjala (waterless) or Phalahar fast through day and night",
-          "Four Prahara Abhishek on Shivling using Milk, Curd, Ghee, Honey, and Ganga water",
-          "Offer sacred Bilva leaves (Bel Patra), Dhatura, Bhasma, and Chandan",
-          "Maha Mrityunjaya Japa and Shiva Sahasranama chanting during Nishita Kaal midnight window"
+          "Observe Nirjala or Phalahar fast across day and night",
+          "Perform 4-Prahara Shivling Abhishek (Milk, Curd, Ghee, Honey, Ganga jal)",
+          "Offer unbroken 3-leaf Belpatra and white sandalwood",
+          "Chant Maha Mrityunjaya Mantra in Nishita Kaal"
         ],
         "bn": [
-          "দিন ও রাত্রি ব্যাপী ভক্তিভরে নির্জলা বা ফলাহার ব্রত পালন",
-          "শিবলিঙ্গে চার প্রহরে ক্রমান্বয়ে দুধ, দধি, ঘৃত, মধু ও গঙ্গাজল দিয়ে পঞ্চামৃত অভিষেক",
-          "অখণ্ড ত্রিনয়ন বেলপাতা, ধুতরো ফুল, ভস্ম ও শ্বেতচন্দন সমর্পণ",
-          "নিশীথ কালে ওঙ্কার ধ্বনি, রুদ্রাভিষেক এবং মহামৃত্যুঞ্জয় মন্ত্র জপ"
+          "দিন-রাত্রি নির্জলা বা ফলাহার ব্রত পালন",
+          "চার প্রহরে দুধ, দধি, ঘৃত, মধু ও গঙ্গাজলে অভিষেক",
+          "অখণ্ড ত্রিপত্র বেলপাতা, ধুতরো ও শ্বেতচন্দন অর্পণ",
+          "নিশীথ কালে রুদ্রাভিষেক ও মহামৃত্যুঞ্জয় জপ"
         ],
         "hi": [
-          "अहोरात्र निर्जला अथवा फलाहार व्रत का संकल्प लें",
-          "चारों प्रहर शिवलिंग पर पंचामृत (दूध, दही, घी, शहद, गंगाजल) से अभिषेक",
-          "अखंड बिल्वपत्र, धतूरा, भांग, भस्म और श्वेत चंदन अर्पित करें",
-          "निशीथ काल में ॐ नमः शिवाय व महामृत्युंजय मंत्र की 11 माला जपें"
+          "अहोरात्र निर्जला अथवा फलाहार व्रत का संकल्प",
+          "चारों प्रहर शिवलिंग का पंचामृत से अभिषेक",
+          "अखंड बिल्वपत्र, भस्म व श्वेत चंदन अर्पण",
+          "निशीथ काल में महामृत्युंजय जप व आरती"
         ]
       }
     },
     {
-      "id": "ram-navami",
+      "id": "holi",
       "name": {
-        "en": "Ram Navami",
-        "bn": "শ্রীরাম নবমী",
-        "hi": "श्री राम नवमी"
+        "en": "Holi & Dol Yatra",
+        "bn": "দোলযাত্রা ও হোলি (রঙোৎসব)",
+        "hi": "होली एवं धुलेंडी"
       },
-      "dateStr": "2025-03-07",
+      "dateStr": "2025-03-14",
       "date": {
-        "en": "March 7, 2025",
-        "bn": "৭ মার্চ, ২০২৫",
-        "hi": "७ मार्च २०२५"
+        "en": "March 14, 2025",
+        "bn": "১৪ মার্চ, ২০২৫",
+        "hi": "१४ मार्च २०२५"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -289,72 +304,93 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "शुक्रवार"
       },
       "tithi": {
-        "en": "Chaitra Shukla Navami",
-        "bn": "চৈত্র শুক্লা নবমী",
-        "hi": "चैत्र शुक्ल नवमी"
+        "en": "Phalguna Purnima",
+        "bn": "ফাল্গুনী পূর্ণিমা",
+        "hi": "फाल्गुन पूर्णिमा"
       },
-      "category": "jayanti",
+      "tithi_window": "10:36 AM – 12:24 PM (+1d)",
+      "category": "major",
       "badge": {
-        "en": "Divine Avatar",
-        "bn": "অবতার জয়ন্তী",
-        "hi": "अवतार जयंती"
+        "en": "Festival of Colors",
+        "bn": "রঙের মহোৎসব",
+        "hi": "रंगोत्सव"
       },
-      "accentColor": "#D97706",
+      "accentColor": "#EC4899",
       "muhurat": {
-        "en": "Madhyahna Kaal: 11:06 AM – 01:34 PM",
-        "bn": "মধাহ্ন জন্ম মুহূর্ত: সকাল ১১:০৬ – দুপুর ০১:৩৪",
-        "hi": "मध्याह्न पूजा मुहूर्त: 11:06 AM – 01:34 PM"
+        "en": "Auspicious Morning: 5:46 AM – 8:46 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:46 AM – 8:46 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:46 AM – 8:46 AM"
       },
-      "shloka": "॥ श्री रामचन्द्र कृपालु भजु मन हरण भवभय दारुणम् । नवकञ्ज लोचन कञ्ज मुख करकञ्ज पद कञ्जारुणम् ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2081 · Shaka 1946 · বঙ্গাব্দ 1431",
+      "nakshatra": {
+        "en": "Purva Phalguni",
+        "bn": "পূর্বফল্গুনী",
+        "hi": "पूर्व फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Chandra & Mangal Harmony (Siddh Sutra): Light camphor & offer coconut in Holika fire for mental clarity and obstacle removal.",
+        "bn": "সিদ্ধ সূত্র উপায়: হোলিকা অগ্নিতে কর্পূর ও নারকেল আহুতি দিয়ে পূর্ণিমার চন্দ্রকে পায়েস অর্পণ করলে মানসিক অস্থিরতা দূর হয়।",
+        "hi": "सिद्ध सूत्र उपाय: होलिका अग्नि में कपूर व नारियल अर्पित कर पूर्णिमा की चंद्र-कृपा से मानसिक शांति प्राप्त होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ राधे राधे गोविन्द गोविन्द राधे । वन्दे वृन्दावनचरं वन्दे गोपीमनोहरम् ॥",
       "desc": {
-        "en": "Celebration of the birth of Maryada Purushottam Lord Sri Rama, seventh avatar of Lord Vishnu, in Ayodhya during Madhyahna (noon). Marks the grand culmination of Chaitra Navratri.",
-        "bn": "মোর্যাদা পুরুষোত্তম ভগবান শ্রীরামচন্দ্রের অযোধ্যায় শুভাগমন ও জন্মতিথি মহোৎসব। মধাহ্নকালে রামলালার চরণ বন্দনা ও রামায়ণ পাঠ।",
-        "hi": "मर्यादा पुरुषोत्तम भगवान श्री राम का अयोध्या में प्राकट्य दिवस। दोपहर 12 बजे जन्मोत्सव, शंखध्वनि, पंचामृत अभिषेक और रामचरितमानस पाठ।"
+        "en": "Celebration of divine love of Sri Radha-Krishna (Dolotsav), Holika Dahan on the previous evening avoiding Bhadra, and joyous spring colors.",
+        "bn": "শ্রীশ্রী রাধাকৃষ্ণের দোলপূর্ণিমা মহোৎসব। অশুভ শক্তির বিনাশে আগের সন্ধ্যায় ভদ্রামুক্ত কালে চাঁচর/হোলিকা দহন ও পরদিন আবির উৎসব।",
+        "hi": "भक्त प्रह्लाद की भक्ति की विजय, भद्रा-रहित प्रदोष में होलिका दहन और अगले दिन राधा-कृष्ण का पावन रंगोत्सव।"
       },
       "rituals": {
         "en": [
-          "Abhishek of Sri Rama idol with Panchamrit and fragrant Tulsi water at midday",
-          "Recite Sri Rama Raksha Stotra, Sundarkand, or Valmiki Ramayana",
-          "Perform Kanya Pujan honoring 9 young girls representing the Navadurgas",
-          "Distribute Panakam, Kosambari, and sweet prasad to all devotees"
+          "Perform Holika Dahan on the preceding evening outside Bhadra Kaal",
+          "Offer first organic Abir at the feet of Sri Radha-Krishna",
+          "Play respectfully with herbal colors and flower petals",
+          "Share sweets and seek blessings of elders"
         ],
         "bn": [
-          "মধাহ্নে দ্বিপ্রহরে শালগ্রাম শিলা বা রামলালার বিগ্রহে পঞ্চামৃত ও তুলসীযুক্ত গঙ্গাজল অভিষেক",
-          "শ্রীরাম রক্ষা স্তোত্র এবং সুন্দরকাণ্ড পাঠ",
-          "বাসন্তী নবরাত্রির সমাপ্তিতে কুমারী পূজা ও অন্নদান",
-          "পায়েস ও পঞ্চামৃত প্রসাদ বিতরণ"
+          "পূর্ব সন্ধ্যায় ভদ্রা কাল এড়িয়ে হোলিকা দহন বা চাঁচর",
+          "রাধাকৃষ্ণের চরণে পবিত্র আবির ও দোল নিবেদন",
+          "ভেষজ আবির ও ফুলে প্রীতি বিনিময়",
+          "মালপোয়া ও মিষ্টি বিতরণ করে গুরুজনদের প্রণাম"
         ],
         "hi": [
-          "मध्याह्न काल में प्रभु राम का पंचामृत अभिषेक व नयनाभिराम श्रृंगार",
-          "राम रक्षा स्तोत्र, सुंदरकांड अथवा अखंड रामायण का पाठ",
-          "नौ कन्याओं का पाद-पूजन कर उन्हें भोजन व दक्षिणा अर्पित करें (कन्या पूजन)",
-          "पंजीरी, पंचामृत और तुलसीदल का महाप्रसाद वितरित करें"
+          "पूर्व संध्या में भद्रा त्यागकर होलिका दहन पूजन",
+          "राधा-कृष्ण को प्रथम अबीर-गुलाल अर्पित करें",
+          "हर्बल गुलाल से सौहार्दपूर्ण होली खेलें",
+          "गुझिया व ठंडाई का पारंपरिक प्रसाद बांटें"
         ]
       }
     },
     {
       "id": "chaitra-navratri",
       "name": {
-        "en": "Chaitra Navratri & Gudi Padwa",
-        "bn": "বাসন্তী নবরাত্রি ও গুড়ি পাড়বা",
-        "hi": "चैत्र नवरात्रि एवं नवसंवत्सर"
+        "en": "Chaitra Navratri, Ugadi & Gudi Padwa",
+        "bn": "বাসন্তী নবরাত্রি ও হিন্দু নবসংবৎসর",
+        "hi": "चैत्र नवरात्रि, गुड़ी पड़वा एवं नवसंवत्सर"
       },
-      "dateStr": "2025-03-29",
+      "dateStr": "2025-03-30",
       "date": {
-        "en": "March 29, 2025",
-        "bn": "২৯ মার্চ, ২০২৫",
-        "hi": "२९ मार्च २०२५"
+        "en": "March 30, 2025",
+        "bn": "৩০ মার্চ, ২০২৫",
+        "hi": "३० मार्च २०२५"
       },
       "dayOfWeek": {
-        "en": "Saturday",
-        "bn": "শনিবার",
-        "hi": "शनिवार"
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
       },
       "tithi": {
         "en": "Chaitra Shukla Pratipada",
         "bn": "চৈত্র শুক্লা প্রতিপদ",
         "hi": "चैत्र शुक्ल प्रतिपदा"
       },
+      "tithi_window": "4:27 PM – 12:49 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Vedic New Year",
@@ -363,43 +399,226 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#F97316",
       "muhurat": {
-        "en": "Ghatasthapana: 06:14 AM – 10:18 AM",
-        "bn": "ঘটস্থাপন ও নবদুর্গা আবাহন: সকাল ০৬:১৪ – সকাল ১০:১৮",
-        "hi": "घटस्थापना मुहूर्त: प्रातः 06:14 – 10:18"
+        "en": "Auspicious Morning: 5:30 AM – 8:30 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:30 AM – 8:30 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:30 AM – 8:30 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1431",
+      "nakshatra": {
+        "en": "Revati",
+        "bn": "রেবতী",
+        "hi": "रेवती"
+      },
+      "remedy": {
+        "en": "Lagna & New Year Sankalp: Consume neem leaves + mishri at dawn (Ugadi/Gudi Padwa) and keep North-East sacred corner lit.",
+        "bn": "নববর্ষ উপায়: প্রাতঃকালে নিমপাতা-মিশ্রি গ্রহণ ও ঈশান কোণে ঘটস্থাপন বছরভর আরোগ্য ও সুরক্ষা দেয়।",
+        "hi": "नववर्ष उपाय: प्रातः नीम की कोंपलें व मिश्री ग्रहण कर ईशान कोण में घटस्थापना करने से वर्षभर आरोग्य रहता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ प्रथमं शैलपुत्री च द्वितीयं ब्रह्मचारिणी । तृतीयं चन्द्रघण्टेति कूष्माण्डेति चतुर्थकम् ॥",
       "desc": {
-        "en": "Beginning of the Hindu Vedic New Year (Vikram Samvat) and nine auspicious days honoring Goddess Durga across her Navadurga forms, culminating in sacred Ram Navami.",
-        "bn": "হিন্দু নব সংবৎসরের শুভ সূচনা এবং মা দুর্গার নয় দিব্য রূপের বাসন্তী আরাধনা। ঘটস্থাপন, উপবাস এবং আত্মশুদ্ধির নয়টি পবিত্র দিবস।",
-        "hi": "हिंदू नव संवत्सर का पावन आरंभ और शक्ति स्वरूपा मां दुर्गा के नौ रूपों की उपासना। घटस्थापना, अखंड ज्योति और नौ दिन का व्रत।"
+        "en": "Dawn of the Hindu Lunisolar New Year (Vikram Samvat & Shaka Samvat) and first day of 9-night Navadurga worship with Kalash Ghatasthapana.",
+        "bn": "হিন্দু নব-সংবৎসরের শুভ সূচনা এবং মা দুর্গার নয় রূপের বাসন্তী নবরাত্রি আরাধনা। ঘটস্থাপন ও চণ্ডীপাঠের নয় পবিত্র দিন।",
+        "hi": "हिंदू नव संवत्सर (विक्रम संवत) का शुभारंभ एवं शक्ति स्वरूपा मां दुर्गा की घटस्थापना सहित नौ दिवसीय उपासना।"
       },
       "rituals": {
         "en": [
-          "Establish Kalash (Ghatasthapana) with holy soil, barley (Jau), and mango leaves",
-          "Light unbroken Akhand Jyoti lamp for 9 sacred nights",
-          "Recite Durga Saptashati (Devi Mahatmyam) chapters daily",
-          "Observe sattvic diet or fasting avoiding onion, garlic, and grains"
+          "Establish Kalash (Ghatasthapana) after morning bath",
+          "Light unbroken Akhand Jyoti for 9 nights",
+          "Recite Durga Saptashati / Chandi Path daily",
+          "Maintain sattvic fasting diet"
         ],
         "bn": [
-          "তামার ঘটে গঙ্গাজল, পঞ্চপল্লব, আম্রপল্লব ও ডাব স্থাপন করে ঘটস্থাপন",
-          "নয় দিন ব্যাপী দেবী দুর্গার সামনে অখণ্ড প্রদীপ প্রজ্জ্বলন",
-          "শ্রী শ্রী চণ্ডীপাঠ ও নবদুর্গা স্তোত্র পাঠ",
-          "সাত্ত্বিক নিরামিষ আহার গ্রহণ ও সংযম পালন"
+          "প্রাতঃস্নানের পর ঘটস্থাপন ও নবপত্রিকা পূজা",
+          "নয় দিন অখণ্ড প্রদীপ প্রজ্জ্বলন",
+          "দৈনিক শ্রীশ্রী চণ্ডীপাঠ ও নবদুর্গা বন্দনা",
+          "সাত্ত্বিক নিরামিষ ব্রত পালন"
         ],
         "hi": [
-          "मिट्टी की वेदी पर जौ बोकर शुभ मुहूर्त में घटस्थापना करें",
-          "नवरात्र पर्यंत अखंड दीपक प्रज्वलित रखें",
-          "प्रतिदिन दुर्गा सप्तशती का पाठ और दुर्गा चालीसा का जप करें",
-          "सात्विक फलाहार व्रत रखकर शक्ति की उपासना करें"
+          "शुभ मुहूर्त में जौ बोकर घटस्थापना करें",
+          "नौ दिनों तक अखंड ज्योति प्रज्वलित रखें",
+          "प्रतिदिन दुर्गा सप्तशती का पाठ करें",
+          "सात्विक फलाहार व्रत रखें"
+        ]
+      }
+    },
+    {
+      "id": "ram-navami",
+      "name": {
+        "en": "Sri Ram Navami",
+        "bn": "শ্রীরাম নবমী",
+        "hi": "श्री राम नवमी"
+      },
+      "dateStr": "2025-04-06",
+      "date": {
+        "en": "April 6, 2025",
+        "bn": "৬ এপ্রিল, ২০২৫",
+        "hi": "६ अप्रैल २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Chaitra Shukla Navami (Madhyahna)",
+        "bn": "চৈত্র শুক্লা নবমী (মধ্যাহ্ন)",
+        "hi": "चैत्र शुक्ल नवमी (मध्याह्न)"
+      },
+      "tithi_window": "7:26 PM – 7:23 PM (+1d)",
+      "category": "jayanti",
+      "badge": {
+        "en": "Divine Avatar",
+        "bn": "অবতার জয়ন্তী",
+        "hi": "अवतार जयंती"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Madhyahna Puja: 10:24 AM – 12:54 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:24 AM – 12:54 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:24 AM – 12:54 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1431",
+      "nakshatra": {
+        "en": "Pushya",
+        "bn": "পুষ্যা",
+        "hi": "पुष्य"
+      },
+      "remedy": {
+        "en": "Surya & Dharma Alignment (Sutra): Recite Sri Rama Raksha Stotra or Sundarkand at noon to stabilize leadership and family peace.",
+        "bn": "ধর্ম ও সূর্য বল বৃদ্ধি: মধ্যাহ্নে শ্রীরাম রক্ষা স্তোত্র বা সুন্দরকাণ্ড পাঠ কর্মক্ষেত্রে মর্যাদা ও গৃহে শান্তি আনে।",
+        "hi": "सूर्य व धर्म बल उपाय: मध्याह्न में राम रक्षा स्तोत्र या सुंदरकांड पाठ नेतृत्व व पारिवारिक सुख बढ़ाता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ श्री रामचन्द्र कृपालु भजु मन हरण भवभय दारुणम् । नवकञ्ज लोचन कञ्ज मुख करकञ्ज पद कञ्जारुणम् ॥",
+      "desc": {
+        "en": "Noon birth anniversary of Maryada Purushottam Lord Sri Rama, seventh avatar of Vishnu, marking the auspicious culmination of Chaitra Navratri.",
+        "bn": "মর্যাদা পুরুষোত্তম ভগবান শ্রীরামচন্দ্রের অযোধ্যায় মধ্যাহ্নকালে শুভ আবির্ভাব তিথি ও বাসন্তী নবরাত্রির মহাপূর্ণাহুতি।",
+        "hi": "मर्यादा पुरुषोत्तम भगवान श्री राम का मध्याह्न काल में प्राकट्य दिवस और चैत्र नवरात्रि हवन-कन्या पूजन।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Panchamrit Abhishek of Sri Rama at midday",
+          "Recite Rama Raksha Stotra or Sundarkand",
+          "Honor 9 young girls in Kanya Pujan",
+          "Share Panakam & prasad with devotees"
+        ],
+        "bn": [
+          "মধ্যাহ্নে পঞ্চামৃত ও তুলসীজলে রামলালার অভিষেক",
+          "শ্রীরাম রক্ষা স্তোত্র ও সুন্দরকাণ্ড পাঠ",
+          "কুমারী পূজা ও অন্নদান",
+          "পায়েস ও পঞ্চামৃত প্রসাদ বিতরণ"
+        ],
+        "hi": [
+          "दोपहर 12 बजे पंचामृत अभिषेक व श्रृंगार",
+          "राम रक्षा स्तोत्र या सुंदरकांड का पाठ",
+          "नौ कन्याओं का पूजन एवं भोजन",
+          "पंजीरी व पंचामृत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "hanuman-jayanti",
+      "name": {
+        "en": "Hanuman Jayanti",
+        "bn": "হনুমান জয়ন্তী",
+        "hi": "हनुमान जयंती"
+      },
+      "dateStr": "2025-04-12",
+      "date": {
+        "en": "April 12, 2025",
+        "bn": "১২ এপ্রিল, ২০২৫",
+        "hi": "१२ अप्रैल २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Chaitra Shukla Purnima",
+        "bn": "চৈত্র শুক্লা পূর্ণিমা",
+        "hi": "चैत्र शुक्ल पूर्णिमा"
+      },
+      "tithi_window": "3:22 AM – 5:52 AM (+1d)",
+      "category": "jayanti",
+      "badge": {
+        "en": "Strength & Devotion",
+        "bn": "বজরংবলী",
+        "hi": "संकटमोचन"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:18 AM – 8:18 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:18 AM – 8:18 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:18 AM – 8:18 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1431",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Shani & Manglik Relief (Lal Kitab): Offer jasmine oil + sindoor Chola to Hanumanji and distribute sweet boondi.",
+        "bn": "শনি ও মাঙ্গলিক দোষ শান্তি: চামেলি তেল-সিঁদুর অর্পণ করে সুন্দরকাণ্ড বা হনুমান চালিশা পাঠ করুন।",
+        "hi": "शनि व मंगल दोष शांति: चमेली तेल व सिंदूर का चोला अर्पित कर सुंदरकांड या हनुमान चालीसा पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ अतुलितबलधामं हेमशैलाभदेहं दनुजवनकृशानुं ज्ञानिनामग्रगण्यम् ॥",
+      "desc": {
+        "en": "Birth celebration of Lord Hanuman (Sankatmochan), the invincible symbol of courage, selfless service, and protection against Saturn/Mars afflictions.",
+        "bn": "সঙ্কটমোচন শ্রীহনুমানের পুণ্য আবির্ভাব তিথি — শনি-মঙ্গল পীড়া নিবারণ এবং অসীম সাহস ও ভক্তির উৎস।",
+        "hi": "संकटमोचन श्री हनुमान जी का प्राकट्य उत्सव — शनि व मंगल दोष निवारण तथा अपार बल, बुद्धि व भक्ति का पावन दिवस।"
+      },
+      "rituals": {
+        "en": [
+          "Chant Hanuman Chalisa & Bajrang Baan at dawn",
+          "Offer saffron sindoor, jasmine oil & sweet boondi",
+          "Recite Sundarkand chapter of Ramcharitmanas",
+          "Distribute prasad and help elders"
+        ],
+        "bn": [
+          "প্রভাতে হনুমান চালিশা ও সুন্দরকাণ্ড পাঠ",
+          "সিঁদুর-তেল ও লাড্ডু ভোগ নিবেদন",
+          "রামনাম সংকীর্তন",
+          "দুঃস্থদের মিষ্টি ও অন্ন দান"
+        ],
+        "hi": [
+          "प्रातः हनुमान चालीसा व सुंदरकांड पाठ",
+          "चमेली तेल, सिंदूर व बूंदी के लड्डू का भोग",
+          "श्री राम नाम कीर्तन",
+          "जरूरतमंदों को प्रसाद वितरण"
         ]
       }
     },
     {
       "id": "pohela-boishakh",
       "name": {
-        "en": "Pohela Boishakh (Bengali New Year)",
+        "en": "Pohela Boishakh & Baisakhi (Mesha Sankranti)",
         "bn": "পয়লা বৈশাখ (শুভ নববর্ষ)",
-        "hi": "पोहेला बैशाख (मेष संक्रांति)"
+        "hi": "बैसाखी एवं पोहेला बैसाख (मेष संक्रांति)"
       },
       "dateStr": "2025-04-14",
       "date": {
@@ -415,8 +634,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "tithi": {
         "en": "Mesha Sankranti / 1st Boishakh",
         "bn": "মেষ সংক্রান্তি / ১লা বৈশাখ",
-        "hi": "मेष संक्रांति / बैसाखी"
+        "hi": "मेष संक्रांति / वैसाख प्रारंभ"
       },
+      "tithi_window": "Sankranti: 3:21 AM",
       "category": "major",
       "badge": {
         "en": "Cultural New Year",
@@ -425,34 +645,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#DC2626",
       "muhurat": {
-        "en": "Haalkhata & Lakshmi-Ganesh Puja: 07:30 AM – 11:45 AM",
-        "bn": "হালখাতা ও গণেশ-লক্ষ্মী পূজা: সকাল ০৭:৩০ – সকাল ১১:৪৫",
-        "hi": "बहीखाता पूजन: प्रातः 07:30 – 11:45"
+        "en": "Punya Kaal: 5:17 AM – 5:56 PM (Ingress 3:21 AM)",
+        "bn": "পুণ্যকাল: 5:17 AM – 5:56 PM (সংক্রান্তি 3:21 AM)",
+        "hi": "पुण्य काल: 5:17 AM – 5:56 PM (संक्रांति 3:21 AM)"
       },
-      "shloka": "॥ ॐ गं गणपतये नमः । ॐ श्रीं ह्रीं क्लीं ग्लौं गं गणपतये वर वरद सर्वजनं मे वशमानय स्वाहा ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Swati",
+        "bn": "স্বাতী",
+        "hi": "स्वाति"
+      },
+      "remedy": {
+        "en": "Vyapar & Budha-Shukra Boost: Draw Swastika with vermilion on fresh ledger/notebook and feed green fodder or sweets.",
+        "bn": "ব্যবসা উন্নতি উপায়: নতুন খাতায় সিঁদুর দিয়ে স্বস্তিক এঁকে গণেশ-লক্ষ্মী বন্দনা অর্থনৈতিক সমৃদ্ধি আনে।",
+        "hi": "व्यापार वृद्धि उपाय: नए बहीखाते पर रोली से स्वास्तिक बनाकर गणेश-लक्ष्मी पूजन से स्थिर समृद्धि मिलती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ गं गणपतये नमः । ॐ श्रीं महालक्ष्म्यै नमः ॥",
       "desc": {
-        "en": "Bengali New Year celebration (Noboborsho) coinciding with Mesha Sankranti and Baisakhi. Traders inaugurate new ledger books (Haalkhata), worship Lakshmi-Ganesh, and pray for peace, abundance, and prosperity.",
-        "bn": "বাঙালির প্রাণের মহোৎসব শুভ নববর্ষ। নতুন খাতা উন্মোচন বা হালখাতা, সিদ্ধিদাতা গণেশ ও মা লক্ষ্মীর পূজা, নতুন বস্ত্র পরিধান এবং প্রীতি ও ভালোবাসার আদান-প্রদান।",
-        "hi": "मेष संक्रांति और नव संवत् का पावन पर्व। व्यापारी वर्ग द्वारा नवीन बहीखाता (हालखाता) पूजन, मां लक्ष्मी और भगवान गणेश की विशेष आराधना।"
+        "en": "Bengali New Year (Noboborsho) and Baisakhi following Mesha Sankranti. Traders inaugurate Haalkhata account books with Lakshmi-Ganesh Puja.",
+        "bn": "বাঙালির প্রাণের মহোৎসব শুভ নববর্ষ। নতুন লাল খেরোর খাতা বা হালখাতা উন্মোচন, সিদ্ধিদাতা গণেশ ও মা লক্ষ্মীর আরাধনা।",
+        "hi": "सौर नववर्ष व वैसाखी पर्व। व्यापारी प्रतिष्ठानों में नवीन बहीखाता पूजन, गणेश-लक्ष्मी अर्चना और सुख-समृद्धि की कामना।"
       },
       "rituals": {
         "en": [
-          "Temple darshan at dawn and worship of Lord Ganesha and Goddess Lakshmi",
-          "Consecrate new commercial ledgers (Haalkhata) with Swastika and vermilion",
-          "Wear traditional ethnic garments (Lal-Paad Dhoti/Saree)",
-          "Exchange 'Subho Noboborsho' greetings, sweets, and traditional Bengali feasts"
+          "Morning elders' blessings and temple darshan",
+          "Haalkhata ledger consecration with Swastika",
+          "Wear fresh traditional clothes",
+          "Exchange festive sweets & greetings"
         ],
         "bn": [
-          "প্রভাতে গৃহের গুরুজনদের প্রণাম ও মন্দিরে গিয়ে গণেশ-লক্ষ্মীর পূজা",
-          "ব্যবসায়ীদের নতুন লাল খেরোর খাতায় সিঁদুর ও স্বস্তিক এঁকে হালখাতা অনুষ্ঠান",
-          "নতুন পোশাক পরিধান করে আত্মীয়-পরিজনদের মিষ্টিমুখ ও শুভেচ্ছা বিনিময়",
-          "পান্তা-ইলিশ বা ঐতিহ্যবাহী মিষ্টি ও পদ সহযোগে নববর্ষের মধ্যাহ্নভোজন"
+          "প্রভাতে গুরুজনদের প্রণাম ও মন্দির দর্শন",
+          "লাল খেরোর খাতায় স্বস্তিক এঁকে হালখাতা পূজা",
+          "নতুন বস্ত্র পরিধান",
+          "মিষ্টিমুখ ও 'শুভ নববর্ষ' বিনিময়"
         ],
         "hi": [
-          "प्रातःकाल गणेश जी और लक्ष्मी जी का पूजन कर नए कार्यों का संकल्प लें",
-          "व्यापारिक प्रतिष्ठानों में नवीन बहीखाते पर स्वास्तिक बनाकर पूजन करें",
-          "पारंपरिक परिधान पहनकर बड़ों का आशीर्वाद लें",
-          "मिष्ठान्न वितरण कर नववर्ष की मंगलकामनाएं साझा करें"
+          "प्रातः बड़ों का आशीर्वाद व मंदिर दर्शन",
+          "नवीन बहीखाते पर स्वास्तिक बनाकर पूजन",
+          "नए पारंपरिक वस्त्र धारण",
+          "मिष्ठान्न वितरण व शुभकामनाएं"
         ]
       }
     },
@@ -463,58 +702,160 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অক্ষয় তৃতীয়া",
         "hi": "अक्षय तृतीया (आखा तीज)"
       },
-      "dateStr": "2025-04-29",
+      "dateStr": "2025-04-30",
       "date": {
-        "en": "April 29, 2025",
-        "bn": "২৯ এপ্রিল, ২০২৫",
-        "hi": "२९ अप्रैल २०२५"
+        "en": "April 30, 2025",
+        "bn": "৩০ এপ্রিল, ২০২৫",
+        "hi": "३० अप्रैल २०२५"
       },
       "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
       },
       "tithi": {
         "en": "Vaishakha Shukla Tritiya",
         "bn": "বৈশাখ শুক্লা তৃতীয়া",
         "hi": "वैशाख शुक्ल तृतीया"
       },
+      "tithi_window": "5:31 PM – 2:12 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Eternal Prosperity",
         "bn": "অক্ষয় সমৃদ্ধি",
-        "hi": "अक्षय पुण्य"
+        "hi": "अबूझ मुहूर्त"
       },
       "accentColor": "#CA8A04",
       "muhurat": {
-        "en": "Gold Buying & Puja: 05:48 AM – 12:18 PM",
-        "bn": "স্বর্ণ ক্রয় ও পূজা মুহূর্ত: ভোর ০৫:৪৮ – দুপুর ১২:১৮",
-        "hi": "सोना क्रय व पूजा मुहूर्त: प्रातः 05:48 – दोपहर 12:18"
+        "en": "Auspicious Morning: 5:04 AM – 8:04 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:04 AM – 8:04 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:04 AM – 8:04 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Vaishakha",
+        "bn": "বৈশাখ",
+        "hi": "वैशाख"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Rohini",
+        "bn": "রোহিণী",
+        "hi": "रोहिणी"
+      },
+      "remedy": {
+        "en": "Shukra & Guru Abundance (Lal Kitab): Donate cool drinking water pot (Ghada), rice, and barley; keep silver coin cleanly in North vault.",
+        "bn": "লক্ষ্মী ও বৃহস্পতি কৃপা: জলভরা মাটির কলসি, চাল ও যব দান এবং উত্তর দিকের আলমারিতে রূপোর কয়েন স্থাপন করুন।",
+        "hi": "लक्ष्मी व गुरु कृपा: जल से भरा मिट्टी का घड़ा, चावल व जौ दान करें तथा उत्तर दिशा की तिजोरी में चांदी का सिक्का रखें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ नमो भगवते वासुदेवाय । ॐ श्रीं महालक्ष्म्यै नमः ॥",
       "desc": {
-        "en": "Day of inexhaustible spiritual merit and unending wealth consecrated by Lord Vishnu and Goddess Lakshmi. Perfect astrological tithi for new ventures, charity, and buying gold or real estate.",
-        "bn": "অক্ষয় পুণ্য ও চিরন্তন সমৃদ্ধির শুভ দিন। এই তিথিতে সম্পাদিত যেকোনো সৎকর্ম, দান, স্বর্ণ ক্রয় ও নতুন ব্যবসার সূচনা অক্ষয় ফল প্রদান করে।",
-        "hi": "अक्षय पुण्य और धन-समृद्धि का सर्वसिद्ध अबूझ मुहूर्त। स्वर्ण क्रय, नवीन व्यापार प्रारंभ, दान और भगवान परशुराम जयंती का पावन दिवस।"
+        "en": "Unfailing Abujh Muhurat consecrated by Lord Vishnu & Goddess Lakshmi. Charity, new business launches, property purchases, and gold multiply eternally.",
+        "bn": "অক্ষয় পুণ্য ও সমৃদ্ধির সর্বশ্রেষ্ঠ তিথি। এই দিনে দান, স্বর্ণ ক্রয় ও নতুন শুভ সূচনা চিরস্থায়ী ফল প্রদান করে।",
+        "hi": "अक्षय पुण्य और धन-समृद्धि का सर्वसिद्ध अबूझ मुहूर्त। स्वर्ण खरीद, नवीन व्यापार, दान एवं परशुराम जयंती का पावन दिवस।"
       },
       "rituals": {
         "en": [
-          "Worship Lord Vishnu and Goddess Lakshmi with white lotus flowers and Akshat",
-          "Purchase gold, silver, or new metallic vessels as a token of Lakshmi's arrival",
-          "Donate water, barley (Jau), earthen pots (Ghada), and food to the underprivileged",
-          "Inaugurate new business contracts, property registrations, or investments"
+          "Worship Lord Vishnu & Mahalakshmi at dawn",
+          "Buy gold, silver, or sacred utensils",
+          "Donate water pots, fans, and food to travelers",
+          "Launch auspicious contracts or investments"
         ],
         "bn": [
-          "শ্রীবিষ্ণু ও মা লক্ষ্মীর শ্রীচরণে শ্বেতপদ্ম, তুলসী ও অক্ষত নিবেদন",
-          "গৃহে মা লক্ষ্মীর স্থায়ী নিবাসের কামনায় স্বর্ণ বা রৌপ্য অলঙ্কার ক্রয়",
-          "জলভরা মাটির কলসি, ছাতা, পাখা ও শস্য দুঃস্থদের দান",
-          "নতুন প্রতিষ্ঠান, দোকান বা শুভ বিনিয়োগের শুভ সূচনা"
+          "শ্রীবিষ্ণু ও মা লক্ষ্মীর চরণে পদ্ম ও তুলসী অর্পণ",
+          "স্বর্ণ বা রৌপ্য অলঙ্কার ক্রয়",
+          "জলভরা কলসি, ছাতা ও খাদ্য দান",
+          "নতুন ব্যবসা বা গৃহ-সঙ্কল্প শুরু"
         ],
         "hi": [
-          "भगवान विष्णु और मां लक्ष्मी का कनकधारा स्तोत्र से पूजन करें",
-          "सोने-चांदी के आभूषण अथवा नए बर्तन क्रय करना अत्यंत शुभ माना जाता है",
-          "मिट्टी का घड़ा, पंखा, छाता, जौ और शीतल जल का दान करें",
-          "नवीन व्यापार, गृह प्रवेश या वाहन क्रय का अबूझ मुहूर्त लाभ उठाएं"
+          "श्री विष्णु-लक्ष्मी पूजन व कनकधारा स्तोत्र पाठ",
+          "सोने-चांदी या नए पात्रों का क्रय",
+          "जल का घड़ा, पंखा, छाता व अन्न दान",
+          "नए कार्य व निवेश का अबूझ मुहूर्त"
+        ]
+      }
+    },
+    {
+      "id": "jamai-shashthi",
+      "name": {
+        "en": "Jamai Shashthi & Aranya Shashthi",
+        "bn": "জামাই ষষ্ঠী (অরণ্য ষষ্ঠী)",
+        "hi": "अरण्य षष्ठी (जमाई षष्ठी)"
+      },
+      "dateStr": "2025-06-01",
+      "date": {
+        "en": "June 1, 2025",
+        "bn": "১ জুন, ২০২৫",
+        "hi": "१ जून २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Jyeshtha Shukla Shashthi",
+        "bn": "জ্যৈষ্ঠ শুক্লা ষষ্ঠী",
+        "hi": "ज्येष्ठ शुक्ल षष्ठी"
+      },
+      "tithi_window": "8:15 PM – 8:00 PM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Family & Progeny",
+        "bn": "পারিবারিক বন্ধন",
+        "hi": "पारिवारिक पर्व"
+      },
+      "accentColor": "#059669",
+      "muhurat": {
+        "en": "Auspicious Morning: 4:51 AM – 7:51 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:51 AM – 7:51 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:51 AM – 7:51 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Jyeshtha",
+        "bn": "জ্যৈষ্ঠ",
+        "hi": "ज्येष्ठ"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Ashlesha",
+        "bn": "অশ্লেষা",
+        "hi": "आश्लेषा"
+      },
+      "remedy": {
+        "en": "Jupiter & Putrakaraka Blessing: Tie turmeric-dyed sacred thread (Shaat) and offer seasonal mango/jackfruit to elders.",
+        "bn": "সন্তান ও দাম্পত্য মঙ্গল: মা ষষ্ঠীর হলুদ সুতো ধারণ করে আম-জাম-কাঁঠাল ও তালের পাখা দিয়ে আশীর্বাদ গ্রহণ করুন।",
+        "hi": "संतान व सुख उपाय: माता षष्ठी को मौसमी फल अर्पित कर बड़ों से रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ षष्ठी देव्यै नमस्तस्यै वरेण्यै वरदायै च ॥",
+      "desc": {
+        "en": "Revered Bengali family observance honoring Devi Shashthi (guardian of children and progeny) alongside warm family feasts welcoming daughters and sons-in-law.",
+        "bn": "সন্তান ও পরিবারের মঙ্গল কামনায় মা ষষ্ঠীর পবিত্র ব্রত এবং কন্যা-জামাতার দীর্ঘায়ু ও সৌভাগ্য কামনায় হলুদ সুতো (ষাট বাঁধা) ও উৎসবের ভোজ।",
+        "hi": "संतान व परिवार के कल्याण की अधिष्ठात्री माता षष्ठी की आराधना और परिवार मिलन का पावन लोकपर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Aranya Shashthi Puja under banyan/sacred altar",
+          "Tie turmeric-dipped cotton thread blessing children & son-in-law",
+          "Cool with hand-held palm fan chanting 'Shaat'",
+          "Share traditional seasonal mango & sweets feast"
+        ],
+        "bn": [
+          "বটতলা বা গৃহমন্দিরে মা ষষ্ঠীর অরণ্যষষ্ঠী পূজা",
+          "হলুদ সুতো (ষাট) বেঁধে দূর্বা-ধান দিয়ে আশীর্বাদ",
+          "তালপাতার পাখার হাওয়া ও ফোঁটা প্রদান",
+          "আম-জাম-লিচু-কাঁঠাল ও প্রীতিভোজ"
+        ],
+        "hi": [
+          "माता षष्ठी का पूजन कर परिवार कल्याण की प्रार्थना",
+          "हल्दी रंगे रक्षासूत्र बांधना",
+          "बड़ों से आशीर्वाद ग्रहण",
+          "मौसमी फल व पारंपरिक भोजन"
         ]
       }
     },
@@ -522,25 +863,26 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "id": "jagannath-rath-yatra",
       "name": {
         "en": "Jagannath Rath Yatra",
-        "bn": "জগন্নাথ রথযাত্রা",
+        "bn": "শ্রীজগন্নাথ রথযাত্রা",
         "hi": "जगन्नाथ रथयात्रा"
       },
-      "dateStr": "2025-06-26",
+      "dateStr": "2025-06-27",
       "date": {
-        "en": "June 26, 2025",
-        "bn": "২৬ জুন, ২০২৫",
-        "hi": "२६ जून २०२५"
+        "en": "June 27, 2025",
+        "bn": "২৭ জুন, ২০২৫",
+        "hi": "२७ जून २०२५"
       },
       "dayOfWeek": {
-        "en": "Thursday",
-        "bn": "বৃহস্পতিবার",
-        "hi": "गुरुवार"
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
       },
       "tithi": {
         "en": "Ashadha Shukla Dwitiya",
         "bn": "আষাঢ় শুক্লা দ্বিতীয়া",
         "hi": "आषाढ़ शुक्ल द्वितीया"
       },
+      "tithi_window": "1:25 PM – 11:19 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Sacred Chariot",
@@ -549,34 +891,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EA580C",
       "muhurat": {
-        "en": "Rath Taan / Chariot Pulling: 02:45 PM – 06:15 PM",
-        "bn": "রথটান মুহূর্ত: দুপুর ০২:৪৫ – সন্ধ্যা ০৬:১৫",
-        "hi": "रथ खींचने का समय: दोपहर 02:45 – सायं 06:15"
+        "en": "Auspicious Morning: 4:54 AM – 7:54 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:54 AM – 7:54 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:54 AM – 7:54 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Punarvasu",
+        "bn": "পুনর্বসু",
+        "hi": "पुनर्वसु"
+      },
+      "remedy": {
+        "en": "Pitra & Moksha Grace: Chant 'Jai Jagannath' offering Tulsi-malpua prasad and feeding pilgrims.",
+        "bn": "গুরু কৃপা ও পাপক্ষয়: তুলসীপত্রসহ মালপোয়া/গজা নিবেদন ও 'জয় জগন্নাথ' কীর্তনে গৃহের অশান্তি দূর হয়।",
+        "hi": "गुरु व भक्ति कृपा: तुलसी दल सहित मालपुआ/खाजा का भोग लगाकर महाप्रसाद बांटें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ रथे तु वामनं दृष्ट्वा पुनर्जन्म न विद्यते । ॐ जगन्नाथाय नमः ॥",
       "desc": {
-        "en": "Lord Jagannath, Balabhadra, and Devi Subhadra journey from the sacred Puri temple to the Gundicha temple on grand wooden chariots. Touching or pulling the sacred ropes bestows liberation.",
-        "bn": "শ্রীক্ষেত্র পুরীধামে মহাপ্রভু জগন্নাথ, বলভদ্র ও মা সুভদ্রার রাজকীয় রথে চড়ে মাসির বাড়ি গুণ্ডিচা যাত্রা। রথের রশি স্পর্শ করা পরম সৌভাগ্য ও মুক্তির সোপান।",
-        "hi": "पुरी में महाप्रभु जगन्नाथ, बलभद्र और देवी सुभद्रा की भव्य रथयात्रा। नंदीघोष, तालध्वज और दर्पदलन रथों के दर्शन और रस्सियों को खींचने से मोक्ष प्राप्ति।"
+        "en": "Lord Jagannath, Balabhadra, and Devi Subhadra ride grand wooden chariots to Gundicha Temple. Beholding the Lord on His chariot grants spiritual liberation.",
+        "bn": "শ্রীক্ষেত্র পুরী ও সর্বত্র মহাপ্রভু জগন্নাথ, বলভদ্র ও মা সুভদ্রার রাজকীয় রথযাত্রা। রথের রশি স্পর্শ করা পরম সৌভাগ্যের প্রতীক।",
+        "hi": "पुरी सहित सर्वत्र महाप्रभु जगन्नाथ, बलभद्र व देवी सुभद्रा की भव्य रथयात्रा। रथ के दर्शन और रस्सी खींचने से मोक्ष प्राप्ति।"
       },
       "rituals": {
         "en": [
-          "Pull the chariot ropes with deep devotion chanting 'Jai Jagannath!'",
-          "Offer Chhappan Bhog, Malpua, and Khaja to the Lord of the Universe",
-          "Sing sacred Kirtans and perform Chhera Pahanra sweeping with golden broom",
-          "Distribute sacred Mahaprasad to all pilgrims"
+          "Pull the chariot ropes chanting 'Jai Jagannath'",
+          "Offer Chhappan Bhog, Malpua & Khaja",
+          "Sing Harinam Sankirtan with Mridanga",
+          "Receive & distribute Mahaprasad"
         ],
         "bn": [
-          "'জয় জগন্নাথ' রবে ভক্তিভরে রথের পবিত্র রশি আকর্ষণ",
-          "জগন্নাথ দেবের উদ্দেশ্যে ৫৬ ভোগ, মালপোয়া ও গজাপ্রসাদ নিবেদন",
-          "হরি সংকীর্তন ও মৃদঙ্গ ধ্বনিতে রথযাত্রার শোভাযাত্রায় অংশগ্রহণ",
-          "সকল ভক্তদের মাঝে আনন্দ সহকারে মহাপ্রসাদ বিতরণ"
+          "ভক্তিভরে রথের পবিত্র রশি টানা",
+          "৫৬ ভোগ, মালপোয়া ও খাজা-গজা নিবেদন",
+          "মৃদঙ্গ-করতাল সহ হরিনাম সংকীর্তন",
+          "ভক্তদের মধ্যে মহাপ্রসাদ বিতরণ"
         ],
         "hi": [
-          "'जय जगन्नाथ' के जयघोष के साथ रथ की रस्सियों को खींचें",
-          "भगवान जगन्नाथ को छप्पन भोग, मालपुआ और खाजा का भोग लगाएं",
-          "संकीर्तन और मृदंग की थाप पर भक्ति नृत्य",
-          "जगन्नाथ जी के पवित्र महाप्रसाद का श्रद्धायुक्त ग्रहण व वितरण"
+          "भक्तिपूर्वक रथ की रस्सी खींचना",
+          "छप्पन भोग, मालपुआ व खाजा अर्पण",
+          "भजन-संकीर्तन में सहभागिता",
+          "महाप्रसाद ग्रहण व वितरण"
         ]
       }
     },
@@ -599,10 +960,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "गुरुवार"
       },
       "tithi": {
-        "en": "Ashadha Purnima",
+        "en": "Ashadha Shukla Purnima",
         "bn": "আষাঢ়ী পূর্ণিমা",
         "hi": "आषाढ़ पूर्णिमा"
       },
+      "tithi_window": "1:37 AM – 2:06 AM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Spiritual Grace",
@@ -611,60 +973,80 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#8B5CF6",
       "muhurat": {
-        "en": "Guru Paduka Puja: 06:12 AM – 11:20 AM",
-        "bn": "শ্রীগুরু পাদুকাপূজা: সকাল ০৬:১২ – সকাল ১১:২০",
-        "hi": "गुरु पादुका पूजन: प्रातः 06:12 – 11:20"
+        "en": "Auspicious Morning: 4:58 AM – 7:58 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:58 AM – 7:58 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:58 AM – 7:58 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Purva Ashadha",
+        "bn": "পূর্বাষাঢ়া",
+        "hi": "पूर्वाषाढ़ा"
+      },
+      "remedy": {
+        "en": "Jupiter & Moon Balance (Siddh Sutra #56): Apply saffron/turmeric tilak, offer yellow sweets/kheer to Guru/elders.",
+        "bn": "বৃহস্পতি ও চন্দ্র শান্তি (সূত্র #৫৬): কপালে কেশর-হলুদের তিলক পরুন এবং গুরু বা গুরুজনকে হলুদ মিষ্টি ও পায়েস অর্পণ করুন।",
+        "hi": "गुरु व चंद्र बल (सूत्र #56): माथे पर हल्दी-केसर का तिलक लगाएं व गुरुजनों को पीली मिठाई व खीर भेंट करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः । गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
       "desc": {
-        "en": "Sacred day of gratitude dedicated to the Guru, who dispels the darkness of ignorance. Also marks the birth anniversary of Maharishi Veda Vyasa, compiler of the four Vedas and Mahabharata.",
-        "bn": "অজ্ঞানতার অন্ধকার দূরকারী সদগুরুর শ্রীচরণে কৃতজ্ঞতা ও প্রণতি জ্ঞাপনের পরম পবিত্র দিন। মহর্ষি বেদব্যাসের পুণ্য জন্মজয়ন্তী ও ব্যাস পূজা।",
-        "hi": "अज्ञान रूपी अंधकार से ज्ञान रूपी प्रकाश की ओर ले जाने वाले सदगुरु के प्रति कृतज्ञता ज्ञापन का महापर्व। महर्षि वेदव्यास जयंती व व्यास पूर्णिमा।"
+        "en": "Reverent gratitude to spiritual teachers and Maharishi Veda Vyasa, compiler of the four Vedas, Brahma Sutras, and Mahabharata.",
+        "bn": "অজ্ঞানতার অন্ধকার দূরকারী সদগুরুর শ্রীচরণে প্রণতি এবং মহর্ষি বেদব্যাসের পুণ্য জন্মজয়ন্তী উৎসব।",
+        "hi": "सद्गुरु के प्रति कृतज्ञता व समर्पण का महापर्व तथा महामुनि महर्षि वेदव्यास जी का पावन प्राकट्य दिवस।"
       },
       "rituals": {
         "en": [
-          "Perform Guru Paduka Puja with sandalwood, flowers, and deep gratitude",
-          "Offer Dakshina, fruits, and yellow robes to your spiritual teacher",
-          "Chant Guru Gita and meditate on the transcendent wisdom imparted by the master",
-          "Seek Guru's blessings for spiritual awakening and righteous life conduct"
+          "Perform Guru Paduka Puja with sandalwood",
+          "Offer yellow cloth, fruits & Dakshina",
+          "Chant Guru Gita & meditate in silence",
+          "Seek Guru's blessings for righteous conduct"
         ],
         "bn": [
-          "সদগুরুর শ্রীপাদুকা বা ছবিতে চন্দন, পুষ্প ও ভক্তিঅশ্রু দিয়ে পূজা নিবেদন",
-          "গুরুদেবকে বস্ত্র, ফলমূল ও সাধ্যমতো গুরুদক্ষিণা প্রদান",
-          "গুরুগীতা পাঠ ও গুরুর দেওয়া মূলমন্ত্র একাগ্রচিত্তে জপ",
-          "জ্ঞান ও আধ্যাত্মিক উন্নতির কামনায় গুরুর চরণধূলি গ্রহণ"
+          "শ্রীগুরু পাদুকায় চন্দন ও পুষ্পাঞ্জলি",
+          "বস্ত্র, ফলমূল ও গুরুদক্ষিণা অর্পণ",
+          "গুরুগীতা পাঠ ও জপ-ধ্যান",
+          "সদগুরু ও পিতামাতার চরণস্পর্শ"
         ],
         "hi": [
-          "गुरुदेव के चरणों का पाद्य-अर्घ्य से पूजन कर चरणामृत ग्रहण करें",
-          "गुरु दक्षिणा, वस्त्र और फल श्रद्धापूर्वक अर्पित करें",
-          "गुरु गीता, उपनिषद अथवा गुरु मंत्र का शांत मन से जप करें",
-          "जीवन में सदमार्ग पर चलने का संकल्प लें"
+          "गुरु पादुका पूजन कर चरणामृत लें",
+          "पीले वस्त्र, फल व गुरु दक्षिणा भेंट करें",
+          "गुरु गीता व गुरु मंत्र का जप",
+          "बड़ों व शिक्षकों का सम्मान करें"
         ]
       }
     },
     {
       "id": "raksha-bandhan",
       "name": {
-        "en": "Raksha Bandhan",
-        "bn": "রাখীবন্ধন মহোৎসব",
-        "hi": "रक्षाबंधन"
+        "en": "Raksha Bandhan (Jhulan Purnima)",
+        "bn": "রাখীবন্ধন ও ঝুলন পূর্ণিমা",
+        "hi": "रक्षाबंधन (श्रावणी पूर्णिमा)"
       },
-      "dateStr": "2025-08-08",
+      "dateStr": "2025-08-09",
       "date": {
-        "en": "August 8, 2025",
-        "bn": "৮ আগস্ট, ২০২৫",
-        "hi": "८ अगस्त २०२५"
+        "en": "August 9, 2025",
+        "bn": "৯ আগস্ট, ২০২৫",
+        "hi": "९ अगस्त २०२५"
       },
       "dayOfWeek": {
-        "en": "Friday",
-        "bn": "শুক্রবার",
-        "hi": "शुक्रवार"
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
       },
       "tithi": {
-        "en": "Shravana Purnima",
+        "en": "Shravana Shukla Purnima",
         "bn": "শ্রাবণী পূর্ণিমা",
         "hi": "श्रावण पूर्णिमा"
       },
+      "tithi_window": "2:12 PM – 1:25 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Sacred Bond",
@@ -673,96 +1055,139 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#0284C7",
       "muhurat": {
-        "en": "Aparahna Rakhi Threading: 01:42 PM – 04:18 PM",
-        "bn": "রাখী বাঁধার অপরাহ্ন মুহূর্ত: দুপুর ০১:৪২ – বিকাল ০৪:১৮",
-        "hi": "राखी बांधने का मुहूर्त: दोपहर 01:42 – सायं 04:18"
+        "en": "Aparahna Muhurat: 1:00 PM – 1:25 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 1:00 PM – 1:25 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 1:00 PM – 1:25 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Shravana",
+        "bn": "শ্রাবণ",
+        "hi": "श्रावण"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Shravana",
+        "bn": "শ্রবণা",
+        "hi": "श्रवण"
+      },
+      "remedy": {
+        "en": "Moon & Mars Shield (Siddh Sutra): Tie sacred silk/cotton Rakhi avoiding Bhadra Kaal; offer kheer to Moon in evening.",
+        "bn": "চন্দ্র-মঙ্গল সমন্বয়: ভদ্রা বর্জন করে রাখী বাঁধুন ও সন্ধ্যায় চন্দ্রকে পায়েস ভোগ দিয়ে পরিবারের শান্তি কামনা করুন।",
+        "hi": "चंद्र-मंगल संतुलन: भद्रा त्यागकर रक्षासूत्र बांधें व संध्या में चंद्रमा को खीर अर्पित करें।"
+      },
+      "caution": {
+        "en": "Bhadra (Vishti Karana) Caution: 2:12 PM – 1:52 AM (+1d). Tie Rakhi / light Holika strictly after Bhadra concludes.",
+        "bn": "ভদ্রা কাল (বিষ্টি করণ) সতর্কতা: 2:12 PM – 1:52 AM (+1d)। এই সময় এড়িয়ে রাখী বা হোলিকা দহন করুন।",
+        "hi": "भद्रा (विष्टि करण) सावधानी: 2:12 PM – 1:52 AM (+1d)। भद्रा समाप्ति के उपरांत ही राखी या होलिका दहन शुभ है।"
+      },
+      "is_adhika": false,
       "shloka": "॥ येन बद्धो बली राजा दानवेन्द्रो महाबलः । तेन त्वामनुबध्नामि रक्षे मा चल मा चल ॥",
       "desc": {
-        "en": "Celebration of the sacred, eternal bond of love, protection, and duty between brothers and sisters. Sisters tie the consecrated Raksha thread on their brothers' wrists praying for their long life.",
-        "bn": "ভাই-বোনের স্নেহ, প্রীতি ও সুরক্ষার চিরন্তন পবিত্র বন্ধন। বোনেরা ভাইদের মঙ্গল কামনায় হাতে রাখী বেঁধে দেয় এবং ভাইয়েরা আজীবন রক্ষার শপথ গ্রহণ করে।",
-        "hi": "भाई-बहन के असीम स्नेह, विश्वास और सुरक्षा का पावन पर्व। बहनें भाई की कलाई पर रक्षासूत्र बांधकर दीर्घायु की कामना करती हैं।"
+        "en": "Celebration of sacred love and lifelong protection between brothers and sisters, strictly performed after Bhadra Kaal ends, alongside Shravani Upakarma.",
+        "bn": "ভাই-বোনের স্নেহ ও সুরক্ষার পবিত্র বন্ধন এবং শ্রীরাধাকৃষ্ণের ঝুলন যাত্রার পূর্ণিমা। ভদ্রা কাল বর্জন করে রাখীবন্ধন শাস্ত্রসম্মত।",
+        "hi": "भाई-बहन के असीम स्नेह, विश्वास और रक्षासूत्र का पावन पर्व — भद्रा काल का त्याग कर शुभ अपराह्न/प्रदोष में राखी बांधी जाती है।"
       },
       "rituals": {
         "en": [
-          "Prepare Aarti thali with Akshat, Roli, Diya, Sweets, and consecrated Rakhi",
-          "Apply Tilak on brother's forehead, tie Rakhi on right wrist, and perform Aarti",
-          "Feed sweets and exchange heartfelt blessings and gifts of protection",
-          "Avoid tying Rakhi during inauspicious Bhadra Kaal window"
+          "Verify Bhadra Kaal has ended before tying Rakhi",
+          "Prepare Aarti thali with Roli, Akshat, Diya & Sweets",
+          "Apply Tilak, tie Rakhi on right wrist & perform Aarti",
+          "Exchange blessings and protective gifts"
         ],
         "bn": [
-          "পূজার থালিতে চন্দন, ধান-দূর্বা, প্রদীপ, মিষ্টি ও রাখী সাজিয়ে আরতি",
-          "ভাইয়ের কপালে চন্দনের ফোঁটা ও তিলক পরিয়ে ডানহাতে রাখীবন্ধন",
-          "মিষ্টি খাইয়ে ভাইয়ের দীর্ঘায়ু ও সুস্বাস্থ্য কামনা করা",
-          "ভদ্রা কাল এড়িয়ে শুভ অপরাহ্নে রাখীবন্ধন সম্পন্ন করা"
+          "ভদ্রা কাল শেষ হওয়ার পর রাখী বাঁধার প্রস্তুতি",
+          "থালিতে চন্দন, ধান-দূর্বা, প্রদীপ ও মিষ্টি সাজান",
+          "ভাইয়ের কপালে তিলক পরিয়ে ডান হাতে রাখী বাঁধুন",
+          "মিষ্টিমুখ ও আশীর্বাদ বিনিময়"
         ],
         "hi": [
-          "थाल में रोली, अक्षत, दीपक, मिष्ठान्न और राखी सजाकर आरती करें",
-          "भाई के मस्तक पर तिलक लगाकर दाहिने हाथ में रक्षासूत्र बांधें",
-          "मुंह मीठा कराएं और भाई रक्षा का संकल्प व उपहार भेंट करे",
-          "भद्रा काल का त्याग कर शुभ चौघड़िया या अपराह्न में ही राखी बांधें"
+          "भद्रा काल समाप्ति की पुष्टि के बाद ही राखी बांधें",
+          "रोली, अक्षत, दीपक व मिष्ठान्न से आरती थाल सजाएं",
+          "भाई को तिलक कर दाहिने हाथ में राखी बांधें",
+          "मिष्ठान्न व रक्षा का संकल्प साझा करें"
         ]
       }
     },
     {
       "id": "krishna-janmashtami",
       "name": {
-        "en": "Krishna Janmashtami",
+        "en": "Sri Krishna Janmashtami",
         "bn": "শ্রীকৃষ্ণ জন্মাষ্টমী",
         "hi": "श्री कृष्ण जन्माष्टमी"
       },
-      "dateStr": "2025-08-16",
+      "dateStr": "2025-08-15",
       "date": {
-        "en": "August 16, 2025",
-        "bn": "১৬ আগস্ট, ২০২৫",
-        "hi": "१६ अगस्त २०२५"
+        "en": "August 15, 2025",
+        "bn": "১৫ আগস্ট, ২০২৫",
+        "hi": "१५ अगस्त २०२५"
       },
       "dayOfWeek": {
-        "en": "Saturday",
-        "bn": "শনিবার",
-        "hi": "शनिवार"
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
       },
       "tithi": {
-        "en": "Bhadrapada Krishna Ashtami",
-        "bn": "ভাদ্রপদ কৃষ্ণাষ্টমী (রোহিণী নক্ষত্র)",
-        "hi": "भाद्रपद कृष्ण अष्टमी"
+        "en": "Krishna Ashtami (Nishita Kaal)",
+        "bn": "কৃষ্ণাষ্টমী (নিশীথ কাল)",
+        "hi": "कृष्ण अष्टमी (निशीथ काल)"
       },
+      "tithi_window": "11:50 PM – 9:35 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Lord of Gita",
         "bn": "ভগবান শ্রীকৃষ্ণ",
-        "hi": "नटखट नंदलाल"
+        "hi": "नंदलाल"
       },
       "accentColor": "#06B6D4",
       "muhurat": {
-        "en": "Nishita Kaal Janmotsav: 11:58 PM – 12:44 AM",
-        "bn": "নিশীথ কাল জন্মমুহূর্ত: রাত ১১:৫৮ – রাত ১২:৪৪",
-        "hi": "निशीथ काल पूजा: रात्रि 11:58 – 12:44"
+        "en": "Nishita Kaal: 11:17 PM – 12:05 AM (+1d)",
+        "bn": "নিশীথ কাল পূজা: 11:17 PM – 12:05 AM (+1d)",
+        "hi": "निशीथ काल पूजा: 11:17 PM – 12:05 AM (+1d)"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Shravana",
+        "bn": "শ্রাবণ",
+        "hi": "श्रावण"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Bharani",
+        "bn": "ভরণী",
+        "hi": "भरणी"
+      },
+      "remedy": {
+        "en": "Moon & Progeny Blessing (Sutra): Offer Tulsi leaf with Makhan-Mishri & silver flute to Bal Gopal for children's wellbeing.",
+        "bn": "সন্তান ও চন্দ্র কৃপা: নাড়ুগোপালকে তুলসীপত্রসহ মাখন-মিশ্রি নিবেদন করলে গৃহে সুখ ও সন্তানের উন্নতি হয়।",
+        "hi": "संतान व चंद्र बल: बाल गोपाल को तुलसी दल सहित माखन-मिश्री अर्पित करने से संतान व पारिवारिक सुख बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ वसुदेवसुतं देवं कंसचाणूरमर्दनम् । देवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम् ॥",
       "desc": {
-        "en": "Divine midnight advent of Lord Sri Krishna, supreme personality of Godhead and speaker of the Bhagavad Gita, born to destroy tyranny and re-establish Sanatana Dharma. Celebrated with fasting, jhula, and Dahi Handi.",
-        "bn": "ভগবান শ্রীকৃষ্ণের মথুরার কারাগারে ভাদ্র কৃষ্ণাষ্টমীর গভীর নিশীথে শুভাগমন। অহোরাত্র উপবাস, ঝুলন দোলানো, মাখনের ভোগ এবং আনন্দময় জন্মাষ্টমী মহোৎসব।",
-        "hi": "द्वापर युग में रोहिणी नक्षत्र की आधी रात को भगवान श्री कृष्ण का प्राकट्य। उपवास, लड्डू गोपाल का पंचामृत अभिषेक, झूला झुलाना और दही हांडी।"
+        "en": "Midnight incarnation of Lord Sri Krishna (8th avatar of Vishnu and speaker of the Bhagavad Gita). Celebrated with fasting till Nishita Kaal, Jhula, and Panchamrit Abhishek.",
+        "bn": "ভগবান শ্রীকৃষ্ণের মথুরায় গভীর নিশীথে পুণ্য আবির্ভাব তিথি। সারাদিন উপবাস, মধ্যরাত্রিতে গোপাল অভিষেক, ঝুলন ও মাখন-মিশ্রি ভোগ।",
+        "hi": "रोहिणी संयोग और निशीथ काल में भगवान श्री कृष्ण का पावन प्राकट्य। दिनभर व्रत, मध्यरात्रि पंचामृत अभिषेक और माखन-मिश्री भोग।"
       },
       "rituals": {
         "en": [
-          "Observe day-long fast until midnight avatar moment",
-          "Abhishek of Bal Gopal with milk, curd, ghee, honey, and fragrant Yamuna jal",
-          "Decorate swing (Jhula) with peacock feathers, butter (Makhan), and Tulsi leaves",
-          "Chant 'Hare Krishna Mahamantra' and recite Bhagavad Gita Chapter 4"
+          "Fast calmly through daytime till midnight Janmotsav",
+          "Abhishek of Bal Gopal with Panchamrit using conch shell",
+          "Offer Makhan, Mishri, Dhaniya Panjiri & Tulsi",
+          "Chant Hare Krishna Mahamantra & Gita Chapter 4"
         ],
         "bn": [
-          "মধ্যরাত্রি পর্যন্ত উপবাস ও কৃষ্ণনাম সংকীর্তন",
-          "লাড্ডু গোপালের বিগ্রহে শঙ্খ দিয়ে পঞ্চামৃত ও গঙ্গাজল অভিষেক",
-          "ময়ূরপুচ্ছ, নবনীত (মাখন) ও মিশ্রি সহযোগে সুসজ্জিত দোলনায় দোল দেওয়া",
-          "'হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে' মহামন্ত্র জপ"
+          "মধ্যরাত্রি পর্যন্ত উপবাস ও হরিনাম সংকীর্তন",
+          "শঙ্খ দিয়ে গোপালের পঞ্চামৃত অভিষেক",
+          "তুলসীসহ মাখন-মিশ্রি ও তালক্ষীর ভোগ",
+          "হরে কৃষ্ণ মহামন্ত্র ও গীতা চতুর্থ অধ্যায় পাঠ"
         ],
         "hi": [
-          "दिन भर व्रत रखकर भगवान कृष्ण की लीलाओं का श्रवण करें",
-          "मध्यरात्रि में शंख में गंगाजल व पंचामृत भरकर बाल गोपाल का अभिषेक करें",
-          "सुंदर पालने में झुलाएं, माखन-मिश्री, धनिए की पंजीरी का भोग लगाएं",
-          "हरे कृष्ण महामंत्र का अखंड कीर्तन और आरती संपन्न करें"
+          "मध्यरात्रि तक व्रत व कृष्ण भजन कीर्तन",
+          "शंख द्वारा पंचामृत व गंगाजल अभिषेक",
+          "तुलसी दल सहित माखन-मिश्री व धनिए की पंजीरी भोग",
+          "हरे कृष्ण महामंत्र जप व आरती"
         ]
       }
     },
@@ -770,25 +1195,26 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "id": "ganesh-chaturthi",
       "name": {
         "en": "Ganesh Chaturthi (Vinayaka Chavithi)",
-        "bn": "গণেশ চতুর্থী",
+        "bn": "শ্রীগণেশ চতুর্থী",
         "hi": "गणेश चतुर्थी (विनायक चतुर्थी)"
       },
-      "dateStr": "2025-08-26",
+      "dateStr": "2025-08-27",
       "date": {
-        "en": "August 26, 2025",
-        "bn": "২৬ আগস্ট, ২০২৫",
-        "hi": "२६ अगस्त २०२५"
+        "en": "August 27, 2025",
+        "bn": "২৭ আগস্ট, ২০২৫",
+        "hi": "२७ अगस्त २०२५"
       },
       "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
       },
       "tithi": {
-        "en": "Bhadrapada Shukla Chaturthi",
-        "bn": "ভাদ্রপদ শুক্লা চতুর্থী",
-        "hi": "भाद्रपद शुक्ल चतुर्थी"
+        "en": "Bhadrapada Shukla Chaturthi (Madhyahna)",
+        "bn": "ভাদ্র শুক্লা চতুর্থী (মধ্যাহ্ন)",
+        "hi": "भाद्रपद शुक्ल चतुर्थी (मध्याह्न)"
       },
+      "tithi_window": "1:55 PM – 3:44 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Vighnaharta",
@@ -797,49 +1223,68 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EF4444",
       "muhurat": {
-        "en": "Madhyahna Ganesha Puja: 11:04 AM – 01:32 PM",
-        "bn": "মধাহ্ন গণেশ পূজা মুহূর্ত: সকাল ১১:০৪ – দুপুর ০১:৩২",
-        "hi": "मध्याह्न गणेश पूजा: 11:04 AM – 01:32 PM"
+        "en": "Madhyahna Puja: 10:21 AM – 12:54 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:21 AM – 12:54 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:21 AM – 12:54 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Bhadrapada",
+        "bn": "ভাদ্র",
+        "hi": "भाद्रपद"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Ketu & Obstacle Removal (Lal Kitab + Sutra): Recite Ganapati Atharvashirsha and avoid moon-sighting at night on Shukla Chaturthi.",
+        "bn": "কেতু ও বাধা-নাশ উপায়: ২১টি দূর্বা নিবেদন করে গণপতি অথর্বশীর্ষ পাঠ এবং আজ রাতে চন্দ্রদর্শন বর্জন শাস্ত্রসম্মত।",
+        "hi": "केतु व विघ्न निवारण: 21 दूर्वा अर्पित कर गणपति अथर्वशीर्ष पाठ करें और भाद्रपद शुक्ल चतुर्थी को चंद्र दर्शन से बचें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
       "desc": {
-        "en": "Advent of Lord Ganesha, embodiment of intellect, auspicious beginnings, and remover of all obstacles (Vighnaharta). Celebrated with Pranapratistha of clay murtis and offering of Modakas.",
-        "bn": "সিদ্ধিদাতা গণেশের পুণ্য জন্মতিথি। সর্ববিঘ্ন বিনাশক ও সর্বাগ্রে পূজিত শ্রীগণেশের মূর্তি প্রতিষ্ঠা, মোদক নিবেদন এবং আনন্দময় উৎসব।",
-        "hi": "बुद्धि, रिद्धि-सिद्धि के दाता भगवान श्री गणेश का प्राकट्य दिवस। मिट्टी की मूर्ति की प्राण-प्रतिष्ठा, 21 मोदक व दूर्वा अर्पण।"
+        "en": "Midday advent of Lord Ganesha, remover of all obstacles and lord of wisdom. Devotees perform Pranapratistha of eco-friendly clay idols with 21 Durva grass blades & Modak.",
+        "bn": "সিদ্ধিদাতা ও বিঘ্নহর্তা শ্রীগণেশের মধ্যাহ্ন আবির্ভাব। মৃন্ময় মূর্তি প্রতিষ্ঠা, ২১টি দূর্বা, রক্তজবা ও মোদক নিবেদনের মহোৎসব।",
+        "hi": "बुद्धि व रिद्धि-सिद्धि के दाता भगवान श्री गणेश का प्राकट्य दिवस। मिट्टी की प्रतिमा की प्राण-प्रतिष्ठा, 21 दूर्वा व मोदक अर्पण।"
       },
       "rituals": {
         "en": [
-          "Establish eco-friendly clay Ganesha idol facing East during Madhyahna",
-          "Offer 21 blades of fresh Durva grass, red Hibiscus flowers, and Chandan",
-          "Offer freshly steamed Modakas, Laddoos, and Panchamrit",
-          "Recite Sri Ganapati Atharvashirsha Upanishad and Sankat Nashan Stotra"
+          "Install clay Ganesha idol facing East in Madhyahna",
+          "Offer 21 fresh Durva grass blades & red hibiscus",
+          "Present steamed Modakas & Laddoos",
+          "Recite Ganapati Atharvashirsha Upanishad"
         ],
         "bn": [
-          "মাটির তৈরি গণেশ বিগ্রহ স্থাপন করে প্রাণপ্রতিষ্ঠা ও ধ্যান",
-          "২১টি দূর্বাঘাস, রক্তজবা ও রক্তচন্দন দিয়ে পূজা সমর্পণ",
-          "মোদক, লাড্ডু ও পঞ্চামৃত ভোগ নিবেদন",
-          "শ্রী গণপতি অথর্বশীর্ষ স্তোত্র পাঠ ও সঙ্কটনাশন স্তোত্র জপ"
+          "মধ্যাহ্নে পূর্বমুখী মাটির গণেশ মূর্তি স্থাপন",
+          "২১টি দূর্বাঘাস ও লাল জবাফুল সমর্পণ",
+          "মোদক, লাড্ডু ও পঞ্চামৃত ভোগ",
+          "গণপতি অথর্বশীর্ষ ও সঙ্কটনাশন স্তোত্র পাঠ"
         ],
         "hi": [
-          "मध्याह्न काल में भगवान गणेश की प्रतिमा स्थापित कर षोडशोपचार पूजन करें",
-          "21 दूर्वा दल, लाल गुड़हल पुष्प और सिंदूर अर्पित करें",
-          "मोदक और मोतीचूर के लड्डू का प्रिय भोग लगाएं",
-          "गणपति अथर्वशीर्ष का 11 बार पाठ करें"
+          "मध्याह्न काल में मिट्टी के गणेश की स्थापना",
+          "21 दूर्वा दल व लाल गुड़हल अर्पित करें",
+          "मोदक व लड्डू का भोग लगाएं",
+          "गणपति अथर्वशीर्ष का पाठ करें"
         ]
       }
     },
     {
-      "id": "durga-puja",
+      "id": "mahalaya",
       "name": {
-        "en": "Durga Puja & Sharad Navratri",
-        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – দশমী)",
-        "hi": "शारदीय दुर्गा पूजा एवं विजयदशमी"
+        "en": "Mahalaya (Sarvapitri Amavasya)",
+        "bn": "মহালয়া (সর্বপিতৃ অমাবস্যা)",
+        "hi": "महालय (सर्वपितृ अमावस्या)"
       },
-      "dateStr": "2025-09-28",
+      "dateStr": "2025-09-21",
       "date": {
-        "en": "September 28, 2025",
-        "bn": "২৮ সেপ্টেম্বর, ২০২৫",
-        "hi": "२८ सितंबर २०२५"
+        "en": "September 21, 2025",
+        "bn": "২১ সেপ্টেম্বর, ২০২৫",
+        "hi": "२१ सितंबर २०२५"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -847,46 +1292,726 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "रविवार"
       },
       "tithi": {
-        "en": "Ashvina Shukla Saptami to Dashami",
-        "bn": "আশ্বিন শুক্লা সপ্তমী থেকে বিজয়া দশমী",
-        "hi": "अश्विन शुक्ल सप्तमी से विजयादशमी"
+        "en": "Pitru Paksha Amavasya (Debipaksha Eve)",
+        "bn": "মহালয়া অমাবস্যা (দেবীপক্ষের সূচনা)",
+        "hi": "सर्वपितृ अमावस्या (पितृ विसर्जन)"
       },
-      "category": "major",
+      "tithi_window": "12:17 AM – 1:24 AM (+1d)",
+      "category": "vrat",
       "badge": {
-        "en": "Mahishasura Mardini",
-        "bn": "জগজ্জননী দুর্গা",
-        "hi": "महिषासुर मर्दिनी"
+        "en": "Pitru Tarpan & Devi",
+        "bn": "পিতৃতর্পণ ও দেবীপক্ষ",
+        "hi": "पितृपक्ष समापन"
       },
-      "accentColor": "#BE123C",
+      "accentColor": "#475569",
       "muhurat": {
-        "en": "Sandhi Puja: Exact Ashtami-Navami junction (48 mins)",
-        "bn": "সন্ধিপূজা: মহাষ্টমী ও মহানবমীর পবিত্র সন্ধিক্ষণ (৪৮ মিনিট)",
-        "hi": "संधि पूजा: अष्टमी-नवमी का पावन संधिकाल"
+        "en": "Aparahna Muhurat: 12:42 PM – 3:08 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:42 PM – 3:08 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:42 PM – 3:08 PM"
       },
-      "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Bhadrapada",
+        "bn": "ভাদ্র",
+        "hi": "भाद्रपद"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Uttara Phalguni",
+        "bn": "উত্তরফল্গুনী",
+        "hi": "उत्तर फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Pitru Dosha & Surya-Rahu Pacification: Offer black sesame + Kusha water facing South in Aparahna and feed crows/cows.",
+        "bn": "পিতৃদোষ ও রাহু-সূর্য শান্তি: অপরাহ্নে দক্ষিণমুখী হয়ে কুশ-তিল-জল তর্পণ ও কাক/গরুকে অন্নদান পিতৃআশীর্বাদ এনে দেয়।",
+        "hi": "पितृदोष व राहु शांति: दक्षिणमुखी होकर तिल-कुश जल से तर्पण करें व कौवे-गाय को ग्रास दें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ या देवी सर्वभूतेषु मातृरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
       "desc": {
-        "en": "The grand cosmic festival commemorating Goddess Durga's victory over the demon Mahishasura. Revered across Bengal and India with Bodhon, Pushpanjali, Sandhi Puja with 108 lotuses, and heartfelt Bijoya Dashami.",
-        "bn": "বাঙালির শ্রেষ্ঠ উৎসব শারদীয়া দুর্গোৎসব। বোধন, নবপত্রিকা প্রবেশ, অঞ্জলি, ১০৮ পদ্ম সহযোগে সন্ধিপূজা, ধুনুচি নাচ এবং বিজয়ার আশীর্বাদ ও প্রীতি সম্মেলন।",
-        "hi": "आदिशक्ति मां दुर्गा द्वारा महिषासुर मर्दन और धर्म की पुनर्स्थापना। षष्ठी से विजयादशमी तक नवपत्रिका, संधि पूजा और सिंदूर खेला का महापर्व।"
+        "en": "Culmination of 16-day Pitru Paksha with sacred ancestor Tarpan and Chandi Path heralding Devi Paksha & Durga Puja across Bengal and India.",
+        "bn": "পিতৃপক্ষের সমাপ্তি ও দেবীপক্ষের শুভ সূচনা। ভোরবেলা পবিত্র নদীতে তর্পণ, চণ্ডীপাঠ এবং মা দুর্গার আগমনী আবাহন।",
+        "hi": "सोलह दिवसीय पितृपक्ष का समापन, समस्त पूर्वजों का तर्पण-श्राद्ध और शक्ति आराधना के नवरात्र पर्व का पावन प्रवेश द्वार।"
       },
       "rituals": {
         "en": [
-          "Nabapatrika (Kola Bou) holy bathing at sunrise and installation",
-          "Offer Pushpanjali with Bilva leaves and lotus on Maha Ashtami morning",
-          "Perform Sandhi Puja at the exact junction of Ashtami-Navami with 108 lamps & 108 lotuses",
-          "Sindoor Khela by married women and Bijoya Dashami warm embraces (Kula-kuli)"
+          "Offer Pitru Tarpan with water & black sesame facing South",
+          "Listen to or recite Mahishasura Mardini / Chandi Path at dawn",
+          "Donate food, cloth & ghee to needy in ancestors' honor",
+          "Light evening earthen lamp outdoors guiding ancestors"
         ],
         "bn": [
-          "ভোরে নবপত্রিকা বা কলাবউ স্নান ও দেবীর পাশে স্থাপন",
-          "মহাষ্টমীর সকালে উপবাস থেকে ভক্তিভরে পুষ্পাঞ্জলি নিবেদন",
-          "অষ্টমী-নবমীর সন্ধিক্ষণে ১০৮টি পদ্ম ও ১০৮টি প্রদীপ প্রজ্জ্বলন করে চামুণ্ডা রূপের সন্ধিপূজা",
-          "দশমীতে দেবীবরণ, সিঁদুর খেলা এবং বিজয়ার শুভ কোলাকুলি ও মিষ্টিমুখ"
+          "প্রভাতে নদী বা জলাশয়ে পিতৃপুরুষদের উদ্দেশ্যে তিল-জল তর্পণ",
+          "ভোরবেলা শ্রীশ্রী চণ্ডীপাঠ ও মহিষাসুরমর্দিনী শ্রবণ",
+          "পিতৃপুরুষের নামে অন্ন-বস্ত্র দান",
+          "সন্ধ্যায় গৃহপ্রাঙ্গণে প্রদীপ প্রজ্জ্বলন"
         ],
         "hi": [
-          "प्रातःकाल नवपत्रिका प्रवेश और महासप्तमी पूजन",
-          "महाअष्टमी पर निर्जल रहकर 108 कमल पुष्पों से पुष्पांजलि अर्पित करें",
-          "अष्टमी-नवमी के संधिकाल में 108 दीप जलाकर संधि पूजा संपन्न करें",
-          "दशमी पर विसर्जन, सिंदूर खेला और बड़ों के चरण स्पर्श कर 'विजया' की शुभकामनाएं लें"
+          "दक्षिण दिशा की ओर मुख कर पितरों को तिल-जल तर्पण",
+          "ब्राह्मण व जरूरतमंदों को सात्विक भोजन व दान",
+          "गाय, कुत्ते व कौवे को पंचबलि ग्रास दें",
+          "सायंकाल मुख्य द्वार पर पितृ-दीप जलाएं"
+        ]
+      }
+    },
+    {
+      "id": "sharad-navratri",
+      "name": {
+        "en": "Sharad Navratri (Ghatasthapana)",
+        "bn": "শারদীয়া নবরাত্রি ও কল্পারম্ভ",
+        "hi": "शारदीय नवरात्रि (घटस्थापना)"
+      },
+      "dateStr": "2025-09-22",
+      "date": {
+        "en": "September 22, 2025",
+        "bn": "২২ সেপ্টেম্বর, ২০২৫",
+        "hi": "२२ सितंबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Pratipada",
+        "bn": "আশ্বিন শুক্লা প্রতিপদ",
+        "hi": "अश्विन शुक्ल प्रतिपदा"
+      },
+      "tithi_window": "1:24 AM – 2:56 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Nine Nights of Shakti",
+        "bn": "নবরাত্রি সূচনা",
+        "hi": "नवरात्रि आरंभ"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:25 AM – 8:25 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:25 AM – 8:25 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:25 AM – 8:25 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Uttara Phalguni",
+        "bn": "উত্তরফল্গুনী",
+        "hi": "उत्तर फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Navagraha & Shukra Strength: Light pure ghee lamp daily and recite Argala Stotram / Siddha Kunjika Stotra.",
+        "bn": "নবগ্রহ ও শুক্র সুরক্ষা: প্রতিদিন সন্ধ্যায় ঘিয়ের প্রদীপ জ্বালিয়ে অর্গলা স্তোত্র ও দেবী কবচ পাঠ করুন।",
+        "hi": "नवग्रह व शक्ति रक्षा: प्रतिदिन शुद्ध घी की अखंड ज्योत व अर्गला/कुंजिका स्तोत्र का पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
+      "desc": {
+        "en": "Beginning of nine auspicious nights honoring the Navadurga forms of Adi Shakti with Kalash Ghatasthapana, fasting, and Devi Mahatmyam.",
+        "bn": "আদি শক্তি মা দুর্গার শারদীয়া নবরাত্রি ও প্রতিপদ কল্পারম্ভ। কলস স্থাপন, নয় দিনের শুদ্ধ সাধনা ও চণ্ডীপাঠের সূচনা।",
+        "hi": "आदिशक्ति मां दुर्गा के नौ स्वरूपों की महा-आराधना का शुभारंभ। शुभ मुहूर्त में कलश स्थापना, जौ बोना व नौ दिवसीय व्रत।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Ghatasthapana with barley seeds & holy water",
+          "Light Akhand Jyoti in South-East or altar center",
+          "Worship Shailputri Maa on Day 1",
+          "Observe sattvic diet avoiding tamasic foods"
+        ],
+        "bn": [
+          "শুদ্ধ ঘটে গঙ্গাজল ও পঞ্চপল্লব সহ ঘটস্থাপন",
+          "প্রদীপ প্রজ্জ্বলন ও চণ্ডীপাঠ সূচনা",
+          "প্রথমা তিথিতে শৈলপুত্রী দেবীর পূজা",
+          "সাত্ত্বিক ও সংযমী আহার"
+        ],
+        "hi": [
+          "शुभ मुहूर्त में जौ बोकर घटस्थापना करें",
+          "अखंड ज्योत प्रज्वलित कर शैलपुत्री पूजन करें",
+          "दुर्गा सप्तशती पाठ आरंभ करें",
+          "सात्विक फलाहार व्रत का संकल्प लें"
+        ]
+      }
+    },
+    {
+      "id": "durga-puja",
+      "name": {
+        "en": "Durga Puja (Maha Saptami – Ashtami & Sandhi Puja)",
+        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – সন্ধিপূজা)",
+        "hi": "शारदीय दुर्गा पूजा (महाष्टमी व संधि पूजा)"
+      },
+      "dateStr": "2025-09-30",
+      "date": {
+        "en": "September 30, 2025",
+        "bn": "৩০ সেপ্টেম্বর, ২০২৫",
+        "hi": "३० सितंबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Ashtami & Sandhi Kaal",
+        "bn": "আশ্বিন শুক্লা মহাষ্টমী ও সন্ধিক্ষণ",
+        "hi": "अश्विन शुक्ल महाष्टमी एवं संधि काल"
+      },
+      "tithi_window": "4:32 PM – 6:06 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Mahishasura Mardini",
+        "bn": "মহাষ্টমী ও সন্ধিপূজা",
+        "hi": "महाष्टमी पर्व"
+      },
+      "accentColor": "#BE123C",
+      "muhurat": {
+        "en": "Sandhi Puja (48m): 5:42 PM – 6:30 PM",
+        "bn": "সন্ধিপূজা ক্ষণ (৪৮ মি.): 5:42 PM – 6:30 PM",
+        "hi": "संधि पूजा (48 मिनट): 5:42 PM – 6:30 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Purva Ashadha",
+        "bn": "পূর্বাষাঢ়া",
+        "hi": "पूर्वाषाढ़ा"
+      },
+      "remedy": {
+        "en": "Rahu, Ketu & Fear Removal (Sutra): Light lotus/108 lamps during exact Sandhi Kaal and offer red hibiscus to Devi.",
+        "bn": "রাহু-কেতু ও বাধা ধ্বংস: সন্ধিপূজার ৪৮ মিনিটের সন্ধিক্ষণে প্রদীপ প্রজ্জ্বলন ও রক্তজবা পুষ্পাঞ্জলি অসীম সুরক্ষা দেয়।",
+        "hi": "राहु-केतु व संकट निवारण: संधि काल के 48 मिनट में दीप जलाकर देवी को लाल गुड़हल अर्पित करने से अभय प्राप्त होता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
+      "desc": {
+        "en": "Pinnacle of Durga Puja featuring Maha Ashtami Pushpanjali, Kumari Puja, and the sacred 48-minute Sandhi Puja at the exact astronomical Ashtami–Navami junction.",
+        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর exact ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
+        "hi": "शारदीय दुर्गा पूजा का चरम पर्व महाष्टमी व कन्या पूजन। अष्टमी-नवमी के सटीक 48 मिनट के संधिकाल में 108 कमल व दीपों से संधि पूजा।"
+      },
+      "rituals": {
+        "en": [
+          "Morning fast & Maha Ashtami Pushpanjali with Bilva leaves",
+          "Perform Kumari Puja honoring young girls",
+          "Light 108 earthen lamps & offer 108 lotuses at exact Sandhi Puja window",
+          "Perform Dhunuchi Arati in evening"
+        ],
+        "bn": [
+          "মহাষ্টমীর সকালে উপবাস থেকে বেলপাতা-ফুলে পুষ্পাঞ্জলি",
+          "কুমারী পূজা ও মাতৃবন্দনা",
+          "ঠিক সন্ধিক্ষণের ৪৮ মিনিটে ১০৮ প্রদীপ ও ১০৮ পদ্মে চামুণ্ডা পূজা",
+          "সন্ধ্যায় ধুনুচি আরতি"
+        ],
+        "hi": [
+          "महाष्टमी व्रत एवं बेलपत्र से पुष्पांजलि",
+          "कन्या पूजन व भोजन अर्पण",
+          "सटीक संधि पूजा समय में 108 दीप व कमल अर्पण",
+          "मां दुर्गा की भव्य संध्या आरती"
+        ]
+      }
+    },
+    {
+      "id": "dussehra-vijayadashami",
+      "name": {
+        "en": "Bijoya Dashami & Dussehra",
+        "bn": "বিজয়া দশমী ও দশেরা",
+        "hi": "विजयादशमी एवं दशहरा"
+      },
+      "dateStr": "2025-10-02",
+      "date": {
+        "en": "October 2, 2025",
+        "bn": "২ অক্টোবর, ২০২৫",
+        "hi": "२ अक्टूबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Dashami (Aparahna)",
+        "bn": "আশ্বিন শুক্লা দশমী",
+        "hi": "अश्विन शुक्ल दशमी"
+      },
+      "tithi_window": "7:01 PM – 7:11 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Triumph of Dharma",
+        "bn": "শুভ বিজয়া",
+        "hi": "विजय पर्व"
+      },
+      "accentColor": "#B91C1C",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:37 PM – 3:00 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:37 PM – 3:00 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:37 PM – 3:00 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Shravana",
+        "bn": "শ্রবণা",
+        "hi": "श्रवण"
+      },
+      "remedy": {
+        "en": "Shani & Victory Yoga (Aparahna): Worship Shami tree leaves and perform Aparajita Devi prayer in Aparahna.",
+        "bn": "শনি ও কর্ম-বিজয় উপায়: অপরাহ্নে অপরাজিতা পূজা ও শমীপত্র অর্পণ নতুন কর্মে সাফল্য এনে দেয়।",
+        "hi": "शनि व विजय योग: अपराह्न में शमी वृक्ष और अपराजिता देवी की पूजा करियर व कार्यों में विजय दिलाती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ रामो राजमणिः सदा विजयते रामं रमेशं भजे ॥",
+      "desc": {
+        "en": "Culmination of Durga Puja and Navratri celebrating Goddess Durga's victory over Mahishasura and Lord Rama's triumph over Ravana. Observed with Sindoor Khela, Shastra Puja & Bijoya greetings.",
+        "bn": "মা দুর্গার দেবীবরণ, সিঁদুর খেলা, বিসর্জন এবং বিজয়া দশমীর প্রীতি কোলাকুলি ও গুরুজন প্রণামের মহোৎসব।",
+        "hi": "भगवान श्री राम की रावण पर विजय, अपराजिता व शस्त्र पूजन, सिंदूर खेला और बड़ों से विजया का आशीर्वाद लेने का महापर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Aparajita Puja & Shami tree worship in Aparahna",
+          "Married women perform Sindoor Khela before Visarjan",
+          "Seek elders' blessings (Pronam) & exchange sweets",
+          "Burn symbolic effigies of ego (Ravana Dahan)"
+        ],
+        "bn": [
+          "অপরাহ্নে অপরাজিতা দেবী পূজা ও দর্পণ বিসর্জন",
+          "দেবীবরণ ও সিঁদুর খেলা",
+          "গুরুজনদের প্রণাম ও ছোটদের স্নেহাশীষ",
+          "বিজয়ার কোলাকুলি ও মিষ্টি বিতরণ"
+        ],
+        "hi": [
+          "अपराह्न में शस्त्र व अपराजिता देवी पूजन",
+          "सिंदूर खेला व मां की विदाई",
+          "शमी पत्र धारण व बड़ों का चरण स्पर्श",
+          "रावण दहन कर असत्य पर सत्य की विजय स्मरण"
+        ]
+      }
+    },
+    {
+      "id": "kojagari-lakshmi-puja",
+      "name": {
+        "en": "Kojagari Lakshmi Puja & Sharad Purnima",
+        "bn": "কোজাগরী লক্ষ্মীপূজা (শারদ পূর্ণিমা)",
+        "hi": "शरद पूर्णिमा (कोजागरी लक्ष्मी पूजा)"
+      },
+      "dateStr": "2025-10-06",
+      "date": {
+        "en": "October 6, 2025",
+        "bn": "৬ অক্টোবর, ২০২৫",
+        "hi": "६ अक्टूबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Ashvina Purnima (Midnight Vigil)",
+        "bn": "আশ্বিন কোজাগরী পূর্ণিমা",
+        "hi": "अश्विन शरद पूर्णिमा"
+      },
+      "tithi_window": "12:24 PM – 9:17 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Wealth & Moon Nectar",
+        "bn": "ধনলক্ষ্মী পূজা",
+        "hi": "अमृत वर्षा"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Nishita Kaal: 11:00 PM – 11:48 PM",
+        "bn": "নিশীথ কাল পূজা: 11:00 PM – 11:48 PM",
+        "hi": "निशीथ काल पूजा: 11:00 PM – 11:48 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Uttara Bhadrapada",
+        "bn": "উত্তরভাদ্রপদ",
+        "hi": "उत्तरभाद्रपद"
+      },
+      "remedy": {
+        "en": "Moon & Lakshmi Siddhi (Sutra #56): Place cow-milk Kheer under moonlight in a silver/clean vessel and eat next morning for vitality.",
+        "bn": "চন্দ্র-লক্ষ্মী যোগ (সূত্র #৫৬): খোলা আকাশের নিচে চন্দ্রালোকে পায়েস রেখে পরদিন গ্রহণ করলে চন্দ্রদোষ নাশ ও স্বাস্থ্য-ধন বৃদ্ধি হয়।",
+        "hi": "चंद्र-लक्ष्मी उपाय (सूत्र #56): चांदनी रात में खुले आकाश के नीचे खीर रखकर प्रातः प्रसाद ग्रहण करने से आरोग्य व धन बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॐ महालक्ष्म्यै नमः ॥",
+      "desc": {
+        "en": "Sacred full moon night of Goddess Mahalakshmi ('Ko Jagarti? — Who stays awake?'). Moon showers 16 kalas of healing nectar onto kheer placed beneath open moonlight.",
+        "bn": "বাঙালির ঘরে ঘরে কোজাগরী মা লক্ষ্মীর আরাধনা ও আলপনা। শাস্ত্রমতে আজ ১৬ কলায় পূর্ণ চন্দ্রের অমৃতকণা বর্ষিত হয়।",
+        "hi": "मां महालक्ष्मी के रात्रि जागरण की कोजागरी पूर्णिमा। सोलह कलाओं से युक्त चंद्रमा की चांदनी में खीर रखने से आरोग्य व अमृत कृपा मिलती है।"
+      },
+      "rituals": {
+        "en": [
+          "Draw rice-flour Alpona & Lakshmi footprints at doorway",
+          "Worship Goddess Lakshmi at Nishita / evening with Kauri & owl emblem",
+          "Offer coconut laddoo (Narkel Naru), paddy stalks & Kheer",
+          "Leave Kheer under open moonlight"
+        ],
+        "bn": [
+          "দরজায় চালের গুঁড়োর আলপনা ও লক্ষ্মীর পদচিহ্ন অঙ্কন",
+          "প্রদোষ ও নিশীথে লক্ষ্মী পাঁচালী পাঠ ও পূজা",
+          "নারকেল নাড়ু, খই, মুড়কি ও পায়েস ভোগ",
+          "চন্দ্রালোকে পায়েস স্থাপন"
+        ],
+        "hi": [
+          "प्रवेश द्वार पर स्वास्तिक व मां लक्ष्मी के पदचिह्न बनाएं",
+          "रात्रि में महालक्ष्मी स्तोत्र व कनकधारा पाठ",
+          "चांदनी में गाय के दूध की खीर रखें",
+          "रात्रि जागरण कर दीप दान करें"
+        ]
+      }
+    },
+    {
+      "id": "karwa-chauth",
+      "name": {
+        "en": "Karwa Chauth",
+        "bn": "করবা চৌথ ব্রত",
+        "hi": "करवा चौथ व्रत"
+      },
+      "dateStr": "2025-10-10",
+      "date": {
+        "en": "October 10, 2025",
+        "bn": "১০ অক্টোবর, ২০২৫",
+        "hi": "१० अक्टूबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
+      },
+      "tithi": {
+        "en": "Krishna Chaturthi (Chandrodaya)",
+        "bn": "কৃষ্ণা চতুর্থী (চন্দ্রোদয়)",
+        "hi": "कार्तिक कृष्ण चतुर्थी (चंद्रोदय)"
+      },
+      "tithi_window": "10:54 PM – 7:39 PM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Marital Harmony",
+        "bn": "দাম্পত্য ব্রত",
+        "hi": "अखंड सौभाग्य"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Puja: 5:15 PM – 6:45 PM · Moonrise: 7:42 PM",
+        "bn": "সন্ধ্যা পূজা: 5:15 PM – 6:45 PM · চন্দ্রোদয়: 7:42 PM",
+        "hi": "पूजा: 5:15 PM – 6:45 PM · चंद्रोदय: 7:42 PM"
+      },
+      "parana": {
+        "en": "Moonrise (Arghya): 7:42 PM",
+        "bn": "চন্দ্রোদয় ও অর্ঘ্য: 7:42 PM",
+        "hi": "चंद्रोदय व अर्घ्य: 7:42 PM"
+      },
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Krittika",
+        "bn": "কৃত্তিকা",
+        "hi": "कृत्तिका"
+      },
+      "remedy": {
+        "en": "Venus & Moon Harmony: Offer Arghya to rising Moon through sieve with raw milk & white flowers for relationship harmony.",
+        "bn": "শুক্র ও চন্দ্র মঙ্গল: চন্দ্রোদয়ের পর চালুনি ও কাঁচা দুধের অর্ঘ্যে দাম্পত্য সম্পর্ক মধুর ও স্থায়ী হয়।",
+        "hi": "शुक्र व चंद्र बल: चंद्रोदय पर चलनी से चंद्र दर्शन कर कच्चे दूध से अर्घ्य देने से दांपत्य प्रेम प्रगाढ़ होता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नमः शिवायै शर्वाण्यै सौभाग्यं सन्ततिं शुभाम् । प्रयच्छ भक्तियुक्तानां नारीणां हरवल्लभे ॥",
+      "desc": {
+        "en": "Sacred Nirjala fast observed by married women from sunrise until Moonrise for spouse's longevity, marital bliss, and Goddess Chauth Mata / Shiva-Parvati blessings.",
+        "bn": "দাম্পত্য কল্যাণ ও স্বামীর দীর্ঘায়ু কামনায় চন্দ্রোদয় পর্যন্ত নির্জলা উপবাস ও সন্ধ্যায় চন্দ্রকে অর্ঘ্য দানের পবিত্র ব্রত।",
+        "hi": "पति की दीर्घायु और अखंड सौभाग्य के लिए सूर्योदय से चंद्रोदय तक निर्जला व्रत एवं चंद्रमा को अर्घ्य देने का पावन पर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Take dawn Sargi meal before sunrise",
+          "Listen to Karwa Chauth Vrat Katha in afternoon",
+          "Break fast only after local Moonrise sight & Arghya",
+          "Seek spouse & elders' blessings"
+        ],
+        "bn": [
+          "সূর্যোদয়ের পূর্বে সরগী গ্রহণ করে নির্জলা সংকল্প",
+          "বিকেলে করবা চৌথ ব্রতকথা শ্রবণ",
+          "স্থানীয় চন্দ্রোদয়ের পর চন্দ্রার্ঘ্য দিয়ে উপবাস ভঙ্গ",
+          "গুরুজনদের প্রণাম"
+        ],
+        "hi": [
+          "सूर्योदय पूर्व सरगी ग्रहण कर व्रत संकल्प",
+          "सायंकाल करवा चौथ व्रत कथा का श्रवण",
+          "स्थानीय चंद्रोदय उपरांत अर्घ्य देकर व्रत खोलें",
+          "बड़ों के चरण स्पर्श कर आशीर्वाद लें"
+        ]
+      }
+    },
+    {
+      "id": "dhanteras",
+      "name": {
+        "en": "Dhanteras (Dhanvantari Trayodashi)",
+        "bn": "ধনতেরাস (ধন্বন্তরি ত্রয়োদশী)",
+        "hi": "धनतेरस (धन्वंतरि जयंती)"
+      },
+      "dateStr": "2025-10-18",
+      "date": {
+        "en": "October 18, 2025",
+        "bn": "১৮ অক্টোবর, ২০২৫",
+        "hi": "१८ अक्टूबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Krishna Trayodashi (Pradosh)",
+        "bn": "কৃষ্ণা ত্রয়োদশী (প্রদোষ কাল)",
+        "hi": "कार्तिक कृष्ण त्रयोदशी (प्रदोष)"
+      },
+      "tithi_window": "12:19 PM – 1:52 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Health & Wealth",
+        "bn": "ধন ও আরোগ্য",
+        "hi": "धन एवं आरोग्य"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Pradosh Kaal Puja: 5:09 PM – 7:33 PM",
+        "bn": "প্রদোষ কাল পূজা: 5:09 PM – 7:33 PM",
+        "hi": "प्रदोष काल पूजा: 5:09 PM – 7:33 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Uttara Phalguni",
+        "bn": "উত্তরফল্গুনী",
+        "hi": "उत्तर फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Health & Wealth Protection (Lal Kitab): Light 4-wick mustard-oil Yama Deepam outside doorway facing South in Pradosh Kaal.",
+        "bn": "আরোগ্য ও অর্থ রক্ষা: প্রদোষ কালে ঘরের বাইরে দক্ষিণমুখী চৌমুখী প্রদীপ (যমদীপ) জ্বালিয়ে ধনে বীজ ও ধাতু ক্রয় করুন।",
+        "hi": "आरोग्य व धन रक्षा: प्रदोष काल में मुख्य द्वार के बाहर दक्षिणमुखी चौमुखी यम दीपक प्रज्वलित करें व साबुत धनिया खरीदें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ नमो भगवते महासुदर्शनाय वासुदेवाय धन्वन्तरये ॥",
+      "desc": {
+        "en": "Commencement of the 5-day Deepavali festival honoring Lord Dhanvantari (God of Ayurveda), Kubera, and Yama Deepam for health and prosperity.",
+        "bn": "দীপাবলি পঞ্চোৎসবের প্রথম দিন — আয়ুর্বেদের জনক ভগবান ধন্বন্তরি ও কুবেরের পূজা, স্বর্ণ-রৌপ্য-পাত্র ক্রয় এবং দক্ষিণমুখী যমদীপ দান।",
+        "hi": "पंचदिवसीय दीपोत्सव का प्रथम दिन — आरोग्य देवता भगवान धन्वंतरि व कुबेर जी का पूजन, शुभ धातु क्रय व यम दीपदान।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Dhanvantari & Kubera Puja during Pradosh Kaal",
+          "Purchase brass/silver utensil, gold, or coriander seeds",
+          "Light South-facing 4-wick Yama Deepam outdoors",
+          "Prepare clean home entrance for Diwali"
+        ],
+        "bn": [
+          "প্রদোষ কালে ধন্বন্তরি, লক্ষ্মী ও কুবেরের পূজা",
+          "পিতল/রুপোর পাত্র, স্বর্ণ বা গোটা ধনে ক্রয়",
+          "সন্ধ্যায় বাইরে দক্ষিণমুখী যমপ্রদীপ প্রজ্জ্বলন",
+          "ঘর আলোকসজ্জার প্রস্তুতি"
+        ],
+        "hi": [
+          "प्रदोष काल में धन्वंतरि व कुबेर पूजन",
+          "सोना-चांदी, पीतल के बर्तन या धनिया क्रय करें",
+          "दक्षिण दिशा की ओर यम दीपदान करें",
+          "दीपोत्सव की स्वच्छता व सजावट"
+        ]
+      }
+    },
+    {
+      "id": "diwali",
+      "name": {
+        "en": "Diwali (Lakshmi Puja) & Kali Puja",
+        "bn": "দীপাবলি (মহালক্ষ্মী ও শ্যামা কালীপূজা)",
+        "hi": "दीपावली (महालक्ष्मी पूजन)"
+      },
+      "dateStr": "2025-10-20",
+      "date": {
+        "en": "October 20, 2025",
+        "bn": "২০ অক্টোবর, ২০২৫",
+        "hi": "२० अक्टूबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Amavasya (Pradosh Lakshmi / Nishita Kali)",
+        "bn": "দীপাবলি অমাবস্যা (প্রদোষ ও নিশীথ)",
+        "hi": "कार्तिक अमावस्या (प्रदोष काल)"
+      },
+      "tithi_window": "3:45 PM – 5:55 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Festival of Lights",
+        "bn": "আলোর মহোৎসব",
+        "hi": "दीपोत्सव"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Pradosh Kaal Puja: 5:07 PM – 7:31 PM",
+        "bn": "প্রদোষ কাল পূজা: 5:07 PM – 7:31 PM",
+        "hi": "प्रदोष काल पूजा: 5:07 PM – 7:31 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen mustard/ghee diyas in every corner & worship Shri Yantra in Pradosh/Nishita.",
+        "bn": "সর্বগ্রহ ও লক্ষ্মী-কালী কৃপা: প্রতিটি ঘরে ঘি ও সর্ষের তেলের প্রদীপ জ্বেলে শ্রীসূক্ত বা শ্যামা সঙ্গীতে গভীর কল্যাণ লাভ হয়।",
+        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाकर श्री सूक्त व कनकधारा स्तोत्र का पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ तमसो मा ज्योतिर्गमय । ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॥",
+      "desc": {
+        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya, Pradosh Lakshmi-Ganesh-Kuber Puja, and Midnight Shyama Kali Puja across Bengal.",
+        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষে মা মহালক্ষ্মী-গণেশ পূজা, গৃহ জুড়ে দীপাবলির প্রদীপ এবং গভীর নিশীথে মা শ্যামা কালীর মহাপূজা।",
+        "hi": "श्री राम के अयोध्या आगमन का महापर्व। प्रदोष व स्थिर लग्न में महालक्ष्मी, गणेश व कुबेर पूजन तथा संपूर्ण घर का दीप-अलंकृतीकरण।"
+      },
+      "rituals": {
+        "en": [
+          "Illuminate residence with rows of earthen oil/ghee Diyas",
+          "Perform Lakshmi-Ganesha-Kuber Puja in Pradosh Kaal",
+          "Worship Ma Shyama Kali in Nishita Kaal",
+          "Draw door rangoli/Alpona & share sweets"
+        ],
+        "bn": [
+          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্জ্বলন",
+          "প্রদোষে অলক্ষ্মী বিদায় ও লক্ষ্মী-গণেশ পূজা",
+          "নিশীথ কালে শ্রীশ্রী শ্যামা কালীর মহাপূজা",
+          "দরজায় আলপনা ও মিষ্টি বিতরণ"
+        ],
+        "hi": [
+          "प्रदोष व स्थिर लग्न में लक्ष्मी-गणेश-कुबेर पूजन",
+          "घर के प्रत्येक कोने में मिट्टी के दीपक प्रज्वलित करें",
+          "द्वार पर शुभ लाभ, स्वास्तिक व रंगोली सजाएं",
+          "श्री सूक्त व आरती उपरांत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "bhai-dooj",
+      "name": {
+        "en": "Bhai Dooj (Bhai Phonta / Yama Dwitiya)",
+        "bn": "ভাইফোঁটা (ভ্রাতৃদ্বিতীয়া)",
+        "hi": "भाई दूज (यम द्वितीया)"
+      },
+      "dateStr": "2025-10-23",
+      "date": {
+        "en": "October 23, 2025",
+        "bn": "২৩ অক্টোবর, ২০২৫",
+        "hi": "२३ अक्टूबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
+      },
+      "tithi": {
+        "en": "Kartika Shukla Dwitiya",
+        "bn": "কার্তিক শুক্লা ভ্রাতৃদ্বিতীয়া",
+        "hi": "कार्तिक शुक्ल द्वितीया"
+      },
+      "tithi_window": "8:17 PM – 10:47 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Sibling Grace",
+        "bn": "ভ্রাতৃদ্বিতীয়া",
+        "hi": "भ्रातृ स्नेह"
+      },
+      "accentColor": "#0EA5E9",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:29 PM – 2:47 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:29 PM – 2:47 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:29 PM – 2:47 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Vishakha",
+        "bn": "বিশাখা",
+        "hi": "विशाखा"
+      },
+      "remedy": {
+        "en": "Yama & Mars Shield: Apply white sandalwood + kajal/curd Phonta in Aparahna and exchange gifts harmoniously.",
+        "bn": "দীর্ঘায়ু ও ভ্রাতৃ-মঙ্গল: অপরাহ্নে শ্বেতচন্দন, দই ও কাজলের ফোঁটা দিয়ে প্রীতি-উপহার বিনিময় করুন।",
+        "hi": "यम-यमुना कृपा: अपराह्न मुहूर्त में चंदन-रोली तिलक कर मिष्ठान्न व उपहार आदान-प्रदान करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ভাইয়ের কপালে দিলাম ফোঁটা, যমের দুয়ারে পড়ল কাঁটা ॥",
+      "desc": {
+        "en": "Sacred day honoring brother-sister love and Yama-Yamuna's blessing. Sisters apply sandalwood/kajal/yogurt tilak (Phonta) praying for their brothers' immortality.",
+        "bn": "ভাইয়ের দীর্ঘায়ু কামনায় বোনদের চন্দন-দই-কাজলের ফোঁটা দান ('ভাইয়ের কপালে দিলাম ফোঁটা, যমের দুয়ারে পড়ল কাঁটা') ও আনন্দভোজ।",
+        "hi": "यम और यमुना के स्नेह से जुड़ा पावन भ्रातृद्वितीया पर्व। बहनें भाई के मस्तक पर रोली-अक्षत का तिलक कर दीर्घायु की प्रार्थना करती हैं।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Bhai Phonta / Tikka ritual during Aparahna",
+          "Place paddy, Durva & diya around brother's seat",
+          "Apply sandalwood, yogurt & kajal tilak",
+          "Serve festive lunch & exchange heartfelt gifts"
+        ],
+        "bn": [
+          "অপরাহ্নে আসনে ধান-দূর্বা, শঙ্খ ও প্রদীপ স্থাপন",
+          "চন্দন, দই ও কাজল দিয়ে ভাইয়ের কপালে ফোঁটা",
+          "ভাই ও বোনদের প্রীতি-উপহার বিনিময়",
+          "মধ্যাহ্নভোজ ও মিষ্টিমুখ"
+        ],
+        "hi": [
+          "अपराह्न में भाई को आसन पर बैठाकर आरती व तिलक करें",
+          "रोली, अक्षत व गोला भेंट करें",
+          "मिष्ठान्न खिलाकर दीर्घायु की कामना करें",
+          "स्नेहपूर्ण उपहार दें"
         ]
       }
     },
@@ -913,6 +2038,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "কার্তিক শুক্লা ষষ্ঠী",
         "hi": "कार्तिक शुक्ल षष्ठी"
       },
+      "tithi_window": "6:05 AM – 8:00 AM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Sun God Worship",
@@ -921,158 +2047,139 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EA580C",
       "muhurat": {
-        "en": "Sandhya Arghya: 05:08 PM | Usha Arghya: 06:18 AM",
-        "bn": "সন্ধ্যা অর্ঘ্য: বিকাল ০৫:০৮ | ঊষা অর্ঘ্য: সকাল ০৬:১৮",
-        "hi": "संध्या अर्घ्य: 05:08 PM | उषा अर्घ्य: 06:18 AM"
+        "en": "Sandhya Arghya: 5:02 PM | Usha Arghya (Next Day): 5:38 AM",
+        "bn": "সন্ধ্যা অর্ঘ্য: 5:02 PM | ঊষা অর্ঘ্য (পরদিন): 5:38 AM",
+        "hi": "संध्या अर्घ्य: 5:02 PM | उषा अर्घ्य (अगले दिन): 5:38 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Purva Ashadha",
+        "bn": "পূর্বাষাঢ়া",
+        "hi": "पूर्वाषाढ़ा"
+      },
+      "remedy": {
+        "en": "Surya, Health & Progeny Blessing (Sutra): Offer raw cow milk + water Arghya standing in river/pond facing Sun cleanly.",
+        "bn": "সূর্য, স্বাস্থ্য ও সন্তান মঙ্গল: সূর্যকে কাঁচা দুধ ও জলের অর্ঘ্য নিবেদন করলে নেত্র, অস্থি ও সন্তান-ভাগ্য সুদৃঢ় হয়।",
+        "hi": "सूर्य, स्वास्थ्य व संतान कृपा: जल में खड़े होकर सूर्य को कच्चे दूध व जल का अर्घ्य देने से आरोग्य व संतान सुख बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ एहि सूर्य सहस्त्रांशो तेजोराशे जगत्पते । अनुकम्पय मां भक्त्या गृहाणार्घ्यं दिवाकर ॥",
       "desc": {
-        "en": "Ancient Vedic mahaparva dedicated to the living Sun God (Pratyaksha Devata) and Chhathi Maiya. Observed with 36 hours of rigorous Nirjala waterless fast, standing in water to offer Arghya to setting and rising Sun.",
-        "bn": "প্রত্যক্ষ দেবতা ভগবান সূর্য এবং ছটী মাইয়ার পরম পবিত্র মহাব্রত। ৩৬ ঘণ্টার কঠোর নির্জলা উপবাস, পবিত্র নদী বা জলাশয়ে দাঁড়িয়ে অস্তগামী ও উদীয়মান সূর্যকে অর্ঘ্য দান।",
-        "hi": "भगवान सूर्य और छठी मइया की उपासना का अत्यंत कठिन चार दिवसीय महापर्व। नहाय-खाय, खरना, 36 घंटे का निर्जला व्रत और अस्ताचलगामी व उदीयमान सूर्य को अर्घ्य।"
+        "en": "Four-day Vedic mahaparva dedicated to Surya Bhagavan and Chhathi Maiya featuring 36-hour Nirjala fast and Arghya to both setting and next morning's rising Sun.",
+        "bn": "প্রত্যক্ষ দেবতা সূর্য ও ছটী মাইয়ার চার দিনের মহাব্রত — নহায়-খায়, খরনা, অস্তগামী সূর্যকে সন্ধ্যা অর্ঘ্য ও পরদিন প্রভাতে উদীয়মান সূর্যকে ঊষা অর্ঘ্য।",
+        "hi": "प्रत्यक्ष देव भगवान सूर्य व छठी मइया की उपासना का चार दिवसीय महापर्व — नहाय-खाय, खरना, सायंकालीन अर्घ्य एवं उषा अर्घ्य।"
       },
       "rituals": {
         "en": [
-          "Four-day observance: Nahay-Khay, Kharna, Sandhya Arghya, and Usha Arghya",
-          "Prepare pure Thekua prasad using wheat, jaggery, and pure desi ghee on earthen chulha",
-          "Stand waist-deep in water holding bamboo Soop loaded with fruits and Thekua",
-          "Offer cow milk and Arghya to the setting and rising Sun praying for progeny and health"
+          "Four-day austerity: Nahay-Khay, Kharna, Sandhya & Usha Arghya",
+          "Prepare pure Thekua in ghee & jaggery on clean stove",
+          "Arrange seasonal fruits & sugarcane in bamboo Soop",
+          "Offer Arghya to setting & next morning's rising Sun"
         ],
         "bn": [
-          "চার দিনের নিয়মনিষ্ঠ ব্রত: নহায়-খায়, খরনা, সন্ধ্যাকালীন অর্ঘ্য ও প্রাতঃকালীন ঊষা অর্ঘ্য",
-          "শুদ্ধ ঘৃত, আটা ও গুড় সহযোগে পবিত্র ঠেকুয়া প্রসাদ তৈরি",
-          "বাঁশের ডালা ও কূলোয় মৌসুমি ফল, আখ ও ঠেকুয়া সাজিয়ে নদীতে কোমর জলে দণ্ডায়মান",
-          "অস্তগামী ও উদয়কালীন সূর্যকে কাঁচা দুধ ও অর্ঘ্য নিবেদন করে ব্রত উদযাপন"
+          "চার দিনের সংযম: নহায়-খায়, খরনা, সন্ধ্যা অর্ঘ্য ও ঊষা অর্ঘ্য",
+          "শুদ্ধ ঘি ও গুড়ে পবিত্র ঠেকুয়া প্রসাদ",
+          "বাঁশের ডালা ও কুলোয় ফল, আখ ও প্রদীপ সাজানো",
+          "জলে দাঁড়িয়ে অস্ত ও উদয়কালীন সূর্যার্ঘ্য"
         ],
         "hi": [
-          "चार दिवसीय व्रत: नहाय-खाय, खरना, सायंकालीन अर्घ्य और प्रातःकालीन उषा अर्घ्य",
-          "शुद्ध घी, गेहूं के आटे और गुड़ से बना पवित्र ठेकुआ प्रसाद",
-          "बांस के सूप और दौरा में फल, गन्ना व ठेकुआ रखकर नदी-तालाब में कमर तक जल में खड़े होना",
-          "डूबते और उगते सूर्य को दूध व जल का अर्घ्य देकर संतान और परिवार के कल्याण की प्रार्थना"
+          "चार दिवसीय व्रत: नहाय-खाय, खरना, संध्या व उषा अर्घ्य",
+          "शुद्ध घी व गुड़ से पवित्र ठेकुआ प्रसाद निर्माण",
+          "बांस के सूप व दउरा में फल व गन्ना सजाएं",
+          "अस्ताचल व उदीयमान सूर्य को अर्घ्य"
         ]
       }
     },
     {
       "id": "devutthana-ekadashi",
       "name": {
-        "en": "Devutthana Ekadashi & Tulsi Vivah",
+        "en": "Devutthana (Prabodhini) Ekadashi & Tulsi Vivah",
         "bn": "দেবউত্থান একাদশী ও তুলসী বিবাহ",
         "hi": "देवउठनी एकादशी एवं तुलसी विवाह"
       },
-      "dateStr": "2025-11-01",
+      "dateStr": "2025-11-02",
       "date": {
-        "en": "November 1, 2025",
-        "bn": "১ নভেম্বর, ২০২৫",
-        "hi": "१ नवंबर २०२५"
+        "en": "November 2, 2025",
+        "bn": "২ নভেম্বর, ২০২৫",
+        "hi": "२ नवंबर २०२५"
       },
       "dayOfWeek": {
-        "en": "Saturday",
-        "bn": "শনিবার",
-        "hi": "शनिवार"
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
       },
       "tithi": {
         "en": "Kartika Shukla Ekadashi",
         "bn": "কার্তিক শুক্লা একাদশী",
         "hi": "कार्तिक शुक्ल एकादशी"
       },
-      "category": "vrat",
+      "tithi_window": "9:12 AM – 7:32 AM (+1d)",
+      "category": "ekadashi",
       "badge": {
         "en": "Auspicious Awakened",
-        "bn": "পুণ্য একাদশী",
+        "bn": "মহা একাদশী",
         "hi": "तुलसी विवाह"
       },
       "accentColor": "#10B981",
       "muhurat": {
-        "en": "Ekadashi Parana: 06:48 AM – 08:55 AM (Next Day)",
-        "bn": "একাদশী পারণ মুহূর্ত: পরদিন সকাল ০৬:৪৮ – সকাল ০৮:৫৫",
-        "hi": "एकादशी पारण: अगले दिन प्रातः 06:48 – 08:55"
+        "en": "Puja Window: 5:41 AM – 7:41 AM",
+        "bn": "প্রাতঃ পূজা মুহূর্ত: 5:41 AM – 7:41 AM",
+        "hi": "प्रातः पूजा मुहूर्त: 5:41 AM – 7:41 AM"
       },
+      "parana": {
+        "en": "Dwadashi Parana (Next Day): 5:41 AM – 7:32 AM",
+        "bn": "দ্বাদশী পারণ (পরদিন): 5:41 AM – 7:32 AM",
+        "hi": "द्वादशी पारण (अगले दिन): 5:41 AM – 7:32 AM"
+      },
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Purva Bhadrapada",
+        "bn": "পূর্বভাদ্রপদ",
+        "hi": "पूर्वभाद्रपद"
+      },
+      "remedy": {
+        "en": "Vishnu & Marital Harmony: Light ghee lamp beneath Tulsi plant in evening and break fast in next morning's Parana window.",
+        "bn": "বিষ্ণু ও দাম্পত্য মঙ্গল: সন্ধ্যায় তুলসী তলায় ঘিয়ের প্রদীপ জ্বালিয়ে পরদিন নির্দিষ্ট দ্বাদশী পারণ সময়ে ব্রত ভঙ্গ করুন।",
+        "hi": "विष्णु व दांपत्य कृपा: संध्या में तुलसी जी के समक्ष घी का दीपक जलाकर अगले दिन शुभ पारण काल में व्रत खोलें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ उत्तिष्ठोत्तिष्ठ गोविन्द त्यज निद्रां जगत्पते । त्वयि सुप्ते जगत्सुप्तमुत्थिते चोत्थितं जगत् ॥",
       "desc": {
-        "en": "Lord Vishnu awakens from His 4-month cosmic slumber (Chaturmas). Marks the solemn ceremonial wedding of Tulsi Devi with Lord Shaligram, unlocking all auspicious wedding and Griha Pravesh muhurats.",
-        "bn": "চাতুর্মাস্যের চার মাস যোগনিদ্রার পর শ্রীশ্রী নারায়ণের শুভ জাগরণ। তুলসী দেবীর সাথে শালগ্রাম শিলার পরম মাঙ্গলিক বিবাহ এবং বিবাহ ও গৃহপ্রবেশের শুভ মুহূর্ত উন্মোচন।",
-        "hi": "चार मास के चातुर्मास के पश्चात भगवान विष्णु का योगनिद्रा से जागरण। तुलसी जी और शालिग्राम जी का मंगल विवाह और सभी मांगलिक कार्यों का शुभारंभ।"
+        "en": "Lord Vishnu awakens from Chaturmas cosmic slumber. Devotees perform Tulsi Vivah with Lord Shaligram, unlocking auspicious marriage & Griha Pravesh muhurats.",
+        "bn": "চাতুর্মাস্যের পর শ্রীশ্রী হরির যোগনিদ্রা ভঙ্গ। তুলসী মঞ্চে শালগ্রাম শিলার সাথে তুলসী দেবীর বিবাহ ও শুভ মাঙ্গলিক কাজের সূচনা।",
+        "hi": "चार माह के चातुर्मास पश्चात भगवान विष्णु का जागरण। तुलसी-शालिग्राम विवाह तथा सभी मांगलिक विवाह मुहूर्तों का पुनरारंभ।"
       },
       "rituals": {
         "en": [
-          "Chant awakening shlokas to Lord Vishnu ringing bells and conch shells",
-          "Perform Tulsi Vivah by dressing Tulsi plant as bride and Shaligram as groom",
-          "Offer sugarcane, Singhada, Ber, and sweet potato to Sri Hari",
-          "Observe strict grains-free fast on Ekadashi tithi"
+          "Wake Lord Vishnu chanting awakening shlokas & blowing conch",
+          "Solemnize Tulsi–Shaligram wedding",
+          "Offer sugarcane, Ber & seasonal produce",
+          "Observe grain-free fast & break at Parana time"
         ],
         "bn": [
-          "শঙ্খধ্বনি ও ঘণ্টা বাজিয়ে ভগবান নারায়ণের জাগরণ আহ্বান",
-          "তুলসী মঞ্চ সাজিয়ে শালগ্রাম শিলার সাথে তুলসী দেবীর শাস্ত্রীয় বিবাহ সম্পাদন",
-          "আখ, পানিফল, মিষ্টি আলু ও ফলমূল নারায়ণের চরণে ভোগ নিবেদন",
-          "একাদশীর পবিত্র উপবাস পালন ও বিষ্ণু সহস্রনাম পাঠ"
+          "শঙ্খ ও ঘণ্টা বাজিয়ে নারায়ণের জাগরণ বন্দনা",
+          "তুলসী মঞ্চ সাজিয়ে শালগ্রাম-তুলসী বিবাহ",
+          "আখ, পানিফল ও ফলমূল নিবেদন",
+          "অন্ন-বর্জিত উপবাস ও পরদিন পারণ"
         ],
         "hi": [
-          "शंख-घंटी बजाकर 'उत्तिष्ठ गोविन्द' श्लोक से भगवान विष्णु को जगाएं",
-          "तुलसी के पौधे को लाल चुनरी ओढ़ाकर शालिग्राम जी से विवाह कराएं",
-          "गन्ना, सिंघाड़ा, बेर, शकरकंद और आंवले का भोग लगाएं",
-          "एकादशी का निराहार अथवा फलाहार व्रत रखकर विष्णु सहस्त्रनाम का पाठ करें"
-        ]
-      }
-    },
-    {
-      "id": "diwali",
-      "name": {
-        "en": "Diwali (Lakshmi Puja)",
-        "bn": "দীপাবলি ও শ্রী শ্রী লক্ষ্মী-কালীপূজা",
-        "hi": "दीपावली (महालक्ष्मी पूजन)"
-      },
-      "dateStr": "2025-11-19",
-      "date": {
-        "en": "November 19, 2025",
-        "bn": "১৯ নভেম্বর, ২০২৫",
-        "hi": "१९ नवंबर २०२५"
-      },
-      "dayOfWeek": {
-        "en": "Wednesday",
-        "bn": "বুধবার",
-        "hi": "बुधवार"
-      },
-      "tithi": {
-        "en": "Kartika Amavasya",
-        "bn": "কার্তিকী অমাবস্যা",
-        "hi": "कार्तिक अमावस्या"
-      },
-      "category": "major",
-      "badge": {
-        "en": "Festival of Lights",
-        "bn": "আলোর মহোৎসব",
-        "hi": "दीपोत्सव"
-      },
-      "accentColor": "#D97706",
-      "muhurat": {
-        "en": "Pradosh Kaal Lakshmi Puja: 05:40 PM – 07:35 PM",
-        "bn": "প্রদোষ কাল লক্ষ্মী-কালী পূজা: সন্ধ্যা ০৫:৪০ – রাত ০৭:৩৫",
-        "hi": "प्रदोष काल लक्ष्मी पूजा: सायं 05:40 – 07:35"
-      },
-      "shloka": "॥ ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॐ श्रीं ह्रीं श्रीं महालक्ष्म्यै नमः ॥",
-      "desc": {
-        "en": "The grand festival of lights celebrating the triumphant return of Lord Rama to Ayodhya, and invocation of Goddess Mahalakshmi and Lord Ganesha for sovereign wealth, virtue, and illumination of the soul.",
-        "bn": "তমসো মা জ্যোতির্গময়—অন্ধকার দূর করে আলোর বিজয় উৎসব। কার্তিকী অমাবস্যার প্রদোষে ধনদাত্রী মা মহালক্ষ্মী ও বিঘ্নহর্তা গণেশ এবং নিশীথে মা শ্যামার মহতী আরাধনা।",
-        "hi": "भगवान श्री राम के 14 वर्ष पश्चात अयोध्या आगमन पर दीपोत्सव। कार्तिक अमावस्या की निशा में मां महालक्ष्मी, भगवान गणेश और कुबेर जी की आराधना।"
-      },
-      "rituals": {
-        "en": [
-          "Illuminate the entire residence with rows of earthen mustard/sesame oil Diyas",
-          "Perform Lakshmi-Ganesha-Kuber Puja during Pradosh or Sthir Lagna (Vrishabha/Singha)",
-          "Draw intricate rice powder rangolis and Lakshmi lotus footprints at main doorway",
-          "Distribute traditional sweets, dry fruits, and gifts bringing joy and harmony"
-        ],
-        "bn": [
-          "গৃহ প্রাঙ্গণ ও আঙিনায় সারি সারি মাটির প্রদীপ ও মোমবাতি প্রজ্জ্বলন",
-          "স্থির লগ্নে মা মহালক্ষ্মী, গণেশ ও ধনপতি কুবেরের শ্রীশ্রী পূজা ও আরতি",
-          "প্রবেশদ্বারে চালের গুঁড়োর আলপনা ও মা লক্ষ্মীর চরণচিহ্ন অঙ্কন",
-          "মিষ্টিমুখ, আতশবাজির আনন্দ এবং পারস্পরিক শুভেচ্ছা বিনিময়"
-        ],
-        "hi": [
-          "प्रदोष अथवा स्थिर लग्न (वृषभ/सिंह) में महालक्ष्मी-गणेश-कुबेर पूजन",
-          "घर के प्रत्येक कोने में तिल के तेल या घी के मिट्टी के दीपक प्रज्वलित करें",
-          "मुख्य द्वार पर कुमकुम से 'शुभ लाभ', स्वास्तिक और मां लक्ष्मी के चरण चिह्न बनाएं",
-          "कनकधारा स्तोत्र और श्री सूक्त का श्रद्धापूर्वक पाठ करें"
+          "शंख-घंटा ध्वनि से श्रीहरि का जागरण",
+          "तुलसी-शालिग्राम मंगल विवाह",
+          "गन्ना, सिंघाड़ा व आंवला अर्पण",
+          "अन्न त्याग व्रत व पारण समय में फलाहार समाप्त"
         ]
       }
     },
@@ -1083,58 +2190,82 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "গীতা জয়ন্তী (মোক্ষদা একাদশী)",
         "hi": "गीता जयंती (मोक्षदा एकादशी)"
       },
-      "dateStr": "2025-11-30",
+      "dateStr": "2025-12-01",
       "date": {
-        "en": "November 30, 2025",
-        "bn": "৩০ নভেম্বর, ২০২৫",
-        "hi": "३० नवंबर २०२५"
+        "en": "December 1, 2025",
+        "bn": "১ ডিসেম্বর, ২০২৫",
+        "hi": "१ दिसंबर २०२५"
       },
       "dayOfWeek": {
-        "en": "Sunday",
-        "bn": "রবিবার",
-        "hi": "रविवार"
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
       },
       "tithi": {
         "en": "Margashirsha Shukla Ekadashi",
-        "bn": "মার্গশীর্ষ শুক্লা একাদশী",
+        "bn": "অগ্রহায়ণ (মার্গশীর্ষ) শুক্লা একাদশী",
         "hi": "मार्गशीर्ष शुक्ल एकादशी"
       },
+      "tithi_window": "9:29 PM – 7:01 PM (+1d)",
       "category": "jayanti",
       "badge": {
         "en": "Eternal Wisdom",
-        "bn": "গীতা বাণী",
+        "bn": "গীতা জয়ন্তী",
         "hi": "गीता ज्ञान"
       },
       "accentColor": "#8B5CF6",
       "muhurat": {
-        "en": "Gita Path & Puja: 07:15 AM – 11:30 AM",
-        "bn": "শ্রীমদ্ভগবদ্গীতা পাঠ ও অর্চনা: সকাল ০৭:১৫ – সকাল ১১:৩০",
-        "hi": "गीता पाठ व पूजन: प्रातः 07:15 – 11:30"
+        "en": "Puja Window: 5:59 AM – 7:59 AM",
+        "bn": "প্রাতঃ পূজা মুহূর্ত: 5:59 AM – 7:59 AM",
+        "hi": "प्रातः पूजा मुहूर्त: 5:59 AM – 7:59 AM"
       },
+      "parana": {
+        "en": "Dwadashi Parana (Next Day): 6:00 AM – 8:21 AM",
+        "bn": "দ্বাদশী পারণ (পরদিন): 6:00 AM – 8:21 AM",
+        "hi": "द्वादशी पारण (अगले दिन): 6:00 AM – 8:21 AM"
+      },
+      "hindu_month": {
+        "en": "Margashirsha",
+        "bn": "অগ্রহায়ণ",
+        "hi": "मार्गशीर्ष"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Revati",
+        "bn": "রেবতী",
+        "hi": "रेवती"
+      },
+      "remedy": {
+        "en": "Jupiter & Dharma Clarity: Recite Bhagavad Gita Chapter 12/15 and gift a Gita book to a sincere student.",
+        "bn": "ধর্ম ও গুরু-কৃপা: শ্রীমদ্ভগবদ্গীতার দ্বাদশ বা পঞ্চদশ অধ্যায় পাঠ এবং গীতা গ্রন্থ দান মানসিক দ্বন্দ্ব ও পিতৃ-বাধা দূর করে।",
+        "hi": "धर्म व ज्ञान बल: श्रीमद्भगवद्गीता के 12वें या 15वें अध्याय का पाठ व पुस्तक भेंट करने से पितृ व निर्णय बाधा दूर होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥",
       "desc": {
-        "en": "Advent of the immortal Bhagavad Gita spoken by Lord Sri Krishna to Arjuna on the battlefield of Kurukshetra. Bestows Moksha, clarifies righteous duty, and liberates from material bondage.",
-        "bn": "কুরুক্ষেত্রের পুণ্য রণাঙ্গনে ভগবান শ্রীকৃষ্ণ অর্জুনকে যে অমর সনাতন বাণী প্রদান করেছিলেন, সেই শ্রীমদ্ভগবদ্গীতার শুভ আবির্ভাব দিবস। মোক্ষদা একাদশী ও আত্মজ্ঞান লাভের তিথি।",
-        "hi": "कुरुक्षेत्र के पावन मैदान में भगवान श्री कृष्ण द्वारा अर्जुन को दिए गए श्रीमद्भगवद्गीता के अमर उपदेश का प्राकट्य दिवस। मोक्षदा एकादशी का पावन व्रत।"
+        "en": "Sacred anniversary of the Bhagavad Gita revealed by Lord Krishna to Arjuna at Kurukshetra, coinciding with Mokshada Ekadashi.",
+        "bn": "কুরুক্ষেত্র রণাঙ্গনে ভগবান শ্রীকৃষ্ণের মুখনিঃসৃত অমর শ্রীমদ্ভগবদ্গীতা উপদেশের শুভ আবির্ভাব তিথি ও মোক্ষদা একাদশী।",
+        "hi": "कुरुक्षेत्र में भगवान श्री कृष्ण द्वारा अर्जुन को दिए गए श्रीमद्भगवद्गीता उपदेश का पावन प्राकट्य दिवस एवं मोक्षदा एकादशी व्रत।"
       },
       "rituals": {
         "en": [
-          "Recite all 18 Chapters or selected verses of Srimad Bhagavad Gita",
-          "Worship the holy scripture Bhagavad Gita with flowers, incense, and Akshat",
-          "Observe Ekadashi fast praying for liberation of ancestors (Pitrus)",
-          "Distribute copies of the Bhagavad Gita to seekers and students"
+          "Worship the sacred Bhagavad Gita with flowers & lamp",
+          "Recite all 18 chapters or selected Gita verses",
+          "Observe Ekadashi fast for ancestors' liberation",
+          "Share copies of the Gita with students"
         ],
         "bn": [
-          "সম্পূর্ণ ১৮টি অধ্যায় অথবা অন্তত দ্বাদশ ও পঞ্চদশ অধ্যায় ভক্তিভরে পাঠ",
-          "শ্রীমদ্ভগবদ্গীতা গ্রন্থের পুষ্প, চন্দন ও প্রদীপ সহযোগে পূজা",
-          "পূর্বপুরুষদের আত্মার মোক্ষ কামনায় একাদশী ব্রত পালন",
-          "শিক্ষার্থী ও ভক্তদের মাঝে পবিত্র গীতা গ্রন্থ বিতরণ"
+          "পুষ্প-চন্দনে শ্রীমদ্ভগবদ্গীতা গ্রন্থ পূজা",
+          "গীতা অধ্যায় পাঠ ও শ্রবণ",
+          "একাদশীর অন্নহীন ব্রত পালন ও পরদিন পারণ",
+          "ভক্ত ও শিক্ষার্থীদের গীতা উপহার দান"
         ],
         "hi": [
-          "श्रीमद्भगवद्गीता के 18 अध्यायों अथवा गीता महात्म्य का सस्वर पाठ",
-          "गीता पुस्तक पर रोली, चंदन व पुष्प अर्पित कर आरती करें",
-          "पितरों की सद्गति व आत्म-कल्याण हेतु मोक्षदा एकादशी का व्रत रखें",
-          "विद्यार्थियों व धर्मप्रेमियों को श्रीमद्भगवद्गीता की प्रतियां भेंट करें"
+          "गीता ग्रंथ का रोली-चंदन से पूजन",
+          "श्रीमद्भगवद्गीता के अध्यायों का सस्वर पाठ",
+          "पितरों की शांति हेतु एकादशी उपवास व पारण",
+          "विद्यार्थियों को गीता भेंट करें"
         ]
       }
     }
@@ -1143,26 +2274,27 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
     {
       "id": "makar-sankranti",
       "name": {
-        "en": "Makar Sankranti",
-        "bn": "মকর সংক্রান্তি (পৌষ সংক্রান্তি)",
+        "en": "Makar Sankranti (Pongal)",
+        "bn": "মকর সংক্রান্তি (পৌষ পার্বণ)",
         "hi": "मकर संक्रांति"
       },
-      "dateStr": "2026-01-15",
+      "dateStr": "2026-01-14",
       "date": {
-        "en": "January 15, 2026",
-        "bn": "১৫ জানুয়ারি, ২০২৬",
-        "hi": "१५ जनवरी २०२६"
+        "en": "January 14, 2026",
+        "bn": "১৪ জানুয়ারি, ২০২৬",
+        "hi": "१४ जनवरी २०२६"
       },
       "dayOfWeek": {
-        "en": "Thursday",
-        "bn": "বৃহস্পতিবার",
-        "hi": "गुरुवार"
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
       },
       "tithi": {
         "en": "Solar Ingress into Capricorn (Uttarayan)",
         "bn": "সূর্যের মকর রাশিতে উত্তরায়ণ প্রবেশ",
         "hi": "सूर्य का मकर राशि में उत्तरायण प्रवेश"
       },
+      "tithi_window": "Sankranti: 3:07 PM",
       "category": "major",
       "badge": {
         "en": "Harvest & Solar",
@@ -1171,34 +2303,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#F59E0B",
       "muhurat": {
-        "en": "Punya Kaal: 07:15 AM – 12:45 PM",
-        "bn": "পুণ্যকাল স্নান ও দান: সকাল ০৭:১৫ – দুপুর ১২:৪৫",
-        "hi": "पुण्य काल: प्रातः 07:15 – दोपहर 12:45"
+        "en": "Punya Kaal: 3:07 PM – 5:12 PM (Ingress 3:07 PM)",
+        "bn": "পুণ্যকাল: 3:07 PM – 5:12 PM (সংক্রান্তি 3:07 PM)",
+        "hi": "पुण्य काल: 3:07 PM – 5:12 PM (संक्रांति 3:07 PM)"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Pausha",
+        "bn": "পৌষ",
+        "hi": "पौष"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Anuradha",
+        "bn": "অনুরাধা",
+        "hi": "अनुराधा"
+      },
+      "remedy": {
+        "en": "Lal Kitab & Sutra Remedy: Offer copper-vessel Surya Arghya with red sandalwood and donate black sesame + jaggery to elders.",
+        "bn": "সিদ্ধ সূত্র ও লাল কিতাব উপায়: তামার পাত্রে সূর্যার্ঘ্য ও কালো তিল-গুড় দান সূর্য ও শনি দোষ প্রশমন করে।",
+        "hi": "सिद्ध सूत्र व लाल किताब उपाय: तांबे के लोटे से सूर्य अर्घ्य व काले तिल-गुड़ का दान सूर्य-शनि दोष शांत करता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ सूर्याय नमः आदित्याय विद्महे प्रभाकराय धीमहि ॥",
       "desc": {
-        "en": "Sacred solar ingress into Makara (Capricorn) marking Uttarayan, the auspicious northern journey of the Sun. Celebrated with holy dips in sacred rivers, charity of sesame (til) & jaggery, and harvest kites.",
-        "bn": "সূর্যদেবের মকর রাশিতে উত্তরায়ণ গমন। পুণ্যস্নান, তিল-গুড় দান, পৌষ পার্বণের নতুন ধানের পিঠেপুলি উৎসব এবং পরম আধ্যাত্মিক শুভ সূচনা।",
-        "hi": "सूर्यदेव का मकर राशि में प्रवेश और उत्तरायण का शुभारंभ। गंगा स्नान, तिल-गुड़ का दान, पतंगबाजी और नव अन्न का पावन उत्सव।"
+        "en": "Sacred solar ingress into Makara (Capricorn) marking Uttarayan, the auspicious northern journey of the Sun. Celebrated with holy river dips, charity of sesame (til) & jaggery, and harvest feasts.",
+        "bn": "সূর্যদেবের মকর রাশিতে উত্তরায়ণ গমন। পুণ্যস্নান, তিল-গুড় দান, পৌষ পার্বণের নতুন ধানের পিঠেপুলি উৎসব এবং শুভ সূচনা।",
+        "hi": "सूर्यदेव का मकर राशि में प्रवेश और उत्तरायण का शुभारंभ। गंगा स्नान, तिल-गुड़ दान और नव अन्न का पावन उत्सव।"
       },
       "rituals": {
         "en": [
-          "Brahma Muhurta holy river dip or water infused with Ganga jal and sesame seeds",
-          "Surya Arghya with copper Kalash containing red sandalwood, Akshat, and flowers",
-          "Charity (Daan) of Til, Gur, warm blankets, and fresh grains to Brahmins and the needy",
-          "Consuming sesame-jaggery sweets (Til-Gud) for health and planetary harmony"
+          "Holy bath at dawn with sesame seeds in water",
+          "Surya Arghya in a copper Kalash facing East",
+          "Donate Til, jaggery, khichdi, and warm clothes",
+          "Share sesame-jaggery sweets for goodwill"
         ],
         "bn": [
-          "ব্রাহ্মমুহূর্তে গঙ্গাস্নান বা স্নানের জলে গঙ্গাজল ও তিল মিশিয়ে পবিত্র স্নান",
-          "তামার পাত্রে রক্তচন্দন, অক্ষত ও লাল ফুল সহযোগে ভগবান সূর্যকে অর্ঘ্য দান",
-          "তিল, গুড়, গরম বস্ত্র ও নতুন শস্য ব্রাহ্মণ ও দুঃস্থদের দান",
-          "পৌষ পার্বণের পিঠেপুলি ও তিলকুট ভক্ষণ এবং পারিবারিক সৌহার্দ্য রক্ষা"
+          "প্রাতঃকালে স্নানের জলে কালো তিল মিশিয়ে পুণ্যস্নান",
+          "তামার পাত্রে রক্তচন্দন ও লাল ফুল দিয়ে সূর্যার্ঘ্য",
+          "তিল, গুড়, খিচুড়ি ও শীতবস্ত্র দান",
+          "পৌষ পার্বণের পিঠেপুলি ও তিলকুট ভক্ষণ"
         ],
         "hi": [
-          "ब्रह्म मुहूर्त में पवित्र नदी में स्नान या गंगाजल-तिल मिश्रित जल से स्नान",
-          "तांबे के पात्र से रोली, अक्षत व लाल पुष्प डालकर सूर्यदेव को अर्घ्य दें",
-          "तिल, गुड़, कंबल, खिचड़ी और नए अन्न का ब्राह्मणों व जरूरतमंदों को दान",
-          "तिल-गुड़ का सेवन कर 'तिल-गुड़ घ्या आणि गोड गोड बोला' का सद्भाव फैलाना"
+          "प्रातः जल में तिल डालकर पवित्र स्नान",
+          "तांबे के पात्र में रोली व लाल पुष्प डालकर सूर्य को अर्घ्य",
+          "तिल, गुड़, खिचड़ी व ऊनी वस्त्रों का दान",
+          "तिल-गुड़ प्रसाद का वितरण"
         ]
       }
     },
@@ -1225,6 +2376,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মাঘ শুক্ল পঞ্চমী",
         "hi": "माघ शुक्ल पंचमी"
       },
+      "tithi_window": "2:28 AM – 1:46 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Wisdom & Arts",
@@ -1233,96 +2385,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EAB308",
       "muhurat": {
-        "en": "Puja Muhurat: 07:08 AM – 12:35 PM",
-        "bn": "পূজা ও অঞ্জলি মুহূর্ত: সকাল ০৭:০৮ – দুপুর ১২:৩৫",
-        "hi": "पूजा मुहूर्त: प्रातः 07:08 – दोपहर 12:35"
+        "en": "Madhyahna Puja: 10:42 AM – 12:54 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:42 AM – 12:54 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:42 AM – 12:54 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Magha",
+        "bn": "মাঘ",
+        "hi": "माघ"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Purva Bhadrapada",
+        "bn": "পূর্বভাদ্রপদ",
+        "hi": "पूर्वभाद्रपद"
+      },
+      "remedy": {
+        "en": "Budha & Guru Strength (Sutra): Keep North-East study desk bright & clean; offer yellow flowers for focus and speech clarity.",
+        "bn": "বুধ ও বৃহস্পতি বলবর্ধক উপায়: ঈশান কোণে পড়ার টেবিল পরিষ্কার রেখে মা সরস্বতীকে পলাশ ও হলুদ ফুল নিবেদন করুন।",
+        "hi": "बुध व गुरु बल उपाय: ईशान कोण में अध्ययन कक्ष स्वच्छ रखकर मां सरस्वती को पीले पुष्प अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ ऐं सरस्वत्यै नमः । या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता ॥",
       "desc": {
-        "en": "Adoration of Goddess Saraswati, divine embodiment of wisdom, music, arts, and speech. Marks the arrival of Vasant (Spring), initiation of Vidyarambha (Haathe-khori) for children.",
-        "bn": "জ্ঞান, বিদ্যা, সুর ও শিল্পের দেবী মা সরস্বতীর মহতী আরাধনা। বসন্ত ঋতুর শুভ আবাহন, শিশুদের বিদ্যারম্ভ বা হাতেখড়ি এবং হলুদ বাসন্তী সাজের মহোৎসব।",
-        "hi": "विद्या, बुद्धि, वाणी और संगीत की अधिष्ठात्री मां सरस्वती का पावन आविर्भाव दिवस। बच्चों का विद्यारंभ संस्कार और पीले वस्त्र धारण का विधान।"
+        "en": "Adoration of Goddess Saraswati, divine embodiment of wisdom, music, arts, and speech. Marks the arrival of Spring and Vidyarambha (Haathe-khori) for young learners.",
+        "bn": "জ্ঞান, বিদ্যা, সুর ও শিল্পের দেবী মা সরস্বতীর মহতী আরাধনা। বসন্ত ঋতুর আবাহন ও শিশুদের বিদ্যারম্ভ বা হাতেখড়ির পুণ্য তিথি।",
+        "hi": "विद्या, बुद्धि, वाणी और संगीत की अधिष्ठात्री मां सरस्वती का पावन आविर्भाव दिवस। विद्यारंभ संस्कार और पीले वस्त्र धारण का विधान।"
       },
       "rituals": {
         "en": [
-          "Wear yellow or white garments representing purity and sattva",
-          "Offer yellow marigold flowers, Palash blooms, and Ber (jujube fruit) to Goddess Saraswati",
-          "Consecrate books, pens, inkpots, and musical instruments at the lotus feet of the Devi",
-          "Perform Haathe-khori (chalk in hand) for toddlers beginning formal learning"
+          "Wear yellow or white sattvic garments",
+          "Offer marigold, Palash blooms, and Ber fruit",
+          "Bless books, pens, and musical instruments at the altar",
+          "Initiate Haathe-khori for young children"
         ],
         "bn": [
-          "হলুদ বা শ্বেত বসন পরিধান করে শুদ্ধ চিত্তে মাতৃবন্দনা",
-          "পলাশ ফুল, গাঁদা ফুল এবং কুল ফল দিয়ে বাগদেবীর চরণে পুষ্পাঞ্জলি প্রদান",
-          "বই, খাতা, কলম ও বাদ্যযন্ত্র দেবীর চরণে স্পর্শ করিয়ে পবিত্র আশীর্বাদ গ্রহণ",
-          "শিশুদের হাতেখড়ি দিয়ে প্রথম আনুষ্ঠানিক অক্ষর জ্ঞানের শুভ সূচনা"
+          "হলুদ বা শ্বেত বসন পরিধান করে মাতৃবন্দনা",
+          "পলাশ ফুল, গাঁদা ও কুল ফল নিবেদন করে পুষ্পাঞ্জলি",
+          "বই, খাতা, কলম ও বাদ্যযন্ত্র দেবীর চরণে স্থাপন",
+          "শিশুদের শুভ হাতেখড়ি অনুষ্ঠান"
         ],
         "hi": [
-          "पीले या श्वेत वस्त्र धारण कर देवी सरस्वती का आवाहन",
-          "मां सरस्वती को पीले गेंदे के पुष्प, पलाश और बेर का नैवेद्य अर्पित करें",
-          "पुस्तकों, कलम और वाद्य यंत्रों की पूजा कर विद्या की प्रार्थना करें",
-          "छोटे बच्चों का विद्यारंभ या पाटी-पूजन संस्कार संपन्न कराएं"
-        ]
-      }
-    },
-    {
-      "id": "holi",
-      "name": {
-        "en": "Holi & Dol Yatra",
-        "bn": "দোলযাত্রা ও হোলি (রঙোৎসব)",
-        "hi": "होली एवं धुलेंडी"
-      },
-      "dateStr": "2026-03-02",
-      "date": {
-        "en": "March 2, 2026",
-        "bn": "২ মার্চ, ২০২৬",
-        "hi": "२ मार्च २०२६"
-      },
-      "dayOfWeek": {
-        "en": "Monday",
-        "bn": "সোমবার",
-        "hi": "सोमवार"
-      },
-      "tithi": {
-        "en": "Phalguna Purnima",
-        "bn": "ফাল্গুনী পূর্ণিমা",
-        "hi": "फाल्गुन पूर्णिमा"
-      },
-      "category": "major",
-      "badge": {
-        "en": "Festival of Colors",
-        "bn": "রঙের মহোৎসব",
-        "hi": "रंगोत्सव"
-      },
-      "accentColor": "#EC4899",
-      "muhurat": {
-        "en": "Holika Dahan: 06:28 PM – 08:54 PM",
-        "bn": "হোলিকা দহন / চাঁচর: সন্ধ্যা ০৬:২৮ – রাত ০৮:৫৪",
-        "hi": "होलिका दहन: सायं 06:28 – रात्रि 08:54"
-      },
-      "shloka": "॥ राधे राधे गोविन्द गोविन्द राधे । वन्दे वृन्दावनचरं वन्दे गोपीमनोहरम् ॥",
-      "desc": {
-        "en": "The joyous festival of vibrant organic colors, divine love of Radha-Krishna, Dolotsav, and the burning of Holika symbolizing the triumph of righteousness and devotion over demonic hubris.",
-        "bn": "শ্রী শ্রী রাধাকৃষ্ণের ঝুলন ও দোলপূর্ণিমা মহোৎসব। অশুভ শক্তির বিনাশে ন্যায়ের জয় এবং আবির ও বসন্তের রঙের মাধ্যমে পরম প্রীতির আদান-প্রদান।",
-        "hi": "भक्त प्रह्लाद की भक्ति की विजय और होलिका दहन। राधा-कृष्ण के दिव्य प्रेम का रंगोत्सव, अबीर-गुलाल और सामाजिक सौहार्द का महापर्व।"
-      },
-      "rituals": {
-        "en": [
-          "Perform Holika Dahan bonfire with wood, cow dung cakes, and coconut offerings",
-          "Offer first organic Abir / Gulal at the lotus feet of Sri Radha Krishna and family elders",
-          "Play with herbal organic fragrant colors and flower petals",
-          "Distribute Gujiya, Thandai, and traditional festive delicacies"
-        ],
-        "bn": [
-          "সন্ধ্যায় চাঁচর বা হোলিকা দহন করে অশুভ আসুরিক শক্তির প্রতীকী ভস্মীকরণ",
-          "শ্রীশ্রী রাধাগোবিন্দের চরণে লাল ও বাসন্তী আবির নিবেদন করে আশীর্বাদ গ্রহণ",
-          "গুরুজনদের চরণে আবির দিয়ে প্রণাম ও পারস্পরিক মৈত্রীর রঙখেলা",
-          "মালপোয়া, জিলিপি, ঠাণ্ডাই ইত্যাদি প্রসাদ বিতরণ ও মিষ্টিমুখ"
-        ],
-        "hi": [
-          "सायंकाल होलिका दहन में रोली, अक्षत, गेहूं की बालियां और नारियल अर्पित करें",
-          "भगवान श्री राधा-कृष्ण और कुलदेवता को प्रथम अबीर-गुलाल अर्पित करें",
-          "बड़ों के चरण स्पर्श कर आशीर्वाद लें और हर्बल रंगों से होली खेलें",
-          "गुझिया, ठंडाई और पारंपरिक पकवानों का परस्पर आदान-प्रदान करें"
+          "पीले या श्वेत वस्त्र पहनकर देवी सरस्वती का पूजन",
+          "पीले गेंदे के पुष्प, पलाश व बेर अर्पित करें",
+          "पुस्तकें, कलम व वाद्य यंत्रों का पूजन",
+          "बच्चों का विद्यारंभ संस्कार करें"
         ]
       }
     },
@@ -1333,22 +2442,23 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মহা শিবরাত্রি",
         "hi": "महाशिवरात्रि"
       },
-      "dateStr": "2026-03-17",
+      "dateStr": "2026-02-15",
       "date": {
-        "en": "March 17, 2026",
-        "bn": "১৭ মার্চ, ২০২৬",
-        "hi": "१७ मार्च २०२६"
+        "en": "February 15, 2026",
+        "bn": "১৫ ফেব্রুয়ারি, ২০২৬",
+        "hi": "१५ फ़रवरी २०२६"
       },
       "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
       },
       "tithi": {
-        "en": "Phalguna Krishna Chaturdashi",
-        "bn": "ফাল্গুন কৃষ্ণ চতুর্দশী",
-        "hi": "फाल्गुन कृष्ण चतुर्दशी"
+        "en": "Krishna Chaturdashi (Nishita Kaal)",
+        "bn": "কৃষ্ণ চতুর্দশী (নিশীথ কাল)",
+        "hi": "कृष्ण चतुर्दशी (निशीथ काल)"
       },
+      "tithi_window": "5:05 PM – 5:34 PM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Supreme Vrat",
@@ -1357,41 +2467,228 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#6366F1",
       "muhurat": {
-        "en": "Nishita Kaal Puja: 12:09 AM – 01:00 AM",
-        "bn": "নিশীথ কাল পূজা: রাত ১২:০৯ – রাত ০১:০০",
-        "hi": "निशीथ काल पूजा: रात्रि 12:09 – 01:00"
+        "en": "Nishita Kaal: 11:26 PM – 12:14 AM (+1d)",
+        "bn": "নিশীথ কাল পূজা: 11:26 PM – 12:14 AM (+1d)",
+        "hi": "निशीथ काल पूजा: 11:26 PM – 12:14 AM (+1d)"
       },
-      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्यsource ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Magha",
+        "bn": "মাঘ",
+        "hi": "माघ"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Shravana",
+        "bn": "শ্রবণা",
+        "hi": "श्रवण"
+      },
+      "remedy": {
+        "en": "Moon, Rahu & Saturn Shield (Sutra #441): Offer raw milk + water on Shivling with 3-leaf Belpatra and chant Om Namah Shivaya 108x.",
+        "bn": "চন্দ্র, রাহু ও শনি শান্তি (সূত্র #৪৪১): শিবলিঙ্গে কাঁচা দুধ-জল ও অখণ্ড বেলপাতা অর্পণ করে ১০৮ বার 'ওঁ নমঃ শিবায়' জপ করুন।",
+        "hi": "चंद्र, राहु व शनि शांति (सूत्र #441): शिवलिंग पर कच्चा दूध-जल व अखंड बेलपत्र चढ़ाकर 'ॐ नमः शिवाय' की 1 माला जपें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥",
       "desc": {
-        "en": "The sacred cosmic night of Lord Shiva and Mata Parvati's divine wedding. Devotees observe strict waterless fast, continuous Rudrabhishek across the four praharas of night, and chant Maha Mrityunjaya mantra.",
-        "bn": "দেবাদিদেব মহাদেব ও মা পার্বতীর দিব্য বিবাহ ও পরম শক্তির মিলন রাত্রি। অহোরাত্র নির্জলা উপবাস, চার প্রহরে শিবলিঙ্গে পঞ্চামৃত অভিষেক ও রুদ্রপাঠ।",
-        "hi": "देवाधिदेव महादेव और माता पार्वती के दिव्य विवाह की परम पावन महारात्रि। निर्जला व्रत, चारों प्रहर रुद्राभिषेक और महामृत्युंजय मंत्र जप।"
+        "en": "Cosmic night of Lord Shiva and Mata Parvati's sacred union. Observed with fasting, four-prahara Rudrabhishek, and Maha Mrityunjaya chanting during Nishita Kaal.",
+        "bn": "দেবাদিদেব মহাদেব ও মা পার্বতীর দিব্য মিলন রাত্রি। অহোরাত্র উপবাস, চার প্রহরে শিবলিঙ্গে পঞ্চামৃত অভিষেক ও মহামৃত্যুঞ্জয় জপ।",
+        "hi": "देवाधिदेव महादेव और माता पार्वती के दिव्य विवाह की परम पावन महारात्रि। निर्जला व्रत, चारों प्रहर रुद्राभिषेक एवं महामृत्युंजय मंत्र जप।"
       },
       "rituals": {
         "en": [
-          "Observe Nirjala (waterless) or Phalahar fast through day and night",
-          "Four Prahara Abhishek on Shivling using Milk, Curd, Ghee, Honey, and Ganga water",
-          "Offer sacred Bilva leaves (Bel Patra), Dhatura, Bhasma, and Chandan",
-          "Maha Mrityunjaya Japa and Shiva Sahasranama chanting during Nishita Kaal midnight window"
+          "Observe Nirjala or Phalahar fast across day and night",
+          "Perform 4-Prahara Shivling Abhishek (Milk, Curd, Ghee, Honey, Ganga jal)",
+          "Offer unbroken 3-leaf Belpatra and white sandalwood",
+          "Chant Maha Mrityunjaya Mantra in Nishita Kaal"
         ],
         "bn": [
-          "দিন ও রাত্রি ব্যাপী ভক্তিভরে নির্জলা বা ফলাহার ব্রত পালন",
-          "শিবলিঙ্গে চার প্রহরে ক্রমান্বয়ে দুধ, দধি, ঘৃত, মধু ও গঙ্গাজল দিয়ে পঞ্চামৃত অভিষেক",
-          "অখণ্ড ত্রিনয়ন বেলপাতা, ধুতরো ফুল, ভস্ম ও শ্বেতচন্দন সমর্পণ",
-          "নিশীথ কালে ওঙ্কার ধ্বনি, রুদ্রাভিষেক এবং মহামৃত্যুঞ্জয় মন্ত্র জপ"
+          "দিন-রাত্রি নির্জলা বা ফলাহার ব্রত পালন",
+          "চার প্রহরে দুধ, দধি, ঘৃত, মধু ও গঙ্গাজলে অভিষেক",
+          "অখণ্ড ত্রিপত্র বেলপাতা, ধুতরো ও শ্বেতচন্দন অর্পণ",
+          "নিশীথ কালে রুদ্রাভিষেক ও মহামৃত্যুঞ্জয় জপ"
         ],
         "hi": [
-          "अहोरात्र निर्जला अथवा फलाहार व्रत का संकल्प लें",
-          "चारों प्रहर शिवलिंग पर पंचामृत (दूध, दही, घी, शहद, गंगाजल) से अभिषेक",
-          "अखंड बिल्वपत्र, धतूरा, भांग, भस्म और श्वेत चंदन अर्पित करें",
-          "निशीथ काल में ॐ नमः शिवाय व महामृत्युंजय मंत्र की 11 माला जपें"
+          "अहोरात्र निर्जला अथवा फलाहार व्रत का संकल्प",
+          "चारों प्रहर शिवलिंग का पंचामृत से अभिषेक",
+          "अखंड बिल्वपत्र, भस्म व श्वेत चंदन अर्पण",
+          "निशीथ काल में महामृत्युंजय जप व आरती"
+        ]
+      }
+    },
+    {
+      "id": "holi",
+      "name": {
+        "en": "Holi & Dol Yatra",
+        "bn": "দোলযাত্রা ও হোলি (রঙোৎসব)",
+        "hi": "होली एवं धुलेंडी"
+      },
+      "dateStr": "2026-03-03",
+      "date": {
+        "en": "March 3, 2026",
+        "bn": "৩ মার্চ, ২০২৬",
+        "hi": "३ मार्च २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Phalguna Purnima",
+        "bn": "ফাল্গুনী পূর্ণিমা",
+        "hi": "फाल्गुन पूर्णिमा"
+      },
+      "tithi_window": "5:56 PM – 5:07 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Festival of Colors",
+        "bn": "রঙের মহোৎসব",
+        "hi": "रंगोत्सव"
+      },
+      "accentColor": "#EC4899",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:56 AM – 8:56 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:56 AM – 8:56 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:56 AM – 8:56 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Magha",
+        "bn": "মঘা",
+        "hi": "मघा"
+      },
+      "remedy": {
+        "en": "Chandra & Mangal Harmony (Siddh Sutra): Light camphor & offer coconut in Holika fire for mental clarity and obstacle removal.",
+        "bn": "সিদ্ধ সূত্র উপায়: হোলিকা অগ্নিতে কর্পূর ও নারকেল আহুতি দিয়ে পূর্ণিমার চন্দ্রকে পায়েস অর্পণ করলে মানসিক অস্থিরতা দূর হয়।",
+        "hi": "सिद्ध सूत्र उपाय: होलिका अग्नि में कपूर व नारियल अर्पित कर पूर्णिमा की चंद्र-कृपा से मानसिक शांति प्राप्त होती है।"
+      },
+      "caution": {
+        "en": "Bhadra (Vishti Karana) Caution: 5:56 PM – 5:28 AM (+1d). Tie Rakhi / light Holika strictly after Bhadra concludes.",
+        "bn": "ভদ্রা কাল (বিষ্টি করণ) সতর্কতা: 5:56 PM – 5:28 AM (+1d)। এই সময় এড়িয়ে রাখী বা হোলিকা দহন করুন।",
+        "hi": "भद्रा (विष्टि करण) सावधानी: 5:56 PM – 5:28 AM (+1d)। भद्रा समाप्ति के उपरांत ही राखी या होलिका दहन शुभ है।"
+      },
+      "is_adhika": false,
+      "shloka": "॥ राधे राधे गोविन्द गोविन्द राधे । वन्दे वृन्दावनचरं वन्दे गोपीमनोहरम् ॥",
+      "desc": {
+        "en": "Celebration of divine love of Sri Radha-Krishna (Dolotsav), Holika Dahan on the previous evening avoiding Bhadra, and joyous spring colors.",
+        "bn": "শ্রীশ্রী রাধাকৃষ্ণের দোলপূর্ণিমা মহোৎসব। অশুভ শক্তির বিনাশে আগের সন্ধ্যায় ভদ্রামুক্ত কালে চাঁচর/হোলিকা দহন ও পরদিন আবির উৎসব।",
+        "hi": "भक्त प्रह्लाद की भक्ति की विजय, भद्रा-रहित प्रदोष में होलिका दहन और अगले दिन राधा-कृष्ण का पावन रंगोत्सव।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Holika Dahan on the preceding evening outside Bhadra Kaal",
+          "Offer first organic Abir at the feet of Sri Radha-Krishna",
+          "Play respectfully with herbal colors and flower petals",
+          "Share sweets and seek blessings of elders"
+        ],
+        "bn": [
+          "পূর্ব সন্ধ্যায় ভদ্রা কাল এড়িয়ে হোলিকা দহন বা চাঁচর",
+          "রাধাকৃষ্ণের চরণে পবিত্র আবির ও দোল নিবেদন",
+          "ভেষজ আবির ও ফুলে প্রীতি বিনিময়",
+          "মালপোয়া ও মিষ্টি বিতরণ করে গুরুজনদের প্রণাম"
+        ],
+        "hi": [
+          "पूर्व संध्या में भद्रा त्यागकर होलिका दहन पूजन",
+          "राधा-कृष्ण को प्रथम अबीर-गुलाल अर्पित करें",
+          "हर्बल गुलाल से सौहार्दपूर्ण होली खेलें",
+          "गुझिया व ठंडाई का पारंपरिक प्रसाद बांटें"
+        ]
+      }
+    },
+    {
+      "id": "chaitra-navratri",
+      "name": {
+        "en": "Chaitra Navratri, Ugadi & Gudi Padwa",
+        "bn": "বাসন্তী নবরাত্রি ও হিন্দু নবসংবৎসর",
+        "hi": "चैत्र नवरात्रि, गुड़ी पड़वा एवं नवसंवत्सर"
+      },
+      "dateStr": "2026-03-19",
+      "date": {
+        "en": "March 19, 2026",
+        "bn": "১৯ মার্চ, ২০২৬",
+        "hi": "१९ मार्च २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
+      },
+      "tithi": {
+        "en": "Chaitra Shukla Pratipada",
+        "bn": "চৈত্র শুক্লা প্রতিপদ",
+        "hi": "चैत्र शुक्ल प्रतिपदा"
+      },
+      "tithi_window": "6:53 AM – 4:52 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Vedic New Year",
+        "bn": "নব সংবৎসর",
+        "hi": "नव संवत्सर"
+      },
+      "accentColor": "#F97316",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:41 AM – 8:41 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:41 AM – 8:41 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:41 AM – 8:41 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Uttara Bhadrapada",
+        "bn": "উত্তরভাদ্রপদ",
+        "hi": "उत्तरभाद्रपद"
+      },
+      "remedy": {
+        "en": "Lagna & New Year Sankalp: Consume neem leaves + mishri at dawn (Ugadi/Gudi Padwa) and keep North-East sacred corner lit.",
+        "bn": "নববর্ষ উপায়: প্রাতঃকালে নিমপাতা-মিশ্রি গ্রহণ ও ঈশান কোণে ঘটস্থাপন বছরভর আরোগ্য ও সুরক্ষা দেয়।",
+        "hi": "नववर्ष उपाय: प्रातः नीम की कोंपलें व मिश्री ग्रहण कर ईशान कोण में घटस्थापना करने से वर्षभर आरोग्य रहता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ प्रथमं शैलपुत्री च द्वितीयं ब्रह्मचारिणी । तृतीयं चन्द्रघण्टेति कूष्माण्डेति चतुर्थकम् ॥",
+      "desc": {
+        "en": "Dawn of the Hindu Lunisolar New Year (Vikram Samvat & Shaka Samvat) and first day of 9-night Navadurga worship with Kalash Ghatasthapana.",
+        "bn": "হিন্দু নব-সংবৎসরের শুভ সূচনা এবং মা দুর্গার নয় রূপের বাসন্তী নবরাত্রি আরাধনা। ঘটস্থাপন ও চণ্ডীপাঠের নয় পবিত্র দিন।",
+        "hi": "हिंदू नव संवत्सर (विक्रम संवत) का शुभारंभ एवं शक्ति स्वरूपा मां दुर्गा की घटस्थापना सहित नौ दिवसीय उपासना।"
+      },
+      "rituals": {
+        "en": [
+          "Establish Kalash (Ghatasthapana) after morning bath",
+          "Light unbroken Akhand Jyoti for 9 nights",
+          "Recite Durga Saptashati / Chandi Path daily",
+          "Maintain sattvic fasting diet"
+        ],
+        "bn": [
+          "প্রাতঃস্নানের পর ঘটস্থাপন ও নবপত্রিকা পূজা",
+          "নয় দিন অখণ্ড প্রদীপ প্রজ্জ্বলন",
+          "দৈনিক শ্রীশ্রী চণ্ডীপাঠ ও নবদুর্গা বন্দনা",
+          "সাত্ত্বিক নিরামিষ ব্রত পালন"
+        ],
+        "hi": [
+          "शुभ मुहूर्त में जौ बोकर घटस्थापना करें",
+          "नौ दिनों तक अखंड ज्योति प्रज्वलित रखें",
+          "प्रतिदिन दुर्गा सप्तशती का पाठ करें",
+          "सात्विक फलाहार व्रत रखें"
         ]
       }
     },
     {
       "id": "ram-navami",
       "name": {
-        "en": "Ram Navami",
+        "en": "Sri Ram Navami",
         "bn": "শ্রীরাম নবমী",
         "hi": "श्री राम नवमी"
       },
@@ -1407,10 +2704,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "गुरुवार"
       },
       "tithi": {
-        "en": "Chaitra Shukla Navami",
-        "bn": "চৈত্র শুক্লা নবমী",
-        "hi": "चैत्र शुक्ल नवमी"
+        "en": "Chaitra Shukla Navami (Madhyahna)",
+        "bn": "চৈত্র শুক্লা নবমী (মধ্যাহ্ন)",
+        "hi": "चैत्र शुक्ल नवमी (मध्याह्न)"
       },
+      "tithi_window": "11:49 AM – 10:07 AM (+1d)",
       "category": "jayanti",
       "badge": {
         "en": "Divine Avatar",
@@ -1419,43 +2717,144 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#D97706",
       "muhurat": {
-        "en": "Madhyahna Kaal: 11:06 AM – 01:34 PM",
-        "bn": "মধাহ্ন জন্ম মুহূর্ত: সকাল ১১:০৬ – দুপুর ০১:৩৪",
-        "hi": "मध्याह्न पूजा मुहूर्त: 11:06 AM – 01:34 PM"
+        "en": "Madhyahna Puja: 11:49 AM – 12:55 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 11:49 AM – 12:55 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 11:49 AM – 12:55 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Ardra",
+        "bn": "আর্দ্রা",
+        "hi": "आर्द्रा"
+      },
+      "remedy": {
+        "en": "Surya & Dharma Alignment (Sutra): Recite Sri Rama Raksha Stotra or Sundarkand at noon to stabilize leadership and family peace.",
+        "bn": "ধর্ম ও সূর্য বল বৃদ্ধি: মধ্যাহ্নে শ্রীরাম রক্ষা স্তোত্র বা সুন্দরকাণ্ড পাঠ কর্মক্ষেত্রে মর্যাদা ও গৃহে শান্তি আনে।",
+        "hi": "सूर्य व धर्म बल उपाय: मध्याह्न में राम रक्षा स्तोत्र या सुंदरकांड पाठ नेतृत्व व पारिवारिक सुख बढ़ाता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ श्री रामचन्द्र कृपालु भजु मन हरण भवभय दारुणम् । नवकञ्ज लोचन कञ्ज मुख करकञ्ज पद कञ्जारुणम् ॥",
       "desc": {
-        "en": "Celebration of the birth of Maryada Purushottam Lord Sri Rama, seventh avatar of Lord Vishnu, in Ayodhya during Madhyahna (noon). Marks the grand culmination of Chaitra Navratri.",
-        "bn": "মোর্যাদা পুরুষোত্তম ভগবান শ্রীরামচন্দ্রের অযোধ্যায় শুভাগমন ও জন্মতিথি মহোৎসব। মধাহ্নকালে রামলালার চরণ বন্দনা ও রামায়ণ পাঠ।",
-        "hi": "मर्यादा पुरुषोत्तम भगवान श्री राम का अयोध्या में प्राकट्य दिवस। दोपहर 12 बजे जन्मोत्सव, शंखध्वनि, पंचामृत अभिषेक और रामचरितमानस पाठ।"
+        "en": "Noon birth anniversary of Maryada Purushottam Lord Sri Rama, seventh avatar of Vishnu, marking the auspicious culmination of Chaitra Navratri.",
+        "bn": "মর্যাদা পুরুষোত্তম ভগবান শ্রীরামচন্দ্রের অযোধ্যায় মধ্যাহ্নকালে শুভ আবির্ভাব তিথি ও বাসন্তী নবরাত্রির মহাপূর্ণাহুতি।",
+        "hi": "मर्यादा पुरुषोत्तम भगवान श्री राम का मध्याह्न काल में प्राकट्य दिवस और चैत्र नवरात्रि हवन-कन्या पूजन।"
       },
       "rituals": {
         "en": [
-          "Abhishek of Sri Rama idol with Panchamrit and fragrant Tulsi water at midday",
-          "Recite Sri Rama Raksha Stotra, Sundarkand, or Valmiki Ramayana",
-          "Perform Kanya Pujan honoring 9 young girls representing the Navadurgas",
-          "Distribute Panakam, Kosambari, and sweet prasad to all devotees"
+          "Perform Panchamrit Abhishek of Sri Rama at midday",
+          "Recite Rama Raksha Stotra or Sundarkand",
+          "Honor 9 young girls in Kanya Pujan",
+          "Share Panakam & prasad with devotees"
         ],
         "bn": [
-          "মধাহ্নে দ্বিপ্রহরে শালগ্রাম শিলা বা রামলালার বিগ্রহে পঞ্চামৃত ও তুলসীযুক্ত গঙ্গাজল অভিষেক",
-          "শ্রীরাম রক্ষা স্তোত্র এবং সুন্দরকাণ্ড পাঠ",
-          "বাসন্তী নবরাত্রির সমাপ্তিতে কুমারী পূজা ও অন্নদান",
+          "মধ্যাহ্নে পঞ্চামৃত ও তুলসীজলে রামলালার অভিষেক",
+          "শ্রীরাম রক্ষা স্তোত্র ও সুন্দরকাণ্ড পাঠ",
+          "কুমারী পূজা ও অন্নদান",
           "পায়েস ও পঞ্চামৃত প্রসাদ বিতরণ"
         ],
         "hi": [
-          "मध्याह्न काल में प्रभु राम का पंचामृत अभिषेक व नयनाभिराम श्रृंगार",
-          "राम रक्षा स्तोत्र, सुंदरकांड अथवा अखंड रामायण का पाठ",
-          "नौ कन्याओं का पाद-पूजन कर उन्हें भोजन व दक्षिणा अर्पित करें (कन्या पूजन)",
-          "पंजीरी, पंचामृत और तुलसीदल का महाप्रसाद वितरित करें"
+          "दोपहर 12 बजे पंचामृत अभिषेक व श्रृंगार",
+          "राम रक्षा स्तोत्र या सुंदरकांड का पाठ",
+          "नौ कन्याओं का पूजन एवं भोजन",
+          "पंजीरी व पंचामृत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "hanuman-jayanti",
+      "name": {
+        "en": "Hanuman Jayanti",
+        "bn": "হনুমান জয়ন্তী",
+        "hi": "हनुमान जयंती"
+      },
+      "dateStr": "2026-04-02",
+      "date": {
+        "en": "April 2, 2026",
+        "bn": "২ এপ্রিল, ২০২৬",
+        "hi": "२ अप्रैल २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
+      },
+      "tithi": {
+        "en": "Chaitra Shukla Purnima",
+        "bn": "চৈত্র শুক্লা পূর্ণিমা",
+        "hi": "चैत्र शुक्ल पूर्णिमा"
+      },
+      "tithi_window": "7:06 AM – 7:41 AM (+1d)",
+      "category": "jayanti",
+      "badge": {
+        "en": "Strength & Devotion",
+        "bn": "বজরংবলী",
+        "hi": "संकटमोचन"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:28 AM – 8:28 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:28 AM – 8:28 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:28 AM – 8:28 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Shani & Manglik Relief (Lal Kitab): Offer jasmine oil + sindoor Chola to Hanumanji and distribute sweet boondi.",
+        "bn": "শনি ও মাঙ্গলিক দোষ শান্তি: চামেলি তেল-সিঁদুর অর্পণ করে সুন্দরকাণ্ড বা হনুমান চালিশা পাঠ করুন।",
+        "hi": "शनि व मंगल दोष शांति: चमेली तेल व सिंदूर का चोला अर्पित कर सुंदरकांड या हनुमान चालीसा पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ अतुलितबलधामं हेमशैलाभदेहं दनुजवनकृशानुं ज्ञानिनामग्रगण्यम् ॥",
+      "desc": {
+        "en": "Birth celebration of Lord Hanuman (Sankatmochan), the invincible symbol of courage, selfless service, and protection against Saturn/Mars afflictions.",
+        "bn": "সঙ্কটমোচন শ্রীহনুমানের পুণ্য আবির্ভাব তিথি — শনি-মঙ্গল পীড়া নিবারণ এবং অসীম সাহস ও ভক্তির উৎস।",
+        "hi": "संकटमोचन श्री हनुमान जी का प्राकट्य उत्सव — शनि व मंगल दोष निवारण तथा अपार बल, बुद्धि व भक्ति का पावन दिवस।"
+      },
+      "rituals": {
+        "en": [
+          "Chant Hanuman Chalisa & Bajrang Baan at dawn",
+          "Offer saffron sindoor, jasmine oil & sweet boondi",
+          "Recite Sundarkand chapter of Ramcharitmanas",
+          "Distribute prasad and help elders"
+        ],
+        "bn": [
+          "প্রভাতে হনুমান চালিশা ও সুন্দরকাণ্ড পাঠ",
+          "সিঁদুর-তেল ও লাড্ডু ভোগ নিবেদন",
+          "রামনাম সংকীর্তন",
+          "দুঃস্থদের মিষ্টি ও অন্ন দান"
+        ],
+        "hi": [
+          "प्रातः हनुमान चालीसा व सुंदरकांड पाठ",
+          "चमेली तेल, सिंदूर व बूंदी के लड्डू का भोग",
+          "श्री राम नाम कीर्तन",
+          "जरूरतमंदों को प्रसाद वितरण"
         ]
       }
     },
     {
       "id": "pohela-boishakh",
       "name": {
-        "en": "Pohela Boishakh (Bengali New Year)",
+        "en": "Pohela Boishakh & Baisakhi (Mesha Sankranti)",
         "bn": "পয়লা বৈশাখ (শুভ নববর্ষ)",
-        "hi": "पोहेला बैशाख (मेष संक्रांति)"
+        "hi": "बैसाखी एवं पोहेला बैसाख (मेष संक्रांति)"
       },
       "dateStr": "2026-04-15",
       "date": {
@@ -1471,8 +2870,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "tithi": {
         "en": "Mesha Sankranti / 1st Boishakh",
         "bn": "মেষ সংক্রান্তি / ১লা বৈশাখ",
-        "hi": "मेष संक्रांति / बैसाखी"
+        "hi": "मेष संक्रांति / वैसाख प्रारंभ"
       },
+      "tithi_window": "Sankranti: 9:32 AM",
       "category": "major",
       "badge": {
         "en": "Cultural New Year",
@@ -1481,96 +2881,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#DC2626",
       "muhurat": {
-        "en": "Haalkhata & Lakshmi-Ganesh Puja: 07:30 AM – 11:45 AM",
-        "bn": "হালখাতা ও গণেশ-লক্ষ্মী পূজা: সকাল ০৭:৩০ – সকাল ১১:৪৫",
-        "hi": "बहीखाता पूजन: प्रातः 07:30 – 11:45"
+        "en": "Punya Kaal: 5:16 AM – 9:16 AM (Ingress 9:32 AM)",
+        "bn": "পুণ্যকাল: 5:16 AM – 9:16 AM (সংক্রান্তি 9:32 AM)",
+        "hi": "पुण्य काल: 5:16 AM – 9:16 AM (संक्रांति 9:32 AM)"
       },
-      "shloka": "॥ ॐ गं गणपतये नमः । ॐ श्रीं ह्रीं क्लीं ग्लौं गं गणपतये वर वरद सर्वजनं मे वशमानय स्वाहा ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Shatabhisha",
+        "bn": "শতভিষা",
+        "hi": "शतभिषा"
+      },
+      "remedy": {
+        "en": "Vyapar & Budha-Shukra Boost: Draw Swastika with vermilion on fresh ledger/notebook and feed green fodder or sweets.",
+        "bn": "ব্যবসা উন্নতি উপায়: নতুন খাতায় সিঁদুর দিয়ে স্বস্তিক এঁকে গণেশ-লক্ষ্মী বন্দনা অর্থনৈতিক সমৃদ্ধি আনে।",
+        "hi": "व्यापार वृद्धि उपाय: नए बहीखाते पर रोली से स्वास्तिक बनाकर गणेश-लक्ष्मी पूजन से स्थिर समृद्धि मिलती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ गं गणपतये नमः । ॐ श्रीं महालक्ष्म्यै नमः ॥",
       "desc": {
-        "en": "Bengali New Year celebration (Noboborsho) coinciding with Mesha Sankranti and Baisakhi. Traders inaugurate new ledger books (Haalkhata), worship Lakshmi-Ganesh, and pray for peace, abundance, and prosperity.",
-        "bn": "বাঙালির প্রাণের মহোৎসব শুভ নববর্ষ। নতুন খাতা উন্মোচন বা হালখাতা, সিদ্ধিদাতা গণেশ ও মা লক্ষ্মীর পূজা, নতুন বস্ত্র পরিধান এবং প্রীতি ও ভালোবাসার আদান-প্রদান।",
-        "hi": "मेष संक्रांति और नव संवत् का पावन पर्व। व्यापारी वर्ग द्वारा नवीन बहीखाता (हालखाता) पूजन, मां लक्ष्मी और भगवान गणेश की विशेष आराधना।"
+        "en": "Bengali New Year (Noboborsho) and Baisakhi following Mesha Sankranti. Traders inaugurate Haalkhata account books with Lakshmi-Ganesh Puja.",
+        "bn": "বাঙালির প্রাণের মহোৎসব শুভ নববর্ষ। নতুন লাল খেরোর খাতা বা হালখাতা উন্মোচন, সিদ্ধিদাতা গণেশ ও মা লক্ষ্মীর আরাধনা।",
+        "hi": "सौर नववर्ष व वैसाखी पर्व। व्यापारी प्रतिष्ठानों में नवीन बहीखाता पूजन, गणेश-लक्ष्मी अर्चना और सुख-समृद्धि की कामना।"
       },
       "rituals": {
         "en": [
-          "Temple darshan at dawn and worship of Lord Ganesha and Goddess Lakshmi",
-          "Consecrate new commercial ledgers (Haalkhata) with Swastika and vermilion",
-          "Wear traditional ethnic garments (Lal-Paad Dhoti/Saree)",
-          "Exchange 'Subho Noboborsho' greetings, sweets, and traditional Bengali feasts"
+          "Morning elders' blessings and temple darshan",
+          "Haalkhata ledger consecration with Swastika",
+          "Wear fresh traditional clothes",
+          "Exchange festive sweets & greetings"
         ],
         "bn": [
-          "প্রভাতে গৃহের গুরুজনদের প্রণাম ও মন্দিরে গিয়ে গণেশ-লক্ষ্মীর পূজা",
-          "ব্যবসায়ীদের নতুন লাল খেরোর খাতায় সিঁদুর ও স্বস্তিক এঁকে হালখাতা অনুষ্ঠান",
-          "নতুন পোশাক পরিধান করে আত্মীয়-পরিজনদের মিষ্টিমুখ ও শুভেচ্ছা বিনিময়",
-          "পান্তা-ইলিশ বা ঐতিহ্যবাহী মিষ্টি ও পদ সহযোগে নববর্ষের মধ্যাহ্নভোজন"
+          "প্রভাতে গুরুজনদের প্রণাম ও মন্দির দর্শন",
+          "লাল খেরোর খাতায় স্বস্তিক এঁকে হালখাতা পূজা",
+          "নতুন বস্ত্র পরিধান",
+          "মিষ্টিমুখ ও 'শুভ নববর্ষ' বিনিময়"
         ],
         "hi": [
-          "प्रातःकाल गणेश जी और लक्ष्मी जी का पूजन कर नए कार्यों का संकल्प लें",
-          "व्यापारिक प्रतिष्ठानों में नवीन बहीखाते पर स्वास्तिक बनाकर पूजन करें",
-          "पारंपरिक परिधान पहनकर बड़ों का आशीर्वाद लें",
-          "मिष्ठान्न वितरण कर नववर्ष की मंगलकामनाएं साझा करें"
-        ]
-      }
-    },
-    {
-      "id": "chaitra-navratri",
-      "name": {
-        "en": "Chaitra Navratri & Gudi Padwa",
-        "bn": "বাসন্তী নবরাত্রি ও গুড়ি পাড়বা",
-        "hi": "चैत्र नवरात्रि एवं नवसंवत्सर"
-      },
-      "dateStr": "2026-04-17",
-      "date": {
-        "en": "April 17, 2026",
-        "bn": "১৭ এপ্রিল, ২০২৬",
-        "hi": "१७ अप्रैल २०२६"
-      },
-      "dayOfWeek": {
-        "en": "Friday",
-        "bn": "শুক্রবার",
-        "hi": "शुक्रवार"
-      },
-      "tithi": {
-        "en": "Chaitra Shukla Pratipada",
-        "bn": "চৈত্র শুক্লা প্রতিপদ",
-        "hi": "चैत्र शुक्ल प्रतिपदा"
-      },
-      "category": "major",
-      "badge": {
-        "en": "Vedic New Year",
-        "bn": "নব সংবৎসর",
-        "hi": "नव संवत्सर"
-      },
-      "accentColor": "#F97316",
-      "muhurat": {
-        "en": "Ghatasthapana: 06:14 AM – 10:18 AM",
-        "bn": "ঘটস্থাপন ও নবদুর্গা আবাহন: সকাল ০৬:১৪ – সকাল ১০:১৮",
-        "hi": "घटस्थापना मुहूर्त: प्रातः 06:14 – 10:18"
-      },
-      "shloka": "॥ प्रथमं शैलपुत्री च द्वितीयं ब्रह्मचारिणी । तृतीयं चन्द्रघण्टेति कूष्माण्डेति चतुर्थकम् ॥",
-      "desc": {
-        "en": "Beginning of the Hindu Vedic New Year (Vikram Samvat) and nine auspicious days honoring Goddess Durga across her Navadurga forms, culminating in sacred Ram Navami.",
-        "bn": "হিন্দু নব সংবৎসরের শুভ সূচনা এবং মা দুর্গার নয় দিব্য রূপের বাসন্তী আরাধনা। ঘটস্থাপন, উপবাস এবং আত্মশুদ্ধির নয়টি পবিত্র দিবস।",
-        "hi": "हिंदू नव संवत्सर का पावन आरंभ और शक्ति स्वरूपा मां दुर्गा के नौ रूपों की उपासना। घटस्थापना, अखंड ज्योति और नौ दिन का व्रत।"
-      },
-      "rituals": {
-        "en": [
-          "Establish Kalash (Ghatasthapana) with holy soil, barley (Jau), and mango leaves",
-          "Light unbroken Akhand Jyoti lamp for 9 sacred nights",
-          "Recite Durga Saptashati (Devi Mahatmyam) chapters daily",
-          "Observe sattvic diet or fasting avoiding onion, garlic, and grains"
-        ],
-        "bn": [
-          "তামার ঘটে গঙ্গাজল, পঞ্চপল্লব, আম্রপল্লব ও ডাব স্থাপন করে ঘটস্থাপন",
-          "নয় দিন ব্যাপী দেবী দুর্গার সামনে অখণ্ড প্রদীপ প্রজ্জ্বলন",
-          "শ্রী শ্রী চণ্ডীপাঠ ও নবদুর্গা স্তোত্র পাঠ",
-          "সাত্ত্বিক নিরামিষ আহার গ্রহণ ও সংযম পালন"
-        ],
-        "hi": [
-          "मिट्टी की वेदी पर जौ बोकर शुभ मुहूर्त में घटस्थापना करें",
-          "नवरात्र पर्यंत अखंड दीपक प्रज्वलित रखें",
-          "प्रतिदिन दुर्गा सप्तशती का पाठ और दुर्गा चालीसा का जप करें",
-          "सात्विक फलाहार व्रत रखकर शक्ति की उपासना करें"
+          "प्रातः बड़ों का आशीर्वाद व मंदिर दर्शन",
+          "नवीन बहीखाते पर स्वास्तिक बनाकर पूजन",
+          "नए पारंपरिक वस्त्र धारण",
+          "मिष्ठान्न वितरण व शुभकामनाएं"
         ]
       }
     },
@@ -1581,58 +2938,160 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অক্ষয় তৃতীয়া",
         "hi": "अक्षय तृतीया (आखा तीज)"
       },
-      "dateStr": "2026-04-19",
+      "dateStr": "2026-04-20",
       "date": {
-        "en": "April 19, 2026",
-        "bn": "১৯ এপ্রিল, ২০২৬",
-        "hi": "१९ अप्रैल २०२६"
+        "en": "April 20, 2026",
+        "bn": "২০ এপ্রিল, ২০২৬",
+        "hi": "२० अप्रैल २०२६"
       },
       "dayOfWeek": {
-        "en": "Sunday",
-        "bn": "রবিবার",
-        "hi": "रविवार"
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
       },
       "tithi": {
         "en": "Vaishakha Shukla Tritiya",
         "bn": "বৈশাখ শুক্লা তৃতীয়া",
         "hi": "वैशाख शुक्ल तृतीया"
       },
+      "tithi_window": "10:49 AM – 7:28 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Eternal Prosperity",
         "bn": "অক্ষয় সমৃদ্ধি",
-        "hi": "अक्षय पुण्य"
+        "hi": "अबूझ मुहूर्त"
       },
       "accentColor": "#CA8A04",
       "muhurat": {
-        "en": "Gold Buying & Puja: 05:48 AM – 12:18 PM",
-        "bn": "স্বর্ণ ক্রয় ও পূজা মুহূর্ত: ভোর ০৫:৪৮ – দুপুর ১২:১৮",
-        "hi": "सोना क्रय व पूजा मुहूर्त: प्रातः 05:48 – दोपहर 12:18"
+        "en": "Auspicious Morning: 5:12 AM – 8:12 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:12 AM – 8:12 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:12 AM – 8:12 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Vaishakha",
+        "bn": "বৈশাখ",
+        "hi": "वैशाख"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Rohini",
+        "bn": "রোহিণী",
+        "hi": "रोहिणी"
+      },
+      "remedy": {
+        "en": "Shukra & Guru Abundance (Lal Kitab): Donate cool drinking water pot (Ghada), rice, and barley; keep silver coin cleanly in North vault.",
+        "bn": "লক্ষ্মী ও বৃহস্পতি কৃপা: জলভরা মাটির কলসি, চাল ও যব দান এবং উত্তর দিকের আলমারিতে রূপোর কয়েন স্থাপন করুন।",
+        "hi": "लक्ष्मी व गुरु कृपा: जल से भरा मिट्टी का घड़ा, चावल व जौ दान करें तथा उत्तर दिशा की तिजोरी में चांदी का सिक्का रखें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ नमो भगवते वासुदेवाय । ॐ श्रीं महालक्ष्म्यै नमः ॥",
       "desc": {
-        "en": "Day of inexhaustible spiritual merit and unending wealth consecrated by Lord Vishnu and Goddess Lakshmi. Perfect astrological tithi for new ventures, charity, and buying gold or real estate.",
-        "bn": "অক্ষয় পুণ্য ও চিরন্তন সমৃদ্ধির শুভ দিন। এই তিথিতে সম্পাদিত যেকোনো সৎকর্ম, দান, স্বর্ণ ক্রয় ও নতুন ব্যবসার সূচনা অক্ষয় ফল প্রদান করে।",
-        "hi": "अक्षय पुण्य और धन-समृद्धि का सर्वसिद्ध अबूझ मुहूर्त। स्वर्ण क्रय, नवीन व्यापार प्रारंभ, दान और भगवान परशुराम जयंती का पावन दिवस।"
+        "en": "Unfailing Abujh Muhurat consecrated by Lord Vishnu & Goddess Lakshmi. Charity, new business launches, property purchases, and gold multiply eternally.",
+        "bn": "অক্ষয় পুণ্য ও সমৃদ্ধির সর্বশ্রেষ্ঠ তিথি। এই দিনে দান, স্বর্ণ ক্রয় ও নতুন শুভ সূচনা চিরস্থায়ী ফল প্রদান করে।",
+        "hi": "अक्षय पुण्य और धन-समृद्धि का सर्वसिद्ध अबूझ मुहूर्त। स्वर्ण खरीद, नवीन व्यापार, दान एवं परशुराम जयंती का पावन दिवस।"
       },
       "rituals": {
         "en": [
-          "Worship Lord Vishnu and Goddess Lakshmi with white lotus flowers and Akshat",
-          "Purchase gold, silver, or new metallic vessels as a token of Lakshmi's arrival",
-          "Donate water, barley (Jau), earthen pots (Ghada), and food to the underprivileged",
-          "Inaugurate new business contracts, property registrations, or investments"
+          "Worship Lord Vishnu & Mahalakshmi at dawn",
+          "Buy gold, silver, or sacred utensils",
+          "Donate water pots, fans, and food to travelers",
+          "Launch auspicious contracts or investments"
         ],
         "bn": [
-          "শ্রীবিষ্ণু ও মা লক্ষ্মীর শ্রীচরণে শ্বেতপদ্ম, তুলসী ও অক্ষত নিবেদন",
-          "গৃহে মা লক্ষ্মীর স্থায়ী নিবাসের কামনায় স্বর্ণ বা রৌপ্য অলঙ্কার ক্রয়",
-          "জলভরা মাটির কলসি, ছাতা, পাখা ও শস্য দুঃস্থদের দান",
-          "নতুন প্রতিষ্ঠান, দোকান বা শুভ বিনিয়োগের শুভ সূচনা"
+          "শ্রীবিষ্ণু ও মা লক্ষ্মীর চরণে পদ্ম ও তুলসী অর্পণ",
+          "স্বর্ণ বা রৌপ্য অলঙ্কার ক্রয়",
+          "জলভরা কলসি, ছাতা ও খাদ্য দান",
+          "নতুন ব্যবসা বা গৃহ-সঙ্কল্প শুরু"
         ],
         "hi": [
-          "भगवान विष्णु और मां लक्ष्मी का कनकधारा स्तोत्र से पूजन करें",
-          "सोने-चांदी के आभूषण अथवा नए बर्तन क्रय करना अत्यंत शुभ माना जाता है",
-          "मिट्टी का घड़ा, पंखा, छाता, जौ और शीतल जल का दान करें",
-          "नवीन व्यापार, गृह प्रवेश या वाहन क्रय का अबूझ मुहूर्त लाभ उठाएं"
+          "श्री विष्णु-लक्ष्मी पूजन व कनकधारा स्तोत्र पाठ",
+          "सोने-चांदी या नए पात्रों का क्रय",
+          "जल का घड़ा, पंखा, छाता व अन्न दान",
+          "नए कार्य व निवेश का अबूझ मुहूर्त"
+        ]
+      }
+    },
+    {
+      "id": "jamai-shashthi",
+      "name": {
+        "en": "Jamai Shashthi & Aranya Shashthi",
+        "bn": "জামাই ষষ্ঠী (অরণ্য ষষ্ঠী)",
+        "hi": "अरण्य षष्ठी (जमाई षष्ठी)"
+      },
+      "dateStr": "2026-06-20",
+      "date": {
+        "en": "June 20, 2026",
+        "bn": "২০ জুন, ২০২৬",
+        "hi": "२० जून २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Jyeshtha Shukla Shashthi",
+        "bn": "জ্যৈষ্ঠ শুক্লা ষষ্ঠী",
+        "hi": "ज्येष्ठ शुक्ल षष्ठी"
+      },
+      "tithi_window": "5:00 PM – 3:47 PM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Family & Progeny",
+        "bn": "পারিবারিক বন্ধন",
+        "hi": "पारिवारिक पर्व"
+      },
+      "accentColor": "#059669",
+      "muhurat": {
+        "en": "Auspicious Morning: 4:52 AM – 7:52 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:52 AM – 7:52 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:52 AM – 7:52 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Jyeshtha",
+        "bn": "জ্যৈষ্ঠ",
+        "hi": "ज्येष्ठ"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Magha",
+        "bn": "মঘা",
+        "hi": "मघा"
+      },
+      "remedy": {
+        "en": "Jupiter & Putrakaraka Blessing: Tie turmeric-dyed sacred thread (Shaat) and offer seasonal mango/jackfruit to elders.",
+        "bn": "সন্তান ও দাম্পত্য মঙ্গল: মা ষষ্ঠীর হলুদ সুতো ধারণ করে আম-জাম-কাঁঠাল ও তালের পাখা দিয়ে আশীর্বাদ গ্রহণ করুন।",
+        "hi": "संतान व सुख उपाय: माता षष्ठी को मौसमी फल अर्पित कर बड़ों से रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ षष्ठी देव्यै नमस्तस्यै वरेण्यै वरदायै च ॥",
+      "desc": {
+        "en": "Revered Bengali family observance honoring Devi Shashthi (guardian of children and progeny) alongside warm family feasts welcoming daughters and sons-in-law.",
+        "bn": "সন্তান ও পরিবারের মঙ্গল কামনায় মা ষষ্ঠীর পবিত্র ব্রত এবং কন্যা-জামাতার দীর্ঘায়ু ও সৌভাগ্য কামনায় হলুদ সুতো (ষাট বাঁধা) ও উৎসবের ভোজ।",
+        "hi": "संतान व परिवार के कल्याण की अधिष्ठात्री माता षष्ठी की आराधना और परिवार मिलन का पावन लोकपर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Aranya Shashthi Puja under banyan/sacred altar",
+          "Tie turmeric-dipped cotton thread blessing children & son-in-law",
+          "Cool with hand-held palm fan chanting 'Shaat'",
+          "Share traditional seasonal mango & sweets feast"
+        ],
+        "bn": [
+          "বটতলা বা গৃহমন্দিরে মা ষষ্ঠীর অরণ্যষষ্ঠী পূজা",
+          "হলুদ সুতো (ষাট) বেঁধে দূর্বা-ধান দিয়ে আশীর্বাদ",
+          "তালপাতার পাখার হাওয়া ও ফোঁটা প্রদান",
+          "আম-জাম-লিচু-কাঁঠাল ও প্রীতিভোজ"
+        ],
+        "hi": [
+          "माता षष्ठी का पूजन कर परिवार कल्याण की प्रार्थना",
+          "हल्दी रंगे रक्षासूत्र बांधना",
+          "बड़ों से आशीर्वाद ग्रहण",
+          "मौसमी फल व पारंपरिक भोजन"
         ]
       }
     },
@@ -1640,25 +3099,26 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "id": "jagannath-rath-yatra",
       "name": {
         "en": "Jagannath Rath Yatra",
-        "bn": "জগন্নাথ রথযাত্রা",
+        "bn": "শ্রীজগন্নাথ রথযাত্রা",
         "hi": "जगन्नाथ रथयात्रा"
       },
-      "dateStr": "2026-06-16",
+      "dateStr": "2026-07-16",
       "date": {
-        "en": "June 16, 2026",
-        "bn": "১৬ জুন, ২০২৬",
-        "hi": "१६ जून २०२६"
+        "en": "July 16, 2026",
+        "bn": "১৬ জুলাই, ২০২৬",
+        "hi": "१६ जुलाई २०२६"
       },
       "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
       },
       "tithi": {
         "en": "Ashadha Shukla Dwitiya",
         "bn": "আষাঢ় শুক্লা দ্বিতীয়া",
         "hi": "आषाढ़ शुक्ल द्वितीया"
       },
+      "tithi_window": "11:51 AM – 8:53 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Sacred Chariot",
@@ -1667,34 +3127,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EA580C",
       "muhurat": {
-        "en": "Rath Taan / Chariot Pulling: 02:45 PM – 06:15 PM",
-        "bn": "রথটান মুহূর্ত: দুপুর ০২:৪৫ – সন্ধ্যা ০৬:১৫",
-        "hi": "रथ खींचने का समय: दोपहर 02:45 – सायं 06:15"
+        "en": "Auspicious Morning: 5:00 AM – 8:00 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:00 AM – 8:00 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:00 AM – 8:00 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Ashlesha",
+        "bn": "অশ্লেষা",
+        "hi": "आश्लेषा"
+      },
+      "remedy": {
+        "en": "Pitra & Moksha Grace: Chant 'Jai Jagannath' offering Tulsi-malpua prasad and feeding pilgrims.",
+        "bn": "গুরু কৃপা ও পাপক্ষয়: তুলসীপত্রসহ মালপোয়া/গজা নিবেদন ও 'জয় জগন্নাথ' কীর্তনে গৃহের অশান্তি দূর হয়।",
+        "hi": "गुरु व भक्ति कृपा: तुलसी दल सहित मालपुआ/खाजा का भोग लगाकर महाप्रसाद बांटें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ रथे तु वामनं दृष्ट्वा पुनर्जन्म न विद्यते । ॐ जगन्नाथाय नमः ॥",
       "desc": {
-        "en": "Lord Jagannath, Balabhadra, and Devi Subhadra journey from the sacred Puri temple to the Gundicha temple on grand wooden chariots. Touching or pulling the sacred ropes bestows liberation.",
-        "bn": "শ্রীক্ষেত্র পুরীধামে মহাপ্রভু জগন্নাথ, বলভদ্র ও মা সুভদ্রার রাজকীয় রথে চড়ে মাসির বাড়ি গুণ্ডিচা যাত্রা। রথের রশি স্পর্শ করা পরম সৌভাগ্য ও মুক্তির সোপান।",
-        "hi": "पुरी में महाप्रभु जगन्नाथ, बलभद्र और देवी सुभद्रा की भव्य रथयात्रा। नंदीघोष, तालध्वज और दर्पदलन रथों के दर्शन और रस्सियों को खींचने से मोक्ष प्राप्ति।"
+        "en": "Lord Jagannath, Balabhadra, and Devi Subhadra ride grand wooden chariots to Gundicha Temple. Beholding the Lord on His chariot grants spiritual liberation.",
+        "bn": "শ্রীক্ষেত্র পুরী ও সর্বত্র মহাপ্রভু জগন্নাথ, বলভদ্র ও মা সুভদ্রার রাজকীয় রথযাত্রা। রথের রশি স্পর্শ করা পরম সৌভাগ্যের প্রতীক।",
+        "hi": "पुरी सहित सर्वत्र महाप्रभु जगन्नाथ, बलभद्र व देवी सुभद्रा की भव्य रथयात्रा। रथ के दर्शन और रस्सी खींचने से मोक्ष प्राप्ति।"
       },
       "rituals": {
         "en": [
-          "Pull the chariot ropes with deep devotion chanting 'Jai Jagannath!'",
-          "Offer Chhappan Bhog, Malpua, and Khaja to the Lord of the Universe",
-          "Sing sacred Kirtans and perform Chhera Pahanra sweeping with golden broom",
-          "Distribute sacred Mahaprasad to all pilgrims"
+          "Pull the chariot ropes chanting 'Jai Jagannath'",
+          "Offer Chhappan Bhog, Malpua & Khaja",
+          "Sing Harinam Sankirtan with Mridanga",
+          "Receive & distribute Mahaprasad"
         ],
         "bn": [
-          "'জয় জগন্নাথ' রবে ভক্তিভরে রথের পবিত্র রশি আকর্ষণ",
-          "জগন্নাথ দেবের উদ্দেশ্যে ৫৬ ভোগ, মালপোয়া ও গজাপ্রসাদ নিবেদন",
-          "হরি সংকীর্তন ও মৃদঙ্গ ধ্বনিতে রথযাত্রার শোভাযাত্রায় অংশগ্রহণ",
-          "সকল ভক্তদের মাঝে আনন্দ সহকারে মহাপ্রসাদ বিতরণ"
+          "ভক্তিভরে রথের পবিত্র রশি টানা",
+          "৫৬ ভোগ, মালপোয়া ও খাজা-গজা নিবেদন",
+          "মৃদঙ্গ-করতাল সহ হরিনাম সংকীর্তন",
+          "ভক্তদের মধ্যে মহাপ্রসাদ বিতরণ"
         ],
         "hi": [
-          "'जय जगन्नाथ' के जयघोष के साथ रथ की रस्सियों को खींचें",
-          "भगवान जगन्नाथ को छप्पन भोग, मालपुआ और खाजा का भोग लगाएं",
-          "संकीर्तन और मृदंग की थाप पर भक्ति नृत्य",
-          "जगन्नाथ जी के पवित्र महाप्रसाद का श्रद्धायुक्त ग्रहण व वितरण"
+          "भक्तिपूर्वक रथ की रस्सी खींचना",
+          "छप्पन भोग, मालपुआ व खाजा अर्पण",
+          "भजन-संकीर्तन में सहभागिता",
+          "महाप्रसाद ग्रहण व वितरण"
         ]
       }
     },
@@ -1705,22 +3184,23 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "গুরু পূর্ণিমা (ব্যাস পূজা)",
         "hi": "गुरु पूर्णिमा (व्यास पूजा)"
       },
-      "dateStr": "2026-06-29",
+      "dateStr": "2026-07-29",
       "date": {
-        "en": "June 29, 2026",
-        "bn": "২৯ জুন, ২০২৬",
-        "hi": "२९ जून २०२६"
+        "en": "July 29, 2026",
+        "bn": "২৯ জুলাই, ২০২৬",
+        "hi": "२९ जुलाई २०२६"
       },
       "dayOfWeek": {
-        "en": "Monday",
-        "bn": "সোমবার",
-        "hi": "सोमवार"
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
       },
       "tithi": {
-        "en": "Ashadha Purnima",
+        "en": "Ashadha Shukla Purnima",
         "bn": "আষাঢ়ী পূর্ণিমা",
         "hi": "आषाढ़ पूर्णिमा"
       },
+      "tithi_window": "6:19 PM – 8:05 PM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Spiritual Grace",
@@ -1729,60 +3209,80 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#8B5CF6",
       "muhurat": {
-        "en": "Guru Paduka Puja: 06:12 AM – 11:20 AM",
-        "bn": "শ্রীগুরু পাদুকাপূজা: সকাল ০৬:১২ – সকাল ১১:২০",
-        "hi": "गुरु पादुका पूजन: प्रातः 06:12 – 11:20"
+        "en": "Auspicious Morning: 5:06 AM – 8:06 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:06 AM – 8:06 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:06 AM – 8:06 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Uttara Ashadha",
+        "bn": "উত্তরাষাঢ়া",
+        "hi": "उत्तराषाढ़ा"
+      },
+      "remedy": {
+        "en": "Jupiter & Moon Balance (Siddh Sutra #56): Apply saffron/turmeric tilak, offer yellow sweets/kheer to Guru/elders.",
+        "bn": "বৃহস্পতি ও চন্দ্র শান্তি (সূত্র #৫৬): কপালে কেশর-হলুদের তিলক পরুন এবং গুরু বা গুরুজনকে হলুদ মিষ্টি ও পায়েস অর্পণ করুন।",
+        "hi": "गुरु व चंद्र बल (सूत्र #56): माथे पर हल्दी-केसर का तिलक लगाएं व गुरुजनों को पीली मिठाई व खीर भेंट करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः । गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
       "desc": {
-        "en": "Sacred day of gratitude dedicated to the Guru, who dispels the darkness of ignorance. Also marks the birth anniversary of Maharishi Veda Vyasa, compiler of the four Vedas and Mahabharata.",
-        "bn": "অজ্ঞানতার অন্ধকার দূরকারী সদগুরুর শ্রীচরণে কৃতজ্ঞতা ও প্রণতি জ্ঞাপনের পরম পবিত্র দিন। মহর্ষি বেদব্যাসের পুণ্য জন্মজয়ন্তী ও ব্যাস পূজা।",
-        "hi": "अज्ञान रूपी अंधकार से ज्ञान रूपी प्रकाश की ओर ले जाने वाले सदगुरु के प्रति कृतज्ञता ज्ञापन का महापर्व। महर्षि वेदव्यास जयंती व व्यास पूर्णिमा।"
+        "en": "Reverent gratitude to spiritual teachers and Maharishi Veda Vyasa, compiler of the four Vedas, Brahma Sutras, and Mahabharata.",
+        "bn": "অজ্ঞানতার অন্ধকার দূরকারী সদগুরুর শ্রীচরণে প্রণতি এবং মহর্ষি বেদব্যাসের পুণ্য জন্মজয়ন্তী উৎসব।",
+        "hi": "सद्गुरु के प्रति कृतज्ञता व समर्पण का महापर्व तथा महामुनि महर्षि वेदव्यास जी का पावन प्राकट्य दिवस।"
       },
       "rituals": {
         "en": [
-          "Perform Guru Paduka Puja with sandalwood, flowers, and deep gratitude",
-          "Offer Dakshina, fruits, and yellow robes to your spiritual teacher",
-          "Chant Guru Gita and meditate on the transcendent wisdom imparted by the master",
-          "Seek Guru's blessings for spiritual awakening and righteous life conduct"
+          "Perform Guru Paduka Puja with sandalwood",
+          "Offer yellow cloth, fruits & Dakshina",
+          "Chant Guru Gita & meditate in silence",
+          "Seek Guru's blessings for righteous conduct"
         ],
         "bn": [
-          "সদগুরুর শ্রীপাদুকা বা ছবিতে চন্দন, পুষ্প ও ভক্তিঅশ্রু দিয়ে পূজা নিবেদন",
-          "গুরুদেবকে বস্ত্র, ফলমূল ও সাধ্যমতো গুরুদক্ষিণা প্রদান",
-          "গুরুগীতা পাঠ ও গুরুর দেওয়া মূলমন্ত্র একাগ্রচিত্তে জপ",
-          "জ্ঞান ও আধ্যাত্মিক উন্নতির কামনায় গুরুর চরণধূলি গ্রহণ"
+          "শ্রীগুরু পাদুকায় চন্দন ও পুষ্পাঞ্জলি",
+          "বস্ত্র, ফলমূল ও গুরুদক্ষিণা অর্পণ",
+          "গুরুগীতা পাঠ ও জপ-ধ্যান",
+          "সদগুরু ও পিতামাতার চরণস্পর্শ"
         ],
         "hi": [
-          "गुरुदेव के चरणों का पाद्य-अर्घ्य से पूजन कर चरणामृत ग्रहण करें",
-          "गुरु दक्षिणा, वस्त्र और फल श्रद्धापूर्वक अर्पित करें",
-          "गुरु गीता, उपनिषद अथवा गुरु मंत्र का शांत मन से जप करें",
-          "जीवन में सदमार्ग पर चलने का संकल्प लें"
+          "गुरु पादुका पूजन कर चरणामृत लें",
+          "पीले वस्त्र, फल व गुरु दक्षिणा भेंट करें",
+          "गुरु गीता व गुरु मंत्र का जप",
+          "बड़ों व शिक्षकों का सम्मान करें"
         ]
       }
     },
     {
       "id": "raksha-bandhan",
       "name": {
-        "en": "Raksha Bandhan",
-        "bn": "রাখীবন্ধন মহোৎসব",
-        "hi": "रक्षाबंधन"
+        "en": "Raksha Bandhan (Jhulan Purnima)",
+        "bn": "রাখীবন্ধন ও ঝুলন পূর্ণিমা",
+        "hi": "रक्षाबंधन (श्रावणी पूर्णिमा)"
       },
-      "dateStr": "2026-07-28",
+      "dateStr": "2026-08-28",
       "date": {
-        "en": "July 28, 2026",
-        "bn": "২৮ জুলাই, ২০২৬",
-        "hi": "२८ जुलाई २०२६"
+        "en": "August 28, 2026",
+        "bn": "২৮ আগস্ট, ২০২৬",
+        "hi": "२८ अगस्त २०२६"
       },
       "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
       },
       "tithi": {
-        "en": "Shravana Purnima",
+        "en": "Shravana Shukla Purnima",
         "bn": "শ্রাবণী পূর্ণিমা",
         "hi": "श्रावण पूर्णिमा"
       },
+      "tithi_window": "9:09 AM – 9:48 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Sacred Bond",
@@ -1791,96 +3291,135 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#0284C7",
       "muhurat": {
-        "en": "Aparahna Rakhi Threading: 01:42 PM – 04:18 PM",
-        "bn": "রাখী বাঁধার অপরাহ্ন মুহূর্ত: দুপুর ০১:৪২ – বিকাল ০৪:১৮",
-        "hi": "राखी बांधने का मुहूर्त: दोपहर 01:42 – सायं 04:18"
+        "en": "Bhadra-Free Purnima Muhurat: 5:17 AM – 9:48 AM",
+        "bn": "ভদ্রা-মুক্ত পূর্ণিমা মুহূর্ত: 5:17 AM – 9:48 AM",
+        "hi": "भद्रा-मुक्त पूर्णिमा मुहूर्त: 5:17 AM – 9:48 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Shravana",
+        "bn": "শ্রাবণ",
+        "hi": "श्रावण"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Shatabhisha",
+        "bn": "শতভিষা",
+        "hi": "शतभिषा"
+      },
+      "remedy": {
+        "en": "Moon & Mars Shield (Siddh Sutra): Tie sacred silk/cotton Rakhi avoiding Bhadra Kaal; offer kheer to Moon in evening.",
+        "bn": "চন্দ্র-মঙ্গল সমন্বয়: ভদ্রা বর্জন করে রাখী বাঁধুন ও সন্ধ্যায় চন্দ্রকে পায়েস ভোগ দিয়ে পরিবারের শান্তি কামনা করুন।",
+        "hi": "चंद्र-मंगल संतुलन: भद्रा त्यागकर रक्षासूत्र बांधें व संध्या में चंद्रमा को खीर अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ येन बद्धो बली राजा दानवेन्द्रो महाबलः । तेन त्वामनुबध्नामि रक्षे मा चल मा चल ॥",
       "desc": {
-        "en": "Celebration of the sacred, eternal bond of love, protection, and duty between brothers and sisters. Sisters tie the consecrated Raksha thread on their brothers' wrists praying for their long life.",
-        "bn": "ভাই-বোনের স্নেহ, প্রীতি ও সুরক্ষার চিরন্তন পবিত্র বন্ধন। বোনেরা ভাইদের মঙ্গল কামনায় হাতে রাখী বেঁধে দেয় এবং ভাইয়েরা আজীবন রক্ষার শপথ গ্রহণ করে।",
-        "hi": "भाई-बहन के असीम स्नेह, विश्वास और सुरक्षा का पावन पर्व। बहनें भाई की कलाई पर रक्षासूत्र बांधकर दीर्घायु की कामना करती हैं।"
+        "en": "Celebration of sacred love and lifelong protection between brothers and sisters, strictly performed after Bhadra Kaal ends, alongside Shravani Upakarma.",
+        "bn": "ভাই-বোনের স্নেহ ও সুরক্ষার পবিত্র বন্ধন এবং শ্রীরাধাকৃষ্ণের ঝুলন যাত্রার পূর্ণিমা। ভদ্রা কাল বর্জন করে রাখীবন্ধন শাস্ত্রসম্মত।",
+        "hi": "भाई-बहन के असीम स्नेह, विश्वास और रक्षासूत्र का पावन पर्व — भद्रा काल का त्याग कर शुभ अपराह्न/प्रदोष में राखी बांधी जाती है।"
       },
       "rituals": {
         "en": [
-          "Prepare Aarti thali with Akshat, Roli, Diya, Sweets, and consecrated Rakhi",
-          "Apply Tilak on brother's forehead, tie Rakhi on right wrist, and perform Aarti",
-          "Feed sweets and exchange heartfelt blessings and gifts of protection",
-          "Avoid tying Rakhi during inauspicious Bhadra Kaal window"
+          "Verify Bhadra Kaal has ended before tying Rakhi",
+          "Prepare Aarti thali with Roli, Akshat, Diya & Sweets",
+          "Apply Tilak, tie Rakhi on right wrist & perform Aarti",
+          "Exchange blessings and protective gifts"
         ],
         "bn": [
-          "পূজার থালিতে চন্দন, ধান-দূর্বা, প্রদীপ, মিষ্টি ও রাখী সাজিয়ে আরতি",
-          "ভাইয়ের কপালে চন্দনের ফোঁটা ও তিলক পরিয়ে ডানহাতে রাখীবন্ধন",
-          "মিষ্টি খাইয়ে ভাইয়ের দীর্ঘায়ু ও সুস্বাস্থ্য কামনা করা",
-          "ভদ্রা কাল এড়িয়ে শুভ অপরাহ্নে রাখীবন্ধন সম্পন্ন করা"
+          "ভদ্রা কাল শেষ হওয়ার পর রাখী বাঁধার প্রস্তুতি",
+          "থালিতে চন্দন, ধান-দূর্বা, প্রদীপ ও মিষ্টি সাজান",
+          "ভাইয়ের কপালে তিলক পরিয়ে ডান হাতে রাখী বাঁধুন",
+          "মিষ্টিমুখ ও আশীর্বাদ বিনিময়"
         ],
         "hi": [
-          "थाल में रोली, अक्षत, दीपक, मिष्ठान्न और राखी सजाकर आरती करें",
-          "भाई के मस्तक पर तिलक लगाकर दाहिने हाथ में रक्षासूत्र बांधें",
-          "मुंह मीठा कराएं और भाई रक्षा का संकल्प व उपहार भेंट करे",
-          "भद्रा काल का त्याग कर शुभ चौघड़िया या अपराह्न में ही राखी बांधें"
+          "भद्रा काल समाप्ति की पुष्टि के बाद ही राखी बांधें",
+          "रोली, अक्षत, दीपक व मिष्ठान्न से आरती थाल सजाएं",
+          "भाई को तिलक कर दाहिने हाथ में राखी बांधें",
+          "मिष्ठान्न व रक्षा का संकल्प साझा करें"
         ]
       }
     },
     {
       "id": "krishna-janmashtami",
       "name": {
-        "en": "Krishna Janmashtami",
+        "en": "Sri Krishna Janmashtami",
         "bn": "শ্রীকৃষ্ণ জন্মাষ্টমী",
         "hi": "श्री कृष्ण जन्माष्टमी"
       },
-      "dateStr": "2026-08-05",
+      "dateStr": "2026-09-04",
       "date": {
-        "en": "August 5, 2026",
-        "bn": "৫ আগস্ট, ২০২৬",
-        "hi": "५ अगस्त २०२६"
+        "en": "September 4, 2026",
+        "bn": "৪ সেপ্টেম্বর, ২০২৬",
+        "hi": "४ सितंबर २०२६"
       },
       "dayOfWeek": {
-        "en": "Wednesday",
-        "bn": "বুধবার",
-        "hi": "बुधवार"
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
       },
       "tithi": {
-        "en": "Bhadrapada Krishna Ashtami",
-        "bn": "ভাদ্রপদ কৃষ্ণাষ্টমী (রোহিণী নক্ষত্র)",
-        "hi": "भाद्रपद कृष्ण अष्टमी"
+        "en": "Krishna Ashtami (Nishita Kaal)",
+        "bn": "কৃষ্ণাষ্টমী (নিশীথ কাল)",
+        "hi": "कृष्ण अष्टमी (निशीथ काल)"
       },
+      "tithi_window": "2:25 AM – 12:14 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Lord of Gita",
         "bn": "ভগবান শ্রীকৃষ্ণ",
-        "hi": "नटखट नंदलाल"
+        "hi": "नंदलाल"
       },
       "accentColor": "#06B6D4",
       "muhurat": {
-        "en": "Nishita Kaal Janmotsav: 11:58 PM – 12:44 AM",
-        "bn": "নিশীথ কাল জন্মমুহূর্ত: রাত ১১:৫৮ – রাত ১২:৪৪",
-        "hi": "निशीथ काल पूजा: रात्रि 11:58 – 12:44"
+        "en": "Nishita Kaal: 11:11 PM – 11:59 PM",
+        "bn": "নিশীথ কাল পূজা: 11:11 PM – 11:59 PM",
+        "hi": "निशीथ काल पूजा: 11:11 PM – 11:59 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Shravana",
+        "bn": "শ্রাবণ",
+        "hi": "श्रावण"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Mrigashira",
+        "bn": "মৃগশিরা",
+        "hi": "मृगशिरा"
+      },
+      "remedy": {
+        "en": "Moon & Progeny Blessing (Sutra): Offer Tulsi leaf with Makhan-Mishri & silver flute to Bal Gopal for children's wellbeing.",
+        "bn": "সন্তান ও চন্দ্র কৃপা: নাড়ুগোপালকে তুলসীপত্রসহ মাখন-মিশ্রি নিবেদন করলে গৃহে সুখ ও সন্তানের উন্নতি হয়।",
+        "hi": "संतान व चंद्र बल: बाल गोपाल को तुलसी दल सहित माखन-मिश्री अर्पित करने से संतान व पारिवारिक सुख बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ वसुदेवसुतं देवं कंसचाणूरमर्दनम् । देवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम् ॥",
       "desc": {
-        "en": "Divine midnight advent of Lord Sri Krishna, supreme personality of Godhead and speaker of the Bhagavad Gita, born to destroy tyranny and re-establish Sanatana Dharma. Celebrated with fasting, jhula, and Dahi Handi.",
-        "bn": "ভগবান শ্রীকৃষ্ণের মথুরার কারাগারে ভাদ্র কৃষ্ণাষ্টমীর গভীর নিশীথে শুভাগমন। অহোরাত্র উপবাস, ঝুলন দোলানো, মাখনের ভোগ এবং আনন্দময় জন্মাষ্টমী মহোৎসব।",
-        "hi": "द्वापर युग में रोहिणी नक्षत्र की आधी रात को भगवान श्री कृष्ण का प्राकट्य। उपवास, लड्डू गोपाल का पंचामृत अभिषेक, झूला झुलाना और दही हांडी।"
+        "en": "Midnight incarnation of Lord Sri Krishna (8th avatar of Vishnu and speaker of the Bhagavad Gita). Celebrated with fasting till Nishita Kaal, Jhula, and Panchamrit Abhishek.",
+        "bn": "ভগবান শ্রীকৃষ্ণের মথুরায় গভীর নিশীথে পুণ্য আবির্ভাব তিথি। সারাদিন উপবাস, মধ্যরাত্রিতে গোপাল অভিষেক, ঝুলন ও মাখন-মিশ্রি ভোগ।",
+        "hi": "रोहिणी संयोग और निशीथ काल में भगवान श्री कृष्ण का पावन प्राकट्य। दिनभर व्रत, मध्यरात्रि पंचामृत अभिषेक और माखन-मिश्री भोग।"
       },
       "rituals": {
         "en": [
-          "Observe day-long fast until midnight avatar moment",
-          "Abhishek of Bal Gopal with milk, curd, ghee, honey, and fragrant Yamuna jal",
-          "Decorate swing (Jhula) with peacock feathers, butter (Makhan), and Tulsi leaves",
-          "Chant 'Hare Krishna Mahamantra' and recite Bhagavad Gita Chapter 4"
+          "Fast calmly through daytime till midnight Janmotsav",
+          "Abhishek of Bal Gopal with Panchamrit using conch shell",
+          "Offer Makhan, Mishri, Dhaniya Panjiri & Tulsi",
+          "Chant Hare Krishna Mahamantra & Gita Chapter 4"
         ],
         "bn": [
-          "মধ্যরাত্রি পর্যন্ত উপবাস ও কৃষ্ণনাম সংকীর্তন",
-          "লাড্ডু গোপালের বিগ্রহে শঙ্খ দিয়ে পঞ্চামৃত ও গঙ্গাজল অভিষেক",
-          "ময়ূরপুচ্ছ, নবনীত (মাখন) ও মিশ্রি সহযোগে সুসজ্জিত দোলনায় দোল দেওয়া",
-          "'হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে' মহামন্ত্র জপ"
+          "মধ্যরাত্রি পর্যন্ত উপবাস ও হরিনাম সংকীর্তন",
+          "শঙ্খ দিয়ে গোপালের পঞ্চামৃত অভিষেক",
+          "তুলসীসহ মাখন-মিশ্রি ও তালক্ষীর ভোগ",
+          "হরে কৃষ্ণ মহামন্ত্র ও গীতা চতুর্থ অধ্যায় পাঠ"
         ],
         "hi": [
-          "दिन भर व्रत रखकर भगवान कृष्ण की लीलाओं का श्रवण करें",
-          "मध्यरात्रि में शंख में गंगाजल व पंचामृत भरकर बाल गोपाल का अभिषेक करें",
-          "सुंदर पालने में झुलाएं, माखन-मिश्री, धनिए की पंजीरी का भोग लगाएं",
-          "हरे कृष्ण महामंत्र का अखंड कीर्तन और आरती संपन्न करें"
+          "मध्यरात्रि तक व्रत व कृष्ण भजन कीर्तन",
+          "शंख द्वारा पंचामृत व गंगाजल अभिषेक",
+          "तुलसी दल सहित माखन-मिश्री व धनिए की पंजीरी भोग",
+          "हरे कृष्ण महामंत्र जप व आरती"
         ]
       }
     },
@@ -1888,25 +3427,26 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "id": "ganesh-chaturthi",
       "name": {
         "en": "Ganesh Chaturthi (Vinayaka Chavithi)",
-        "bn": "গণেশ চতুর্থী",
+        "bn": "শ্রীগণেশ চতুর্থী",
         "hi": "गणेश चतुर्थी (विनायक चतुर्थी)"
       },
-      "dateStr": "2026-08-15",
+      "dateStr": "2026-09-14",
       "date": {
-        "en": "August 15, 2026",
-        "bn": "১৫ আগস্ট, ২০২৬",
-        "hi": "१५ अगस्त २०२६"
+        "en": "September 14, 2026",
+        "bn": "১৪ সেপ্টেম্বর, ২০২৬",
+        "hi": "१४ सितंबर २०२६"
       },
       "dayOfWeek": {
-        "en": "Saturday",
-        "bn": "শনিবার",
-        "hi": "शनिवार"
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
       },
       "tithi": {
-        "en": "Bhadrapada Shukla Chaturthi",
-        "bn": "ভাদ্রপদ শুক্লা চতুর্থী",
-        "hi": "भाद्रपद शुक्ल चतुर्थी"
+        "en": "Bhadrapada Shukla Chaturthi (Madhyahna)",
+        "bn": "ভাদ্র শুক্লা চতুর্থী (মধ্যাহ্ন)",
+        "hi": "भाद्रपद शुक्ल चतुर्थी (मध्याह्न)"
       },
+      "tithi_window": "7:07 AM – 7:44 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Vighnaharta",
@@ -1915,49 +3455,478 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EF4444",
       "muhurat": {
-        "en": "Madhyahna Ganesha Puja: 11:04 AM – 01:32 PM",
-        "bn": "মধাহ্ন গণেশ পূজা মুহূর্ত: সকাল ১১:০৪ – দুপুর ০১:৩২",
-        "hi": "मध्याह्न गणेश पूजा: 11:04 AM – 01:32 PM"
+        "en": "Madhyahna Puja: 10:18 AM – 12:45 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:18 AM – 12:45 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:18 AM – 12:45 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Bhadrapada",
+        "bn": "ভাদ্র",
+        "hi": "भाद्रपद"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Ketu & Obstacle Removal (Lal Kitab + Sutra): Recite Ganapati Atharvashirsha and avoid moon-sighting at night on Shukla Chaturthi.",
+        "bn": "কেতু ও বাধা-নাশ উপায়: ২১টি দূর্বা নিবেদন করে গণপতি অথর্বশীর্ষ পাঠ এবং আজ রাতে চন্দ্রদর্শন বর্জন শাস্ত্রসম্মত।",
+        "hi": "केतु व विघ्न निवारण: 21 दूर्वा अर्पित कर गणपति अथर्वशीर्ष पाठ करें और भाद्रपद शुक्ल चतुर्थी को चंद्र दर्शन से बचें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
       "desc": {
-        "en": "Advent of Lord Ganesha, embodiment of intellect, auspicious beginnings, and remover of all obstacles (Vighnaharta). Celebrated with Pranapratistha of clay murtis and offering of Modakas.",
-        "bn": "সিদ্ধিদাতা গণেশের পুণ্য জন্মতিথি। সর্ববিঘ্ন বিনাশক ও সর্বাগ্রে পূজিত শ্রীগণেশের মূর্তি প্রতিষ্ঠা, মোদক নিবেদন এবং আনন্দময় উৎসব।",
-        "hi": "बुद्धि, रिद्धि-सिद्धि के दाता भगवान श्री गणेश का प्राकट्य दिवस। मिट्टी की मूर्ति की प्राण-प्रतिष्ठा, 21 मोदक व दूर्वा अर्पण।"
+        "en": "Midday advent of Lord Ganesha, remover of all obstacles and lord of wisdom. Devotees perform Pranapratistha of eco-friendly clay idols with 21 Durva grass blades & Modak.",
+        "bn": "সিদ্ধিদাতা ও বিঘ্নহর্তা শ্রীগণেশের মধ্যাহ্ন আবির্ভাব। মৃন্ময় মূর্তি প্রতিষ্ঠা, ২১টি দূর্বা, রক্তজবা ও মোদক নিবেদনের মহোৎসব।",
+        "hi": "बुद्धि व रिद्धि-सिद्धि के दाता भगवान श्री गणेश का प्राकट्य दिवस। मिट्टी की प्रतिमा की प्राण-प्रतिष्ठा, 21 दूर्वा व मोदक अर्पण।"
       },
       "rituals": {
         "en": [
-          "Establish eco-friendly clay Ganesha idol facing East during Madhyahna",
-          "Offer 21 blades of fresh Durva grass, red Hibiscus flowers, and Chandan",
-          "Offer freshly steamed Modakas, Laddoos, and Panchamrit",
-          "Recite Sri Ganapati Atharvashirsha Upanishad and Sankat Nashan Stotra"
+          "Install clay Ganesha idol facing East in Madhyahna",
+          "Offer 21 fresh Durva grass blades & red hibiscus",
+          "Present steamed Modakas & Laddoos",
+          "Recite Ganapati Atharvashirsha Upanishad"
         ],
         "bn": [
-          "মাটির তৈরি গণেশ বিগ্রহ স্থাপন করে প্রাণপ্রতিষ্ঠা ও ধ্যান",
-          "২১টি দূর্বাঘাস, রক্তজবা ও রক্তচন্দন দিয়ে পূজা সমর্পণ",
-          "মোদক, লাড্ডু ও পঞ্চামৃত ভোগ নিবেদন",
-          "শ্রী গণপতি অথর্বশীর্ষ স্তোত্র পাঠ ও সঙ্কটনাশন স্তোত্র জপ"
+          "মধ্যাহ্নে পূর্বমুখী মাটির গণেশ মূর্তি স্থাপন",
+          "২১টি দূর্বাঘাস ও লাল জবাফুল সমর্পণ",
+          "মোদক, লাড্ডু ও পঞ্চামৃত ভোগ",
+          "গণপতি অথর্বশীর্ষ ও সঙ্কটনাশন স্তোত্র পাঠ"
         ],
         "hi": [
-          "मध्याह्न काल में भगवान गणेश की प्रतिमा स्थापित कर षोडशोपचार पूजन करें",
-          "21 दूर्वा दल, लाल गुड़हल पुष्प और सिंदूर अर्पित करें",
-          "मोदक और मोतीचूर के लड्डू का प्रिय भोग लगाएं",
-          "गणपति अथर्वशीर्ष का 11 बार पाठ करें"
+          "मध्याह्न काल में मिट्टी के गणेश की स्थापना",
+          "21 दूर्वा दल व लाल गुड़हल अर्पित करें",
+          "मोदक व लड्डू का भोग लगाएं",
+          "गणपति अथर्वशीर्ष का पाठ करें"
+        ]
+      }
+    },
+    {
+      "id": "mahalaya",
+      "name": {
+        "en": "Mahalaya (Sarvapitri Amavasya)",
+        "bn": "মহালয়া (সর্বপিতৃ অমাবস্যা)",
+        "hi": "महालय (सर्वपितृ अमावस्या)"
+      },
+      "dateStr": "2026-10-10",
+      "date": {
+        "en": "October 10, 2026",
+        "bn": "১০ অক্টোবর, ২০২৬",
+        "hi": "१० अक्टूबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Pitru Paksha Amavasya (Debipaksha Eve)",
+        "bn": "মহালয়া অমাবস্যা (দেবীপক্ষের সূচনা)",
+        "hi": "सर्वपितृ अमावस्या (पितृ विसर्जन)"
+      },
+      "tithi_window": "9:36 PM – 9:20 PM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Pitru Tarpan & Devi",
+        "bn": "পিতৃতর্পণ ও দেবীপক্ষ",
+        "hi": "पितृपक्ष समापन"
+      },
+      "accentColor": "#475569",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:33 PM – 2:55 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:33 PM – 2:55 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:33 PM – 2:55 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Bhadrapada",
+        "bn": "ভাদ্র",
+        "hi": "भाद्रपद"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Pitru Dosha & Surya-Rahu Pacification: Offer black sesame + Kusha water facing South in Aparahna and feed crows/cows.",
+        "bn": "পিতৃদোষ ও রাহু-সূর্য শান্তি: অপরাহ্নে দক্ষিণমুখী হয়ে কুশ-তিল-জল তর্পণ ও কাক/গরুকে অন্নদান পিতৃআশীর্বাদ এনে দেয়।",
+        "hi": "पितृदोष व राहु शांति: दक्षिणमुखी होकर तिल-कुश जल से तर्पण करें व कौवे-गाय को ग्रास दें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ या देवी सर्वभूतेषु मातृरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
+      "desc": {
+        "en": "Culmination of 16-day Pitru Paksha with sacred ancestor Tarpan and Chandi Path heralding Devi Paksha & Durga Puja across Bengal and India.",
+        "bn": "পিতৃপক্ষের সমাপ্তি ও দেবীপক্ষের শুভ সূচনা। ভোরবেলা পবিত্র নদীতে তর্পণ, চণ্ডীপাঠ এবং মা দুর্গার আগমনী আবাহন।",
+        "hi": "सोलह दिवसीय पितृपक्ष का समापन, समस्त पूर्वजों का तर्पण-श्राद्ध और शक्ति आराधना के नवरात्र पर्व का पावन प्रवेश द्वार।"
+      },
+      "rituals": {
+        "en": [
+          "Offer Pitru Tarpan with water & black sesame facing South",
+          "Listen to or recite Mahishasura Mardini / Chandi Path at dawn",
+          "Donate food, cloth & ghee to needy in ancestors' honor",
+          "Light evening earthen lamp outdoors guiding ancestors"
+        ],
+        "bn": [
+          "প্রভাতে নদী বা জলাশয়ে পিতৃপুরুষদের উদ্দেশ্যে তিল-জল তর্পণ",
+          "ভোরবেলা শ্রীশ্রী চণ্ডীপাঠ ও মহিষাসুরমর্দিনী শ্রবণ",
+          "পিতৃপুরুষের নামে অন্ন-বস্ত্র দান",
+          "সন্ধ্যায় গৃহপ্রাঙ্গণে প্রদীপ প্রজ্জ্বলন"
+        ],
+        "hi": [
+          "दक्षिण दिशा की ओर मुख कर पितरों को तिल-जल तर्पण",
+          "ब्राह्मण व जरूरतमंदों को सात्विक भोजन व दान",
+          "गाय, कुत्ते व कौवे को पंचबलि ग्रास दें",
+          "सायंकाल मुख्य द्वार पर पितृ-दीप जलाएं"
+        ]
+      }
+    },
+    {
+      "id": "sharad-navratri",
+      "name": {
+        "en": "Sharad Navratri (Ghatasthapana)",
+        "bn": "শারদীয়া নবরাত্রি ও কল্পারম্ভ",
+        "hi": "शारदीय नवरात्रि (घटस्थापना)"
+      },
+      "dateStr": "2026-10-11",
+      "date": {
+        "en": "October 11, 2026",
+        "bn": "১১ অক্টোবর, ২০২৬",
+        "hi": "११ अक्टूबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Pratipada",
+        "bn": "আশ্বিন শুক্লা প্রতিপদ",
+        "hi": "अश्विन शुक्ल प्रतिपदा"
+      },
+      "tithi_window": "9:20 PM – 9:31 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Nine Nights of Shakti",
+        "bn": "নবরাত্রি সূচনা",
+        "hi": "नवरात्रि आरंभ"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:31 AM – 8:31 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:31 AM – 8:31 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:31 AM – 8:31 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Navagraha & Shukra Strength: Light pure ghee lamp daily and recite Argala Stotram / Siddha Kunjika Stotra.",
+        "bn": "নবগ্রহ ও শুক্র সুরক্ষা: প্রতিদিন সন্ধ্যায় ঘিয়ের প্রদীপ জ্বালিয়ে অর্গলা স্তোত্র ও দেবী কবচ পাঠ করুন।",
+        "hi": "नवग्रह व शक्ति रक्षा: प्रतिदिन शुद्ध घी की अखंड ज्योत व अर्गला/कुंजिका स्तोत्र का पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
+      "desc": {
+        "en": "Beginning of nine auspicious nights honoring the Navadurga forms of Adi Shakti with Kalash Ghatasthapana, fasting, and Devi Mahatmyam.",
+        "bn": "আদি শক্তি মা দুর্গার শারদীয়া নবরাত্রি ও প্রতিপদ কল্পারম্ভ। কলস স্থাপন, নয় দিনের শুদ্ধ সাধনা ও চণ্ডীপাঠের সূচনা।",
+        "hi": "आदिशक्ति मां दुर्गा के नौ स्वरूपों की महा-आराधना का शुभारंभ। शुभ मुहूर्त में कलश स्थापना, जौ बोना व नौ दिवसीय व्रत।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Ghatasthapana with barley seeds & holy water",
+          "Light Akhand Jyoti in South-East or altar center",
+          "Worship Shailputri Maa on Day 1",
+          "Observe sattvic diet avoiding tamasic foods"
+        ],
+        "bn": [
+          "শুদ্ধ ঘটে গঙ্গাজল ও পঞ্চপল্লব সহ ঘটস্থাপন",
+          "প্রদীপ প্রজ্জ্বলন ও চণ্ডীপাঠ সূচনা",
+          "প্রথমা তিথিতে শৈলপুত্রী দেবীর পূজা",
+          "সাত্ত্বিক ও সংযমী আহার"
+        ],
+        "hi": [
+          "शुभ मुहूर्त में जौ बोकर घटस्थापना करें",
+          "अखंड ज्योत प्रज्वलित कर शैलपुत्री पूजन करें",
+          "दुर्गा सप्तशती पाठ आरंभ करें",
+          "सात्विक फलाहार व्रत का संकल्प लें"
         ]
       }
     },
     {
       "id": "durga-puja",
       "name": {
-        "en": "Durga Puja & Sharad Navratri",
-        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – দশমী)",
-        "hi": "शारदीय दुर्गा पूजा एवं विजयदशमी"
+        "en": "Durga Puja (Maha Saptami – Ashtami & Sandhi Puja)",
+        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – সন্ধিপূজা)",
+        "hi": "शारदीय दुर्गा पूजा (महाष्टमी व संधि पूजा)"
       },
-      "dateStr": "2026-09-17",
+      "dateStr": "2026-10-19",
       "date": {
-        "en": "September 17, 2026",
-        "bn": "১৭ সেপ্টেম্বর, ২০২৬",
-        "hi": "१७ सितंबर २०२६"
+        "en": "October 19, 2026",
+        "bn": "১৯ অক্টোবর, ২০২৬",
+        "hi": "१९ अक्टूबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Ashtami & Sandhi Kaal",
+        "bn": "আশ্বিন শুক্লা মহাষ্টমী ও সন্ধিক্ষণ",
+        "hi": "अश्विन शुक्ल महाष्टमी एवं संधि काल"
+      },
+      "tithi_window": "8:28 AM – 10:52 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Mahishasura Mardini",
+        "bn": "মহাষ্টমী ও সন্ধিপূজা",
+        "hi": "महाष्टमी पर्व"
+      },
+      "accentColor": "#BE123C",
+      "muhurat": {
+        "en": "Sandhi Puja (48m): 10:28 AM – 11:16 AM",
+        "bn": "সন্ধিপূজা ক্ষণ (৪৮ মি.): 10:28 AM – 11:16 AM",
+        "hi": "संधि पूजा (48 मिनट): 10:28 AM – 11:16 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Uttara Ashadha",
+        "bn": "উত্তরাষাঢ়া",
+        "hi": "उत्तराषाढ़ा"
+      },
+      "remedy": {
+        "en": "Rahu, Ketu & Fear Removal (Sutra): Light lotus/108 lamps during exact Sandhi Kaal and offer red hibiscus to Devi.",
+        "bn": "রাহু-কেতু ও বাধা ধ্বংস: সন্ধিপূজার ৪৮ মিনিটের সন্ধিক্ষণে প্রদীপ প্রজ্জ্বলন ও রক্তজবা পুষ্পাঞ্জলি অসীম সুরক্ষা দেয়।",
+        "hi": "राहु-केतु व संकट निवारण: संधि काल के 48 मिनट में दीप जलाकर देवी को लाल गुड़हल अर्पित करने से अभय प्राप्त होता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
+      "desc": {
+        "en": "Pinnacle of Durga Puja featuring Maha Ashtami Pushpanjali, Kumari Puja, and the sacred 48-minute Sandhi Puja at the exact astronomical Ashtami–Navami junction.",
+        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর exact ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
+        "hi": "शारदीय दुर्गा पूजा का चरम पर्व महाष्टमी व कन्या पूजन। अष्टमी-नवमी के सटीक 48 मिनट के संधिकाल में 108 कमल व दीपों से संधि पूजा।"
+      },
+      "rituals": {
+        "en": [
+          "Morning fast & Maha Ashtami Pushpanjali with Bilva leaves",
+          "Perform Kumari Puja honoring young girls",
+          "Light 108 earthen lamps & offer 108 lotuses at exact Sandhi Puja window",
+          "Perform Dhunuchi Arati in evening"
+        ],
+        "bn": [
+          "মহাষ্টমীর সকালে উপবাস থেকে বেলপাতা-ফুলে পুষ্পাঞ্জলি",
+          "কুমারী পূজা ও মাতৃবন্দনা",
+          "ঠিক সন্ধিক্ষণের ৪৮ মিনিটে ১০৮ প্রদীপ ও ১০৮ পদ্মে চামুণ্ডা পূজা",
+          "সন্ধ্যায় ধুনুচি আরতি"
+        ],
+        "hi": [
+          "महाष्टमी व्रत एवं बेलपत्र से पुष्पांजलि",
+          "कन्या पूजन व भोजन अर्पण",
+          "सटीक संधि पूजा समय में 108 दीप व कमल अर्पण",
+          "मां दुर्गा की भव्य संध्या आरती"
+        ]
+      }
+    },
+    {
+      "id": "dussehra-vijayadashami",
+      "name": {
+        "en": "Bijoya Dashami & Dussehra",
+        "bn": "বিজয়া দশমী ও দশেরা",
+        "hi": "विजयादशमी एवं दशहरा"
+      },
+      "dateStr": "2026-10-20",
+      "date": {
+        "en": "October 20, 2026",
+        "bn": "২০ অক্টোবর, ২০২৬",
+        "hi": "२० अक्टूबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Dashami (Aparahna)",
+        "bn": "আশ্বিন শুক্লা দশমী",
+        "hi": "अश्विन शुक्ल दशमी"
+      },
+      "tithi_window": "12:50 PM – 2:12 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Triumph of Dharma",
+        "bn": "শুভ বিজয়া",
+        "hi": "विजय पर्व"
+      },
+      "accentColor": "#B91C1C",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:50 PM – 2:49 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:50 PM – 2:49 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:50 PM – 2:49 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Shravana",
+        "bn": "শ্রবণা",
+        "hi": "श्रवण"
+      },
+      "remedy": {
+        "en": "Shani & Victory Yoga (Aparahna): Worship Shami tree leaves and perform Aparajita Devi prayer in Aparahna.",
+        "bn": "শনি ও কর্ম-বিজয় উপায়: অপরাহ্নে অপরাজিতা পূজা ও শমীপত্র অর্পণ নতুন কর্মে সাফল্য এনে দেয়।",
+        "hi": "शनि व विजय योग: अपराह्न में शमी वृक्ष और अपराजिता देवी की पूजा करियर व कार्यों में विजय दिलाती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ रामो राजमणिः सदा विजयते रामं रमेशं भजे ॥",
+      "desc": {
+        "en": "Culmination of Durga Puja and Navratri celebrating Goddess Durga's victory over Mahishasura and Lord Rama's triumph over Ravana. Observed with Sindoor Khela, Shastra Puja & Bijoya greetings.",
+        "bn": "মা দুর্গার দেবীবরণ, সিঁদুর খেলা, বিসর্জন এবং বিজয়া দশমীর প্রীতি কোলাকুলি ও গুরুজন প্রণামের মহোৎসব।",
+        "hi": "भगवान श्री राम की रावण पर विजय, अपराजिता व शस्त्र पूजन, सिंदूर खेला और बड़ों से विजया का आशीर्वाद लेने का महापर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Aparajita Puja & Shami tree worship in Aparahna",
+          "Married women perform Sindoor Khela before Visarjan",
+          "Seek elders' blessings (Pronam) & exchange sweets",
+          "Burn symbolic effigies of ego (Ravana Dahan)"
+        ],
+        "bn": [
+          "অপরাহ্নে অপরাজিতা দেবী পূজা ও দর্পণ বিসর্জন",
+          "দেবীবরণ ও সিঁদুর খেলা",
+          "গুরুজনদের প্রণাম ও ছোটদের স্নেহাশীষ",
+          "বিজয়ার কোলাকুলি ও মিষ্টি বিতরণ"
+        ],
+        "hi": [
+          "अपराह्न में शस्त्र व अपराजिता देवी पूजन",
+          "सिंदूर खेला व मां की विदाई",
+          "शमी पत्र धारण व बड़ों का चरण स्पर्श",
+          "रावण दहन कर असत्य पर सत्य की विजय स्मरण"
+        ]
+      }
+    },
+    {
+      "id": "kojagari-lakshmi-puja",
+      "name": {
+        "en": "Kojagari Lakshmi Puja & Sharad Purnima",
+        "bn": "কোজাগরী লক্ষ্মীপূজা (শারদ পূর্ণিমা)",
+        "hi": "शरद पूर्णिमा (कोजागरी लक्ष्मी पूजा)"
+      },
+      "dateStr": "2026-10-25",
+      "date": {
+        "en": "October 25, 2026",
+        "bn": "২৫ অক্টোবর, ২০২৬",
+        "hi": "२५ अक्टूबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Ashvina Purnima (Midnight Vigil)",
+        "bn": "আশ্বিন কোজাগরী পূর্ণিমা",
+        "hi": "अश्विन शरद पूर्णिमा"
+      },
+      "tithi_window": "11:56 AM – 9:41 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Wealth & Moon Nectar",
+        "bn": "ধনলক্ষ্মী পূজা",
+        "hi": "अमृत वर्षा"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Nishita Kaal: 10:56 PM – 11:44 PM",
+        "bn": "নিশীথ কাল পূজা: 10:56 PM – 11:44 PM",
+        "hi": "निशीथ काल पूजा: 10:56 PM – 11:44 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Ashwini",
+        "bn": "অশ্বিনী",
+        "hi": "अश्विनी"
+      },
+      "remedy": {
+        "en": "Moon & Lakshmi Siddhi (Sutra #56): Place cow-milk Kheer under moonlight in a silver/clean vessel and eat next morning for vitality.",
+        "bn": "চন্দ্র-লক্ষ্মী যোগ (সূত্র #৫৬): খোলা আকাশের নিচে চন্দ্রালোকে পায়েস রেখে পরদিন গ্রহণ করলে চন্দ্রদোষ নাশ ও স্বাস্থ্য-ধন বৃদ্ধি হয়।",
+        "hi": "चंद्र-लक्ष्मी उपाय (सूत्र #56): चांदनी रात में खुले आकाश के नीचे खीर रखकर प्रातः प्रसाद ग्रहण करने से आरोग्य व धन बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॐ महालक्ष्म्यै नमः ॥",
+      "desc": {
+        "en": "Sacred full moon night of Goddess Mahalakshmi ('Ko Jagarti? — Who stays awake?'). Moon showers 16 kalas of healing nectar onto kheer placed beneath open moonlight.",
+        "bn": "বাঙালির ঘরে ঘরে কোজাগরী মা লক্ষ্মীর আরাধনা ও আলপনা। শাস্ত্রমতে আজ ১৬ কলায় পূর্ণ চন্দ্রের অমৃতকণা বর্ষিত হয়।",
+        "hi": "मां महालक्ष्मी के रात्रि जागरण की कोजागरी पूर्णिमा। सोलह कलाओं से युक्त चंद्रमा की चांदनी में खीर रखने से आरोग्य व अमृत कृपा मिलती है।"
+      },
+      "rituals": {
+        "en": [
+          "Draw rice-flour Alpona & Lakshmi footprints at doorway",
+          "Worship Goddess Lakshmi at Nishita / evening with Kauri & owl emblem",
+          "Offer coconut laddoo (Narkel Naru), paddy stalks & Kheer",
+          "Leave Kheer under open moonlight"
+        ],
+        "bn": [
+          "দরজায় চালের গুঁড়োর আলপনা ও লক্ষ্মীর পদচিহ্ন অঙ্কন",
+          "প্রদোষ ও নিশীথে লক্ষ্মী পাঁচালী পাঠ ও পূজা",
+          "নারকেল নাড়ু, খই, মুড়কি ও পায়েস ভোগ",
+          "চন্দ্রালোকে পায়েস স্থাপন"
+        ],
+        "hi": [
+          "प्रवेश द्वार पर स्वास्तिक व मां लक्ष्मी के पदचिह्न बनाएं",
+          "रात्रि में महालक्ष्मी स्तोत्र व कनकधारा पाठ",
+          "चांदनी में गाय के दूध की खीर रखें",
+          "रात्रि जागरण कर दीप दान करें"
+        ]
+      }
+    },
+    {
+      "id": "karwa-chauth",
+      "name": {
+        "en": "Karwa Chauth",
+        "bn": "করবা চৌথ ব্রত",
+        "hi": "करवा चौथ व्रत"
+      },
+      "dateStr": "2026-10-29",
+      "date": {
+        "en": "October 29, 2026",
+        "bn": "২৯ অক্টোবর, ২০২৬",
+        "hi": "२९ अक्टूबर २०२६"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -1965,61 +3934,85 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "गुरुवार"
       },
       "tithi": {
-        "en": "Ashvina Shukla Saptami to Dashami",
-        "bn": "আশ্বিন শুক্লা সপ্তমী থেকে বিজয়া দশমী",
-        "hi": "अश्विन शुक्ल सप्तमी से विजयादशमी"
+        "en": "Krishna Chaturthi (Chandrodaya)",
+        "bn": "কৃষ্ণা চতুর্থী (চন্দ্রোদয়)",
+        "hi": "कार्तिक कृष्ण चतुर्थी (चंद्रोदय)"
       },
-      "category": "major",
+      "tithi_window": "1:07 AM – 10:10 PM",
+      "category": "vrat",
       "badge": {
-        "en": "Mahishasura Mardini",
-        "bn": "জগজ্জননী দুর্গা",
-        "hi": "महिषासुर मर्दिनी"
+        "en": "Marital Harmony",
+        "bn": "দাম্পত্য ব্রত",
+        "hi": "अखंड सौभाग्य"
       },
-      "accentColor": "#BE123C",
+      "accentColor": "#E11D48",
       "muhurat": {
-        "en": "Sandhi Puja: Exact Ashtami-Navami junction (48 mins)",
-        "bn": "সন্ধিপূজা: মহাষ্টমী ও মহানবমীর পবিত্র সন্ধিক্ষণ (৪৮ মিনিট)",
-        "hi": "संधि पूजा: अष्टमी-नवमी का पावन संधिकाल"
+        "en": "Puja: 5:01 PM – 6:31 PM · Moonrise: 7:42 PM",
+        "bn": "সন্ধ্যা পূজা: 5:01 PM – 6:31 PM · চন্দ্রোদয়: 7:42 PM",
+        "hi": "पूजा: 5:01 PM – 6:31 PM · चंद्रोदय: 7:42 PM"
       },
-      "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
+      "parana": {
+        "en": "Moonrise (Arghya): 7:42 PM",
+        "bn": "চন্দ্রোদয় ও অর্ঘ্য: 7:42 PM",
+        "hi": "चंद्रोदय व अर्घ्य: 7:42 PM"
+      },
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Mrigashira",
+        "bn": "মৃগশিরা",
+        "hi": "मृगशिरा"
+      },
+      "remedy": {
+        "en": "Venus & Moon Harmony: Offer Arghya to rising Moon through sieve with raw milk & white flowers for relationship harmony.",
+        "bn": "শুক্র ও চন্দ্র মঙ্গল: চন্দ্রোদয়ের পর চালুনি ও কাঁচা দুধের অর্ঘ্যে দাম্পত্য সম্পর্ক মধুর ও স্থায়ী হয়।",
+        "hi": "शुक्र व चंद्र बल: चंद्रोदय पर चलनी से चंद्र दर्शन कर कच्चे दूध से अर्घ्य देने से दांपत्य प्रेम प्रगाढ़ होता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नमः शिवायै शर्वाण्यै सौभाग्यं सन्ततिं शुभाम् । प्रयच्छ भक्तियुक्तानां नारीणां हरवल्लभे ॥",
       "desc": {
-        "en": "The grand cosmic festival commemorating Goddess Durga's victory over the demon Mahishasura. Revered across Bengal and India with Bodhon, Pushpanjali, Sandhi Puja with 108 lotuses, and heartfelt Bijoya Dashami.",
-        "bn": "বাঙালির শ্রেষ্ঠ উৎসব শারদীয়া দুর্গোৎসব। বোধন, নবপত্রিকা প্রবেশ, অঞ্জলি, ১০৮ পদ্ম সহযোগে সন্ধিপূজা, ধুনুচি নাচ এবং বিজয়ার আশীর্বাদ ও প্রীতি সম্মেলন।",
-        "hi": "आदिशक्ति मां दुर्गा द्वारा महिषासुर मर्दन और धर्म की पुनर्स्थापना। षष्ठी से विजयादशमी तक नवपत्रिका, संधि पूजा और सिंदूर खेला का महापर्व।"
+        "en": "Sacred Nirjala fast observed by married women from sunrise until Moonrise for spouse's longevity, marital bliss, and Goddess Chauth Mata / Shiva-Parvati blessings.",
+        "bn": "দাম্পত্য কল্যাণ ও স্বামীর দীর্ঘায়ু কামনায় চন্দ্রোদয় পর্যন্ত নির্জলা উপবাস ও সন্ধ্যায় চন্দ্রকে অর্ঘ্য দানের পবিত্র ব্রত।",
+        "hi": "पति की दीर्घायु और अखंड सौभाग्य के लिए सूर्योदय से चंद्रोदय तक निर्जला व्रत एवं चंद्रमा को अर्घ्य देने का पावन पर्व।"
       },
       "rituals": {
         "en": [
-          "Nabapatrika (Kola Bou) holy bathing at sunrise and installation",
-          "Offer Pushpanjali with Bilva leaves and lotus on Maha Ashtami morning",
-          "Perform Sandhi Puja at the exact junction of Ashtami-Navami with 108 lamps & 108 lotuses",
-          "Sindoor Khela by married women and Bijoya Dashami warm embraces (Kula-kuli)"
+          "Take dawn Sargi meal before sunrise",
+          "Listen to Karwa Chauth Vrat Katha in afternoon",
+          "Break fast only after local Moonrise sight & Arghya",
+          "Seek spouse & elders' blessings"
         ],
         "bn": [
-          "ভোরে নবপত্রিকা বা কলাবউ স্নান ও দেবীর পাশে স্থাপন",
-          "মহাষ্টমীর সকালে উপবাস থেকে ভক্তিভরে পুষ্পাঞ্জলি নিবেদন",
-          "অষ্টমী-নবমীর সন্ধিক্ষণে ১০৮টি পদ্ম ও ১০৮টি প্রদীপ প্রজ্জ্বলন করে চামুণ্ডা রূপের সন্ধিপূজা",
-          "দশমীতে দেবীবরণ, সিঁদুর খেলা এবং বিজয়ার শুভ কোলাকুলি ও মিষ্টিমুখ"
+          "সূর্যোদয়ের পূর্বে সরগী গ্রহণ করে নির্জলা সংকল্প",
+          "বিকেলে করবা চৌথ ব্রতকথা শ্রবণ",
+          "স্থানীয় চন্দ্রোদয়ের পর চন্দ্রার্ঘ্য দিয়ে উপবাস ভঙ্গ",
+          "গুরুজনদের প্রণাম"
         ],
         "hi": [
-          "प्रातःकाल नवपत्रिका प्रवेश और महासप्तमी पूजन",
-          "महाअष्टमी पर निर्जल रहकर 108 कमल पुष्पों से पुष्पांजलि अर्पित करें",
-          "अष्टमी-नवमी के संधिकाल में 108 दीप जलाकर संधि पूजा संपन्न करें",
-          "दशमी पर विसर्जन, सिंदूर खेला और बड़ों के चरण स्पर्श कर 'विजया' की शुभकामनाएं लें"
+          "सूर्योदय पूर्व सरगी ग्रहण कर व्रत संकल्प",
+          "सायंकाल करवा चौथ व्रत कथा का श्रवण",
+          "स्थानीय चंद्रोदय उपरांत अर्घ्य देकर व्रत खोलें",
+          "बड़ों के चरण स्पर्श कर आशीर्वाद लें"
         ]
       }
     },
     {
-      "id": "chhath-puja",
+      "id": "dhanteras",
       "name": {
-        "en": "Chhath Puja (Surya Shashthi)",
-        "bn": "ছট পূজা (সূর্য ষষ্ঠী)",
-        "hi": "छठ पूजा (सूर्य षष्ठी)"
+        "en": "Dhanteras (Dhanvantari Trayodashi)",
+        "bn": "ধনতেরাস (ধন্বন্তরি ত্রয়োদশী)",
+        "hi": "धनतेरस (धन्वंतरि जयंती)"
       },
-      "dateStr": "2026-10-16",
+      "dateStr": "2026-11-06",
       "date": {
-        "en": "October 16, 2026",
-        "bn": "১৬ অক্টোবর, ২০২৬",
-        "hi": "१६ अक्टूबर २०२६"
+        "en": "November 6, 2026",
+        "bn": "৬ নভেম্বর, ২০২৬",
+        "hi": "६ नवंबर २०२६"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -2027,116 +4020,74 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "शुक्रवार"
       },
       "tithi": {
-        "en": "Kartika Shukla Shashthi",
-        "bn": "কার্তিক শুক্লা ষষ্ঠী",
-        "hi": "कार्तिक शुक्ल षष्ठी"
+        "en": "Krishna Trayodashi (Pradosh)",
+        "bn": "কৃষ্ণা ত্রয়োদশী (প্রদোষ কাল)",
+        "hi": "कार्तिक कृष्ण त्रयोदशी (प्रदोष)"
       },
-      "category": "vrat",
+      "tithi_window": "10:31 AM – 10:48 AM (+1d)",
+      "category": "major",
       "badge": {
-        "en": "Sun God Worship",
-        "bn": "সূর্যদেব ও ছটী মাইয়া",
-        "hi": "महापर्व छठ"
+        "en": "Health & Wealth",
+        "bn": "ধন ও আরোগ্য",
+        "hi": "धन एवं आरोग्य"
       },
-      "accentColor": "#EA580C",
+      "accentColor": "#D97706",
       "muhurat": {
-        "en": "Sandhya Arghya: 05:08 PM | Usha Arghya: 06:18 AM",
-        "bn": "সন্ধ্যা অর্ঘ্য: বিকাল ০৫:০৮ | ঊষা অর্ঘ্য: সকাল ০৬:১৮",
-        "hi": "संध्या अर्घ्य: 05:08 PM | उषा अर्घ्य: 06:18 AM"
+        "en": "Pradosh Kaal Puja: 4:56 PM – 7:20 PM",
+        "bn": "প্রদোষ কাল পূজা: 4:56 PM – 7:20 PM",
+        "hi": "प्रदोष काल पूजा: 4:56 PM – 7:20 PM"
       },
-      "shloka": "॥ ॐ एहि सूर्य सहस्त्रांशो तेजोराशे जगत्पते । अनुकम्पय मां भक्त्या गृहाणार्घ्यं दिवाकर ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Health & Wealth Protection (Lal Kitab): Light 4-wick mustard-oil Yama Deepam outside doorway facing South in Pradosh Kaal.",
+        "bn": "আরোগ্য ও অর্থ রক্ষা: প্রদোষ কালে ঘরের বাইরে দক্ষিণমুখী চৌমুখী প্রদীপ (যমদীপ) জ্বালিয়ে ধনে বীজ ও ধাতু ক্রয় করুন।",
+        "hi": "आरोग्य व धन रक्षा: प्रदोष काल में मुख्य द्वार के बाहर दक्षिणमुखी चौमुखी यम दीपक प्रज्वलित करें व साबुत धनिया खरीदें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ नमो भगवते महासुदर्शनाय वासुदेवाय धन्वन्तरये ॥",
       "desc": {
-        "en": "Ancient Vedic mahaparva dedicated to the living Sun God (Pratyaksha Devata) and Chhathi Maiya. Observed with 36 hours of rigorous Nirjala waterless fast, standing in water to offer Arghya to setting and rising Sun.",
-        "bn": "প্রত্যক্ষ দেবতা ভগবান সূর্য এবং ছটী মাইয়ার পরম পবিত্র মহাব্রত। ৩৬ ঘণ্টার কঠোর নির্জলা উপবাস, পবিত্র নদী বা জলাশয়ে দাঁড়িয়ে অস্তগামী ও উদীয়মান সূর্যকে অর্ঘ্য দান।",
-        "hi": "भगवान सूर्य और छठी मइया की उपासना का अत्यंत कठिन चार दिवसीय महापर्व। नहाय-खाय, खरना, 36 घंटे का निर्जला व्रत और अस्ताचलगामी व उदीयमान सूर्य को अर्घ्य।"
+        "en": "Commencement of the 5-day Deepavali festival honoring Lord Dhanvantari (God of Ayurveda), Kubera, and Yama Deepam for health and prosperity.",
+        "bn": "দীপাবলি পঞ্চোৎসবের প্রথম দিন — আয়ুর্বেদের জনক ভগবান ধন্বন্তরি ও কুবেরের পূজা, স্বর্ণ-রৌপ্য-পাত্র ক্রয় এবং দক্ষিণমুখী যমদীপ দান।",
+        "hi": "पंचदिवसीय दीपोत्सव का प्रथम दिन — आरोग्य देवता भगवान धन्वंतरि व कुबेर जी का पूजन, शुभ धातु क्रय व यम दीपदान।"
       },
       "rituals": {
         "en": [
-          "Four-day observance: Nahay-Khay, Kharna, Sandhya Arghya, and Usha Arghya",
-          "Prepare pure Thekua prasad using wheat, jaggery, and pure desi ghee on earthen chulha",
-          "Stand waist-deep in water holding bamboo Soop loaded with fruits and Thekua",
-          "Offer cow milk and Arghya to the setting and rising Sun praying for progeny and health"
+          "Perform Dhanvantari & Kubera Puja during Pradosh Kaal",
+          "Purchase brass/silver utensil, gold, or coriander seeds",
+          "Light South-facing 4-wick Yama Deepam outdoors",
+          "Prepare clean home entrance for Diwali"
         ],
         "bn": [
-          "চার দিনের নিয়মনিষ্ঠ ব্রত: নহায়-খায়, খরনা, সন্ধ্যাকালীন অর্ঘ্য ও প্রাতঃকালীন ঊষা অর্ঘ্য",
-          "শুদ্ধ ঘৃত, আটা ও গুড় সহযোগে পবিত্র ঠেকুয়া প্রসাদ তৈরি",
-          "বাঁশের ডালা ও কূলোয় মৌসুমি ফল, আখ ও ঠেকুয়া সাজিয়ে নদীতে কোমর জলে দণ্ডায়মান",
-          "অস্তগামী ও উদয়কালীন সূর্যকে কাঁচা দুধ ও অর্ঘ্য নিবেদন করে ব্রত উদযাপন"
+          "প্রদোষ কালে ধন্বন্তরি, লক্ষ্মী ও কুবেরের পূজা",
+          "পিতল/রুপোর পাত্র, স্বর্ণ বা গোটা ধনে ক্রয়",
+          "সন্ধ্যায় বাইরে দক্ষিণমুখী যমপ্রদীপ প্রজ্জ্বলন",
+          "ঘর আলোকসজ্জার প্রস্তুতি"
         ],
         "hi": [
-          "चार दिवसीय व्रत: नहाय-खाय, खरना, सायंकालीन अर्घ्य और प्रातःकालीन उषा अर्घ्य",
-          "शुद्ध घी, गेहूं के आटे और गुड़ से बना पवित्र ठेकुआ प्रसाद",
-          "बांस के सूप और दौरा में फल, गन्ना व ठेकुआ रखकर नदी-तालाब में कमर तक जल में खड़े होना",
-          "डूबते और उगते सूर्य को दूध व जल का अर्घ्य देकर संतान और परिवार के कल्याण की प्रार्थना"
-        ]
-      }
-    },
-    {
-      "id": "devutthana-ekadashi",
-      "name": {
-        "en": "Devutthana Ekadashi & Tulsi Vivah",
-        "bn": "দেবউত্থান একাদশী ও তুলসী বিবাহ",
-        "hi": "देवउठनी एकादशी एवं तुलसी विवाह"
-      },
-      "dateStr": "2026-10-21",
-      "date": {
-        "en": "October 21, 2026",
-        "bn": "২১ অক্টোবর, ২০২৬",
-        "hi": "२१ अक्टूबर २०२६"
-      },
-      "dayOfWeek": {
-        "en": "Wednesday",
-        "bn": "বুধবার",
-        "hi": "बुधवार"
-      },
-      "tithi": {
-        "en": "Kartika Shukla Ekadashi",
-        "bn": "কার্তিক শুক্লা একাদশী",
-        "hi": "कार्तिक शुक्ल एकादशी"
-      },
-      "category": "vrat",
-      "badge": {
-        "en": "Auspicious Awakened",
-        "bn": "পুণ্য একাদশী",
-        "hi": "तुलसी विवाह"
-      },
-      "accentColor": "#10B981",
-      "muhurat": {
-        "en": "Ekadashi Parana: 06:48 AM – 08:55 AM (Next Day)",
-        "bn": "একাদশী পারণ মুহূর্ত: পরদিন সকাল ০৬:৪৮ – সকাল ০৮:৫৫",
-        "hi": "एकादशी पारण: अगले दिन प्रातः 06:48 – 08:55"
-      },
-      "shloka": "॥ उत्तिष्ठोत्तिष्ठ गोविन्द त्यज निद्रां जगत्पते । त्वयि सुप्ते जगत्सुप्तमुत्थिते चोत्थितं जगत् ॥",
-      "desc": {
-        "en": "Lord Vishnu awakens from His 4-month cosmic slumber (Chaturmas). Marks the solemn ceremonial wedding of Tulsi Devi with Lord Shaligram, unlocking all auspicious wedding and Griha Pravesh muhurats.",
-        "bn": "চাতুর্মাস্যের চার মাস যোগনিদ্রার পর শ্রীশ্রী নারায়ণের শুভ জাগরণ। তুলসী দেবীর সাথে শালগ্রাম শিলার পরম মাঙ্গলিক বিবাহ এবং বিবাহ ও গৃহপ্রবেশের শুভ মুহূর্ত উন্মোচন।",
-        "hi": "चार मास के चातुर्मास के पश्चात भगवान विष्णु का योगनिद्रा से जागरण। तुलसी जी और शालिग्राम जी का मंगल विवाह और सभी मांगलिक कार्यों का शुभारंभ।"
-      },
-      "rituals": {
-        "en": [
-          "Chant awakening shlokas to Lord Vishnu ringing bells and conch shells",
-          "Perform Tulsi Vivah by dressing Tulsi plant as bride and Shaligram as groom",
-          "Offer sugarcane, Singhada, Ber, and sweet potato to Sri Hari",
-          "Observe strict grains-free fast on Ekadashi tithi"
-        ],
-        "bn": [
-          "শঙ্খধ্বনি ও ঘণ্টা বাজিয়ে ভগবান নারায়ণের জাগরণ আহ্বান",
-          "তুলসী মঞ্চ সাজিয়ে শালগ্রাম শিলার সাথে তুলসী দেবীর শাস্ত্রীয় বিবাহ সম্পাদন",
-          "আখ, পানিফল, মিষ্টি আলু ও ফলমূল নারায়ণের চরণে ভোগ নিবেদন",
-          "একাদশীর পবিত্র উপবাস পালন ও বিষ্ণু সহস্রনাম পাঠ"
-        ],
-        "hi": [
-          "शंख-घंटी बजाकर 'उत्तिष्ठ गोविन्द' श्लोक से भगवान विष्णु को जगाएं",
-          "तुलसी के पौधे को लाल चुनरी ओढ़ाकर शालिग्राम जी से विवाह कराएं",
-          "गन्ना, सिंघाड़ा, बेर, शकरकंद और आंवले का भोग लगाएं",
-          "एकादशी का निराहार अथवा फलाहार व्रत रखकर विष्णु सहस्त्रनाम का पाठ करें"
+          "प्रदोष काल में धन्वंतरि व कुबेर पूजन",
+          "सोना-चांदी, पीतल के बर्तन या धनिया क्रय करें",
+          "दक्षिण दिशा की ओर यम दीपदान करें",
+          "दीपोत्सव की स्वच्छता व सजावट"
         ]
       }
     },
     {
       "id": "diwali",
       "name": {
-        "en": "Diwali (Lakshmi Puja)",
-        "bn": "দীপাবলি ও শ্রী শ্রী লক্ষ্মী-কালীপূজা",
+        "en": "Diwali (Lakshmi Puja) & Kali Puja",
+        "bn": "দীপাবলি (মহালক্ষ্মী ও শ্যামা কালীপূজা)",
         "hi": "दीपावली (महालक्ष्मी पूजन)"
       },
       "dateStr": "2026-11-08",
@@ -2151,10 +4102,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "रविवार"
       },
       "tithi": {
-        "en": "Kartika Amavasya",
-        "bn": "কার্তিকী অমাবস্যা",
-        "hi": "कार्तिक अमावस्या"
+        "en": "Amavasya (Pradosh Lakshmi / Nishita Kali)",
+        "bn": "দীপাবলি অমাবস্যা (প্রদোষ ও নিশীথ)",
+        "hi": "कार्तिक अमावस्या (प्रदोष काल)"
       },
+      "tithi_window": "11:28 AM – 12:32 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Festival of Lights",
@@ -2163,34 +4115,303 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#D97706",
       "muhurat": {
-        "en": "Pradosh Kaal Lakshmi Puja: 05:40 PM – 07:35 PM",
-        "bn": "প্রদোষ কাল লক্ষ্মী-কালী পূজা: সন্ধ্যা ০৫:৪০ – রাত ০৭:৩৫",
-        "hi": "प्रदोष काल लक्ष्मी पूजा: सायं 05:40 – 07:35"
+        "en": "Pradosh Kaal Puja: 4:55 PM – 7:19 PM",
+        "bn": "প্রদোষ কাল পূজা: 4:55 PM – 7:19 PM",
+        "hi": "प्रदोष काल पूजा: 4:55 PM – 7:19 PM"
       },
-      "shloka": "॥ ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॐ श्रीं ह्रीं श्रीं महालक्ष्म्यै नमः ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Swati",
+        "bn": "স্বাতী",
+        "hi": "स्वाति"
+      },
+      "remedy": {
+        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen mustard/ghee diyas in every corner & worship Shri Yantra in Pradosh/Nishita.",
+        "bn": "সর্বগ্রহ ও লক্ষ্মী-কালী কৃপা: প্রতিটি ঘরে ঘি ও সর্ষের তেলের প্রদীপ জ্বেলে শ্রীসূক্ত বা শ্যামা সঙ্গীতে গভীর কল্যাণ লাভ হয়।",
+        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाकर श्री सूक्त व कनकधारा स्तोत्र का पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ तमसो मा ज्योतिर्गमय । ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॥",
       "desc": {
-        "en": "The grand festival of lights celebrating the triumphant return of Lord Rama to Ayodhya, and invocation of Goddess Mahalakshmi and Lord Ganesha for sovereign wealth, virtue, and illumination of the soul.",
-        "bn": "তমসো মা জ্যোতির্গময়—অন্ধকার দূর করে আলোর বিজয় উৎসব। কার্তিকী অমাবস্যার প্রদোষে ধনদাত্রী মা মহালক্ষ্মী ও বিঘ্নহর্তা গণেশ এবং নিশীথে মা শ্যামার মহতী আরাধনা।",
-        "hi": "भगवान श्री राम के 14 वर्ष पश्चात अयोध्या आगमन पर दीपोत्सव। कार्तिक अमावस्या की निशा में मां महालक्ष्मी, भगवान गणेश और कुबेर जी की आराधना।"
+        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya, Pradosh Lakshmi-Ganesh-Kuber Puja, and Midnight Shyama Kali Puja across Bengal.",
+        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষে মা মহালক্ষ্মী-গণেশ পূজা, গৃহ জুড়ে দীপাবলির প্রদীপ এবং গভীর নিশীথে মা শ্যামা কালীর মহাপূজা।",
+        "hi": "श्री राम के अयोध्या आगमन का महापर्व। प्रदोष व स्थिर लग्न में महालक्ष्मी, गणेश व कुबेर पूजन तथा संपूर्ण घर का दीप-अलंकृतीकरण।"
       },
       "rituals": {
         "en": [
-          "Illuminate the entire residence with rows of earthen mustard/sesame oil Diyas",
-          "Perform Lakshmi-Ganesha-Kuber Puja during Pradosh or Sthir Lagna (Vrishabha/Singha)",
-          "Draw intricate rice powder rangolis and Lakshmi lotus footprints at main doorway",
-          "Distribute traditional sweets, dry fruits, and gifts bringing joy and harmony"
+          "Illuminate residence with rows of earthen oil/ghee Diyas",
+          "Perform Lakshmi-Ganesha-Kuber Puja in Pradosh Kaal",
+          "Worship Ma Shyama Kali in Nishita Kaal",
+          "Draw door rangoli/Alpona & share sweets"
         ],
         "bn": [
-          "গৃহ প্রাঙ্গণ ও আঙিনায় সারি সারি মাটির প্রদীপ ও মোমবাতি প্রজ্জ্বলন",
-          "স্থির লগ্নে মা মহালক্ষ্মী, গণেশ ও ধনপতি কুবেরের শ্রীশ্রী পূজা ও আরতি",
-          "প্রবেশদ্বারে চালের গুঁড়োর আলপনা ও মা লক্ষ্মীর চরণচিহ্ন অঙ্কন",
-          "মিষ্টিমুখ, আতশবাজির আনন্দ এবং পারস্পরিক শুভেচ্ছা বিনিময়"
+          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্জ্বলন",
+          "প্রদোষে অলক্ষ্মী বিদায় ও লক্ষ্মী-গণেশ পূজা",
+          "নিশীথ কালে শ্রীশ্রী শ্যামা কালীর মহাপূজা",
+          "দরজায় আলপনা ও মিষ্টি বিতরণ"
         ],
         "hi": [
-          "प्रदोष अथवा स्थिर लग्न (वृषभ/सिंह) में महालक्ष्मी-गणेश-कुबेर पूजन",
-          "घर के प्रत्येक कोने में तिल के तेल या घी के मिट्टी के दीपक प्रज्वलित करें",
-          "मुख्य द्वार पर कुमकुम से 'शुभ लाभ', स्वास्तिक और मां लक्ष्मी के चरण चिह्न बनाएं",
-          "कनकधारा स्तोत्र और श्री सूक्त का श्रद्धापूर्वक पाठ करें"
+          "प्रदोष व स्थिर लग्न में लक्ष्मी-गणेश-कुबेर पूजन",
+          "घर के प्रत्येक कोने में मिट्टी के दीपक प्रज्वलित करें",
+          "द्वार पर शुभ लाभ, स्वास्तिक व रंगोली सजाएं",
+          "श्री सूक्त व आरती उपरांत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "bhai-dooj",
+      "name": {
+        "en": "Bhai Dooj (Bhai Phonta / Yama Dwitiya)",
+        "bn": "ভাইফোঁটা (ভ্রাতৃদ্বিতীয়া)",
+        "hi": "भाई दूज (यम द्वितीया)"
+      },
+      "dateStr": "2026-11-11",
+      "date": {
+        "en": "November 11, 2026",
+        "bn": "১১ নভেম্বর, ২০২৬",
+        "hi": "११ नवंबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
+      },
+      "tithi": {
+        "en": "Kartika Shukla Dwitiya",
+        "bn": "কার্তিক শুক্লা ভ্রাতৃদ্বিতীয়া",
+        "hi": "कार्तिक शुक्ल द्वितीया"
+      },
+      "tithi_window": "2:00 PM – 3:53 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Sibling Grace",
+        "bn": "ভ্রাতৃদ্বিতীয়া",
+        "hi": "भ्रातृ स्नेह"
+      },
+      "accentColor": "#0EA5E9",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:27 PM – 2:40 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:27 PM – 2:40 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:27 PM – 2:40 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Jyeshtha",
+        "bn": "জ্যেষ্ঠা",
+        "hi": "ज्येष्ठा"
+      },
+      "remedy": {
+        "en": "Yama & Mars Shield: Apply white sandalwood + kajal/curd Phonta in Aparahna and exchange gifts harmoniously.",
+        "bn": "দীর্ঘায়ু ও ভ্রাতৃ-মঙ্গল: অপরাহ্নে শ্বেতচন্দন, দই ও কাজলের ফোঁটা দিয়ে প্রীতি-উপহার বিনিময় করুন।",
+        "hi": "यम-यमुना कृपा: अपराह्न मुहूर्त में चंदन-रोली तिलक कर मिष्ठान्न व उपहार आदान-प्रदान करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ভাইয়ের কপালে দিলাম ফোঁটা, যমের দুয়ারে পড়ল কাঁটা ॥",
+      "desc": {
+        "en": "Sacred day honoring brother-sister love and Yama-Yamuna's blessing. Sisters apply sandalwood/kajal/yogurt tilak (Phonta) praying for their brothers' immortality.",
+        "bn": "ভাইয়ের দীর্ঘায়ু কামনায় বোনদের চন্দন-দই-কাজলের ফোঁটা দান ('ভাইয়ের কপালে দিলাম ফোঁটা, যমের দুয়ারে পড়ল কাঁটা') ও আনন্দভোজ।",
+        "hi": "यम और यमुना के स्नेह से जुड़ा पावन भ्रातृद्वितीया पर्व। बहनें भाई के मस्तक पर रोली-अक्षत का तिलक कर दीर्घायु की प्रार्थना करती हैं।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Bhai Phonta / Tikka ritual during Aparahna",
+          "Place paddy, Durva & diya around brother's seat",
+          "Apply sandalwood, yogurt & kajal tilak",
+          "Serve festive lunch & exchange heartfelt gifts"
+        ],
+        "bn": [
+          "অপরাহ্নে আসনে ধান-দূর্বা, শঙ্খ ও প্রদীপ স্থাপন",
+          "চন্দন, দই ও কাজল দিয়ে ভাইয়ের কপালে ফোঁটা",
+          "ভাই ও বোনদের প্রীতি-উপহার বিনিময়",
+          "মধ্যাহ্নভোজ ও মিষ্টিমুখ"
+        ],
+        "hi": [
+          "अपराह्न में भाई को आसन पर बैठाकर आरती व तिलक करें",
+          "रोली, अक्षत व गोला भेंट करें",
+          "मिष्ठान्न खिलाकर दीर्घायु की कामना करें",
+          "स्नेहपूर्ण उपहार दें"
+        ]
+      }
+    },
+    {
+      "id": "chhath-puja",
+      "name": {
+        "en": "Chhath Puja (Surya Shashthi)",
+        "bn": "ছট পূজা (সূর্য ষষ্ঠী)",
+        "hi": "छठ पूजा (सूर्य षष्ठी)"
+      },
+      "dateStr": "2026-11-15",
+      "date": {
+        "en": "November 15, 2026",
+        "bn": "১৫ নভেম্বর, ২০২৬",
+        "hi": "१५ नवंबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Kartika Shukla Shashthi",
+        "bn": "কার্তিক শুক্লা ষষ্ঠী",
+        "hi": "कार्तिक शुक्ल षष्ठी"
+      },
+      "tithi_window": "11:24 PM – 2:01 AM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Sun God Worship",
+        "bn": "সূর্যদেব ও ছটী মাইয়া",
+        "hi": "महापर्व छठ"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Sandhya Arghya: 4:53 PM | Usha Arghya (Next Day): 5:49 AM",
+        "bn": "সন্ধ্যা অর্ঘ্য: 4:53 PM | ঊষা অর্ঘ্য (পরদিন): 5:49 AM",
+        "hi": "संध्या अर्घ्य: 4:53 PM | उषा अर्घ्य (अगले दिन): 5:49 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Uttara Ashadha",
+        "bn": "উত্তরাষাঢ়া",
+        "hi": "उत्तराषाढ़ा"
+      },
+      "remedy": {
+        "en": "Surya, Health & Progeny Blessing (Sutra): Offer raw cow milk + water Arghya standing in river/pond facing Sun cleanly.",
+        "bn": "সূর্য, স্বাস্থ্য ও সন্তান মঙ্গল: সূর্যকে কাঁচা দুধ ও জলের অর্ঘ্য নিবেদন করলে নেত্র, অস্থি ও সন্তান-ভাগ্য সুদৃঢ় হয়।",
+        "hi": "सूर्य, स्वास्थ्य व संतान कृपा: जल में खड़े होकर सूर्य को कच्चे दूध व जल का अर्घ्य देने से आरोग्य व संतान सुख बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ एहि सूर्य सहस्त्रांशो तेजोराशे जगत्पते । अनुकम्पय मां भक्त्या गृहाणार्घ्यं दिवाकर ॥",
+      "desc": {
+        "en": "Four-day Vedic mahaparva dedicated to Surya Bhagavan and Chhathi Maiya featuring 36-hour Nirjala fast and Arghya to both setting and next morning's rising Sun.",
+        "bn": "প্রত্যক্ষ দেবতা সূর্য ও ছটী মাইয়ার চার দিনের মহাব্রত — নহায়-খায়, খরনা, অস্তগামী সূর্যকে সন্ধ্যা অর্ঘ্য ও পরদিন প্রভাতে উদীয়মান সূর্যকে ঊষা অর্ঘ্য।",
+        "hi": "प्रत्यक्ष देव भगवान सूर्य व छठी मइया की उपासना का चार दिवसीय महापर्व — नहाय-खाय, खरना, सायंकालीन अर्घ्य एवं उषा अर्घ्य।"
+      },
+      "rituals": {
+        "en": [
+          "Four-day austerity: Nahay-Khay, Kharna, Sandhya & Usha Arghya",
+          "Prepare pure Thekua in ghee & jaggery on clean stove",
+          "Arrange seasonal fruits & sugarcane in bamboo Soop",
+          "Offer Arghya to setting & next morning's rising Sun"
+        ],
+        "bn": [
+          "চার দিনের সংযম: নহায়-খায়, খরনা, সন্ধ্যা অর্ঘ্য ও ঊষা অর্ঘ্য",
+          "শুদ্ধ ঘি ও গুড়ে পবিত্র ঠেকুয়া প্রসাদ",
+          "বাঁশের ডালা ও কুলোয় ফল, আখ ও প্রদীপ সাজানো",
+          "জলে দাঁড়িয়ে অস্ত ও উদয়কালীন সূর্যার্ঘ্য"
+        ],
+        "hi": [
+          "चार दिवसीय व्रत: नहाय-खाय, खरना, संध्या व उषा अर्घ्य",
+          "शुद्ध घी व गुड़ से पवित्र ठेकुआ प्रसाद निर्माण",
+          "बांस के सूप व दउरा में फल व गन्ना सजाएं",
+          "अस्ताचल व उदीयमान सूर्य को अर्घ्य"
+        ]
+      }
+    },
+    {
+      "id": "devutthana-ekadashi",
+      "name": {
+        "en": "Devutthana (Prabodhini) Ekadashi & Tulsi Vivah",
+        "bn": "দেবউত্থান একাদশী ও তুলসী বিবাহ",
+        "hi": "देवउठनी एकादशी एवं तुलसी विवाह"
+      },
+      "dateStr": "2026-11-21",
+      "date": {
+        "en": "November 21, 2026",
+        "bn": "২১ নভেম্বর, ২০২৬",
+        "hi": "२१ नवंबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Kartika Shukla Ekadashi",
+        "bn": "কার্তিক শুক্লা একাদশী",
+        "hi": "कार्तिक शुक्ल एकादशी"
+      },
+      "tithi_window": "7:16 AM – 6:32 AM (+1d)",
+      "category": "ekadashi",
+      "badge": {
+        "en": "Auspicious Awakened",
+        "bn": "মহা একাদশী",
+        "hi": "तुलसी विवाह"
+      },
+      "accentColor": "#10B981",
+      "muhurat": {
+        "en": "Puja Window: 5:52 AM – 7:52 AM",
+        "bn": "প্রাতঃ পূজা মুহূর্ত: 5:52 AM – 7:52 AM",
+        "hi": "प्रातः पूजा मुहूर्त: 5:52 AM – 7:52 AM"
+      },
+      "parana": {
+        "en": "Dwadashi Parana (Next Day): 5:53 AM – 6:32 AM",
+        "bn": "দ্বাদশী পারণ (পরদিন): 5:53 AM – 6:32 AM",
+        "hi": "द्वादशी पारण (अगले दिन): 5:53 AM – 6:32 AM"
+      },
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Uttara Bhadrapada",
+        "bn": "উত্তরভাদ্রপদ",
+        "hi": "उत्तरभाद्रपद"
+      },
+      "remedy": {
+        "en": "Vishnu & Marital Harmony: Light ghee lamp beneath Tulsi plant in evening and break fast in next morning's Parana window.",
+        "bn": "বিষ্ণু ও দাম্পত্য মঙ্গল: সন্ধ্যায় তুলসী তলায় ঘিয়ের প্রদীপ জ্বালিয়ে পরদিন নির্দিষ্ট দ্বাদশী পারণ সময়ে ব্রত ভঙ্গ করুন।",
+        "hi": "विष्णु व दांपत्य कृपा: संध्या में तुलसी जी के समक्ष घी का दीपक जलाकर अगले दिन शुभ पारण काल में व्रत खोलें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ उत्तिष्ठोत्तिष्ठ गोविन्द त्यज निद्रां जगत्पते । त्वयि सुप्ते जगत्सुप्तमुत्थिते चोत्थितं जगत् ॥",
+      "desc": {
+        "en": "Lord Vishnu awakens from Chaturmas cosmic slumber. Devotees perform Tulsi Vivah with Lord Shaligram, unlocking auspicious marriage & Griha Pravesh muhurats.",
+        "bn": "চাতুর্মাস্যের পর শ্রীশ্রী হরির যোগনিদ্রা ভঙ্গ। তুলসী মঞ্চে শালগ্রাম শিলার সাথে তুলসী দেবীর বিবাহ ও শুভ মাঙ্গলিক কাজের সূচনা।",
+        "hi": "चार माह के चातुर्मास पश्चात भगवान विष्णु का जागरण। तुलसी-शालिग्राम विवाह तथा सभी मांगलिक विवाह मुहूर्तों का पुनरारंभ।"
+      },
+      "rituals": {
+        "en": [
+          "Wake Lord Vishnu chanting awakening shlokas & blowing conch",
+          "Solemnize Tulsi–Shaligram wedding",
+          "Offer sugarcane, Ber & seasonal produce",
+          "Observe grain-free fast & break at Parana time"
+        ],
+        "bn": [
+          "শঙ্খ ও ঘণ্টা বাজিয়ে নারায়ণের জাগরণ বন্দনা",
+          "তুলসী মঞ্চ সাজিয়ে শালগ্রাম-তুলসী বিবাহ",
+          "আখ, পানিফল ও ফলমূল নিবেদন",
+          "অন্ন-বর্জিত উপবাস ও পরদিন পারণ"
+        ],
+        "hi": [
+          "शंख-घंटा ध्वनि से श्रीहरि का जागरण",
+          "तुलसी-शालिग्राम मंगल विवाह",
+          "गन्ना, सिंघाड़ा व आंवला अर्पण",
+          "अन्न त्याग व्रत व पारण समय में फलाहार समाप्त"
         ]
       }
     },
@@ -2201,130 +4422,92 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "গীতা জয়ন্তী (মোক্ষদা একাদশী)",
         "hi": "गीता जयंती (मोक्षदा एकादशी)"
       },
-      "dateStr": "2026-11-20",
+      "dateStr": "2026-12-20",
       "date": {
-        "en": "November 20, 2026",
-        "bn": "২০ নভেম্বর, ২০২৬",
-        "hi": "२० नवंबर २०२६"
+        "en": "December 20, 2026",
+        "bn": "২০ ডিসেম্বর, ২০২৬",
+        "hi": "२० दिसंबर २०२६"
       },
       "dayOfWeek": {
-        "en": "Friday",
-        "bn": "শুক্রবার",
-        "hi": "शुक्रवार"
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
       },
       "tithi": {
         "en": "Margashirsha Shukla Ekadashi",
-        "bn": "মার্গশীর্ষ শুক্লা একাদশী",
+        "bn": "অগ্রহায়ণ (মার্গশীর্ষ) শুক্লা একাদশী",
         "hi": "मार्गशीर्ष शुक्ल एकादशी"
       },
+      "tithi_window": "10:09 PM – 8:15 PM (+1d)",
       "category": "jayanti",
       "badge": {
         "en": "Eternal Wisdom",
-        "bn": "গীতা বাণী",
+        "bn": "গীতা জয়ন্তী",
         "hi": "गीता ज्ञान"
       },
       "accentColor": "#8B5CF6",
       "muhurat": {
-        "en": "Gita Path & Puja: 07:15 AM – 11:30 AM",
-        "bn": "শ্রীমদ্ভগবদ্গীতা পাঠ ও অর্চনা: সকাল ০৭:১৫ – সকাল ১১:৩০",
-        "hi": "गीता पाठ व पूजन: प्रातः 07:15 – 11:30"
+        "en": "Puja Window: 6:11 AM – 8:11 AM",
+        "bn": "প্রাতঃ পূজা মুহূর্ত: 6:11 AM – 8:11 AM",
+        "hi": "प्रातः पूजा मुहूर्त: 6:11 AM – 8:11 AM"
       },
+      "parana": {
+        "en": "Dwadashi Parana (Next Day): 6:11 AM – 8:32 AM",
+        "bn": "দ্বাদশী পারণ (পরদিন): 6:11 AM – 8:32 AM",
+        "hi": "द्वादशी पारण (अगले दिन): 6:11 AM – 8:32 AM"
+      },
+      "hindu_month": {
+        "en": "Margashirsha",
+        "bn": "অগ্রহায়ণ",
+        "hi": "मार्गशीर्ष"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Ashwini",
+        "bn": "অশ্বিনী",
+        "hi": "अश्विनी"
+      },
+      "remedy": {
+        "en": "Jupiter & Dharma Clarity: Recite Bhagavad Gita Chapter 12/15 and gift a Gita book to a sincere student.",
+        "bn": "ধর্ম ও গুরু-কৃপা: শ্রীমদ্ভগবদ্গীতার দ্বাদশ বা পঞ্চদশ অধ্যায় পাঠ এবং গীতা গ্রন্থ দান মানসিক দ্বন্দ্ব ও পিতৃ-বাধা দূর করে।",
+        "hi": "धर्म व ज्ञान बल: श्रीमद्भगवद्गीता के 12वें या 15वें अध्याय का पाठ व पुस्तक भेंट करने से पितृ व निर्णय बाधा दूर होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥",
       "desc": {
-        "en": "Advent of the immortal Bhagavad Gita spoken by Lord Sri Krishna to Arjuna on the battlefield of Kurukshetra. Bestows Moksha, clarifies righteous duty, and liberates from material bondage.",
-        "bn": "কুরুক্ষেত্রের পুণ্য রণাঙ্গনে ভগবান শ্রীকৃষ্ণ অর্জুনকে যে অমর সনাতন বাণী প্রদান করেছিলেন, সেই শ্রীমদ্ভগবদ্গীতার শুভ আবির্ভাব দিবস। মোক্ষদা একাদশী ও আত্মজ্ঞান লাভের তিথি।",
-        "hi": "कुरुक्षेत्र के पावन मैदान में भगवान श्री कृष्ण द्वारा अर्जुन को दिए गए श्रीमद्भगवद्गीता के अमर उपदेश का प्राकट्य दिवस। मोक्षदा एकादशी का पावन व्रत।"
+        "en": "Sacred anniversary of the Bhagavad Gita revealed by Lord Krishna to Arjuna at Kurukshetra, coinciding with Mokshada Ekadashi.",
+        "bn": "কুরুক্ষেত্র রণাঙ্গনে ভগবান শ্রীকৃষ্ণের মুখনিঃসৃত অমর শ্রীমদ্ভগবদ্গীতা উপদেশের শুভ আবির্ভাব তিথি ও মোক্ষদা একাদশী।",
+        "hi": "कुरुक्षेत्र में भगवान श्री कृष्ण द्वारा अर्जुन को दिए गए श्रीमद्भगवद्गीता उपदेश का पावन प्राकट्य दिवस एवं मोक्षदा एकादशी व्रत।"
       },
       "rituals": {
         "en": [
-          "Recite all 18 Chapters or selected verses of Srimad Bhagavad Gita",
-          "Worship the holy scripture Bhagavad Gita with flowers, incense, and Akshat",
-          "Observe Ekadashi fast praying for liberation of ancestors (Pitrus)",
-          "Distribute copies of the Bhagavad Gita to seekers and students"
+          "Worship the sacred Bhagavad Gita with flowers & lamp",
+          "Recite all 18 chapters or selected Gita verses",
+          "Observe Ekadashi fast for ancestors' liberation",
+          "Share copies of the Gita with students"
         ],
         "bn": [
-          "সম্পূর্ণ ১৮টি অধ্যায় অথবা অন্তত দ্বাদশ ও পঞ্চদশ অধ্যায় ভক্তিভরে পাঠ",
-          "শ্রীমদ্ভগবদ্গীতা গ্রন্থের পুষ্প, চন্দন ও প্রদীপ সহযোগে পূজা",
-          "পূর্বপুরুষদের আত্মার মোক্ষ কামনায় একাদশী ব্রত পালন",
-          "শিক্ষার্থী ও ভক্তদের মাঝে পবিত্র গীতা গ্রন্থ বিতরণ"
+          "পুষ্প-চন্দনে শ্রীমদ্ভগবদ্গীতা গ্রন্থ পূজা",
+          "গীতা অধ্যায় পাঠ ও শ্রবণ",
+          "একাদশীর অন্নহীন ব্রত পালন ও পরদিন পারণ",
+          "ভক্ত ও শিক্ষার্থীদের গীতা উপহার দান"
         ],
         "hi": [
-          "श्रीमद्भगवद्गीता के 18 अध्यायों अथवा गीता महात्म्य का सस्वर पाठ",
-          "गीता पुस्तक पर रोली, चंदन व पुष्प अर्पित कर आरती करें",
-          "पितरों की सद्गति व आत्म-कल्याण हेतु मोक्षदा एकादशी का व्रत रखें",
-          "विद्यार्थियों व धर्मप्रेमियों को श्रीमद्भगवद्गीता की प्रतियां भेंट करें"
+          "गीता ग्रंथ का रोली-चंदन से पूजन",
+          "श्रीमद्भगवद्गीता के अध्यायों का सस्वर पाठ",
+          "पितरों की शांति हेतु एकादशी उपवास व पारण",
+          "विद्यार्थियों को गीता भेंट करें"
         ]
       }
     }
   ],
   "2027": [
     {
-      "id": "vasant-panchami",
-      "name": {
-        "en": "Saraswati Puja (Vasant Panchami)",
-        "bn": "সরস্বতী পূজা (বসন্ত পঞ্চমী)",
-        "hi": "सरस्वती पूजा (बसंत पंचमी)"
-      },
-      "dateStr": "2027-01-12",
-      "date": {
-        "en": "January 12, 2027",
-        "bn": "১২ জানুয়ারি, ২০২৭",
-        "hi": "१२ जनवरी २०२७"
-      },
-      "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
-      },
-      "tithi": {
-        "en": "Magha Shukla Panchami",
-        "bn": "মাঘ শুক্ল পঞ্চমী",
-        "hi": "माघ शुक्ल पंचमी"
-      },
-      "category": "major",
-      "badge": {
-        "en": "Wisdom & Arts",
-        "bn": "বিদ্যা ও কলা",
-        "hi": "विद्या व ज्ञान"
-      },
-      "accentColor": "#EAB308",
-      "muhurat": {
-        "en": "Puja Muhurat: 07:08 AM – 12:35 PM",
-        "bn": "পূজা ও অঞ্জলি মুহূর্ত: সকাল ০৭:০৮ – দুপুর ১২:৩৫",
-        "hi": "पूजा मुहूर्त: प्रातः 07:08 – दोपहर 12:35"
-      },
-      "shloka": "॥ ॐ ऐं सरस्वत्यै नमः । या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता ॥",
-      "desc": {
-        "en": "Adoration of Goddess Saraswati, divine embodiment of wisdom, music, arts, and speech. Marks the arrival of Vasant (Spring), initiation of Vidyarambha (Haathe-khori) for children.",
-        "bn": "জ্ঞান, বিদ্যা, সুর ও শিল্পের দেবী মা সরস্বতীর মহতী আরাধনা। বসন্ত ঋতুর শুভ আবাহন, শিশুদের বিদ্যারম্ভ বা হাতেখড়ি এবং হলুদ বাসন্তী সাজের মহোৎসব।",
-        "hi": "विद्या, बुद्धि, वाणी और संगीत की अधिष्ठात्री मां सरस्वती का पावन आविर्भाव दिवस। बच्चों का विद्यारंभ संस्कार और पीले वस्त्र धारण का विधान।"
-      },
-      "rituals": {
-        "en": [
-          "Wear yellow or white garments representing purity and sattva",
-          "Offer yellow marigold flowers, Palash blooms, and Ber (jujube fruit) to Goddess Saraswati",
-          "Consecrate books, pens, inkpots, and musical instruments at the lotus feet of the Devi",
-          "Perform Haathe-khori (chalk in hand) for toddlers beginning formal learning"
-        ],
-        "bn": [
-          "হলুদ বা শ্বেত বসন পরিধান করে শুদ্ধ চিত্তে মাতৃবন্দনা",
-          "পলাশ ফুল, গাঁদা ফুল এবং কুল ফল দিয়ে বাগদেবীর চরণে পুষ্পাঞ্জলি প্রদান",
-          "বই, খাতা, কলম ও বাদ্যযন্ত্র দেবীর চরণে স্পর্শ করিয়ে পবিত্র আশীর্বাদ গ্রহণ",
-          "শিশুদের হাতেখড়ি দিয়ে প্রথম আনুষ্ঠানিক অক্ষর জ্ঞানের শুভ সূচনা"
-        ],
-        "hi": [
-          "पीले या श्वेत वस्त्र धारण कर देवी सरस्वती का आवाहन",
-          "मां सरस्वती को पीले गेंदे के पुष्प, पलाश और बेर का नैवेद्य अर्पित करें",
-          "पुस्तकों, कलम और वाद्य यंत्रों की पूजा कर विद्या की प्रार्थना करें",
-          "छोटे बच्चों का विद्यारंभ या पाटी-पूजन संस्कार संपन्न कराएं"
-        ]
-      }
-    },
-    {
       "id": "makar-sankranti",
       "name": {
-        "en": "Makar Sankranti",
-        "bn": "মকর সংক্রান্তি (পৌষ সংক্রান্তি)",
+        "en": "Makar Sankranti (Pongal)",
+        "bn": "মকর সংক্রান্তি (পৌষ পার্বণ)",
         "hi": "मकर संक्रांति"
       },
       "dateStr": "2027-01-15",
@@ -2343,6 +4526,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "সূর্যের মকর রাশিতে উত্তরায়ণ প্রবেশ",
         "hi": "सूर्य का मकर राशि में उत्तरायण प्रवेश"
       },
+      "tithi_window": "Sankranti: 9:10 PM",
       "category": "major",
       "badge": {
         "en": "Harvest & Solar",
@@ -2351,96 +4535,135 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#F59E0B",
       "muhurat": {
-        "en": "Punya Kaal: 07:15 AM – 12:45 PM",
-        "bn": "পুণ্যকাল স্নান ও দান: সকাল ০৭:১৫ – দুপুর ১২:৪৫",
-        "hi": "पुण्य काल: प्रातः 07:15 – दोपहर 12:45"
+        "en": "Punya Kaal: 6:18 AM – 10:18 AM (Ingress 9:10 PM)",
+        "bn": "পুণ্যকাল: 6:18 AM – 10:18 AM (সংক্রান্তি 9:10 PM)",
+        "hi": "पुण्य काल: 6:18 AM – 10:18 AM (संक्रांति 9:10 PM)"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Pausha",
+        "bn": "পৌষ",
+        "hi": "पौष"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Uttara Bhadrapada",
+        "bn": "উত্তরভাদ্রপদ",
+        "hi": "उत्तरभाद्रपद"
+      },
+      "remedy": {
+        "en": "Lal Kitab & Sutra Remedy: Offer copper-vessel Surya Arghya with red sandalwood and donate black sesame + jaggery to elders.",
+        "bn": "সিদ্ধ সূত্র ও লাল কিতাব উপায়: তামার পাত্রে সূর্যার্ঘ্য ও কালো তিল-গুড় দান সূর্য ও শনি দোষ প্রশমন করে।",
+        "hi": "सिद्ध सूत्र व लाल किताब उपाय: तांबे के लोटे से सूर्य अर्घ्य व काले तिल-गुड़ का दान सूर्य-शनि दोष शांत करता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ सूर्याय नमः आदित्याय विद्महे प्रभाकराय धीमहि ॥",
       "desc": {
-        "en": "Sacred solar ingress into Makara (Capricorn) marking Uttarayan, the auspicious northern journey of the Sun. Celebrated with holy dips in sacred rivers, charity of sesame (til) & jaggery, and harvest kites.",
-        "bn": "সূর্যদেবের মকর রাশিতে উত্তরায়ণ গমন। পুণ্যস্নান, তিল-গুড় দান, পৌষ পার্বণের নতুন ধানের পিঠেপুলি উৎসব এবং পরম আধ্যাত্মিক শুভ সূচনা।",
-        "hi": "सूर्यदेव का मकर राशि में प्रवेश और उत्तरायण का शुभारंभ। गंगा स्नान, तिल-गुड़ का दान, पतंगबाजी और नव अन्न का पावन उत्सव।"
+        "en": "Sacred solar ingress into Makara (Capricorn) marking Uttarayan, the auspicious northern journey of the Sun. Celebrated with holy river dips, charity of sesame (til) & jaggery, and harvest feasts.",
+        "bn": "সূর্যদেবের মকর রাশিতে উত্তরায়ণ গমন। পুণ্যস্নান, তিল-গুড় দান, পৌষ পার্বণের নতুন ধানের পিঠেপুলি উৎসব এবং শুভ সূচনা।",
+        "hi": "सूर्यदेव का मकर राशि में प्रवेश और उत्तरायण का शुभारंभ। गंगा स्नान, तिल-गुड़ दान और नव अन्न का पावन उत्सव।"
       },
       "rituals": {
         "en": [
-          "Brahma Muhurta holy river dip or water infused with Ganga jal and sesame seeds",
-          "Surya Arghya with copper Kalash containing red sandalwood, Akshat, and flowers",
-          "Charity (Daan) of Til, Gur, warm blankets, and fresh grains to Brahmins and the needy",
-          "Consuming sesame-jaggery sweets (Til-Gud) for health and planetary harmony"
+          "Holy bath at dawn with sesame seeds in water",
+          "Surya Arghya in a copper Kalash facing East",
+          "Donate Til, jaggery, khichdi, and warm clothes",
+          "Share sesame-jaggery sweets for goodwill"
         ],
         "bn": [
-          "ব্রাহ্মমুহূর্তে গঙ্গাস্নান বা স্নানের জলে গঙ্গাজল ও তিল মিশিয়ে পবিত্র স্নান",
-          "তামার পাত্রে রক্তচন্দন, অক্ষত ও লাল ফুল সহযোগে ভগবান সূর্যকে অর্ঘ্য দান",
-          "তিল, গুড়, গরম বস্ত্র ও নতুন শস্য ব্রাহ্মণ ও দুঃস্থদের দান",
-          "পৌষ পার্বণের পিঠেপুলি ও তিলকুট ভক্ষণ এবং পারিবারিক সৌহার্দ্য রক্ষা"
+          "প্রাতঃকালে স্নানের জলে কালো তিল মিশিয়ে পুণ্যস্নান",
+          "তামার পাত্রে রক্তচন্দন ও লাল ফুল দিয়ে সূর্যার্ঘ্য",
+          "তিল, গুড়, খিচুড়ি ও শীতবস্ত্র দান",
+          "পৌষ পার্বণের পিঠেপুলি ও তিলকুট ভক্ষণ"
         ],
         "hi": [
-          "ब्रह्म मुहूर्त में पवित्र नदी में स्नान या गंगाजल-तिल मिश्रित जल से स्नान",
-          "तांबे के पात्र से रोली, अक्षत व लाल पुष्प डालकर सूर्यदेव को अर्घ्य दें",
-          "तिल, गुड़, कंबल, खिचड़ी और नए अन्न का ब्राह्मणों व जरूरतमंदों को दान",
-          "तिल-गुड़ का सेवन कर 'तिल-गुड़ घ्या आणि गोड गोड बोला' का सद्भाव फैलाना"
+          "प्रातः जल में तिल डालकर पवित्र स्नान",
+          "तांबे के पात्र में रोली व लाल पुष्प डालकर सूर्य को अर्घ्य",
+          "तिल, गुड़, खिचड़ी व ऊनी वस्त्रों का दान",
+          "तिल-गुड़ प्रसाद का वितरण"
         ]
       }
     },
     {
-      "id": "holi",
+      "id": "vasant-panchami",
       "name": {
-        "en": "Holi & Dol Yatra",
-        "bn": "দোলযাত্রা ও হোলি (রঙোৎসব)",
-        "hi": "होली एवं धुलेंडी"
+        "en": "Saraswati Puja (Vasant Panchami)",
+        "bn": "সরস্বতী পূজা (বসন্ত পঞ্চমী)",
+        "hi": "सरस्वती पूजा (बसंत पंचमी)"
       },
-      "dateStr": "2027-02-20",
+      "dateStr": "2027-02-11",
       "date": {
-        "en": "February 20, 2027",
-        "bn": "২০ ফেব্রুয়ারি, ২০২৭",
-        "hi": "२० फ़रवरी २०२७"
+        "en": "February 11, 2027",
+        "bn": "১১ ফেব্রুয়ারি, ২০২৭",
+        "hi": "११ फ़रवरी २०२७"
       },
       "dayOfWeek": {
-        "en": "Saturday",
-        "bn": "শনিবার",
-        "hi": "शनिवार"
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
       },
       "tithi": {
-        "en": "Phalguna Purnima",
-        "bn": "ফাল্গুনী পূর্ণিমা",
-        "hi": "फाल्गुन पूर्णिमा"
+        "en": "Magha Shukla Panchami",
+        "bn": "মাঘ শুক্ল পঞ্চমী",
+        "hi": "माघ शुक्ल पंचमी"
       },
+      "tithi_window": "3:05 AM – 3:18 AM (+1d)",
       "category": "major",
       "badge": {
-        "en": "Festival of Colors",
-        "bn": "রঙের মহোৎসব",
-        "hi": "रंगोत्सव"
+        "en": "Wisdom & Arts",
+        "bn": "বিদ্যা ও কলা",
+        "hi": "विद्या व ज्ञान"
       },
-      "accentColor": "#EC4899",
+      "accentColor": "#EAB308",
       "muhurat": {
-        "en": "Holika Dahan: 06:28 PM – 08:54 PM",
-        "bn": "হোলিকা দহন / চাঁচর: সন্ধ্যা ০৬:২৮ – রাত ০৮:৫৪",
-        "hi": "होलिका दहन: सायं 06:28 – रात्रि 08:54"
+        "en": "Madhyahna Puja: 10:42 AM – 12:58 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:42 AM – 12:58 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:42 AM – 12:58 PM"
       },
-      "shloka": "॥ राधे राधे गोविन्द गोविन्द राधे । वन्दे वृन्दावनचरं वन्दे गोपीमनोहरम् ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Magha",
+        "bn": "মাঘ",
+        "hi": "माघ"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Revati",
+        "bn": "রেবতী",
+        "hi": "रेवती"
+      },
+      "remedy": {
+        "en": "Budha & Guru Strength (Sutra): Keep North-East study desk bright & clean; offer yellow flowers for focus and speech clarity.",
+        "bn": "বুধ ও বৃহস্পতি বলবর্ধক উপায়: ঈশান কোণে পড়ার টেবিল পরিষ্কার রেখে মা সরস্বতীকে পলাশ ও হলুদ ফুল নিবেদন করুন।",
+        "hi": "बुध व गुरु बल उपाय: ईशान कोण में अध्ययन कक्ष स्वच्छ रखकर मां सरस्वती को पीले पुष्प अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ ऐं सरस्वत्यै नमः । या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता ॥",
       "desc": {
-        "en": "The joyous festival of vibrant organic colors, divine love of Radha-Krishna, Dolotsav, and the burning of Holika symbolizing the triumph of righteousness and devotion over demonic hubris.",
-        "bn": "শ্রী শ্রী রাধাকৃষ্ণের ঝুলন ও দোলপূর্ণিমা মহোৎসব। অশুভ শক্তির বিনাশে ন্যায়ের জয় এবং আবির ও বসন্তের রঙের মাধ্যমে পরম প্রীতির আদান-প্রদান।",
-        "hi": "भक्त प्रह्लाद की भक्ति की विजय और होलिका दहन। राधा-कृष्ण के दिव्य प्रेम का रंगोत्सव, अबीर-गुलाल और सामाजिक सौहार्द का महापर्व।"
+        "en": "Adoration of Goddess Saraswati, divine embodiment of wisdom, music, arts, and speech. Marks the arrival of Spring and Vidyarambha (Haathe-khori) for young learners.",
+        "bn": "জ্ঞান, বিদ্যা, সুর ও শিল্পের দেবী মা সরস্বতীর মহতী আরাধনা। বসন্ত ঋতুর আবাহন ও শিশুদের বিদ্যারম্ভ বা হাতেখড়ির পুণ্য তিথি।",
+        "hi": "विद्या, बुद्धि, वाणी और संगीत की अधिष्ठात्री मां सरस्वती का पावन आविर्भाव दिवस। विद्यारंभ संस्कार और पीले वस्त्र धारण का विधान।"
       },
       "rituals": {
         "en": [
-          "Perform Holika Dahan bonfire with wood, cow dung cakes, and coconut offerings",
-          "Offer first organic Abir / Gulal at the lotus feet of Sri Radha Krishna and family elders",
-          "Play with herbal organic fragrant colors and flower petals",
-          "Distribute Gujiya, Thandai, and traditional festive delicacies"
+          "Wear yellow or white sattvic garments",
+          "Offer marigold, Palash blooms, and Ber fruit",
+          "Bless books, pens, and musical instruments at the altar",
+          "Initiate Haathe-khori for young children"
         ],
         "bn": [
-          "সন্ধ্যায় চাঁচর বা হোলিকা দহন করে অশুভ আসুরিক শক্তির প্রতীকী ভস্মীকরণ",
-          "শ্রীশ্রী রাধাগোবিন্দের চরণে লাল ও বাসন্তী আবির নিবেদন করে আশীর্বাদ গ্রহণ",
-          "গুরুজনদের চরণে আবির দিয়ে প্রণাম ও পারস্পরিক মৈত্রীর রঙখেলা",
-          "মালপোয়া, জিলিপি, ঠাণ্ডাই ইত্যাদি প্রসাদ বিতরণ ও মিষ্টিমুখ"
+          "হলুদ বা শ্বেত বসন পরিধান করে মাতৃবন্দনা",
+          "পলাশ ফুল, গাঁদা ও কুল ফল নিবেদন করে পুষ্পাঞ্জলি",
+          "বই, খাতা, কলম ও বাদ্যযন্ত্র দেবীর চরণে স্থাপন",
+          "শিশুদের শুভ হাতেখড়ি অনুষ্ঠান"
         ],
         "hi": [
-          "सायंकाल होलिका दहन में रोली, अक्षत, गेहूं की बालियां और नारियल अर्पित करें",
-          "भगवान श्री राधा-कृष्ण और कुलदेवता को प्रथम अबीर-गुलाल अर्पित करें",
-          "बड़ों के चरण स्पर्श कर आशीर्वाद लें और हर्बल रंगों से होली खेलें",
-          "गुझिया, ठंडाई और पारंपरिक पकवानों का परस्पर आदान-प्रदान करें"
+          "पीले या श्वेत वस्त्र पहनकर देवी सरस्वती का पूजन",
+          "पीले गेंदे के पुष्प, पलाश व बेर अर्पित करें",
+          "पुस्तकें, कलम व वाद्य यंत्रों का पूजन",
+          "बच्चों का विद्यारंभ संस्कार करें"
         ]
       }
     },
@@ -2463,10 +4686,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "शनिवार"
       },
       "tithi": {
-        "en": "Phalguna Krishna Chaturdashi",
-        "bn": "ফাল্গুন কৃষ্ণ চতুর্দশী",
-        "hi": "फाल्गुन कृष्ण चतुर्दशी"
+        "en": "Krishna Chaturdashi (Nishita Kaal)",
+        "bn": "কৃষ্ণ চতুর্দশী (নিশীথ কাল)",
+        "hi": "कृष्ण चतुर्दशी (निशीथ काल)"
       },
+      "tithi_window": "12:04 PM – 1:46 PM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Supreme Vrat",
@@ -2475,60 +4699,166 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#6366F1",
       "muhurat": {
-        "en": "Nishita Kaal Puja: 12:09 AM – 01:00 AM",
-        "bn": "নিশীথ কাল পূজা: রাত ১২:০৯ – রাত ০১:০০",
-        "hi": "निशीथ काल पूजा: रात्रि 12:09 – 01:00"
+        "en": "Nishita Kaal: 11:23 PM – 12:11 AM (+1d)",
+        "bn": "নিশীথ কাল পূজা: 11:23 PM – 12:11 AM (+1d)",
+        "hi": "निशीथ काल पूजा: 11:23 PM – 12:11 AM (+1d)"
       },
-      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्यsource ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Magha",
+        "bn": "মাঘ",
+        "hi": "माघ"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Dhanishta",
+        "bn": "ধনিষ্ঠা",
+        "hi": "धनिष्ठा"
+      },
+      "remedy": {
+        "en": "Moon, Rahu & Saturn Shield (Sutra #441): Offer raw milk + water on Shivling with 3-leaf Belpatra and chant Om Namah Shivaya 108x.",
+        "bn": "চন্দ্র, রাহু ও শনি শান্তি (সূত্র #৪৪১): শিবলিঙ্গে কাঁচা দুধ-জল ও অখণ্ড বেলপাতা অর্পণ করে ১০৮ বার 'ওঁ নমঃ শিবায়' জপ করুন।",
+        "hi": "चंद्र, राहु व शनि शांति (सूत्र #441): शिवलिंग पर कच्चा दूध-जल व अखंड बेलपत्र चढ़ाकर 'ॐ नमः शिवाय' की 1 माला जपें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥",
       "desc": {
-        "en": "The sacred cosmic night of Lord Shiva and Mata Parvati's divine wedding. Devotees observe strict waterless fast, continuous Rudrabhishek across the four praharas of night, and chant Maha Mrityunjaya mantra.",
-        "bn": "দেবাদিদেব মহাদেব ও মা পার্বতীর দিব্য বিবাহ ও পরম শক্তির মিলন রাত্রি। অহোরাত্র নির্জলা উপবাস, চার প্রহরে শিবলিঙ্গে পঞ্চামৃত অভিষেক ও রুদ্রপাঠ।",
-        "hi": "देवाधिदेव महादेव और माता पार्वती के दिव्य विवाह की परम पावन महारात्रि। निर्जला व्रत, चारों प्रहर रुद्राभिषेक और महामृत्युंजय मंत्र जप।"
+        "en": "Cosmic night of Lord Shiva and Mata Parvati's sacred union. Observed with fasting, four-prahara Rudrabhishek, and Maha Mrityunjaya chanting during Nishita Kaal.",
+        "bn": "দেবাদিদেব মহাদেব ও মা পার্বতীর দিব্য মিলন রাত্রি। অহোরাত্র উপবাস, চার প্রহরে শিবলিঙ্গে পঞ্চামৃত অভিষেক ও মহামৃত্যুঞ্জয় জপ।",
+        "hi": "देवाधिदेव महादेव और माता पार्वती के दिव्य विवाह की परम पावन महारात्रि। निर्जला व्रत, चारों प्रहर रुद्राभिषेक एवं महामृत्युंजय मंत्र जप।"
       },
       "rituals": {
         "en": [
-          "Observe Nirjala (waterless) or Phalahar fast through day and night",
-          "Four Prahara Abhishek on Shivling using Milk, Curd, Ghee, Honey, and Ganga water",
-          "Offer sacred Bilva leaves (Bel Patra), Dhatura, Bhasma, and Chandan",
-          "Maha Mrityunjaya Japa and Shiva Sahasranama chanting during Nishita Kaal midnight window"
+          "Observe Nirjala or Phalahar fast across day and night",
+          "Perform 4-Prahara Shivling Abhishek (Milk, Curd, Ghee, Honey, Ganga jal)",
+          "Offer unbroken 3-leaf Belpatra and white sandalwood",
+          "Chant Maha Mrityunjaya Mantra in Nishita Kaal"
         ],
         "bn": [
-          "দিন ও রাত্রি ব্যাপী ভক্তিভরে নির্জলা বা ফলাহার ব্রত পালন",
-          "শিবলিঙ্গে চার প্রহরে ক্রমান্বয়ে দুধ, দধি, ঘৃত, মধু ও গঙ্গাজল দিয়ে পঞ্চামৃত অভিষেক",
-          "অখণ্ড ত্রিনয়ন বেলপাতা, ধুতরো ফুল, ভস্ম ও শ্বেতচন্দন সমর্পণ",
-          "নিশীথ কালে ওঙ্কার ধ্বনি, রুদ্রাভিষেক এবং মহামৃত্যুঞ্জয় মন্ত্র জপ"
+          "দিন-রাত্রি নির্জলা বা ফলাহার ব্রত পালন",
+          "চার প্রহরে দুধ, দধি, ঘৃত, মধু ও গঙ্গাজলে অভিষেক",
+          "অখণ্ড ত্রিপত্র বেলপাতা, ধুতরো ও শ্বেতচন্দন অর্পণ",
+          "নিশীথ কালে রুদ্রাভিষেক ও মহামৃত্যুঞ্জয় জপ"
         ],
         "hi": [
-          "अहोरात्र निर्जला अथवा फलाहार व्रत का संकल्प लें",
-          "चारों प्रहर शिवलिंग पर पंचामृत (दूध, दही, घी, शहद, गंगाजल) से अभिषेक",
-          "अखंड बिल्वपत्र, धतूरा, भांग, भस्म और श्वेत चंदन अर्पित करें",
-          "निशीथ काल में ॐ नमः शिवाय व महामृत्युंजय मंत्र की 11 माला जपें"
+          "अहोरात्र निर्जला अथवा फलाहार व्रत का संकल्प",
+          "चारों प्रहर शिवलिंग का पंचामृत से अभिषेक",
+          "अखंड बिल्वपत्र, भस्म व श्वेत चंदन अर्पण",
+          "निशीथ काल में महामृत्युंजय जप व आरती"
+        ]
+      }
+    },
+    {
+      "id": "holi",
+      "name": {
+        "en": "Holi & Dol Yatra",
+        "bn": "দোলযাত্রা ও হোলি (রঙোৎসব)",
+        "hi": "होली एवं धुलेंडी"
+      },
+      "dateStr": "2027-03-22",
+      "date": {
+        "en": "March 22, 2027",
+        "bn": "২২ মার্চ, ২০২৭",
+        "hi": "२२ मार्च २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Phalguna Purnima",
+        "bn": "ফাল্গুনী পূর্ণিমা",
+        "hi": "फाल्गुन पूर्णिमा"
+      },
+      "tithi_window": "6:22 PM – 4:13 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Festival of Colors",
+        "bn": "রঙের মহোৎসব",
+        "hi": "रंगोत्सव"
+      },
+      "accentColor": "#EC4899",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:39 AM – 8:39 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:39 AM – 8:39 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:39 AM – 8:39 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Uttara Phalguni",
+        "bn": "উত্তরফল্গুনী",
+        "hi": "उत्तर फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Chandra & Mangal Harmony (Siddh Sutra): Light camphor & offer coconut in Holika fire for mental clarity and obstacle removal.",
+        "bn": "সিদ্ধ সূত্র উপায়: হোলিকা অগ্নিতে কর্পূর ও নারকেল আহুতি দিয়ে পূর্ণিমার চন্দ্রকে পায়েস অর্পণ করলে মানসিক অস্থিরতা দূর হয়।",
+        "hi": "सिद्ध सूत्र उपाय: होलिका अग्नि में कपूर व नारियल अर्पित कर पूर्णिमा की चंद्र-कृपा से मानसिक शांति प्राप्त होती है।"
+      },
+      "caution": {
+        "en": "Bhadra (Vishti Karana) Caution: 6:22 PM – 5:15 AM (+1d). Tie Rakhi / light Holika strictly after Bhadra concludes.",
+        "bn": "ভদ্রা কাল (বিষ্টি করণ) সতর্কতা: 6:22 PM – 5:15 AM (+1d)। এই সময় এড়িয়ে রাখী বা হোলিকা দহন করুন।",
+        "hi": "भद्रा (विष्टि करण) सावधानी: 6:22 PM – 5:15 AM (+1d)। भद्रा समाप्ति के उपरांत ही राखी या होलिका दहन शुभ है।"
+      },
+      "is_adhika": false,
+      "shloka": "॥ राधे राधे गोविन्द गोविन्द राधे । वन्दे वृन्दावनचरं वन्दे गोपीमनोहरम् ॥",
+      "desc": {
+        "en": "Celebration of divine love of Sri Radha-Krishna (Dolotsav), Holika Dahan on the previous evening avoiding Bhadra, and joyous spring colors.",
+        "bn": "শ্রীশ্রী রাধাকৃষ্ণের দোলপূর্ণিমা মহোৎসব। অশুভ শক্তির বিনাশে আগের সন্ধ্যায় ভদ্রামুক্ত কালে চাঁচর/হোলিকা দহন ও পরদিন আবির উৎসব।",
+        "hi": "भक्त प्रह्लाद की भक्ति की विजय, भद्रा-रहित प्रदोष में होलिका दहन और अगले दिन राधा-कृष्ण का पावन रंगोत्सव।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Holika Dahan on the preceding evening outside Bhadra Kaal",
+          "Offer first organic Abir at the feet of Sri Radha-Krishna",
+          "Play respectfully with herbal colors and flower petals",
+          "Share sweets and seek blessings of elders"
+        ],
+        "bn": [
+          "পূর্ব সন্ধ্যায় ভদ্রা কাল এড়িয়ে হোলিকা দহন বা চাঁচর",
+          "রাধাকৃষ্ণের চরণে পবিত্র আবির ও দোল নিবেদন",
+          "ভেষজ আবির ও ফুলে প্রীতি বিনিময়",
+          "মালপোয়া ও মিষ্টি বিতরণ করে গুরুজনদের প্রণাম"
+        ],
+        "hi": [
+          "पूर्व संध्या में भद्रा त्यागकर होलिका दहन पूजन",
+          "राधा-कृष्ण को प्रथम अबीर-गुलाल अर्पित करें",
+          "हर्बल गुलाल से सौहार्दपूर्ण होली खेलें",
+          "गुझिया व ठंडाई का पारंपरिक प्रसाद बांटें"
         ]
       }
     },
     {
       "id": "chaitra-navratri",
       "name": {
-        "en": "Chaitra Navratri & Gudi Padwa",
-        "bn": "বাসন্তী নবরাত্রি ও গুড়ি পাড়বা",
-        "hi": "चैत्र नवरात्रि एवं नवसंवत्सर"
+        "en": "Chaitra Navratri, Ugadi & Gudi Padwa",
+        "bn": "বাসন্তী নবরাত্রি ও হিন্দু নবসংবৎসর",
+        "hi": "चैत्र नवरात्रि, गुड़ी पड़वा एवं नवसंवत्सर"
       },
-      "dateStr": "2027-03-09",
+      "dateStr": "2027-04-07",
       "date": {
-        "en": "March 9, 2027",
-        "bn": "৯ মার্চ, ২০২৭",
-        "hi": "९ मार्च २०२७"
+        "en": "April 7, 2027",
+        "bn": "৭ এপ্রিল, ২০২৭",
+        "hi": "७ अप्रैल २०२७"
       },
       "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
       },
       "tithi": {
         "en": "Chaitra Shukla Pratipada",
         "bn": "চৈত্র শুক্লা প্রতিপদ",
         "hi": "चैत्र शुक्ल प्रतिपदा"
       },
+      "tithi_window": "5:21 AM – 4:29 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Vedic New Year",
@@ -2537,167 +4867,62 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#F97316",
       "muhurat": {
-        "en": "Ghatasthapana: 06:14 AM – 10:18 AM",
-        "bn": "ঘটস্থাপন ও নবদুর্গা আবাহন: সকাল ০৬:১৪ – সকাল ১০:১৮",
-        "hi": "घटस्थापना मुहूर्त: प्रातः 06:14 – 10:18"
+        "en": "Auspicious Morning: 5:23 AM – 8:23 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:23 AM – 8:23 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:23 AM – 8:23 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Revati",
+        "bn": "রেবতী",
+        "hi": "रेवती"
+      },
+      "remedy": {
+        "en": "Lagna & New Year Sankalp: Consume neem leaves + mishri at dawn (Ugadi/Gudi Padwa) and keep North-East sacred corner lit.",
+        "bn": "নববর্ষ উপায়: প্রাতঃকালে নিমপাতা-মিশ্রি গ্রহণ ও ঈশান কোণে ঘটস্থাপন বছরভর আরোগ্য ও সুরক্ষা দেয়।",
+        "hi": "नववर्ष उपाय: प्रातः नीम की कोंपलें व मिश्री ग्रहण कर ईशान कोण में घटस्थापना करने से वर्षभर आरोग्य रहता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ प्रथमं शैलपुत्री च द्वितीयं ब्रह्मचारिणी । तृतीयं चन्द्रघण्टेति कूष्माण्डेति चतुर्थकम् ॥",
       "desc": {
-        "en": "Beginning of the Hindu Vedic New Year (Vikram Samvat) and nine auspicious days honoring Goddess Durga across her Navadurga forms, culminating in sacred Ram Navami.",
-        "bn": "হিন্দু নব সংবৎসরের শুভ সূচনা এবং মা দুর্গার নয় দিব্য রূপের বাসন্তী আরাধনা। ঘটস্থাপন, উপবাস এবং আত্মশুদ্ধির নয়টি পবিত্র দিবস।",
-        "hi": "हिंदू नव संवत्सर का पावन आरंभ और शक्ति स्वरूपा मां दुर्गा के नौ रूपों की उपासना। घटस्थापना, अखंड ज्योति और नौ दिन का व्रत।"
+        "en": "Dawn of the Hindu Lunisolar New Year (Vikram Samvat & Shaka Samvat) and first day of 9-night Navadurga worship with Kalash Ghatasthapana.",
+        "bn": "হিন্দু নব-সংবৎসরের শুভ সূচনা এবং মা দুর্গার নয় রূপের বাসন্তী নবরাত্রি আরাধনা। ঘটস্থাপন ও চণ্ডীপাঠের নয় পবিত্র দিন।",
+        "hi": "हिंदू नव संवत्सर (विक्रम संवत) का शुभारंभ एवं शक्ति स्वरूपा मां दुर्गा की घटस्थापना सहित नौ दिवसीय उपासना।"
       },
       "rituals": {
         "en": [
-          "Establish Kalash (Ghatasthapana) with holy soil, barley (Jau), and mango leaves",
-          "Light unbroken Akhand Jyoti lamp for 9 sacred nights",
-          "Recite Durga Saptashati (Devi Mahatmyam) chapters daily",
-          "Observe sattvic diet or fasting avoiding onion, garlic, and grains"
+          "Establish Kalash (Ghatasthapana) after morning bath",
+          "Light unbroken Akhand Jyoti for 9 nights",
+          "Recite Durga Saptashati / Chandi Path daily",
+          "Maintain sattvic fasting diet"
         ],
         "bn": [
-          "তামার ঘটে গঙ্গাজল, পঞ্চপল্লব, আম্রপল্লব ও ডাব স্থাপন করে ঘটস্থাপন",
-          "নয় দিন ব্যাপী দেবী দুর্গার সামনে অখণ্ড প্রদীপ প্রজ্জ্বলন",
-          "শ্রী শ্রী চণ্ডীপাঠ ও নবদুর্গা স্তোত্র পাঠ",
-          "সাত্ত্বিক নিরামিষ আহার গ্রহণ ও সংযম পালন"
+          "প্রাতঃস্নানের পর ঘটস্থাপন ও নবপত্রিকা পূজা",
+          "নয় দিন অখণ্ড প্রদীপ প্রজ্জ্বলন",
+          "দৈনিক শ্রীশ্রী চণ্ডীপাঠ ও নবদুর্গা বন্দনা",
+          "সাত্ত্বিক নিরামিষ ব্রত পালন"
         ],
         "hi": [
-          "मिट्टी की वेदी पर जौ बोकर शुभ मुहूर्त में घटस्थापना करें",
-          "नवरात्र पर्यंत अखंड दीपक प्रज्वलित रखें",
-          "प्रतिदिन दुर्गा सप्तशती का पाठ और दुर्गा चालीसा का जप करें",
-          "सात्विक फलाहार व्रत रखकर शक्ति की उपासना करें"
-        ]
-      }
-    },
-    {
-      "id": "ram-navami",
-      "name": {
-        "en": "Ram Navami",
-        "bn": "শ্রীরাম নবমী",
-        "hi": "श्री राम नवमी"
-      },
-      "dateStr": "2027-03-16",
-      "date": {
-        "en": "March 16, 2027",
-        "bn": "১৬ মার্চ, ২০২৭",
-        "hi": "१६ मार्च २०२७"
-      },
-      "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
-      },
-      "tithi": {
-        "en": "Chaitra Shukla Navami",
-        "bn": "চৈত্র শুক্লা নবমী",
-        "hi": "चैत्र शुक्ल नवमी"
-      },
-      "category": "jayanti",
-      "badge": {
-        "en": "Divine Avatar",
-        "bn": "অবতার জয়ন্তী",
-        "hi": "अवतार जयंती"
-      },
-      "accentColor": "#D97706",
-      "muhurat": {
-        "en": "Madhyahna Kaal: 11:06 AM – 01:34 PM",
-        "bn": "মধাহ্ন জন্ম মুহূর্ত: সকাল ১১:০৬ – দুপুর ০১:৩৪",
-        "hi": "मध्याह्न पूजा मुहूर्त: 11:06 AM – 01:34 PM"
-      },
-      "shloka": "॥ श्री रामचन्द्र कृपालु भजु मन हरण भवभय दारुणम् । नवकञ्ज लोचन कञ्ज मुख करकञ्ज पद कञ्जारुणम् ॥",
-      "desc": {
-        "en": "Celebration of the birth of Maryada Purushottam Lord Sri Rama, seventh avatar of Lord Vishnu, in Ayodhya during Madhyahna (noon). Marks the grand culmination of Chaitra Navratri.",
-        "bn": "মোর্যাদা পুরুষোত্তম ভগবান শ্রীরামচন্দ্রের অযোধ্যায় শুভাগমন ও জন্মতিথি মহোৎসব। মধাহ্নকালে রামলালার চরণ বন্দনা ও রামায়ণ পাঠ।",
-        "hi": "मर्यादा पुरुषोत्तम भगवान श्री राम का अयोध्या में प्राकट्य दिवस। दोपहर 12 बजे जन्मोत्सव, शंखध्वनि, पंचामृत अभिषेक और रामचरितमानस पाठ।"
-      },
-      "rituals": {
-        "en": [
-          "Abhishek of Sri Rama idol with Panchamrit and fragrant Tulsi water at midday",
-          "Recite Sri Rama Raksha Stotra, Sundarkand, or Valmiki Ramayana",
-          "Perform Kanya Pujan honoring 9 young girls representing the Navadurgas",
-          "Distribute Panakam, Kosambari, and sweet prasad to all devotees"
-        ],
-        "bn": [
-          "মধাহ্নে দ্বিপ্রহরে শালগ্রাম শিলা বা রামলালার বিগ্রহে পঞ্চামৃত ও তুলসীযুক্ত গঙ্গাজল অভিষেক",
-          "শ্রীরাম রক্ষা স্তোত্র এবং সুন্দরকাণ্ড পাঠ",
-          "বাসন্তী নবরাত্রির সমাপ্তিতে কুমারী পূজা ও অন্নদান",
-          "পায়েস ও পঞ্চামৃত প্রসাদ বিতরণ"
-        ],
-        "hi": [
-          "मध्याह्न काल में प्रभु राम का पंचामृत अभिषेक व नयनाभिराम श्रृंगार",
-          "राम रक्षा स्तोत्र, सुंदरकांड अथवा अखंड रामायण का पाठ",
-          "नौ कन्याओं का पाद-पूजन कर उन्हें भोजन व दक्षिणा अर्पित करें (कन्या पूजन)",
-          "पंजीरी, पंचामृत और तुलसीदल का महाप्रसाद वितरित करें"
-        ]
-      }
-    },
-    {
-      "id": "akshaya-tritiya",
-      "name": {
-        "en": "Akshaya Tritiya",
-        "bn": "অক্ষয় তৃতীয়া",
-        "hi": "अक्षय तृतीया (आखा तीज)"
-      },
-      "dateStr": "2027-04-09",
-      "date": {
-        "en": "April 9, 2027",
-        "bn": "৯ এপ্রিল, ২০২৭",
-        "hi": "९ अप्रैल २०२७"
-      },
-      "dayOfWeek": {
-        "en": "Friday",
-        "bn": "শুক্রবার",
-        "hi": "शुक्रवार"
-      },
-      "tithi": {
-        "en": "Vaishakha Shukla Tritiya",
-        "bn": "বৈশাখ শুক্লা তৃতীয়া",
-        "hi": "वैशाख शुक्ल तृतीया"
-      },
-      "category": "major",
-      "badge": {
-        "en": "Eternal Prosperity",
-        "bn": "অক্ষয় সমৃদ্ধি",
-        "hi": "अक्षय पुण्य"
-      },
-      "accentColor": "#CA8A04",
-      "muhurat": {
-        "en": "Gold Buying & Puja: 05:48 AM – 12:18 PM",
-        "bn": "স্বর্ণ ক্রয় ও পূজা মুহূর্ত: ভোর ০৫:৪৮ – দুপুর ১২:১৮",
-        "hi": "सोना क्रय व पूजा मुहूर्त: प्रातः 05:48 – दोपहर 12:18"
-      },
-      "shloka": "॥ ॐ नमो भगवते वासुदेवाय । ॐ श्रीं महालक्ष्म्यै नमः ॥",
-      "desc": {
-        "en": "Day of inexhaustible spiritual merit and unending wealth consecrated by Lord Vishnu and Goddess Lakshmi. Perfect astrological tithi for new ventures, charity, and buying gold or real estate.",
-        "bn": "অক্ষয় পুণ্য ও চিরন্তন সমৃদ্ধির শুভ দিন। এই তিথিতে সম্পাদিত যেকোনো সৎকর্ম, দান, স্বর্ণ ক্রয় ও নতুন ব্যবসার সূচনা অক্ষয় ফল প্রদান করে।",
-        "hi": "अक्षय पुण्य और धन-समृद्धि का सर्वसिद्ध अबूझ मुहूर्त। स्वर्ण क्रय, नवीन व्यापार प्रारंभ, दान और भगवान परशुराम जयंती का पावन दिवस।"
-      },
-      "rituals": {
-        "en": [
-          "Worship Lord Vishnu and Goddess Lakshmi with white lotus flowers and Akshat",
-          "Purchase gold, silver, or new metallic vessels as a token of Lakshmi's arrival",
-          "Donate water, barley (Jau), earthen pots (Ghada), and food to the underprivileged",
-          "Inaugurate new business contracts, property registrations, or investments"
-        ],
-        "bn": [
-          "শ্রীবিষ্ণু ও মা লক্ষ্মীর শ্রীচরণে শ্বেতপদ্ম, তুলসী ও অক্ষত নিবেদন",
-          "গৃহে মা লক্ষ্মীর স্থায়ী নিবাসের কামনায় স্বর্ণ বা রৌপ্য অলঙ্কার ক্রয়",
-          "জলভরা মাটির কলসি, ছাতা, পাখা ও শস্য দুঃস্থদের দান",
-          "নতুন প্রতিষ্ঠান, দোকান বা শুভ বিনিয়োগের শুভ সূচনা"
-        ],
-        "hi": [
-          "भगवान विष्णु और मां लक्ष्मी का कनकधारा स्तोत्र से पूजन करें",
-          "सोने-चांदी के आभूषण अथवा नए बर्तन क्रय करना अत्यंत शुभ माना जाता है",
-          "मिट्टी का घड़ा, पंखा, छाता, जौ और शीतल जल का दान करें",
-          "नवीन व्यापार, गृह प्रवेश या वाहन क्रय का अबूझ मुहूर्त लाभ उठाएं"
+          "शुभ मुहूर्त में जौ बोकर घटस्थापना करें",
+          "नौ दिनों तक अखंड ज्योति प्रज्वलित रखें",
+          "प्रतिदिन दुर्गा सप्तशती का पाठ करें",
+          "सात्विक फलाहार व्रत रखें"
         ]
       }
     },
     {
       "id": "pohela-boishakh",
       "name": {
-        "en": "Pohela Boishakh (Bengali New Year)",
+        "en": "Pohela Boishakh & Baisakhi (Mesha Sankranti)",
         "bn": "পয়লা বৈশাখ (শুভ নববর্ষ)",
-        "hi": "पोहेला बैशाख (मेष संक्रांति)"
+        "hi": "बैसाखी एवं पोहेला बैसाख (मेष संक्रांति)"
       },
       "dateStr": "2027-04-15",
       "date": {
@@ -2713,8 +4938,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "tithi": {
         "en": "Mesha Sankranti / 1st Boishakh",
         "bn": "মেষ সংক্রান্তি / ১লা বৈশাখ",
-        "hi": "मेष संक्रांति / बैसाखी"
+        "hi": "मेष संक्रांति / वैसाख प्रारंभ"
       },
+      "tithi_window": "Sankranti: 3:28 PM",
       "category": "major",
       "badge": {
         "en": "Cultural New Year",
@@ -2723,34 +4949,381 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#DC2626",
       "muhurat": {
-        "en": "Haalkhata & Lakshmi-Ganesh Puja: 07:30 AM – 11:45 AM",
-        "bn": "হালখাতা ও গণেশ-লক্ষ্মী পূজা: সকাল ০৭:৩০ – সকাল ১১:৪৫",
-        "hi": "बहीखाता पूजन: प्रातः 07:30 – 11:45"
+        "en": "Punya Kaal: 5:16 AM – 9:16 AM (Ingress 3:28 PM)",
+        "bn": "পুণ্যকাল: 5:16 AM – 9:16 AM (সংক্রান্তি 3:28 PM)",
+        "hi": "पुण्य काल: 5:16 AM – 9:16 AM (संक्रांति 3:28 PM)"
       },
-      "shloka": "॥ ॐ गं गणपतये नमः । ॐ श्रीं ह्रीं क्लीं ग्लौं गं गणपतये वर वरद सर्वजनं मे वशमानय स्वाहा ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Pushya",
+        "bn": "পুষ্যা",
+        "hi": "पुष्य"
+      },
+      "remedy": {
+        "en": "Vyapar & Budha-Shukra Boost: Draw Swastika with vermilion on fresh ledger/notebook and feed green fodder or sweets.",
+        "bn": "ব্যবসা উন্নতি উপায়: নতুন খাতায় সিঁদুর দিয়ে স্বস্তিক এঁকে গণেশ-লক্ষ্মী বন্দনা অর্থনৈতিক সমৃদ্ধি আনে।",
+        "hi": "व्यापार वृद्धि उपाय: नए बहीखाते पर रोली से स्वास्तिक बनाकर गणेश-लक्ष्मी पूजन से स्थिर समृद्धि मिलती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ गं गणपतये नमः । ॐ श्रीं महालक्ष्म्यै नमः ॥",
       "desc": {
-        "en": "Bengali New Year celebration (Noboborsho) coinciding with Mesha Sankranti and Baisakhi. Traders inaugurate new ledger books (Haalkhata), worship Lakshmi-Ganesh, and pray for peace, abundance, and prosperity.",
-        "bn": "বাঙালির প্রাণের মহোৎসব শুভ নববর্ষ। নতুন খাতা উন্মোচন বা হালখাতা, সিদ্ধিদাতা গণেশ ও মা লক্ষ্মীর পূজা, নতুন বস্ত্র পরিধান এবং প্রীতি ও ভালোবাসার আদান-প্রদান।",
-        "hi": "मेष संक्रांति और नव संवत् का पावन पर्व। व्यापारी वर्ग द्वारा नवीन बहीखाता (हालखाता) पूजन, मां लक्ष्मी और भगवान गणेश की विशेष आराधना।"
+        "en": "Bengali New Year (Noboborsho) and Baisakhi following Mesha Sankranti. Traders inaugurate Haalkhata account books with Lakshmi-Ganesh Puja.",
+        "bn": "বাঙালির প্রাণের মহোৎসব শুভ নববর্ষ। নতুন লাল খেরোর খাতা বা হালখাতা উন্মোচন, সিদ্ধিদাতা গণেশ ও মা লক্ষ্মীর আরাধনা।",
+        "hi": "सौर नववर्ष व वैसाखी पर्व। व्यापारी प्रतिष्ठानों में नवीन बहीखाता पूजन, गणेश-लक्ष्मी अर्चना और सुख-समृद्धि की कामना।"
       },
       "rituals": {
         "en": [
-          "Temple darshan at dawn and worship of Lord Ganesha and Goddess Lakshmi",
-          "Consecrate new commercial ledgers (Haalkhata) with Swastika and vermilion",
-          "Wear traditional ethnic garments (Lal-Paad Dhoti/Saree)",
-          "Exchange 'Subho Noboborsho' greetings, sweets, and traditional Bengali feasts"
+          "Morning elders' blessings and temple darshan",
+          "Haalkhata ledger consecration with Swastika",
+          "Wear fresh traditional clothes",
+          "Exchange festive sweets & greetings"
         ],
         "bn": [
-          "প্রভাতে গৃহের গুরুজনদের প্রণাম ও মন্দিরে গিয়ে গণেশ-লক্ষ্মীর পূজা",
-          "ব্যবসায়ীদের নতুন লাল খেরোর খাতায় সিঁদুর ও স্বস্তিক এঁকে হালখাতা অনুষ্ঠান",
-          "নতুন পোশাক পরিধান করে আত্মীয়-পরিজনদের মিষ্টিমুখ ও শুভেচ্ছা বিনিময়",
-          "পান্তা-ইলিশ বা ঐতিহ্যবাহী মিষ্টি ও পদ সহযোগে নববর্ষের মধ্যাহ্নভোজন"
+          "প্রভাতে গুরুজনদের প্রণাম ও মন্দির দর্শন",
+          "লাল খেরোর খাতায় স্বস্তিক এঁকে হালখাতা পূজা",
+          "নতুন বস্ত্র পরিধান",
+          "মিষ্টিমুখ ও 'শুভ নববর্ষ' বিনিময়"
         ],
         "hi": [
-          "प्रातःकाल गणेश जी और लक्ष्मी जी का पूजन कर नए कार्यों का संकल्प लें",
-          "व्यापारिक प्रतिष्ठानों में नवीन बहीखाते पर स्वास्तिक बनाकर पूजन करें",
-          "पारंपरिक परिधान पहनकर बड़ों का आशीर्वाद लें",
-          "मिष्ठान्न वितरण कर नववर्ष की मंगलकामनाएं साझा करें"
+          "प्रातः बड़ों का आशीर्वाद व मंदिर दर्शन",
+          "नवीन बहीखाते पर स्वास्तिक बनाकर पूजन",
+          "नए पारंपरिक वस्त्र धारण",
+          "मिष्ठान्न वितरण व शुभकामनाएं"
+        ]
+      }
+    },
+    {
+      "id": "ram-navami",
+      "name": {
+        "en": "Sri Ram Navami",
+        "bn": "শ্রীরাম নবমী",
+        "hi": "श्री राम नवमी"
+      },
+      "dateStr": "2027-04-15",
+      "date": {
+        "en": "April 15, 2027",
+        "bn": "১৫ এপ্রিল, ২০২৭",
+        "hi": "१५ अप्रैल २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
+      },
+      "tithi": {
+        "en": "Chaitra Shukla Navami (Madhyahna)",
+        "bn": "চৈত্র শুক্লা নবমী (মধ্যাহ্ন)",
+        "hi": "चैत्र शुक्ल नवमी (मध्याह्न)"
+      },
+      "tithi_window": "3:24 PM – 1:21 PM (+1d)",
+      "category": "jayanti",
+      "badge": {
+        "en": "Divine Avatar",
+        "bn": "অবতার জয়ন্তী",
+        "hi": "अवतार जयंती"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Madhyahna Puja: 10:20 AM – 12:52 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:20 AM – 12:52 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:20 AM – 12:52 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Ashlesha",
+        "bn": "অশ্লেষা",
+        "hi": "आश्लेषा"
+      },
+      "remedy": {
+        "en": "Surya & Dharma Alignment (Sutra): Recite Sri Rama Raksha Stotra or Sundarkand at noon to stabilize leadership and family peace.",
+        "bn": "ধর্ম ও সূর্য বল বৃদ্ধি: মধ্যাহ্নে শ্রীরাম রক্ষা স্তোত্র বা সুন্দরকাণ্ড পাঠ কর্মক্ষেত্রে মর্যাদা ও গৃহে শান্তি আনে।",
+        "hi": "सूर्य व धर्म बल उपाय: मध्याह्न में राम रक्षा स्तोत्र या सुंदरकांड पाठ नेतृत्व व पारिवारिक सुख बढ़ाता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ श्री रामचन्द्र कृपालु भजु मन हरण भवभय दारुणम् । नवकञ्ज लोचन कञ्ज मुख करकञ्ज पद कञ्जारुणम् ॥",
+      "desc": {
+        "en": "Noon birth anniversary of Maryada Purushottam Lord Sri Rama, seventh avatar of Vishnu, marking the auspicious culmination of Chaitra Navratri.",
+        "bn": "মর্যাদা পুরুষোত্তম ভগবান শ্রীরামচন্দ্রের অযোধ্যায় মধ্যাহ্নকালে শুভ আবির্ভাব তিথি ও বাসন্তী নবরাত্রির মহাপূর্ণাহুতি।",
+        "hi": "मर्यादा पुरुषोत्तम भगवान श्री राम का मध्याह्न काल में प्राकट्य दिवस और चैत्र नवरात्रि हवन-कन्या पूजन।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Panchamrit Abhishek of Sri Rama at midday",
+          "Recite Rama Raksha Stotra or Sundarkand",
+          "Honor 9 young girls in Kanya Pujan",
+          "Share Panakam & prasad with devotees"
+        ],
+        "bn": [
+          "মধ্যাহ্নে পঞ্চামৃত ও তুলসীজলে রামলালার অভিষেক",
+          "শ্রীরাম রক্ষা স্তোত্র ও সুন্দরকাণ্ড পাঠ",
+          "কুমারী পূজা ও অন্নদান",
+          "পায়েস ও পঞ্চামৃত প্রসাদ বিতরণ"
+        ],
+        "hi": [
+          "दोपहर 12 बजे पंचामृत अभिषेक व श्रृंगार",
+          "राम रक्षा स्तोत्र या सुंदरकांड का पाठ",
+          "नौ कन्याओं का पूजन एवं भोजन",
+          "पंजीरी व पंचामृत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "hanuman-jayanti",
+      "name": {
+        "en": "Hanuman Jayanti",
+        "bn": "হনুমান জয়ন্তী",
+        "hi": "हनुमान जयंती"
+      },
+      "dateStr": "2027-04-20",
+      "date": {
+        "en": "April 20, 2027",
+        "bn": "২০ এপ্রিল, ২০২৭",
+        "hi": "२० अप्रैल २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Chaitra Shukla Purnima",
+        "bn": "চৈত্র শুক্লা পূর্ণিমা",
+        "hi": "चैत्र शुक्ल पूर्णिमा"
+      },
+      "tithi_window": "4:51 AM – 3:57 AM (+1d)",
+      "category": "jayanti",
+      "badge": {
+        "en": "Strength & Devotion",
+        "bn": "বজরংবলী",
+        "hi": "संकटमोचन"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:12 AM – 8:12 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:12 AM – 8:12 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:12 AM – 8:12 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Shani & Manglik Relief (Lal Kitab): Offer jasmine oil + sindoor Chola to Hanumanji and distribute sweet boondi.",
+        "bn": "শনি ও মাঙ্গলিক দোষ শান্তি: চামেলি তেল-সিঁদুর অর্পণ করে সুন্দরকাণ্ড বা হনুমান চালিশা পাঠ করুন।",
+        "hi": "शनि व मंगल दोष शांति: चमेली तेल व सिंदूर का चोला अर्पित कर सुंदरकांड या हनुमान चालीसा पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ अतुलितबलधामं हेमशैलाभदेहं दनुजवनकृशानुं ज्ञानिनामग्रगण्यम् ॥",
+      "desc": {
+        "en": "Birth celebration of Lord Hanuman (Sankatmochan), the invincible symbol of courage, selfless service, and protection against Saturn/Mars afflictions.",
+        "bn": "সঙ্কটমোচন শ্রীহনুমানের পুণ্য আবির্ভাব তিথি — শনি-মঙ্গল পীড়া নিবারণ এবং অসীম সাহস ও ভক্তির উৎস।",
+        "hi": "संकटमोचन श्री हनुमान जी का प्राकट्य उत्सव — शनि व मंगल दोष निवारण तथा अपार बल, बुद्धि व भक्ति का पावन दिवस।"
+      },
+      "rituals": {
+        "en": [
+          "Chant Hanuman Chalisa & Bajrang Baan at dawn",
+          "Offer saffron sindoor, jasmine oil & sweet boondi",
+          "Recite Sundarkand chapter of Ramcharitmanas",
+          "Distribute prasad and help elders"
+        ],
+        "bn": [
+          "প্রভাতে হনুমান চালিশা ও সুন্দরকাণ্ড পাঠ",
+          "সিঁদুর-তেল ও লাড্ডু ভোগ নিবেদন",
+          "রামনাম সংকীর্তন",
+          "দুঃস্থদের মিষ্টি ও অন্ন দান"
+        ],
+        "hi": [
+          "प्रातः हनुमान चालीसा व सुंदरकांड पाठ",
+          "चमेली तेल, सिंदूर व बूंदी के लड्डू का भोग",
+          "श्री राम नाम कीर्तन",
+          "जरूरतमंदों को प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "akshaya-tritiya",
+      "name": {
+        "en": "Akshaya Tritiya",
+        "bn": "অক্ষয় তৃতীয়া",
+        "hi": "अक्षय तृतीया (आखा तीज)"
+      },
+      "dateStr": "2027-05-09",
+      "date": {
+        "en": "May 9, 2027",
+        "bn": "৯ মে, ২০২৭",
+        "hi": "९ मई २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Vaishakha Shukla Tritiya",
+        "bn": "বৈশাখ শুক্লা তৃতীয়া",
+        "hi": "वैशाख शुक्ल तृतीया"
+      },
+      "tithi_window": "11:43 AM – 9:03 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Eternal Prosperity",
+        "bn": "অক্ষয় সমৃদ্ধি",
+        "hi": "अबूझ मुहूर्त"
+      },
+      "accentColor": "#CA8A04",
+      "muhurat": {
+        "en": "Auspicious Morning: 4:59 AM – 7:59 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:59 AM – 7:59 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:59 AM – 7:59 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Vaishakha",
+        "bn": "বৈশাখ",
+        "hi": "वैशाख"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Mrigashira",
+        "bn": "মৃগশিরা",
+        "hi": "मृगशिरा"
+      },
+      "remedy": {
+        "en": "Shukra & Guru Abundance (Lal Kitab): Donate cool drinking water pot (Ghada), rice, and barley; keep silver coin cleanly in North vault.",
+        "bn": "লক্ষ্মী ও বৃহস্পতি কৃপা: জলভরা মাটির কলসি, চাল ও যব দান এবং উত্তর দিকের আলমারিতে রূপোর কয়েন স্থাপন করুন।",
+        "hi": "लक्ष्मी व गुरु कृपा: जल से भरा मिट्टी का घड़ा, चावल व जौ दान करें तथा उत्तर दिशा की तिजोरी में चांदी का सिक्का रखें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ नमो भगवते वासुदेवाय । ॐ श्रीं महालक्ष्म्यै नमः ॥",
+      "desc": {
+        "en": "Unfailing Abujh Muhurat consecrated by Lord Vishnu & Goddess Lakshmi. Charity, new business launches, property purchases, and gold multiply eternally.",
+        "bn": "অক্ষয় পুণ্য ও সমৃদ্ধির সর্বশ্রেষ্ঠ তিথি। এই দিনে দান, স্বর্ণ ক্রয় ও নতুন শুভ সূচনা চিরস্থায়ী ফল প্রদান করে।",
+        "hi": "अक्षय पुण्य और धन-समृद्धि का सर्वसिद्ध अबूझ मुहूर्त। स्वर्ण खरीद, नवीन व्यापार, दान एवं परशुराम जयंती का पावन दिवस।"
+      },
+      "rituals": {
+        "en": [
+          "Worship Lord Vishnu & Mahalakshmi at dawn",
+          "Buy gold, silver, or sacred utensils",
+          "Donate water pots, fans, and food to travelers",
+          "Launch auspicious contracts or investments"
+        ],
+        "bn": [
+          "শ্রীবিষ্ণু ও মা লক্ষ্মীর চরণে পদ্ম ও তুলসী অর্পণ",
+          "স্বর্ণ বা রৌপ্য অলঙ্কার ক্রয়",
+          "জলভরা কলসি, ছাতা ও খাদ্য দান",
+          "নতুন ব্যবসা বা গৃহ-সঙ্কল্প শুরু"
+        ],
+        "hi": [
+          "श्री विष्णु-लक्ष्मी पूजन व कनकधारा स्तोत्र पाठ",
+          "सोने-चांदी या नए पात्रों का क्रय",
+          "जल का घड़ा, पंखा, छाता व अन्न दान",
+          "नए कार्य व निवेश का अबूझ मुहूर्त"
+        ]
+      }
+    },
+    {
+      "id": "jamai-shashthi",
+      "name": {
+        "en": "Jamai Shashthi & Aranya Shashthi",
+        "bn": "জামাই ষষ্ঠী (অরণ্য ষষ্ঠী)",
+        "hi": "अरण्य षष्ठी (जमाई षष्ठी)"
+      },
+      "dateStr": "2027-06-10",
+      "date": {
+        "en": "June 10, 2027",
+        "bn": "১০ জুন, ২০২৭",
+        "hi": "१० जून २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
+      },
+      "tithi": {
+        "en": "Jyeshtha Shukla Shashthi",
+        "bn": "জ্যৈষ্ঠ শুক্লা ষষ্ঠী",
+        "hi": "ज्येष्ठ शुक्ल षष्ठी"
+      },
+      "tithi_window": "9:35 AM – 7:12 AM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Family & Progeny",
+        "bn": "পারিবারিক বন্ধন",
+        "hi": "पारिवारिक पर्व"
+      },
+      "accentColor": "#059669",
+      "muhurat": {
+        "en": "Auspicious Morning: 4:51 AM – 7:51 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:51 AM – 7:51 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:51 AM – 7:51 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Jyeshtha",
+        "bn": "জ্যৈষ্ঠ",
+        "hi": "ज्येष्ठ"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Magha",
+        "bn": "মঘা",
+        "hi": "मघा"
+      },
+      "remedy": {
+        "en": "Jupiter & Putrakaraka Blessing: Tie turmeric-dyed sacred thread (Shaat) and offer seasonal mango/jackfruit to elders.",
+        "bn": "সন্তান ও দাম্পত্য মঙ্গল: মা ষষ্ঠীর হলুদ সুতো ধারণ করে আম-জাম-কাঁঠাল ও তালের পাখা দিয়ে আশীর্বাদ গ্রহণ করুন।",
+        "hi": "संतान व सुख उपाय: माता षष्ठी को मौसमी फल अर्पित कर बड़ों से रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ षष्ठी देव्यै नमस्तस्यै वरेण्यै वरदायै च ॥",
+      "desc": {
+        "en": "Revered Bengali family observance honoring Devi Shashthi (guardian of children and progeny) alongside warm family feasts welcoming daughters and sons-in-law.",
+        "bn": "সন্তান ও পরিবারের মঙ্গল কামনায় মা ষষ্ঠীর পবিত্র ব্রত এবং কন্যা-জামাতার দীর্ঘায়ু ও সৌভাগ্য কামনায় হলুদ সুতো (ষাট বাঁধা) ও উৎসবের ভোজ।",
+        "hi": "संतान व परिवार के कल्याण की अधिष्ठात्री माता षष्ठी की आराधना और परिवार मिलन का पावन लोकपर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Aranya Shashthi Puja under banyan/sacred altar",
+          "Tie turmeric-dipped cotton thread blessing children & son-in-law",
+          "Cool with hand-held palm fan chanting 'Shaat'",
+          "Share traditional seasonal mango & sweets feast"
+        ],
+        "bn": [
+          "বটতলা বা গৃহমন্দিরে মা ষষ্ঠীর অরণ্যষষ্ঠী পূজা",
+          "হলুদ সুতো (ষাট) বেঁধে দূর্বা-ধান দিয়ে আশীর্বাদ",
+          "তালপাতার পাখার হাওয়া ও ফোঁটা প্রদান",
+          "আম-জাম-লিচু-কাঁঠাল ও প্রীতিভোজ"
+        ],
+        "hi": [
+          "माता षष्ठी का पूजन कर परिवार कल्याण की प्रार्थना",
+          "हल्दी रंगे रक्षासूत्र बांधना",
+          "बड़ों से आशीर्वाद ग्रहण",
+          "मौसमी फल व पारंपरिक भोजन"
         ]
       }
     },
@@ -2758,25 +5331,26 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "id": "jagannath-rath-yatra",
       "name": {
         "en": "Jagannath Rath Yatra",
-        "bn": "জগন্নাথ রথযাত্রা",
+        "bn": "শ্রীজগন্নাথ রথযাত্রা",
         "hi": "जगन्नाथ रथयात्रा"
       },
-      "dateStr": "2027-06-05",
+      "dateStr": "2027-07-05",
       "date": {
-        "en": "June 5, 2027",
-        "bn": "৫ জুন, ২০২৭",
-        "hi": "५ जून २०२७"
+        "en": "July 5, 2027",
+        "bn": "৫ জুলাই, ২০২৭",
+        "hi": "५ जुलाई २०२७"
       },
       "dayOfWeek": {
-        "en": "Saturday",
-        "bn": "শনিবার",
-        "hi": "शनिवार"
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
       },
       "tithi": {
         "en": "Ashadha Shukla Dwitiya",
         "bn": "আষাঢ় শুক্লা দ্বিতীয়া",
         "hi": "आषाढ़ शुक्ल द्वितीया"
       },
+      "tithi_window": "4:51 AM – 1:14 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Sacred Chariot",
@@ -2785,34 +5359,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EA580C",
       "muhurat": {
-        "en": "Rath Taan / Chariot Pulling: 02:45 PM – 06:15 PM",
-        "bn": "রথটান মুহূর্ত: দুপুর ০২:৪৫ – সন্ধ্যা ০৬:১৫",
-        "hi": "रथ खींचने का समय: दोपहर 02:45 – सायं 06:15"
+        "en": "Auspicious Morning: 4:56 AM – 7:56 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:56 AM – 7:56 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:56 AM – 7:56 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Punarvasu",
+        "bn": "পুনর্বসু",
+        "hi": "पुनर्वसु"
+      },
+      "remedy": {
+        "en": "Pitra & Moksha Grace: Chant 'Jai Jagannath' offering Tulsi-malpua prasad and feeding pilgrims.",
+        "bn": "গুরু কৃপা ও পাপক্ষয়: তুলসীপত্রসহ মালপোয়া/গজা নিবেদন ও 'জয় জগন্নাথ' কীর্তনে গৃহের অশান্তি দূর হয়।",
+        "hi": "गुरु व भक्ति कृपा: तुलसी दल सहित मालपुआ/खाजा का भोग लगाकर महाप्रसाद बांटें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ रथे तु वामनं दृष्ट्वा पुनर्जन्म न विद्यते । ॐ जगन्नाथाय नमः ॥",
       "desc": {
-        "en": "Lord Jagannath, Balabhadra, and Devi Subhadra journey from the sacred Puri temple to the Gundicha temple on grand wooden chariots. Touching or pulling the sacred ropes bestows liberation.",
-        "bn": "শ্রীক্ষেত্র পুরীধামে মহাপ্রভু জগন্নাথ, বলভদ্র ও মা সুভদ্রার রাজকীয় রথে চড়ে মাসির বাড়ি গুণ্ডিচা যাত্রা। রথের রশি স্পর্শ করা পরম সৌভাগ্য ও মুক্তির সোপান।",
-        "hi": "पुरी में महाप्रभु जगन्नाथ, बलभद्र और देवी सुभद्रा की भव्य रथयात्रा। नंदीघोष, तालध्वज और दर्पदलन रथों के दर्शन और रस्सियों को खींचने से मोक्ष प्राप्ति।"
+        "en": "Lord Jagannath, Balabhadra, and Devi Subhadra ride grand wooden chariots to Gundicha Temple. Beholding the Lord on His chariot grants spiritual liberation.",
+        "bn": "শ্রীক্ষেত্র পুরী ও সর্বত্র মহাপ্রভু জগন্নাথ, বলভদ্র ও মা সুভদ্রার রাজকীয় রথযাত্রা। রথের রশি স্পর্শ করা পরম সৌভাগ্যের প্রতীক।",
+        "hi": "पुरी सहित सर्वत्र महाप्रभु जगन्नाथ, बलभद्र व देवी सुभद्रा की भव्य रथयात्रा। रथ के दर्शन और रस्सी खींचने से मोक्ष प्राप्ति।"
       },
       "rituals": {
         "en": [
-          "Pull the chariot ropes with deep devotion chanting 'Jai Jagannath!'",
-          "Offer Chhappan Bhog, Malpua, and Khaja to the Lord of the Universe",
-          "Sing sacred Kirtans and perform Chhera Pahanra sweeping with golden broom",
-          "Distribute sacred Mahaprasad to all pilgrims"
+          "Pull the chariot ropes chanting 'Jai Jagannath'",
+          "Offer Chhappan Bhog, Malpua & Khaja",
+          "Sing Harinam Sankirtan with Mridanga",
+          "Receive & distribute Mahaprasad"
         ],
         "bn": [
-          "'জয় জগন্নাথ' রবে ভক্তিভরে রথের পবিত্র রশি আকর্ষণ",
-          "জগন্নাথ দেবের উদ্দেশ্যে ৫৬ ভোগ, মালপোয়া ও গজাপ্রসাদ নিবেদন",
-          "হরি সংকীর্তন ও মৃদঙ্গ ধ্বনিতে রথযাত্রার শোভাযাত্রায় অংশগ্রহণ",
-          "সকল ভক্তদের মাঝে আনন্দ সহকারে মহাপ্রসাদ বিতরণ"
+          "ভক্তিভরে রথের পবিত্র রশি টানা",
+          "৫৬ ভোগ, মালপোয়া ও খাজা-গজা নিবেদন",
+          "মৃদঙ্গ-করতাল সহ হরিনাম সংকীর্তন",
+          "ভক্তদের মধ্যে মহাপ্রসাদ বিতরণ"
         ],
         "hi": [
-          "'जय जगन्नाथ' के जयघोष के साथ रथ की रस्सियों को खींचें",
-          "भगवान जगन्नाथ को छप्पन भोग, मालपुआ और खाजा का भोग लगाएं",
-          "संकीर्तन और मृदंग की थाप पर भक्ति नृत्य",
-          "जगन्नाथ जी के पवित्र महाप्रसाद का श्रद्धायुक्त ग्रहण व वितरण"
+          "भक्तिपूर्वक रथ की रस्सी खींचना",
+          "छप्पन भोग, मालपुआ व खाजा अर्पण",
+          "भजन-संकीर्तन में सहभागिता",
+          "महाप्रसाद ग्रहण व वितरण"
         ]
       }
     },
@@ -2823,22 +5416,23 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "গুরু পূর্ণিমা (ব্যাস পূজা)",
         "hi": "गुरु पूर्णिमा (व्यास पूजा)"
       },
-      "dateStr": "2027-06-18",
+      "dateStr": "2027-07-18",
       "date": {
-        "en": "June 18, 2027",
-        "bn": "১৮ জুন, ২০২৭",
-        "hi": "१८ जून २०२७"
+        "en": "July 18, 2027",
+        "bn": "১৮ জুলাই, ২০২৭",
+        "hi": "१८ जुलाई २०२७"
       },
       "dayOfWeek": {
-        "en": "Friday",
-        "bn": "শুক্রবার",
-        "hi": "शुक्रवार"
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
       },
       "tithi": {
-        "en": "Ashadha Purnima",
+        "en": "Ashadha Shukla Purnima",
         "bn": "আষাঢ়ী পূর্ণিমা",
         "hi": "आषाढ़ पूर्णिमा"
       },
+      "tithi_window": "6:48 PM – 9:14 PM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Spiritual Grace",
@@ -2847,60 +5441,80 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#8B5CF6",
       "muhurat": {
-        "en": "Guru Paduka Puja: 06:12 AM – 11:20 AM",
-        "bn": "শ্রীগুরু পাদুকাপূজা: সকাল ০৬:১২ – সকাল ১১:২০",
-        "hi": "गुरु पादुका पूजन: प्रातः 06:12 – 11:20"
+        "en": "Auspicious Morning: 5:01 AM – 8:01 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:01 AM – 8:01 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:01 AM – 8:01 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Purva Ashadha",
+        "bn": "পূর্বাষাঢ়া",
+        "hi": "पूर्वाषाढ़ा"
+      },
+      "remedy": {
+        "en": "Jupiter & Moon Balance (Siddh Sutra #56): Apply saffron/turmeric tilak, offer yellow sweets/kheer to Guru/elders.",
+        "bn": "বৃহস্পতি ও চন্দ্র শান্তি (সূত্র #৫৬): কপালে কেশর-হলুদের তিলক পরুন এবং গুরু বা গুরুজনকে হলুদ মিষ্টি ও পায়েস অর্পণ করুন।",
+        "hi": "गुरु व चंद्र बल (सूत्र #56): माथे पर हल्दी-केसर का तिलक लगाएं व गुरुजनों को पीली मिठाई व खीर भेंट करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः । गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
       "desc": {
-        "en": "Sacred day of gratitude dedicated to the Guru, who dispels the darkness of ignorance. Also marks the birth anniversary of Maharishi Veda Vyasa, compiler of the four Vedas and Mahabharata.",
-        "bn": "অজ্ঞানতার অন্ধকার দূরকারী সদগুরুর শ্রীচরণে কৃতজ্ঞতা ও প্রণতি জ্ঞাপনের পরম পবিত্র দিন। মহর্ষি বেদব্যাসের পুণ্য জন্মজয়ন্তী ও ব্যাস পূজা।",
-        "hi": "अज्ञान रूपी अंधकार से ज्ञान रूपी प्रकाश की ओर ले जाने वाले सदगुरु के प्रति कृतज्ञता ज्ञापन का महापर्व। महर्षि वेदव्यास जयंती व व्यास पूर्णिमा।"
+        "en": "Reverent gratitude to spiritual teachers and Maharishi Veda Vyasa, compiler of the four Vedas, Brahma Sutras, and Mahabharata.",
+        "bn": "অজ্ঞানতার অন্ধকার দূরকারী সদগুরুর শ্রীচরণে প্রণতি এবং মহর্ষি বেদব্যাসের পুণ্য জন্মজয়ন্তী উৎসব।",
+        "hi": "सद्गुरु के प्रति कृतज्ञता व समर्पण का महापर्व तथा महामुनि महर्षि वेदव्यास जी का पावन प्राकट्य दिवस।"
       },
       "rituals": {
         "en": [
-          "Perform Guru Paduka Puja with sandalwood, flowers, and deep gratitude",
-          "Offer Dakshina, fruits, and yellow robes to your spiritual teacher",
-          "Chant Guru Gita and meditate on the transcendent wisdom imparted by the master",
-          "Seek Guru's blessings for spiritual awakening and righteous life conduct"
+          "Perform Guru Paduka Puja with sandalwood",
+          "Offer yellow cloth, fruits & Dakshina",
+          "Chant Guru Gita & meditate in silence",
+          "Seek Guru's blessings for righteous conduct"
         ],
         "bn": [
-          "সদগুরুর শ্রীপাদুকা বা ছবিতে চন্দন, পুষ্প ও ভক্তিঅশ্রু দিয়ে পূজা নিবেদন",
-          "গুরুদেবকে বস্ত্র, ফলমূল ও সাধ্যমতো গুরুদক্ষিণা প্রদান",
-          "গুরুগীতা পাঠ ও গুরুর দেওয়া মূলমন্ত্র একাগ্রচিত্তে জপ",
-          "জ্ঞান ও আধ্যাত্মিক উন্নতির কামনায় গুরুর চরণধূলি গ্রহণ"
+          "শ্রীগুরু পাদুকায় চন্দন ও পুষ্পাঞ্জলি",
+          "বস্ত্র, ফলমূল ও গুরুদক্ষিণা অর্পণ",
+          "গুরুগীতা পাঠ ও জপ-ধ্যান",
+          "সদগুরু ও পিতামাতার চরণস্পর্শ"
         ],
         "hi": [
-          "गुरुदेव के चरणों का पाद्य-अर्घ्य से पूजन कर चरणामृत ग्रहण करें",
-          "गुरु दक्षिणा, वस्त्र और फल श्रद्धापूर्वक अर्पित करें",
-          "गुरु गीता, उपनिषद अथवा गुरु मंत्र का शांत मन से जप करें",
-          "जीवन में सदमार्ग पर चलने का संकल्प लें"
+          "गुरु पादुका पूजन कर चरणामृत लें",
+          "पीले वस्त्र, फल व गुरु दक्षिणा भेंट करें",
+          "गुरु गीता व गुरु मंत्र का जप",
+          "बड़ों व शिक्षकों का सम्मान करें"
         ]
       }
     },
     {
       "id": "raksha-bandhan",
       "name": {
-        "en": "Raksha Bandhan",
-        "bn": "রাখীবন্ধন মহোৎসব",
-        "hi": "रक्षाबंधन"
+        "en": "Raksha Bandhan (Jhulan Purnima)",
+        "bn": "রাখীবন্ধন ও ঝুলন পূর্ণিমা",
+        "hi": "रक्षाबंधन (श्रावणी पूर्णिमा)"
       },
-      "dateStr": "2027-07-17",
+      "dateStr": "2027-08-17",
       "date": {
-        "en": "July 17, 2027",
-        "bn": "১৭ জুলাই, ২০২৭",
-        "hi": "१७ जुलाई २०२७"
+        "en": "August 17, 2027",
+        "bn": "১৭ আগস্ট, ২০২৭",
+        "hi": "१७ अगस्त २०२७"
       },
       "dayOfWeek": {
-        "en": "Saturday",
-        "bn": "শনিবার",
-        "hi": "शनिवार"
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
       },
       "tithi": {
-        "en": "Shravana Purnima",
+        "en": "Shravana Shukla Purnima",
         "bn": "শ্রাবণী পূর্ণিমা",
         "hi": "श्रावण पूर्णिमा"
       },
+      "tithi_window": "10:29 AM – 12:58 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Sacred Bond",
@@ -2909,96 +5523,139 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#0284C7",
       "muhurat": {
-        "en": "Aparahna Rakhi Threading: 01:42 PM – 04:18 PM",
-        "bn": "রাখী বাঁধার অপরাহ্ন মুহূর্ত: দুপুর ০১:৪২ – বিকাল ০৪:১৮",
-        "hi": "राखी बांधने का मुहूर्त: दोपहर 01:42 – सायं 04:18"
+        "en": "Aparahna Muhurat: 12:57 PM – 12:58 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:57 PM – 12:58 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:57 PM – 12:58 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Shravana",
+        "bn": "শ্রাবণ",
+        "hi": "श्रावण"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Dhanishta",
+        "bn": "ধনিষ্ঠা",
+        "hi": "धनिष्ठा"
+      },
+      "remedy": {
+        "en": "Moon & Mars Shield (Siddh Sutra): Tie sacred silk/cotton Rakhi avoiding Bhadra Kaal; offer kheer to Moon in evening.",
+        "bn": "চন্দ্র-মঙ্গল সমন্বয়: ভদ্রা বর্জন করে রাখী বাঁধুন ও সন্ধ্যায় চন্দ্রকে পায়েস ভোগ দিয়ে পরিবারের শান্তি কামনা করুন।",
+        "hi": "चंद्र-मंगल संतुलन: भद्रा त्यागकर रक्षासूत्र बांधें व संध्या में चंद्रमा को खीर अर्पित करें।"
+      },
+      "caution": {
+        "en": "Bhadra (Vishti Karana) Caution: 10:29 AM – 11:45 PM. Tie Rakhi / light Holika strictly after Bhadra concludes.",
+        "bn": "ভদ্রা কাল (বিষ্টি করণ) সতর্কতা: 10:29 AM – 11:45 PM। এই সময় এড়িয়ে রাখী বা হোলিকা দহন করুন।",
+        "hi": "भद्रा (विष्टि करण) सावधानी: 10:29 AM – 11:45 PM। भद्रा समाप्ति के उपरांत ही राखी या होलिका दहन शुभ है।"
+      },
+      "is_adhika": false,
       "shloka": "॥ येन बद्धो बली राजा दानवेन्द्रो महाबलः । तेन त्वामनुबध्नामि रक्षे मा चल मा चल ॥",
       "desc": {
-        "en": "Celebration of the sacred, eternal bond of love, protection, and duty between brothers and sisters. Sisters tie the consecrated Raksha thread on their brothers' wrists praying for their long life.",
-        "bn": "ভাই-বোনের স্নেহ, প্রীতি ও সুরক্ষার চিরন্তন পবিত্র বন্ধন। বোনেরা ভাইদের মঙ্গল কামনায় হাতে রাখী বেঁধে দেয় এবং ভাইয়েরা আজীবন রক্ষার শপথ গ্রহণ করে।",
-        "hi": "भाई-बहन के असीम स्नेह, विश्वास और सुरक्षा का पावन पर्व। बहनें भाई की कलाई पर रक्षासूत्र बांधकर दीर्घायु की कामना करती हैं।"
+        "en": "Celebration of sacred love and lifelong protection between brothers and sisters, strictly performed after Bhadra Kaal ends, alongside Shravani Upakarma.",
+        "bn": "ভাই-বোনের স্নেহ ও সুরক্ষার পবিত্র বন্ধন এবং শ্রীরাধাকৃষ্ণের ঝুলন যাত্রার পূর্ণিমা। ভদ্রা কাল বর্জন করে রাখীবন্ধন শাস্ত্রসম্মত।",
+        "hi": "भाई-बहन के असीम स्नेह, विश्वास और रक्षासूत्र का पावन पर्व — भद्रा काल का त्याग कर शुभ अपराह्न/प्रदोष में राखी बांधी जाती है।"
       },
       "rituals": {
         "en": [
-          "Prepare Aarti thali with Akshat, Roli, Diya, Sweets, and consecrated Rakhi",
-          "Apply Tilak on brother's forehead, tie Rakhi on right wrist, and perform Aarti",
-          "Feed sweets and exchange heartfelt blessings and gifts of protection",
-          "Avoid tying Rakhi during inauspicious Bhadra Kaal window"
+          "Verify Bhadra Kaal has ended before tying Rakhi",
+          "Prepare Aarti thali with Roli, Akshat, Diya & Sweets",
+          "Apply Tilak, tie Rakhi on right wrist & perform Aarti",
+          "Exchange blessings and protective gifts"
         ],
         "bn": [
-          "পূজার থালিতে চন্দন, ধান-দূর্বা, প্রদীপ, মিষ্টি ও রাখী সাজিয়ে আরতি",
-          "ভাইয়ের কপালে চন্দনের ফোঁটা ও তিলক পরিয়ে ডানহাতে রাখীবন্ধন",
-          "মিষ্টি খাইয়ে ভাইয়ের দীর্ঘায়ু ও সুস্বাস্থ্য কামনা করা",
-          "ভদ্রা কাল এড়িয়ে শুভ অপরাহ্নে রাখীবন্ধন সম্পন্ন করা"
+          "ভদ্রা কাল শেষ হওয়ার পর রাখী বাঁধার প্রস্তুতি",
+          "থালিতে চন্দন, ধান-দূর্বা, প্রদীপ ও মিষ্টি সাজান",
+          "ভাইয়ের কপালে তিলক পরিয়ে ডান হাতে রাখী বাঁধুন",
+          "মিষ্টিমুখ ও আশীর্বাদ বিনিময়"
         ],
         "hi": [
-          "थाल में रोली, अक्षत, दीपक, मिष्ठान्न और राखी सजाकर आरती करें",
-          "भाई के मस्तक पर तिलक लगाकर दाहिने हाथ में रक्षासूत्र बांधें",
-          "मुंह मीठा कराएं और भाई रक्षा का संकल्प व उपहार भेंट करे",
-          "भद्रा काल का त्याग कर शुभ चौघड़िया या अपराह्न में ही राखी बांधें"
+          "भद्रा काल समाप्ति की पुष्टि के बाद ही राखी बांधें",
+          "रोली, अक्षत, दीपक व मिष्ठान्न से आरती थाल सजाएं",
+          "भाई को तिलक कर दाहिने हाथ में राखी बांधें",
+          "मिष्ठान्न व रक्षा का संकल्प साझा करें"
         ]
       }
     },
     {
       "id": "krishna-janmashtami",
       "name": {
-        "en": "Krishna Janmashtami",
+        "en": "Sri Krishna Janmashtami",
         "bn": "শ্রীকৃষ্ণ জন্মাষ্টমী",
         "hi": "श्री कृष्ण जन्माष्टमी"
       },
-      "dateStr": "2027-07-26",
+      "dateStr": "2027-08-24",
       "date": {
-        "en": "July 26, 2027",
-        "bn": "২৬ জুলাই, ২০২৭",
-        "hi": "२६ जुलाई २०२७"
+        "en": "August 24, 2027",
+        "bn": "২৪ আগস্ট, ২০২৭",
+        "hi": "२४ अगस्त २०२७"
       },
       "dayOfWeek": {
-        "en": "Monday",
-        "bn": "সোমবার",
-        "hi": "सोमवार"
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
       },
       "tithi": {
-        "en": "Bhadrapada Krishna Ashtami",
-        "bn": "ভাদ্রপদ কৃষ্ণাষ্টমী (রোহিণী নক্ষত্র)",
-        "hi": "भाद्रपद कृष्ण अष्टमी"
+        "en": "Krishna Ashtami (Nishita Kaal)",
+        "bn": "কৃষ্ণাষ্টমী (নিশীথ কাল)",
+        "hi": "कृष्ण अष्टमी (निशीथ काल)"
       },
+      "tithi_window": "8:25 PM – 7:20 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Lord of Gita",
         "bn": "ভগবান শ্রীকৃষ্ণ",
-        "hi": "नटखट नंदलाल"
+        "hi": "नंदलाल"
       },
       "accentColor": "#06B6D4",
       "muhurat": {
-        "en": "Nishita Kaal Janmotsav: 11:58 PM – 12:44 AM",
-        "bn": "নিশীথ কাল জন্মমুহূর্ত: রাত ১১:৫৮ – রাত ১২:৪৪",
-        "hi": "निशीथ काल पूजा: रात्रि 11:58 – 12:44"
+        "en": "Nishita Kaal: 11:15 PM – 12:03 AM (+1d)",
+        "bn": "নিশীথ কাল পূজা: 11:15 PM – 12:03 AM (+1d)",
+        "hi": "निशीथ काल पूजा: 11:15 PM – 12:03 AM (+1d)"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Shravana",
+        "bn": "শ্রাবণ",
+        "hi": "श्रावण"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Krittika",
+        "bn": "কৃত্তিকা",
+        "hi": "कृत्तिका"
+      },
+      "remedy": {
+        "en": "Moon & Progeny Blessing (Sutra): Offer Tulsi leaf with Makhan-Mishri & silver flute to Bal Gopal for children's wellbeing.",
+        "bn": "সন্তান ও চন্দ্র কৃপা: নাড়ুগোপালকে তুলসীপত্রসহ মাখন-মিশ্রি নিবেদন করলে গৃহে সুখ ও সন্তানের উন্নতি হয়।",
+        "hi": "संतान व चंद्र बल: बाल गोपाल को तुलसी दल सहित माखन-मिश्री अर्पित करने से संतान व पारिवारिक सुख बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ वसुदेवसुतं देवं कंसचाणूरमर्दनम् । देवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम् ॥",
       "desc": {
-        "en": "Divine midnight advent of Lord Sri Krishna, supreme personality of Godhead and speaker of the Bhagavad Gita, born to destroy tyranny and re-establish Sanatana Dharma. Celebrated with fasting, jhula, and Dahi Handi.",
-        "bn": "ভগবান শ্রীকৃষ্ণের মথুরার কারাগারে ভাদ্র কৃষ্ণাষ্টমীর গভীর নিশীথে শুভাগমন। অহোরাত্র উপবাস, ঝুলন দোলানো, মাখনের ভোগ এবং আনন্দময় জন্মাষ্টমী মহোৎসব।",
-        "hi": "द्वापर युग में रोहिणी नक्षत्र की आधी रात को भगवान श्री कृष्ण का प्राकट्य। उपवास, लड्डू गोपाल का पंचामृत अभिषेक, झूला झुलाना और दही हांडी।"
+        "en": "Midnight incarnation of Lord Sri Krishna (8th avatar of Vishnu and speaker of the Bhagavad Gita). Celebrated with fasting till Nishita Kaal, Jhula, and Panchamrit Abhishek.",
+        "bn": "ভগবান শ্রীকৃষ্ণের মথুরায় গভীর নিশীথে পুণ্য আবির্ভাব তিথি। সারাদিন উপবাস, মধ্যরাত্রিতে গোপাল অভিষেক, ঝুলন ও মাখন-মিশ্রি ভোগ।",
+        "hi": "रोहिणी संयोग और निशीथ काल में भगवान श्री कृष्ण का पावन प्राकट्य। दिनभर व्रत, मध्यरात्रि पंचामृत अभिषेक और माखन-मिश्री भोग।"
       },
       "rituals": {
         "en": [
-          "Observe day-long fast until midnight avatar moment",
-          "Abhishek of Bal Gopal with milk, curd, ghee, honey, and fragrant Yamuna jal",
-          "Decorate swing (Jhula) with peacock feathers, butter (Makhan), and Tulsi leaves",
-          "Chant 'Hare Krishna Mahamantra' and recite Bhagavad Gita Chapter 4"
+          "Fast calmly through daytime till midnight Janmotsav",
+          "Abhishek of Bal Gopal with Panchamrit using conch shell",
+          "Offer Makhan, Mishri, Dhaniya Panjiri & Tulsi",
+          "Chant Hare Krishna Mahamantra & Gita Chapter 4"
         ],
         "bn": [
-          "মধ্যরাত্রি পর্যন্ত উপবাস ও কৃষ্ণনাম সংকীর্তন",
-          "লাড্ডু গোপালের বিগ্রহে শঙ্খ দিয়ে পঞ্চামৃত ও গঙ্গাজল অভিষেক",
-          "ময়ূরপুচ্ছ, নবনীত (মাখন) ও মিশ্রি সহযোগে সুসজ্জিত দোলনায় দোল দেওয়া",
-          "'হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে' মহামন্ত্র জপ"
+          "মধ্যরাত্রি পর্যন্ত উপবাস ও হরিনাম সংকীর্তন",
+          "শঙ্খ দিয়ে গোপালের পঞ্চামৃত অভিষেক",
+          "তুলসীসহ মাখন-মিশ্রি ও তালক্ষীর ভোগ",
+          "হরে কৃষ্ণ মহামন্ত্র ও গীতা চতুর্থ অধ্যায় পাঠ"
         ],
         "hi": [
-          "दिन भर व्रत रखकर भगवान कृष्ण की लीलाओं का श्रवण करें",
-          "मध्यरात्रि में शंख में गंगाजल व पंचामृत भरकर बाल गोपाल का अभिषेक करें",
-          "सुंदर पालने में झुलाएं, माखन-मिश्री, धनिए की पंजीरी का भोग लगाएं",
-          "हरे कृष्ण महामंत्र का अखंड कीर्तन और आरती संपन्न करें"
+          "मध्यरात्रि तक व्रत व कृष्ण भजन कीर्तन",
+          "शंख द्वारा पंचामृत व गंगाजल अभिषेक",
+          "तुलसी दल सहित माखन-मिश्री व धनिए की पंजीरी भोग",
+          "हरे कृष्ण महामंत्र जप व आरती"
         ]
       }
     },
@@ -3006,25 +5663,26 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "id": "ganesh-chaturthi",
       "name": {
         "en": "Ganesh Chaturthi (Vinayaka Chavithi)",
-        "bn": "গণেশ চতুর্থী",
+        "bn": "শ্রীগণেশ চতুর্থী",
         "hi": "गणेश चतुर्थी (विनायक चतुर्थी)"
       },
-      "dateStr": "2027-08-05",
+      "dateStr": "2027-09-04",
       "date": {
-        "en": "August 5, 2027",
-        "bn": "৫ আগস্ট, ২০২৭",
-        "hi": "५ अगस्त २०२७"
+        "en": "September 4, 2027",
+        "bn": "৪ সেপ্টেম্বর, ২০২৭",
+        "hi": "४ सितंबर २०२७"
       },
       "dayOfWeek": {
-        "en": "Thursday",
-        "bn": "বৃহস্পতিবার",
-        "hi": "गुरुवार"
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
       },
       "tithi": {
-        "en": "Bhadrapada Shukla Chaturthi",
-        "bn": "ভাদ্রপদ শুক্লা চতুর্থী",
-        "hi": "भाद्रपद शुक्ल चतुर्थी"
+        "en": "Bhadrapada Shukla Chaturthi (Madhyahna)",
+        "bn": "ভাদ্র শুক্লা চতুর্থী (মধ্যাহ্ন)",
+        "hi": "भाद्रपद शुक्ल चतुर्थी (मध्याह्न)"
       },
+      "tithi_window": "2:19 PM – 12:26 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Vighnaharta",
@@ -3033,49 +5691,68 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EF4444",
       "muhurat": {
-        "en": "Madhyahna Ganesha Puja: 11:04 AM – 01:32 PM",
-        "bn": "মধাহ্ন গণেশ পূজা মুহূর্ত: সকাল ১১:০৪ – দুপুর ০১:৩২",
-        "hi": "मध्याह्न गणेश पूजा: 11:04 AM – 01:32 PM"
+        "en": "Madhyahna Puja: 10:20 AM – 12:26 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:20 AM – 12:26 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:20 AM – 12:26 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Bhadrapada",
+        "bn": "ভাদ্র",
+        "hi": "भाद्रपद"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Ketu & Obstacle Removal (Lal Kitab + Sutra): Recite Ganapati Atharvashirsha and avoid moon-sighting at night on Shukla Chaturthi.",
+        "bn": "কেতু ও বাধা-নাশ উপায়: ২১টি দূর্বা নিবেদন করে গণপতি অথর্বশীর্ষ পাঠ এবং আজ রাতে চন্দ্রদর্শন বর্জন শাস্ত্রসম্মত।",
+        "hi": "केतु व विघ्न निवारण: 21 दूर्वा अर्पित कर गणपति अथर्वशीर्ष पाठ करें और भाद्रपद शुक्ल चतुर्थी को चंद्र दर्शन से बचें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
       "desc": {
-        "en": "Advent of Lord Ganesha, embodiment of intellect, auspicious beginnings, and remover of all obstacles (Vighnaharta). Celebrated with Pranapratistha of clay murtis and offering of Modakas.",
-        "bn": "সিদ্ধিদাতা গণেশের পুণ্য জন্মতিথি। সর্ববিঘ্ন বিনাশক ও সর্বাগ্রে পূজিত শ্রীগণেশের মূর্তি প্রতিষ্ঠা, মোদক নিবেদন এবং আনন্দময় উৎসব।",
-        "hi": "बुद्धि, रिद्धि-सिद्धि के दाता भगवान श्री गणेश का प्राकट्य दिवस। मिट्टी की मूर्ति की प्राण-प्रतिष्ठा, 21 मोदक व दूर्वा अर्पण।"
+        "en": "Midday advent of Lord Ganesha, remover of all obstacles and lord of wisdom. Devotees perform Pranapratistha of eco-friendly clay idols with 21 Durva grass blades & Modak.",
+        "bn": "সিদ্ধিদাতা ও বিঘ্নহর্তা শ্রীগণেশের মধ্যাহ্ন আবির্ভাব। মৃন্ময় মূর্তি প্রতিষ্ঠা, ২১টি দূর্বা, রক্তজবা ও মোদক নিবেদনের মহোৎসব।",
+        "hi": "बुद्धि व रिद्धि-सिद्धि के दाता भगवान श्री गणेश का प्राकट्य दिवस। मिट्टी की प्रतिमा की प्राण-प्रतिष्ठा, 21 दूर्वा व मोदक अर्पण।"
       },
       "rituals": {
         "en": [
-          "Establish eco-friendly clay Ganesha idol facing East during Madhyahna",
-          "Offer 21 blades of fresh Durva grass, red Hibiscus flowers, and Chandan",
-          "Offer freshly steamed Modakas, Laddoos, and Panchamrit",
-          "Recite Sri Ganapati Atharvashirsha Upanishad and Sankat Nashan Stotra"
+          "Install clay Ganesha idol facing East in Madhyahna",
+          "Offer 21 fresh Durva grass blades & red hibiscus",
+          "Present steamed Modakas & Laddoos",
+          "Recite Ganapati Atharvashirsha Upanishad"
         ],
         "bn": [
-          "মাটির তৈরি গণেশ বিগ্রহ স্থাপন করে প্রাণপ্রতিষ্ঠা ও ধ্যান",
-          "২১টি দূর্বাঘাস, রক্তজবা ও রক্তচন্দন দিয়ে পূজা সমর্পণ",
-          "মোদক, লাড্ডু ও পঞ্চামৃত ভোগ নিবেদন",
-          "শ্রী গণপতি অথর্বশীর্ষ স্তোত্র পাঠ ও সঙ্কটনাশন স্তোত্র জপ"
+          "মধ্যাহ্নে পূর্বমুখী মাটির গণেশ মূর্তি স্থাপন",
+          "২১টি দূর্বাঘাস ও লাল জবাফুল সমর্পণ",
+          "মোদক, লাড্ডু ও পঞ্চামৃত ভোগ",
+          "গণপতি অথর্বশীর্ষ ও সঙ্কটনাশন স্তোত্র পাঠ"
         ],
         "hi": [
-          "मध्याह्न काल में भगवान गणेश की प्रतिमा स्थापित कर षोडशोपचार पूजन करें",
-          "21 दूर्वा दल, लाल गुड़हल पुष्प और सिंदूर अर्पित करें",
-          "मोदक और मोतीचूर के लड्डू का प्रिय भोग लगाएं",
-          "गणपति अथर्वशीर्ष का 11 बार पाठ करें"
+          "मध्याह्न काल में मिट्टी के गणेश की स्थापना",
+          "21 दूर्वा दल व लाल गुड़हल अर्पित करें",
+          "मोदक व लड्डू का भोग लगाएं",
+          "गणपति अथर्वशीर्ष का पाठ करें"
         ]
       }
     },
     {
-      "id": "durga-puja",
+      "id": "mahalaya",
       "name": {
-        "en": "Durga Puja & Sharad Navratri",
-        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – দশমী)",
-        "hi": "शारदीय दुर्गा पूजा एवं विजयदशमी"
+        "en": "Mahalaya (Sarvapitri Amavasya)",
+        "bn": "মহালয়া (সর্বপিতৃ অমাবস্যা)",
+        "hi": "महालय (सर्वपितृ अमावस्या)"
       },
-      "dateStr": "2027-10-06",
+      "dateStr": "2027-09-29",
       "date": {
-        "en": "October 6, 2027",
-        "bn": "৬ অক্টোবর, ২০২৭",
-        "hi": "६ अक्टूबर २०२७"
+        "en": "September 29, 2027",
+        "bn": "২৯ সেপ্টেম্বর, ২০২৭",
+        "hi": "२९ सितंबर २०२७"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -3083,46 +5760,726 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "बुधवार"
       },
       "tithi": {
-        "en": "Ashvina Shukla Saptami to Dashami",
-        "bn": "আশ্বিন শুক্লা সপ্তমী থেকে বিজয়া দশমী",
-        "hi": "अश्विन शुक्ल सप्तमी से विजयादशमी"
+        "en": "Pitru Paksha Amavasya (Debipaksha Eve)",
+        "bn": "মহালয়া অমাবস্যা (দেবীপক্ষের সূচনা)",
+        "hi": "सर्वपितृ अमावस्या (पितृ विसर्जन)"
       },
-      "category": "major",
+      "tithi_window": "10:55 AM – 8:06 AM (+1d)",
+      "category": "vrat",
       "badge": {
-        "en": "Mahishasura Mardini",
-        "bn": "জগজ্জননী দুর্গা",
-        "hi": "महिषासुर मर्दिनी"
+        "en": "Pitru Tarpan & Devi",
+        "bn": "পিতৃতর্পণ ও দেবীপক্ষ",
+        "hi": "पितृपक्ष समापन"
       },
-      "accentColor": "#BE123C",
+      "accentColor": "#475569",
       "muhurat": {
-        "en": "Sandhi Puja: Exact Ashtami-Navami junction (48 mins)",
-        "bn": "সন্ধিপূজা: মহাষ্টমী ও মহানবমীর পবিত্র সন্ধিক্ষণ (৪৮ মিনিট)",
-        "hi": "संधि पूजा: अष्टमी-नवमी का पावन संधिकाल"
+        "en": "Aparahna Muhurat: 12:38 PM – 3:02 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:38 PM – 3:02 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:38 PM – 3:02 PM"
       },
-      "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Bhadrapada",
+        "bn": "ভাদ্র",
+        "hi": "भाद्रपद"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Uttara Phalguni",
+        "bn": "উত্তরফল্গুনী",
+        "hi": "उत्तर फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Pitru Dosha & Surya-Rahu Pacification: Offer black sesame + Kusha water facing South in Aparahna and feed crows/cows.",
+        "bn": "পিতৃদোষ ও রাহু-সূর্য শান্তি: অপরাহ্নে দক্ষিণমুখী হয়ে কুশ-তিল-জল তর্পণ ও কাক/গরুকে অন্নদান পিতৃআশীর্বাদ এনে দেয়।",
+        "hi": "पितृदोष व राहु शांति: दक्षिणमुखी होकर तिल-कुश जल से तर्पण करें व कौवे-गाय को ग्रास दें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ या देवी सर्वभूतेषु मातृरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
       "desc": {
-        "en": "The grand cosmic festival commemorating Goddess Durga's victory over the demon Mahishasura. Revered across Bengal and India with Bodhon, Pushpanjali, Sandhi Puja with 108 lotuses, and heartfelt Bijoya Dashami.",
-        "bn": "বাঙালির শ্রেষ্ঠ উৎসব শারদীয়া দুর্গোৎসব। বোধন, নবপত্রিকা প্রবেশ, অঞ্জলি, ১০৮ পদ্ম সহযোগে সন্ধিপূজা, ধুনুচি নাচ এবং বিজয়ার আশীর্বাদ ও প্রীতি সম্মেলন।",
-        "hi": "आदिशक्ति मां दुर्गा द्वारा महिषासुर मर्दन और धर्म की पुनर्स्थापना। षष्ठी से विजयादशमी तक नवपत्रिका, संधि पूजा और सिंदूर खेला का महापर्व।"
+        "en": "Culmination of 16-day Pitru Paksha with sacred ancestor Tarpan and Chandi Path heralding Devi Paksha & Durga Puja across Bengal and India.",
+        "bn": "পিতৃপক্ষের সমাপ্তি ও দেবীপক্ষের শুভ সূচনা। ভোরবেলা পবিত্র নদীতে তর্পণ, চণ্ডীপাঠ এবং মা দুর্গার আগমনী আবাহন।",
+        "hi": "सोलह दिवसीय पितृपक्ष का समापन, समस्त पूर्वजों का तर्पण-श्राद्ध और शक्ति आराधना के नवरात्र पर्व का पावन प्रवेश द्वार।"
       },
       "rituals": {
         "en": [
-          "Nabapatrika (Kola Bou) holy bathing at sunrise and installation",
-          "Offer Pushpanjali with Bilva leaves and lotus on Maha Ashtami morning",
-          "Perform Sandhi Puja at the exact junction of Ashtami-Navami with 108 lamps & 108 lotuses",
-          "Sindoor Khela by married women and Bijoya Dashami warm embraces (Kula-kuli)"
+          "Offer Pitru Tarpan with water & black sesame facing South",
+          "Listen to or recite Mahishasura Mardini / Chandi Path at dawn",
+          "Donate food, cloth & ghee to needy in ancestors' honor",
+          "Light evening earthen lamp outdoors guiding ancestors"
         ],
         "bn": [
-          "ভোরে নবপত্রিকা বা কলাবউ স্নান ও দেবীর পাশে স্থাপন",
-          "মহাষ্টমীর সকালে উপবাস থেকে ভক্তিভরে পুষ্পাঞ্জলি নিবেদন",
-          "অষ্টমী-নবমীর সন্ধিক্ষণে ১০৮টি পদ্ম ও ১০৮টি প্রদীপ প্রজ্জ্বলন করে চামুণ্ডা রূপের সন্ধিপূজা",
-          "দশমীতে দেবীবরণ, সিঁদুর খেলা এবং বিজয়ার শুভ কোলাকুলি ও মিষ্টিমুখ"
+          "প্রভাতে নদী বা জলাশয়ে পিতৃপুরুষদের উদ্দেশ্যে তিল-জল তর্পণ",
+          "ভোরবেলা শ্রীশ্রী চণ্ডীপাঠ ও মহিষাসুরমর্দিনী শ্রবণ",
+          "পিতৃপুরুষের নামে অন্ন-বস্ত্র দান",
+          "সন্ধ্যায় গৃহপ্রাঙ্গণে প্রদীপ প্রজ্জ্বলন"
         ],
         "hi": [
-          "प्रातःकाल नवपत्रिका प्रवेश और महासप्तमी पूजन",
-          "महाअष्टमी पर निर्जल रहकर 108 कमल पुष्पों से पुष्पांजलि अर्पित करें",
-          "अष्टमी-नवमी के संधिकाल में 108 दीप जलाकर संधि पूजा संपन्न करें",
-          "दशमी पर विसर्जन, सिंदूर खेला और बड़ों के चरण स्पर्श कर 'विजया' की शुभकामनाएं लें"
+          "दक्षिण दिशा की ओर मुख कर पितरों को तिल-जल तर्पण",
+          "ब्राह्मण व जरूरतमंदों को सात्विक भोजन व दान",
+          "गाय, कुत्ते व कौवे को पंचबलि ग्रास दें",
+          "सायंकाल मुख्य द्वार पर पितृ-दीप जलाएं"
+        ]
+      }
+    },
+    {
+      "id": "sharad-navratri",
+      "name": {
+        "en": "Sharad Navratri (Ghatasthapana)",
+        "bn": "শারদীয়া নবরাত্রি ও কল্পারম্ভ",
+        "hi": "शारदीय नवरात्रि (घटस्थापना)"
+      },
+      "dateStr": "2027-10-01",
+      "date": {
+        "en": "October 1, 2027",
+        "bn": "১ অক্টোবর, ২০২৭",
+        "hi": "१ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Pratipada",
+        "bn": "আশ্বিন শুক্লা প্রতিপদ",
+        "hi": "अश्विन शुक्ल प्रतिपदा"
+      },
+      "tithi_window": "8:06 AM – 5:35 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Nine Nights of Shakti",
+        "bn": "নবরাত্রি সূচনা",
+        "hi": "नवरात्रि आरंभ"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:27 AM – 8:27 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:27 AM – 8:27 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:27 AM – 8:27 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Navagraha & Shukra Strength: Light pure ghee lamp daily and recite Argala Stotram / Siddha Kunjika Stotra.",
+        "bn": "নবগ্রহ ও শুক্র সুরক্ষা: প্রতিদিন সন্ধ্যায় ঘিয়ের প্রদীপ জ্বালিয়ে অর্গলা স্তোত্র ও দেবী কবচ পাঠ করুন।",
+        "hi": "नवग्रह व शक्ति रक्षा: प्रतिदिन शुद्ध घी की अखंड ज्योत व अर्गला/कुंजिका स्तोत्र का पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
+      "desc": {
+        "en": "Beginning of nine auspicious nights honoring the Navadurga forms of Adi Shakti with Kalash Ghatasthapana, fasting, and Devi Mahatmyam.",
+        "bn": "আদি শক্তি মা দুর্গার শারদীয়া নবরাত্রি ও প্রতিপদ কল্পারম্ভ। কলস স্থাপন, নয় দিনের শুদ্ধ সাধনা ও চণ্ডীপাঠের সূচনা।",
+        "hi": "आदिशक्ति मां दुर्गा के नौ स्वरूपों की महा-आराधना का शुभारंभ। शुभ मुहूर्त में कलश स्थापना, जौ बोना व नौ दिवसीय व्रत।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Ghatasthapana with barley seeds & holy water",
+          "Light Akhand Jyoti in South-East or altar center",
+          "Worship Shailputri Maa on Day 1",
+          "Observe sattvic diet avoiding tamasic foods"
+        ],
+        "bn": [
+          "শুদ্ধ ঘটে গঙ্গাজল ও পঞ্চপল্লব সহ ঘটস্থাপন",
+          "প্রদীপ প্রজ্জ্বলন ও চণ্ডীপাঠ সূচনা",
+          "প্রথমা তিথিতে শৈলপুত্রী দেবীর পূজা",
+          "সাত্ত্বিক ও সংযমী আহার"
+        ],
+        "hi": [
+          "शुभ मुहूर्त में जौ बोकर घटस्थापना करें",
+          "अखंड ज्योत प्रज्वलित कर शैलपुत्री पूजन करें",
+          "दुर्गा सप्तशती पाठ आरंभ करें",
+          "सात्विक फलाहार व्रत का संकल्प लें"
+        ]
+      }
+    },
+    {
+      "id": "durga-puja",
+      "name": {
+        "en": "Durga Puja (Maha Saptami – Ashtami & Sandhi Puja)",
+        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – সন্ধিপূজা)",
+        "hi": "शारदीय दुर्गा पूजा (महाष्टमी व संधि पूजा)"
+      },
+      "dateStr": "2027-10-08",
+      "date": {
+        "en": "October 8, 2027",
+        "bn": "৮ অক্টোবর, ২০২৭",
+        "hi": "८ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Ashtami & Sandhi Kaal",
+        "bn": "আশ্বিন শুক্লা মহাষ্টমী ও সন্ধিক্ষণ",
+        "hi": "अश्विन शुक्ल महाष्टमी एवं संधि काल"
+      },
+      "tithi_window": "4:13 AM – 6:28 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Mahishasura Mardini",
+        "bn": "মহাষ্টমী ও সন্ধিপূজা",
+        "hi": "महाष्टमी पर्व"
+      },
+      "accentColor": "#BE123C",
+      "muhurat": {
+        "en": "Sandhi Puja (48m): 6:04 AM – 6:52 AM",
+        "bn": "সন্ধিপূজা ক্ষণ (৪৮ মি.): 6:04 AM – 6:52 AM",
+        "hi": "संधि पूजा (48 मिनट): 6:04 AM – 6:52 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Purva Ashadha",
+        "bn": "পূর্বাষাঢ়া",
+        "hi": "पूर्वाषाढ़ा"
+      },
+      "remedy": {
+        "en": "Rahu, Ketu & Fear Removal (Sutra): Light lotus/108 lamps during exact Sandhi Kaal and offer red hibiscus to Devi.",
+        "bn": "রাহু-কেতু ও বাধা ধ্বংস: সন্ধিপূজার ৪৮ মিনিটের সন্ধিক্ষণে প্রদীপ প্রজ্জ্বলন ও রক্তজবা পুষ্পাঞ্জলি অসীম সুরক্ষা দেয়।",
+        "hi": "राहु-केतु व संकट निवारण: संधि काल के 48 मिनट में दीप जलाकर देवी को लाल गुड़हल अर्पित करने से अभय प्राप्त होता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
+      "desc": {
+        "en": "Pinnacle of Durga Puja featuring Maha Ashtami Pushpanjali, Kumari Puja, and the sacred 48-minute Sandhi Puja at the exact astronomical Ashtami–Navami junction.",
+        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর exact ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
+        "hi": "शारदीय दुर्गा पूजा का चरम पर्व महाष्टमी व कन्या पूजन। अष्टमी-नवमी के सटीक 48 मिनट के संधिकाल में 108 कमल व दीपों से संधि पूजा।"
+      },
+      "rituals": {
+        "en": [
+          "Morning fast & Maha Ashtami Pushpanjali with Bilva leaves",
+          "Perform Kumari Puja honoring young girls",
+          "Light 108 earthen lamps & offer 108 lotuses at exact Sandhi Puja window",
+          "Perform Dhunuchi Arati in evening"
+        ],
+        "bn": [
+          "মহাষ্টমীর সকালে উপবাস থেকে বেলপাতা-ফুলে পুষ্পাঞ্জলি",
+          "কুমারী পূজা ও মাতৃবন্দনা",
+          "ঠিক সন্ধিক্ষণের ৪৮ মিনিটে ১০৮ প্রদীপ ও ১০৮ পদ্মে চামুণ্ডা পূজা",
+          "সন্ধ্যায় ধুনুচি আরতি"
+        ],
+        "hi": [
+          "महाष्टमी व्रत एवं बेलपत्र से पुष्पांजलि",
+          "कन्या पूजन व भोजन अर्पण",
+          "सटीक संधि पूजा समय में 108 दीप व कमल अर्पण",
+          "मां दुर्गा की भव्य संध्या आरती"
+        ]
+      }
+    },
+    {
+      "id": "dussehra-vijayadashami",
+      "name": {
+        "en": "Bijoya Dashami & Dussehra",
+        "bn": "বিজয়া দশমী ও দশেরা",
+        "hi": "विजयादशमी एवं दशहरा"
+      },
+      "dateStr": "2027-10-09",
+      "date": {
+        "en": "October 9, 2027",
+        "bn": "৯ অক্টোবর, ২০২৭",
+        "hi": "९ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Dashami (Aparahna)",
+        "bn": "আশ্বিন শুক্লা দশমী",
+        "hi": "अश्विन शुक्ल दशमी"
+      },
+      "tithi_window": "9:02 AM – 11:41 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Triumph of Dharma",
+        "bn": "শুভ বিজয়া",
+        "hi": "विजय पर्व"
+      },
+      "accentColor": "#B91C1C",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:34 PM – 2:55 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:34 PM – 2:55 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:34 PM – 2:55 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Shravana",
+        "bn": "শ্রবণা",
+        "hi": "श्रवण"
+      },
+      "remedy": {
+        "en": "Shani & Victory Yoga (Aparahna): Worship Shami tree leaves and perform Aparajita Devi prayer in Aparahna.",
+        "bn": "শনি ও কর্ম-বিজয় উপায়: অপরাহ্নে অপরাজিতা পূজা ও শমীপত্র অর্পণ নতুন কর্মে সাফল্য এনে দেয়।",
+        "hi": "शनि व विजय योग: अपराह्न में शमी वृक्ष और अपराजिता देवी की पूजा करियर व कार्यों में विजय दिलाती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ रामो राजमणिः सदा विजयते रामं रमेशं भजे ॥",
+      "desc": {
+        "en": "Culmination of Durga Puja and Navratri celebrating Goddess Durga's victory over Mahishasura and Lord Rama's triumph over Ravana. Observed with Sindoor Khela, Shastra Puja & Bijoya greetings.",
+        "bn": "মা দুর্গার দেবীবরণ, সিঁদুর খেলা, বিসর্জন এবং বিজয়া দশমীর প্রীতি কোলাকুলি ও গুরুজন প্রণামের মহোৎসব।",
+        "hi": "भगवान श्री राम की रावण पर विजय, अपराजिता व शस्त्र पूजन, सिंदूर खेला और बड़ों से विजया का आशीर्वाद लेने का महापर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Aparajita Puja & Shami tree worship in Aparahna",
+          "Married women perform Sindoor Khela before Visarjan",
+          "Seek elders' blessings (Pronam) & exchange sweets",
+          "Burn symbolic effigies of ego (Ravana Dahan)"
+        ],
+        "bn": [
+          "অপরাহ্নে অপরাজিতা দেবী পূজা ও দর্পণ বিসর্জন",
+          "দেবীবরণ ও সিঁদুর খেলা",
+          "গুরুজনদের প্রণাম ও ছোটদের স্নেহাশীষ",
+          "বিজয়ার কোলাকুলি ও মিষ্টি বিতরণ"
+        ],
+        "hi": [
+          "अपराह्न में शस्त्र व अपराजिता देवी पूजन",
+          "सिंदूर खेला व मां की विदाई",
+          "शमी पत्र धारण व बड़ों का चरण स्पर्श",
+          "रावण दहन कर असत्य पर सत्य की विजय स्मरण"
+        ]
+      }
+    },
+    {
+      "id": "kojagari-lakshmi-puja",
+      "name": {
+        "en": "Kojagari Lakshmi Puja & Sharad Purnima",
+        "bn": "কোজাগরী লক্ষ্মীপূজা (শারদ পূর্ণিমা)",
+        "hi": "शरद पूर्णिमा (कोजागरी लक्ष्मी पूजा)"
+      },
+      "dateStr": "2027-10-14",
+      "date": {
+        "en": "October 14, 2027",
+        "bn": "১৪ অক্টোবর, ২০২৭",
+        "hi": "१४ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
+      },
+      "tithi": {
+        "en": "Ashvina Purnima (Midnight Vigil)",
+        "bn": "আশ্বিন কোজাগরী পূর্ণিমা",
+        "hi": "अश्विन शरद पूर्णिमा"
+      },
+      "tithi_window": "6:49 PM – 7:17 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Wealth & Moon Nectar",
+        "bn": "ধনলক্ষ্মী পূজা",
+        "hi": "अमृत वर्षा"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Nishita Kaal: 10:58 PM – 11:46 PM",
+        "bn": "নিশীথ কাল পূজা: 10:58 PM – 11:46 PM",
+        "hi": "निशीथ काल पूजा: 10:58 PM – 11:46 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Revati",
+        "bn": "রেবতী",
+        "hi": "रेवती"
+      },
+      "remedy": {
+        "en": "Moon & Lakshmi Siddhi (Sutra #56): Place cow-milk Kheer under moonlight in a silver/clean vessel and eat next morning for vitality.",
+        "bn": "চন্দ্র-লক্ষ্মী যোগ (সূত্র #৫৬): খোলা আকাশের নিচে চন্দ্রালোকে পায়েস রেখে পরদিন গ্রহণ করলে চন্দ্রদোষ নাশ ও স্বাস্থ্য-ধন বৃদ্ধি হয়।",
+        "hi": "चंद्र-लक्ष्मी उपाय (सूत्र #56): चांदनी रात में खुले आकाश के नीचे खीर रखकर प्रातः प्रसाद ग्रहण करने से आरोग्य व धन बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॐ महालक्ष्म्यै नमः ॥",
+      "desc": {
+        "en": "Sacred full moon night of Goddess Mahalakshmi ('Ko Jagarti? — Who stays awake?'). Moon showers 16 kalas of healing nectar onto kheer placed beneath open moonlight.",
+        "bn": "বাঙালির ঘরে ঘরে কোজাগরী মা লক্ষ্মীর আরাধনা ও আলপনা। শাস্ত্রমতে আজ ১৬ কলায় পূর্ণ চন্দ্রের অমৃতকণা বর্ষিত হয়।",
+        "hi": "मां महालक्ष्मी के रात्रि जागरण की कोजागरी पूर्णिमा। सोलह कलाओं से युक्त चंद्रमा की चांदनी में खीर रखने से आरोग्य व अमृत कृपा मिलती है।"
+      },
+      "rituals": {
+        "en": [
+          "Draw rice-flour Alpona & Lakshmi footprints at doorway",
+          "Worship Goddess Lakshmi at Nishita / evening with Kauri & owl emblem",
+          "Offer coconut laddoo (Narkel Naru), paddy stalks & Kheer",
+          "Leave Kheer under open moonlight"
+        ],
+        "bn": [
+          "দরজায় চালের গুঁড়োর আলপনা ও লক্ষ্মীর পদচিহ্ন অঙ্কন",
+          "প্রদোষ ও নিশীথে লক্ষ্মী পাঁচালী পাঠ ও পূজা",
+          "নারকেল নাড়ু, খই, মুড়কি ও পায়েস ভোগ",
+          "চন্দ্রালোকে পায়েস স্থাপন"
+        ],
+        "hi": [
+          "प्रवेश द्वार पर स्वास्तिक व मां लक्ष्मी के पदचिह्न बनाएं",
+          "रात्रि में महालक्ष्मी स्तोत्र व कनकधारा पाठ",
+          "चांदनी में गाय के दूध की खीर रखें",
+          "रात्रि जागरण कर दीप दान करें"
+        ]
+      }
+    },
+    {
+      "id": "karwa-chauth",
+      "name": {
+        "en": "Karwa Chauth",
+        "bn": "করবা চৌথ ব্রত",
+        "hi": "करवा चौथ व्रत"
+      },
+      "dateStr": "2027-10-18",
+      "date": {
+        "en": "October 18, 2027",
+        "bn": "১৮ অক্টোবর, ২০২৭",
+        "hi": "१८ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Krishna Chaturthi (Chandrodaya)",
+        "bn": "কৃষ্ণা চতুর্থী (চন্দ্রোদয়)",
+        "hi": "कार्तिक कृष्ण चतुर्थी (चंद्रोदय)"
+      },
+      "tithi_window": "5:52 PM – 4:42 PM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Marital Harmony",
+        "bn": "দাম্পত্য ব্রত",
+        "hi": "अखंड सौभाग्य"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Puja: 5:09 PM – 6:39 PM · Moonrise: 6:58 PM",
+        "bn": "সন্ধ্যা পূজা: 5:09 PM – 6:39 PM · চন্দ্রোদয়: 6:58 PM",
+        "hi": "पूजा: 5:09 PM – 6:39 PM · चंद्रोदय: 6:58 PM"
+      },
+      "parana": {
+        "en": "Moonrise (Arghya): 6:58 PM",
+        "bn": "চন্দ্রোদয় ও অর্ঘ্য: 6:58 PM",
+        "hi": "चंद्रोदय व अर्घ्य: 6:58 PM"
+      },
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Krittika",
+        "bn": "কৃত্তিকা",
+        "hi": "कृत्तिका"
+      },
+      "remedy": {
+        "en": "Venus & Moon Harmony: Offer Arghya to rising Moon through sieve with raw milk & white flowers for relationship harmony.",
+        "bn": "শুক্র ও চন্দ্র মঙ্গল: চন্দ্রোদয়ের পর চালুনি ও কাঁচা দুধের অর্ঘ্যে দাম্পত্য সম্পর্ক মধুর ও স্থায়ী হয়।",
+        "hi": "शुक्र व चंद्र बल: चंद्रोदय पर चलनी से चंद्र दर्शन कर कच्चे दूध से अर्घ्य देने से दांपत्य प्रेम प्रगाढ़ होता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नमः शिवायै शर्वाण्यै सौभाग्यं सन्ततिं शुभाम् । प्रयच्छ भक्तियुक्तानां नारीणां हरवल्लभे ॥",
+      "desc": {
+        "en": "Sacred Nirjala fast observed by married women from sunrise until Moonrise for spouse's longevity, marital bliss, and Goddess Chauth Mata / Shiva-Parvati blessings.",
+        "bn": "দাম্পত্য কল্যাণ ও স্বামীর দীর্ঘায়ু কামনায় চন্দ্রোদয় পর্যন্ত নির্জলা উপবাস ও সন্ধ্যায় চন্দ্রকে অর্ঘ্য দানের পবিত্র ব্রত।",
+        "hi": "पति की दीर्घायु और अखंड सौभाग्य के लिए सूर्योदय से चंद्रोदय तक निर्जला व्रत एवं चंद्रमा को अर्घ्य देने का पावन पर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Take dawn Sargi meal before sunrise",
+          "Listen to Karwa Chauth Vrat Katha in afternoon",
+          "Break fast only after local Moonrise sight & Arghya",
+          "Seek spouse & elders' blessings"
+        ],
+        "bn": [
+          "সূর্যোদয়ের পূর্বে সরগী গ্রহণ করে নির্জলা সংকল্প",
+          "বিকেলে করবা চৌথ ব্রতকথা শ্রবণ",
+          "স্থানীয় চন্দ্রোদয়ের পর চন্দ্রার্ঘ্য দিয়ে উপবাস ভঙ্গ",
+          "গুরুজনদের প্রণাম"
+        ],
+        "hi": [
+          "सूर्योदय पूर्व सरगी ग्रहण कर व्रत संकल्प",
+          "सायंकाल करवा चौथ व्रत कथा का श्रवण",
+          "स्थानीय चंद्रोदय उपरांत अर्घ्य देकर व्रत खोलें",
+          "बड़ों के चरण स्पर्श कर आशीर्वाद लें"
+        ]
+      }
+    },
+    {
+      "id": "dhanteras",
+      "name": {
+        "en": "Dhanteras (Dhanvantari Trayodashi)",
+        "bn": "ধনতেরাস (ধন্বন্তরি ত্রয়োদশী)",
+        "hi": "धनतेरस (धन्वंतरि जयंती)"
+      },
+      "dateStr": "2027-10-27",
+      "date": {
+        "en": "October 27, 2027",
+        "bn": "২৭ অক্টোবর, ২০২৭",
+        "hi": "२७ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
+      },
+      "tithi": {
+        "en": "Krishna Trayodashi (Pradosh)",
+        "bn": "কৃষ্ণা ত্রয়োদশী (প্রদোষ কাল)",
+        "hi": "कार्तिक कृष्ण त्रयोदशी (प्रदोष)"
+      },
+      "tithi_window": "1:04 AM – 10:50 PM",
+      "category": "major",
+      "badge": {
+        "en": "Health & Wealth",
+        "bn": "ধন ও আরোগ্য",
+        "hi": "धन एवं आरोग्य"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Pradosh Kaal Puja: 5:02 PM – 7:26 PM",
+        "bn": "প্রদোষ কাল পূজা: 5:02 PM – 7:26 PM",
+        "hi": "प्रदोष काल पूजा: 5:02 PM – 7:26 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Health & Wealth Protection (Lal Kitab): Light 4-wick mustard-oil Yama Deepam outside doorway facing South in Pradosh Kaal.",
+        "bn": "আরোগ্য ও অর্থ রক্ষা: প্রদোষ কালে ঘরের বাইরে দক্ষিণমুখী চৌমুখী প্রদীপ (যমদীপ) জ্বালিয়ে ধনে বীজ ও ধাতু ক্রয় করুন।",
+        "hi": "आरोग्य व धन रक्षा: प्रदोष काल में मुख्य द्वार के बाहर दक्षिणमुखी चौमुखी यम दीपक प्रज्वलित करें व साबुत धनिया खरीदें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ नमो भगवते महासुदर्शनाय वासुदेवाय धन्वन्तरये ॥",
+      "desc": {
+        "en": "Commencement of the 5-day Deepavali festival honoring Lord Dhanvantari (God of Ayurveda), Kubera, and Yama Deepam for health and prosperity.",
+        "bn": "দীপাবলি পঞ্চোৎসবের প্রথম দিন — আয়ুর্বেদের জনক ভগবান ধন্বন্তরি ও কুবেরের পূজা, স্বর্ণ-রৌপ্য-পাত্র ক্রয় এবং দক্ষিণমুখী যমদীপ দান।",
+        "hi": "पंचदिवसीय दीपोत्सव का प्रथम दिन — आरोग्य देवता भगवान धन्वंतरि व कुबेर जी का पूजन, शुभ धातु क्रय व यम दीपदान।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Dhanvantari & Kubera Puja during Pradosh Kaal",
+          "Purchase brass/silver utensil, gold, or coriander seeds",
+          "Light South-facing 4-wick Yama Deepam outdoors",
+          "Prepare clean home entrance for Diwali"
+        ],
+        "bn": [
+          "প্রদোষ কালে ধন্বন্তরি, লক্ষ্মী ও কুবেরের পূজা",
+          "পিতল/রুপোর পাত্র, স্বর্ণ বা গোটা ধনে ক্রয়",
+          "সন্ধ্যায় বাইরে দক্ষিণমুখী যমপ্রদীপ প্রজ্জ্বলন",
+          "ঘর আলোকসজ্জার প্রস্তুতি"
+        ],
+        "hi": [
+          "प्रदोष काल में धन्वंतरि व कुबेर पूजन",
+          "सोना-चांदी, पीतल के बर्तन या धनिया क्रय करें",
+          "दक्षिण दिशा की ओर यम दीपदान करें",
+          "दीपोत्सव की स्वच्छता व सजावट"
+        ]
+      }
+    },
+    {
+      "id": "diwali",
+      "name": {
+        "en": "Diwali (Lakshmi Puja) & Kali Puja",
+        "bn": "দীপাবলি (মহালক্ষ্মী ও শ্যামা কালীপূজা)",
+        "hi": "दीपावली (महालक्ष्मी पूजन)"
+      },
+      "dateStr": "2027-10-29",
+      "date": {
+        "en": "October 29, 2027",
+        "bn": "২৯ অক্টোবর, ২০২৭",
+        "hi": "२९ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
+      },
+      "tithi": {
+        "en": "Amavasya (Pradosh Lakshmi / Nishita Kali)",
+        "bn": "দীপাবলি অমাবস্যা (প্রদোষ ও নিশীথ)",
+        "hi": "कार्तिक अमावस्या (प्रदोष काल)"
+      },
+      "tithi_window": "8:48 PM – 7:06 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Festival of Lights",
+        "bn": "আলোর মহোৎসব",
+        "hi": "दीपोत्सव"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Pradosh Kaal Puja: 5:01 PM – 7:06 PM",
+        "bn": "প্রদোষ কাল পূজা: 5:01 PM – 7:06 PM",
+        "hi": "प्रदोष काल पूजा: 5:01 PM – 7:06 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Swati",
+        "bn": "স্বাতী",
+        "hi": "स्वाति"
+      },
+      "remedy": {
+        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen mustard/ghee diyas in every corner & worship Shri Yantra in Pradosh/Nishita.",
+        "bn": "সর্বগ্রহ ও লক্ষ্মী-কালী কৃপা: প্রতিটি ঘরে ঘি ও সর্ষের তেলের প্রদীপ জ্বেলে শ্রীসূক্ত বা শ্যামা সঙ্গীতে গভীর কল্যাণ লাভ হয়।",
+        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाकर श्री सूक्त व कनकधारा स्तोत्र का पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ तमसो मा ज्योतिर्गमय । ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॥",
+      "desc": {
+        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya, Pradosh Lakshmi-Ganesh-Kuber Puja, and Midnight Shyama Kali Puja across Bengal.",
+        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষে মা মহালক্ষ্মী-গণেশ পূজা, গৃহ জুড়ে দীপাবলির প্রদীপ এবং গভীর নিশীথে মা শ্যামা কালীর মহাপূজা।",
+        "hi": "श्री राम के अयोध्या आगमन का महापर्व। प्रदोष व स्थिर लग्न में महालक्ष्मी, गणेश व कुबेर पूजन तथा संपूर्ण घर का दीप-अलंकृतीकरण।"
+      },
+      "rituals": {
+        "en": [
+          "Illuminate residence with rows of earthen oil/ghee Diyas",
+          "Perform Lakshmi-Ganesha-Kuber Puja in Pradosh Kaal",
+          "Worship Ma Shyama Kali in Nishita Kaal",
+          "Draw door rangoli/Alpona & share sweets"
+        ],
+        "bn": [
+          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্জ্বলন",
+          "প্রদোষে অলক্ষ্মী বিদায় ও লক্ষ্মী-গণেশ পূজা",
+          "নিশীথ কালে শ্রীশ্রী শ্যামা কালীর মহাপূজা",
+          "দরজায় আলপনা ও মিষ্টি বিতরণ"
+        ],
+        "hi": [
+          "प्रदोष व स्थिर लग्न में लक्ष्मी-गणेश-कुबेर पूजन",
+          "घर के प्रत्येक कोने में मिट्टी के दीपक प्रज्वलित करें",
+          "द्वार पर शुभ लाभ, स्वास्तिक व रंगोली सजाएं",
+          "श्री सूक्त व आरती उपरांत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "bhai-dooj",
+      "name": {
+        "en": "Bhai Dooj (Bhai Phonta / Yama Dwitiya)",
+        "bn": "ভাইফোঁটা (ভ্রাতৃদ্বিতীয়া)",
+        "hi": "भाई दूज (यम द्वितीया)"
+      },
+      "dateStr": "2027-10-31",
+      "date": {
+        "en": "October 31, 2027",
+        "bn": "৩১ অক্টোবর, ২০২৭",
+        "hi": "३१ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Kartika Shukla Dwitiya",
+        "bn": "কার্তিক শুক্লা ভ্রাতৃদ্বিতীয়া",
+        "hi": "कार्तिक शुक्ल द्वितीया"
+      },
+      "tithi_window": "5:52 PM – 5:13 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Sibling Grace",
+        "bn": "ভ্রাতৃদ্বিতীয়া",
+        "hi": "भ्रातृ स्नेह"
+      },
+      "accentColor": "#0EA5E9",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:28 PM – 2:44 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:28 PM – 2:44 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:28 PM – 2:44 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Anuradha",
+        "bn": "অনুরাধা",
+        "hi": "अनुराधा"
+      },
+      "remedy": {
+        "en": "Yama & Mars Shield: Apply white sandalwood + kajal/curd Phonta in Aparahna and exchange gifts harmoniously.",
+        "bn": "দীর্ঘায়ু ও ভ্রাতৃ-মঙ্গল: অপরাহ্নে শ্বেতচন্দন, দই ও কাজলের ফোঁটা দিয়ে প্রীতি-উপহার বিনিময় করুন।",
+        "hi": "यम-यमुना कृपा: अपराह्न मुहूर्त में चंदन-रोली तिलक कर मिष्ठान्न व उपहार आदान-प्रदान करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ভাইয়ের কপালে দিলাম ফোঁটা, যমের দুয়ারে পড়ল কাঁটা ॥",
+      "desc": {
+        "en": "Sacred day honoring brother-sister love and Yama-Yamuna's blessing. Sisters apply sandalwood/kajal/yogurt tilak (Phonta) praying for their brothers' immortality.",
+        "bn": "ভাইয়ের দীর্ঘায়ু কামনায় বোনদের চন্দন-দই-কাজলের ফোঁটা দান ('ভাইয়ের কপালে দিলাম ফোঁটা, যমের দুয়ারে পড়ল কাঁটা') ও আনন্দভোজ।",
+        "hi": "यम और यमुना के स्नेह से जुड़ा पावन भ्रातृद्वितीया पर्व। बहनें भाई के मस्तक पर रोली-अक्षत का तिलक कर दीर्घायु की प्रार्थना करती हैं।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Bhai Phonta / Tikka ritual during Aparahna",
+          "Place paddy, Durva & diya around brother's seat",
+          "Apply sandalwood, yogurt & kajal tilak",
+          "Serve festive lunch & exchange heartfelt gifts"
+        ],
+        "bn": [
+          "অপরাহ্নে আসনে ধান-দূর্বা, শঙ্খ ও প্রদীপ স্থাপন",
+          "চন্দন, দই ও কাজল দিয়ে ভাইয়ের কপালে ফোঁটা",
+          "ভাই ও বোনদের প্রীতি-উপহার বিনিময়",
+          "মধ্যাহ্নভোজ ও মিষ্টিমুখ"
+        ],
+        "hi": [
+          "अपराह्न में भाई को आसन पर बैठाकर आरती व तिलक करें",
+          "रोली, अक्षत व गोला भेंट करें",
+          "मिष्ठान्न खिलाकर दीर्घायु की कामना करें",
+          "स्नेहपूर्ण उपहार दें"
         ]
       }
     },
@@ -3133,22 +6490,23 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "ছট পূজা (সূর্য ষষ্ঠী)",
         "hi": "छठ पूजा (सूर्य षष्ठी)"
       },
-      "dateStr": "2027-11-03",
+      "dateStr": "2027-11-04",
       "date": {
-        "en": "November 3, 2027",
-        "bn": "৩ নভেম্বর, ২০২৭",
-        "hi": "३ नवंबर २०२७"
+        "en": "November 4, 2027",
+        "bn": "৪ নভেম্বর, ২০২৭",
+        "hi": "४ नवंबर २०२७"
       },
       "dayOfWeek": {
-        "en": "Wednesday",
-        "bn": "বুধবার",
-        "hi": "बुधवार"
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
       },
       "tithi": {
         "en": "Kartika Shukla Shashthi",
         "bn": "কার্তিক শুক্লা ষষ্ঠী",
         "hi": "कार्तिक शुक्ल षष्ठी"
       },
+      "tithi_window": "7:32 PM – 9:38 PM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Sun God Worship",
@@ -3157,158 +6515,139 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EA580C",
       "muhurat": {
-        "en": "Sandhya Arghya: 05:08 PM | Usha Arghya: 06:18 AM",
-        "bn": "সন্ধ্যা অর্ঘ্য: বিকাল ০৫:০৮ | ঊষা অর্ঘ্য: সকাল ০৬:১৮",
-        "hi": "संध्या अर्घ्य: 05:08 PM | उषा अर्घ्य: 06:18 AM"
+        "en": "Sandhya Arghya: 4:57 PM | Usha Arghya (Next Day): 5:42 AM",
+        "bn": "সন্ধ্যা অর্ঘ্য: 4:57 PM | ঊষা অর্ঘ্য (পরদিন): 5:42 AM",
+        "hi": "संध्या अर्घ्य: 4:57 PM | उषा अर्घ्य (अगले दिन): 5:42 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Uttara Ashadha",
+        "bn": "উত্তরাষাঢ়া",
+        "hi": "उत्तराषाढ़ा"
+      },
+      "remedy": {
+        "en": "Surya, Health & Progeny Blessing (Sutra): Offer raw cow milk + water Arghya standing in river/pond facing Sun cleanly.",
+        "bn": "সূর্য, স্বাস্থ্য ও সন্তান মঙ্গল: সূর্যকে কাঁচা দুধ ও জলের অর্ঘ্য নিবেদন করলে নেত্র, অস্থি ও সন্তান-ভাগ্য সুদৃঢ় হয়।",
+        "hi": "सूर्य, स्वास्थ्य व संतान कृपा: जल में खड़े होकर सूर्य को कच्चे दूध व जल का अर्घ्य देने से आरोग्य व संतान सुख बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ एहि सूर्य सहस्त्रांशो तेजोराशे जगत्पते । अनुकम्पय मां भक्त्या गृहाणार्घ्यं दिवाकर ॥",
       "desc": {
-        "en": "Ancient Vedic mahaparva dedicated to the living Sun God (Pratyaksha Devata) and Chhathi Maiya. Observed with 36 hours of rigorous Nirjala waterless fast, standing in water to offer Arghya to setting and rising Sun.",
-        "bn": "প্রত্যক্ষ দেবতা ভগবান সূর্য এবং ছটী মাইয়ার পরম পবিত্র মহাব্রত। ৩৬ ঘণ্টার কঠোর নির্জলা উপবাস, পবিত্র নদী বা জলাশয়ে দাঁড়িয়ে অস্তগামী ও উদীয়মান সূর্যকে অর্ঘ্য দান।",
-        "hi": "भगवान सूर्य और छठी मइया की उपासना का अत्यंत कठिन चार दिवसीय महापर्व। नहाय-खाय, खरना, 36 घंटे का निर्जला व्रत और अस्ताचलगामी व उदीयमान सूर्य को अर्घ्य।"
+        "en": "Four-day Vedic mahaparva dedicated to Surya Bhagavan and Chhathi Maiya featuring 36-hour Nirjala fast and Arghya to both setting and next morning's rising Sun.",
+        "bn": "প্রত্যক্ষ দেবতা সূর্য ও ছটী মাইয়ার চার দিনের মহাব্রত — নহায়-খায়, খরনা, অস্তগামী সূর্যকে সন্ধ্যা অর্ঘ্য ও পরদিন প্রভাতে উদীয়মান সূর্যকে ঊষা অর্ঘ্য।",
+        "hi": "प्रत्यक्ष देव भगवान सूर्य व छठी मइया की उपासना का चार दिवसीय महापर्व — नहाय-खाय, खरना, सायंकालीन अर्घ्य एवं उषा अर्घ्य।"
       },
       "rituals": {
         "en": [
-          "Four-day observance: Nahay-Khay, Kharna, Sandhya Arghya, and Usha Arghya",
-          "Prepare pure Thekua prasad using wheat, jaggery, and pure desi ghee on earthen chulha",
-          "Stand waist-deep in water holding bamboo Soop loaded with fruits and Thekua",
-          "Offer cow milk and Arghya to the setting and rising Sun praying for progeny and health"
+          "Four-day austerity: Nahay-Khay, Kharna, Sandhya & Usha Arghya",
+          "Prepare pure Thekua in ghee & jaggery on clean stove",
+          "Arrange seasonal fruits & sugarcane in bamboo Soop",
+          "Offer Arghya to setting & next morning's rising Sun"
         ],
         "bn": [
-          "চার দিনের নিয়মনিষ্ঠ ব্রত: নহায়-খায়, খরনা, সন্ধ্যাকালীন অর্ঘ্য ও প্রাতঃকালীন ঊষা অর্ঘ্য",
-          "শুদ্ধ ঘৃত, আটা ও গুড় সহযোগে পবিত্র ঠেকুয়া প্রসাদ তৈরি",
-          "বাঁশের ডালা ও কূলোয় মৌসুমি ফল, আখ ও ঠেকুয়া সাজিয়ে নদীতে কোমর জলে দণ্ডায়মান",
-          "অস্তগামী ও উদয়কালীন সূর্যকে কাঁচা দুধ ও অর্ঘ্য নিবেদন করে ব্রত উদযাপন"
+          "চার দিনের সংযম: নহায়-খায়, খরনা, সন্ধ্যা অর্ঘ্য ও ঊষা অর্ঘ্য",
+          "শুদ্ধ ঘি ও গুড়ে পবিত্র ঠেকুয়া প্রসাদ",
+          "বাঁশের ডালা ও কুলোয় ফল, আখ ও প্রদীপ সাজানো",
+          "জলে দাঁড়িয়ে অস্ত ও উদয়কালীন সূর্যার্ঘ্য"
         ],
         "hi": [
-          "चार दिवसीय व्रत: नहाय-खाय, खरना, सायंकालीन अर्घ्य और प्रातःकालीन उषा अर्घ्य",
-          "शुद्ध घी, गेहूं के आटे और गुड़ से बना पवित्र ठेकुआ प्रसाद",
-          "बांस के सूप और दौरा में फल, गन्ना व ठेकुआ रखकर नदी-तालाब में कमर तक जल में खड़े होना",
-          "डूबते और उगते सूर्य को दूध व जल का अर्घ्य देकर संतान और परिवार के कल्याण की प्रार्थना"
+          "चार दिवसीय व्रत: नहाय-खाय, खरना, संध्या व उषा अर्घ्य",
+          "शुद्ध घी व गुड़ से पवित्र ठेकुआ प्रसाद निर्माण",
+          "बांस के सूप व दउरा में फल व गन्ना सजाएं",
+          "अस्ताचल व उदीयमान सूर्य को अर्घ्य"
         ]
       }
     },
     {
       "id": "devutthana-ekadashi",
       "name": {
-        "en": "Devutthana Ekadashi & Tulsi Vivah",
+        "en": "Devutthana (Prabodhini) Ekadashi & Tulsi Vivah",
         "bn": "দেবউত্থান একাদশী ও তুলসী বিবাহ",
         "hi": "देवउठनी एकादशी एवं तुलसी विवाह"
       },
-      "dateStr": "2027-11-09",
+      "dateStr": "2027-11-10",
       "date": {
-        "en": "November 9, 2027",
-        "bn": "৯ নভেম্বর, ২০২৭",
-        "hi": "९ नवंबर २०२७"
+        "en": "November 10, 2027",
+        "bn": "১০ নভেম্বর, ২০২৭",
+        "hi": "१० नवंबर २०२७"
       },
       "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
       },
       "tithi": {
         "en": "Kartika Shukla Ekadashi",
         "bn": "কার্তিক শুক্লা একাদশী",
         "hi": "कार्तिक शुक्ल एकादशी"
       },
-      "category": "vrat",
+      "tithi_window": "7:35 AM – 9:11 AM (+1d)",
+      "category": "ekadashi",
       "badge": {
         "en": "Auspicious Awakened",
-        "bn": "পুণ্য একাদশী",
+        "bn": "মহা একাদশী",
         "hi": "तुलसी विवाह"
       },
       "accentColor": "#10B981",
       "muhurat": {
-        "en": "Ekadashi Parana: 06:48 AM – 08:55 AM (Next Day)",
-        "bn": "একাদশী পারণ মুহূর্ত: পরদিন সকাল ০৬:৪৮ – সকাল ০৮:৫৫",
-        "hi": "एकादशी पारण: अगले दिन प्रातः 06:48 – 08:55"
+        "en": "Puja Window: 5:45 AM – 7:45 AM",
+        "bn": "প্রাতঃ পূজা মুহূর্ত: 5:45 AM – 7:45 AM",
+        "hi": "प्रातः पूजा मुहूर्त: 5:45 AM – 7:45 AM"
       },
+      "parana": {
+        "en": "Dwadashi Parana (Next Day): 5:46 AM – 8:07 AM",
+        "bn": "দ্বাদশী পারণ (পরদিন): 5:46 AM – 8:07 AM",
+        "hi": "द्वादशी पारण (अगले दिन): 5:46 AM – 8:07 AM"
+      },
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Uttara Bhadrapada",
+        "bn": "উত্তরভাদ্রপদ",
+        "hi": "उत्तरभाद्रपद"
+      },
+      "remedy": {
+        "en": "Vishnu & Marital Harmony: Light ghee lamp beneath Tulsi plant in evening and break fast in next morning's Parana window.",
+        "bn": "বিষ্ণু ও দাম্পত্য মঙ্গল: সন্ধ্যায় তুলসী তলায় ঘিয়ের প্রদীপ জ্বালিয়ে পরদিন নির্দিষ্ট দ্বাদশী পারণ সময়ে ব্রত ভঙ্গ করুন।",
+        "hi": "विष्णु व दांपत्य कृपा: संध्या में तुलसी जी के समक्ष घी का दीपक जलाकर अगले दिन शुभ पारण काल में व्रत खोलें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ उत्तिष्ठोत्तिष्ठ गोविन्द त्यज निद्रां जगत्पते । त्वयि सुप्ते जगत्सुप्तमुत्थिते चोत्थितं जगत् ॥",
       "desc": {
-        "en": "Lord Vishnu awakens from His 4-month cosmic slumber (Chaturmas). Marks the solemn ceremonial wedding of Tulsi Devi with Lord Shaligram, unlocking all auspicious wedding and Griha Pravesh muhurats.",
-        "bn": "চাতুর্মাস্যের চার মাস যোগনিদ্রার পর শ্রীশ্রী নারায়ণের শুভ জাগরণ। তুলসী দেবীর সাথে শালগ্রাম শিলার পরম মাঙ্গলিক বিবাহ এবং বিবাহ ও গৃহপ্রবেশের শুভ মুহূর্ত উন্মোচন।",
-        "hi": "चार मास के चातुर्मास के पश्चात भगवान विष्णु का योगनिद्रा से जागरण। तुलसी जी और शालिग्राम जी का मंगल विवाह और सभी मांगलिक कार्यों का शुभारंभ।"
+        "en": "Lord Vishnu awakens from Chaturmas cosmic slumber. Devotees perform Tulsi Vivah with Lord Shaligram, unlocking auspicious marriage & Griha Pravesh muhurats.",
+        "bn": "চাতুর্মাস্যের পর শ্রীশ্রী হরির যোগনিদ্রা ভঙ্গ। তুলসী মঞ্চে শালগ্রাম শিলার সাথে তুলসী দেবীর বিবাহ ও শুভ মাঙ্গলিক কাজের সূচনা।",
+        "hi": "चार माह के चातुर्मास पश्चात भगवान विष्णु का जागरण। तुलसी-शालिग्राम विवाह तथा सभी मांगलिक विवाह मुहूर्तों का पुनरारंभ।"
       },
       "rituals": {
         "en": [
-          "Chant awakening shlokas to Lord Vishnu ringing bells and conch shells",
-          "Perform Tulsi Vivah by dressing Tulsi plant as bride and Shaligram as groom",
-          "Offer sugarcane, Singhada, Ber, and sweet potato to Sri Hari",
-          "Observe strict grains-free fast on Ekadashi tithi"
+          "Wake Lord Vishnu chanting awakening shlokas & blowing conch",
+          "Solemnize Tulsi–Shaligram wedding",
+          "Offer sugarcane, Ber & seasonal produce",
+          "Observe grain-free fast & break at Parana time"
         ],
         "bn": [
-          "শঙ্খধ্বনি ও ঘণ্টা বাজিয়ে ভগবান নারায়ণের জাগরণ আহ্বান",
-          "তুলসী মঞ্চ সাজিয়ে শালগ্রাম শিলার সাথে তুলসী দেবীর শাস্ত্রীয় বিবাহ সম্পাদন",
-          "আখ, পানিফল, মিষ্টি আলু ও ফলমূল নারায়ণের চরণে ভোগ নিবেদন",
-          "একাদশীর পবিত্র উপবাস পালন ও বিষ্ণু সহস্রনাম পাঠ"
+          "শঙ্খ ও ঘণ্টা বাজিয়ে নারায়ণের জাগরণ বন্দনা",
+          "তুলসী মঞ্চ সাজিয়ে শালগ্রাম-তুলসী বিবাহ",
+          "আখ, পানিফল ও ফলমূল নিবেদন",
+          "অন্ন-বর্জিত উপবাস ও পরদিন পারণ"
         ],
         "hi": [
-          "शंख-घंटी बजाकर 'उत्तिष्ठ गोविन्द' श्लोक से भगवान विष्णु को जगाएं",
-          "तुलसी के पौधे को लाल चुनरी ओढ़ाकर शालिग्राम जी से विवाह कराएं",
-          "गन्ना, सिंघाड़ा, बेर, शकरकंद और आंवले का भोग लगाएं",
-          "एकादशी का निराहार अथवा फलाहार व्रत रखकर विष्णु सहस्त्रनाम का पाठ करें"
-        ]
-      }
-    },
-    {
-      "id": "diwali",
-      "name": {
-        "en": "Diwali (Lakshmi Puja)",
-        "bn": "দীপাবলি ও শ্রী শ্রী লক্ষ্মী-কালীপূজা",
-        "hi": "दीपावली (महालक्ष्मी पूजन)"
-      },
-      "dateStr": "2027-11-27",
-      "date": {
-        "en": "November 27, 2027",
-        "bn": "২৭ নভেম্বর, ২০২৭",
-        "hi": "२७ नवंबर २०२७"
-      },
-      "dayOfWeek": {
-        "en": "Saturday",
-        "bn": "শনিবার",
-        "hi": "शनिवार"
-      },
-      "tithi": {
-        "en": "Kartika Amavasya",
-        "bn": "কার্তিকী অমাবস্যা",
-        "hi": "कार्तिक अमावस्या"
-      },
-      "category": "major",
-      "badge": {
-        "en": "Festival of Lights",
-        "bn": "আলোর মহোৎসব",
-        "hi": "दीपोत्सव"
-      },
-      "accentColor": "#D97706",
-      "muhurat": {
-        "en": "Pradosh Kaal Lakshmi Puja: 05:40 PM – 07:35 PM",
-        "bn": "প্রদোষ কাল লক্ষ্মী-কালী পূজা: সন্ধ্যা ০৫:৪০ – রাত ০৭:৩৫",
-        "hi": "प्रदोष काल लक्ष्मी पूजा: सायं 05:40 – 07:35"
-      },
-      "shloka": "॥ ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॐ श्रीं ह्रीं श्रीं महालक्ष्म्यै नमः ॥",
-      "desc": {
-        "en": "The grand festival of lights celebrating the triumphant return of Lord Rama to Ayodhya, and invocation of Goddess Mahalakshmi and Lord Ganesha for sovereign wealth, virtue, and illumination of the soul.",
-        "bn": "তমসো মা জ্যোতির্গময়—অন্ধকার দূর করে আলোর বিজয় উৎসব। কার্তিকী অমাবস্যার প্রদোষে ধনদাত্রী মা মহালক্ষ্মী ও বিঘ্নহর্তা গণেশ এবং নিশীথে মা শ্যামার মহতী আরাধনা।",
-        "hi": "भगवान श्री राम के 14 वर्ष पश्चात अयोध्या आगमन पर दीपोत्सव। कार्तिक अमावस्या की निशा में मां महालक्ष्मी, भगवान गणेश और कुबेर जी की आराधना।"
-      },
-      "rituals": {
-        "en": [
-          "Illuminate the entire residence with rows of earthen mustard/sesame oil Diyas",
-          "Perform Lakshmi-Ganesha-Kuber Puja during Pradosh or Sthir Lagna (Vrishabha/Singha)",
-          "Draw intricate rice powder rangolis and Lakshmi lotus footprints at main doorway",
-          "Distribute traditional sweets, dry fruits, and gifts bringing joy and harmony"
-        ],
-        "bn": [
-          "গৃহ প্রাঙ্গণ ও আঙিনায় সারি সারি মাটির প্রদীপ ও মোমবাতি প্রজ্জ্বলন",
-          "স্থির লগ্নে মা মহালক্ষ্মী, গণেশ ও ধনপতি কুবেরের শ্রীশ্রী পূজা ও আরতি",
-          "প্রবেশদ্বারে চালের গুঁড়োর আলপনা ও মা লক্ষ্মীর চরণচিহ্ন অঙ্কন",
-          "মিষ্টিমুখ, আতশবাজির আনন্দ এবং পারস্পরিক শুভেচ্ছা বিনিময়"
-        ],
-        "hi": [
-          "प्रदोष अथवा स्थिर लग्न (वृषभ/सिंह) में महालक्ष्मी-गणेश-कुबेर पूजन",
-          "घर के प्रत्येक कोने में तिल के तेल या घी के मिट्टी के दीपक प्रज्वलित करें",
-          "मुख्य द्वार पर कुमकुम से 'शुभ लाभ', स्वास्तिक और मां लक्ष्मी के चरण चिह्न बनाएं",
-          "कनकधारा स्तोत्र और श्री सूक्त का श्रद्धापूर्वक पाठ करें"
+          "शंख-घंटा ध्वनि से श्रीहरि का जागरण",
+          "तुलसी-शालिग्राम मंगल विवाह",
+          "गन्ना, सिंघाड़ा व आंवला अर्पण",
+          "अन्न त्याग व्रत व पारण समय में फलाहार समाप्त"
         ]
       }
     },
@@ -3332,45 +6671,69 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "tithi": {
         "en": "Margashirsha Shukla Ekadashi",
-        "bn": "মার্গশীর্ষ শুক্লা একাদশী",
+        "bn": "অগ্রহায়ণ (মার্গশীর্ষ) শুক্লা একাদশী",
         "hi": "मार्गशीर्ष शुक्ल एकादशी"
       },
+      "tithi_window": "2:59 AM – 3:20 AM (+1d)",
       "category": "jayanti",
       "badge": {
         "en": "Eternal Wisdom",
-        "bn": "গীতা বাণী",
+        "bn": "গীতা জয়ন্তী",
         "hi": "गीता ज्ञान"
       },
       "accentColor": "#8B5CF6",
       "muhurat": {
-        "en": "Gita Path & Puja: 07:15 AM – 11:30 AM",
-        "bn": "শ্রীমদ্ভগবদ্গীতা পাঠ ও অর্চনা: সকাল ০৭:১৫ – সকাল ১১:৩০",
-        "hi": "गीता पाठ व पूजन: प्रातः 07:15 – 11:30"
+        "en": "Puja Window: 6:04 AM – 8:04 AM",
+        "bn": "প্রাতঃ পূজা মুহূর্ত: 6:04 AM – 8:04 AM",
+        "hi": "प्रातः पूजा मुहूर्त: 6:04 AM – 8:04 AM"
       },
+      "parana": {
+        "en": "Dwadashi Parana (Next Day): 6:05 AM – 8:26 AM",
+        "bn": "দ্বাদশী পারণ (পরদিন): 6:05 AM – 8:26 AM",
+        "hi": "द्वादशी पारण (अगले दिन): 6:05 AM – 8:26 AM"
+      },
+      "hindu_month": {
+        "en": "Margashirsha",
+        "bn": "অগ্রহায়ণ",
+        "hi": "मार्गशीर्ष"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Revati",
+        "bn": "রেবতী",
+        "hi": "रेवती"
+      },
+      "remedy": {
+        "en": "Jupiter & Dharma Clarity: Recite Bhagavad Gita Chapter 12/15 and gift a Gita book to a sincere student.",
+        "bn": "ধর্ম ও গুরু-কৃপা: শ্রীমদ্ভগবদ্গীতার দ্বাদশ বা পঞ্চদশ অধ্যায় পাঠ এবং গীতা গ্রন্থ দান মানসিক দ্বন্দ্ব ও পিতৃ-বাধা দূর করে।",
+        "hi": "धर्म व ज्ञान बल: श्रीमद्भगवद्गीता के 12वें या 15वें अध्याय का पाठ व पुस्तक भेंट करने से पितृ व निर्णय बाधा दूर होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥",
       "desc": {
-        "en": "Advent of the immortal Bhagavad Gita spoken by Lord Sri Krishna to Arjuna on the battlefield of Kurukshetra. Bestows Moksha, clarifies righteous duty, and liberates from material bondage.",
-        "bn": "কুরুক্ষেত্রের পুণ্য রণাঙ্গনে ভগবান শ্রীকৃষ্ণ অর্জুনকে যে অমর সনাতন বাণী প্রদান করেছিলেন, সেই শ্রীমদ্ভগবদ্গীতার শুভ আবির্ভাব দিবস। মোক্ষদা একাদশী ও আত্মজ্ঞান লাভের তিথি।",
-        "hi": "कुरुक्षेत्र के पावन मैदान में भगवान श्री कृष्ण द्वारा अर्जुन को दिए गए श्रीमद्भगवद्गीता के अमर उपदेश का प्राकट्य दिवस। मोक्षदा एकादशी का पावन व्रत।"
+        "en": "Sacred anniversary of the Bhagavad Gita revealed by Lord Krishna to Arjuna at Kurukshetra, coinciding with Mokshada Ekadashi.",
+        "bn": "কুরুক্ষেত্র রণাঙ্গনে ভগবান শ্রীকৃষ্ণের মুখনিঃসৃত অমর শ্রীমদ্ভগবদ্গীতা উপদেশের শুভ আবির্ভাব তিথি ও মোক্ষদা একাদশী।",
+        "hi": "कुरुक्षेत्र में भगवान श्री कृष्ण द्वारा अर्जुन को दिए गए श्रीमद्भगवद्गीता उपदेश का पावन प्राकट्य दिवस एवं मोक्षदा एकादशी व्रत।"
       },
       "rituals": {
         "en": [
-          "Recite all 18 Chapters or selected verses of Srimad Bhagavad Gita",
-          "Worship the holy scripture Bhagavad Gita with flowers, incense, and Akshat",
-          "Observe Ekadashi fast praying for liberation of ancestors (Pitrus)",
-          "Distribute copies of the Bhagavad Gita to seekers and students"
+          "Worship the sacred Bhagavad Gita with flowers & lamp",
+          "Recite all 18 chapters or selected Gita verses",
+          "Observe Ekadashi fast for ancestors' liberation",
+          "Share copies of the Gita with students"
         ],
         "bn": [
-          "সম্পূর্ণ ১৮টি অধ্যায় অথবা অন্তত দ্বাদশ ও পঞ্চদশ অধ্যায় ভক্তিভরে পাঠ",
-          "শ্রীমদ্ভগবদ্গীতা গ্রন্থের পুষ্প, চন্দন ও প্রদীপ সহযোগে পূজা",
-          "পূর্বপুরুষদের আত্মার মোক্ষ কামনায় একাদশী ব্রত পালন",
-          "শিক্ষার্থী ও ভক্তদের মাঝে পবিত্র গীতা গ্রন্থ বিতরণ"
+          "পুষ্প-চন্দনে শ্রীমদ্ভগবদ্গীতা গ্রন্থ পূজা",
+          "গীতা অধ্যায় পাঠ ও শ্রবণ",
+          "একাদশীর অন্নহীন ব্রত পালন ও পরদিন পারণ",
+          "ভক্ত ও শিক্ষার্থীদের গীতা উপহার দান"
         ],
         "hi": [
-          "श्रीमद्भगवद्गीता के 18 अध्यायों अथवा गीता महात्म्य का सस्वर पाठ",
-          "गीता पुस्तक पर रोली, चंदन व पुष्प अर्पित कर आरती करें",
-          "पितरों की सद्गति व आत्म-कल्याण हेतु मोक्षदा एकादशी का व्रत रखें",
-          "विद्यार्थियों व धर्मप्रेमियों को श्रीमद्भगवद्गीता की प्रतियां भेंट करें"
+          "गीता ग्रंथ का रोली-चंदन से पूजन",
+          "श्रीमद्भगवद्गीता के अध्यायों का सस्वर पाठ",
+          "पितरों की शांति हेतु एकादशी उपवास व पारण",
+          "विद्यार्थियों को गीता भेंट करें"
         ]
       }
     }
@@ -3379,8 +6742,8 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
     {
       "id": "makar-sankranti",
       "name": {
-        "en": "Makar Sankranti",
-        "bn": "মকর সংক্রান্তি (পৌষ সংক্রান্তি)",
+        "en": "Makar Sankranti (Pongal)",
+        "bn": "মকর সংক্রান্তি (পৌষ পার্বণ)",
         "hi": "मकर संक्रांति"
       },
       "dateStr": "2028-01-15",
@@ -3399,6 +6762,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "সূর্যের মকর রাশিতে উত্তরায়ণ প্রবেশ",
         "hi": "सूर्य का मकर राशि में उत्तरायण प्रवेश"
       },
+      "tithi_window": "Sankranti: 3:24 AM",
       "category": "major",
       "badge": {
         "en": "Harvest & Solar",
@@ -3407,34 +6771,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#F59E0B",
       "muhurat": {
-        "en": "Punya Kaal: 07:15 AM – 12:45 PM",
-        "bn": "পুণ্যকাল স্নান ও দান: সকাল ০৭:১৫ – দুপুর ১২:৪৫",
-        "hi": "पुण्य काल: प्रातः 07:15 – दोपहर 12:45"
+        "en": "Punya Kaal: 6:18 AM – 5:12 PM (Ingress 3:24 AM)",
+        "bn": "পুণ্যকাল: 6:18 AM – 5:12 PM (সংক্রান্তি 3:24 AM)",
+        "hi": "पुण्य काल: 6:18 AM – 5:12 PM (संक्रांति 3:24 AM)"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Pausha",
+        "bn": "পৌষ",
+        "hi": "पौष"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Magha",
+        "bn": "মঘা",
+        "hi": "मघा"
+      },
+      "remedy": {
+        "en": "Lal Kitab & Sutra Remedy: Offer copper-vessel Surya Arghya with red sandalwood and donate black sesame + jaggery to elders.",
+        "bn": "সিদ্ধ সূত্র ও লাল কিতাব উপায়: তামার পাত্রে সূর্যার্ঘ্য ও কালো তিল-গুড় দান সূর্য ও শনি দোষ প্রশমন করে।",
+        "hi": "सिद्ध सूत्र व लाल किताब उपाय: तांबे के लोटे से सूर्य अर्घ्य व काले तिल-गुड़ का दान सूर्य-शनि दोष शांत करता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ सूर्याय नमः आदित्याय विद्महे प्रभाकराय धीमहि ॥",
       "desc": {
-        "en": "Sacred solar ingress into Makara (Capricorn) marking Uttarayan, the auspicious northern journey of the Sun. Celebrated with holy dips in sacred rivers, charity of sesame (til) & jaggery, and harvest kites.",
-        "bn": "সূর্যদেবের মকর রাশিতে উত্তরায়ণ গমন। পুণ্যস্নান, তিল-গুড় দান, পৌষ পার্বণের নতুন ধানের পিঠেপুলি উৎসব এবং পরম আধ্যাত্মিক শুভ সূচনা।",
-        "hi": "सूर्यदेव का मकर राशि में प्रवेश और उत्तरायण का शुभारंभ। गंगा स्नान, तिल-गुड़ का दान, पतंगबाजी और नव अन्न का पावन उत्सव।"
+        "en": "Sacred solar ingress into Makara (Capricorn) marking Uttarayan, the auspicious northern journey of the Sun. Celebrated with holy river dips, charity of sesame (til) & jaggery, and harvest feasts.",
+        "bn": "সূর্যদেবের মকর রাশিতে উত্তরায়ণ গমন। পুণ্যস্নান, তিল-গুড় দান, পৌষ পার্বণের নতুন ধানের পিঠেপুলি উৎসব এবং শুভ সূচনা।",
+        "hi": "सूर्यदेव का मकर राशि में प्रवेश और उत्तरायण का शुभारंभ। गंगा स्नान, तिल-गुड़ दान और नव अन्न का पावन उत्सव।"
       },
       "rituals": {
         "en": [
-          "Brahma Muhurta holy river dip or water infused with Ganga jal and sesame seeds",
-          "Surya Arghya with copper Kalash containing red sandalwood, Akshat, and flowers",
-          "Charity (Daan) of Til, Gur, warm blankets, and fresh grains to Brahmins and the needy",
-          "Consuming sesame-jaggery sweets (Til-Gud) for health and planetary harmony"
+          "Holy bath at dawn with sesame seeds in water",
+          "Surya Arghya in a copper Kalash facing East",
+          "Donate Til, jaggery, khichdi, and warm clothes",
+          "Share sesame-jaggery sweets for goodwill"
         ],
         "bn": [
-          "ব্রাহ্মমুহূর্তে গঙ্গাস্নান বা স্নানের জলে গঙ্গাজল ও তিল মিশিয়ে পবিত্র স্নান",
-          "তামার পাত্রে রক্তচন্দন, অক্ষত ও লাল ফুল সহযোগে ভগবান সূর্যকে অর্ঘ্য দান",
-          "তিল, গুড়, গরম বস্ত্র ও নতুন শস্য ব্রাহ্মণ ও দুঃস্থদের দান",
-          "পৌষ পার্বণের পিঠেপুলি ও তিলকুট ভক্ষণ এবং পারিবারিক সৌহার্দ্য রক্ষা"
+          "প্রাতঃকালে স্নানের জলে কালো তিল মিশিয়ে পুণ্যস্নান",
+          "তামার পাত্রে রক্তচন্দন ও লাল ফুল দিয়ে সূর্যার্ঘ্য",
+          "তিল, গুড়, খিচুড়ি ও শীতবস্ত্র দান",
+          "পৌষ পার্বণের পিঠেপুলি ও তিলকুট ভক্ষণ"
         ],
         "hi": [
-          "ब्रह्म मुहूर्त में पवित्र नदी में स्नान या गंगाजल-तिल मिश्रित जल से स्नान",
-          "तांबे के पात्र से रोली, अक्षत व लाल पुष्प डालकर सूर्यदेव को अर्घ्य दें",
-          "तिल, गुड़, कंबल, खिचड़ी और नए अन्न का ब्राह्मणों व जरूरतमंदों को दान",
-          "तिल-गुड़ का सेवन कर 'तिल-गुड़ घ्या आणि गोड गोड बोला' का सद्भाव फैलाना"
+          "प्रातः जल में तिल डालकर पवित्र स्नान",
+          "तांबे के पात्र में रोली व लाल पुष्प डालकर सूर्य को अर्घ्य",
+          "तिल, गुड़, खिचड़ी व ऊनी वस्त्रों का दान",
+          "तिल-गुड़ प्रसाद का वितरण"
         ]
       }
     },
@@ -3461,6 +6844,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মাঘ শুক্ল পঞ্চমী",
         "hi": "माघ शुक्ल पंचमी"
       },
+      "tithi_window": "7:15 AM – 9:28 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Wisdom & Arts",
@@ -3469,96 +6853,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EAB308",
       "muhurat": {
-        "en": "Puja Muhurat: 07:08 AM – 12:35 PM",
-        "bn": "পূজা ও অঞ্জলি মুহূর্ত: সকাল ০৭:০৮ – দুপুর ১২:৩৫",
-        "hi": "पूजा मुहूर्त: प्रातः 07:08 – दोपहर 12:35"
+        "en": "Madhyahna Puja: 10:43 AM – 12:56 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:43 AM – 12:56 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:43 AM – 12:56 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Magha",
+        "bn": "মাঘ",
+        "hi": "माघ"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Uttara Bhadrapada",
+        "bn": "উত্তরভাদ্রপদ",
+        "hi": "उत्तरभाद्रपद"
+      },
+      "remedy": {
+        "en": "Budha & Guru Strength (Sutra): Keep North-East study desk bright & clean; offer yellow flowers for focus and speech clarity.",
+        "bn": "বুধ ও বৃহস্পতি বলবর্ধক উপায়: ঈশান কোণে পড়ার টেবিল পরিষ্কার রেখে মা সরস্বতীকে পলাশ ও হলুদ ফুল নিবেদন করুন।",
+        "hi": "बुध व गुरु बल उपाय: ईशान कोण में अध्ययन कक्ष स्वच्छ रखकर मां सरस्वती को पीले पुष्प अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ ऐं सरस्वत्यै नमः । या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता ॥",
       "desc": {
-        "en": "Adoration of Goddess Saraswati, divine embodiment of wisdom, music, arts, and speech. Marks the arrival of Vasant (Spring), initiation of Vidyarambha (Haathe-khori) for children.",
-        "bn": "জ্ঞান, বিদ্যা, সুর ও শিল্পের দেবী মা সরস্বতীর মহতী আরাধনা। বসন্ত ঋতুর শুভ আবাহন, শিশুদের বিদ্যারম্ভ বা হাতেখড়ি এবং হলুদ বাসন্তী সাজের মহোৎসব।",
-        "hi": "विद्या, बुद्धि, वाणी और संगीत की अधिष्ठात्री मां सरस्वती का पावन आविर्भाव दिवस। बच्चों का विद्यारंभ संस्कार और पीले वस्त्र धारण का विधान।"
+        "en": "Adoration of Goddess Saraswati, divine embodiment of wisdom, music, arts, and speech. Marks the arrival of Spring and Vidyarambha (Haathe-khori) for young learners.",
+        "bn": "জ্ঞান, বিদ্যা, সুর ও শিল্পের দেবী মা সরস্বতীর মহতী আরাধনা। বসন্ত ঋতুর আবাহন ও শিশুদের বিদ্যারম্ভ বা হাতেখড়ির পুণ্য তিথি।",
+        "hi": "विद्या, बुद्धि, वाणी और संगीत की अधिष्ठात्री मां सरस्वती का पावन आविर्भाव दिवस। विद्यारंभ संस्कार और पीले वस्त्र धारण का विधान।"
       },
       "rituals": {
         "en": [
-          "Wear yellow or white garments representing purity and sattva",
-          "Offer yellow marigold flowers, Palash blooms, and Ber (jujube fruit) to Goddess Saraswati",
-          "Consecrate books, pens, inkpots, and musical instruments at the lotus feet of the Devi",
-          "Perform Haathe-khori (chalk in hand) for toddlers beginning formal learning"
+          "Wear yellow or white sattvic garments",
+          "Offer marigold, Palash blooms, and Ber fruit",
+          "Bless books, pens, and musical instruments at the altar",
+          "Initiate Haathe-khori for young children"
         ],
         "bn": [
-          "হলুদ বা শ্বেত বসন পরিধান করে শুদ্ধ চিত্তে মাতৃবন্দনা",
-          "পলাশ ফুল, গাঁদা ফুল এবং কুল ফল দিয়ে বাগদেবীর চরণে পুষ্পাঞ্জলি প্রদান",
-          "বই, খাতা, কলম ও বাদ্যযন্ত্র দেবীর চরণে স্পর্শ করিয়ে পবিত্র আশীর্বাদ গ্রহণ",
-          "শিশুদের হাতেখড়ি দিয়ে প্রথম আনুষ্ঠানিক অক্ষর জ্ঞানের শুভ সূচনা"
+          "হলুদ বা শ্বেত বসন পরিধান করে মাতৃবন্দনা",
+          "পলাশ ফুল, গাঁদা ও কুল ফল নিবেদন করে পুষ্পাঞ্জলি",
+          "বই, খাতা, কলম ও বাদ্যযন্ত্র দেবীর চরণে স্থাপন",
+          "শিশুদের শুভ হাতেখড়ি অনুষ্ঠান"
         ],
         "hi": [
-          "पीले या श्वेत वस्त्र धारण कर देवी सरस्वती का आवाहन",
-          "मां सरस्वती को पीले गेंदे के पुष्प, पलाश और बेर का नैवेद्य अर्पित करें",
-          "पुस्तकों, कलम और वाद्य यंत्रों की पूजा कर विद्या की प्रार्थना करें",
-          "छोटे बच्चों का विद्यारंभ या पाटी-पूजन संस्कार संपन्न कराएं"
-        ]
-      }
-    },
-    {
-      "id": "holi",
-      "name": {
-        "en": "Holi & Dol Yatra",
-        "bn": "দোলযাত্রা ও হোলি (রঙোৎসব)",
-        "hi": "होली एवं धुलेंडी"
-      },
-      "dateStr": "2028-03-10",
-      "date": {
-        "en": "March 10, 2028",
-        "bn": "১০ মার্চ, ২০২৮",
-        "hi": "१० मार्च २०२८"
-      },
-      "dayOfWeek": {
-        "en": "Friday",
-        "bn": "শুক্রবার",
-        "hi": "शुक्रवार"
-      },
-      "tithi": {
-        "en": "Phalguna Purnima",
-        "bn": "ফাল্গুনী পূর্ণিমা",
-        "hi": "फाल्गुन पूर्णिमा"
-      },
-      "category": "major",
-      "badge": {
-        "en": "Festival of Colors",
-        "bn": "রঙের মহোৎসব",
-        "hi": "रंगोत्सव"
-      },
-      "accentColor": "#EC4899",
-      "muhurat": {
-        "en": "Holika Dahan: 06:28 PM – 08:54 PM",
-        "bn": "হোলিকা দহন / চাঁচর: সন্ধ্যা ০৬:২৮ – রাত ০৮:৫৪",
-        "hi": "होलिका दहन: सायं 06:28 – रात्रि 08:54"
-      },
-      "shloka": "॥ राधे राधे गोविन्द गोविन्द राधे । वन्दे वृन्दावनचरं वन्दे गोपीमनोहरम् ॥",
-      "desc": {
-        "en": "The joyous festival of vibrant organic colors, divine love of Radha-Krishna, Dolotsav, and the burning of Holika symbolizing the triumph of righteousness and devotion over demonic hubris.",
-        "bn": "শ্রী শ্রী রাধাকৃষ্ণের ঝুলন ও দোলপূর্ণিমা মহোৎসব। অশুভ শক্তির বিনাশে ন্যায়ের জয় এবং আবির ও বসন্তের রঙের মাধ্যমে পরম প্রীতির আদান-প্রদান।",
-        "hi": "भक्त प्रह्लाद की भक्ति की विजय और होलिका दहन। राधा-कृष्ण के दिव्य प्रेम का रंगोत्सव, अबीर-गुलाल और सामाजिक सौहार्द का महापर्व।"
-      },
-      "rituals": {
-        "en": [
-          "Perform Holika Dahan bonfire with wood, cow dung cakes, and coconut offerings",
-          "Offer first organic Abir / Gulal at the lotus feet of Sri Radha Krishna and family elders",
-          "Play with herbal organic fragrant colors and flower petals",
-          "Distribute Gujiya, Thandai, and traditional festive delicacies"
-        ],
-        "bn": [
-          "সন্ধ্যায় চাঁচর বা হোলিকা দহন করে অশুভ আসুরিক শক্তির প্রতীকী ভস্মীকরণ",
-          "শ্রীশ্রী রাধাগোবিন্দের চরণে লাল ও বাসন্তী আবির নিবেদন করে আশীর্বাদ গ্রহণ",
-          "গুরুজনদের চরণে আবির দিয়ে প্রণাম ও পারস্পরিক মৈত্রীর রঙখেলা",
-          "মালপোয়া, জিলিপি, ঠাণ্ডাই ইত্যাদি প্রসাদ বিতরণ ও মিষ্টিমুখ"
-        ],
-        "hi": [
-          "सायंकाल होलिका दहन में रोली, अक्षत, गेहूं की बालियां और नारियल अर्पित करें",
-          "भगवान श्री राधा-कृष्ण और कुलदेवता को प्रथम अबीर-गुलाल अर्पित करें",
-          "बड़ों के चरण स्पर्श कर आशीर्वाद लें और हर्बल रंगों से होली खेलें",
-          "गुझिया, ठंडाई और पारंपरिक पकवानों का परस्पर आदान-प्रदान करें"
+          "पीले या श्वेत वस्त्र पहनकर देवी सरस्वती का पूजन",
+          "पीले गेंदे के पुष्प, पलाश व बेर अर्पित करें",
+          "पुस्तकें, कलम व वाद्य यंत्रों का पूजन",
+          "बच्चों का विद्यारंभ संस्कार करें"
         ]
       }
     },
@@ -3569,22 +6910,23 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মহা শিবরাত্রি",
         "hi": "महाशिवरात्रि"
       },
-      "dateStr": "2028-03-24",
+      "dateStr": "2028-02-23",
       "date": {
-        "en": "March 24, 2028",
-        "bn": "২৪ মার্চ, ২০২৮",
-        "hi": "२४ मार्च २०२८"
+        "en": "February 23, 2028",
+        "bn": "২৩ ফেব্রুয়ারি, ২০২৮",
+        "hi": "२३ फ़रवरी २०२८"
       },
       "dayOfWeek": {
-        "en": "Friday",
-        "bn": "শুক্রবার",
-        "hi": "शुक्रवार"
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
       },
       "tithi": {
-        "en": "Phalguna Krishna Chaturdashi",
-        "bn": "ফাল্গুন কৃষ্ণ চতুর্দশী",
-        "hi": "फाल्गुन कृष्ण चतुर्दशी"
+        "en": "Krishna Chaturdashi (Nishita Kaal)",
+        "bn": "কৃষ্ণ চতুর্দশী (নিশীথ কাল)",
+        "hi": "कृष्ण चतुर्दशी (निशीथ काल)"
       },
+      "tithi_window": "10:44 AM – 1:27 PM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Supreme Vrat",
@@ -3593,43 +6935,144 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#6366F1",
       "muhurat": {
-        "en": "Nishita Kaal Puja: 12:09 AM – 01:00 AM",
-        "bn": "নিশীথ কাল পূজা: রাত ১২:০৯ – রাত ০১:০০",
-        "hi": "निशीथ काल पूजा: रात्रि 12:09 – 01:00"
+        "en": "Nishita Kaal: 11:25 PM – 12:13 AM (+1d)",
+        "bn": "নিশীথ কাল পূজা: 11:25 PM – 12:13 AM (+1d)",
+        "hi": "निशीथ काल पूजा: 11:25 PM – 12:13 AM (+1d)"
       },
-      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्यsource ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Magha",
+        "bn": "মাঘ",
+        "hi": "माघ"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Shravana",
+        "bn": "শ্রবণা",
+        "hi": "श्रवण"
+      },
+      "remedy": {
+        "en": "Moon, Rahu & Saturn Shield (Sutra #441): Offer raw milk + water on Shivling with 3-leaf Belpatra and chant Om Namah Shivaya 108x.",
+        "bn": "চন্দ্র, রাহু ও শনি শান্তি (সূত্র #৪৪১): শিবলিঙ্গে কাঁচা দুধ-জল ও অখণ্ড বেলপাতা অর্পণ করে ১০৮ বার 'ওঁ নমঃ শিবায়' জপ করুন।",
+        "hi": "चंद्र, राहु व शनि शांति (सूत्र #441): शिवलिंग पर कच्चा दूध-जल व अखंड बेलपत्र चढ़ाकर 'ॐ नमः शिवाय' की 1 माला जपें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥",
       "desc": {
-        "en": "The sacred cosmic night of Lord Shiva and Mata Parvati's divine wedding. Devotees observe strict waterless fast, continuous Rudrabhishek across the four praharas of night, and chant Maha Mrityunjaya mantra.",
-        "bn": "দেবাদিদেব মহাদেব ও মা পার্বতীর দিব্য বিবাহ ও পরম শক্তির মিলন রাত্রি। অহোরাত্র নির্জলা উপবাস, চার প্রহরে শিবলিঙ্গে পঞ্চামৃত অভিষেক ও রুদ্রপাঠ।",
-        "hi": "देवाधिदेव महादेव और माता पार्वती के दिव्य विवाह की परम पावन महारात्रि। निर्जला व्रत, चारों प्रहर रुद्राभिषेक और महामृत्युंजय मंत्र जप।"
+        "en": "Cosmic night of Lord Shiva and Mata Parvati's sacred union. Observed with fasting, four-prahara Rudrabhishek, and Maha Mrityunjaya chanting during Nishita Kaal.",
+        "bn": "দেবাদিদেব মহাদেব ও মা পার্বতীর দিব্য মিলন রাত্রি। অহোরাত্র উপবাস, চার প্রহরে শিবলিঙ্গে পঞ্চামৃত অভিষেক ও মহামৃত্যুঞ্জয় জপ।",
+        "hi": "देवाधिदेव महादेव और माता पार्वती के दिव्य विवाह की परम पावन महारात्रि। निर्जला व्रत, चारों प्रहर रुद्राभिषेक एवं महामृत्युंजय मंत्र जप।"
       },
       "rituals": {
         "en": [
-          "Observe Nirjala (waterless) or Phalahar fast through day and night",
-          "Four Prahara Abhishek on Shivling using Milk, Curd, Ghee, Honey, and Ganga water",
-          "Offer sacred Bilva leaves (Bel Patra), Dhatura, Bhasma, and Chandan",
-          "Maha Mrityunjaya Japa and Shiva Sahasranama chanting during Nishita Kaal midnight window"
+          "Observe Nirjala or Phalahar fast across day and night",
+          "Perform 4-Prahara Shivling Abhishek (Milk, Curd, Ghee, Honey, Ganga jal)",
+          "Offer unbroken 3-leaf Belpatra and white sandalwood",
+          "Chant Maha Mrityunjaya Mantra in Nishita Kaal"
         ],
         "bn": [
-          "দিন ও রাত্রি ব্যাপী ভক্তিভরে নির্জলা বা ফলাহার ব্রত পালন",
-          "শিবলিঙ্গে চার প্রহরে ক্রমান্বয়ে দুধ, দধি, ঘৃত, মধু ও গঙ্গাজল দিয়ে পঞ্চামৃত অভিষেক",
-          "অখণ্ড ত্রিনয়ন বেলপাতা, ধুতরো ফুল, ভস্ম ও শ্বেতচন্দন সমর্পণ",
-          "নিশীথ কালে ওঙ্কার ধ্বনি, রুদ্রাভিষেক এবং মহামৃত্যুঞ্জয় মন্ত্র জপ"
+          "দিন-রাত্রি নির্জলা বা ফলাহার ব্রত পালন",
+          "চার প্রহরে দুধ, দধি, ঘৃত, মধু ও গঙ্গাজলে অভিষেক",
+          "অখণ্ড ত্রিপত্র বেলপাতা, ধুতরো ও শ্বেতচন্দন অর্পণ",
+          "নিশীথ কালে রুদ্রাভিষেক ও মহামৃত্যুঞ্জয় জপ"
         ],
         "hi": [
-          "अहोरात्र निर्जला अथवा फलाहार व्रत का संकल्प लें",
-          "चारों प्रहर शिवलिंग पर पंचामृत (दूध, दही, घी, शहद, गंगाजल) से अभिषेक",
-          "अखंड बिल्वपत्र, धतूरा, भांग, भस्म और श्वेत चंदन अर्पित करें",
-          "निशीथ काल में ॐ नमः शिवाय व महामृत्युंजय मंत्र की 11 माला जपें"
+          "अहोरात्र निर्जला अथवा फलाहार व्रत का संकल्प",
+          "चारों प्रहर शिवलिंग का पंचामृत से अभिषेक",
+          "अखंड बिल्वपत्र, भस्म व श्वेत चंदन अर्पण",
+          "निशीथ काल में महामृत्युंजय जप व आरती"
+        ]
+      }
+    },
+    {
+      "id": "holi",
+      "name": {
+        "en": "Holi & Dol Yatra",
+        "bn": "দোলযাত্রা ও হোলি (রঙোৎসব)",
+        "hi": "होली एवं धुलेंडी"
+      },
+      "dateStr": "2028-03-11",
+      "date": {
+        "en": "March 11, 2028",
+        "bn": "১১ মার্চ, ২০২৮",
+        "hi": "११ मार्च २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Phalguna Purnima",
+        "bn": "ফাল্গুনী পূর্ণিমা",
+        "hi": "फाल्गुन पूर्णिमा"
+      },
+      "tithi_window": "10:21 AM – 6:36 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Festival of Colors",
+        "bn": "রঙের মহোৎসব",
+        "hi": "रंगोत्सव"
+      },
+      "accentColor": "#EC4899",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:48 AM – 8:48 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:48 AM – 8:48 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:48 AM – 8:48 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Purva Phalguni",
+        "bn": "পূর্বফল্গুনী",
+        "hi": "पूर्व फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Chandra & Mangal Harmony (Siddh Sutra): Light camphor & offer coconut in Holika fire for mental clarity and obstacle removal.",
+        "bn": "সিদ্ধ সূত্র উপায়: হোলিকা অগ্নিতে কর্পূর ও নারকেল আহুতি দিয়ে পূর্ণিমার চন্দ্রকে পায়েস অর্পণ করলে মানসিক অস্থিরতা দূর হয়।",
+        "hi": "सिद्ध सूत्र उपाय: होलिका अग्नि में कपूर व नारियल अर्पित कर पूर्णिमा की चंद्र-कृपा से मानसिक शांति प्राप्त होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ राधे राधे गोविन्द गोविन्द राधे । वन्दे वृन्दावनचरं वन्दे गोपीमनोहरम् ॥",
+      "desc": {
+        "en": "Celebration of divine love of Sri Radha-Krishna (Dolotsav), Holika Dahan on the previous evening avoiding Bhadra, and joyous spring colors.",
+        "bn": "শ্রীশ্রী রাধাকৃষ্ণের দোলপূর্ণিমা মহোৎসব। অশুভ শক্তির বিনাশে আগের সন্ধ্যায় ভদ্রামুক্ত কালে চাঁচর/হোলিকা দহন ও পরদিন আবির উৎসব।",
+        "hi": "भक्त प्रह्लाद की भक्ति की विजय, भद्रा-रहित प्रदोष में होलिका दहन और अगले दिन राधा-कृष्ण का पावन रंगोत्सव।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Holika Dahan on the preceding evening outside Bhadra Kaal",
+          "Offer first organic Abir at the feet of Sri Radha-Krishna",
+          "Play respectfully with herbal colors and flower petals",
+          "Share sweets and seek blessings of elders"
+        ],
+        "bn": [
+          "পূর্ব সন্ধ্যায় ভদ্রা কাল এড়িয়ে হোলিকা দহন বা চাঁচর",
+          "রাধাকৃষ্ণের চরণে পবিত্র আবির ও দোল নিবেদন",
+          "ভেষজ আবির ও ফুলে প্রীতি বিনিময়",
+          "মালপোয়া ও মিষ্টি বিতরণ করে গুরুজনদের প্রণাম"
+        ],
+        "hi": [
+          "पूर्व संध्या में भद्रा त्यागकर होलिका दहन पूजन",
+          "राधा-कृष्ण को प्रथम अबीर-गुलाल अर्पित करें",
+          "हर्बल गुलाल से सौहार्दपूर्ण होली खेलें",
+          "गुझिया व ठंडाई का पारंपरिक प्रसाद बांटें"
         ]
       }
     },
     {
       "id": "chaitra-navratri",
       "name": {
-        "en": "Chaitra Navratri & Gudi Padwa",
-        "bn": "বাসন্তী নবরাত্রি ও গুড়ি পাড়বা",
-        "hi": "चैत्र नवरात्रि एवं नवसंवत्सर"
+        "en": "Chaitra Navratri, Ugadi & Gudi Padwa",
+        "bn": "বাসন্তী নবরাত্রি ও হিন্দু নবসংবৎসর",
+        "hi": "चैत्र नवरात्रि, गुड़ी पड़वा एवं नवसंवत्सर"
       },
       "dateStr": "2028-03-27",
       "date": {
@@ -3647,6 +7090,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চৈত্র শুক্লা প্রতিপদ",
         "hi": "चैत्र शुक्ल प्रतिपदा"
       },
+      "tithi_window": "10:01 AM – 11:43 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Vedic New Year",
@@ -3655,41 +7099,60 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#F97316",
       "muhurat": {
-        "en": "Ghatasthapana: 06:14 AM – 10:18 AM",
-        "bn": "ঘটস্থাপন ও নবদুর্গা আবাহন: সকাল ০৬:১৪ – সকাল ১০:১৮",
-        "hi": "घटस्थापना मुहूर्त: प्रातः 06:14 – 10:18"
+        "en": "Auspicious Morning: 5:33 AM – 8:33 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:33 AM – 8:33 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:33 AM – 8:33 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Revati",
+        "bn": "রেবতী",
+        "hi": "रेवती"
+      },
+      "remedy": {
+        "en": "Lagna & New Year Sankalp: Consume neem leaves + mishri at dawn (Ugadi/Gudi Padwa) and keep North-East sacred corner lit.",
+        "bn": "নববর্ষ উপায়: প্রাতঃকালে নিমপাতা-মিশ্রি গ্রহণ ও ঈশান কোণে ঘটস্থাপন বছরভর আরোগ্য ও সুরক্ষা দেয়।",
+        "hi": "नववर्ष उपाय: प्रातः नीम की कोंपलें व मिश्री ग्रहण कर ईशान कोण में घटस्थापना करने से वर्षभर आरोग्य रहता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ प्रथमं शैलपुत्री च द्वितीयं ब्रह्मचारिणी । तृतीयं चन्द्रघण्टेति कूष्माण्डेति चतुर्थकम् ॥",
       "desc": {
-        "en": "Beginning of the Hindu Vedic New Year (Vikram Samvat) and nine auspicious days honoring Goddess Durga across her Navadurga forms, culminating in sacred Ram Navami.",
-        "bn": "হিন্দু নব সংবৎসরের শুভ সূচনা এবং মা দুর্গার নয় দিব্য রূপের বাসন্তী আরাধনা। ঘটস্থাপন, উপবাস এবং আত্মশুদ্ধির নয়টি পবিত্র দিবস।",
-        "hi": "हिंदू नव संवत्सर का पावन आरंभ और शक्ति स्वरूपा मां दुर्गा के नौ रूपों की उपासना। घटस्थापना, अखंड ज्योति और नौ दिन का व्रत।"
+        "en": "Dawn of the Hindu Lunisolar New Year (Vikram Samvat & Shaka Samvat) and first day of 9-night Navadurga worship with Kalash Ghatasthapana.",
+        "bn": "হিন্দু নব-সংবৎসরের শুভ সূচনা এবং মা দুর্গার নয় রূপের বাসন্তী নবরাত্রি আরাধনা। ঘটস্থাপন ও চণ্ডীপাঠের নয় পবিত্র দিন।",
+        "hi": "हिंदू नव संवत्सर (विक्रम संवत) का शुभारंभ एवं शक्ति स्वरूपा मां दुर्गा की घटस्थापना सहित नौ दिवसीय उपासना।"
       },
       "rituals": {
         "en": [
-          "Establish Kalash (Ghatasthapana) with holy soil, barley (Jau), and mango leaves",
-          "Light unbroken Akhand Jyoti lamp for 9 sacred nights",
-          "Recite Durga Saptashati (Devi Mahatmyam) chapters daily",
-          "Observe sattvic diet or fasting avoiding onion, garlic, and grains"
+          "Establish Kalash (Ghatasthapana) after morning bath",
+          "Light unbroken Akhand Jyoti for 9 nights",
+          "Recite Durga Saptashati / Chandi Path daily",
+          "Maintain sattvic fasting diet"
         ],
         "bn": [
-          "তামার ঘটে গঙ্গাজল, পঞ্চপল্লব, আম্রপল্লব ও ডাব স্থাপন করে ঘটস্থাপন",
-          "নয় দিন ব্যাপী দেবী দুর্গার সামনে অখণ্ড প্রদীপ প্রজ্জ্বলন",
-          "শ্রী শ্রী চণ্ডীপাঠ ও নবদুর্গা স্তোত্র পাঠ",
-          "সাত্ত্বিক নিরামিষ আহার গ্রহণ ও সংযম পালন"
+          "প্রাতঃস্নানের পর ঘটস্থাপন ও নবপত্রিকা পূজা",
+          "নয় দিন অখণ্ড প্রদীপ প্রজ্জ্বলন",
+          "দৈনিক শ্রীশ্রী চণ্ডীপাঠ ও নবদুর্গা বন্দনা",
+          "সাত্ত্বিক নিরামিষ ব্রত পালন"
         ],
         "hi": [
-          "मिट्टी की वेदी पर जौ बोकर शुभ मुहूर्त में घटस्थापना करें",
-          "नवरात्र पर्यंत अखंड दीपक प्रज्वलित रखें",
-          "प्रतिदिन दुर्गा सप्तशती का पाठ और दुर्गा चालीसा का जप करें",
-          "सात्विक फलाहार व्रत रखकर शक्ति की उपासना करें"
+          "शुभ मुहूर्त में जौ बोकर घटस्थापना करें",
+          "नौ दिनों तक अखंड ज्योति प्रज्वलित रखें",
+          "प्रतिदिन दुर्गा सप्तशती का पाठ करें",
+          "सात्विक फलाहार व्रत रखें"
         ]
       }
     },
     {
       "id": "ram-navami",
       "name": {
-        "en": "Ram Navami",
+        "en": "Sri Ram Navami",
         "bn": "শ্রীরাম নবমী",
         "hi": "श्री राम नवमी"
       },
@@ -3705,10 +7168,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "सोमवार"
       },
       "tithi": {
-        "en": "Chaitra Shukla Navami",
-        "bn": "চৈত্র শুক্লা নবমী",
-        "hi": "चैत्र शुक्ल नवमी"
+        "en": "Chaitra Shukla Navami (Madhyahna)",
+        "bn": "চৈত্র শুক্লা নবমী (মধ্যাহ্ন)",
+        "hi": "चैत्र शुक्ल नवमी (मध्याह्न)"
       },
+      "tithi_window": "12:00 PM – 10:07 AM (+1d)",
       "category": "jayanti",
       "badge": {
         "en": "Divine Avatar",
@@ -3717,43 +7181,144 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#D97706",
       "muhurat": {
-        "en": "Madhyahna Kaal: 11:06 AM – 01:34 PM",
-        "bn": "মধাহ্ন জন্ম মুহূর্ত: সকাল ১১:০৬ – দুপুর ০১:৩৪",
-        "hi": "मध्याह्न पूजा मुहूर्त: 11:06 AM – 01:34 PM"
+        "en": "Madhyahna Puja: 12:00 PM – 12:54 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 12:00 PM – 12:54 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 12:00 PM – 12:54 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Punarvasu",
+        "bn": "পুনর্বসু",
+        "hi": "पुनर्वसु"
+      },
+      "remedy": {
+        "en": "Surya & Dharma Alignment (Sutra): Recite Sri Rama Raksha Stotra or Sundarkand at noon to stabilize leadership and family peace.",
+        "bn": "ধর্ম ও সূর্য বল বৃদ্ধি: মধ্যাহ্নে শ্রীরাম রক্ষা স্তোত্র বা সুন্দরকাণ্ড পাঠ কর্মক্ষেত্রে মর্যাদা ও গৃহে শান্তি আনে।",
+        "hi": "सूर्य व धर्म बल उपाय: मध्याह्न में राम रक्षा स्तोत्र या सुंदरकांड पाठ नेतृत्व व पारिवारिक सुख बढ़ाता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ श्री रामचन्द्र कृपालु भजु मन हरण भवभय दारुणम् । नवकञ्ज लोचन कञ्ज मुख करकञ्ज पद कञ्जारुणम् ॥",
       "desc": {
-        "en": "Celebration of the birth of Maryada Purushottam Lord Sri Rama, seventh avatar of Lord Vishnu, in Ayodhya during Madhyahna (noon). Marks the grand culmination of Chaitra Navratri.",
-        "bn": "মোর্যাদা পুরুষোত্তম ভগবান শ্রীরামচন্দ্রের অযোধ্যায় শুভাগমন ও জন্মতিথি মহোৎসব। মধাহ্নকালে রামলালার চরণ বন্দনা ও রামায়ণ পাঠ।",
-        "hi": "मर्यादा पुरुषोत्तम भगवान श्री राम का अयोध्या में प्राकट्य दिवस। दोपहर 12 बजे जन्मोत्सव, शंखध्वनि, पंचामृत अभिषेक और रामचरितमानस पाठ।"
+        "en": "Noon birth anniversary of Maryada Purushottam Lord Sri Rama, seventh avatar of Vishnu, marking the auspicious culmination of Chaitra Navratri.",
+        "bn": "মর্যাদা পুরুষোত্তম ভগবান শ্রীরামচন্দ্রের অযোধ্যায় মধ্যাহ্নকালে শুভ আবির্ভাব তিথি ও বাসন্তী নবরাত্রির মহাপূর্ণাহুতি।",
+        "hi": "मर्यादा पुरुषोत्तम भगवान श्री राम का मध्याह्न काल में प्राकट्य दिवस और चैत्र नवरात्रि हवन-कन्या पूजन।"
       },
       "rituals": {
         "en": [
-          "Abhishek of Sri Rama idol with Panchamrit and fragrant Tulsi water at midday",
-          "Recite Sri Rama Raksha Stotra, Sundarkand, or Valmiki Ramayana",
-          "Perform Kanya Pujan honoring 9 young girls representing the Navadurgas",
-          "Distribute Panakam, Kosambari, and sweet prasad to all devotees"
+          "Perform Panchamrit Abhishek of Sri Rama at midday",
+          "Recite Rama Raksha Stotra or Sundarkand",
+          "Honor 9 young girls in Kanya Pujan",
+          "Share Panakam & prasad with devotees"
         ],
         "bn": [
-          "মধাহ্নে দ্বিপ্রহরে শালগ্রাম শিলা বা রামলালার বিগ্রহে পঞ্চামৃত ও তুলসীযুক্ত গঙ্গাজল অভিষেক",
-          "শ্রীরাম রক্ষা স্তোত্র এবং সুন্দরকাণ্ড পাঠ",
-          "বাসন্তী নবরাত্রির সমাপ্তিতে কুমারী পূজা ও অন্নদান",
+          "মধ্যাহ্নে পঞ্চামৃত ও তুলসীজলে রামলালার অভিষেক",
+          "শ্রীরাম রক্ষা স্তোত্র ও সুন্দরকাণ্ড পাঠ",
+          "কুমারী পূজা ও অন্নদান",
           "পায়েস ও পঞ্চামৃত প্রসাদ বিতরণ"
         ],
         "hi": [
-          "मध्याह्न काल में प्रभु राम का पंचामृत अभिषेक व नयनाभिराम श्रृंगार",
-          "राम रक्षा स्तोत्र, सुंदरकांड अथवा अखंड रामायण का पाठ",
-          "नौ कन्याओं का पाद-पूजन कर उन्हें भोजन व दक्षिणा अर्पित करें (कन्या पूजन)",
-          "पंजीरी, पंचामृत और तुलसीदल का महाप्रसाद वितरित करें"
+          "दोपहर 12 बजे पंचामृत अभिषेक व श्रृंगार",
+          "राम रक्षा स्तोत्र या सुंदरकांड का पाठ",
+          "नौ कन्याओं का पूजन एवं भोजन",
+          "पंजीरी व पंचामृत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "hanuman-jayanti",
+      "name": {
+        "en": "Hanuman Jayanti",
+        "bn": "হনুমান জয়ন্তী",
+        "hi": "हनुमान जयंती"
+      },
+      "dateStr": "2028-04-09",
+      "date": {
+        "en": "April 9, 2028",
+        "bn": "৯ এপ্রিল, ২০২৮",
+        "hi": "९ अप्रैल २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Chaitra Shukla Purnima",
+        "bn": "চৈত্র শুক্লা পূর্ণিমা",
+        "hi": "चैत्र शुक्ल पूर्णिमा"
+      },
+      "tithi_window": "7:11 PM – 3:56 PM (+1d)",
+      "category": "jayanti",
+      "badge": {
+        "en": "Strength & Devotion",
+        "bn": "বজরংবলী",
+        "hi": "संकटमोचन"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:21 AM – 8:21 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:21 AM – 8:21 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:21 AM – 8:21 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Shani & Manglik Relief (Lal Kitab): Offer jasmine oil + sindoor Chola to Hanumanji and distribute sweet boondi.",
+        "bn": "শনি ও মাঙ্গলিক দোষ শান্তি: চামেলি তেল-সিঁদুর অর্পণ করে সুন্দরকাণ্ড বা হনুমান চালিশা পাঠ করুন।",
+        "hi": "शनि व मंगल दोष शांति: चमेली तेल व सिंदूर का चोला अर्पित कर सुंदरकांड या हनुमान चालीसा पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ अतुलितबलधामं हेमशैलाभदेहं दनुजवनकृशानुं ज्ञानिनामग्रगण्यम् ॥",
+      "desc": {
+        "en": "Birth celebration of Lord Hanuman (Sankatmochan), the invincible symbol of courage, selfless service, and protection against Saturn/Mars afflictions.",
+        "bn": "সঙ্কটমোচন শ্রীহনুমানের পুণ্য আবির্ভাব তিথি — শনি-মঙ্গল পীড়া নিবারণ এবং অসীম সাহস ও ভক্তির উৎস।",
+        "hi": "संकटमोचन श्री हनुमान जी का प्राकट्य उत्सव — शनि व मंगल दोष निवारण तथा अपार बल, बुद्धि व भक्ति का पावन दिवस।"
+      },
+      "rituals": {
+        "en": [
+          "Chant Hanuman Chalisa & Bajrang Baan at dawn",
+          "Offer saffron sindoor, jasmine oil & sweet boondi",
+          "Recite Sundarkand chapter of Ramcharitmanas",
+          "Distribute prasad and help elders"
+        ],
+        "bn": [
+          "প্রভাতে হনুমান চালিশা ও সুন্দরকাণ্ড পাঠ",
+          "সিঁদুর-তেল ও লাড্ডু ভোগ নিবেদন",
+          "রামনাম সংকীর্তন",
+          "দুঃস্থদের মিষ্টি ও অন্ন দান"
+        ],
+        "hi": [
+          "प्रातः हनुमान चालीसा व सुंदरकांड पाठ",
+          "चमेली तेल, सिंदूर व बूंदी के लड्डू का भोग",
+          "श्री राम नाम कीर्तन",
+          "जरूरतमंदों को प्रसाद वितरण"
         ]
       }
     },
     {
       "id": "pohela-boishakh",
       "name": {
-        "en": "Pohela Boishakh (Bengali New Year)",
+        "en": "Pohela Boishakh & Baisakhi (Mesha Sankranti)",
         "bn": "পয়লা বৈশাখ (শুভ নববর্ষ)",
-        "hi": "पोहेला बैशाख (मेष संक्रांति)"
+        "hi": "बैसाखी एवं पोहेला बैसाख (मेष संक्रांति)"
       },
       "dateStr": "2028-04-14",
       "date": {
@@ -3769,8 +7334,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "tithi": {
         "en": "Mesha Sankranti / 1st Boishakh",
         "bn": "মেষ সংক্রান্তি / ১লা বৈশাখ",
-        "hi": "मेष संक्रांति / बैसाखी"
+        "hi": "मेष संक्रांति / वैसाख प्रारंभ"
       },
+      "tithi_window": "Sankranti: 9:44 PM",
       "category": "major",
       "badge": {
         "en": "Cultural New Year",
@@ -3779,34 +7345,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#DC2626",
       "muhurat": {
-        "en": "Haalkhata & Lakshmi-Ganesh Puja: 07:30 AM – 11:45 AM",
-        "bn": "হালখাতা ও গণেশ-লক্ষ্মী পূজা: সকাল ০৭:৩০ – সকাল ১১:৪৫",
-        "hi": "बहीखाता पूजन: प्रातः 07:30 – 11:45"
+        "en": "Punya Kaal: 5:16 AM – 9:16 AM (Ingress 9:44 PM)",
+        "bn": "পুণ্যকাল: 5:16 AM – 9:16 AM (সংক্রান্তি 9:44 PM)",
+        "hi": "पुण्य काल: 5:16 AM – 9:16 AM (संक्रांति 9:44 PM)"
       },
-      "shloka": "॥ ॐ गं गणपतये नमः । ॐ श्रीं ह्रीं क्लीं ग्लौं गं गणपतये वर वरद सर्वजनं मे वशमानय स्वाहा ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Jyeshtha",
+        "bn": "জ্যেষ্ঠা",
+        "hi": "ज्येष्ठा"
+      },
+      "remedy": {
+        "en": "Vyapar & Budha-Shukra Boost: Draw Swastika with vermilion on fresh ledger/notebook and feed green fodder or sweets.",
+        "bn": "ব্যবসা উন্নতি উপায়: নতুন খাতায় সিঁদুর দিয়ে স্বস্তিক এঁকে গণেশ-লক্ষ্মী বন্দনা অর্থনৈতিক সমৃদ্ধি আনে।",
+        "hi": "व्यापार वृद्धि उपाय: नए बहीखाते पर रोली से स्वास्तिक बनाकर गणेश-लक्ष्मी पूजन से स्थिर समृद्धि मिलती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ गं गणपतये नमः । ॐ श्रीं महालक्ष्म्यै नमः ॥",
       "desc": {
-        "en": "Bengali New Year celebration (Noboborsho) coinciding with Mesha Sankranti and Baisakhi. Traders inaugurate new ledger books (Haalkhata), worship Lakshmi-Ganesh, and pray for peace, abundance, and prosperity.",
-        "bn": "বাঙালির প্রাণের মহোৎসব শুভ নববর্ষ। নতুন খাতা উন্মোচন বা হালখাতা, সিদ্ধিদাতা গণেশ ও মা লক্ষ্মীর পূজা, নতুন বস্ত্র পরিধান এবং প্রীতি ও ভালোবাসার আদান-প্রদান।",
-        "hi": "मेष संक्रांति और नव संवत् का पावन पर्व। व्यापारी वर्ग द्वारा नवीन बहीखाता (हालखाता) पूजन, मां लक्ष्मी और भगवान गणेश की विशेष आराधना।"
+        "en": "Bengali New Year (Noboborsho) and Baisakhi following Mesha Sankranti. Traders inaugurate Haalkhata account books with Lakshmi-Ganesh Puja.",
+        "bn": "বাঙালির প্রাণের মহোৎসব শুভ নববর্ষ। নতুন লাল খেরোর খাতা বা হালখাতা উন্মোচন, সিদ্ধিদাতা গণেশ ও মা লক্ষ্মীর আরাধনা।",
+        "hi": "सौर नववर्ष व वैसाखी पर्व। व्यापारी प्रतिष्ठानों में नवीन बहीखाता पूजन, गणेश-लक्ष्मी अर्चना और सुख-समृद्धि की कामना।"
       },
       "rituals": {
         "en": [
-          "Temple darshan at dawn and worship of Lord Ganesha and Goddess Lakshmi",
-          "Consecrate new commercial ledgers (Haalkhata) with Swastika and vermilion",
-          "Wear traditional ethnic garments (Lal-Paad Dhoti/Saree)",
-          "Exchange 'Subho Noboborsho' greetings, sweets, and traditional Bengali feasts"
+          "Morning elders' blessings and temple darshan",
+          "Haalkhata ledger consecration with Swastika",
+          "Wear fresh traditional clothes",
+          "Exchange festive sweets & greetings"
         ],
         "bn": [
-          "প্রভাতে গৃহের গুরুজনদের প্রণাম ও মন্দিরে গিয়ে গণেশ-লক্ষ্মীর পূজা",
-          "ব্যবসায়ীদের নতুন লাল খেরোর খাতায় সিঁদুর ও স্বস্তিক এঁকে হালখাতা অনুষ্ঠান",
-          "নতুন পোশাক পরিধান করে আত্মীয়-পরিজনদের মিষ্টিমুখ ও শুভেচ্ছা বিনিময়",
-          "পান্তা-ইলিশ বা ঐতিহ্যবাহী মিষ্টি ও পদ সহযোগে নববর্ষের মধ্যাহ্নভোজন"
+          "প্রভাতে গুরুজনদের প্রণাম ও মন্দির দর্শন",
+          "লাল খেরোর খাতায় স্বস্তিক এঁকে হালখাতা পূজা",
+          "নতুন বস্ত্র পরিধান",
+          "মিষ্টিমুখ ও 'শুভ নববর্ষ' বিনিময়"
         ],
         "hi": [
-          "प्रातःकाल गणेश जी और लक्ष्मी जी का पूजन कर नए कार्यों का संकल्प लें",
-          "व्यापारिक प्रतिष्ठानों में नवीन बहीखाते पर स्वास्तिक बनाकर पूजन करें",
-          "पारंपरिक परिधान पहनकर बड़ों का आशीर्वाद लें",
-          "मिष्ठान्न वितरण कर नववर्ष की मंगलकामनाएं साझा करें"
+          "प्रातः बड़ों का आशीर्वाद व मंदिर दर्शन",
+          "नवीन बहीखाते पर स्वास्तिक बनाकर पूजन",
+          "नए पारंपरिक वस्त्र धारण",
+          "मिष्ठान्न वितरण व शुभकामनाएं"
         ]
       }
     },
@@ -3833,42 +7418,144 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "বৈশাখ শুক্লা তৃতীয়া",
         "hi": "वैशाख शुक्ल तृतीया"
       },
+      "tithi_window": "1:47 AM – 1:28 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Eternal Prosperity",
         "bn": "অক্ষয় সমৃদ্ধি",
-        "hi": "अक्षय पुण्य"
+        "hi": "अबूझ मुहूर्त"
       },
       "accentColor": "#CA8A04",
       "muhurat": {
-        "en": "Gold Buying & Puja: 05:48 AM – 12:18 PM",
-        "bn": "স্বর্ণ ক্রয় ও পূজা মুহূর্ত: ভোর ০৫:৪৮ – দুপুর ১২:১৮",
-        "hi": "सोना क्रय व पूजा मुहूर्त: प्रातः 05:48 – दोपहर 12:18"
+        "en": "Auspicious Morning: 5:06 AM – 8:06 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:06 AM – 8:06 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:06 AM – 8:06 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Vaishakha",
+        "bn": "বৈশাখ",
+        "hi": "वैशाख"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Krittika",
+        "bn": "কৃত্তিকা",
+        "hi": "कृत्तिका"
+      },
+      "remedy": {
+        "en": "Shukra & Guru Abundance (Lal Kitab): Donate cool drinking water pot (Ghada), rice, and barley; keep silver coin cleanly in North vault.",
+        "bn": "লক্ষ্মী ও বৃহস্পতি কৃপা: জলভরা মাটির কলসি, চাল ও যব দান এবং উত্তর দিকের আলমারিতে রূপোর কয়েন স্থাপন করুন।",
+        "hi": "लक्ष्मी व गुरु कृपा: जल से भरा मिट्टी का घड़ा, चावल व जौ दान करें तथा उत्तर दिशा की तिजोरी में चांदी का सिक्का रखें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ नमो भगवते वासुदेवाय । ॐ श्रीं महालक्ष्म्यै नमः ॥",
       "desc": {
-        "en": "Day of inexhaustible spiritual merit and unending wealth consecrated by Lord Vishnu and Goddess Lakshmi. Perfect astrological tithi for new ventures, charity, and buying gold or real estate.",
-        "bn": "অক্ষয় পুণ্য ও চিরন্তন সমৃদ্ধির শুভ দিন। এই তিথিতে সম্পাদিত যেকোনো সৎকর্ম, দান, স্বর্ণ ক্রয় ও নতুন ব্যবসার সূচনা অক্ষয় ফল প্রদান করে।",
-        "hi": "अक्षय पुण्य और धन-समृद्धि का सर्वसिद्ध अबूझ मुहूर्त। स्वर्ण क्रय, नवीन व्यापार प्रारंभ, दान और भगवान परशुराम जयंती का पावन दिवस।"
+        "en": "Unfailing Abujh Muhurat consecrated by Lord Vishnu & Goddess Lakshmi. Charity, new business launches, property purchases, and gold multiply eternally.",
+        "bn": "অক্ষয় পুণ্য ও সমৃদ্ধির সর্বশ্রেষ্ঠ তিথি। এই দিনে দান, স্বর্ণ ক্রয় ও নতুন শুভ সূচনা চিরস্থায়ী ফল প্রদান করে।",
+        "hi": "अक्षय पुण्य और धन-समृद्धि का सर्वसिद्ध अबूझ मुहूर्त। स्वर्ण खरीद, नवीन व्यापार, दान एवं परशुराम जयंती का पावन दिवस।"
       },
       "rituals": {
         "en": [
-          "Worship Lord Vishnu and Goddess Lakshmi with white lotus flowers and Akshat",
-          "Purchase gold, silver, or new metallic vessels as a token of Lakshmi's arrival",
-          "Donate water, barley (Jau), earthen pots (Ghada), and food to the underprivileged",
-          "Inaugurate new business contracts, property registrations, or investments"
+          "Worship Lord Vishnu & Mahalakshmi at dawn",
+          "Buy gold, silver, or sacred utensils",
+          "Donate water pots, fans, and food to travelers",
+          "Launch auspicious contracts or investments"
         ],
         "bn": [
-          "শ্রীবিষ্ণু ও মা লক্ষ্মীর শ্রীচরণে শ্বেতপদ্ম, তুলসী ও অক্ষত নিবেদন",
-          "গৃহে মা লক্ষ্মীর স্থায়ী নিবাসের কামনায় স্বর্ণ বা রৌপ্য অলঙ্কার ক্রয়",
-          "জলভরা মাটির কলসি, ছাতা, পাখা ও শস্য দুঃস্থদের দান",
-          "নতুন প্রতিষ্ঠান, দোকান বা শুভ বিনিয়োগের শুভ সূচনা"
+          "শ্রীবিষ্ণু ও মা লক্ষ্মীর চরণে পদ্ম ও তুলসী অর্পণ",
+          "স্বর্ণ বা রৌপ্য অলঙ্কার ক্রয়",
+          "জলভরা কলসি, ছাতা ও খাদ্য দান",
+          "নতুন ব্যবসা বা গৃহ-সঙ্কল্প শুরু"
         ],
         "hi": [
-          "भगवान विष्णु और मां लक्ष्मी का कनकधारा स्तोत्र से पूजन करें",
-          "सोने-चांदी के आभूषण अथवा नए बर्तन क्रय करना अत्यंत शुभ माना जाता है",
-          "मिट्टी का घड़ा, पंखा, छाता, जौ और शीतल जल का दान करें",
-          "नवीन व्यापार, गृह प्रवेश या वाहन क्रय का अबूझ मुहूर्त लाभ उठाएं"
+          "श्री विष्णु-लक्ष्मी पूजन व कनकधारा स्तोत्र पाठ",
+          "सोने-चांदी या नए पात्रों का क्रय",
+          "जल का घड़ा, पंखा, छाता व अन्न दान",
+          "नए कार्य व निवेश का अबूझ मुहूर्त"
+        ]
+      }
+    },
+    {
+      "id": "jamai-shashthi",
+      "name": {
+        "en": "Jamai Shashthi & Aranya Shashthi",
+        "bn": "জামাই ষষ্ঠী (অরণ্য ষষ্ঠী)",
+        "hi": "अरण्य षष्ठी (जमाई षष्ठी)"
+      },
+      "dateStr": "2028-05-29",
+      "date": {
+        "en": "May 29, 2028",
+        "bn": "২৯ মে, ২০২৮",
+        "hi": "२९ मई २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Jyeshtha Shukla Shashthi",
+        "bn": "জ্যৈষ্ঠ শুক্লা ষষ্ঠী",
+        "hi": "ज्येष्ठ शुक्ल षष्ठी"
+      },
+      "tithi_window": "6:26 AM – 4:22 AM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Family & Progeny",
+        "bn": "পারিবারিক বন্ধন",
+        "hi": "पारिवारिक पर्व"
+      },
+      "accentColor": "#059669",
+      "muhurat": {
+        "en": "Auspicious Morning: 4:51 AM – 7:51 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:51 AM – 7:51 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:51 AM – 7:51 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Jyeshtha",
+        "bn": "জ্যৈষ্ঠ",
+        "hi": "ज्येष्ठ"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Pushya",
+        "bn": "পুষ্যা",
+        "hi": "पुष्य"
+      },
+      "remedy": {
+        "en": "Jupiter & Putrakaraka Blessing: Tie turmeric-dyed sacred thread (Shaat) and offer seasonal mango/jackfruit to elders.",
+        "bn": "সন্তান ও দাম্পত্য মঙ্গল: মা ষষ্ঠীর হলুদ সুতো ধারণ করে আম-জাম-কাঁঠাল ও তালের পাখা দিয়ে আশীর্বাদ গ্রহণ করুন।",
+        "hi": "संतान व सुख उपाय: माता षष्ठी को मौसमी फल अर्पित कर बड़ों से रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ षष्ठी देव्यै नमस्तस्यै वरेण्यै वरदायै च ॥",
+      "desc": {
+        "en": "Revered Bengali family observance honoring Devi Shashthi (guardian of children and progeny) alongside warm family feasts welcoming daughters and sons-in-law.",
+        "bn": "সন্তান ও পরিবারের মঙ্গল কামনায় মা ষষ্ঠীর পবিত্র ব্রত এবং কন্যা-জামাতার দীর্ঘায়ু ও সৌভাগ্য কামনায় হলুদ সুতো (ষাট বাঁধা) ও উৎসবের ভোজ।",
+        "hi": "संतान व परिवार के कल्याण की अधिष्ठात्री माता षष्ठी की आराधना और परिवार मिलन का पावन लोकपर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Aranya Shashthi Puja under banyan/sacred altar",
+          "Tie turmeric-dipped cotton thread blessing children & son-in-law",
+          "Cool with hand-held palm fan chanting 'Shaat'",
+          "Share traditional seasonal mango & sweets feast"
+        ],
+        "bn": [
+          "বটতলা বা গৃহমন্দিরে মা ষষ্ঠীর অরণ্যষষ্ঠী পূজা",
+          "হলুদ সুতো (ষাট) বেঁধে দূর্বা-ধান দিয়ে আশীর্বাদ",
+          "তালপাতার পাখার হাওয়া ও ফোঁটা প্রদান",
+          "আম-জাম-লিচু-কাঁঠাল ও প্রীতিভোজ"
+        ],
+        "hi": [
+          "माता षष्ठी का पूजन कर परिवार कल्याण की प्रार्थना",
+          "हल्दी रंगे रक्षासूत्र बांधना",
+          "बड़ों से आशीर्वाद ग्रहण",
+          "मौसमी फल व पारंपरिक भोजन"
         ]
       }
     },
@@ -3876,25 +7563,26 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "id": "jagannath-rath-yatra",
       "name": {
         "en": "Jagannath Rath Yatra",
-        "bn": "জগন্নাথ রথযাত্রা",
+        "bn": "শ্রীজগন্নাথ রথযাত্রা",
         "hi": "जगन्नाथ रथयात्रा"
       },
-      "dateStr": "2028-06-23",
+      "dateStr": "2028-06-24",
       "date": {
-        "en": "June 23, 2028",
-        "bn": "২৩ জুন, ২০২৮",
-        "hi": "२३ जून २०२८"
+        "en": "June 24, 2028",
+        "bn": "২৪ জুন, ২০২৮",
+        "hi": "२४ जून २०२८"
       },
       "dayOfWeek": {
-        "en": "Friday",
-        "bn": "শুক্রবার",
-        "hi": "शुक्रवार"
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
       },
       "tithi": {
         "en": "Ashadha Shukla Dwitiya",
         "bn": "আষাঢ় শুক্লা দ্বিতীয়া",
         "hi": "आषाढ़ शुक्ल द्वितीया"
       },
+      "tithi_window": "9:52 PM – 7:29 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Sacred Chariot",
@@ -3903,34 +7591,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EA580C",
       "muhurat": {
-        "en": "Rath Taan / Chariot Pulling: 02:45 PM – 06:15 PM",
-        "bn": "রথটান মুহূর্ত: দুপুর ০২:৪৫ – সন্ধ্যা ০৬:১৫",
-        "hi": "रथ खींचने का समय: दोपहर 02:45 – सायं 06:15"
+        "en": "Auspicious Morning: 4:53 AM – 7:53 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:53 AM – 7:53 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:53 AM – 7:53 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Punarvasu",
+        "bn": "পুনর্বসু",
+        "hi": "पुनर्वसु"
+      },
+      "remedy": {
+        "en": "Pitra & Moksha Grace: Chant 'Jai Jagannath' offering Tulsi-malpua prasad and feeding pilgrims.",
+        "bn": "গুরু কৃপা ও পাপক্ষয়: তুলসীপত্রসহ মালপোয়া/গজা নিবেদন ও 'জয় জগন্নাথ' কীর্তনে গৃহের অশান্তি দূর হয়।",
+        "hi": "गुरु व भक्ति कृपा: तुलसी दल सहित मालपुआ/खाजा का भोग लगाकर महाप्रसाद बांटें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ रथे तु वामनं दृष्ट्वा पुनर्जन्म न विद्यते । ॐ जगन्नाथाय नमः ॥",
       "desc": {
-        "en": "Lord Jagannath, Balabhadra, and Devi Subhadra journey from the sacred Puri temple to the Gundicha temple on grand wooden chariots. Touching or pulling the sacred ropes bestows liberation.",
-        "bn": "শ্রীক্ষেত্র পুরীধামে মহাপ্রভু জগন্নাথ, বলভদ্র ও মা সুভদ্রার রাজকীয় রথে চড়ে মাসির বাড়ি গুণ্ডিচা যাত্রা। রথের রশি স্পর্শ করা পরম সৌভাগ্য ও মুক্তির সোপান।",
-        "hi": "पुरी में महाप्रभु जगन्नाथ, बलभद्र और देवी सुभद्रा की भव्य रथयात्रा। नंदीघोष, तालध्वज और दर्पदलन रथों के दर्शन और रस्सियों को खींचने से मोक्ष प्राप्ति।"
+        "en": "Lord Jagannath, Balabhadra, and Devi Subhadra ride grand wooden chariots to Gundicha Temple. Beholding the Lord on His chariot grants spiritual liberation.",
+        "bn": "শ্রীক্ষেত্র পুরী ও সর্বত্র মহাপ্রভু জগন্নাথ, বলভদ্র ও মা সুভদ্রার রাজকীয় রথযাত্রা। রথের রশি স্পর্শ করা পরম সৌভাগ্যের প্রতীক।",
+        "hi": "पुरी सहित सर्वत्र महाप्रभु जगन्नाथ, बलभद्र व देवी सुभद्रा की भव्य रथयात्रा। रथ के दर्शन और रस्सी खींचने से मोक्ष प्राप्ति।"
       },
       "rituals": {
         "en": [
-          "Pull the chariot ropes with deep devotion chanting 'Jai Jagannath!'",
-          "Offer Chhappan Bhog, Malpua, and Khaja to the Lord of the Universe",
-          "Sing sacred Kirtans and perform Chhera Pahanra sweeping with golden broom",
-          "Distribute sacred Mahaprasad to all pilgrims"
+          "Pull the chariot ropes chanting 'Jai Jagannath'",
+          "Offer Chhappan Bhog, Malpua & Khaja",
+          "Sing Harinam Sankirtan with Mridanga",
+          "Receive & distribute Mahaprasad"
         ],
         "bn": [
-          "'জয় জগন্নাথ' রবে ভক্তিভরে রথের পবিত্র রশি আকর্ষণ",
-          "জগন্নাথ দেবের উদ্দেশ্যে ৫৬ ভোগ, মালপোয়া ও গজাপ্রসাদ নিবেদন",
-          "হরি সংকীর্তন ও মৃদঙ্গ ধ্বনিতে রথযাত্রার শোভাযাত্রায় অংশগ্রহণ",
-          "সকল ভক্তদের মাঝে আনন্দ সহকারে মহাপ্রসাদ বিতরণ"
+          "ভক্তিভরে রথের পবিত্র রশি টানা",
+          "৫৬ ভোগ, মালপোয়া ও খাজা-গজা নিবেদন",
+          "মৃদঙ্গ-করতাল সহ হরিনাম সংকীর্তন",
+          "ভক্তদের মধ্যে মহাপ্রসাদ বিতরণ"
         ],
         "hi": [
-          "'जय जगन्नाथ' के जयघोष के साथ रथ की रस्सियों को खींचें",
-          "भगवान जगन्नाथ को छप्पन भोग, मालपुआ और खाजा का भोग लगाएं",
-          "संकीर्तन और मृदंग की थाप पर भक्ति नृत्य",
-          "जगन्नाथ जी के पवित्र महाप्रसाद का श्रद्धायुक्त ग्रहण व वितरण"
+          "भक्तिपूर्वक रथ की रस्सी खींचना",
+          "छप्पन भोग, मालपुआ व खाजा अर्पण",
+          "भजन-संकीर्तन में सहभागिता",
+          "महाप्रसाद ग्रहण व वितरण"
         ]
       }
     },
@@ -3941,22 +7648,23 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "গুরু পূর্ণিমা (ব্যাস পূজা)",
         "hi": "गुरु पूर्णिमा (व्यास पूजा)"
       },
-      "dateStr": "2028-07-05",
+      "dateStr": "2028-07-06",
       "date": {
-        "en": "July 5, 2028",
-        "bn": "৫ জুলাই, ২০২৮",
-        "hi": "५ जुलाई २०२८"
+        "en": "July 6, 2028",
+        "bn": "৬ জুলাই, ২০২৮",
+        "hi": "६ जुलाई २०२८"
       },
       "dayOfWeek": {
-        "en": "Wednesday",
-        "bn": "বুধবার",
-        "hi": "बुधवार"
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
       },
       "tithi": {
-        "en": "Ashadha Purnima",
+        "en": "Ashadha Shukla Purnima",
         "bn": "আষাঢ়ী পূর্ণিমা",
         "hi": "आषाढ़ पूर्णिमा"
       },
+      "tithi_window": "11:04 PM – 11:40 PM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Spiritual Grace",
@@ -3965,60 +7673,80 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#8B5CF6",
       "muhurat": {
-        "en": "Guru Paduka Puja: 06:12 AM – 11:20 AM",
-        "bn": "শ্রীগুরু পাদুকাপূজা: সকাল ০৬:১২ – সকাল ১১:২০",
-        "hi": "गुरु पादुका पूजन: प्रातः 06:12 – 11:20"
+        "en": "Auspicious Morning: 4:57 AM – 7:57 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:57 AM – 7:57 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:57 AM – 7:57 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Mula",
+        "bn": "মূলা",
+        "hi": "मूल"
+      },
+      "remedy": {
+        "en": "Jupiter & Moon Balance (Siddh Sutra #56): Apply saffron/turmeric tilak, offer yellow sweets/kheer to Guru/elders.",
+        "bn": "বৃহস্পতি ও চন্দ্র শান্তি (সূত্র #৫৬): কপালে কেশর-হলুদের তিলক পরুন এবং গুরু বা গুরুজনকে হলুদ মিষ্টি ও পায়েস অর্পণ করুন।",
+        "hi": "गुरु व चंद्र बल (सूत्र #56): माथे पर हल्दी-केसर का तिलक लगाएं व गुरुजनों को पीली मिठाई व खीर भेंट करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः । गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
       "desc": {
-        "en": "Sacred day of gratitude dedicated to the Guru, who dispels the darkness of ignorance. Also marks the birth anniversary of Maharishi Veda Vyasa, compiler of the four Vedas and Mahabharata.",
-        "bn": "অজ্ঞানতার অন্ধকার দূরকারী সদগুরুর শ্রীচরণে কৃতজ্ঞতা ও প্রণতি জ্ঞাপনের পরম পবিত্র দিন। মহর্ষি বেদব্যাসের পুণ্য জন্মজয়ন্তী ও ব্যাস পূজা।",
-        "hi": "अज्ञान रूपी अंधकार से ज्ञान रूपी प्रकाश की ओर ले जाने वाले सदगुरु के प्रति कृतज्ञता ज्ञापन का महापर्व। महर्षि वेदव्यास जयंती व व्यास पूर्णिमा।"
+        "en": "Reverent gratitude to spiritual teachers and Maharishi Veda Vyasa, compiler of the four Vedas, Brahma Sutras, and Mahabharata.",
+        "bn": "অজ্ঞানতার অন্ধকার দূরকারী সদগুরুর শ্রীচরণে প্রণতি এবং মহর্ষি বেদব্যাসের পুণ্য জন্মজয়ন্তী উৎসব।",
+        "hi": "सद्गुरु के प्रति कृतज्ञता व समर्पण का महापर्व तथा महामुनि महर्षि वेदव्यास जी का पावन प्राकट्य दिवस।"
       },
       "rituals": {
         "en": [
-          "Perform Guru Paduka Puja with sandalwood, flowers, and deep gratitude",
-          "Offer Dakshina, fruits, and yellow robes to your spiritual teacher",
-          "Chant Guru Gita and meditate on the transcendent wisdom imparted by the master",
-          "Seek Guru's blessings for spiritual awakening and righteous life conduct"
+          "Perform Guru Paduka Puja with sandalwood",
+          "Offer yellow cloth, fruits & Dakshina",
+          "Chant Guru Gita & meditate in silence",
+          "Seek Guru's blessings for righteous conduct"
         ],
         "bn": [
-          "সদগুরুর শ্রীপাদুকা বা ছবিতে চন্দন, পুষ্প ও ভক্তিঅশ্রু দিয়ে পূজা নিবেদন",
-          "গুরুদেবকে বস্ত্র, ফলমূল ও সাধ্যমতো গুরুদক্ষিণা প্রদান",
-          "গুরুগীতা পাঠ ও গুরুর দেওয়া মূলমন্ত্র একাগ্রচিত্তে জপ",
-          "জ্ঞান ও আধ্যাত্মিক উন্নতির কামনায় গুরুর চরণধূলি গ্রহণ"
+          "শ্রীগুরু পাদুকায় চন্দন ও পুষ্পাঞ্জলি",
+          "বস্ত্র, ফলমূল ও গুরুদক্ষিণা অর্পণ",
+          "গুরুগীতা পাঠ ও জপ-ধ্যান",
+          "সদগুরু ও পিতামাতার চরণস্পর্শ"
         ],
         "hi": [
-          "गुरुदेव के चरणों का पाद्य-अर्घ्य से पूजन कर चरणामृत ग्रहण करें",
-          "गुरु दक्षिणा, वस्त्र और फल श्रद्धापूर्वक अर्पित करें",
-          "गुरु गीता, उपनिषद अथवा गुरु मंत्र का शांत मन से जप करें",
-          "जीवन में सदमार्ग पर चलने का संकल्प लें"
+          "गुरु पादुका पूजन कर चरणामृत लें",
+          "पीले वस्त्र, फल व गुरु दक्षिणा भेंट करें",
+          "गुरु गीता व गुरु मंत्र का जप",
+          "बड़ों व शिक्षकों का सम्मान करें"
         ]
       }
     },
     {
       "id": "raksha-bandhan",
       "name": {
-        "en": "Raksha Bandhan",
-        "bn": "রাখীবন্ধন মহোৎসব",
-        "hi": "रक्षाबंधन"
+        "en": "Raksha Bandhan (Jhulan Purnima)",
+        "bn": "রাখীবন্ধন ও ঝুলন পূর্ণিমা",
+        "hi": "रक्षाबंधन (श्रावणी पूर्णिमा)"
       },
-      "dateStr": "2028-08-04",
+      "dateStr": "2028-08-05",
       "date": {
-        "en": "August 4, 2028",
-        "bn": "৪ আগস্ট, ২০২৮",
-        "hi": "४ अगस्त २०२८"
+        "en": "August 5, 2028",
+        "bn": "৫ আগস্ট, ২০২৮",
+        "hi": "५ अगस्त २०२८"
       },
       "dayOfWeek": {
-        "en": "Friday",
-        "bn": "শুক্রবার",
-        "hi": "शुक्रवार"
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
       },
       "tithi": {
-        "en": "Shravana Purnima",
+        "en": "Shravana Shukla Purnima",
         "bn": "শ্রাবণী পূর্ণিমা",
         "hi": "श्रावण पूर्णिमा"
       },
+      "tithi_window": "11:51 AM – 1:39 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Sacred Bond",
@@ -4027,41 +7755,64 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#0284C7",
       "muhurat": {
-        "en": "Aparahna Rakhi Threading: 01:42 PM – 04:18 PM",
-        "bn": "রাখী বাঁধার অপরাহ্ন মুহূর্ত: দুপুর ০১:৪২ – বিকাল ০৪:১৮",
-        "hi": "राखी बांधने का मुहूर्त: दोपहर 01:42 – सायं 04:18"
+        "en": "Aparahna Muhurat: 1:00 PM – 1:39 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 1:00 PM – 1:39 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 1:00 PM – 1:39 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Shravana",
+        "bn": "শ্রাবণ",
+        "hi": "श्रावण"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Shravana",
+        "bn": "শ্রবণা",
+        "hi": "श्रवण"
+      },
+      "remedy": {
+        "en": "Moon & Mars Shield (Siddh Sutra): Tie sacred silk/cotton Rakhi avoiding Bhadra Kaal; offer kheer to Moon in evening.",
+        "bn": "চন্দ্র-মঙ্গল সমন্বয়: ভদ্রা বর্জন করে রাখী বাঁধুন ও সন্ধ্যায় চন্দ্রকে পায়েস ভোগ দিয়ে পরিবারের শান্তি কামনা করুন।",
+        "hi": "चंद्र-मंगल संतुलन: भद्रा त्यागकर रक्षासूत्र बांधें व संध्या में चंद्रमा को खीर अर्पित करें।"
+      },
+      "caution": {
+        "en": "Bhadra (Vishti Karana) Caution: 11:51 AM – 12:43 AM (+1d). Tie Rakhi / light Holika strictly after Bhadra concludes.",
+        "bn": "ভদ্রা কাল (বিষ্টি করণ) সতর্কতা: 11:51 AM – 12:43 AM (+1d)। এই সময় এড়িয়ে রাখী বা হোলিকা দহন করুন।",
+        "hi": "भद्रा (विष्टि करण) सावधानी: 11:51 AM – 12:43 AM (+1d)। भद्रा समाप्ति के उपरांत ही राखी या होलिका दहन शुभ है।"
+      },
+      "is_adhika": false,
       "shloka": "॥ येन बद्धो बली राजा दानवेन्द्रो महाबलः । तेन त्वामनुबध्नामि रक्षे मा चल मा चल ॥",
       "desc": {
-        "en": "Celebration of the sacred, eternal bond of love, protection, and duty between brothers and sisters. Sisters tie the consecrated Raksha thread on their brothers' wrists praying for their long life.",
-        "bn": "ভাই-বোনের স্নেহ, প্রীতি ও সুরক্ষার চিরন্তন পবিত্র বন্ধন। বোনেরা ভাইদের মঙ্গল কামনায় হাতে রাখী বেঁধে দেয় এবং ভাইয়েরা আজীবন রক্ষার শপথ গ্রহণ করে।",
-        "hi": "भाई-बहन के असीम स्नेह, विश्वास और सुरक्षा का पावन पर्व। बहनें भाई की कलाई पर रक्षासूत्र बांधकर दीर्घायु की कामना करती हैं।"
+        "en": "Celebration of sacred love and lifelong protection between brothers and sisters, strictly performed after Bhadra Kaal ends, alongside Shravani Upakarma.",
+        "bn": "ভাই-বোনের স্নেহ ও সুরক্ষার পবিত্র বন্ধন এবং শ্রীরাধাকৃষ্ণের ঝুলন যাত্রার পূর্ণিমা। ভদ্রা কাল বর্জন করে রাখীবন্ধন শাস্ত্রসম্মত।",
+        "hi": "भाई-बहन के असीम स्नेह, विश्वास और रक्षासूत्र का पावन पर्व — भद्रा काल का त्याग कर शुभ अपराह्न/प्रदोष में राखी बांधी जाती है।"
       },
       "rituals": {
         "en": [
-          "Prepare Aarti thali with Akshat, Roli, Diya, Sweets, and consecrated Rakhi",
-          "Apply Tilak on brother's forehead, tie Rakhi on right wrist, and perform Aarti",
-          "Feed sweets and exchange heartfelt blessings and gifts of protection",
-          "Avoid tying Rakhi during inauspicious Bhadra Kaal window"
+          "Verify Bhadra Kaal has ended before tying Rakhi",
+          "Prepare Aarti thali with Roli, Akshat, Diya & Sweets",
+          "Apply Tilak, tie Rakhi on right wrist & perform Aarti",
+          "Exchange blessings and protective gifts"
         ],
         "bn": [
-          "পূজার থালিতে চন্দন, ধান-দূর্বা, প্রদীপ, মিষ্টি ও রাখী সাজিয়ে আরতি",
-          "ভাইয়ের কপালে চন্দনের ফোঁটা ও তিলক পরিয়ে ডানহাতে রাখীবন্ধন",
-          "মিষ্টি খাইয়ে ভাইয়ের দীর্ঘায়ু ও সুস্বাস্থ্য কামনা করা",
-          "ভদ্রা কাল এড়িয়ে শুভ অপরাহ্নে রাখীবন্ধন সম্পন্ন করা"
+          "ভদ্রা কাল শেষ হওয়ার পর রাখী বাঁধার প্রস্তুতি",
+          "থালিতে চন্দন, ধান-দূর্বা, প্রদীপ ও মিষ্টি সাজান",
+          "ভাইয়ের কপালে তিলক পরিয়ে ডান হাতে রাখী বাঁধুন",
+          "মিষ্টিমুখ ও আশীর্বাদ বিনিময়"
         ],
         "hi": [
-          "थाल में रोली, अक्षत, दीपक, मिष्ठान्न और राखी सजाकर आरती करें",
-          "भाई के मस्तक पर तिलक लगाकर दाहिने हाथ में रक्षासूत्र बांधें",
-          "मुंह मीठा कराएं और भाई रक्षा का संकल्प व उपहार भेंट करे",
-          "भद्रा काल का त्याग कर शुभ चौघड़िया या अपराह्न में ही राखी बांधें"
+          "भद्रा काल समाप्ति की पुष्टि के बाद ही राखी बांधें",
+          "रोली, अक्षत, दीपक व मिष्ठान्न से आरती थाल सजाएं",
+          "भाई को तिलक कर दाहिने हाथ में राखी बांधें",
+          "मिष्ठान्न व रक्षा का संकल्प साझा करें"
         ]
       }
     },
     {
       "id": "krishna-janmashtami",
       "name": {
-        "en": "Krishna Janmashtami",
+        "en": "Sri Krishna Janmashtami",
         "bn": "শ্রীকৃষ্ণ জন্মাষ্টমী",
         "hi": "श्री कृष्ण जन्माष्टमी"
       },
@@ -4077,46 +7828,66 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "रविवार"
       },
       "tithi": {
-        "en": "Bhadrapada Krishna Ashtami",
-        "bn": "ভাদ্রপদ কৃষ্ণাষ্টমী (রোহিণী নক্ষত্র)",
-        "hi": "भाद्रपद कृष्ण अष्टमी"
+        "en": "Krishna Ashtami (Nishita Kaal)",
+        "bn": "কৃষ্ণাষ্টমী (নিশীথ কাল)",
+        "hi": "कृष्ण अष्टमी (निशीथ काल)"
       },
+      "tithi_window": "4:43 AM – 5:37 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Lord of Gita",
         "bn": "ভগবান শ্রীকৃষ্ণ",
-        "hi": "नटखट नंदलाल"
+        "hi": "नंदलाल"
       },
       "accentColor": "#06B6D4",
       "muhurat": {
-        "en": "Nishita Kaal Janmotsav: 11:58 PM – 12:44 AM",
-        "bn": "নিশীথ কাল জন্মমুহূর্ত: রাত ১১:৫৮ – রাত ১২:৪৪",
-        "hi": "निशीथ काल पूजा: रात्रि 11:58 – 12:44"
+        "en": "Nishita Kaal: 11:17 PM – 12:05 AM (+1d)",
+        "bn": "নিশীথ কাল পূজা: 11:17 PM – 12:05 AM (+1d)",
+        "hi": "निशीथ काल पूजा: 11:17 PM – 12:05 AM (+1d)"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Shravana",
+        "bn": "শ্রাবণ",
+        "hi": "श्रावण"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Krittika",
+        "bn": "কৃত্তিকা",
+        "hi": "कृत्तिका"
+      },
+      "remedy": {
+        "en": "Moon & Progeny Blessing (Sutra): Offer Tulsi leaf with Makhan-Mishri & silver flute to Bal Gopal for children's wellbeing.",
+        "bn": "সন্তান ও চন্দ্র কৃপা: নাড়ুগোপালকে তুলসীপত্রসহ মাখন-মিশ্রি নিবেদন করলে গৃহে সুখ ও সন্তানের উন্নতি হয়।",
+        "hi": "संतान व चंद्र बल: बाल गोपाल को तुलसी दल सहित माखन-मिश्री अर्पित करने से संतान व पारिवारिक सुख बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ वसुदेवसुतं देवं कंसचाणूरमर्दनम् । देवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम् ॥",
       "desc": {
-        "en": "Divine midnight advent of Lord Sri Krishna, supreme personality of Godhead and speaker of the Bhagavad Gita, born to destroy tyranny and re-establish Sanatana Dharma. Celebrated with fasting, jhula, and Dahi Handi.",
-        "bn": "ভগবান শ্রীকৃষ্ণের মথুরার কারাগারে ভাদ্র কৃষ্ণাষ্টমীর গভীর নিশীথে শুভাগমন। অহোরাত্র উপবাস, ঝুলন দোলানো, মাখনের ভোগ এবং আনন্দময় জন্মাষ্টমী মহোৎসব।",
-        "hi": "द्वापर युग में रोहिणी नक्षत्र की आधी रात को भगवान श्री कृष्ण का प्राकट्य। उपवास, लड्डू गोपाल का पंचामृत अभिषेक, झूला झुलाना और दही हांडी।"
+        "en": "Midnight incarnation of Lord Sri Krishna (8th avatar of Vishnu and speaker of the Bhagavad Gita). Celebrated with fasting till Nishita Kaal, Jhula, and Panchamrit Abhishek.",
+        "bn": "ভগবান শ্রীকৃষ্ণের মথুরায় গভীর নিশীথে পুণ্য আবির্ভাব তিথি। সারাদিন উপবাস, মধ্যরাত্রিতে গোপাল অভিষেক, ঝুলন ও মাখন-মিশ্রি ভোগ।",
+        "hi": "रोहिणी संयोग और निशीथ काल में भगवान श्री कृष्ण का पावन प्राकट्य। दिनभर व्रत, मध्यरात्रि पंचामृत अभिषेक और माखन-मिश्री भोग।"
       },
       "rituals": {
         "en": [
-          "Observe day-long fast until midnight avatar moment",
-          "Abhishek of Bal Gopal with milk, curd, ghee, honey, and fragrant Yamuna jal",
-          "Decorate swing (Jhula) with peacock feathers, butter (Makhan), and Tulsi leaves",
-          "Chant 'Hare Krishna Mahamantra' and recite Bhagavad Gita Chapter 4"
+          "Fast calmly through daytime till midnight Janmotsav",
+          "Abhishek of Bal Gopal with Panchamrit using conch shell",
+          "Offer Makhan, Mishri, Dhaniya Panjiri & Tulsi",
+          "Chant Hare Krishna Mahamantra & Gita Chapter 4"
         ],
         "bn": [
-          "মধ্যরাত্রি পর্যন্ত উপবাস ও কৃষ্ণনাম সংকীর্তন",
-          "লাড্ডু গোপালের বিগ্রহে শঙ্খ দিয়ে পঞ্চামৃত ও গঙ্গাজল অভিষেক",
-          "ময়ূরপুচ্ছ, নবনীত (মাখন) ও মিশ্রি সহযোগে সুসজ্জিত দোলনায় দোল দেওয়া",
-          "'হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে' মহামন্ত্র জপ"
+          "মধ্যরাত্রি পর্যন্ত উপবাস ও হরিনাম সংকীর্তন",
+          "শঙ্খ দিয়ে গোপালের পঞ্চামৃত অভিষেক",
+          "তুলসীসহ মাখন-মিশ্রি ও তালক্ষীর ভোগ",
+          "হরে কৃষ্ণ মহামন্ত্র ও গীতা চতুর্থ অধ্যায় পাঠ"
         ],
         "hi": [
-          "दिन भर व्रत रखकर भगवान कृष्ण की लीलाओं का श्रवण करें",
-          "मध्यरात्रि में शंख में गंगाजल व पंचामृत भरकर बाल गोपाल का अभिषेक करें",
-          "सुंदर पालने में झुलाएं, माखन-मिश्री, धनिए की पंजीरी का भोग लगाएं",
-          "हरे कृष्ण महामंत्र का अखंड कीर्तन और आरती संपन्न करें"
+          "मध्यरात्रि तक व्रत व कृष्ण भजन कीर्तन",
+          "शंख द्वारा पंचामृत व गंगाजल अभिषेक",
+          "तुलसी दल सहित माखन-मिश्री व धनिए की पंजीरी भोग",
+          "हरे कृष्ण महामंत्र जप व आरती"
         ]
       }
     },
@@ -4124,7 +7895,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "id": "ganesh-chaturthi",
       "name": {
         "en": "Ganesh Chaturthi (Vinayaka Chavithi)",
-        "bn": "গণেশ চতুর্থী",
+        "bn": "শ্রীগণেশ চতুর্থী",
         "hi": "गणेश चतुर्थी (विनायक चतुर्थी)"
       },
       "dateStr": "2028-08-23",
@@ -4139,10 +7910,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "बुधवार"
       },
       "tithi": {
-        "en": "Bhadrapada Shukla Chaturthi",
-        "bn": "ভাদ্রপদ শুক্লা চতুর্থী",
-        "hi": "भाद्रपद शुक्ल चतुर्थी"
+        "en": "Bhadrapada Shukla Chaturthi (Madhyahna)",
+        "bn": "ভাদ্র শুক্লা চতুর্থী (মধ্যাহ্ন)",
+        "hi": "भाद्रपद शुक्ल चतुर्थी (मध्याह्न)"
       },
+      "tithi_window": "5:10 AM – 1:55 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Vighnaharta",
@@ -4151,49 +7923,564 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EF4444",
       "muhurat": {
-        "en": "Madhyahna Ganesha Puja: 11:04 AM – 01:32 PM",
-        "bn": "মধাহ্ন গণেশ পূজা মুহূর্ত: সকাল ১১:০৪ – দুপুর ০১:৩২",
-        "hi": "मध्याह्न गणेश पूजा: 11:04 AM – 01:32 PM"
+        "en": "Madhyahna Puja: 10:22 AM – 12:55 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:22 AM – 12:55 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:22 AM – 12:55 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Bhadrapada",
+        "bn": "ভাদ্র",
+        "hi": "भाद्रपद"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Ketu & Obstacle Removal (Lal Kitab + Sutra): Recite Ganapati Atharvashirsha and avoid moon-sighting at night on Shukla Chaturthi.",
+        "bn": "কেতু ও বাধা-নাশ উপায়: ২১টি দূর্বা নিবেদন করে গণপতি অথর্বশীর্ষ পাঠ এবং আজ রাতে চন্দ্রদর্শন বর্জন শাস্ত্রসম্মত।",
+        "hi": "केतु व विघ्न निवारण: 21 दूर्वा अर्पित कर गणपति अथर्वशीर्ष पाठ करें और भाद्रपद शुक्ल चतुर्थी को चंद्र दर्शन से बचें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
       "desc": {
-        "en": "Advent of Lord Ganesha, embodiment of intellect, auspicious beginnings, and remover of all obstacles (Vighnaharta). Celebrated with Pranapratistha of clay murtis and offering of Modakas.",
-        "bn": "সিদ্ধিদাতা গণেশের পুণ্য জন্মতিথি। সর্ববিঘ্ন বিনাশক ও সর্বাগ্রে পূজিত শ্রীগণেশের মূর্তি প্রতিষ্ঠা, মোদক নিবেদন এবং আনন্দময় উৎসব।",
-        "hi": "बुद्धि, रिद्धि-सिद्धि के दाता भगवान श्री गणेश का प्राकट्य दिवस। मिट्टी की मूर्ति की प्राण-प्रतिष्ठा, 21 मोदक व दूर्वा अर्पण।"
+        "en": "Midday advent of Lord Ganesha, remover of all obstacles and lord of wisdom. Devotees perform Pranapratistha of eco-friendly clay idols with 21 Durva grass blades & Modak.",
+        "bn": "সিদ্ধিদাতা ও বিঘ্নহর্তা শ্রীগণেশের মধ্যাহ্ন আবির্ভাব। মৃন্ময় মূর্তি প্রতিষ্ঠা, ২১টি দূর্বা, রক্তজবা ও মোদক নিবেদনের মহোৎসব।",
+        "hi": "बुद्धि व रिद्धि-सिद्धि के दाता भगवान श्री गणेश का प्राकट्य दिवस। मिट्टी की प्रतिमा की प्राण-प्रतिष्ठा, 21 दूर्वा व मोदक अर्पण।"
       },
       "rituals": {
         "en": [
-          "Establish eco-friendly clay Ganesha idol facing East during Madhyahna",
-          "Offer 21 blades of fresh Durva grass, red Hibiscus flowers, and Chandan",
-          "Offer freshly steamed Modakas, Laddoos, and Panchamrit",
-          "Recite Sri Ganapati Atharvashirsha Upanishad and Sankat Nashan Stotra"
+          "Install clay Ganesha idol facing East in Madhyahna",
+          "Offer 21 fresh Durva grass blades & red hibiscus",
+          "Present steamed Modakas & Laddoos",
+          "Recite Ganapati Atharvashirsha Upanishad"
         ],
         "bn": [
-          "মাটির তৈরি গণেশ বিগ্রহ স্থাপন করে প্রাণপ্রতিষ্ঠা ও ধ্যান",
-          "২১টি দূর্বাঘাস, রক্তজবা ও রক্তচন্দন দিয়ে পূজা সমর্পণ",
-          "মোদক, লাড্ডু ও পঞ্চামৃত ভোগ নিবেদন",
-          "শ্রী গণপতি অথর্বশীর্ষ স্তোত্র পাঠ ও সঙ্কটনাশন স্তোত্র জপ"
+          "মধ্যাহ্নে পূর্বমুখী মাটির গণেশ মূর্তি স্থাপন",
+          "২১টি দূর্বাঘাস ও লাল জবাফুল সমর্পণ",
+          "মোদক, লাড্ডু ও পঞ্চামৃত ভোগ",
+          "গণপতি অথর্বশীর্ষ ও সঙ্কটনাশন স্তোত্র পাঠ"
         ],
         "hi": [
-          "मध्याह्न काल में भगवान गणेश की प्रतिमा स्थापित कर षोडशोपचार पूजन करें",
-          "21 दूर्वा दल, लाल गुड़हल पुष्प और सिंदूर अर्पित करें",
-          "मोदक और मोतीचूर के लड्डू का प्रिय भोग लगाएं",
-          "गणपति अथर्वशीर्ष का 11 बार पाठ करें"
+          "मध्याह्न काल में मिट्टी के गणेश की स्थापना",
+          "21 दूर्वा दल व लाल गुड़हल अर्पित करें",
+          "मोदक व लड्डू का भोग लगाएं",
+          "गणपति अथर्वशीर्ष का पाठ करें"
+        ]
+      }
+    },
+    {
+      "id": "mahalaya",
+      "name": {
+        "en": "Mahalaya (Sarvapitri Amavasya)",
+        "bn": "মহালয়া (সর্বপিতৃ অমাবস্যা)",
+        "hi": "महालय (सर्वपितृ अमावस्या)"
+      },
+      "dateStr": "2028-09-18",
+      "date": {
+        "en": "September 18, 2028",
+        "bn": "১৮ সেপ্টেম্বর, ২০২৮",
+        "hi": "१८ सितंबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Pitru Paksha Amavasya (Debipaksha Eve)",
+        "bn": "মহালয়া অমাবস্যা (দেবীপক্ষের সূচনা)",
+        "hi": "सर्वपितृ अमावस्या (पितृ विसर्जन)"
+      },
+      "tithi_window": "3:47 AM – 11:53 PM",
+      "category": "vrat",
+      "badge": {
+        "en": "Pitru Tarpan & Devi",
+        "bn": "পিতৃতর্পণ ও দেবীপক্ষ",
+        "hi": "पितृपक्ष समापन"
+      },
+      "accentColor": "#475569",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:43 PM – 3:10 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:43 PM – 3:10 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:43 PM – 3:10 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Bhadrapada",
+        "bn": "ভাদ্র",
+        "hi": "भाद्रपद"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Purva Phalguni",
+        "bn": "পূর্বফল্গুনী",
+        "hi": "पूर्व फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Pitru Dosha & Surya-Rahu Pacification: Offer black sesame + Kusha water facing South in Aparahna and feed crows/cows.",
+        "bn": "পিতৃদোষ ও রাহু-সূর্য শান্তি: অপরাহ্নে দক্ষিণমুখী হয়ে কুশ-তিল-জল তর্পণ ও কাক/গরুকে অন্নদান পিতৃআশীর্বাদ এনে দেয়।",
+        "hi": "पितृदोष व राहु शांति: दक्षिणमुखी होकर तिल-कुश जल से तर्पण करें व कौवे-गाय को ग्रास दें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ या देवी सर्वभूतेषु मातृरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
+      "desc": {
+        "en": "Culmination of 16-day Pitru Paksha with sacred ancestor Tarpan and Chandi Path heralding Devi Paksha & Durga Puja across Bengal and India.",
+        "bn": "পিতৃপক্ষের সমাপ্তি ও দেবীপক্ষের শুভ সূচনা। ভোরবেলা পবিত্র নদীতে তর্পণ, চণ্ডীপাঠ এবং মা দুর্গার আগমনী আবাহন।",
+        "hi": "सोलह दिवसीय पितृपक्ष का समापन, समस्त पूर्वजों का तर्पण-श्राद्ध और शक्ति आराधना के नवरात्र पर्व का पावन प्रवेश द्वार।"
+      },
+      "rituals": {
+        "en": [
+          "Offer Pitru Tarpan with water & black sesame facing South",
+          "Listen to or recite Mahishasura Mardini / Chandi Path at dawn",
+          "Donate food, cloth & ghee to needy in ancestors' honor",
+          "Light evening earthen lamp outdoors guiding ancestors"
+        ],
+        "bn": [
+          "প্রভাতে নদী বা জলাশয়ে পিতৃপুরুষদের উদ্দেশ্যে তিল-জল তর্পণ",
+          "ভোরবেলা শ্রীশ্রী চণ্ডীপাঠ ও মহিষাসুরমর্দিনী শ্রবণ",
+          "পিতৃপুরুষের নামে অন্ন-বস্ত্র দান",
+          "সন্ধ্যায় গৃহপ্রাঙ্গণে প্রদীপ প্রজ্জ্বলন"
+        ],
+        "hi": [
+          "दक्षिण दिशा की ओर मुख कर पितरों को तिल-जल तर्पण",
+          "ब्राह्मण व जरूरतमंदों को सात्विक भोजन व दान",
+          "गाय, कुत्ते व कौवे को पंचबलि ग्रास दें",
+          "सायंकाल मुख्य द्वार पर पितृ-दीप जलाएं"
+        ]
+      }
+    },
+    {
+      "id": "sharad-navratri",
+      "name": {
+        "en": "Sharad Navratri (Ghatasthapana)",
+        "bn": "শারদীয়া নবরাত্রি ও কল্পারম্ভ",
+        "hi": "शारदीय नवरात्रि (घटस्थापना)"
+      },
+      "dateStr": "2028-09-19",
+      "date": {
+        "en": "September 19, 2028",
+        "bn": "১৯ সেপ্টেম্বর, ২০২৮",
+        "hi": "१९ सितंबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Pratipada",
+        "bn": "আশ্বিন শুক্লা প্রতিপদ",
+        "hi": "अश्विन शुक्ल प्रतिपदा"
+      },
+      "tithi_window": "11:53 PM – 8:00 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Nine Nights of Shakti",
+        "bn": "নবরাত্রি সূচনা",
+        "hi": "नवरात्रि आरंभ"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:24 AM – 8:24 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:24 AM – 8:24 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:24 AM – 8:24 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Uttara Phalguni",
+        "bn": "উত্তরফল্গুনী",
+        "hi": "उत्तर फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Navagraha & Shukra Strength: Light pure ghee lamp daily and recite Argala Stotram / Siddha Kunjika Stotra.",
+        "bn": "নবগ্রহ ও শুক্র সুরক্ষা: প্রতিদিন সন্ধ্যায় ঘিয়ের প্রদীপ জ্বালিয়ে অর্গলা স্তোত্র ও দেবী কবচ পাঠ করুন।",
+        "hi": "नवग्रह व शक्ति रक्षा: प्रतिदिन शुद्ध घी की अखंड ज्योत व अर्गला/कुंजिका स्तोत्र का पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
+      "desc": {
+        "en": "Beginning of nine auspicious nights honoring the Navadurga forms of Adi Shakti with Kalash Ghatasthapana, fasting, and Devi Mahatmyam.",
+        "bn": "আদি শক্তি মা দুর্গার শারদীয়া নবরাত্রি ও প্রতিপদ কল্পারম্ভ। কলস স্থাপন, নয় দিনের শুদ্ধ সাধনা ও চণ্ডীপাঠের সূচনা।",
+        "hi": "आदिशक्ति मां दुर्गा के नौ स्वरूपों की महा-आराधना का शुभारंभ। शुभ मुहूर्त में कलश स्थापना, जौ बोना व नौ दिवसीय व्रत।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Ghatasthapana with barley seeds & holy water",
+          "Light Akhand Jyoti in South-East or altar center",
+          "Worship Shailputri Maa on Day 1",
+          "Observe sattvic diet avoiding tamasic foods"
+        ],
+        "bn": [
+          "শুদ্ধ ঘটে গঙ্গাজল ও পঞ্চপল্লব সহ ঘটস্থাপন",
+          "প্রদীপ প্রজ্জ্বলন ও চণ্ডীপাঠ সূচনা",
+          "প্রথমা তিথিতে শৈলপুত্রী দেবীর পূজা",
+          "সাত্ত্বিক ও সংযমী আহার"
+        ],
+        "hi": [
+          "शुभ मुहूर्त में जौ बोकर घटस्थापना करें",
+          "अखंड ज्योत प्रज्वलित कर शैलपुत्री पूजन करें",
+          "दुर्गा सप्तशती पाठ आरंभ करें",
+          "सात्विक फलाहार व्रत का संकल्प लें"
         ]
       }
     },
     {
       "id": "durga-puja",
       "name": {
-        "en": "Durga Puja & Sharad Navratri",
-        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – দশমী)",
-        "hi": "शारदीय दुर्गा पूजा एवं विजयदशमी"
+        "en": "Durga Puja (Maha Saptami – Ashtami & Sandhi Puja)",
+        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – সন্ধিপূজা)",
+        "hi": "शारदीय दुर्गा पूजा (महाष्टमी व संधि पूजा)"
       },
-      "dateStr": "2028-09-24",
+      "dateStr": "2028-09-26",
       "date": {
-        "en": "September 24, 2028",
-        "bn": "২৪ সেপ্টেম্বর, ২০২৮",
-        "hi": "२४ सितंबर २०२८"
+        "en": "September 26, 2028",
+        "bn": "২৬ সেপ্টেম্বর, ২০২৮",
+        "hi": "२६ सितंबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Ashtami & Sandhi Kaal",
+        "bn": "আশ্বিন শুক্লা মহাষ্টমী ও সন্ধিক্ষণ",
+        "hi": "अश्विन शुक्ल महाष्टमी एवं संधि काल"
+      },
+      "tithi_window": "6:33 AM – 6:58 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Mahishasura Mardini",
+        "bn": "মহাষ্টমী ও সন্ধিপূজা",
+        "hi": "महाष्टमी पर्व"
+      },
+      "accentColor": "#BE123C",
+      "muhurat": {
+        "en": "Sandhi Puja (48m): 6:34 AM – 7:22 AM",
+        "bn": "সন্ধিপূজা ক্ষণ (৪৮ মি.): 6:34 AM – 7:22 AM",
+        "hi": "संधि पूजा (48 मिनट): 6:34 AM – 7:22 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Purva Ashadha",
+        "bn": "পূর্বাষাঢ়া",
+        "hi": "पूर्वाषाढ़ा"
+      },
+      "remedy": {
+        "en": "Rahu, Ketu & Fear Removal (Sutra): Light lotus/108 lamps during exact Sandhi Kaal and offer red hibiscus to Devi.",
+        "bn": "রাহু-কেতু ও বাধা ধ্বংস: সন্ধিপূজার ৪৮ মিনিটের সন্ধিক্ষণে প্রদীপ প্রজ্জ্বলন ও রক্তজবা পুষ্পাঞ্জলি অসীম সুরক্ষা দেয়।",
+        "hi": "राहु-केतु व संकट निवारण: संधि काल के 48 मिनट में दीप जलाकर देवी को लाल गुड़हल अर्पित करने से अभय प्राप्त होता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
+      "desc": {
+        "en": "Pinnacle of Durga Puja featuring Maha Ashtami Pushpanjali, Kumari Puja, and the sacred 48-minute Sandhi Puja at the exact astronomical Ashtami–Navami junction.",
+        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর exact ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
+        "hi": "शारदीय दुर्गा पूजा का चरम पर्व महाष्टमी व कन्या पूजन। अष्टमी-नवमी के सटीक 48 मिनट के संधिकाल में 108 कमल व दीपों से संधि पूजा।"
+      },
+      "rituals": {
+        "en": [
+          "Morning fast & Maha Ashtami Pushpanjali with Bilva leaves",
+          "Perform Kumari Puja honoring young girls",
+          "Light 108 earthen lamps & offer 108 lotuses at exact Sandhi Puja window",
+          "Perform Dhunuchi Arati in evening"
+        ],
+        "bn": [
+          "মহাষ্টমীর সকালে উপবাস থেকে বেলপাতা-ফুলে পুষ্পাঞ্জলি",
+          "কুমারী পূজা ও মাতৃবন্দনা",
+          "ঠিক সন্ধিক্ষণের ৪৮ মিনিটে ১০৮ প্রদীপ ও ১০৮ পদ্মে চামুণ্ডা পূজা",
+          "সন্ধ্যায় ধুনুচি আরতি"
+        ],
+        "hi": [
+          "महाष्टमी व्रत एवं बेलपत्र से पुष्पांजलि",
+          "कन्या पूजन व भोजन अर्पण",
+          "सटीक संधि पूजा समय में 108 दीप व कमल अर्पण",
+          "मां दुर्गा की भव्य संध्या आरती"
+        ]
+      }
+    },
+    {
+      "id": "dussehra-vijayadashami",
+      "name": {
+        "en": "Bijoya Dashami & Dussehra",
+        "bn": "বিজয়া দশমী ও দশেরা",
+        "hi": "विजयादशमी एवं दशहरा"
+      },
+      "dateStr": "2028-09-27",
+      "date": {
+        "en": "September 27, 2028",
+        "bn": "২৭ সেপ্টেম্বর, ২০২৮",
+        "hi": "२७ सितंबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Dashami (Aparahna)",
+        "bn": "আশ্বিন শুক্লা দশমী",
+        "hi": "अश्विन शुक्ल दशमी"
+      },
+      "tithi_window": "8:09 AM – 9:55 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Triumph of Dharma",
+        "bn": "শুভ বিজয়া",
+        "hi": "विजय पर्व"
+      },
+      "accentColor": "#B91C1C",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:39 PM – 3:03 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:39 PM – 3:03 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:39 PM – 3:03 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Uttara Ashadha",
+        "bn": "উত্তরাষাঢ়া",
+        "hi": "उत्तराषाढ़ा"
+      },
+      "remedy": {
+        "en": "Shani & Victory Yoga (Aparahna): Worship Shami tree leaves and perform Aparajita Devi prayer in Aparahna.",
+        "bn": "শনি ও কর্ম-বিজয় উপায়: অপরাহ্নে অপরাজিতা পূজা ও শমীপত্র অর্পণ নতুন কর্মে সাফল্য এনে দেয়।",
+        "hi": "शनि व विजय योग: अपराह्न में शमी वृक्ष और अपराजिता देवी की पूजा करियर व कार्यों में विजय दिलाती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ रामो राजमणिः सदा विजयते रामं रमेशं भजे ॥",
+      "desc": {
+        "en": "Culmination of Durga Puja and Navratri celebrating Goddess Durga's victory over Mahishasura and Lord Rama's triumph over Ravana. Observed with Sindoor Khela, Shastra Puja & Bijoya greetings.",
+        "bn": "মা দুর্গার দেবীবরণ, সিঁদুর খেলা, বিসর্জন এবং বিজয়া দশমীর প্রীতি কোলাকুলি ও গুরুজন প্রণামের মহোৎসব।",
+        "hi": "भगवान श्री राम की रावण पर विजय, अपराजिता व शस्त्र पूजन, सिंदूर खेला और बड़ों से विजया का आशीर्वाद लेने का महापर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Aparajita Puja & Shami tree worship in Aparahna",
+          "Married women perform Sindoor Khela before Visarjan",
+          "Seek elders' blessings (Pronam) & exchange sweets",
+          "Burn symbolic effigies of ego (Ravana Dahan)"
+        ],
+        "bn": [
+          "অপরাহ্নে অপরাজিতা দেবী পূজা ও দর্পণ বিসর্জন",
+          "দেবীবরণ ও সিঁদুর খেলা",
+          "গুরুজনদের প্রণাম ও ছোটদের স্নেহাশীষ",
+          "বিজয়ার কোলাকুলি ও মিষ্টি বিতরণ"
+        ],
+        "hi": [
+          "अपराह्न में शस्त्र व अपराजिता देवी पूजन",
+          "सिंदूर खेला व मां की विदाई",
+          "शमी पत्र धारण व बड़ों का चरण स्पर्श",
+          "रावण दहन कर असत्य पर सत्य की विजय स्मरण"
+        ]
+      }
+    },
+    {
+      "id": "kojagari-lakshmi-puja",
+      "name": {
+        "en": "Kojagari Lakshmi Puja & Sharad Purnima",
+        "bn": "কোজাগরী লক্ষ্মীপূজা (শারদ পূর্ণিমা)",
+        "hi": "शरद पूर्णिमा (कोजागरी लक्ष्मी पूजा)"
+      },
+      "dateStr": "2028-10-02",
+      "date": {
+        "en": "October 2, 2028",
+        "bn": "২ অক্টোবর, ২০২৮",
+        "hi": "२ अक्टूबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Ashvina Purnima (Midnight Vigil)",
+        "bn": "আশ্বিন কোজাগরী পূর্ণিমা",
+        "hi": "अश्विन शरद पूर्णिमा"
+      },
+      "tithi_window": "7:34 PM – 9:54 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Wealth & Moon Nectar",
+        "bn": "ধনলক্ষ্মী পূজা",
+        "hi": "अमृत वर्षा"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Nishita Kaal: 11:01 PM – 11:49 PM",
+        "bn": "নিশীথ কাল পূজা: 11:01 PM – 11:49 PM",
+        "hi": "निशीथ काल पूजा: 11:01 PM – 11:49 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Uttara Bhadrapada",
+        "bn": "উত্তরভাদ্রপদ",
+        "hi": "उत्तरभाद्रपद"
+      },
+      "remedy": {
+        "en": "Moon & Lakshmi Siddhi (Sutra #56): Place cow-milk Kheer under moonlight in a silver/clean vessel and eat next morning for vitality.",
+        "bn": "চন্দ্র-লক্ষ্মী যোগ (সূত্র #৫৬): খোলা আকাশের নিচে চন্দ্রালোকে পায়েস রেখে পরদিন গ্রহণ করলে চন্দ্রদোষ নাশ ও স্বাস্থ্য-ধন বৃদ্ধি হয়।",
+        "hi": "चंद्र-लक्ष्मी उपाय (सूत्र #56): चांदनी रात में खुले आकाश के नीचे खीर रखकर प्रातः प्रसाद ग्रहण करने से आरोग्य व धन बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॐ महालक्ष्म्यै नमः ॥",
+      "desc": {
+        "en": "Sacred full moon night of Goddess Mahalakshmi ('Ko Jagarti? — Who stays awake?'). Moon showers 16 kalas of healing nectar onto kheer placed beneath open moonlight.",
+        "bn": "বাঙালির ঘরে ঘরে কোজাগরী মা লক্ষ্মীর আরাধনা ও আলপনা। শাস্ত্রমতে আজ ১৬ কলায় পূর্ণ চন্দ্রের অমৃতকণা বর্ষিত হয়।",
+        "hi": "मां महालक्ष्मी के रात्रि जागरण की कोजागरी पूर्णिमा। सोलह कलाओं से युक्त चंद्रमा की चांदनी में खीर रखने से आरोग्य व अमृत कृपा मिलती है।"
+      },
+      "rituals": {
+        "en": [
+          "Draw rice-flour Alpona & Lakshmi footprints at doorway",
+          "Worship Goddess Lakshmi at Nishita / evening with Kauri & owl emblem",
+          "Offer coconut laddoo (Narkel Naru), paddy stalks & Kheer",
+          "Leave Kheer under open moonlight"
+        ],
+        "bn": [
+          "দরজায় চালের গুঁড়োর আলপনা ও লক্ষ্মীর পদচিহ্ন অঙ্কন",
+          "প্রদোষ ও নিশীথে লক্ষ্মী পাঁচালী পাঠ ও পূজা",
+          "নারকেল নাড়ু, খই, মুড়কি ও পায়েস ভোগ",
+          "চন্দ্রালোকে পায়েস স্থাপন"
+        ],
+        "hi": [
+          "प्रवेश द्वार पर स्वास्तिक व मां लक्ष्मी के पदचिह्न बनाएं",
+          "रात्रि में महालक्ष्मी स्तोत्र व कनकधारा पाठ",
+          "चांदनी में गाय के दूध की खीर रखें",
+          "रात्रि जागरण कर दीप दान करें"
+        ]
+      }
+    },
+    {
+      "id": "karwa-chauth",
+      "name": {
+        "en": "Karwa Chauth",
+        "bn": "করবা চৌথ ব্রত",
+        "hi": "करवा चौथ व्रत"
+      },
+      "dateStr": "2028-10-07",
+      "date": {
+        "en": "October 7, 2028",
+        "bn": "৭ অক্টোবর, ২০২৮",
+        "hi": "७ अक्टूबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Krishna Chaturthi (Chandrodaya)",
+        "bn": "কৃষ্ণা চতুর্থী (চন্দ্রোদয়)",
+        "hi": "कार्तिक कृष्ण चतुर्थी (चंद्रोदय)"
+      },
+      "tithi_window": "3:35 AM – 4:51 AM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Marital Harmony",
+        "bn": "দাম্পত্য ব্রত",
+        "hi": "अखंड सौभाग्य"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Puja: 5:18 PM – 6:48 PM · Moonrise: 7:29 PM",
+        "bn": "সন্ধ্যা পূজা: 5:18 PM – 6:48 PM · চন্দ্রোদয়: 7:29 PM",
+        "hi": "पूजा: 5:18 PM – 6:48 PM · चंद्रोदय: 7:29 PM"
+      },
+      "parana": {
+        "en": "Moonrise (Arghya): 7:29 PM",
+        "bn": "চন্দ্রোদয় ও অর্ঘ্য: 7:29 PM",
+        "hi": "चंद्रोदय व अर्घ्य: 7:29 PM"
+      },
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Krittika",
+        "bn": "কৃত্তিকা",
+        "hi": "कृत्तिका"
+      },
+      "remedy": {
+        "en": "Venus & Moon Harmony: Offer Arghya to rising Moon through sieve with raw milk & white flowers for relationship harmony.",
+        "bn": "শুক্র ও চন্দ্র মঙ্গল: চন্দ্রোদয়ের পর চালুনি ও কাঁচা দুধের অর্ঘ্যে দাম্পত্য সম্পর্ক মধুর ও স্থায়ী হয়।",
+        "hi": "शुक्र व चंद्र बल: चंद्रोदय पर चलनी से चंद्र दर्शन कर कच्चे दूध से अर्घ्य देने से दांपत्य प्रेम प्रगाढ़ होता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नमः शिवायै शर्वाण्यै सौभाग्यं सन्ततिं शुभाम् । प्रयच्छ भक्तियुक्तानां नारीणां हरवल्लभे ॥",
+      "desc": {
+        "en": "Sacred Nirjala fast observed by married women from sunrise until Moonrise for spouse's longevity, marital bliss, and Goddess Chauth Mata / Shiva-Parvati blessings.",
+        "bn": "দাম্পত্য কল্যাণ ও স্বামীর দীর্ঘায়ু কামনায় চন্দ্রোদয় পর্যন্ত নির্জলা উপবাস ও সন্ধ্যায় চন্দ্রকে অর্ঘ্য দানের পবিত্র ব্রত।",
+        "hi": "पति की दीर्घायु और अखंड सौभाग्य के लिए सूर्योदय से चंद्रोदय तक निर्जला व्रत एवं चंद्रमा को अर्घ्य देने का पावन पर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Take dawn Sargi meal before sunrise",
+          "Listen to Karwa Chauth Vrat Katha in afternoon",
+          "Break fast only after local Moonrise sight & Arghya",
+          "Seek spouse & elders' blessings"
+        ],
+        "bn": [
+          "সূর্যোদয়ের পূর্বে সরগী গ্রহণ করে নির্জলা সংকল্প",
+          "বিকেলে করবা চৌথ ব্রতকথা শ্রবণ",
+          "স্থানীয় চন্দ্রোদয়ের পর চন্দ্রার্ঘ্য দিয়ে উপবাস ভঙ্গ",
+          "গুরুজনদের প্রণাম"
+        ],
+        "hi": [
+          "सूर्योदय पूर्व सरगी ग्रहण कर व्रत संकल्प",
+          "सायंकाल करवा चौथ व्रत कथा का श्रवण",
+          "स्थानीय चंद्रोदय उपरांत अर्घ्य देकर व्रत खोलें",
+          "बड़ों के चरण स्पर्श कर आशीर्वाद लें"
+        ]
+      }
+    },
+    {
+      "id": "dhanteras",
+      "name": {
+        "en": "Dhanteras (Dhanvantari Trayodashi)",
+        "bn": "ধনতেরাস (ধন্বন্তরি ত্রয়োদশী)",
+        "hi": "धनतेरस (धन्वंतरि जयंती)"
+      },
+      "dateStr": "2028-10-15",
+      "date": {
+        "en": "October 15, 2028",
+        "bn": "১৫ অক্টোবর, ২০২৮",
+        "hi": "१५ अक्टूबर २०२८"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -4201,46 +8488,230 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "रविवार"
       },
       "tithi": {
-        "en": "Ashvina Shukla Saptami to Dashami",
-        "bn": "আশ্বিন শুক্লা সপ্তমী থেকে বিজয়া দশমী",
-        "hi": "अश्विन शुक्ल सप्तमी से विजयादशमी"
+        "en": "Krishna Trayodashi (Pradosh)",
+        "bn": "কৃষ্ণা ত্রয়োদশী (প্রদোষ কাল)",
+        "hi": "कार्तिक कृष्ण त्रयोदशी (प्रदोष)"
       },
+      "tithi_window": "7:17 PM – 3:45 PM (+1d)",
       "category": "major",
       "badge": {
-        "en": "Mahishasura Mardini",
-        "bn": "জগজ্জননী দুর্গা",
-        "hi": "महिषासुर मर्दिनी"
+        "en": "Health & Wealth",
+        "bn": "ধন ও আরোগ্য",
+        "hi": "धन एवं आरोग्य"
       },
-      "accentColor": "#BE123C",
+      "accentColor": "#D97706",
       "muhurat": {
-        "en": "Sandhi Puja: Exact Ashtami-Navami junction (48 mins)",
-        "bn": "সন্ধিপূজা: মহাষ্টমী ও মহানবমীর পবিত্র সন্ধিক্ষণ (৪৮ মিনিট)",
-        "hi": "संधि पूजा: अष्टमी-नवमी का पावन संधिकाल"
+        "en": "Pradosh Kaal Puja: 7:17 PM – 7:35 PM",
+        "bn": "প্রদোষ কাল পূজা: 7:17 PM – 7:35 PM",
+        "hi": "प्रदोष काल पूजा: 7:17 PM – 7:35 PM"
       },
-      "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Purva Phalguni",
+        "bn": "পূর্বফল্গুনী",
+        "hi": "पूर्व फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Health & Wealth Protection (Lal Kitab): Light 4-wick mustard-oil Yama Deepam outside doorway facing South in Pradosh Kaal.",
+        "bn": "আরোগ্য ও অর্থ রক্ষা: প্রদোষ কালে ঘরের বাইরে দক্ষিণমুখী চৌমুখী প্রদীপ (যমদীপ) জ্বালিয়ে ধনে বীজ ও ধাতু ক্রয় করুন।",
+        "hi": "आरोग्य व धन रक्षा: प्रदोष काल में मुख्य द्वार के बाहर दक्षिणमुखी चौमुखी यम दीपक प्रज्वलित करें व साबुत धनिया खरीदें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ नमो भगवते महासुदर्शनाय वासुदेवाय धन्वन्तरये ॥",
       "desc": {
-        "en": "The grand cosmic festival commemorating Goddess Durga's victory over the demon Mahishasura. Revered across Bengal and India with Bodhon, Pushpanjali, Sandhi Puja with 108 lotuses, and heartfelt Bijoya Dashami.",
-        "bn": "বাঙালির শ্রেষ্ঠ উৎসব শারদীয়া দুর্গোৎসব। বোধন, নবপত্রিকা প্রবেশ, অঞ্জলি, ১০৮ পদ্ম সহযোগে সন্ধিপূজা, ধুনুচি নাচ এবং বিজয়ার আশীর্বাদ ও প্রীতি সম্মেলন।",
-        "hi": "आदिशक्ति मां दुर्गा द्वारा महिषासुर मर्दन और धर्म की पुनर्स्थापना। षष्ठी से विजयादशमी तक नवपत्रिका, संधि पूजा और सिंदूर खेला का महापर्व।"
+        "en": "Commencement of the 5-day Deepavali festival honoring Lord Dhanvantari (God of Ayurveda), Kubera, and Yama Deepam for health and prosperity.",
+        "bn": "দীপাবলি পঞ্চোৎসবের প্রথম দিন — আয়ুর্বেদের জনক ভগবান ধন্বন্তরি ও কুবেরের পূজা, স্বর্ণ-রৌপ্য-পাত্র ক্রয় এবং দক্ষিণমুখী যমদীপ দান।",
+        "hi": "पंचदिवसीय दीपोत्सव का प्रथम दिन — आरोग्य देवता भगवान धन्वंतरि व कुबेर जी का पूजन, शुभ धातु क्रय व यम दीपदान।"
       },
       "rituals": {
         "en": [
-          "Nabapatrika (Kola Bou) holy bathing at sunrise and installation",
-          "Offer Pushpanjali with Bilva leaves and lotus on Maha Ashtami morning",
-          "Perform Sandhi Puja at the exact junction of Ashtami-Navami with 108 lamps & 108 lotuses",
-          "Sindoor Khela by married women and Bijoya Dashami warm embraces (Kula-kuli)"
+          "Perform Dhanvantari & Kubera Puja during Pradosh Kaal",
+          "Purchase brass/silver utensil, gold, or coriander seeds",
+          "Light South-facing 4-wick Yama Deepam outdoors",
+          "Prepare clean home entrance for Diwali"
         ],
         "bn": [
-          "ভোরে নবপত্রিকা বা কলাবউ স্নান ও দেবীর পাশে স্থাপন",
-          "মহাষ্টমীর সকালে উপবাস থেকে ভক্তিভরে পুষ্পাঞ্জলি নিবেদন",
-          "অষ্টমী-নবমীর সন্ধিক্ষণে ১০৮টি পদ্ম ও ১০৮টি প্রদীপ প্রজ্জ্বলন করে চামুণ্ডা রূপের সন্ধিপূজা",
-          "দশমীতে দেবীবরণ, সিঁদুর খেলা এবং বিজয়ার শুভ কোলাকুলি ও মিষ্টিমুখ"
+          "প্রদোষ কালে ধন্বন্তরি, লক্ষ্মী ও কুবেরের পূজা",
+          "পিতল/রুপোর পাত্র, স্বর্ণ বা গোটা ধনে ক্রয়",
+          "সন্ধ্যায় বাইরে দক্ষিণমুখী যমপ্রদীপ প্রজ্জ্বলন",
+          "ঘর আলোকসজ্জার প্রস্তুতি"
         ],
         "hi": [
-          "प्रातःकाल नवपत्रिका प्रवेश और महासप्तमी पूजन",
-          "महाअष्टमी पर निर्जल रहकर 108 कमल पुष्पों से पुष्पांजलि अर्पित करें",
-          "अष्टमी-नवमी के संधिकाल में 108 दीप जलाकर संधि पूजा संपन्न करें",
-          "दशमी पर विसर्जन, सिंदूर खेला और बड़ों के चरण स्पर्श कर 'विजया' की शुभकामनाएं लें"
+          "प्रदोष काल में धन्वंतरि व कुबेर पूजन",
+          "सोना-चांदी, पीतल के बर्तन या धनिया क्रय करें",
+          "दक्षिण दिशा की ओर यम दीपदान करें",
+          "दीपोत्सव की स्वच्छता व सजावट"
+        ]
+      }
+    },
+    {
+      "id": "diwali",
+      "name": {
+        "en": "Diwali (Lakshmi Puja) & Kali Puja",
+        "bn": "দীপাবলি (মহালক্ষ্মী ও শ্যামা কালীপূজা)",
+        "hi": "दीपावली (महालक्ष्मी पूजन)"
+      },
+      "dateStr": "2028-10-17",
+      "date": {
+        "en": "October 17, 2028",
+        "bn": "১৭ অক্টোবর, ২০২৮",
+        "hi": "१७ अक्टूबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Amavasya (Pradosh Lakshmi / Nishita Kali)",
+        "bn": "দীপাবলি অমাবস্যা (প্রদোষ ও নিশীথ)",
+        "hi": "कार्तिक अमावस्या (प्रदोष काल)"
+      },
+      "tithi_window": "12:05 PM – 8:26 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Festival of Lights",
+        "bn": "আলোর মহোৎসব",
+        "hi": "दीपोत्सव"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Pradosh Kaal Puja: 5:09 PM – 7:33 PM",
+        "bn": "প্রদোষ কাল পূজা: 5:09 PM – 7:33 PM",
+        "hi": "प्रदोष काल पूजा: 5:09 PM – 7:33 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen mustard/ghee diyas in every corner & worship Shri Yantra in Pradosh/Nishita.",
+        "bn": "সর্বগ্রহ ও লক্ষ্মী-কালী কৃপা: প্রতিটি ঘরে ঘি ও সর্ষের তেলের প্রদীপ জ্বেলে শ্রীসূক্ত বা শ্যামা সঙ্গীতে গভীর কল্যাণ লাভ হয়।",
+        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाकर श्री सूक्त व कनकधारा स्तोत्र का पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ तमसो मा ज्योतिर्गमय । ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॥",
+      "desc": {
+        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya, Pradosh Lakshmi-Ganesh-Kuber Puja, and Midnight Shyama Kali Puja across Bengal.",
+        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষে মা মহালক্ষ্মী-গণেশ পূজা, গৃহ জুড়ে দীপাবলির প্রদীপ এবং গভীর নিশীথে মা শ্যামা কালীর মহাপূজা।",
+        "hi": "श्री राम के अयोध्या आगमन का महापर्व। प्रदोष व स्थिर लग्न में महालक्ष्मी, गणेश व कुबेर पूजन तथा संपूर्ण घर का दीप-अलंकृतीकरण।"
+      },
+      "rituals": {
+        "en": [
+          "Illuminate residence with rows of earthen oil/ghee Diyas",
+          "Perform Lakshmi-Ganesha-Kuber Puja in Pradosh Kaal",
+          "Worship Ma Shyama Kali in Nishita Kaal",
+          "Draw door rangoli/Alpona & share sweets"
+        ],
+        "bn": [
+          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্জ্বলন",
+          "প্রদোষে অলক্ষ্মী বিদায় ও লক্ষ্মী-গণেশ পূজা",
+          "নিশীথ কালে শ্রীশ্রী শ্যামা কালীর মহাপূজা",
+          "দরজায় আলপনা ও মিষ্টি বিতরণ"
+        ],
+        "hi": [
+          "प्रदोष व स्थिर लग्न में लक्ष्मी-गणेश-कुबेर पूजन",
+          "घर के प्रत्येक कोने में मिट्टी के दीपक प्रज्वलित करें",
+          "द्वार पर शुभ लाभ, स्वास्तिक व रंगोली सजाएं",
+          "श्री सूक्त व आरती उपरांत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "bhai-dooj",
+      "name": {
+        "en": "Bhai Dooj (Bhai Phonta / Yama Dwitiya)",
+        "bn": "ভাইফোঁটা (ভ্রাতৃদ্বিতীয়া)",
+        "hi": "भाई दूज (यम द्वितीया)"
+      },
+      "dateStr": "2028-10-19",
+      "date": {
+        "en": "October 19, 2028",
+        "bn": "১৯ অক্টোবর, ২০২৮",
+        "hi": "१९ अक्टूबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Thursday",
+        "bn": "বৃহস্পতিবার",
+        "hi": "गुरुवार"
+      },
+      "tithi": {
+        "en": "Kartika Shukla Dwitiya",
+        "bn": "কার্তিক শুক্লা ভ্রাতৃদ্বিতীয়া",
+        "hi": "कार्तिक शुक्ल द्वितीया"
+      },
+      "tithi_window": "5:01 AM – 1:59 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Sibling Grace",
+        "bn": "ভ্রাতৃদ্বিতীয়া",
+        "hi": "भ्रातृ स्नेह"
+      },
+      "accentColor": "#0EA5E9",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:30 PM – 2:49 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:30 PM – 2:49 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:30 PM – 2:49 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Swati",
+        "bn": "স্বাতী",
+        "hi": "स्वाति"
+      },
+      "remedy": {
+        "en": "Yama & Mars Shield: Apply white sandalwood + kajal/curd Phonta in Aparahna and exchange gifts harmoniously.",
+        "bn": "দীর্ঘায়ু ও ভ্রাতৃ-মঙ্গল: অপরাহ্নে শ্বেতচন্দন, দই ও কাজলের ফোঁটা দিয়ে প্রীতি-উপহার বিনিময় করুন।",
+        "hi": "यम-यमुना कृपा: अपराह्न मुहूर्त में चंदन-रोली तिलक कर मिष्ठान्न व उपहार आदान-प्रदान करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ভাইয়ের কপালে দিলাম ফোঁটা, যমের দুয়ারে পড়ল কাঁটা ॥",
+      "desc": {
+        "en": "Sacred day honoring brother-sister love and Yama-Yamuna's blessing. Sisters apply sandalwood/kajal/yogurt tilak (Phonta) praying for their brothers' immortality.",
+        "bn": "ভাইয়ের দীর্ঘায়ু কামনায় বোনদের চন্দন-দই-কাজলের ফোঁটা দান ('ভাইয়ের কপালে দিলাম ফোঁটা, যমের দুয়ারে পড়ল কাঁটা') ও আনন্দভোজ।",
+        "hi": "यम और यमुना के स्नेह से जुड़ा पावन भ्रातृद्वितीया पर्व। बहनें भाई के मस्तक पर रोली-अक्षत का तिलक कर दीर्घायु की प्रार्थना करती हैं।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Bhai Phonta / Tikka ritual during Aparahna",
+          "Place paddy, Durva & diya around brother's seat",
+          "Apply sandalwood, yogurt & kajal tilak",
+          "Serve festive lunch & exchange heartfelt gifts"
+        ],
+        "bn": [
+          "অপরাহ্নে আসনে ধান-দূর্বা, শঙ্খ ও প্রদীপ স্থাপন",
+          "চন্দন, দই ও কাজল দিয়ে ভাইয়ের কপালে ফোঁটা",
+          "ভাই ও বোনদের প্রীতি-উপহার বিনিময়",
+          "মধ্যাহ্নভোজ ও মিষ্টিমুখ"
+        ],
+        "hi": [
+          "अपराह्न में भाई को आसन पर बैठाकर आरती व तिलक करें",
+          "रोली, अक्षत व गोला भेंट करें",
+          "मिष्ठान्न खिलाकर दीर्घायु की कामना करें",
+          "स्नेहपूर्ण उपहार दें"
         ]
       }
     },
@@ -4251,22 +8722,23 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "ছট পূজা (সূর্য ষষ্ঠী)",
         "hi": "छठ पूजा (सूर्य षष्ठी)"
       },
-      "dateStr": "2028-10-22",
+      "dateStr": "2028-10-23",
       "date": {
-        "en": "October 22, 2028",
-        "bn": "২২ অক্টোবর, ২০২৮",
-        "hi": "२२ अक्टूबर २०२८"
+        "en": "October 23, 2028",
+        "bn": "২৩ অক্টোবর, ২০২৮",
+        "hi": "२३ अक्टूबर २०२८"
       },
       "dayOfWeek": {
-        "en": "Sunday",
-        "bn": "রবিবার",
-        "hi": "रविवार"
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
       },
       "tithi": {
         "en": "Kartika Shukla Shashthi",
         "bn": "কার্তিক শুক্লা ষষ্ঠী",
         "hi": "कार्तिक शुक्ल षष्ठी"
       },
+      "tithi_window": "8:54 PM – 8:53 PM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Sun God Worship",
@@ -4275,41 +8747,60 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EA580C",
       "muhurat": {
-        "en": "Sandhya Arghya: 05:08 PM | Usha Arghya: 06:18 AM",
-        "bn": "সন্ধ্যা অর্ঘ্য: বিকাল ০৫:০৮ | ঊষা অর্ঘ্য: সকাল ০৬:১৮",
-        "hi": "संध्या अर्घ्य: 05:08 PM | उषा अर्घ्य: 06:18 AM"
+        "en": "Sandhya Arghya: 5:04 PM | Usha Arghya (Next Day): 5:36 AM",
+        "bn": "সন্ধ্যা অর্ঘ্য: 5:04 PM | ঊষা অর্ঘ্য (পরদিন): 5:36 AM",
+        "hi": "संध्या अर्घ्य: 5:04 PM | उषा अर्घ्य (अगले दिन): 5:36 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Purva Ashadha",
+        "bn": "পূর্বাষাঢ়া",
+        "hi": "पूर्वाषाढ़ा"
+      },
+      "remedy": {
+        "en": "Surya, Health & Progeny Blessing (Sutra): Offer raw cow milk + water Arghya standing in river/pond facing Sun cleanly.",
+        "bn": "সূর্য, স্বাস্থ্য ও সন্তান মঙ্গল: সূর্যকে কাঁচা দুধ ও জলের অর্ঘ্য নিবেদন করলে নেত্র, অস্থি ও সন্তান-ভাগ্য সুদৃঢ় হয়।",
+        "hi": "सूर्य, स्वास्थ्य व संतान कृपा: जल में खड़े होकर सूर्य को कच्चे दूध व जल का अर्घ्य देने से आरोग्य व संतान सुख बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ एहि सूर्य सहस्त्रांशो तेजोराशे जगत्पते । अनुकम्पय मां भक्त्या गृहाणार्घ्यं दिवाकर ॥",
       "desc": {
-        "en": "Ancient Vedic mahaparva dedicated to the living Sun God (Pratyaksha Devata) and Chhathi Maiya. Observed with 36 hours of rigorous Nirjala waterless fast, standing in water to offer Arghya to setting and rising Sun.",
-        "bn": "প্রত্যক্ষ দেবতা ভগবান সূর্য এবং ছটী মাইয়ার পরম পবিত্র মহাব্রত। ৩৬ ঘণ্টার কঠোর নির্জলা উপবাস, পবিত্র নদী বা জলাশয়ে দাঁড়িয়ে অস্তগামী ও উদীয়মান সূর্যকে অর্ঘ্য দান।",
-        "hi": "भगवान सूर्य और छठी मइया की उपासना का अत्यंत कठिन चार दिवसीय महापर्व। नहाय-खाय, खरना, 36 घंटे का निर्जला व्रत और अस्ताचलगामी व उदीयमान सूर्य को अर्घ्य।"
+        "en": "Four-day Vedic mahaparva dedicated to Surya Bhagavan and Chhathi Maiya featuring 36-hour Nirjala fast and Arghya to both setting and next morning's rising Sun.",
+        "bn": "প্রত্যক্ষ দেবতা সূর্য ও ছটী মাইয়ার চার দিনের মহাব্রত — নহায়-খায়, খরনা, অস্তগামী সূর্যকে সন্ধ্যা অর্ঘ্য ও পরদিন প্রভাতে উদীয়মান সূর্যকে ঊষা অর্ঘ্য।",
+        "hi": "प्रत्यक्ष देव भगवान सूर्य व छठी मइया की उपासना का चार दिवसीय महापर्व — नहाय-खाय, खरना, सायंकालीन अर्घ्य एवं उषा अर्घ्य।"
       },
       "rituals": {
         "en": [
-          "Four-day observance: Nahay-Khay, Kharna, Sandhya Arghya, and Usha Arghya",
-          "Prepare pure Thekua prasad using wheat, jaggery, and pure desi ghee on earthen chulha",
-          "Stand waist-deep in water holding bamboo Soop loaded with fruits and Thekua",
-          "Offer cow milk and Arghya to the setting and rising Sun praying for progeny and health"
+          "Four-day austerity: Nahay-Khay, Kharna, Sandhya & Usha Arghya",
+          "Prepare pure Thekua in ghee & jaggery on clean stove",
+          "Arrange seasonal fruits & sugarcane in bamboo Soop",
+          "Offer Arghya to setting & next morning's rising Sun"
         ],
         "bn": [
-          "চার দিনের নিয়মনিষ্ঠ ব্রত: নহায়-খায়, খরনা, সন্ধ্যাকালীন অর্ঘ্য ও প্রাতঃকালীন ঊষা অর্ঘ্য",
-          "শুদ্ধ ঘৃত, আটা ও গুড় সহযোগে পবিত্র ঠেকুয়া প্রসাদ তৈরি",
-          "বাঁশের ডালা ও কূলোয় মৌসুমি ফল, আখ ও ঠেকুয়া সাজিয়ে নদীতে কোমর জলে দণ্ডায়মান",
-          "অস্তগামী ও উদয়কালীন সূর্যকে কাঁচা দুধ ও অর্ঘ্য নিবেদন করে ব্রত উদযাপন"
+          "চার দিনের সংযম: নহায়-খায়, খরনা, সন্ধ্যা অর্ঘ্য ও ঊষা অর্ঘ্য",
+          "শুদ্ধ ঘি ও গুড়ে পবিত্র ঠেকুয়া প্রসাদ",
+          "বাঁশের ডালা ও কুলোয় ফল, আখ ও প্রদীপ সাজানো",
+          "জলে দাঁড়িয়ে অস্ত ও উদয়কালীন সূর্যার্ঘ্য"
         ],
         "hi": [
-          "चार दिवसीय व्रत: नहाय-खाय, खरना, सायंकालीन अर्घ्य और प्रातःकालीन उषा अर्घ्य",
-          "शुद्ध घी, गेहूं के आटे और गुड़ से बना पवित्र ठेकुआ प्रसाद",
-          "बांस के सूप और दौरा में फल, गन्ना व ठेकुआ रखकर नदी-तालाब में कमर तक जल में खड़े होना",
-          "डूबते और उगते सूर्य को दूध व जल का अर्घ्य देकर संतान और परिवार के कल्याण की प्रार्थना"
+          "चार दिवसीय व्रत: नहाय-खाय, खरना, संध्या व उषा अर्घ्य",
+          "शुद्ध घी व गुड़ से पवित्र ठेकुआ प्रसाद निर्माण",
+          "बांस के सूप व दउरा में फल व गन्ना सजाएं",
+          "अस्ताचल व उदीयमान सूर्य को अर्घ्य"
         ]
       }
     },
     {
       "id": "devutthana-ekadashi",
       "name": {
-        "en": "Devutthana Ekadashi & Tulsi Vivah",
+        "en": "Devutthana (Prabodhini) Ekadashi & Tulsi Vivah",
         "bn": "দেবউত্থান একাদশী ও তুলসী বিবাহ",
         "hi": "देवउठनी एकादशी एवं तुलसी विवाह"
       },
@@ -4329,104 +8820,66 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "কার্তিক শুক্লা একাদশী",
         "hi": "कार्तिक शुक्ल एकादशी"
       },
-      "category": "vrat",
+      "tithi_window": "3:47 AM – 6:21 AM (+1d)",
+      "category": "ekadashi",
       "badge": {
         "en": "Auspicious Awakened",
-        "bn": "পুণ্য একাদশী",
+        "bn": "মহা একাদশী",
         "hi": "तुलसी विवाह"
       },
       "accentColor": "#10B981",
       "muhurat": {
-        "en": "Ekadashi Parana: 06:48 AM – 08:55 AM (Next Day)",
-        "bn": "একাদশী পারণ মুহূর্ত: পরদিন সকাল ০৬:৪৮ – সকাল ০৮:৫৫",
-        "hi": "एकादशी पारण: अगले दिन प्रातः 06:48 – 08:55"
+        "en": "Puja Window: 5:38 AM – 7:38 AM",
+        "bn": "প্রাতঃ পূজা মুহূর্ত: 5:38 AM – 7:38 AM",
+        "hi": "प्रातः पूजा मुहूर्त: 5:38 AM – 7:38 AM"
       },
+      "parana": {
+        "en": "Dwadashi Parana (Next Day): 5:39 AM – 8:00 AM",
+        "bn": "দ্বাদশী পারণ (পরদিন): 5:39 AM – 8:00 AM",
+        "hi": "द्वादशी पारण (अगले दिन): 5:39 AM – 8:00 AM"
+      },
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Shatabhisha",
+        "bn": "শতভিষা",
+        "hi": "शतभिषा"
+      },
+      "remedy": {
+        "en": "Vishnu & Marital Harmony: Light ghee lamp beneath Tulsi plant in evening and break fast in next morning's Parana window.",
+        "bn": "বিষ্ণু ও দাম্পত্য মঙ্গল: সন্ধ্যায় তুলসী তলায় ঘিয়ের প্রদীপ জ্বালিয়ে পরদিন নির্দিষ্ট দ্বাদশী পারণ সময়ে ব্রত ভঙ্গ করুন।",
+        "hi": "विष्णु व दांपत्य कृपा: संध्या में तुलसी जी के समक्ष घी का दीपक जलाकर अगले दिन शुभ पारण काल में व्रत खोलें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ उत्तिष्ठोत्तिष्ठ गोविन्द त्यज निद्रां जगत्पते । त्वयि सुप्ते जगत्सुप्तमुत्थिते चोत्थितं जगत् ॥",
       "desc": {
-        "en": "Lord Vishnu awakens from His 4-month cosmic slumber (Chaturmas). Marks the solemn ceremonial wedding of Tulsi Devi with Lord Shaligram, unlocking all auspicious wedding and Griha Pravesh muhurats.",
-        "bn": "চাতুর্মাস্যের চার মাস যোগনিদ্রার পর শ্রীশ্রী নারায়ণের শুভ জাগরণ। তুলসী দেবীর সাথে শালগ্রাম শিলার পরম মাঙ্গলিক বিবাহ এবং বিবাহ ও গৃহপ্রবেশের শুভ মুহূর্ত উন্মোচন।",
-        "hi": "चार मास के चातुर्मास के पश्चात भगवान विष्णु का योगनिद्रा से जागरण। तुलसी जी और शालिग्राम जी का मंगल विवाह और सभी मांगलिक कार्यों का शुभारंभ।"
+        "en": "Lord Vishnu awakens from Chaturmas cosmic slumber. Devotees perform Tulsi Vivah with Lord Shaligram, unlocking auspicious marriage & Griha Pravesh muhurats.",
+        "bn": "চাতুর্মাস্যের পর শ্রীশ্রী হরির যোগনিদ্রা ভঙ্গ। তুলসী মঞ্চে শালগ্রাম শিলার সাথে তুলসী দেবীর বিবাহ ও শুভ মাঙ্গলিক কাজের সূচনা।",
+        "hi": "चार माह के चातुर्मास पश्चात भगवान विष्णु का जागरण। तुलसी-शालिग्राम विवाह तथा सभी मांगलिक विवाह मुहूर्तों का पुनरारंभ।"
       },
       "rituals": {
         "en": [
-          "Chant awakening shlokas to Lord Vishnu ringing bells and conch shells",
-          "Perform Tulsi Vivah by dressing Tulsi plant as bride and Shaligram as groom",
-          "Offer sugarcane, Singhada, Ber, and sweet potato to Sri Hari",
-          "Observe strict grains-free fast on Ekadashi tithi"
+          "Wake Lord Vishnu chanting awakening shlokas & blowing conch",
+          "Solemnize Tulsi–Shaligram wedding",
+          "Offer sugarcane, Ber & seasonal produce",
+          "Observe grain-free fast & break at Parana time"
         ],
         "bn": [
-          "শঙ্খধ্বনি ও ঘণ্টা বাজিয়ে ভগবান নারায়ণের জাগরণ আহ্বান",
-          "তুলসী মঞ্চ সাজিয়ে শালগ্রাম শিলার সাথে তুলসী দেবীর শাস্ত্রীয় বিবাহ সম্পাদন",
-          "আখ, পানিফল, মিষ্টি আলু ও ফলমূল নারায়ণের চরণে ভোগ নিবেদন",
-          "একাদশীর পবিত্র উপবাস পালন ও বিষ্ণু সহস্রনাম পাঠ"
+          "শঙ্খ ও ঘণ্টা বাজিয়ে নারায়ণের জাগরণ বন্দনা",
+          "তুলসী মঞ্চ সাজিয়ে শালগ্রাম-তুলসী বিবাহ",
+          "আখ, পানিফল ও ফলমূল নিবেদন",
+          "অন্ন-বর্জিত উপবাস ও পরদিন পারণ"
         ],
         "hi": [
-          "शंख-घंटी बजाकर 'उत्तिष्ठ गोविन्द' श्लोक से भगवान विष्णु को जगाएं",
-          "तुलसी के पौधे को लाल चुनरी ओढ़ाकर शालिग्राम जी से विवाह कराएं",
-          "गन्ना, सिंघाड़ा, बेर, शकरकंद और आंवले का भोग लगाएं",
-          "एकादशी का निराहार अथवा फलाहार व्रत रखकर विष्णु सहस्त्रनाम का पाठ करें"
-        ]
-      }
-    },
-    {
-      "id": "diwali",
-      "name": {
-        "en": "Diwali (Lakshmi Puja)",
-        "bn": "দীপাবলি ও শ্রী শ্রী লক্ষ্মী-কালীপূজা",
-        "hi": "दीपावली (महालक्ष्मी पूजन)"
-      },
-      "dateStr": "2028-11-15",
-      "date": {
-        "en": "November 15, 2028",
-        "bn": "১৫ নভেম্বর, ২০২৮",
-        "hi": "१५ नवंबर २०२८"
-      },
-      "dayOfWeek": {
-        "en": "Wednesday",
-        "bn": "বুধবার",
-        "hi": "बुधवार"
-      },
-      "tithi": {
-        "en": "Kartika Amavasya",
-        "bn": "কার্তিকী অমাবস্যা",
-        "hi": "कार्तिक अमावस्या"
-      },
-      "category": "major",
-      "badge": {
-        "en": "Festival of Lights",
-        "bn": "আলোর মহোৎসব",
-        "hi": "दीपोत्सव"
-      },
-      "accentColor": "#D97706",
-      "muhurat": {
-        "en": "Pradosh Kaal Lakshmi Puja: 05:40 PM – 07:35 PM",
-        "bn": "প্রদোষ কাল লক্ষ্মী-কালী পূজা: সন্ধ্যা ০৫:৪০ – রাত ০৭:৩৫",
-        "hi": "प्रदोष काल लक्ष्मी पूजा: सायं 05:40 – 07:35"
-      },
-      "shloka": "॥ ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॐ श्रीं ह्रीं श्रीं महालक्ष्म्यै नमः ॥",
-      "desc": {
-        "en": "The grand festival of lights celebrating the triumphant return of Lord Rama to Ayodhya, and invocation of Goddess Mahalakshmi and Lord Ganesha for sovereign wealth, virtue, and illumination of the soul.",
-        "bn": "তমসো মা জ্যোতির্গময়—অন্ধকার দূর করে আলোর বিজয় উৎসব। কার্তিকী অমাবস্যার প্রদোষে ধনদাত্রী মা মহালক্ষ্মী ও বিঘ্নহর্তা গণেশ এবং নিশীথে মা শ্যামার মহতী আরাধনা।",
-        "hi": "भगवान श्री राम के 14 वर्ष पश्चात अयोध्या आगमन पर दीपोत्सव। कार्तिक अमावस्या की निशा में मां महालक्ष्मी, भगवान गणेश और कुबेर जी की आराधना।"
-      },
-      "rituals": {
-        "en": [
-          "Illuminate the entire residence with rows of earthen mustard/sesame oil Diyas",
-          "Perform Lakshmi-Ganesha-Kuber Puja during Pradosh or Sthir Lagna (Vrishabha/Singha)",
-          "Draw intricate rice powder rangolis and Lakshmi lotus footprints at main doorway",
-          "Distribute traditional sweets, dry fruits, and gifts bringing joy and harmony"
-        ],
-        "bn": [
-          "গৃহ প্রাঙ্গণ ও আঙিনায় সারি সারি মাটির প্রদীপ ও মোমবাতি প্রজ্জ্বলন",
-          "স্থির লগ্নে মা মহালক্ষ্মী, গণেশ ও ধনপতি কুবেরের শ্রীশ্রী পূজা ও আরতি",
-          "প্রবেশদ্বারে চালের গুঁড়োর আলপনা ও মা লক্ষ্মীর চরণচিহ্ন অঙ্কন",
-          "মিষ্টিমুখ, আতশবাজির আনন্দ এবং পারস্পরিক শুভেচ্ছা বিনিময়"
-        ],
-        "hi": [
-          "प्रदोष अथवा स्थिर लग्न (वृषभ/सिंह) में महालक्ष्मी-गणेश-कुबेर पूजन",
-          "घर के प्रत्येक कोने में तिल के तेल या घी के मिट्टी के दीपक प्रज्वलित करें",
-          "मुख्य द्वार पर कुमकुम से 'शुभ लाभ', स्वास्तिक और मां लक्ष्मी के चरण चिह्न बनाएं",
-          "कनकधारा स्तोत्र और श्री सूक्त का श्रद्धापूर्वक पाठ करें"
+          "शंख-घंटा ध्वनि से श्रीहरि का जागरण",
+          "तुलसी-शालिग्राम मंगल विवाह",
+          "गन्ना, सिंघाड़ा व आंवला अर्पण",
+          "अन्न त्याग व्रत व पारण समय में फलाहार समाप्त"
         ]
       }
     },
@@ -4450,45 +8903,69 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "tithi": {
         "en": "Margashirsha Shukla Ekadashi",
-        "bn": "মার্গশীর্ষ শুক্লা একাদশী",
+        "bn": "অগ্রহায়ণ (মার্গশীর্ষ) শুক্লা একাদশী",
         "hi": "मार्गशीर्ष शुक्ल एकादशी"
       },
+      "tithi_window": "11:59 PM – 2:18 AM (+1d)",
       "category": "jayanti",
       "badge": {
         "en": "Eternal Wisdom",
-        "bn": "গীতা বাণী",
+        "bn": "গীতা জয়ন্তী",
         "hi": "गीता ज्ञान"
       },
       "accentColor": "#8B5CF6",
       "muhurat": {
-        "en": "Gita Path & Puja: 07:15 AM – 11:30 AM",
-        "bn": "শ্রীমদ্ভগবদ্গীতা পাঠ ও অর্চনা: সকাল ০৭:১৫ – সকাল ১১:৩০",
-        "hi": "गीता पाठ व पूजन: प्रातः 07:15 – 11:30"
+        "en": "Puja Window: 5:57 AM – 7:57 AM",
+        "bn": "প্রাতঃ পূজা মুহূর্ত: 5:57 AM – 7:57 AM",
+        "hi": "प्रातः पूजा मुहूर्त: 5:57 AM – 7:57 AM"
       },
+      "parana": {
+        "en": "Dwadashi Parana (Next Day): 5:57 AM – 8:18 AM",
+        "bn": "দ্বাদশী পারণ (পরদিন): 5:57 AM – 8:18 AM",
+        "hi": "द्वादशी पारण (अगले दिन): 5:57 AM – 8:18 AM"
+      },
+      "hindu_month": {
+        "en": "Margashirsha",
+        "bn": "অগ্রহায়ণ",
+        "hi": "मार्गशीर्ष"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Uttara Bhadrapada",
+        "bn": "উত্তরভাদ্রপদ",
+        "hi": "उत्तरभाद्रपद"
+      },
+      "remedy": {
+        "en": "Jupiter & Dharma Clarity: Recite Bhagavad Gita Chapter 12/15 and gift a Gita book to a sincere student.",
+        "bn": "ধর্ম ও গুরু-কৃপা: শ্রীমদ্ভগবদ্গীতার দ্বাদশ বা পঞ্চদশ অধ্যায় পাঠ এবং গীতা গ্রন্থ দান মানসিক দ্বন্দ্ব ও পিতৃ-বাধা দূর করে।",
+        "hi": "धर्म व ज्ञान बल: श्रीमद्भगवद्गीता के 12वें या 15वें अध्याय का पाठ व पुस्तक भेंट करने से पितृ व निर्णय बाधा दूर होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥",
       "desc": {
-        "en": "Advent of the immortal Bhagavad Gita spoken by Lord Sri Krishna to Arjuna on the battlefield of Kurukshetra. Bestows Moksha, clarifies righteous duty, and liberates from material bondage.",
-        "bn": "কুরুক্ষেত্রের পুণ্য রণাঙ্গনে ভগবান শ্রীকৃষ্ণ অর্জুনকে যে অমর সনাতন বাণী প্রদান করেছিলেন, সেই শ্রীমদ্ভগবদ্গীতার শুভ আবির্ভাব দিবস। মোক্ষদা একাদশী ও আত্মজ্ঞান লাভের তিথি।",
-        "hi": "कुरुक्षेत्र के पावन मैदान में भगवान श्री कृष्ण द्वारा अर्जुन को दिए गए श्रीमद्भगवद्गीता के अमर उपदेश का प्राकट्य दिवस। मोक्षदा एकादशी का पावन व्रत।"
+        "en": "Sacred anniversary of the Bhagavad Gita revealed by Lord Krishna to Arjuna at Kurukshetra, coinciding with Mokshada Ekadashi.",
+        "bn": "কুরুক্ষেত্র রণাঙ্গনে ভগবান শ্রীকৃষ্ণের মুখনিঃসৃত অমর শ্রীমদ্ভগবদ্গীতা উপদেশের শুভ আবির্ভাব তিথি ও মোক্ষদা একাদশী।",
+        "hi": "कुरुक्षेत्र में भगवान श्री कृष्ण द्वारा अर्जुन को दिए गए श्रीमद्भगवद्गीता उपदेश का पावन प्राकट्य दिवस एवं मोक्षदा एकादशी व्रत।"
       },
       "rituals": {
         "en": [
-          "Recite all 18 Chapters or selected verses of Srimad Bhagavad Gita",
-          "Worship the holy scripture Bhagavad Gita with flowers, incense, and Akshat",
-          "Observe Ekadashi fast praying for liberation of ancestors (Pitrus)",
-          "Distribute copies of the Bhagavad Gita to seekers and students"
+          "Worship the sacred Bhagavad Gita with flowers & lamp",
+          "Recite all 18 chapters or selected Gita verses",
+          "Observe Ekadashi fast for ancestors' liberation",
+          "Share copies of the Gita with students"
         ],
         "bn": [
-          "সম্পূর্ণ ১৮টি অধ্যায় অথবা অন্তত দ্বাদশ ও পঞ্চদশ অধ্যায় ভক্তিভরে পাঠ",
-          "শ্রীমদ্ভগবদ্গীতা গ্রন্থের পুষ্প, চন্দন ও প্রদীপ সহযোগে পূজা",
-          "পূর্বপুরুষদের আত্মার মোক্ষ কামনায় একাদশী ব্রত পালন",
-          "শিক্ষার্থী ও ভক্তদের মাঝে পবিত্র গীতা গ্রন্থ বিতরণ"
+          "পুষ্প-চন্দনে শ্রীমদ্ভগবদ্গীতা গ্রন্থ পূজা",
+          "গীতা অধ্যায় পাঠ ও শ্রবণ",
+          "একাদশীর অন্নহীন ব্রত পালন ও পরদিন পারণ",
+          "ভক্ত ও শিক্ষার্থীদের গীতা উপহার দান"
         ],
         "hi": [
-          "श्रीमद्भगवद्गीता के 18 अध्यायों अथवा गीता महात्म्य का सस्वर पाठ",
-          "गीता पुस्तक पर रोली, चंदन व पुष्प अर्पित कर आरती करें",
-          "पितरों की सद्गति व आत्म-कल्याण हेतु मोक्षदा एकादशी का व्रत रखें",
-          "विद्यार्थियों व धर्मप्रेमियों को श्रीमद्भगवद्गीता की प्रतियां भेंट करें"
+          "गीता ग्रंथ का रोली-चंदन से पूजन",
+          "श्रीमद्भगवद्गीता के अध्यायों का सस्वर पाठ",
+          "पितरों की शांति हेतु एकादशी उपवास व पारण",
+          "विद्यार्थियों को गीता भेंट करें"
         ]
       }
     }
@@ -4497,26 +8974,27 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
     {
       "id": "makar-sankranti",
       "name": {
-        "en": "Makar Sankranti",
-        "bn": "মকর সংক্রান্তি (পৌষ সংক্রান্তি)",
+        "en": "Makar Sankranti (Pongal)",
+        "bn": "মকর সংক্রান্তি (পৌষ পার্বণ)",
         "hi": "मकर संक्रांति"
       },
-      "dateStr": "2029-01-15",
+      "dateStr": "2029-01-14",
       "date": {
-        "en": "January 15, 2029",
-        "bn": "১৫ জানুয়ারি, ২০২৯",
-        "hi": "१५ जनवरी २०२९"
+        "en": "January 14, 2029",
+        "bn": "১৪ জানুয়ারি, ২০২৯",
+        "hi": "१४ जनवरी २०२९"
       },
       "dayOfWeek": {
-        "en": "Monday",
-        "bn": "সোমবার",
-        "hi": "सोमवार"
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
       },
       "tithi": {
         "en": "Solar Ingress into Capricorn (Uttarayan)",
         "bn": "সূর্যের মকর রাশিতে উত্তরায়ণ প্রবেশ",
         "hi": "सूर्य का मकर राशि में उत्तरायण प्रवेश"
       },
+      "tithi_window": "Sankranti: 9:26 AM",
       "category": "major",
       "badge": {
         "en": "Harvest & Solar",
@@ -4525,34 +9003,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#F59E0B",
       "muhurat": {
-        "en": "Punya Kaal: 07:15 AM – 12:45 PM",
-        "bn": "পুণ্যকাল স্নান ও দান: সকাল ০৭:১৫ – দুপুর ১২:৪৫",
-        "hi": "पुण्य काल: प्रातः 07:15 – दोपहर 12:45"
+        "en": "Punya Kaal: 9:26 AM – 5:12 PM (Ingress 9:26 AM)",
+        "bn": "পুণ্যকাল: 9:26 AM – 5:12 PM (সংক্রান্তি 9:26 AM)",
+        "hi": "पुण्य काल: 9:26 AM – 5:12 PM (संक्रांति 9:26 AM)"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Pausha",
+        "bn": "পৌষ",
+        "hi": "पौष"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Purva Ashadha",
+        "bn": "পূর্বাষাঢ়া",
+        "hi": "पूर्वाषाढ़ा"
+      },
+      "remedy": {
+        "en": "Lal Kitab & Sutra Remedy: Offer copper-vessel Surya Arghya with red sandalwood and donate black sesame + jaggery to elders.",
+        "bn": "সিদ্ধ সূত্র ও লাল কিতাব উপায়: তামার পাত্রে সূর্যার্ঘ্য ও কালো তিল-গুড় দান সূর্য ও শনি দোষ প্রশমন করে।",
+        "hi": "सिद्ध सूत्र व लाल किताब उपाय: तांबे के लोटे से सूर्य अर्घ्य व काले तिल-गुड़ का दान सूर्य-शनि दोष शांत करता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ सूर्याय नमः आदित्याय विद्महे प्रभाकराय धीमहि ॥",
       "desc": {
-        "en": "Sacred solar ingress into Makara (Capricorn) marking Uttarayan, the auspicious northern journey of the Sun. Celebrated with holy dips in sacred rivers, charity of sesame (til) & jaggery, and harvest kites.",
-        "bn": "সূর্যদেবের মকর রাশিতে উত্তরায়ণ গমন। পুণ্যস্নান, তিল-গুড় দান, পৌষ পার্বণের নতুন ধানের পিঠেপুলি উৎসব এবং পরম আধ্যাত্মিক শুভ সূচনা।",
-        "hi": "सूर्यदेव का मकर राशि में प्रवेश और उत्तरायण का शुभारंभ। गंगा स्नान, तिल-गुड़ का दान, पतंगबाजी और नव अन्न का पावन उत्सव।"
+        "en": "Sacred solar ingress into Makara (Capricorn) marking Uttarayan, the auspicious northern journey of the Sun. Celebrated with holy river dips, charity of sesame (til) & jaggery, and harvest feasts.",
+        "bn": "সূর্যদেবের মকর রাশিতে উত্তরায়ণ গমন। পুণ্যস্নান, তিল-গুড় দান, পৌষ পার্বণের নতুন ধানের পিঠেপুলি উৎসব এবং শুভ সূচনা।",
+        "hi": "सूर्यदेव का मकर राशि में प्रवेश और उत्तरायण का शुभारंभ। गंगा स्नान, तिल-गुड़ दान और नव अन्न का पावन उत्सव।"
       },
       "rituals": {
         "en": [
-          "Brahma Muhurta holy river dip or water infused with Ganga jal and sesame seeds",
-          "Surya Arghya with copper Kalash containing red sandalwood, Akshat, and flowers",
-          "Charity (Daan) of Til, Gur, warm blankets, and fresh grains to Brahmins and the needy",
-          "Consuming sesame-jaggery sweets (Til-Gud) for health and planetary harmony"
+          "Holy bath at dawn with sesame seeds in water",
+          "Surya Arghya in a copper Kalash facing East",
+          "Donate Til, jaggery, khichdi, and warm clothes",
+          "Share sesame-jaggery sweets for goodwill"
         ],
         "bn": [
-          "ব্রাহ্মমুহূর্তে গঙ্গাস্নান বা স্নানের জলে গঙ্গাজল ও তিল মিশিয়ে পবিত্র স্নান",
-          "তামার পাত্রে রক্তচন্দন, অক্ষত ও লাল ফুল সহযোগে ভগবান সূর্যকে অর্ঘ্য দান",
-          "তিল, গুড়, গরম বস্ত্র ও নতুন শস্য ব্রাহ্মণ ও দুঃস্থদের দান",
-          "পৌষ পার্বণের পিঠেপুলি ও তিলকুট ভক্ষণ এবং পারিবারিক সৌহার্দ্য রক্ষা"
+          "প্রাতঃকালে স্নানের জলে কালো তিল মিশিয়ে পুণ্যস্নান",
+          "তামার পাত্রে রক্তচন্দন ও লাল ফুল দিয়ে সূর্যার্ঘ্য",
+          "তিল, গুড়, খিচুড়ি ও শীতবস্ত্র দান",
+          "পৌষ পার্বণের পিঠেপুলি ও তিলকুট ভক্ষণ"
         ],
         "hi": [
-          "ब्रह्म मुहूर्त में पवित्र नदी में स्नान या गंगाजल-तिल मिश्रित जल से स्नान",
-          "तांबे के पात्र से रोली, अक्षत व लाल पुष्प डालकर सूर्यदेव को अर्घ्य दें",
-          "तिल, गुड़, कंबल, खिचड़ी और नए अन्न का ब्राह्मणों व जरूरतमंदों को दान",
-          "तिल-गुड़ का सेवन कर 'तिल-गुड़ घ्या आणि गोड गोड बोला' का सद्भाव फैलाना"
+          "प्रातः जल में तिल डालकर पवित्र स्नान",
+          "तांबे के पात्र में रोली व लाल पुष्प डालकर सूर्य को अर्घ्य",
+          "तिल, गुड़, खिचड़ी व ऊनी वस्त्रों का दान",
+          "तिल-गुड़ प्रसाद का वितरण"
         ]
       }
     },
@@ -4579,6 +9076,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মাঘ শুক্ল পঞ্চমী",
         "hi": "माघ शुक्ल पंचमी"
       },
+      "tithi_window": "4:17 AM – 6:40 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Wisdom & Arts",
@@ -4587,34 +9085,135 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EAB308",
       "muhurat": {
-        "en": "Puja Muhurat: 07:08 AM – 12:35 PM",
-        "bn": "পূজা ও অঞ্জলি মুহূর্ত: সকাল ০৭:০৮ – দুপুর ১২:৩৫",
-        "hi": "पूजा मुहूर्त: प्रातः 07:08 – दोपहर 12:35"
+        "en": "Madhyahna Puja: 10:41 AM – 12:53 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:41 AM – 12:53 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:41 AM – 12:53 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Magha",
+        "bn": "মাঘ",
+        "hi": "माघ"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Purva Bhadrapada",
+        "bn": "পূর্বভাদ্রপদ",
+        "hi": "पूर्वभाद्रपद"
+      },
+      "remedy": {
+        "en": "Budha & Guru Strength (Sutra): Keep North-East study desk bright & clean; offer yellow flowers for focus and speech clarity.",
+        "bn": "বুধ ও বৃহস্পতি বলবর্ধক উপায়: ঈশান কোণে পড়ার টেবিল পরিষ্কার রেখে মা সরস্বতীকে পলাশ ও হলুদ ফুল নিবেদন করুন।",
+        "hi": "बुध व गुरु बल उपाय: ईशान कोण में अध्ययन कक्ष स्वच्छ रखकर मां सरस्वती को पीले पुष्प अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ ॐ ऐं सरस्वत्यै नमः । या कुन्देन्दुतुषारहारधवला या शुभ्रवस्त्रावृता ॥",
       "desc": {
-        "en": "Adoration of Goddess Saraswati, divine embodiment of wisdom, music, arts, and speech. Marks the arrival of Vasant (Spring), initiation of Vidyarambha (Haathe-khori) for children.",
-        "bn": "জ্ঞান, বিদ্যা, সুর ও শিল্পের দেবী মা সরস্বতীর মহতী আরাধনা। বসন্ত ঋতুর শুভ আবাহন, শিশুদের বিদ্যারম্ভ বা হাতেখড়ি এবং হলুদ বাসন্তী সাজের মহোৎসব।",
-        "hi": "विद्या, बुद्धि, वाणी और संगीत की अधिष्ठात्री मां सरस्वती का पावन आविर्भाव दिवस। बच्चों का विद्यारंभ संस्कार और पीले वस्त्र धारण का विधान।"
+        "en": "Adoration of Goddess Saraswati, divine embodiment of wisdom, music, arts, and speech. Marks the arrival of Spring and Vidyarambha (Haathe-khori) for young learners.",
+        "bn": "জ্ঞান, বিদ্যা, সুর ও শিল্পের দেবী মা সরস্বতীর মহতী আরাধনা। বসন্ত ঋতুর আবাহন ও শিশুদের বিদ্যারম্ভ বা হাতেখড়ির পুণ্য তিথি।",
+        "hi": "विद्या, बुद्धि, वाणी और संगीत की अधिष्ठात्री मां सरस्वती का पावन आविर्भाव दिवस। विद्यारंभ संस्कार और पीले वस्त्र धारण का विधान।"
       },
       "rituals": {
         "en": [
-          "Wear yellow or white garments representing purity and sattva",
-          "Offer yellow marigold flowers, Palash blooms, and Ber (jujube fruit) to Goddess Saraswati",
-          "Consecrate books, pens, inkpots, and musical instruments at the lotus feet of the Devi",
-          "Perform Haathe-khori (chalk in hand) for toddlers beginning formal learning"
+          "Wear yellow or white sattvic garments",
+          "Offer marigold, Palash blooms, and Ber fruit",
+          "Bless books, pens, and musical instruments at the altar",
+          "Initiate Haathe-khori for young children"
         ],
         "bn": [
-          "হলুদ বা শ্বেত বসন পরিধান করে শুদ্ধ চিত্তে মাতৃবন্দনা",
-          "পলাশ ফুল, গাঁদা ফুল এবং কুল ফল দিয়ে বাগদেবীর চরণে পুষ্পাঞ্জলি প্রদান",
-          "বই, খাতা, কলম ও বাদ্যযন্ত্র দেবীর চরণে স্পর্শ করিয়ে পবিত্র আশীর্বাদ গ্রহণ",
-          "শিশুদের হাতেখড়ি দিয়ে প্রথম আনুষ্ঠানিক অক্ষর জ্ঞানের শুভ সূচনা"
+          "হলুদ বা শ্বেত বসন পরিধান করে মাতৃবন্দনা",
+          "পলাশ ফুল, গাঁদা ও কুল ফল নিবেদন করে পুষ্পাঞ্জলি",
+          "বই, খাতা, কলম ও বাদ্যযন্ত্র দেবীর চরণে স্থাপন",
+          "শিশুদের শুভ হাতেখড়ি অনুষ্ঠান"
         ],
         "hi": [
-          "पीले या श्वेत वस्त्र धारण कर देवी सरस्वती का आवाहन",
-          "मां सरस्वती को पीले गेंदे के पुष्प, पलाश और बेर का नैवेद्य अर्पित करें",
-          "पुस्तकों, कलम और वाद्य यंत्रों की पूजा कर विद्या की प्रार्थना करें",
-          "छोटे बच्चों का विद्यारंभ या पाटी-पूजन संस्कार संपन्न कराएं"
+          "पीले या श्वेत वस्त्र पहनकर देवी सरस्वती का पूजन",
+          "पीले गेंदे के पुष्प, पलाश व बेर अर्पित करें",
+          "पुस्तकें, कलम व वाद्य यंत्रों का पूजन",
+          "बच्चों का विद्यारंभ संस्कार करें"
+        ]
+      }
+    },
+    {
+      "id": "maha-shivaratri",
+      "name": {
+        "en": "Maha Shivaratri",
+        "bn": "মহা শিবরাত্রি",
+        "hi": "महाशिवरात्रि"
+      },
+      "dateStr": "2029-02-11",
+      "date": {
+        "en": "February 11, 2029",
+        "bn": "১১ ফেব্রুয়ারি, ২০২৯",
+        "hi": "११ फ़रवरी २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Krishna Chaturdashi (Nishita Kaal)",
+        "bn": "কৃষ্ণ চতুর্দশী (নিশীথ কাল)",
+        "hi": "कृष्ण चतुर्दशी (निशीथ काल)"
+      },
+      "tithi_window": "1:30 PM – 2:34 PM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Supreme Vrat",
+        "bn": "মহাব্রত",
+        "hi": "महाव्रत"
+      },
+      "accentColor": "#6366F1",
+      "muhurat": {
+        "en": "Nishita Kaal: 11:26 PM – 12:14 AM (+1d)",
+        "bn": "নিশীথ কাল পূজা: 11:26 PM – 12:14 AM (+1d)",
+        "hi": "निशीथ काल पूजा: 11:26 PM – 12:14 AM (+1d)"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Magha",
+        "bn": "মাঘ",
+        "hi": "माघ"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Shravana",
+        "bn": "শ্রবণা",
+        "hi": "श्रवण"
+      },
+      "remedy": {
+        "en": "Moon, Rahu & Saturn Shield (Sutra #441): Offer raw milk + water on Shivling with 3-leaf Belpatra and chant Om Namah Shivaya 108x.",
+        "bn": "চন্দ্র, রাহু ও শনি শান্তি (সূত্র #৪৪১): শিবলিঙ্গে কাঁচা দুধ-জল ও অখণ্ড বেলপাতা অর্পণ করে ১০৮ বার 'ওঁ নমঃ শিবায়' জপ করুন।",
+        "hi": "चंद्र, राहु व शनि शांति (सूत्र #441): शिवलिंग पर कच्चा दूध-जल व अखंड बेलपत्र चढ़ाकर 'ॐ नमः शिवाय' की 1 माला जपें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात् ॥",
+      "desc": {
+        "en": "Cosmic night of Lord Shiva and Mata Parvati's sacred union. Observed with fasting, four-prahara Rudrabhishek, and Maha Mrityunjaya chanting during Nishita Kaal.",
+        "bn": "দেবাদিদেব মহাদেব ও মা পার্বতীর দিব্য মিলন রাত্রি। অহোরাত্র উপবাস, চার প্রহরে শিবলিঙ্গে পঞ্চামৃত অভিষেক ও মহামৃত্যুঞ্জয় জপ।",
+        "hi": "देवाधिदेव महादेव और माता पार्वती के दिव्य विवाह की परम पावन महारात्रि। निर्जला व्रत, चारों प्रहर रुद्राभिषेक एवं महामृत्युंजय मंत्र जप।"
+      },
+      "rituals": {
+        "en": [
+          "Observe Nirjala or Phalahar fast across day and night",
+          "Perform 4-Prahara Shivling Abhishek (Milk, Curd, Ghee, Honey, Ganga jal)",
+          "Offer unbroken 3-leaf Belpatra and white sandalwood",
+          "Chant Maha Mrityunjaya Mantra in Nishita Kaal"
+        ],
+        "bn": [
+          "দিন-রাত্রি নির্জলা বা ফলাহার ব্রত পালন",
+          "চার প্রহরে দুধ, দধি, ঘৃত, মধু ও গঙ্গাজলে অভিষেক",
+          "অখণ্ড ত্রিপত্র বেলপাতা, ধুতরো ও শ্বেতচন্দন অর্পণ",
+          "নিশীথ কালে রুদ্রাভিষেক ও মহামৃত্যুঞ্জয় জপ"
+        ],
+        "hi": [
+          "अहोरात्र निर्जला अथवा फलाहार व्रत का संकल्प",
+          "चारों प्रहर शिवलिंग का पंचामृत से अभिषेक",
+          "अखंड बिल्वपत्र, भस्म व श्वेत चंदन अर्पण",
+          "निशीथ काल में महामृत्युंजय जप व आरती"
         ]
       }
     },
@@ -4641,6 +9240,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "ফাল্গুনী পূর্ণিমা",
         "hi": "फाल्गुन पूर्णिमा"
       },
+      "tithi_window": "2:05 AM – 10:40 PM",
       "category": "major",
       "badge": {
         "en": "Festival of Colors",
@@ -4649,122 +9249,84 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EC4899",
       "muhurat": {
-        "en": "Holika Dahan: 06:28 PM – 08:54 PM",
-        "bn": "হোলিকা দহন / চাঁচর: সন্ধ্যা ০৬:২৮ – রাত ০৮:৫৪",
-        "hi": "होलिका दहन: सायं 06:28 – रात्रि 08:54"
+        "en": "Auspicious Morning: 5:58 AM – 8:58 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:58 AM – 8:58 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:58 AM – 8:58 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Phalguna",
+        "bn": "ফাল্গুন",
+        "hi": "फाल्गुन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Magha",
+        "bn": "মঘা",
+        "hi": "मघा"
+      },
+      "remedy": {
+        "en": "Chandra & Mangal Harmony (Siddh Sutra): Light camphor & offer coconut in Holika fire for mental clarity and obstacle removal.",
+        "bn": "সিদ্ধ সূত্র উপায়: হোলিকা অগ্নিতে কর্পূর ও নারকেল আহুতি দিয়ে পূর্ণিমার চন্দ্রকে পায়েস অর্পণ করলে মানসিক অস্থিরতা দূর হয়।",
+        "hi": "सिद्ध सूत्र उपाय: होलिका अग्नि में कपूर व नारियल अर्पित कर पूर्णिमा की चंद्र-कृपा से मानसिक शांति प्राप्त होती है।"
+      },
+      "caution": {
+        "en": "Bhadra (Vishti Karana) Caution: 2:05 AM – 12:25 PM. Tie Rakhi / light Holika strictly after Bhadra concludes.",
+        "bn": "ভদ্রা কাল (বিষ্টি করণ) সতর্কতা: 2:05 AM – 12:25 PM। এই সময় এড়িয়ে রাখী বা হোলিকা দহন করুন।",
+        "hi": "भद्रा (विष्टि करण) सावधानी: 2:05 AM – 12:25 PM। भद्रा समाप्ति के उपरांत ही राखी या होलिका दहन शुभ है।"
+      },
+      "is_adhika": false,
       "shloka": "॥ राधे राधे गोविन्द गोविन्द राधे । वन्दे वृन्दावनचरं वन्दे गोपीमनोहरम् ॥",
       "desc": {
-        "en": "The joyous festival of vibrant organic colors, divine love of Radha-Krishna, Dolotsav, and the burning of Holika symbolizing the triumph of righteousness and devotion over demonic hubris.",
-        "bn": "শ্রী শ্রী রাধাকৃষ্ণের ঝুলন ও দোলপূর্ণিমা মহোৎসব। অশুভ শক্তির বিনাশে ন্যায়ের জয় এবং আবির ও বসন্তের রঙের মাধ্যমে পরম প্রীতির আদান-প্রদান।",
-        "hi": "भक्त प्रह्लाद की भक्ति की विजय और होलिका दहन। राधा-कृष्ण के दिव्य प्रेम का रंगोत्सव, अबीर-गुलाल और सामाजिक सौहार्द का महापर्व।"
+        "en": "Celebration of divine love of Sri Radha-Krishna (Dolotsav), Holika Dahan on the previous evening avoiding Bhadra, and joyous spring colors.",
+        "bn": "শ্রীশ্রী রাধাকৃষ্ণের দোলপূর্ণিমা মহোৎসব। অশুভ শক্তির বিনাশে আগের সন্ধ্যায় ভদ্রামুক্ত কালে চাঁচর/হোলিকা দহন ও পরদিন আবির উৎসব।",
+        "hi": "भक्त प्रह्लाद की भक्ति की विजय, भद्रा-रहित प्रदोष में होलिका दहन और अगले दिन राधा-कृष्ण का पावन रंगोत्सव।"
       },
       "rituals": {
         "en": [
-          "Perform Holika Dahan bonfire with wood, cow dung cakes, and coconut offerings",
-          "Offer first organic Abir / Gulal at the lotus feet of Sri Radha Krishna and family elders",
-          "Play with herbal organic fragrant colors and flower petals",
-          "Distribute Gujiya, Thandai, and traditional festive delicacies"
+          "Perform Holika Dahan on the preceding evening outside Bhadra Kaal",
+          "Offer first organic Abir at the feet of Sri Radha-Krishna",
+          "Play respectfully with herbal colors and flower petals",
+          "Share sweets and seek blessings of elders"
         ],
         "bn": [
-          "সন্ধ্যায় চাঁচর বা হোলিকা দহন করে অশুভ আসুরিক শক্তির প্রতীকী ভস্মীকরণ",
-          "শ্রীশ্রী রাধাগোবিন্দের চরণে লাল ও বাসন্তী আবির নিবেদন করে আশীর্বাদ গ্রহণ",
-          "গুরুজনদের চরণে আবির দিয়ে প্রণাম ও পারস্পরিক মৈত্রীর রঙখেলা",
-          "মালপোয়া, জিলিপি, ঠাণ্ডাই ইত্যাদি প্রসাদ বিতরণ ও মিষ্টিমুখ"
+          "পূর্ব সন্ধ্যায় ভদ্রা কাল এড়িয়ে হোলিকা দহন বা চাঁচর",
+          "রাধাকৃষ্ণের চরণে পবিত্র আবির ও দোল নিবেদন",
+          "ভেষজ আবির ও ফুলে প্রীতি বিনিময়",
+          "মালপোয়া ও মিষ্টি বিতরণ করে গুরুজনদের প্রণাম"
         ],
         "hi": [
-          "सायंकाल होलिका दहन में रोली, अक्षत, गेहूं की बालियां और नारियल अर्पित करें",
-          "भगवान श्री राधा-कृष्ण और कुलदेवता को प्रथम अबीर-गुलाल अर्पित करें",
-          "बड़ों के चरण स्पर्श कर आशीर्वाद लें और हर्बल रंगों से होली खेलें",
-          "गुझिया, ठंडाई और पारंपरिक पकवानों का परस्पर आदान-प्रदान करें"
-        ]
-      }
-    },
-    {
-      "id": "maha-shivaratri",
-      "name": {
-        "en": "Maha Shivaratri",
-        "bn": "মহা শিবরাত্রি",
-        "hi": "महाशिवरात्रि"
-      },
-      "dateStr": "2029-03-13",
-      "date": {
-        "en": "March 13, 2029",
-        "bn": "১৩ মার্চ, ২০২৯",
-        "hi": "१३ मार्च २०२९"
-      },
-      "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
-      },
-      "tithi": {
-        "en": "Phalguna Krishna Chaturdashi",
-        "bn": "ফাল্গুন কৃষ্ণ চতুর্দশী",
-        "hi": "फाल्गुन कृष्ण चतुर्दशी"
-      },
-      "category": "vrat",
-      "badge": {
-        "en": "Supreme Vrat",
-        "bn": "মহাব্রত",
-        "hi": "महाव्रत"
-      },
-      "accentColor": "#6366F1",
-      "muhurat": {
-        "en": "Nishita Kaal Puja: 12:09 AM – 01:00 AM",
-        "bn": "নিশীথ কাল পূজা: রাত ১২:০৯ – রাত ০১:০০",
-        "hi": "निशीथ काल पूजा: रात्रि 12:09 – 01:00"
-      },
-      "shloka": "॥ ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् । उर्वारुकमिव बन्धनान्मृत्यsource ॥",
-      "desc": {
-        "en": "The sacred cosmic night of Lord Shiva and Mata Parvati's divine wedding. Devotees observe strict waterless fast, continuous Rudrabhishek across the four praharas of night, and chant Maha Mrityunjaya mantra.",
-        "bn": "দেবাদিদেব মহাদেব ও মা পার্বতীর দিব্য বিবাহ ও পরম শক্তির মিলন রাত্রি। অহোরাত্র নির্জলা উপবাস, চার প্রহরে শিবলিঙ্গে পঞ্চামৃত অভিষেক ও রুদ্রপাঠ।",
-        "hi": "देवाधिदेव महादेव और माता पार्वती के दिव्य विवाह की परम पावन महारात्रि। निर्जला व्रत, चारों प्रहर रुद्राभिषेक और महामृत्युंजय मंत्र जप।"
-      },
-      "rituals": {
-        "en": [
-          "Observe Nirjala (waterless) or Phalahar fast through day and night",
-          "Four Prahara Abhishek on Shivling using Milk, Curd, Ghee, Honey, and Ganga water",
-          "Offer sacred Bilva leaves (Bel Patra), Dhatura, Bhasma, and Chandan",
-          "Maha Mrityunjaya Japa and Shiva Sahasranama chanting during Nishita Kaal midnight window"
-        ],
-        "bn": [
-          "দিন ও রাত্রি ব্যাপী ভক্তিভরে নির্জলা বা ফলাহার ব্রত পালন",
-          "শিবলিঙ্গে চার প্রহরে ক্রমান্বয়ে দুধ, দধি, ঘৃত, মধু ও গঙ্গাজল দিয়ে পঞ্চামৃত অভিষেক",
-          "অখণ্ড ত্রিনয়ন বেলপাতা, ধুতরো ফুল, ভস্ম ও শ্বেতচন্দন সমর্পণ",
-          "নিশীথ কালে ওঙ্কার ধ্বনি, রুদ্রাভিষেক এবং মহামৃত্যুঞ্জয় মন্ত্র জপ"
-        ],
-        "hi": [
-          "अहोरात्र निर्जला अथवा फलाहार व्रत का संकल्प लें",
-          "चारों प्रहर शिवलिंग पर पंचामृत (दूध, दही, घी, शहद, गंगाजल) से अभिषेक",
-          "अखंड बिल्वपत्र, धतूरा, भांग, भस्म और श्वेत चंदन अर्पित करें",
-          "निशीथ काल में ॐ नमः शिवाय व महामृत्युंजय मंत्र की 11 माला जपें"
+          "पूर्व संध्या में भद्रा त्यागकर होलिका दहन पूजन",
+          "राधा-कृष्ण को प्रथम अबीर-गुलाल अर्पित करें",
+          "हर्बल गुलाल से सौहार्दपूर्ण होली खेलें",
+          "गुझिया व ठंडाई का पारंपरिक प्रसाद बांटें"
         ]
       }
     },
     {
       "id": "chaitra-navratri",
       "name": {
-        "en": "Chaitra Navratri & Gudi Padwa",
-        "bn": "বাসন্তী নবরাত্রি ও গুড়ি পাড়বা",
-        "hi": "चैत्र नवरात्रि एवं नवसंवत्सर"
+        "en": "Chaitra Navratri, Ugadi & Gudi Padwa",
+        "bn": "বাসন্তী নবরাত্রি ও হিন্দু নবসংবৎসর",
+        "hi": "चैत्र नवरात्रि, गुड़ी पड़वा एवं नवसंवत्सर"
       },
-      "dateStr": "2029-03-16",
+      "dateStr": "2029-04-14",
       "date": {
-        "en": "March 16, 2029",
-        "bn": "১৬ মার্চ, ২০২৯",
-        "hi": "१६ मार्च २०२९"
+        "en": "April 14, 2029",
+        "bn": "১৪ এপ্রিল, ২০২৯",
+        "hi": "१४ अप्रैल २०२९"
       },
       "dayOfWeek": {
-        "en": "Friday",
-        "bn": "শুক্রবার",
-        "hi": "शुक्रवार"
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
       },
       "tithi": {
         "en": "Chaitra Shukla Pratipada",
         "bn": "চৈত্র শুক্লা প্রতিপদ",
         "hi": "चैत्र शुक्ल प्रतिपदा"
       },
+      "tithi_window": "3:10 AM – 5:33 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Vedic New Year",
@@ -4773,105 +9335,62 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#F97316",
       "muhurat": {
-        "en": "Ghatasthapana: 06:14 AM – 10:18 AM",
-        "bn": "ঘটস্থাপন ও নবদুর্গা আবাহন: সকাল ০৬:১৪ – সকাল ১০:১৮",
-        "hi": "घटस्थापना मुहूर्त: प्रातः 06:14 – 10:18"
+        "en": "Auspicious Morning: 5:17 AM – 8:17 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:17 AM – 8:17 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:17 AM – 8:17 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Ashwini",
+        "bn": "অশ্বিনী",
+        "hi": "अश्विनी"
+      },
+      "remedy": {
+        "en": "Lagna & New Year Sankalp: Consume neem leaves + mishri at dawn (Ugadi/Gudi Padwa) and keep North-East sacred corner lit.",
+        "bn": "নববর্ষ উপায়: প্রাতঃকালে নিমপাতা-মিশ্রি গ্রহণ ও ঈশান কোণে ঘটস্থাপন বছরভর আরোগ্য ও সুরক্ষা দেয়।",
+        "hi": "नववर्ष उपाय: प्रातः नीम की कोंपलें व मिश्री ग्रहण कर ईशान कोण में घटस्थापना करने से वर्षभर आरोग्य रहता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ प्रथमं शैलपुत्री च द्वितीयं ब्रह्मचारिणी । तृतीयं चन्द्रघण्टेति कूष्माण्डेति चतुर्थकम् ॥",
       "desc": {
-        "en": "Beginning of the Hindu Vedic New Year (Vikram Samvat) and nine auspicious days honoring Goddess Durga across her Navadurga forms, culminating in sacred Ram Navami.",
-        "bn": "হিন্দু নব সংবৎসরের শুভ সূচনা এবং মা দুর্গার নয় দিব্য রূপের বাসন্তী আরাধনা। ঘটস্থাপন, উপবাস এবং আত্মশুদ্ধির নয়টি পবিত্র দিবস।",
-        "hi": "हिंदू नव संवत्सर का पावन आरंभ और शक्ति स्वरूपा मां दुर्गा के नौ रूपों की उपासना। घटस्थापना, अखंड ज्योति और नौ दिन का व्रत।"
+        "en": "Dawn of the Hindu Lunisolar New Year (Vikram Samvat & Shaka Samvat) and first day of 9-night Navadurga worship with Kalash Ghatasthapana.",
+        "bn": "হিন্দু নব-সংবৎসরের শুভ সূচনা এবং মা দুর্গার নয় রূপের বাসন্তী নবরাত্রি আরাধনা। ঘটস্থাপন ও চণ্ডীপাঠের নয় পবিত্র দিন।",
+        "hi": "हिंदू नव संवत्सर (विक्रम संवत) का शुभारंभ एवं शक्ति स्वरूपा मां दुर्गा की घटस्थापना सहित नौ दिवसीय उपासना।"
       },
       "rituals": {
         "en": [
-          "Establish Kalash (Ghatasthapana) with holy soil, barley (Jau), and mango leaves",
-          "Light unbroken Akhand Jyoti lamp for 9 sacred nights",
-          "Recite Durga Saptashati (Devi Mahatmyam) chapters daily",
-          "Observe sattvic diet or fasting avoiding onion, garlic, and grains"
+          "Establish Kalash (Ghatasthapana) after morning bath",
+          "Light unbroken Akhand Jyoti for 9 nights",
+          "Recite Durga Saptashati / Chandi Path daily",
+          "Maintain sattvic fasting diet"
         ],
         "bn": [
-          "তামার ঘটে গঙ্গাজল, পঞ্চপল্লব, আম্রপল্লব ও ডাব স্থাপন করে ঘটস্থাপন",
-          "নয় দিন ব্যাপী দেবী দুর্গার সামনে অখণ্ড প্রদীপ প্রজ্জ্বলন",
-          "শ্রী শ্রী চণ্ডীপাঠ ও নবদুর্গা স্তোত্র পাঠ",
-          "সাত্ত্বিক নিরামিষ আহার গ্রহণ ও সংযম পালন"
+          "প্রাতঃস্নানের পর ঘটস্থাপন ও নবপত্রিকা পূজা",
+          "নয় দিন অখণ্ড প্রদীপ প্রজ্জ্বলন",
+          "দৈনিক শ্রীশ্রী চণ্ডীপাঠ ও নবদুর্গা বন্দনা",
+          "সাত্ত্বিক নিরামিষ ব্রত পালন"
         ],
         "hi": [
-          "मिट्टी की वेदी पर जौ बोकर शुभ मुहूर्त में घटस्थापना करें",
-          "नवरात्र पर्यंत अखंड दीपक प्रज्वलित रखें",
-          "प्रतिदिन दुर्गा सप्तशती का पाठ और दुर्गा चालीसा का जप करें",
-          "सात्विक फलाहार व्रत रखकर शक्ति की उपासना करें"
-        ]
-      }
-    },
-    {
-      "id": "ram-navami",
-      "name": {
-        "en": "Ram Navami",
-        "bn": "শ্রীরাম নবমী",
-        "hi": "श्री राम नवमी"
-      },
-      "dateStr": "2029-03-24",
-      "date": {
-        "en": "March 24, 2029",
-        "bn": "২৪ মার্চ, ২০২৯",
-        "hi": "२४ मार्च २०२९"
-      },
-      "dayOfWeek": {
-        "en": "Saturday",
-        "bn": "শনিবার",
-        "hi": "शनिवार"
-      },
-      "tithi": {
-        "en": "Chaitra Shukla Navami",
-        "bn": "চৈত্র শুক্লা নবমী",
-        "hi": "चैत्र शुक्ल नवमी"
-      },
-      "category": "jayanti",
-      "badge": {
-        "en": "Divine Avatar",
-        "bn": "অবতার জয়ন্তী",
-        "hi": "अवतार जयंती"
-      },
-      "accentColor": "#D97706",
-      "muhurat": {
-        "en": "Madhyahna Kaal: 11:06 AM – 01:34 PM",
-        "bn": "মধাহ্ন জন্ম মুহূর্ত: সকাল ১১:০৬ – দুপুর ০১:৩৪",
-        "hi": "मध्याह्न पूजा मुहूर्त: 11:06 AM – 01:34 PM"
-      },
-      "shloka": "॥ श्री रामचन्द्र कृपालु भजु मन हरण भवभय दारुणम् । नवकञ्ज लोचन कञ्ज मुख करकञ्ज पद कञ्जारुणम् ॥",
-      "desc": {
-        "en": "Celebration of the birth of Maryada Purushottam Lord Sri Rama, seventh avatar of Lord Vishnu, in Ayodhya during Madhyahna (noon). Marks the grand culmination of Chaitra Navratri.",
-        "bn": "মোর্যাদা পুরুষোত্তম ভগবান শ্রীরামচন্দ্রের অযোধ্যায় শুভাগমন ও জন্মতিথি মহোৎসব। মধাহ্নকালে রামলালার চরণ বন্দনা ও রামায়ণ পাঠ।",
-        "hi": "मर्यादा पुरुषोत्तम भगवान श्री राम का अयोध्या में प्राकट्य दिवस। दोपहर 12 बजे जन्मोत्सव, शंखध्वनि, पंचामृत अभिषेक और रामचरितमानस पाठ।"
-      },
-      "rituals": {
-        "en": [
-          "Abhishek of Sri Rama idol with Panchamrit and fragrant Tulsi water at midday",
-          "Recite Sri Rama Raksha Stotra, Sundarkand, or Valmiki Ramayana",
-          "Perform Kanya Pujan honoring 9 young girls representing the Navadurgas",
-          "Distribute Panakam, Kosambari, and sweet prasad to all devotees"
-        ],
-        "bn": [
-          "মধাহ্নে দ্বিপ্রহরে শালগ্রাম শিলা বা রামলালার বিগ্রহে পঞ্চামৃত ও তুলসীযুক্ত গঙ্গাজল অভিষেক",
-          "শ্রীরাম রক্ষা স্তোত্র এবং সুন্দরকাণ্ড পাঠ",
-          "বাসন্তী নবরাত্রির সমাপ্তিতে কুমারী পূজা ও অন্নদান",
-          "পায়েস ও পঞ্চামৃত প্রসাদ বিতরণ"
-        ],
-        "hi": [
-          "मध्याह्न काल में प्रभु राम का पंचामृत अभिषेक व नयनाभिराम श्रृंगार",
-          "राम रक्षा स्तोत्र, सुंदरकांड अथवा अखंड रामायण का पाठ",
-          "नौ कन्याओं का पाद-पूजन कर उन्हें भोजन व दक्षिणा अर्पित करें (कन्या पूजन)",
-          "पंजीरी, पंचामृत और तुलसीदल का महाप्रसाद वितरित करें"
+          "शुभ मुहूर्त में जौ बोकर घटस्थापना करें",
+          "नौ दिनों तक अखंड ज्योति प्रज्वलित रखें",
+          "प्रतिदिन दुर्गा सप्तशती का पाठ करें",
+          "सात्विक फलाहार व्रत रखें"
         ]
       }
     },
     {
       "id": "pohela-boishakh",
       "name": {
-        "en": "Pohela Boishakh (Bengali New Year)",
+        "en": "Pohela Boishakh & Baisakhi (Mesha Sankranti)",
         "bn": "পয়লা বৈশাখ (শুভ নববর্ষ)",
-        "hi": "पोहेला बैशाख (मेष संक्रांति)"
+        "hi": "बैसाखी एवं पोहेला बैसाख (मेष संक्रांति)"
       },
       "dateStr": "2029-04-14",
       "date": {
@@ -4887,8 +9406,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "tithi": {
         "en": "Mesha Sankranti / 1st Boishakh",
         "bn": "মেষ সংক্রান্তি / ১লা বৈশাখ",
-        "hi": "मेष संक्रांति / बैसाखी"
+        "hi": "मेष संक्रांति / वैसाख प्रारंभ"
       },
+      "tithi_window": "Sankranti: 3:54 AM",
       "category": "major",
       "badge": {
         "en": "Cultural New Year",
@@ -4897,34 +9417,217 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#DC2626",
       "muhurat": {
-        "en": "Haalkhata & Lakshmi-Ganesh Puja: 07:30 AM – 11:45 AM",
-        "bn": "হালখাতা ও গণেশ-লক্ষ্মী পূজা: সকাল ০৭:৩০ – সকাল ১১:৪৫",
-        "hi": "बहीखाता पूजन: प्रातः 07:30 – 11:45"
+        "en": "Punya Kaal: 5:17 AM – 5:56 PM (Ingress 3:54 AM)",
+        "bn": "পুণ্যকাল: 5:17 AM – 5:56 PM (সংক্রান্তি 3:54 AM)",
+        "hi": "पुण्य काल: 5:17 AM – 5:56 PM (संक्रांति 3:54 AM)"
       },
-      "shloka": "॥ ॐ गं गणपतये नमः । ॐ श्रीं ह्रीं क्लीं ग्लौं गं गणपतये वर वरद सर्वजनं मे वशमानय स्वाहा ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Ashwini",
+        "bn": "অশ্বিনী",
+        "hi": "अश्विनी"
+      },
+      "remedy": {
+        "en": "Vyapar & Budha-Shukra Boost: Draw Swastika with vermilion on fresh ledger/notebook and feed green fodder or sweets.",
+        "bn": "ব্যবসা উন্নতি উপায়: নতুন খাতায় সিঁদুর দিয়ে স্বস্তিক এঁকে গণেশ-লক্ষ্মী বন্দনা অর্থনৈতিক সমৃদ্ধি আনে।",
+        "hi": "व्यापार वृद्धि उपाय: नए बहीखाते पर रोली से स्वास्तिक बनाकर गणेश-लक्ष्मी पूजन से स्थिर समृद्धि मिलती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ गं गणपतये नमः । ॐ श्रीं महालक्ष्म्यै नमः ॥",
       "desc": {
-        "en": "Bengali New Year celebration (Noboborsho) coinciding with Mesha Sankranti and Baisakhi. Traders inaugurate new ledger books (Haalkhata), worship Lakshmi-Ganesh, and pray for peace, abundance, and prosperity.",
-        "bn": "বাঙালির প্রাণের মহোৎসব শুভ নববর্ষ। নতুন খাতা উন্মোচন বা হালখাতা, সিদ্ধিদাতা গণেশ ও মা লক্ষ্মীর পূজা, নতুন বস্ত্র পরিধান এবং প্রীতি ও ভালোবাসার আদান-প্রদান।",
-        "hi": "मेष संक्रांति और नव संवत् का पावन पर्व। व्यापारी वर्ग द्वारा नवीन बहीखाता (हालखाता) पूजन, मां लक्ष्मी और भगवान गणेश की विशेष आराधना।"
+        "en": "Bengali New Year (Noboborsho) and Baisakhi following Mesha Sankranti. Traders inaugurate Haalkhata account books with Lakshmi-Ganesh Puja.",
+        "bn": "বাঙালির প্রাণের মহোৎসব শুভ নববর্ষ। নতুন লাল খেরোর খাতা বা হালখাতা উন্মোচন, সিদ্ধিদাতা গণেশ ও মা লক্ষ্মীর আরাধনা।",
+        "hi": "सौर नववर्ष व वैसाखी पर्व। व्यापारी प्रतिष्ठानों में नवीन बहीखाता पूजन, गणेश-लक्ष्मी अर्चना और सुख-समृद्धि की कामना।"
       },
       "rituals": {
         "en": [
-          "Temple darshan at dawn and worship of Lord Ganesha and Goddess Lakshmi",
-          "Consecrate new commercial ledgers (Haalkhata) with Swastika and vermilion",
-          "Wear traditional ethnic garments (Lal-Paad Dhoti/Saree)",
-          "Exchange 'Subho Noboborsho' greetings, sweets, and traditional Bengali feasts"
+          "Morning elders' blessings and temple darshan",
+          "Haalkhata ledger consecration with Swastika",
+          "Wear fresh traditional clothes",
+          "Exchange festive sweets & greetings"
         ],
         "bn": [
-          "প্রভাতে গৃহের গুরুজনদের প্রণাম ও মন্দিরে গিয়ে গণেশ-লক্ষ্মীর পূজা",
-          "ব্যবসায়ীদের নতুন লাল খেরোর খাতায় সিঁদুর ও স্বস্তিক এঁকে হালখাতা অনুষ্ঠান",
-          "নতুন পোশাক পরিধান করে আত্মীয়-পরিজনদের মিষ্টিমুখ ও শুভেচ্ছা বিনিময়",
-          "পান্তা-ইলিশ বা ঐতিহ্যবাহী মিষ্টি ও পদ সহযোগে নববর্ষের মধ্যাহ্নভোজন"
+          "প্রভাতে গুরুজনদের প্রণাম ও মন্দির দর্শন",
+          "লাল খেরোর খাতায় স্বস্তিক এঁকে হালখাতা পূজা",
+          "নতুন বস্ত্র পরিধান",
+          "মিষ্টিমুখ ও 'শুভ নববর্ষ' বিনিময়"
         ],
         "hi": [
-          "प्रातःकाल गणेश जी और लक्ष्मी जी का पूजन कर नए कार्यों का संकल्प लें",
-          "व्यापारिक प्रतिष्ठानों में नवीन बहीखाते पर स्वास्तिक बनाकर पूजन करें",
-          "पारंपरिक परिधान पहनकर बड़ों का आशीर्वाद लें",
-          "मिष्ठान्न वितरण कर नववर्ष की मंगलकामनाएं साझा करें"
+          "प्रातः बड़ों का आशीर्वाद व मंदिर दर्शन",
+          "नवीन बहीखाते पर स्वास्तिक बनाकर पूजन",
+          "नए पारंपरिक वस्त्र धारण",
+          "मिष्ठान्न वितरण व शुभकामनाएं"
+        ]
+      }
+    },
+    {
+      "id": "ram-navami",
+      "name": {
+        "en": "Sri Ram Navami",
+        "bn": "শ্রীরাম নবমী",
+        "hi": "श्री राम नवमी"
+      },
+      "dateStr": "2029-04-23",
+      "date": {
+        "en": "April 23, 2029",
+        "bn": "২৩ এপ্রিল, ২০২৯",
+        "hi": "२३ अप्रैल २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Chaitra Shukla Navami (Madhyahna)",
+        "bn": "চৈত্র শুক্লা নবমী (মধ্যাহ্ন)",
+        "hi": "चैत्र शुक्ल नवमी (मध्याह्न)"
+      },
+      "tithi_window": "12:54 PM – 11:30 AM (+1d)",
+      "category": "jayanti",
+      "badge": {
+        "en": "Divine Avatar",
+        "bn": "অবতার জয়ন্তী",
+        "hi": "अवतार जयंती"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Madhyahna Puja: 10:17 AM – 11:30 AM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:17 AM – 11:30 AM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:17 AM – 11:30 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Ashlesha",
+        "bn": "অশ্লেষা",
+        "hi": "आश्लेषा"
+      },
+      "remedy": {
+        "en": "Surya & Dharma Alignment (Sutra): Recite Sri Rama Raksha Stotra or Sundarkand at noon to stabilize leadership and family peace.",
+        "bn": "ধর্ম ও সূর্য বল বৃদ্ধি: মধ্যাহ্নে শ্রীরাম রক্ষা স্তোত্র বা সুন্দরকাণ্ড পাঠ কর্মক্ষেত্রে মর্যাদা ও গৃহে শান্তি আনে।",
+        "hi": "सूर्य व धर्म बल उपाय: मध्याह्न में राम रक्षा स्तोत्र या सुंदरकांड पाठ नेतृत्व व पारिवारिक सुख बढ़ाता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ श्री रामचन्द्र कृपालु भजु मन हरण भवभय दारुणम् । नवकञ्ज लोचन कञ्ज मुख करकञ्ज पद कञ्जारुणम् ॥",
+      "desc": {
+        "en": "Noon birth anniversary of Maryada Purushottam Lord Sri Rama, seventh avatar of Vishnu, marking the auspicious culmination of Chaitra Navratri.",
+        "bn": "মর্যাদা পুরুষোত্তম ভগবান শ্রীরামচন্দ্রের অযোধ্যায় মধ্যাহ্নকালে শুভ আবির্ভাব তিথি ও বাসন্তী নবরাত্রির মহাপূর্ণাহুতি।",
+        "hi": "मर्यादा पुरुषोत्तम भगवान श्री राम का मध्याह्न काल में प्राकट्य दिवस और चैत्र नवरात्रि हवन-कन्या पूजन।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Panchamrit Abhishek of Sri Rama at midday",
+          "Recite Rama Raksha Stotra or Sundarkand",
+          "Honor 9 young girls in Kanya Pujan",
+          "Share Panakam & prasad with devotees"
+        ],
+        "bn": [
+          "মধ্যাহ্নে পঞ্চামৃত ও তুলসীজলে রামলালার অভিষেক",
+          "শ্রীরাম রক্ষা স্তোত্র ও সুন্দরকাণ্ড পাঠ",
+          "কুমারী পূজা ও অন্নদান",
+          "পায়েস ও পঞ্চামৃত প্রসাদ বিতরণ"
+        ],
+        "hi": [
+          "दोपहर 12 बजे पंचामृत अभिषेक व श्रृंगार",
+          "राम रक्षा स्तोत्र या सुंदरकांड का पाठ",
+          "नौ कन्याओं का पूजन एवं भोजन",
+          "पंजीरी व पंचामृत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "hanuman-jayanti",
+      "name": {
+        "en": "Hanuman Jayanti",
+        "bn": "হনুমান জয়ন্তী",
+        "hi": "हनुमान जयंती"
+      },
+      "dateStr": "2029-04-28",
+      "date": {
+        "en": "April 28, 2029",
+        "bn": "২৮ এপ্রিল, ২০২৯",
+        "hi": "२८ अप्रैल २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Chaitra Shukla Purnima",
+        "bn": "চৈত্র শুক্লা পূর্ণিমা",
+        "hi": "चैत्र शुक्ल पूर्णिमा"
+      },
+      "tithi_window": "7:55 PM – 4:06 PM (+1d)",
+      "category": "jayanti",
+      "badge": {
+        "en": "Strength & Devotion",
+        "bn": "বজরংবলী",
+        "hi": "संकटमोचन"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:06 AM – 8:06 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:06 AM – 8:06 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:06 AM – 8:06 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Chaitra",
+        "bn": "চৈত্র",
+        "hi": "चैत्र"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Swati",
+        "bn": "স্বাতী",
+        "hi": "स्वाति"
+      },
+      "remedy": {
+        "en": "Shani & Manglik Relief (Lal Kitab): Offer jasmine oil + sindoor Chola to Hanumanji and distribute sweet boondi.",
+        "bn": "শনি ও মাঙ্গলিক দোষ শান্তি: চামেলি তেল-সিঁদুর অর্পণ করে সুন্দরকাণ্ড বা হনুমান চালিশা পাঠ করুন।",
+        "hi": "शनि व मंगल दोष शांति: चमेली तेल व सिंदूर का चोला अर्पित कर सुंदरकांड या हनुमान चालीसा पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ अतुलितबलधामं हेमशैलाभदेहं दनुजवनकृशानुं ज्ञानिनामग्रगण्यम् ॥",
+      "desc": {
+        "en": "Birth celebration of Lord Hanuman (Sankatmochan), the invincible symbol of courage, selfless service, and protection against Saturn/Mars afflictions.",
+        "bn": "সঙ্কটমোচন শ্রীহনুমানের পুণ্য আবির্ভাব তিথি — শনি-মঙ্গল পীড়া নিবারণ এবং অসীম সাহস ও ভক্তির উৎস।",
+        "hi": "संकटमोचन श्री हनुमान जी का प्राकट्य उत्सव — शनि व मंगल दोष निवारण तथा अपार बल, बुद्धि व भक्ति का पावन दिवस।"
+      },
+      "rituals": {
+        "en": [
+          "Chant Hanuman Chalisa & Bajrang Baan at dawn",
+          "Offer saffron sindoor, jasmine oil & sweet boondi",
+          "Recite Sundarkand chapter of Ramcharitmanas",
+          "Distribute prasad and help elders"
+        ],
+        "bn": [
+          "প্রভাতে হনুমান চালিশা ও সুন্দরকাণ্ড পাঠ",
+          "সিঁদুর-তেল ও লাড্ডু ভোগ নিবেদন",
+          "রামনাম সংকীর্তন",
+          "দুঃস্থদের মিষ্টি ও অন্ন দান"
+        ],
+        "hi": [
+          "प्रातः हनुमान चालीसा व सुंदरकांड पाठ",
+          "चमेली तेल, सिंदूर व बूंदी के लड्डू का भोग",
+          "श्री राम नाम कीर्तन",
+          "जरूरतमंदों को प्रसाद वितरण"
         ]
       }
     },
@@ -4935,73 +9638,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অক্ষয় তৃতীয়া",
         "hi": "अक्षय तृतीया (आखा तीज)"
       },
-      "dateStr": "2029-04-16",
+      "dateStr": "2029-05-16",
       "date": {
-        "en": "April 16, 2029",
-        "bn": "১৬ এপ্রিল, ২০২৯",
-        "hi": "१६ अप्रैल २०२९"
-      },
-      "dayOfWeek": {
-        "en": "Monday",
-        "bn": "সোমবার",
-        "hi": "सोमवार"
-      },
-      "tithi": {
-        "en": "Vaishakha Shukla Tritiya",
-        "bn": "বৈশাখ শুক্লা তৃতীয়া",
-        "hi": "वैशाख शुक्ल तृतीया"
-      },
-      "category": "major",
-      "badge": {
-        "en": "Eternal Prosperity",
-        "bn": "অক্ষয় সমৃদ্ধি",
-        "hi": "अक्षय पुण्य"
-      },
-      "accentColor": "#CA8A04",
-      "muhurat": {
-        "en": "Gold Buying & Puja: 05:48 AM – 12:18 PM",
-        "bn": "স্বর্ণ ক্রয় ও পূজা মুহূর্ত: ভোর ০৫:৪৮ – দুপুর ১২:১৮",
-        "hi": "सोना क्रय व पूजा मुहूर्त: प्रातः 05:48 – दोपहर 12:18"
-      },
-      "shloka": "॥ ॐ नमो भगवते वासुदेवाय । ॐ श्रीं महालक्ष्म्यै नमः ॥",
-      "desc": {
-        "en": "Day of inexhaustible spiritual merit and unending wealth consecrated by Lord Vishnu and Goddess Lakshmi. Perfect astrological tithi for new ventures, charity, and buying gold or real estate.",
-        "bn": "অক্ষয় পুণ্য ও চিরন্তন সমৃদ্ধির শুভ দিন। এই তিথিতে সম্পাদিত যেকোনো সৎকর্ম, দান, স্বর্ণ ক্রয় ও নতুন ব্যবসার সূচনা অক্ষয় ফল প্রদান করে।",
-        "hi": "अक्षय पुण्य और धन-समृद्धि का सर्वसिद्ध अबूझ मुहूर्त। स्वर्ण क्रय, नवीन व्यापार प्रारंभ, दान और भगवान परशुराम जयंती का पावन दिवस।"
-      },
-      "rituals": {
-        "en": [
-          "Worship Lord Vishnu and Goddess Lakshmi with white lotus flowers and Akshat",
-          "Purchase gold, silver, or new metallic vessels as a token of Lakshmi's arrival",
-          "Donate water, barley (Jau), earthen pots (Ghada), and food to the underprivileged",
-          "Inaugurate new business contracts, property registrations, or investments"
-        ],
-        "bn": [
-          "শ্রীবিষ্ণু ও মা লক্ষ্মীর শ্রীচরণে শ্বেতপদ্ম, তুলসী ও অক্ষত নিবেদন",
-          "গৃহে মা লক্ষ্মীর স্থায়ী নিবাসের কামনায় স্বর্ণ বা রৌপ্য অলঙ্কার ক্রয়",
-          "জলভরা মাটির কলসি, ছাতা, পাখা ও শস্য দুঃস্থদের দান",
-          "নতুন প্রতিষ্ঠান, দোকান বা শুভ বিনিয়োগের শুভ সূচনা"
-        ],
-        "hi": [
-          "भगवान विष्णु और मां लक्ष्मी का कनकधारा स्तोत्र से पूजन करें",
-          "सोने-चांदी के आभूषण अथवा नए बर्तन क्रय करना अत्यंत शुभ माना जाता है",
-          "मिट्टी का घड़ा, पंखा, छाता, जौ और शीतल जल का दान करें",
-          "नवीन व्यापार, गृह प्रवेश या वाहन क्रय का अबूझ मुहूर्त लाभ उठाएं"
-        ]
-      }
-    },
-    {
-      "id": "jagannath-rath-yatra",
-      "name": {
-        "en": "Jagannath Rath Yatra",
-        "bn": "জগন্নাথ রথযাত্রা",
-        "hi": "जगन्नाथ रथयात्रा"
-      },
-      "dateStr": "2029-06-13",
-      "date": {
-        "en": "June 13, 2029",
-        "bn": "১৩ জুন, ২০২৯",
-        "hi": "१३ जून २०२९"
+        "en": "May 16, 2029",
+        "bn": "১৬ মে, ২০২৯",
+        "hi": "१६ मई २०२९"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -5009,10 +9650,175 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "बुधवार"
       },
       "tithi": {
+        "en": "Vaishakha Shukla Tritiya",
+        "bn": "বৈশাখ শুক্লা তৃতীয়া",
+        "hi": "वैशाख शुक्ल तृतीया"
+      },
+      "tithi_window": "10:20 PM – 11:20 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Eternal Prosperity",
+        "bn": "অক্ষয় সমৃদ্ধি",
+        "hi": "अबूझ मुहूर्त"
+      },
+      "accentColor": "#CA8A04",
+      "muhurat": {
+        "en": "Auspicious Morning: 4:55 AM – 7:55 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:55 AM – 7:55 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:55 AM – 7:55 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Vaishakha",
+        "bn": "বৈশাখ",
+        "hi": "वैशाख"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Mrigashira",
+        "bn": "মৃগশিরা",
+        "hi": "मृगशिरा"
+      },
+      "remedy": {
+        "en": "Shukra & Guru Abundance (Lal Kitab): Donate cool drinking water pot (Ghada), rice, and barley; keep silver coin cleanly in North vault.",
+        "bn": "লক্ষ্মী ও বৃহস্পতি কৃপা: জলভরা মাটির কলসি, চাল ও যব দান এবং উত্তর দিকের আলমারিতে রূপোর কয়েন স্থাপন করুন।",
+        "hi": "लक्ष्मी व गुरु कृपा: जल से भरा मिट्टी का घड़ा, चावल व जौ दान करें तथा उत्तर दिशा की तिजोरी में चांदी का सिक्का रखें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ नमो भगवते वासुदेवाय । ॐ श्रीं महालक्ष्म्यै नमः ॥",
+      "desc": {
+        "en": "Unfailing Abujh Muhurat consecrated by Lord Vishnu & Goddess Lakshmi. Charity, new business launches, property purchases, and gold multiply eternally.",
+        "bn": "অক্ষয় পুণ্য ও সমৃদ্ধির সর্বশ্রেষ্ঠ তিথি। এই দিনে দান, স্বর্ণ ক্রয় ও নতুন শুভ সূচনা চিরস্থায়ী ফল প্রদান করে।",
+        "hi": "अक्षय पुण्य और धन-समृद्धि का सर्वसिद्ध अबूझ मुहूर्त। स्वर्ण खरीद, नवीन व्यापार, दान एवं परशुराम जयंती का पावन दिवस।"
+      },
+      "rituals": {
+        "en": [
+          "Worship Lord Vishnu & Mahalakshmi at dawn",
+          "Buy gold, silver, or sacred utensils",
+          "Donate water pots, fans, and food to travelers",
+          "Launch auspicious contracts or investments"
+        ],
+        "bn": [
+          "শ্রীবিষ্ণু ও মা লক্ষ্মীর চরণে পদ্ম ও তুলসী অর্পণ",
+          "স্বর্ণ বা রৌপ্য অলঙ্কার ক্রয়",
+          "জলভরা কলসি, ছাতা ও খাদ্য দান",
+          "নতুন ব্যবসা বা গৃহ-সঙ্কল্প শুরু"
+        ],
+        "hi": [
+          "श्री विष्णु-लक्ष्मी पूजन व कनकधारा स्तोत्र पाठ",
+          "सोने-चांदी या नए पात्रों का क्रय",
+          "जल का घड़ा, पंखा, छाता व अन्न दान",
+          "नए कार्य व निवेश का अबूझ मुहूर्त"
+        ]
+      }
+    },
+    {
+      "id": "jamai-shashthi",
+      "name": {
+        "en": "Jamai Shashthi & Aranya Shashthi",
+        "bn": "জামাই ষষ্ঠী (অরণ্য ষষ্ঠী)",
+        "hi": "अरण्य षष्ठी (जमाई षष्ठी)"
+      },
+      "dateStr": "2029-06-18",
+      "date": {
+        "en": "June 18, 2029",
+        "bn": "১৮ জুন, ২০২৯",
+        "hi": "१८ जून २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Jyeshtha Shukla Shashthi",
+        "bn": "জ্যৈষ্ঠ শুক্লা ষষ্ঠী",
+        "hi": "ज्येष्ठ शुक्ल षष्ठी"
+      },
+      "tithi_window": "7:50 AM – 6:19 AM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Family & Progeny",
+        "bn": "পারিবারিক বন্ধন",
+        "hi": "पारिवारिक पर्व"
+      },
+      "accentColor": "#059669",
+      "muhurat": {
+        "en": "Auspicious Morning: 4:52 AM – 7:52 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:52 AM – 7:52 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:52 AM – 7:52 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Jyeshtha",
+        "bn": "জ্যৈষ্ঠ",
+        "hi": "ज्येष्ठ"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Purva Phalguni",
+        "bn": "পূর্বফল্গুনী",
+        "hi": "पूर्व फाल्गुनी"
+      },
+      "remedy": {
+        "en": "Jupiter & Putrakaraka Blessing: Tie turmeric-dyed sacred thread (Shaat) and offer seasonal mango/jackfruit to elders.",
+        "bn": "সন্তান ও দাম্পত্য মঙ্গল: মা ষষ্ঠীর হলুদ সুতো ধারণ করে আম-জাম-কাঁঠাল ও তালের পাখা দিয়ে আশীর্বাদ গ্রহণ করুন।",
+        "hi": "संतान व सुख उपाय: माता षष्ठी को मौसमी फल अर्पित कर बड़ों से रक्षासूत्र धारण करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ षष्ठी देव्यै नमस्तस्यै वरेण्यै वरदायै च ॥",
+      "desc": {
+        "en": "Revered Bengali family observance honoring Devi Shashthi (guardian of children and progeny) alongside warm family feasts welcoming daughters and sons-in-law.",
+        "bn": "সন্তান ও পরিবারের মঙ্গল কামনায় মা ষষ্ঠীর পবিত্র ব্রত এবং কন্যা-জামাতার দীর্ঘায়ু ও সৌভাগ্য কামনায় হলুদ সুতো (ষাট বাঁধা) ও উৎসবের ভোজ।",
+        "hi": "संतान व परिवार के कल्याण की अधिष्ठात्री माता षष्ठी की आराधना और परिवार मिलन का पावन लोकपर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Aranya Shashthi Puja under banyan/sacred altar",
+          "Tie turmeric-dipped cotton thread blessing children & son-in-law",
+          "Cool with hand-held palm fan chanting 'Shaat'",
+          "Share traditional seasonal mango & sweets feast"
+        ],
+        "bn": [
+          "বটতলা বা গৃহমন্দিরে মা ষষ্ঠীর অরণ্যষষ্ঠী পূজা",
+          "হলুদ সুতো (ষাট) বেঁধে দূর্বা-ধান দিয়ে আশীর্বাদ",
+          "তালপাতার পাখার হাওয়া ও ফোঁটা প্রদান",
+          "আম-জাম-লিচু-কাঁঠাল ও প্রীতিভোজ"
+        ],
+        "hi": [
+          "माता षष्ठी का पूजन कर परिवार कल्याण की प्रार्थना",
+          "हल्दी रंगे रक्षासूत्र बांधना",
+          "बड़ों से आशीर्वाद ग्रहण",
+          "मौसमी फल व पारंपरिक भोजन"
+        ]
+      }
+    },
+    {
+      "id": "jagannath-rath-yatra",
+      "name": {
+        "en": "Jagannath Rath Yatra",
+        "bn": "শ্রীজগন্নাথ রথযাত্রা",
+        "hi": "जगन्नाथ रथयात्रा"
+      },
+      "dateStr": "2029-07-13",
+      "date": {
+        "en": "July 13, 2029",
+        "bn": "১৩ জুলাই, ২০২৯",
+        "hi": "१३ जुलाई २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
+      },
+      "tithi": {
         "en": "Ashadha Shukla Dwitiya",
         "bn": "আষাঢ় শুক্লা দ্বিতীয়া",
         "hi": "आषाढ़ शुक्ल द्वितीया"
       },
+      "tithi_window": "8:30 PM – 7:13 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Sacred Chariot",
@@ -5021,34 +9827,53 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EA580C",
       "muhurat": {
-        "en": "Rath Taan / Chariot Pulling: 02:45 PM – 06:15 PM",
-        "bn": "রথটান মুহূর্ত: দুপুর ০২:৪৫ – সন্ধ্যা ০৬:১৫",
-        "hi": "रथ खींचने का समय: दोपहर 02:45 – सायं 06:15"
+        "en": "Auspicious Morning: 4:59 AM – 7:59 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 4:59 AM – 7:59 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 4:59 AM – 7:59 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Pushya",
+        "bn": "পুষ্যা",
+        "hi": "पुष्य"
+      },
+      "remedy": {
+        "en": "Pitra & Moksha Grace: Chant 'Jai Jagannath' offering Tulsi-malpua prasad and feeding pilgrims.",
+        "bn": "গুরু কৃপা ও পাপক্ষয়: তুলসীপত্রসহ মালপোয়া/গজা নিবেদন ও 'জয় জগন্নাথ' কীর্তনে গৃহের অশান্তি দূর হয়।",
+        "hi": "गुरु व भक्ति कृपा: तुलसी दल सहित मालपुआ/खाजा का भोग लगाकर महाप्रसाद बांटें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ रथे तु वामनं दृष्ट्वा पुनर्जन्म न विद्यते । ॐ जगन्नाथाय नमः ॥",
       "desc": {
-        "en": "Lord Jagannath, Balabhadra, and Devi Subhadra journey from the sacred Puri temple to the Gundicha temple on grand wooden chariots. Touching or pulling the sacred ropes bestows liberation.",
-        "bn": "শ্রীক্ষেত্র পুরীধামে মহাপ্রভু জগন্নাথ, বলভদ্র ও মা সুভদ্রার রাজকীয় রথে চড়ে মাসির বাড়ি গুণ্ডিচা যাত্রা। রথের রশি স্পর্শ করা পরম সৌভাগ্য ও মুক্তির সোপান।",
-        "hi": "पुरी में महाप्रभु जगन्नाथ, बलभद्र और देवी सुभद्रा की भव्य रथयात्रा। नंदीघोष, तालध्वज और दर्पदलन रथों के दर्शन और रस्सियों को खींचने से मोक्ष प्राप्ति।"
+        "en": "Lord Jagannath, Balabhadra, and Devi Subhadra ride grand wooden chariots to Gundicha Temple. Beholding the Lord on His chariot grants spiritual liberation.",
+        "bn": "শ্রীক্ষেত্র পুরী ও সর্বত্র মহাপ্রভু জগন্নাথ, বলভদ্র ও মা সুভদ্রার রাজকীয় রথযাত্রা। রথের রশি স্পর্শ করা পরম সৌভাগ্যের প্রতীক।",
+        "hi": "पुरी सहित सर्वत्र महाप्रभु जगन्नाथ, बलभद्र व देवी सुभद्रा की भव्य रथयात्रा। रथ के दर्शन और रस्सी खींचने से मोक्ष प्राप्ति।"
       },
       "rituals": {
         "en": [
-          "Pull the chariot ropes with deep devotion chanting 'Jai Jagannath!'",
-          "Offer Chhappan Bhog, Malpua, and Khaja to the Lord of the Universe",
-          "Sing sacred Kirtans and perform Chhera Pahanra sweeping with golden broom",
-          "Distribute sacred Mahaprasad to all pilgrims"
+          "Pull the chariot ropes chanting 'Jai Jagannath'",
+          "Offer Chhappan Bhog, Malpua & Khaja",
+          "Sing Harinam Sankirtan with Mridanga",
+          "Receive & distribute Mahaprasad"
         ],
         "bn": [
-          "'জয় জগন্নাথ' রবে ভক্তিভরে রথের পবিত্র রশি আকর্ষণ",
-          "জগন্নাথ দেবের উদ্দেশ্যে ৫৬ ভোগ, মালপোয়া ও গজাপ্রসাদ নিবেদন",
-          "হরি সংকীর্তন ও মৃদঙ্গ ধ্বনিতে রথযাত্রার শোভাযাত্রায় অংশগ্রহণ",
-          "সকল ভক্তদের মাঝে আনন্দ সহকারে মহাপ্রসাদ বিতরণ"
+          "ভক্তিভরে রথের পবিত্র রশি টানা",
+          "৫৬ ভোগ, মালপোয়া ও খাজা-গজা নিবেদন",
+          "মৃদঙ্গ-করতাল সহ হরিনাম সংকীর্তন",
+          "ভক্তদের মধ্যে মহাপ্রসাদ বিতরণ"
         ],
         "hi": [
-          "'जय जगन्नाथ' के जयघोष के साथ रथ की रस्सियों को खींचें",
-          "भगवान जगन्नाथ को छप्पन भोग, मालपुआ और खाजा का भोग लगाएं",
-          "संकीर्तन और मृदंग की थाप पर भक्ति नृत्य",
-          "जगन्नाथ जी के पवित्र महाप्रसाद का श्रद्धायुक्त ग्रहण व वितरण"
+          "भक्तिपूर्वक रथ की रस्सी खींचना",
+          "छप्पन भोग, मालपुआ व खाजा अर्पण",
+          "भजन-संकीर्तन में सहभागिता",
+          "महाप्रसाद ग्रहण व वितरण"
         ]
       }
     },
@@ -5059,22 +9884,23 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "গুরু পূর্ণিমা (ব্যাস পূজা)",
         "hi": "गुरु पूर्णिमा (व्यास पूजा)"
       },
-      "dateStr": "2029-06-25",
+      "dateStr": "2029-07-25",
       "date": {
-        "en": "June 25, 2029",
-        "bn": "২৫ জুন, ২০২৯",
-        "hi": "२५ जून २०२९"
+        "en": "July 25, 2029",
+        "bn": "২৫ জুলাই, ২০২৯",
+        "hi": "२५ जुलाई २०२९"
       },
       "dayOfWeek": {
-        "en": "Monday",
-        "bn": "সোমবার",
-        "hi": "सोमवार"
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
       },
       "tithi": {
-        "en": "Ashadha Purnima",
+        "en": "Ashadha Shukla Purnima",
         "bn": "আষাঢ়ী পূর্ণিমা",
         "hi": "आषाढ़ पूर्णिमा"
       },
+      "tithi_window": "7:50 PM – 7:05 PM (+1d)",
       "category": "vrat",
       "badge": {
         "en": "Spiritual Grace",
@@ -5083,60 +9909,80 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#8B5CF6",
       "muhurat": {
-        "en": "Guru Paduka Puja: 06:12 AM – 11:20 AM",
-        "bn": "শ্রীগুরু পাদুকাপূজা: সকাল ০৬:১২ – সকাল ১১:২০",
-        "hi": "गुरु पादुका पूजन: प्रातः 06:12 – 11:20"
+        "en": "Auspicious Morning: 5:04 AM – 8:04 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:04 AM – 8:04 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:04 AM – 8:04 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashadha",
+        "bn": "আষাঢ়",
+        "hi": "आषाढ़"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Uttara Ashadha",
+        "bn": "উত্তরাষাঢ়া",
+        "hi": "उत्तराषाढ़ा"
+      },
+      "remedy": {
+        "en": "Jupiter & Moon Balance (Siddh Sutra #56): Apply saffron/turmeric tilak, offer yellow sweets/kheer to Guru/elders.",
+        "bn": "বৃহস্পতি ও চন্দ্র শান্তি (সূত্র #৫৬): কপালে কেশর-হলুদের তিলক পরুন এবং গুরু বা গুরুজনকে হলুদ মিষ্টি ও পায়েস অর্পণ করুন।",
+        "hi": "गुरु व चंद्र बल (सूत्र #56): माथे पर हल्दी-केसर का तिलक लगाएं व गुरुजनों को पीली मिठाई व खीर भेंट करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः । गुरुः साक्षात् परं ब्रह्म तस्मै श्रीगुरवे नमः ॥",
       "desc": {
-        "en": "Sacred day of gratitude dedicated to the Guru, who dispels the darkness of ignorance. Also marks the birth anniversary of Maharishi Veda Vyasa, compiler of the four Vedas and Mahabharata.",
-        "bn": "অজ্ঞানতার অন্ধকার দূরকারী সদগুরুর শ্রীচরণে কৃতজ্ঞতা ও প্রণতি জ্ঞাপনের পরম পবিত্র দিন। মহর্ষি বেদব্যাসের পুণ্য জন্মজয়ন্তী ও ব্যাস পূজা।",
-        "hi": "अज्ञान रूपी अंधकार से ज्ञान रूपी प्रकाश की ओर ले जाने वाले सदगुरु के प्रति कृतज्ञता ज्ञापन का महापर्व। महर्षि वेदव्यास जयंती व व्यास पूर्णिमा।"
+        "en": "Reverent gratitude to spiritual teachers and Maharishi Veda Vyasa, compiler of the four Vedas, Brahma Sutras, and Mahabharata.",
+        "bn": "অজ্ঞানতার অন্ধকার দূরকারী সদগুরুর শ্রীচরণে প্রণতি এবং মহর্ষি বেদব্যাসের পুণ্য জন্মজয়ন্তী উৎসব।",
+        "hi": "सद्गुरु के प्रति कृतज्ञता व समर्पण का महापर्व तथा महामुनि महर्षि वेदव्यास जी का पावन प्राकट्य दिवस।"
       },
       "rituals": {
         "en": [
-          "Perform Guru Paduka Puja with sandalwood, flowers, and deep gratitude",
-          "Offer Dakshina, fruits, and yellow robes to your spiritual teacher",
-          "Chant Guru Gita and meditate on the transcendent wisdom imparted by the master",
-          "Seek Guru's blessings for spiritual awakening and righteous life conduct"
+          "Perform Guru Paduka Puja with sandalwood",
+          "Offer yellow cloth, fruits & Dakshina",
+          "Chant Guru Gita & meditate in silence",
+          "Seek Guru's blessings for righteous conduct"
         ],
         "bn": [
-          "সদগুরুর শ্রীপাদুকা বা ছবিতে চন্দন, পুষ্প ও ভক্তিঅশ্রু দিয়ে পূজা নিবেদন",
-          "গুরুদেবকে বস্ত্র, ফলমূল ও সাধ্যমতো গুরুদক্ষিণা প্রদান",
-          "গুরুগীতা পাঠ ও গুরুর দেওয়া মূলমন্ত্র একাগ্রচিত্তে জপ",
-          "জ্ঞান ও আধ্যাত্মিক উন্নতির কামনায় গুরুর চরণধূলি গ্রহণ"
+          "শ্রীগুরু পাদুকায় চন্দন ও পুষ্পাঞ্জলি",
+          "বস্ত্র, ফলমূল ও গুরুদক্ষিণা অর্পণ",
+          "গুরুগীতা পাঠ ও জপ-ধ্যান",
+          "সদগুরু ও পিতামাতার চরণস্পর্শ"
         ],
         "hi": [
-          "गुरुदेव के चरणों का पाद्य-अर्घ्य से पूजन कर चरणामृत ग्रहण करें",
-          "गुरु दक्षिणा, वस्त्र और फल श्रद्धापूर्वक अर्पित करें",
-          "गुरु गीता, उपनिषद अथवा गुरु मंत्र का शांत मन से जप करें",
-          "जीवन में सदमार्ग पर चलने का संकल्प लें"
+          "गुरु पादुका पूजन कर चरणामृत लें",
+          "पीले वस्त्र, फल व गुरु दक्षिणा भेंट करें",
+          "गुरु गीता व गुरु मंत्र का जप",
+          "बड़ों व शिक्षकों का सम्मान करें"
         ]
       }
     },
     {
       "id": "raksha-bandhan",
       "name": {
-        "en": "Raksha Bandhan",
-        "bn": "রাখীবন্ধন মহোৎসব",
-        "hi": "रक्षाबंधन"
+        "en": "Raksha Bandhan (Jhulan Purnima)",
+        "bn": "রাখীবন্ধন ও ঝুলন পূর্ণিমা",
+        "hi": "रक्षाबंधन (श्रावणी पूर्णिमा)"
       },
-      "dateStr": "2029-07-24",
+      "dateStr": "2029-08-24",
       "date": {
-        "en": "July 24, 2029",
-        "bn": "২৪ জুলাই, ২০২৯",
-        "hi": "२४ जुलाई २०२९"
+        "en": "August 24, 2029",
+        "bn": "২৪ আগস্ট, ২০২৯",
+        "hi": "२४ अगस्त २०२९"
       },
       "dayOfWeek": {
-        "en": "Tuesday",
-        "bn": "মঙ্গলবার",
-        "hi": "मंगलवार"
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
       },
       "tithi": {
-        "en": "Shravana Purnima",
+        "en": "Shravana Shukla Purnima",
         "bn": "শ্রাবণী পূর্ণিমা",
         "hi": "श्रावण पूर्णिमा"
       },
+      "tithi_window": "6:48 AM – 7:21 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Sacred Bond",
@@ -5145,96 +9991,135 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#0284C7",
       "muhurat": {
-        "en": "Aparahna Rakhi Threading: 01:42 PM – 04:18 PM",
-        "bn": "রাখী বাঁধার অপরাহ্ন মুহূর্ত: দুপুর ০১:৪২ – বিকাল ০৪:১৮",
-        "hi": "राखी बांधने का मुहूर्त: दोपहर 01:42 – सायं 04:18"
+        "en": "Bhadra-Free Purnima Muhurat: 5:16 AM – 7:21 AM",
+        "bn": "ভদ্রা-মুক্ত পূর্ণিমা মুহূর্ত: 5:16 AM – 7:21 AM",
+        "hi": "भद्रा-मुक्त पूर्णिमा मुहूर्त: 5:16 AM – 7:21 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Shravana",
+        "bn": "শ্রাবণ",
+        "hi": "श्रावण"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Dhanishta",
+        "bn": "ধনিষ্ঠা",
+        "hi": "धनिष्ठा"
+      },
+      "remedy": {
+        "en": "Moon & Mars Shield (Siddh Sutra): Tie sacred silk/cotton Rakhi avoiding Bhadra Kaal; offer kheer to Moon in evening.",
+        "bn": "চন্দ্র-মঙ্গল সমন্বয়: ভদ্রা বর্জন করে রাখী বাঁধুন ও সন্ধ্যায় চন্দ্রকে পায়েস ভোগ দিয়ে পরিবারের শান্তি কামনা করুন।",
+        "hi": "चंद्र-मंगल संतुलन: भद्रा त्यागकर रक्षासूत्र बांधें व संध्या में चंद्रमा को खीर अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ येन बद्धो बली राजा दानवेन्द्रो महाबलः । तेन त्वामनुबध्नामि रक्षे मा चल मा चल ॥",
       "desc": {
-        "en": "Celebration of the sacred, eternal bond of love, protection, and duty between brothers and sisters. Sisters tie the consecrated Raksha thread on their brothers' wrists praying for their long life.",
-        "bn": "ভাই-বোনের স্নেহ, প্রীতি ও সুরক্ষার চিরন্তন পবিত্র বন্ধন। বোনেরা ভাইদের মঙ্গল কামনায় হাতে রাখী বেঁধে দেয় এবং ভাইয়েরা আজীবন রক্ষার শপথ গ্রহণ করে।",
-        "hi": "भाई-बहन के असीम स्नेह, विश्वास और सुरक्षा का पावन पर्व। बहनें भाई की कलाई पर रक्षासूत्र बांधकर दीर्घायु की कामना करती हैं।"
+        "en": "Celebration of sacred love and lifelong protection between brothers and sisters, strictly performed after Bhadra Kaal ends, alongside Shravani Upakarma.",
+        "bn": "ভাই-বোনের স্নেহ ও সুরক্ষার পবিত্র বন্ধন এবং শ্রীরাধাকৃষ্ণের ঝুলন যাত্রার পূর্ণিমা। ভদ্রা কাল বর্জন করে রাখীবন্ধন শাস্ত্রসম্মত।",
+        "hi": "भाई-बहन के असीम स्नेह, विश्वास और रक्षासूत्र का पावन पर्व — भद्रा काल का त्याग कर शुभ अपराह्न/प्रदोष में राखी बांधी जाती है।"
       },
       "rituals": {
         "en": [
-          "Prepare Aarti thali with Akshat, Roli, Diya, Sweets, and consecrated Rakhi",
-          "Apply Tilak on brother's forehead, tie Rakhi on right wrist, and perform Aarti",
-          "Feed sweets and exchange heartfelt blessings and gifts of protection",
-          "Avoid tying Rakhi during inauspicious Bhadra Kaal window"
+          "Verify Bhadra Kaal has ended before tying Rakhi",
+          "Prepare Aarti thali with Roli, Akshat, Diya & Sweets",
+          "Apply Tilak, tie Rakhi on right wrist & perform Aarti",
+          "Exchange blessings and protective gifts"
         ],
         "bn": [
-          "পূজার থালিতে চন্দন, ধান-দূর্বা, প্রদীপ, মিষ্টি ও রাখী সাজিয়ে আরতি",
-          "ভাইয়ের কপালে চন্দনের ফোঁটা ও তিলক পরিয়ে ডানহাতে রাখীবন্ধন",
-          "মিষ্টি খাইয়ে ভাইয়ের দীর্ঘায়ু ও সুস্বাস্থ্য কামনা করা",
-          "ভদ্রা কাল এড়িয়ে শুভ অপরাহ্নে রাখীবন্ধন সম্পন্ন করা"
+          "ভদ্রা কাল শেষ হওয়ার পর রাখী বাঁধার প্রস্তুতি",
+          "থালিতে চন্দন, ধান-দূর্বা, প্রদীপ ও মিষ্টি সাজান",
+          "ভাইয়ের কপালে তিলক পরিয়ে ডান হাতে রাখী বাঁধুন",
+          "মিষ্টিমুখ ও আশীর্বাদ বিনিময়"
         ],
         "hi": [
-          "थाल में रोली, अक्षत, दीपक, मिष्ठान्न और राखी सजाकर आरती करें",
-          "भाई के मस्तक पर तिलक लगाकर दाहिने हाथ में रक्षासूत्र बांधें",
-          "मुंह मीठा कराएं और भाई रक्षा का संकल्प व उपहार भेंट करे",
-          "भद्रा काल का त्याग कर शुभ चौघड़िया या अपराह्न में ही राखी बांधें"
+          "भद्रा काल समाप्ति की पुष्टि के बाद ही राखी बांधें",
+          "रोली, अक्षत, दीपक व मिष्ठान्न से आरती थाल सजाएं",
+          "भाई को तिलक कर दाहिने हाथ में राखी बांधें",
+          "मिष्ठान्न व रक्षा का संकल्प साझा करें"
         ]
       }
     },
     {
       "id": "krishna-janmashtami",
       "name": {
-        "en": "Krishna Janmashtami",
+        "en": "Sri Krishna Janmashtami",
         "bn": "শ্রীকৃষ্ণ জন্মাষ্টমী",
         "hi": "श्री कृष्ण जन्माष्टमी"
       },
-      "dateStr": "2029-08-02",
+      "dateStr": "2029-08-31",
       "date": {
-        "en": "August 2, 2029",
-        "bn": "২ আগস্ট, ২০২৯",
-        "hi": "२ अगस्त २०२९"
+        "en": "August 31, 2029",
+        "bn": "৩১ আগস্ট, ২০২৯",
+        "hi": "३१ अगस्त २०२९"
       },
       "dayOfWeek": {
-        "en": "Thursday",
-        "bn": "বৃহস্পতিবার",
-        "hi": "गुरुवार"
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
       },
       "tithi": {
-        "en": "Bhadrapada Krishna Ashtami",
-        "bn": "ভাদ্রপদ কৃষ্ণাষ্টমী (রোহিণী নক্ষত্র)",
-        "hi": "भाद्रपद कृष्ण अष्टमी"
+        "en": "Krishna Ashtami (Nishita Kaal)",
+        "bn": "কৃষ্ণাষ্টমী (নিশীথ কাল)",
+        "hi": "कृष्ण अष्टमी (निशीथ काल)"
       },
+      "tithi_window": "9:01 PM – 10:57 PM (+1d)",
       "category": "major",
       "badge": {
         "en": "Lord of Gita",
         "bn": "ভগবান শ্রীকৃষ্ণ",
-        "hi": "नटखट नंदलाल"
+        "hi": "नंदलाल"
       },
       "accentColor": "#06B6D4",
       "muhurat": {
-        "en": "Nishita Kaal Janmotsav: 11:58 PM – 12:44 AM",
-        "bn": "নিশীথ কাল জন্মমুহূর্ত: রাত ১১:৫৮ – রাত ১২:৪৪",
-        "hi": "निशीथ काल पूजा: रात्रि 11:58 – 12:44"
+        "en": "Nishita Kaal: 11:12 PM – 12:00 AM (+1d)",
+        "bn": "নিশীথ কাল পূজা: 11:12 PM – 12:00 AM (+1d)",
+        "hi": "निशीथ काल पूजा: 11:12 PM – 12:00 AM (+1d)"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Shravana",
+        "bn": "শ্রাবণ",
+        "hi": "श्रावण"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Krittika",
+        "bn": "কৃত্তিকা",
+        "hi": "कृत्तिका"
+      },
+      "remedy": {
+        "en": "Moon & Progeny Blessing (Sutra): Offer Tulsi leaf with Makhan-Mishri & silver flute to Bal Gopal for children's wellbeing.",
+        "bn": "সন্তান ও চন্দ্র কৃপা: নাড়ুগোপালকে তুলসীপত্রসহ মাখন-মিশ্রি নিবেদন করলে গৃহে সুখ ও সন্তানের উন্নতি হয়।",
+        "hi": "संतान व चंद्र बल: बाल गोपाल को तुलसी दल सहित माखन-मिश्री अर्पित करने से संतान व पारिवारिक सुख बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ वसुदेवसुतं देवं कंसचाणूरमर्दनम् । देवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम् ॥",
       "desc": {
-        "en": "Divine midnight advent of Lord Sri Krishna, supreme personality of Godhead and speaker of the Bhagavad Gita, born to destroy tyranny and re-establish Sanatana Dharma. Celebrated with fasting, jhula, and Dahi Handi.",
-        "bn": "ভগবান শ্রীকৃষ্ণের মথুরার কারাগারে ভাদ্র কৃষ্ণাষ্টমীর গভীর নিশীথে শুভাগমন। অহোরাত্র উপবাস, ঝুলন দোলানো, মাখনের ভোগ এবং আনন্দময় জন্মাষ্টমী মহোৎসব।",
-        "hi": "द्वापर युग में रोहिणी नक्षत्र की आधी रात को भगवान श्री कृष्ण का प्राकट्य। उपवास, लड्डू गोपाल का पंचामृत अभिषेक, झूला झुलाना और दही हांडी।"
+        "en": "Midnight incarnation of Lord Sri Krishna (8th avatar of Vishnu and speaker of the Bhagavad Gita). Celebrated with fasting till Nishita Kaal, Jhula, and Panchamrit Abhishek.",
+        "bn": "ভগবান শ্রীকৃষ্ণের মথুরায় গভীর নিশীথে পুণ্য আবির্ভাব তিথি। সারাদিন উপবাস, মধ্যরাত্রিতে গোপাল অভিষেক, ঝুলন ও মাখন-মিশ্রি ভোগ।",
+        "hi": "रोहिणी संयोग और निशीथ काल में भगवान श्री कृष्ण का पावन प्राकट्य। दिनभर व्रत, मध्यरात्रि पंचामृत अभिषेक और माखन-मिश्री भोग।"
       },
       "rituals": {
         "en": [
-          "Observe day-long fast until midnight avatar moment",
-          "Abhishek of Bal Gopal with milk, curd, ghee, honey, and fragrant Yamuna jal",
-          "Decorate swing (Jhula) with peacock feathers, butter (Makhan), and Tulsi leaves",
-          "Chant 'Hare Krishna Mahamantra' and recite Bhagavad Gita Chapter 4"
+          "Fast calmly through daytime till midnight Janmotsav",
+          "Abhishek of Bal Gopal with Panchamrit using conch shell",
+          "Offer Makhan, Mishri, Dhaniya Panjiri & Tulsi",
+          "Chant Hare Krishna Mahamantra & Gita Chapter 4"
         ],
         "bn": [
-          "মধ্যরাত্রি পর্যন্ত উপবাস ও কৃষ্ণনাম সংকীর্তন",
-          "লাড্ডু গোপালের বিগ্রহে শঙ্খ দিয়ে পঞ্চামৃত ও গঙ্গাজল অভিষেক",
-          "ময়ূরপুচ্ছ, নবনীত (মাখন) ও মিশ্রি সহযোগে সুসজ্জিত দোলনায় দোল দেওয়া",
-          "'হরে কৃষ্ণ হরে কৃষ্ণ কৃষ্ণ কৃষ্ণ হরে হরে' মহামন্ত্র জপ"
+          "মধ্যরাত্রি পর্যন্ত উপবাস ও হরিনাম সংকীর্তন",
+          "শঙ্খ দিয়ে গোপালের পঞ্চামৃত অভিষেক",
+          "তুলসীসহ মাখন-মিশ্রি ও তালক্ষীর ভোগ",
+          "হরে কৃষ্ণ মহামন্ত্র ও গীতা চতুর্থ অধ্যায় পাঠ"
         ],
         "hi": [
-          "दिन भर व्रत रखकर भगवान कृष्ण की लीलाओं का श्रवण करें",
-          "मध्यरात्रि में शंख में गंगाजल व पंचामृत भरकर बाल गोपाल का अभिषेक करें",
-          "सुंदर पालने में झुलाएं, माखन-मिश्री, धनिए की पंजीरी का भोग लगाएं",
-          "हरे कृष्ण महामंत्र का अखंड कीर्तन और आरती संपन्न करें"
+          "मध्यरात्रि तक व्रत व कृष्ण भजन कीर्तन",
+          "शंख द्वारा पंचामृत व गंगाजल अभिषेक",
+          "तुलसी दल सहित माखन-मिश्री व धनिए की पंजीरी भोग",
+          "हरे कृष्ण महामंत्र जप व आरती"
         ]
       }
     },
@@ -5242,25 +10127,26 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "id": "ganesh-chaturthi",
       "name": {
         "en": "Ganesh Chaturthi (Vinayaka Chavithi)",
-        "bn": "গণেশ চতুর্থী",
+        "bn": "শ্রীগণেশ চতুর্থী",
         "hi": "गणेश चतुर्थी (विनायक चतुर्थी)"
       },
-      "dateStr": "2029-08-13",
+      "dateStr": "2029-09-11",
       "date": {
-        "en": "August 13, 2029",
-        "bn": "১৩ আগস্ট, ২০২৯",
-        "hi": "१३ अगस्त २०२९"
+        "en": "September 11, 2029",
+        "bn": "১১ সেপ্টেম্বর, ২০২৯",
+        "hi": "११ सितंबर २०२९"
       },
       "dayOfWeek": {
-        "en": "Monday",
-        "bn": "সোমবার",
-        "hi": "सोमवार"
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
       },
       "tithi": {
-        "en": "Bhadrapada Shukla Chaturthi",
-        "bn": "ভাদ্রপদ শুক্লা চতুর্থী",
-        "hi": "भाद्रपद शुक्ल चतुर्थी"
+        "en": "Bhadrapada Shukla Chaturthi (Madhyahna)",
+        "bn": "ভাদ্র শুক্লা চতুর্থী (মধ্যাহ্ন)",
+        "hi": "भाद्रपद शुक्ल चतुर्थी (मध्याह्न)"
       },
+      "tithi_window": "6:09 AM – 2:57 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Vighnaharta",
@@ -5269,111 +10155,478 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#EF4444",
       "muhurat": {
-        "en": "Madhyahna Ganesha Puja: 11:04 AM – 01:32 PM",
-        "bn": "মধাহ্ন গণেশ পূজা মুহূর্ত: সকাল ১১:০৪ – দুপুর ০১:৩২",
-        "hi": "मध्याह्न गणेश पूजा: 11:04 AM – 01:32 PM"
+        "en": "Madhyahna Puja: 10:18 AM – 12:47 PM",
+        "bn": "মধ্যাহ্ন পূজা মুহূর্ত: 10:18 AM – 12:47 PM",
+        "hi": "मध्याह्न पूजा मुहूर्त: 10:18 AM – 12:47 PM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Bhadrapada",
+        "bn": "ভাদ্র",
+        "hi": "भाद्रपद"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Ketu & Obstacle Removal (Lal Kitab + Sutra): Recite Ganapati Atharvashirsha and avoid moon-sighting at night on Shukla Chaturthi.",
+        "bn": "কেতু ও বাধা-নাশ উপায়: ২১টি দূর্বা নিবেদন করে গণপতি অথর্বশীর্ষ পাঠ এবং আজ রাতে চন্দ্রদর্শন বর্জন শাস্ত্রসম্মত।",
+        "hi": "केतु व विघ्न निवारण: 21 दूर्वा अर्पित कर गणपति अथर्वशीर्ष पाठ करें और भाद्रपद शुक्ल चतुर्थी को चंद्र दर्शन से बचें।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ । निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥",
       "desc": {
-        "en": "Advent of Lord Ganesha, embodiment of intellect, auspicious beginnings, and remover of all obstacles (Vighnaharta). Celebrated with Pranapratistha of clay murtis and offering of Modakas.",
-        "bn": "সিদ্ধিদাতা গণেশের পুণ্য জন্মতিথি। সর্ববিঘ্ন বিনাশক ও সর্বাগ্রে পূজিত শ্রীগণেশের মূর্তি প্রতিষ্ঠা, মোদক নিবেদন এবং আনন্দময় উৎসব।",
-        "hi": "बुद्धि, रिद्धि-सिद्धि के दाता भगवान श्री गणेश का प्राकट्य दिवस। मिट्टी की मूर्ति की प्राण-प्रतिष्ठा, 21 मोदक व दूर्वा अर्पण।"
+        "en": "Midday advent of Lord Ganesha, remover of all obstacles and lord of wisdom. Devotees perform Pranapratistha of eco-friendly clay idols with 21 Durva grass blades & Modak.",
+        "bn": "সিদ্ধিদাতা ও বিঘ্নহর্তা শ্রীগণেশের মধ্যাহ্ন আবির্ভাব। মৃন্ময় মূর্তি প্রতিষ্ঠা, ২১টি দূর্বা, রক্তজবা ও মোদক নিবেদনের মহোৎসব।",
+        "hi": "बुद्धि व रिद्धि-सिद्धि के दाता भगवान श्री गणेश का प्राकट्य दिवस। मिट्टी की प्रतिमा की प्राण-प्रतिष्ठा, 21 दूर्वा व मोदक अर्पण।"
       },
       "rituals": {
         "en": [
-          "Establish eco-friendly clay Ganesha idol facing East during Madhyahna",
-          "Offer 21 blades of fresh Durva grass, red Hibiscus flowers, and Chandan",
-          "Offer freshly steamed Modakas, Laddoos, and Panchamrit",
-          "Recite Sri Ganapati Atharvashirsha Upanishad and Sankat Nashan Stotra"
+          "Install clay Ganesha idol facing East in Madhyahna",
+          "Offer 21 fresh Durva grass blades & red hibiscus",
+          "Present steamed Modakas & Laddoos",
+          "Recite Ganapati Atharvashirsha Upanishad"
         ],
         "bn": [
-          "মাটির তৈরি গণেশ বিগ্রহ স্থাপন করে প্রাণপ্রতিষ্ঠা ও ধ্যান",
-          "২১টি দূর্বাঘাস, রক্তজবা ও রক্তচন্দন দিয়ে পূজা সমর্পণ",
-          "মোদক, লাড্ডু ও পঞ্চামৃত ভোগ নিবেদন",
-          "শ্রী গণপতি অথর্বশীর্ষ স্তোত্র পাঠ ও সঙ্কটনাশন স্তোত্র জপ"
+          "মধ্যাহ্নে পূর্বমুখী মাটির গণেশ মূর্তি স্থাপন",
+          "২১টি দূর্বাঘাস ও লাল জবাফুল সমর্পণ",
+          "মোদক, লাড্ডু ও পঞ্চামৃত ভোগ",
+          "গণপতি অথর্বশীর্ষ ও সঙ্কটনাশন স্তোত্র পাঠ"
         ],
         "hi": [
-          "मध्याह्न काल में भगवान गणेश की प्रतिमा स्थापित कर षोडशोपचार पूजन करें",
-          "21 दूर्वा दल, लाल गुड़हल पुष्प और सिंदूर अर्पित करें",
-          "मोदक और मोतीचूर के लड्डू का प्रिय भोग लगाएं",
-          "गणपति अथर्वशीर्ष का 11 बार पाठ करें"
+          "मध्याह्न काल में मिट्टी के गणेश की स्थापना",
+          "21 दूर्वा दल व लाल गुड़हल अर्पित करें",
+          "मोदक व लड्डू का भोग लगाएं",
+          "गणपति अथर्वशीर्ष का पाठ करें"
+        ]
+      }
+    },
+    {
+      "id": "mahalaya",
+      "name": {
+        "en": "Mahalaya (Sarvapitri Amavasya)",
+        "bn": "মহালয়া (সর্বপিতৃ অমাবস্যা)",
+        "hi": "महालय (सर्वपितृ अमावस्या)"
+      },
+      "dateStr": "2029-10-07",
+      "date": {
+        "en": "October 7, 2029",
+        "bn": "৭ অক্টোবর, ২০২৯",
+        "hi": "७ अक्टूबर २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Pitru Paksha Amavasya (Debipaksha Eve)",
+        "bn": "মহালয়া অমাবস্যা (দেবীপক্ষের সূচনা)",
+        "hi": "सर्वपितृ अमावस्या (पितृ विसर्जन)"
+      },
+      "tithi_window": "4:26 AM – 12:44 AM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Pitru Tarpan & Devi",
+        "bn": "পিতৃতর্পণ ও দেবীপক্ষ",
+        "hi": "पितृपक्ष समापन"
+      },
+      "accentColor": "#475569",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:35 PM – 2:56 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:35 PM – 2:56 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:35 PM – 2:56 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Bhadrapada",
+        "bn": "ভাদ্র",
+        "hi": "भाद्रपद"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Hasta",
+        "bn": "হস্তা",
+        "hi": "हस्त"
+      },
+      "remedy": {
+        "en": "Pitru Dosha & Surya-Rahu Pacification: Offer black sesame + Kusha water facing South in Aparahna and feed crows/cows.",
+        "bn": "পিতৃদোষ ও রাহু-সূর্য শান্তি: অপরাহ্নে দক্ষিণমুখী হয়ে কুশ-তিল-জল তর্পণ ও কাক/গরুকে অন্নদান পিতৃআশীর্বাদ এনে দেয়।",
+        "hi": "पितृदोष व राहु शांति: दक्षिणमुखी होकर तिल-कुश जल से तर्पण करें व कौवे-गाय को ग्रास दें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ या देवी सर्वभूतेषु मातृरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
+      "desc": {
+        "en": "Culmination of 16-day Pitru Paksha with sacred ancestor Tarpan and Chandi Path heralding Devi Paksha & Durga Puja across Bengal and India.",
+        "bn": "পিতৃপক্ষের সমাপ্তি ও দেবীপক্ষের শুভ সূচনা। ভোরবেলা পবিত্র নদীতে তর্পণ, চণ্ডীপাঠ এবং মা দুর্গার আগমনী আবাহন।",
+        "hi": "सोलह दिवसीय पितृपक्ष का समापन, समस्त पूर्वजों का तर्पण-श्राद्ध और शक्ति आराधना के नवरात्र पर्व का पावन प्रवेश द्वार।"
+      },
+      "rituals": {
+        "en": [
+          "Offer Pitru Tarpan with water & black sesame facing South",
+          "Listen to or recite Mahishasura Mardini / Chandi Path at dawn",
+          "Donate food, cloth & ghee to needy in ancestors' honor",
+          "Light evening earthen lamp outdoors guiding ancestors"
+        ],
+        "bn": [
+          "প্রভাতে নদী বা জলাশয়ে পিতৃপুরুষদের উদ্দেশ্যে তিল-জল তর্পণ",
+          "ভোরবেলা শ্রীশ্রী চণ্ডীপাঠ ও মহিষাসুরমর্দিনী শ্রবণ",
+          "পিতৃপুরুষের নামে অন্ন-বস্ত্র দান",
+          "সন্ধ্যায় গৃহপ্রাঙ্গণে প্রদীপ প্রজ্জ্বলন"
+        ],
+        "hi": [
+          "दक्षिण दिशा की ओर मुख कर पितरों को तिल-जल तर्पण",
+          "ब्राह्मण व जरूरतमंदों को सात्विक भोजन व दान",
+          "गाय, कुत्ते व कौवे को पंचबलि ग्रास दें",
+          "सायंकाल मुख्य द्वार पर पितृ-दीप जलाएं"
+        ]
+      }
+    },
+    {
+      "id": "sharad-navratri",
+      "name": {
+        "en": "Sharad Navratri (Ghatasthapana)",
+        "bn": "শারদীয়া নবরাত্রি ও কল্পারম্ভ",
+        "hi": "शारदीय नवरात्रि (घटस्थापना)"
+      },
+      "dateStr": "2029-10-08",
+      "date": {
+        "en": "October 8, 2029",
+        "bn": "৮ অক্টোবর, ২০২৯",
+        "hi": "८ अक्टूबर २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Pratipada",
+        "bn": "আশ্বিন শুক্লা প্রতিপদ",
+        "hi": "अश्विन शुक्ल प्रतिपदा"
+      },
+      "tithi_window": "12:44 AM – 8:55 PM",
+      "category": "major",
+      "badge": {
+        "en": "Nine Nights of Shakti",
+        "bn": "নবরাত্রি সূচনা",
+        "hi": "नवरात्रि आरंभ"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:30 AM – 8:30 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:30 AM – 8:30 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:30 AM – 8:30 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Navagraha & Shukra Strength: Light pure ghee lamp daily and recite Argala Stotram / Siddha Kunjika Stotra.",
+        "bn": "নবগ্রহ ও শুক্র সুরক্ষা: প্রতিদিন সন্ধ্যায় ঘিয়ের প্রদীপ জ্বালিয়ে অর্গলা স্তোত্র ও দেবী কবচ পাঠ করুন।",
+        "hi": "नवग्रह व शक्ति रक्षा: प्रतिदिन शुद्ध घी की अखंड ज्योत व अर्गला/कुंजिका स्तोत्र का पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता । नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः ॥",
+      "desc": {
+        "en": "Beginning of nine auspicious nights honoring the Navadurga forms of Adi Shakti with Kalash Ghatasthapana, fasting, and Devi Mahatmyam.",
+        "bn": "আদি শক্তি মা দুর্গার শারদীয়া নবরাত্রি ও প্রতিপদ কল্পারম্ভ। কলস স্থাপন, নয় দিনের শুদ্ধ সাধনা ও চণ্ডীপাঠের সূচনা।",
+        "hi": "आदिशक्ति मां दुर्गा के नौ स्वरूपों की महा-आराधना का शुभारंभ। शुभ मुहूर्त में कलश स्थापना, जौ बोना व नौ दिवसीय व्रत।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Ghatasthapana with barley seeds & holy water",
+          "Light Akhand Jyoti in South-East or altar center",
+          "Worship Shailputri Maa on Day 1",
+          "Observe sattvic diet avoiding tamasic foods"
+        ],
+        "bn": [
+          "শুদ্ধ ঘটে গঙ্গাজল ও পঞ্চপল্লব সহ ঘটস্থাপন",
+          "প্রদীপ প্রজ্জ্বলন ও চণ্ডীপাঠ সূচনা",
+          "প্রথমা তিথিতে শৈলপুত্রী দেবীর পূজা",
+          "সাত্ত্বিক ও সংযমী আহার"
+        ],
+        "hi": [
+          "शुभ मुहूर्त में जौ बोकर घटस्थापना करें",
+          "अखंड ज्योत प्रज्वलित कर शैलपुत्री पूजन करें",
+          "दुर्गा सप्तशती पाठ आरंभ करें",
+          "सात्विक फलाहार व्रत का संकल्प लें"
         ]
       }
     },
     {
       "id": "durga-puja",
       "name": {
-        "en": "Durga Puja & Sharad Navratri",
-        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – দশমী)",
-        "hi": "शारदीय दुर्गा पूजा एवं विजयदशमी"
+        "en": "Durga Puja (Maha Saptami – Ashtami & Sandhi Puja)",
+        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – সন্ধিপূজা)",
+        "hi": "शारदीय दुर्गा पूजा (महाष्टमी व संधि पूजा)"
       },
-      "dateStr": "2029-09-13",
+      "dateStr": "2029-10-14",
       "date": {
-        "en": "September 13, 2029",
-        "bn": "১৩ সেপ্টেম্বর, ২০২৯",
-        "hi": "१३ सितंबर २०२९"
+        "en": "October 14, 2029",
+        "bn": "১৪ অক্টোবর, ২০২৯",
+        "hi": "१४ अक्टूबर २०२९"
       },
       "dayOfWeek": {
-        "en": "Thursday",
-        "bn": "বৃহস্পতিবার",
-        "hi": "गुरुवार"
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
       },
       "tithi": {
-        "en": "Ashvina Shukla Saptami to Dashami",
-        "bn": "আশ্বিন শুক্লা সপ্তমী থেকে বিজয়া দশমী",
-        "hi": "अश्विन शुक्ल सप्तमी से विजयादशमी"
+        "en": "Ashvina Shukla Ashtami & Sandhi Kaal",
+        "bn": "আশ্বিন শুক্লা মহাষ্টমী ও সন্ধিক্ষণ",
+        "hi": "अश्विन शुक्ल महाष्टमी एवं संधि काल"
       },
+      "tithi_window": "4:59 AM – 4:28 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Mahishasura Mardini",
-        "bn": "জগজ্জননী দুর্গা",
-        "hi": "महिषासुर मर्दिनी"
+        "bn": "মহাষ্টমী ও সন্ধিপূজা",
+        "hi": "महाष्टमी पर्व"
       },
       "accentColor": "#BE123C",
       "muhurat": {
-        "en": "Sandhi Puja: Exact Ashtami-Navami junction (48 mins)",
-        "bn": "সন্ধিপূজা: মহাষ্টমী ও মহানবমীর পবিত্র সন্ধিক্ষণ (৪৮ মিনিট)",
-        "hi": "संधि पूजा: अष्टमी-नवमी का पावन संधिकाल"
+        "en": "Sandhi Puja (48m): 4:04 AM – 4:52 AM",
+        "bn": "সন্ধিপূজা ক্ষণ (৪৮ মি.): 4:04 AM – 4:52 AM",
+        "hi": "संधि पूजा (48 मिनट): 4:04 AM – 4:52 AM"
       },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Uttara Ashadha",
+        "bn": "উত্তরাষাঢ়া",
+        "hi": "उत्तराषाढ़ा"
+      },
+      "remedy": {
+        "en": "Rahu, Ketu & Fear Removal (Sutra): Light lotus/108 lamps during exact Sandhi Kaal and offer red hibiscus to Devi.",
+        "bn": "রাহু-কেতু ও বাধা ধ্বংস: সন্ধিপূজার ৪৮ মিনিটের সন্ধিক্ষণে প্রদীপ প্রজ্জ্বলন ও রক্তজবা পুষ্পাঞ্জলি অসীম সুরক্ষা দেয়।",
+        "hi": "राहु-केतु व संकट निवारण: संधि काल के 48 मिनट में दीप जलाकर देवी को लाल गुड़हल अर्पित करने से अभय प्राप्त होता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके । शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते ॥",
       "desc": {
-        "en": "The grand cosmic festival commemorating Goddess Durga's victory over the demon Mahishasura. Revered across Bengal and India with Bodhon, Pushpanjali, Sandhi Puja with 108 lotuses, and heartfelt Bijoya Dashami.",
-        "bn": "বাঙালির শ্রেষ্ঠ উৎসব শারদীয়া দুর্গোৎসব। বোধন, নবপত্রিকা প্রবেশ, অঞ্জলি, ১০৮ পদ্ম সহযোগে সন্ধিপূজা, ধুনুচি নাচ এবং বিজয়ার আশীর্বাদ ও প্রীতি সম্মেলন।",
-        "hi": "आदिशक्ति मां दुर्गा द्वारा महिषासुर मर्दन और धर्म की पुनर्स्थापना। षष्ठी से विजयादशमी तक नवपत्रिका, संधि पूजा और सिंदूर खेला का महापर्व।"
+        "en": "Pinnacle of Durga Puja featuring Maha Ashtami Pushpanjali, Kumari Puja, and the sacred 48-minute Sandhi Puja at the exact astronomical Ashtami–Navami junction.",
+        "bn": "শারদীয়া দুর্গোৎসবের সর্বশ্রেষ্ঠ ক্ষণ মহাষ্টমী। প্রভাতে অঞ্জলি, কুমারী পূজা এবং অষ্টমী-নবমীর exact ৪৮ মিনিটের সন্ধিক্ষণে ১০৮ পদ্মে সন্ধিপূজা।",
+        "hi": "शारदीय दुर्गा पूजा का चरम पर्व महाष्टमी व कन्या पूजन। अष्टमी-नवमी के सटीक 48 मिनट के संधिकाल में 108 कमल व दीपों से संधि पूजा।"
       },
       "rituals": {
         "en": [
-          "Nabapatrika (Kola Bou) holy bathing at sunrise and installation",
-          "Offer Pushpanjali with Bilva leaves and lotus on Maha Ashtami morning",
-          "Perform Sandhi Puja at the exact junction of Ashtami-Navami with 108 lamps & 108 lotuses",
-          "Sindoor Khela by married women and Bijoya Dashami warm embraces (Kula-kuli)"
+          "Morning fast & Maha Ashtami Pushpanjali with Bilva leaves",
+          "Perform Kumari Puja honoring young girls",
+          "Light 108 earthen lamps & offer 108 lotuses at exact Sandhi Puja window",
+          "Perform Dhunuchi Arati in evening"
         ],
         "bn": [
-          "ভোরে নবপত্রিকা বা কলাবউ স্নান ও দেবীর পাশে স্থাপন",
-          "মহাষ্টমীর সকালে উপবাস থেকে ভক্তিভরে পুষ্পাঞ্জলি নিবেদন",
-          "অষ্টমী-নবমীর সন্ধিক্ষণে ১০৮টি পদ্ম ও ১০৮টি প্রদীপ প্রজ্জ্বলন করে চামুণ্ডা রূপের সন্ধিপূজা",
-          "দশমীতে দেবীবরণ, সিঁদুর খেলা এবং বিজয়ার শুভ কোলাকুলি ও মিষ্টিমুখ"
+          "মহাষ্টমীর সকালে উপবাস থেকে বেলপাতা-ফুলে পুষ্পাঞ্জলি",
+          "কুমারী পূজা ও মাতৃবন্দনা",
+          "ঠিক সন্ধিক্ষণের ৪৮ মিনিটে ১০৮ প্রদীপ ও ১০৮ পদ্মে চামুণ্ডা পূজা",
+          "সন্ধ্যায় ধুনুচি আরতি"
         ],
         "hi": [
-          "प्रातःकाल नवपत्रिका प्रवेश और महासप्तमी पूजन",
-          "महाअष्टमी पर निर्जल रहकर 108 कमल पुष्पों से पुष्पांजलि अर्पित करें",
-          "अष्टमी-नवमी के संधिकाल में 108 दीप जलाकर संधि पूजा संपन्न करें",
-          "दशमी पर विसर्जन, सिंदूर खेला और बड़ों के चरण स्पर्श कर 'विजया' की शुभकामनाएं लें"
+          "महाष्टमी व्रत एवं बेलपत्र से पुष्पांजलि",
+          "कन्या पूजन व भोजन अर्पण",
+          "सटीक संधि पूजा समय में 108 दीप व कमल अर्पण",
+          "मां दुर्गा की भव्य संध्या आरती"
         ]
       }
     },
     {
-      "id": "chhath-puja",
+      "id": "dussehra-vijayadashami",
       "name": {
-        "en": "Chhath Puja (Surya Shashthi)",
-        "bn": "ছট পূজা (সূর্য ষষ্ঠী)",
-        "hi": "छठ पूजा (सूर्य षष्ठी)"
+        "en": "Bijoya Dashami & Dussehra",
+        "bn": "বিজয়া দশমী ও দশেরা",
+        "hi": "विजयादशमी एवं दशहरा"
       },
-      "dateStr": "2029-10-12",
+      "dateStr": "2029-10-16",
       "date": {
-        "en": "October 12, 2029",
-        "bn": "১২ অক্টোবর, ২০২৯",
-        "hi": "१२ अक्टूबर २०२९"
+        "en": "October 16, 2029",
+        "bn": "১৬ অক্টোবর, ২০২৯",
+        "hi": "१६ अक्टूबर २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Dashami (Aparahna)",
+        "bn": "আশ্বিন শুক্লা দশমী",
+        "hi": "अश्विन शुक्ल दशमी"
+      },
+      "tithi_window": "4:38 AM – 5:23 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Triumph of Dharma",
+        "bn": "শুভ বিজয়া",
+        "hi": "विजय पर्व"
+      },
+      "accentColor": "#B91C1C",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:31 PM – 2:51 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:31 PM – 2:51 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:31 PM – 2:51 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Shravana",
+        "bn": "শ্রবণা",
+        "hi": "श्रवण"
+      },
+      "remedy": {
+        "en": "Shani & Victory Yoga (Aparahna): Worship Shami tree leaves and perform Aparajita Devi prayer in Aparahna.",
+        "bn": "শনি ও কর্ম-বিজয় উপায়: অপরাহ্নে অপরাজিতা পূজা ও শমীপত্র অর্পণ নতুন কর্মে সাফল্য এনে দেয়।",
+        "hi": "शनि व विजय योग: अपराह्न में शमी वृक्ष और अपराजिता देवी की पूजा करियर व कार्यों में विजय दिलाती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ रामो राजमणिः सदा विजयते रामं रमेशं भजे ॥",
+      "desc": {
+        "en": "Culmination of Durga Puja and Navratri celebrating Goddess Durga's victory over Mahishasura and Lord Rama's triumph over Ravana. Observed with Sindoor Khela, Shastra Puja & Bijoya greetings.",
+        "bn": "মা দুর্গার দেবীবরণ, সিঁদুর খেলা, বিসর্জন এবং বিজয়া দশমীর প্রীতি কোলাকুলি ও গুরুজন প্রণামের মহোৎসব।",
+        "hi": "भगवान श्री राम की रावण पर विजय, अपराजिता व शस्त्र पूजन, सिंदूर खेला और बड़ों से विजया का आशीर्वाद लेने का महापर्व।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Aparajita Puja & Shami tree worship in Aparahna",
+          "Married women perform Sindoor Khela before Visarjan",
+          "Seek elders' blessings (Pronam) & exchange sweets",
+          "Burn symbolic effigies of ego (Ravana Dahan)"
+        ],
+        "bn": [
+          "অপরাহ্নে অপরাজিতা দেবী পূজা ও দর্পণ বিসর্জন",
+          "দেবীবরণ ও সিঁদুর খেলা",
+          "গুরুজনদের প্রণাম ও ছোটদের স্নেহাশীষ",
+          "বিজয়ার কোলাকুলি ও মিষ্টি বিতরণ"
+        ],
+        "hi": [
+          "अपराह्न में शस्त्र व अपराजिता देवी पूजन",
+          "सिंदूर खेला व मां की विदाई",
+          "शमी पत्र धारण व बड़ों का चरण स्पर्श",
+          "रावण दहन कर असत्य पर सत्य की विजय स्मरण"
+        ]
+      }
+    },
+    {
+      "id": "kojagari-lakshmi-puja",
+      "name": {
+        "en": "Kojagari Lakshmi Puja & Sharad Purnima",
+        "bn": "কোজাগরী লক্ষ্মীপূজা (শারদ পূর্ণিমা)",
+        "hi": "शरद पूर्णिमा (कोजागरी लक्ष्मी पूजा)"
+      },
+      "dateStr": "2029-10-21",
+      "date": {
+        "en": "October 21, 2029",
+        "bn": "২১ অক্টোবর, ২০২৯",
+        "hi": "२१ अक्टूबर २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Ashvina Purnima (Midnight Vigil)",
+        "bn": "আশ্বিন কোজাগরী পূর্ণিমা",
+        "hi": "अश्विन शरद पूर्णिमा"
+      },
+      "tithi_window": "12:32 PM – 2:57 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Wealth & Moon Nectar",
+        "bn": "ধনলক্ষ্মী পূজা",
+        "hi": "अमृत वर्षा"
+      },
+      "accentColor": "#D97706",
+      "muhurat": {
+        "en": "Nishita Kaal: 10:57 PM – 11:45 PM",
+        "bn": "নিশীথ কাল পূজা: 10:57 PM – 11:45 PM",
+        "hi": "निशीथ काल पूजा: 10:57 PM – 11:45 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Revati",
+        "bn": "রেবতী",
+        "hi": "रेवती"
+      },
+      "remedy": {
+        "en": "Moon & Lakshmi Siddhi (Sutra #56): Place cow-milk Kheer under moonlight in a silver/clean vessel and eat next morning for vitality.",
+        "bn": "চন্দ্র-লক্ষ্মী যোগ (সূত্র #৫৬): খোলা আকাশের নিচে চন্দ্রালোকে পায়েস রেখে পরদিন গ্রহণ করলে চন্দ্রদোষ নাশ ও স্বাস্থ্য-ধন বৃদ্ধি হয়।",
+        "hi": "चंद्र-लक्ष्मी उपाय (सूत्र #56): चांदनी रात में खुले आकाश के नीचे खीर रखकर प्रातः प्रसाद ग्रहण करने से आरोग्य व धन बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॐ महालक्ष्म्यै नमः ॥",
+      "desc": {
+        "en": "Sacred full moon night of Goddess Mahalakshmi ('Ko Jagarti? — Who stays awake?'). Moon showers 16 kalas of healing nectar onto kheer placed beneath open moonlight.",
+        "bn": "বাঙালির ঘরে ঘরে কোজাগরী মা লক্ষ্মীর আরাধনা ও আলপনা। শাস্ত্রমতে আজ ১৬ কলায় পূর্ণ চন্দ্রের অমৃতকণা বর্ষিত হয়।",
+        "hi": "मां महालक्ष्मी के रात्रि जागरण की कोजागरी पूर्णिमा। सोलह कलाओं से युक्त चंद्रमा की चांदनी में खीर रखने से आरोग्य व अमृत कृपा मिलती है।"
+      },
+      "rituals": {
+        "en": [
+          "Draw rice-flour Alpona & Lakshmi footprints at doorway",
+          "Worship Goddess Lakshmi at Nishita / evening with Kauri & owl emblem",
+          "Offer coconut laddoo (Narkel Naru), paddy stalks & Kheer",
+          "Leave Kheer under open moonlight"
+        ],
+        "bn": [
+          "দরজায় চালের গুঁড়োর আলপনা ও লক্ষ্মীর পদচিহ্ন অঙ্কন",
+          "প্রদোষ ও নিশীথে লক্ষ্মী পাঁচালী পাঠ ও পূজা",
+          "নারকেল নাড়ু, খই, মুড়কি ও পায়েস ভোগ",
+          "চন্দ্রালোকে পায়েস স্থাপন"
+        ],
+        "hi": [
+          "प्रवेश द्वार पर स्वास्तिक व मां लक्ष्मी के पदचिह्न बनाएं",
+          "रात्रि में महालक्ष्मी स्तोत्र व कनकधारा पाठ",
+          "चांदनी में गाय के दूध की खीर रखें",
+          "रात्रि जागरण कर दीप दान करें"
+        ]
+      }
+    },
+    {
+      "id": "karwa-chauth",
+      "name": {
+        "en": "Karwa Chauth",
+        "bn": "করবা চৌথ ব্রত",
+        "hi": "करवा चौथ व्रत"
+      },
+      "dateStr": "2029-10-26",
+      "date": {
+        "en": "October 26, 2029",
+        "bn": "২৬ অক্টোবর, ২০২৯",
+        "hi": "२६ अक्टूबर २०२९"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -5381,116 +10634,160 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "शुक्रवार"
       },
       "tithi": {
-        "en": "Kartika Shukla Shashthi",
-        "bn": "কার্তিক শুক্লা ষষ্ঠী",
-        "hi": "कार्तिक शुक्ल षष्ठी"
+        "en": "Krishna Chaturthi (Chandrodaya)",
+        "bn": "কৃষ্ণা চতুর্থী (চন্দ্রোদয়)",
+        "hi": "कार्तिक कृष्ण चतुर्थी (चंद्रोदय)"
       },
+      "tithi_window": "10:34 PM – 12:52 AM (+1d)",
       "category": "vrat",
       "badge": {
-        "en": "Sun God Worship",
-        "bn": "সূর্যদেব ও ছটী মাইয়া",
-        "hi": "महापर्व छठ"
+        "en": "Marital Harmony",
+        "bn": "দাম্পত্য ব্রত",
+        "hi": "अखंड सौभाग्य"
       },
-      "accentColor": "#EA580C",
+      "accentColor": "#E11D48",
       "muhurat": {
-        "en": "Sandhya Arghya: 05:08 PM | Usha Arghya: 06:18 AM",
-        "bn": "সন্ধ্যা অর্ঘ্য: বিকাল ০৫:০৮ | ঊষা অর্ঘ্য: সকাল ০৬:১৮",
-        "hi": "संध्या अर्घ्य: 05:08 PM | उषा अर्घ्य: 06:18 AM"
+        "en": "Puja: 5:03 PM – 6:33 PM · Moonrise: 7:46 PM",
+        "bn": "সন্ধ্যা পূজা: 5:03 PM – 6:33 PM · চন্দ্রোদয়: 7:46 PM",
+        "hi": "पूजा: 5:03 PM – 6:33 PM · चंद्रोदय: 7:46 PM"
       },
-      "shloka": "॥ ॐ एहि सूर्य सहस्त्रांशो तेजोराशे जगत्पते । अनुकम्पय मां भक्त्या गृहाणार्घ्यं दिवाकर ॥",
+      "parana": {
+        "en": "Moonrise (Arghya): 7:46 PM",
+        "bn": "চন্দ্রোদয় ও অর্ঘ্য: 7:46 PM",
+        "hi": "चंद्रोदय व अर्घ्य: 7:46 PM"
+      },
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Mrigashira",
+        "bn": "মৃগশিরা",
+        "hi": "मृगशिरा"
+      },
+      "remedy": {
+        "en": "Venus & Moon Harmony: Offer Arghya to rising Moon through sieve with raw milk & white flowers for relationship harmony.",
+        "bn": "শুক্র ও চন্দ্র মঙ্গল: চন্দ্রোদয়ের পর চালুনি ও কাঁচা দুধের অর্ঘ্যে দাম্পত্য সম্পর্ক মধুর ও স্থায়ী হয়।",
+        "hi": "शुक्र व चंद्र बल: चंद्रोदय पर चलनी से चंद्र दर्शन कर कच्चे दूध से अर्घ्य देने से दांपत्य प्रेम प्रगाढ़ होता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नमः शिवायै शर्वाण्यै सौभाग्यं सन्ततिं शुभाम् । प्रयच्छ भक्तियुक्तानां नारीणां हरवल्लभे ॥",
       "desc": {
-        "en": "Ancient Vedic mahaparva dedicated to the living Sun God (Pratyaksha Devata) and Chhathi Maiya. Observed with 36 hours of rigorous Nirjala waterless fast, standing in water to offer Arghya to setting and rising Sun.",
-        "bn": "প্রত্যক্ষ দেবতা ভগবান সূর্য এবং ছটী মাইয়ার পরম পবিত্র মহাব্রত। ৩৬ ঘণ্টার কঠোর নির্জলা উপবাস, পবিত্র নদী বা জলাশয়ে দাঁড়িয়ে অস্তগামী ও উদীয়মান সূর্যকে অর্ঘ্য দান।",
-        "hi": "भगवान सूर्य और छठी मइया की उपासना का अत्यंत कठिन चार दिवसीय महापर्व। नहाय-खाय, खरना, 36 घंटे का निर्जला व्रत और अस्ताचलगामी व उदीयमान सूर्य को अर्घ्य।"
+        "en": "Sacred Nirjala fast observed by married women from sunrise until Moonrise for spouse's longevity, marital bliss, and Goddess Chauth Mata / Shiva-Parvati blessings.",
+        "bn": "দাম্পত্য কল্যাণ ও স্বামীর দীর্ঘায়ু কামনায় চন্দ্রোদয় পর্যন্ত নির্জলা উপবাস ও সন্ধ্যায় চন্দ্রকে অর্ঘ্য দানের পবিত্র ব্রত।",
+        "hi": "पति की दीर्घायु और अखंड सौभाग्य के लिए सूर्योदय से चंद्रोदय तक निर्जला व्रत एवं चंद्रमा को अर्घ्य देने का पावन पर्व।"
       },
       "rituals": {
         "en": [
-          "Four-day observance: Nahay-Khay, Kharna, Sandhya Arghya, and Usha Arghya",
-          "Prepare pure Thekua prasad using wheat, jaggery, and pure desi ghee on earthen chulha",
-          "Stand waist-deep in water holding bamboo Soop loaded with fruits and Thekua",
-          "Offer cow milk and Arghya to the setting and rising Sun praying for progeny and health"
+          "Take dawn Sargi meal before sunrise",
+          "Listen to Karwa Chauth Vrat Katha in afternoon",
+          "Break fast only after local Moonrise sight & Arghya",
+          "Seek spouse & elders' blessings"
         ],
         "bn": [
-          "চার দিনের নিয়মনিষ্ঠ ব্রত: নহায়-খায়, খরনা, সন্ধ্যাকালীন অর্ঘ্য ও প্রাতঃকালীন ঊষা অর্ঘ্য",
-          "শুদ্ধ ঘৃত, আটা ও গুড় সহযোগে পবিত্র ঠেকুয়া প্রসাদ তৈরি",
-          "বাঁশের ডালা ও কূলোয় মৌসুমি ফল, আখ ও ঠেকুয়া সাজিয়ে নদীতে কোমর জলে দণ্ডায়মান",
-          "অস্তগামী ও উদয়কালীন সূর্যকে কাঁচা দুধ ও অর্ঘ্য নিবেদন করে ব্রত উদযাপন"
+          "সূর্যোদয়ের পূর্বে সরগী গ্রহণ করে নির্জলা সংকল্প",
+          "বিকেলে করবা চৌথ ব্রতকথা শ্রবণ",
+          "স্থানীয় চন্দ্রোদয়ের পর চন্দ্রার্ঘ্য দিয়ে উপবাস ভঙ্গ",
+          "গুরুজনদের প্রণাম"
         ],
         "hi": [
-          "चार दिवसीय व्रत: नहाय-खाय, खरना, सायंकालीन अर्घ्य और प्रातःकालीन उषा अर्घ्य",
-          "शुद्ध घी, गेहूं के आटे और गुड़ से बना पवित्र ठेकुआ प्रसाद",
-          "बांस के सूप और दौरा में फल, गन्ना व ठेकुआ रखकर नदी-तालाब में कमर तक जल में खड़े होना",
-          "डूबते और उगते सूर्य को दूध व जल का अर्घ्य देकर संतान और परिवार के कल्याण की प्रार्थना"
+          "सूर्योदय पूर्व सरगी ग्रहण कर व्रत संकल्प",
+          "सायंकाल करवा चौथ व्रत कथा का श्रवण",
+          "स्थानीय चंद्रोदय उपरांत अर्घ्य देकर व्रत खोलें",
+          "बड़ों के चरण स्पर्श कर आशीर्वाद लें"
         ]
       }
     },
     {
-      "id": "devutthana-ekadashi",
+      "id": "dhanteras",
       "name": {
-        "en": "Devutthana Ekadashi & Tulsi Vivah",
-        "bn": "দেবউত্থান একাদশী ও তুলসী বিবাহ",
-        "hi": "देवउठनी एकादशी एवं तुलसी विवाह"
+        "en": "Dhanteras (Dhanvantari Trayodashi)",
+        "bn": "ধনতেরাস (ধন্বন্তরি ত্রয়োদশী)",
+        "hi": "धनतेरस (धन्वंतरि जयंती)"
       },
-      "dateStr": "2029-10-17",
+      "dateStr": "2029-11-04",
       "date": {
-        "en": "October 17, 2029",
-        "bn": "১৭ অক্টোবর, ২০২৯",
-        "hi": "१७ अक्टूबर २०२९"
+        "en": "November 4, 2029",
+        "bn": "৪ নভেম্বর, ২০২৯",
+        "hi": "४ नवंबर २०२९"
       },
       "dayOfWeek": {
-        "en": "Wednesday",
-        "bn": "বুধবার",
-        "hi": "बुधवार"
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
       },
       "tithi": {
-        "en": "Kartika Shukla Ekadashi",
-        "bn": "কার্তিক শুক্লা একাদশী",
-        "hi": "कार्तिक शुक्ल एकादशी"
+        "en": "Krishna Trayodashi (Pradosh)",
+        "bn": "কৃষ্ণা ত্রয়োদশী (প্রদোষ কাল)",
+        "hi": "कार्तिक कृष्ण त्रयोदशी (प्रदोष)"
       },
-      "category": "vrat",
+      "tithi_window": "8:58 PM – 5:30 PM (+1d)",
+      "category": "major",
       "badge": {
-        "en": "Auspicious Awakened",
-        "bn": "পুণ্য একাদশী",
-        "hi": "तुलसी विवाह"
+        "en": "Health & Wealth",
+        "bn": "ধন ও আরোগ্য",
+        "hi": "धन एवं आरोग्य"
       },
-      "accentColor": "#10B981",
+      "accentColor": "#D97706",
       "muhurat": {
-        "en": "Ekadashi Parana: 06:48 AM – 08:55 AM (Next Day)",
-        "bn": "একাদশী পারণ মুহূর্ত: পরদিন সকাল ০৬:৪৮ – সকাল ০৮:৫৫",
-        "hi": "एकादशी पारण: अगले दिन प्रातः 06:48 – 08:55"
+        "en": "Pradosh Kaal Puja: 4:57 PM – 5:30 PM",
+        "bn": "প্রদোষ কাল পূজা: 4:57 PM – 5:30 PM",
+        "hi": "प्रदोष काल पूजा: 4:57 PM – 5:30 PM"
       },
-      "shloka": "॥ उत्तिष्ठोत्तिष्ठ गोविन्द त्यज निद्रां जगत्पते । त्वयि सुप्ते जगत्सुप्तमुत्थिते चोत्थितं जगत् ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Chitra",
+        "bn": "চিত্রা",
+        "hi": "चित्रा"
+      },
+      "remedy": {
+        "en": "Health & Wealth Protection (Lal Kitab): Light 4-wick mustard-oil Yama Deepam outside doorway facing South in Pradosh Kaal.",
+        "bn": "আরোগ্য ও অর্থ রক্ষা: প্রদোষ কালে ঘরের বাইরে দক্ষিণমুখী চৌমুখী প্রদীপ (যমদীপ) জ্বালিয়ে ধনে বীজ ও ধাতু ক্রয় করুন।",
+        "hi": "आरोग्य व धन रक्षा: प्रदोष काल में मुख्य द्वार के बाहर दक्षिणमुखी चौमुखी यम दीपक प्रज्वलित करें व साबुत धनिया खरीदें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ नमो भगवते महासुदर्शनाय वासुदेवाय धन्वन्तरये ॥",
       "desc": {
-        "en": "Lord Vishnu awakens from His 4-month cosmic slumber (Chaturmas). Marks the solemn ceremonial wedding of Tulsi Devi with Lord Shaligram, unlocking all auspicious wedding and Griha Pravesh muhurats.",
-        "bn": "চাতুর্মাস্যের চার মাস যোগনিদ্রার পর শ্রীশ্রী নারায়ণের শুভ জাগরণ। তুলসী দেবীর সাথে শালগ্রাম শিলার পরম মাঙ্গলিক বিবাহ এবং বিবাহ ও গৃহপ্রবেশের শুভ মুহূর্ত উন্মোচন।",
-        "hi": "चार मास के चातुर्मास के पश्चात भगवान विष्णु का योगनिद्रा से जागरण। तुलसी जी और शालिग्राम जी का मंगल विवाह और सभी मांगलिक कार्यों का शुभारंभ।"
+        "en": "Commencement of the 5-day Deepavali festival honoring Lord Dhanvantari (God of Ayurveda), Kubera, and Yama Deepam for health and prosperity.",
+        "bn": "দীপাবলি পঞ্চোৎসবের প্রথম দিন — আয়ুর্বেদের জনক ভগবান ধন্বন্তরি ও কুবেরের পূজা, স্বর্ণ-রৌপ্য-পাত্র ক্রয় এবং দক্ষিণমুখী যমদীপ দান।",
+        "hi": "पंचदिवसीय दीपोत्सव का प्रथम दिन — आरोग्य देवता भगवान धन्वंतरि व कुबेर जी का पूजन, शुभ धातु क्रय व यम दीपदान।"
       },
       "rituals": {
         "en": [
-          "Chant awakening shlokas to Lord Vishnu ringing bells and conch shells",
-          "Perform Tulsi Vivah by dressing Tulsi plant as bride and Shaligram as groom",
-          "Offer sugarcane, Singhada, Ber, and sweet potato to Sri Hari",
-          "Observe strict grains-free fast on Ekadashi tithi"
+          "Perform Dhanvantari & Kubera Puja during Pradosh Kaal",
+          "Purchase brass/silver utensil, gold, or coriander seeds",
+          "Light South-facing 4-wick Yama Deepam outdoors",
+          "Prepare clean home entrance for Diwali"
         ],
         "bn": [
-          "শঙ্খধ্বনি ও ঘণ্টা বাজিয়ে ভগবান নারায়ণের জাগরণ আহ্বান",
-          "তুলসী মঞ্চ সাজিয়ে শালগ্রাম শিলার সাথে তুলসী দেবীর শাস্ত্রীয় বিবাহ সম্পাদন",
-          "আখ, পানিফল, মিষ্টি আলু ও ফলমূল নারায়ণের চরণে ভোগ নিবেদন",
-          "একাদশীর পবিত্র উপবাস পালন ও বিষ্ণু সহস্রনাম পাঠ"
+          "প্রদোষ কালে ধন্বন্তরি, লক্ষ্মী ও কুবেরের পূজা",
+          "পিতল/রুপোর পাত্র, স্বর্ণ বা গোটা ধনে ক্রয়",
+          "সন্ধ্যায় বাইরে দক্ষিণমুখী যমপ্রদীপ প্রজ্জ্বলন",
+          "ঘর আলোকসজ্জার প্রস্তুতি"
         ],
         "hi": [
-          "शंख-घंटी बजाकर 'उत्तिष्ठ गोविन्द' श्लोक से भगवान विष्णु को जगाएं",
-          "तुलसी के पौधे को लाल चुनरी ओढ़ाकर शालिग्राम जी से विवाह कराएं",
-          "गन्ना, सिंघाड़ा, बेर, शकरकंद और आंवले का भोग लगाएं",
-          "एकादशी का निराहार अथवा फलाहार व्रत रखकर विष्णु सहस्त्रनाम का पाठ करें"
+          "प्रदोष काल में धन्वंतरि व कुबेर पूजन",
+          "सोना-चांदी, पीतल के बर्तन या धनिया क्रय करें",
+          "दक्षिण दिशा की ओर यम दीपदान करें",
+          "दीपोत्सव की स्वच्छता व सजावट"
         ]
       }
     },
     {
       "id": "diwali",
       "name": {
-        "en": "Diwali (Lakshmi Puja)",
-        "bn": "দীপাবলি ও শ্রী শ্রী লক্ষ্মী-কালীপূজা",
+        "en": "Diwali (Lakshmi Puja) & Kali Puja",
+        "bn": "দীপাবলি (মহালক্ষ্মী ও শ্যামা কালীপূজা)",
         "hi": "दीपावली (महालक्ष्मी पूजन)"
       },
       "dateStr": "2029-11-05",
@@ -5505,10 +10802,11 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "hi": "सोमवार"
       },
       "tithi": {
-        "en": "Kartika Amavasya",
-        "bn": "কার্তিকী অমাবস্যা",
-        "hi": "कार्तिक अमावस्या"
+        "en": "Amavasya (Pradosh Lakshmi / Nishita Kali)",
+        "bn": "দীপাবলি অমাবস্যা (প্রদোষ ও নিশীথ)",
+        "hi": "कार्तिक अमावस्या (प्रदोष काल)"
       },
+      "tithi_window": "1:45 PM – 9:54 AM (+1d)",
       "category": "major",
       "badge": {
         "en": "Festival of Lights",
@@ -5517,34 +10815,303 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       },
       "accentColor": "#D97706",
       "muhurat": {
-        "en": "Pradosh Kaal Lakshmi Puja: 05:40 PM – 07:35 PM",
-        "bn": "প্রদোষ কাল লক্ষ্মী-কালী পূজা: সন্ধ্যা ০৫:৪০ – রাত ০৭:৩৫",
-        "hi": "प्रदोष काल लक्ष्मी पूजा: सायं 05:40 – 07:35"
+        "en": "Pradosh Kaal Puja: 4:57 PM – 7:21 PM",
+        "bn": "প্রদোষ কাল পূজা: 4:57 PM – 7:21 PM",
+        "hi": "प्रदोष काल पूजा: 4:57 PM – 7:21 PM"
       },
-      "shloka": "॥ ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॐ श्रीं ह्रीं श्रीं महालक्ष्म्यै नमः ॥",
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Swati",
+        "bn": "স্বাতী",
+        "hi": "स्वाति"
+      },
+      "remedy": {
+        "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen mustard/ghee diyas in every corner & worship Shri Yantra in Pradosh/Nishita.",
+        "bn": "সর্বগ্রহ ও লক্ষ্মী-কালী কৃপা: প্রতিটি ঘরে ঘি ও সর্ষের তেলের প্রদীপ জ্বেলে শ্রীসূক্ত বা শ্যামা সঙ্গীতে গভীর কল্যাণ লাভ হয়।",
+        "hi": "लक्ष्मी-गणेश सिद्धि: घर के हर कोने में घी/तिल के दीपक जलाकर श्री सूक्त व कनकधारा स्तोत्र का पाठ करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ तमसो मा ज्योतिर्गमय । ॐ श्रीं ह्रीं श्रीं कमले कमलालये प्रसीद प्रसीद ॥",
       "desc": {
-        "en": "The grand festival of lights celebrating the triumphant return of Lord Rama to Ayodhya, and invocation of Goddess Mahalakshmi and Lord Ganesha for sovereign wealth, virtue, and illumination of the soul.",
-        "bn": "তমসো মা জ্যোতির্গময়—অন্ধকার দূর করে আলোর বিজয় উৎসব। কার্তিকী অমাবস্যার প্রদোষে ধনদাত্রী মা মহালক্ষ্মী ও বিঘ্নহর্তা গণেশ এবং নিশীথে মা শ্যামার মহতী আরাধনা।",
-        "hi": "भगवान श्री राम के 14 वर्ष पश्चात अयोध्या आगमन पर दीपोत्सव। कार्तिक अमावस्या की निशा में मां महालक्ष्मी, भगवान गणेश और कुबेर जी की आराधना।"
+        "en": "Grand Festival of Lights celebrating Lord Rama's return to Ayodhya, Pradosh Lakshmi-Ganesh-Kuber Puja, and Midnight Shyama Kali Puja across Bengal.",
+        "bn": "তমসো মা জ্যোতির্গময় — প্রদোষে মা মহালক্ষ্মী-গণেশ পূজা, গৃহ জুড়ে দীপাবলির প্রদীপ এবং গভীর নিশীথে মা শ্যামা কালীর মহাপূজা।",
+        "hi": "श्री राम के अयोध्या आगमन का महापर्व। प्रदोष व स्थिर लग्न में महालक्ष्मी, गणेश व कुबेर पूजन तथा संपूर्ण घर का दीप-अलंकृतीकरण।"
       },
       "rituals": {
         "en": [
-          "Illuminate the entire residence with rows of earthen mustard/sesame oil Diyas",
-          "Perform Lakshmi-Ganesha-Kuber Puja during Pradosh or Sthir Lagna (Vrishabha/Singha)",
-          "Draw intricate rice powder rangolis and Lakshmi lotus footprints at main doorway",
-          "Distribute traditional sweets, dry fruits, and gifts bringing joy and harmony"
+          "Illuminate residence with rows of earthen oil/ghee Diyas",
+          "Perform Lakshmi-Ganesha-Kuber Puja in Pradosh Kaal",
+          "Worship Ma Shyama Kali in Nishita Kaal",
+          "Draw door rangoli/Alpona & share sweets"
         ],
         "bn": [
-          "গৃহ প্রাঙ্গণ ও আঙিনায় সারি সারি মাটির প্রদীপ ও মোমবাতি প্রজ্জ্বলন",
-          "স্থির লগ্নে মা মহালক্ষ্মী, গণেশ ও ধনপতি কুবেরের শ্রীশ্রী পূজা ও আরতি",
-          "প্রবেশদ্বারে চালের গুঁড়োর আলপনা ও মা লক্ষ্মীর চরণচিহ্ন অঙ্কন",
-          "মিষ্টিমুখ, আতশবাজির আনন্দ এবং পারস্পরিক শুভেচ্ছা বিনিময়"
+          "ঘরের সর্বত্র সারি সারি মাটির প্রদীপ প্রজ্জ্বলন",
+          "প্রদোষে অলক্ষ্মী বিদায় ও লক্ষ্মী-গণেশ পূজা",
+          "নিশীথ কালে শ্রীশ্রী শ্যামা কালীর মহাপূজা",
+          "দরজায় আলপনা ও মিষ্টি বিতরণ"
         ],
         "hi": [
-          "प्रदोष अथवा स्थिर लग्न (वृषभ/सिंह) में महालक्ष्मी-गणेश-कुबेर पूजन",
-          "घर के प्रत्येक कोने में तिल के तेल या घी के मिट्टी के दीपक प्रज्वलित करें",
-          "मुख्य द्वार पर कुमकुम से 'शुभ लाभ', स्वास्तिक और मां लक्ष्मी के चरण चिह्न बनाएं",
-          "कनकधारा स्तोत्र और श्री सूक्त का श्रद्धापूर्वक पाठ करें"
+          "प्रदोष व स्थिर लग्न में लक्ष्मी-गणेश-कुबेर पूजन",
+          "घर के प्रत्येक कोने में मिट्टी के दीपक प्रज्वलित करें",
+          "द्वार पर शुभ लाभ, स्वास्तिक व रंगोली सजाएं",
+          "श्री सूक्त व आरती उपरांत प्रसाद वितरण"
+        ]
+      }
+    },
+    {
+      "id": "bhai-dooj",
+      "name": {
+        "en": "Bhai Dooj (Bhai Phonta / Yama Dwitiya)",
+        "bn": "ভাইফোঁটা (ভ্রাতৃদ্বিতীয়া)",
+        "hi": "भाई दूज (यम द्वितीया)"
+      },
+      "dateStr": "2029-11-07",
+      "date": {
+        "en": "November 7, 2029",
+        "bn": "৭ নভেম্বর, ২০২৯",
+        "hi": "७ नवंबर २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
+      },
+      "tithi": {
+        "en": "Kartika Shukla Dwitiya",
+        "bn": "কার্তিক শুক্লা ভ্রাতৃদ্বিতীয়া",
+        "hi": "कार्तिक शुक्ल द्वितीया"
+      },
+      "tithi_window": "6:08 AM – 2:37 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Sibling Grace",
+        "bn": "ভ্রাতৃদ্বিতীয়া",
+        "hi": "भ्रातृ स्नेह"
+      },
+      "accentColor": "#0EA5E9",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:27 PM – 2:41 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:27 PM – 2:41 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:27 PM – 2:41 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Anuradha",
+        "bn": "অনুরাধা",
+        "hi": "अनुराधा"
+      },
+      "remedy": {
+        "en": "Yama & Mars Shield: Apply white sandalwood + kajal/curd Phonta in Aparahna and exchange gifts harmoniously.",
+        "bn": "দীর্ঘায়ু ও ভ্রাতৃ-মঙ্গল: অপরাহ্নে শ্বেতচন্দন, দই ও কাজলের ফোঁটা দিয়ে প্রীতি-উপহার বিনিময় করুন।",
+        "hi": "यम-यमुना कृपा: अपराह्न मुहूर्त में चंदन-रोली तिलक कर मिष्ठान्न व उपहार आदान-प्रदान करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ভাইয়ের কপালে দিলাম ফোঁটা, যমের দুয়ারে পড়ল কাঁটা ॥",
+      "desc": {
+        "en": "Sacred day honoring brother-sister love and Yama-Yamuna's blessing. Sisters apply sandalwood/kajal/yogurt tilak (Phonta) praying for their brothers' immortality.",
+        "bn": "ভাইয়ের দীর্ঘায়ু কামনায় বোনদের চন্দন-দই-কাজলের ফোঁটা দান ('ভাইয়ের কপালে দিলাম ফোঁটা, যমের দুয়ারে পড়ল কাঁটা') ও আনন্দভোজ।",
+        "hi": "यम और यमुना के स्नेह से जुड़ा पावन भ्रातृद्वितीया पर्व। बहनें भाई के मस्तक पर रोली-अक्षत का तिलक कर दीर्घायु की प्रार्थना करती हैं।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Bhai Phonta / Tikka ritual during Aparahna",
+          "Place paddy, Durva & diya around brother's seat",
+          "Apply sandalwood, yogurt & kajal tilak",
+          "Serve festive lunch & exchange heartfelt gifts"
+        ],
+        "bn": [
+          "অপরাহ্নে আসনে ধান-দূর্বা, শঙ্খ ও প্রদীপ স্থাপন",
+          "চন্দন, দই ও কাজল দিয়ে ভাইয়ের কপালে ফোঁটা",
+          "ভাই ও বোনদের প্রীতি-উপহার বিনিময়",
+          "মধ্যাহ্নভোজ ও মিষ্টিমুখ"
+        ],
+        "hi": [
+          "अपराह्न में भाई को आसन पर बैठाकर आरती व तिलक करें",
+          "रोली, अक्षत व गोला भेंट करें",
+          "मिष्ठान्न खिलाकर दीर्घायु की कामना करें",
+          "स्नेहपूर्ण उपहार दें"
+        ]
+      }
+    },
+    {
+      "id": "chhath-puja",
+      "name": {
+        "en": "Chhath Puja (Surya Shashthi)",
+        "bn": "ছট পূজা (সূর্য ষষ্ঠী)",
+        "hi": "छठ पूजा (सूर्य षष्ठी)"
+      },
+      "dateStr": "2029-11-11",
+      "date": {
+        "en": "November 11, 2029",
+        "bn": "১১ নভেম্বর, ২০২৯",
+        "hi": "११ नवंबर २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Kartika Shukla Shashthi",
+        "bn": "কার্তিক শুক্লা ষষ্ঠী",
+        "hi": "कार्तिक शुक्ल षष्ठी"
+      },
+      "tithi_window": "7:14 PM – 6:11 PM (+1d)",
+      "category": "vrat",
+      "badge": {
+        "en": "Sun God Worship",
+        "bn": "সূর্যদেব ও ছটী মাইয়া",
+        "hi": "महापर्व छठ"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Sandhya Arghya: 4:54 PM | Usha Arghya (Next Day): 5:47 AM",
+        "bn": "সন্ধ্যা অর্ঘ্য: 4:54 PM | ঊষা অর্ঘ্য (পরদিন): 5:47 AM",
+        "hi": "संध्या अर्घ्य: 4:54 PM | उषा अर्घ्य (अगले दिन): 5:47 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Uttara Ashadha",
+        "bn": "উত্তরাষাঢ়া",
+        "hi": "उत्तराषाढ़ा"
+      },
+      "remedy": {
+        "en": "Surya, Health & Progeny Blessing (Sutra): Offer raw cow milk + water Arghya standing in river/pond facing Sun cleanly.",
+        "bn": "সূর্য, স্বাস্থ্য ও সন্তান মঙ্গল: সূর্যকে কাঁচা দুধ ও জলের অর্ঘ্য নিবেদন করলে নেত্র, অস্থি ও সন্তান-ভাগ্য সুদৃঢ় হয়।",
+        "hi": "सूर्य, स्वास्थ्य व संतान कृपा: जल में खड़े होकर सूर्य को कच्चे दूध व जल का अर्घ्य देने से आरोग्य व संतान सुख बढ़ता है।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ ॐ एहि सूर्य सहस्त्रांशो तेजोराशे जगत्पते । अनुकम्पय मां भक्त्या गृहाणार्घ्यं दिवाकर ॥",
+      "desc": {
+        "en": "Four-day Vedic mahaparva dedicated to Surya Bhagavan and Chhathi Maiya featuring 36-hour Nirjala fast and Arghya to both setting and next morning's rising Sun.",
+        "bn": "প্রত্যক্ষ দেবতা সূর্য ও ছটী মাইয়ার চার দিনের মহাব্রত — নহায়-খায়, খরনা, অস্তগামী সূর্যকে সন্ধ্যা অর্ঘ্য ও পরদিন প্রভাতে উদীয়মান সূর্যকে ঊষা অর্ঘ্য।",
+        "hi": "प्रत्यक्ष देव भगवान सूर्य व छठी मइया की उपासना का चार दिवसीय महापर्व — नहाय-खाय, खरना, सायंकालीन अर्घ्य एवं उषा अर्घ्य।"
+      },
+      "rituals": {
+        "en": [
+          "Four-day austerity: Nahay-Khay, Kharna, Sandhya & Usha Arghya",
+          "Prepare pure Thekua in ghee & jaggery on clean stove",
+          "Arrange seasonal fruits & sugarcane in bamboo Soop",
+          "Offer Arghya to setting & next morning's rising Sun"
+        ],
+        "bn": [
+          "চার দিনের সংযম: নহায়-খায়, খরনা, সন্ধ্যা অর্ঘ্য ও ঊষা অর্ঘ্য",
+          "শুদ্ধ ঘি ও গুড়ে পবিত্র ঠেকুয়া প্রসাদ",
+          "বাঁশের ডালা ও কুলোয় ফল, আখ ও প্রদীপ সাজানো",
+          "জলে দাঁড়িয়ে অস্ত ও উদয়কালীন সূর্যার্ঘ্য"
+        ],
+        "hi": [
+          "चार दिवसीय व्रत: नहाय-खाय, खरना, संध्या व उषा अर्घ्य",
+          "शुद्ध घी व गुड़ से पवित्र ठेकुआ प्रसाद निर्माण",
+          "बांस के सूप व दउरा में फल व गन्ना सजाएं",
+          "अस्ताचल व उदीयमान सूर्य को अर्घ्य"
+        ]
+      }
+    },
+    {
+      "id": "devutthana-ekadashi",
+      "name": {
+        "en": "Devutthana (Prabodhini) Ekadashi & Tulsi Vivah",
+        "bn": "দেবউত্থান একাদশী ও তুলসী বিবাহ",
+        "hi": "देवउठनी एकादशी एवं तुलसी विवाह"
+      },
+      "dateStr": "2029-11-16",
+      "date": {
+        "en": "November 16, 2029",
+        "bn": "১৬ নভেম্বর, ২০২৯",
+        "hi": "१६ नवंबर २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
+      },
+      "tithi": {
+        "en": "Kartika Shukla Ekadashi",
+        "bn": "কার্তিক শুক্লা একাদশী",
+        "hi": "कार्तिक शुक्ल एकादशी"
+      },
+      "tithi_window": "9:19 PM – 11:28 PM (+1d)",
+      "category": "ekadashi",
+      "badge": {
+        "en": "Auspicious Awakened",
+        "bn": "মহা একাদশী",
+        "hi": "तुलसी विवाह"
+      },
+      "accentColor": "#10B981",
+      "muhurat": {
+        "en": "Puja Window: 5:49 AM – 7:49 AM",
+        "bn": "প্রাতঃ পূজা মুহূর্ত: 5:49 AM – 7:49 AM",
+        "hi": "प्रातः पूजा मुहूर्त: 5:49 AM – 7:49 AM"
+      },
+      "parana": {
+        "en": "Dwadashi Parana (Next Day): 5:50 AM – 8:11 AM",
+        "bn": "দ্বাদশী পারণ (পরদিন): 5:50 AM – 8:11 AM",
+        "hi": "द्वादशी पारण (अगले दिन): 5:50 AM – 8:11 AM"
+      },
+      "hindu_month": {
+        "en": "Kartika",
+        "bn": "কার্তিক",
+        "hi": "कार्तिक"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Uttara Bhadrapada",
+        "bn": "উত্তরভাদ্রপদ",
+        "hi": "उत्तरभाद्रपद"
+      },
+      "remedy": {
+        "en": "Vishnu & Marital Harmony: Light ghee lamp beneath Tulsi plant in evening and break fast in next morning's Parana window.",
+        "bn": "বিষ্ণু ও দাম্পত্য মঙ্গল: সন্ধ্যায় তুলসী তলায় ঘিয়ের প্রদীপ জ্বালিয়ে পরদিন নির্দিষ্ট দ্বাদশী পারণ সময়ে ব্রত ভঙ্গ করুন।",
+        "hi": "विष्णु व दांपत्य कृपा: संध्या में तुलसी जी के समक्ष घी का दीपक जलाकर अगले दिन शुभ पारण काल में व्रत खोलें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ उत्तिष्ठोत्तिष्ठ गोविन्द त्यज निद्रां जगत्पते । त्वयि सुप्ते जगत्सुप्तमुत्थिते चोत्थितं जगत् ॥",
+      "desc": {
+        "en": "Lord Vishnu awakens from Chaturmas cosmic slumber. Devotees perform Tulsi Vivah with Lord Shaligram, unlocking auspicious marriage & Griha Pravesh muhurats.",
+        "bn": "চাতুর্মাস্যের পর শ্রীশ্রী হরির যোগনিদ্রা ভঙ্গ। তুলসী মঞ্চে শালগ্রাম শিলার সাথে তুলসী দেবীর বিবাহ ও শুভ মাঙ্গলিক কাজের সূচনা।",
+        "hi": "चार माह के चातुर्मास पश्चात भगवान विष्णु का जागरण। तुलसी-शालिग्राम विवाह तथा सभी मांगलिक विवाह मुहूर्तों का पुनरारंभ।"
+      },
+      "rituals": {
+        "en": [
+          "Wake Lord Vishnu chanting awakening shlokas & blowing conch",
+          "Solemnize Tulsi–Shaligram wedding",
+          "Offer sugarcane, Ber & seasonal produce",
+          "Observe grain-free fast & break at Parana time"
+        ],
+        "bn": [
+          "শঙ্খ ও ঘণ্টা বাজিয়ে নারায়ণের জাগরণ বন্দনা",
+          "তুলসী মঞ্চ সাজিয়ে শালগ্রাম-তুলসী বিবাহ",
+          "আখ, পানিফল ও ফলমূল নিবেদন",
+          "অন্ন-বর্জিত উপবাস ও পরদিন পারণ"
+        ],
+        "hi": [
+          "शंख-घंटा ध्वनि से श्रीहरि का जागरण",
+          "तुलसी-शालिग्राम मंगल विवाह",
+          "गन्ना, सिंघाड़ा व आंवला अर्पण",
+          "अन्न त्याग व्रत व पारण समय में फलाहार समाप्त"
         ]
       }
     },
@@ -5555,58 +11122,82 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "গীতা জয়ন্তী (মোক্ষদা একাদশী)",
         "hi": "गीता जयंती (मोक्षदा एकादशी)"
       },
-      "dateStr": "2029-11-15",
+      "dateStr": "2029-12-16",
       "date": {
-        "en": "November 15, 2029",
-        "bn": "১৫ নভেম্বর, ২০২৯",
-        "hi": "१५ नवंबर २०२९"
+        "en": "December 16, 2029",
+        "bn": "১৬ ডিসেম্বর, ২০২৯",
+        "hi": "१६ दिसंबर २०२९"
       },
       "dayOfWeek": {
-        "en": "Thursday",
-        "bn": "বৃহস্পতিবার",
-        "hi": "गुरुवार"
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
       },
       "tithi": {
         "en": "Margashirsha Shukla Ekadashi",
-        "bn": "মার্গশীর্ষ শুক্লা একাদশী",
+        "bn": "অগ্রহায়ণ (মার্গশীর্ষ) শুক্লা একাদশী",
         "hi": "मार्गशीर्ष शुक्ल एकादशी"
       },
+      "tithi_window": "4:40 PM – 7:18 PM (+1d)",
       "category": "jayanti",
       "badge": {
         "en": "Eternal Wisdom",
-        "bn": "গীতা বাণী",
+        "bn": "গীতা জয়ন্তী",
         "hi": "गीता ज्ञान"
       },
       "accentColor": "#8B5CF6",
       "muhurat": {
-        "en": "Gita Path & Puja: 07:15 AM – 11:30 AM",
-        "bn": "শ্রীমদ্ভগবদ্গীতা পাঠ ও অর্চনা: সকাল ০৭:১৫ – সকাল ১১:৩০",
-        "hi": "गीता पाठ व पूजन: प्रातः 07:15 – 11:30"
+        "en": "Puja Window: 6:09 AM – 8:09 AM",
+        "bn": "প্রাতঃ পূজা মুহূর্ত: 6:09 AM – 8:09 AM",
+        "hi": "प्रातः पूजा मुहूर्त: 6:09 AM – 8:09 AM"
       },
+      "parana": {
+        "en": "Dwadashi Parana (Next Day): 6:09 AM – 8:30 AM",
+        "bn": "দ্বাদশী পারণ (পরদিন): 6:09 AM – 8:30 AM",
+        "hi": "द्वादशी पारण (अगले दिन): 6:09 AM – 8:30 AM"
+      },
+      "hindu_month": {
+        "en": "Margashirsha",
+        "bn": "অগ্রহায়ণ",
+        "hi": "मार्गशीर्ष"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Ashwini",
+        "bn": "অশ্বিনী",
+        "hi": "अश्विनी"
+      },
+      "remedy": {
+        "en": "Jupiter & Dharma Clarity: Recite Bhagavad Gita Chapter 12/15 and gift a Gita book to a sincere student.",
+        "bn": "ধর্ম ও গুরু-কৃপা: শ্রীমদ্ভগবদ্গীতার দ্বাদশ বা পঞ্চদশ অধ্যায় পাঠ এবং গীতা গ্রন্থ দান মানসিক দ্বন্দ্ব ও পিতৃ-বাধা দূর করে।",
+        "hi": "धर्म व ज्ञान बल: श्रीमद्भगवद्गीता के 12वें या 15वें अध्याय का पाठ व पुस्तक भेंट करने से पितृ व निर्णय बाधा दूर होती है।"
+      },
+      "caution": {},
+      "is_adhika": false,
       "shloka": "॥ यदा यदा हि धर्मस्य ग्लानिर्भवति भारत । अभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम् ॥",
       "desc": {
-        "en": "Advent of the immortal Bhagavad Gita spoken by Lord Sri Krishna to Arjuna on the battlefield of Kurukshetra. Bestows Moksha, clarifies righteous duty, and liberates from material bondage.",
-        "bn": "কুরুক্ষেত্রের পুণ্য রণাঙ্গনে ভগবান শ্রীকৃষ্ণ অর্জুনকে যে অমর সনাতন বাণী প্রদান করেছিলেন, সেই শ্রীমদ্ভগবদ্গীতার শুভ আবির্ভাব দিবস। মোক্ষদা একাদশী ও আত্মজ্ঞান লাভের তিথি।",
-        "hi": "कुरुक्षेत्र के पावन मैदान में भगवान श्री कृष्ण द्वारा अर्जुन को दिए गए श्रीमद्भगवद्गीता के अमर उपदेश का प्राकट्य दिवस। मोक्षदा एकादशी का पावन व्रत।"
+        "en": "Sacred anniversary of the Bhagavad Gita revealed by Lord Krishna to Arjuna at Kurukshetra, coinciding with Mokshada Ekadashi.",
+        "bn": "কুরুক্ষেত্র রণাঙ্গনে ভগবান শ্রীকৃষ্ণের মুখনিঃসৃত অমর শ্রীমদ্ভগবদ্গীতা উপদেশের শুভ আবির্ভাব তিথি ও মোক্ষদা একাদশী।",
+        "hi": "कुरुक्षेत्र में भगवान श्री कृष्ण द्वारा अर्जुन को दिए गए श्रीमद्भगवद्गीता उपदेश का पावन प्राकट्य दिवस एवं मोक्षदा एकादशी व्रत।"
       },
       "rituals": {
         "en": [
-          "Recite all 18 Chapters or selected verses of Srimad Bhagavad Gita",
-          "Worship the holy scripture Bhagavad Gita with flowers, incense, and Akshat",
-          "Observe Ekadashi fast praying for liberation of ancestors (Pitrus)",
-          "Distribute copies of the Bhagavad Gita to seekers and students"
+          "Worship the sacred Bhagavad Gita with flowers & lamp",
+          "Recite all 18 chapters or selected Gita verses",
+          "Observe Ekadashi fast for ancestors' liberation",
+          "Share copies of the Gita with students"
         ],
         "bn": [
-          "সম্পূর্ণ ১৮টি অধ্যায় অথবা অন্তত দ্বাদশ ও পঞ্চদশ অধ্যায় ভক্তিভরে পাঠ",
-          "শ্রীমদ্ভগবদ্গীতা গ্রন্থের পুষ্প, চন্দন ও প্রদীপ সহযোগে পূজা",
-          "পূর্বপুরুষদের আত্মার মোক্ষ কামনায় একাদশী ব্রত পালন",
-          "শিক্ষার্থী ও ভক্তদের মাঝে পবিত্র গীতা গ্রন্থ বিতরণ"
+          "পুষ্প-চন্দনে শ্রীমদ্ভগবদ্গীতা গ্রন্থ পূজা",
+          "গীতা অধ্যায় পাঠ ও শ্রবণ",
+          "একাদশীর অন্নহীন ব্রত পালন ও পরদিন পারণ",
+          "ভক্ত ও শিক্ষার্থীদের গীতা উপহার দান"
         ],
         "hi": [
-          "श्रीमद्भगवद्गीता के 18 अध्यायों अथवा गीता महात्म्य का सस्वर पाठ",
-          "गीता पुस्तक पर रोली, चंदन व पुष्प अर्पित कर आरती करें",
-          "पितरों की सद्गति व आत्म-कल्याण हेतु मोक्षदा एकादशी का व्रत रखें",
-          "विद्यार्थियों व धर्मप्रेमियों को श्रीमद्भगवद्गीता की प्रतियां भेंट करें"
+          "गीता ग्रंथ का रोली-चंदन से पूजन",
+          "श्रीमद्भगवद्गीता के अध्यायों का सस्वर पाठ",
+          "पितरों की शांति हेतु एकादशी उपवास व पारण",
+          "विद्यार्थियों को गीता भेंट करें"
         ]
       }
     }

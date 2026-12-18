@@ -1221,48 +1221,66 @@ export const astrologyApi = {
   featuresPricing: () =>
     api.get<Record<string, FeaturePricingItem>>(endpoints.astrology.featuresPricing, { auth: false }),
 
-  /** Dynamic Vedic Festival Calendar calculated via NASA JPL Ephemeris. */
-  festivals: (year?: number, category?: string) => {
+  /** Dynamic Vedic Festival Calendar calculated via Drik Ganita Ephemeris. */
+  festivals: (
+    year?: number,
+    category?: string,
+    opts?: {
+      city?: string;
+      latitude?: number;
+      longitude?: number;
+      timezone_name?: string;
+      ayanamsa?: string;
+      tradition?: "amanta" | "purnimanta";
+      include_all?: boolean;
+      ref_date?: string;
+    },
+  ) => {
     const params = new URLSearchParams();
     if (year) params.append("year", String(year));
     if (category && category !== "all") params.append("category", category);
+    if (opts?.city) params.append("city", opts.city);
+    if (opts?.latitude !== undefined) params.append("latitude", String(opts.latitude));
+    if (opts?.longitude !== undefined) params.append("longitude", String(opts.longitude));
+    if (opts?.timezone_name) params.append("timezone_name", opts.timezone_name);
+    if (opts?.ayanamsa) params.append("ayanamsa", opts.ayanamsa);
+    if (opts?.tradition) params.append("tradition", opts.tradition);
+    if (opts?.include_all !== undefined) params.append("include_all", String(opts.include_all));
+    if (opts?.ref_date) params.append("ref_date", opts.ref_date);
     const qs = params.toString() ? `?${params.toString()}` : "";
     return api.get<FestivalCalendarData>(`${endpoints.astrology.festivals}${qs}`, { auth: false });
   },
 
   /** Dynamic Upcoming Vedic Festivals strictly from current date onwards. */
-  upcomingFestivals: (limit = 15) =>
-    api.get<FestivalItemData[]>(`${endpoints.astrology.upcomingFestivals}?limit=${limit}`, { auth: false }),
+  upcomingFestivals: (
+    limit = 15,
+    opts?: {
+      city?: string;
+      latitude?: number;
+      longitude?: number;
+      timezone_name?: string;
+      ayanamsa?: string;
+      tradition?: "amanta" | "purnimanta";
+      include_all?: boolean;
+    },
+  ) => {
+    const params = new URLSearchParams({ limit: String(limit) });
+    if (opts?.city) params.append("city", opts.city);
+    if (opts?.latitude !== undefined) params.append("latitude", String(opts.latitude));
+    if (opts?.longitude !== undefined) params.append("longitude", String(opts.longitude));
+    if (opts?.timezone_name) params.append("timezone_name", opts.timezone_name);
+    if (opts?.ayanamsa) params.append("ayanamsa", opts.ayanamsa);
+    if (opts?.tradition) params.append("tradition", opts.tradition);
+    if (opts?.include_all !== undefined) params.append("include_all", String(opts.include_all));
+    return api.get<FestivalItemData[]>(
+      `${endpoints.astrology.upcomingFestivals}?${params.toString()}`,
+      { auth: false },
+    );
+  },
 };
 
-export interface WebFestivalItem {
-  id: string;
-  name: Record<string, string>;
-  date: string;
-  date_formatted: Record<string, string>;
-  day_of_week: Record<string, string>;
-  tithi: Record<string, string>;
-  category: "major" | "vrat" | "jayanti";
-  badge: Record<string, string>;
-  accent_color: string;
-  muhurat: Record<string, string>;
-  shloka: string;
-  desc: Record<string, string>;
-  rituals: Record<string, string[]>;
-  days_remaining: number;
-  is_today: boolean;
-  is_upcoming: boolean;
-  is_past: boolean;
-}
-
-export interface WebFestivalCalendarResponse {
-  year: number;
-  total_count: number;
-  next_upcoming: WebFestivalItem | null;
-  festivals: WebFestivalItem[];
-  engine: string;
-  calculated_at: string;
-}
+export type WebFestivalItem = FestivalItemData;
+export type WebFestivalCalendarResponse = FestivalCalendarData;
 
 export interface AnnualReportVerificationData {
   is_valid: boolean;

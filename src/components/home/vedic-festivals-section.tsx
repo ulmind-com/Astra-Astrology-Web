@@ -58,7 +58,7 @@ const HOME_FESTIVALS: FestivalItem[] = [
   {
     id: "maha-shivaratri",
     name: { en: "Maha Shivaratri", bn: "মহা শিবরাত্রি", hi: "महा शिवरात्रि" },
-    date: { en: "February 16, 2026", bn: "১৬ ফেব্রুয়ারি, ২০২৬", hi: "16 फ़रवरी 2026" },
+    date: { en: "February 15, 2026", bn: "১৫ ফেব্রুয়ারি, ২০২৬", hi: "15 फ़रवरी 2026" },
     tithi: { en: "Phalguna Krishna Chaturdashi", bn: "ফাল্গুন কৃষ্ণ চতুর্দশী", hi: "फाल्गुन कृष्ण चतुर्दशी" },
     category: "vrat",
     desc: {
@@ -72,7 +72,7 @@ const HOME_FESTIVALS: FestivalItem[] = [
   {
     id: "holi-dol-yatra",
     name: { en: "Holi & Dol Yatra", bn: "হোলি ও দোলযাত্রা", hi: "होली एवं धुलेंडी" },
-    date: { en: "March 4, 2026", bn: "৪ মার্চ, ২০২৬", hi: "4 मार्च 2026" },
+    date: { en: "March 3, 2026", bn: "৩ মার্চ, ২০২৬", hi: "3 मार्च 2026" },
     tithi: { en: "Phalguna Purnima", bn: "ফাল্গুনী পূর্ণিমা", hi: "फाल्गुन पूर्णिमा" },
     category: "major",
     desc: {
@@ -128,7 +128,7 @@ const HOME_FESTIVALS: FestivalItem[] = [
   {
     id: "durga-puja-dussehra",
     name: { en: "Durga Puja & Dussehra", bn: "শারদীয়া দুর্গাপূজা ও বিজয়া দশমী", hi: "दुर्गा पूजा एवं दशहरा" },
-    date: { en: "October 16 – 20, 2026", bn: "১৬ – ২০ অক্টোবর, ২০২৬", hi: "16 – 20 अक्टूबर 2026" },
+    date: { en: "October 17 – 20, 2026", bn: "১৭ – ২০ অক্টোবর, ২০২৬", hi: "17 – 20 अक्टूबर 2026" },
     tithi: { en: "Ashwin Shukla Shashthi to Dashami", bn: "আশ্বিন শুক্লা ষষ্ঠী থেকে দশমী", hi: "आश्विन शुक्ल षष्ठी से दशमी" },
     category: "major",
     desc: {
@@ -162,18 +162,20 @@ export function VedicFestivalsSection() {
   const isBn = language === "bn";
   const isHi = language === "hi";
 
+  const currentYear = useMemo(() => new Date().getFullYear(), []);
+
   const t = {
-    badge: isBn ? "সনাতন পঞ্জিকা ২০২৬" : isHi ? "सनातन पंचांग 2026" : "Vedic Calendar 2026",
+    badge: isBn ? `সনাতন পঞ্জিকা ${currentYear}` : isHi ? `सनातन पंचांग ${currentYear}` : `Vedic Calendar ${currentYear}`,
     title: isBn
       ? "শুভ বৈদিক উৎসব ও ব্রত পঞ্জিকা"
       : isHi
       ? "प्रमुख वैदिक पर्व एवं व्रत"
       : "Auspicious Vedic Festivals & Holy Vrats",
     subtitle: isBn
-      ? "শাস্ত্রীয় তিথি, ব্রতের নিয়ম ও মহোৎসবের মাহাত্ম্য সহ ২০২৬ সালের সম্পূর্ণ আধ্যাত্মিক নির্দেশিকা।"
+      ? `শাস্ত্রীয় তিথি, ব্রতের নিয়ম ও মহোৎসবের মাহাত্ম্য সহ ${currentYear} সালের সম্পূর্ণ আধ্যাত্মিক নির্দেশিকা।`
       : isHi
-      ? "शास्त्रीय तिथियां, व्रत के नियम और महापर्वों के महात्म्य सहित 2026 की संपूर्ण पंचांग सूची।"
-      : "Precise Vedic lunar tithis, sacred rituals, and fasting rules for every major spiritual celebration in 2026.",
+      ? `शास्त्रीय तिथियां, व्रत के नियम और महापर्वों के महात्म्य सहित ${currentYear} की संपूर्ण पंचांग सूची।`
+      : `Precise Vedic lunar tithis, sacred rituals, and fasting rules for every major spiritual celebration in ${currentYear}.`,
     viewAll: isBn ? "সকল উৎসব ও তিথি দেখুন" : isHi ? "सभी त्योहार देखें" : "View All Festivals",
     viewTithi: isBn ? "পূর্ণ তিথি দেখুন" : isHi ? "पूरी तिथि देखें" : "View Tithi Details",
     all: isBn ? "সকল উৎসব" : isHi ? "सभी पर्व" : "All Festivals",
@@ -181,10 +183,12 @@ export function VedicFestivalsSection() {
     vrat: isBn ? "পবিত্র ব্রত ও উপবাস" : isHi ? "पवित्र व्रत" : "Sacred Vrats",
   };
 
-  const currentYear = useMemo(() => new Date().getFullYear(), []);
   const { data: festivalData } = useQuery({
-    queryKey: ["festivals", "calendar", currentYear, filter],
-    queryFn: () => astrologyApi.festivals(currentYear, filter === "all" ? undefined : filter),
+    queryKey: ["festivals", "calendar", currentYear, filter, "prominent"],
+    queryFn: () =>
+      astrologyApi.festivals(currentYear, filter === "all" ? undefined : filter, {
+        include_all: false,
+      }),
     staleTime: 1000 * 60 * 30,
   });
 
