@@ -18,6 +18,8 @@ import {
 import { Button } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { palmReadingApi } from "@/lib/api";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import { toast } from "sonner";
 import type { PalmLanguage } from "@/lib/palm-reading-translations";
 import type { DualHandMatchResult, PalmScanResponse } from "@/types";
@@ -212,6 +214,17 @@ export function DualHandSynastryView({
                   <TrendingUp className="size-3.5 text-emerald-600" />
                   {language === "bn" ? "উচ্চ পুরুষার্থ বিজয়" : language === "hi" ? "सक्रिय पुरुषार्थ" : "High Purushartha"}
                 </span>
+                <FeaturePdfButton
+                  endpoint={endpoints.palmReading.dualMatchPdf}
+                  filenamePrefix="DualPalmSynastry"
+                  subjectName="Karma_Evolution"
+                  compact
+                  getPayload={(pdfLang) => ({
+                    dual_data: dualData as unknown as Record<string, unknown>,
+                    subject_name: "Seeker",
+                    language: pdfLang,
+                  })}
+                />
               </div>
 
               {/* Subscores comparison */}

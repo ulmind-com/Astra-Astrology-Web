@@ -44,6 +44,8 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { astrologyApi } from "@/lib/api";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import {
   BirthPlaceField,
   placeFromSavedBirth,
@@ -1057,25 +1059,37 @@ export default function KPCalculatorPage() {
                 </div>
               </div>
 
-              {/* Untenanted summary chips */}
-              {result.untenanted_planets && result.untenanted_planets.length > 0 && (
-                <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 flex flex-col gap-1 max-w-sm">
-                  <span className="text-[11px] font-black text-amber-900 flex items-center gap-1.5">
-                    <Star className="w-3.5 h-3.5 text-amber-600 fill-amber-500" />
-                    {ui.untenantedSupreme}
-                  </span>
-                  <div className="flex flex-wrap gap-1.5 mt-0.5">
-                    {result.untenanted_planets.map((p) => (
-                      <span
-                        key={`untenanted-badge-${p}`}
-                        className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-2xs"
-                      >
-                        {translateKPPlanet(p, language)} ★
-                      </span>
-                    ))}
+              {/* Untenanted summary chips + PDF Export */}
+              <div className="flex flex-col items-end gap-2.5">
+                <FeaturePdfButton
+                  endpoint={endpoints.astrology.kpPdf}
+                  filenamePrefix="KP_Astrology"
+                  subjectName={result.name || "Seeker"}
+                  getPayload={(pdfLang) => ({
+                    data: result as unknown as Record<string, unknown>,
+                    subject_name: result.name || "Seeker",
+                    language: pdfLang,
+                  })}
+                />
+                {result.untenanted_planets && result.untenanted_planets.length > 0 && (
+                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 flex flex-col gap-1 max-w-sm">
+                    <span className="text-[11px] font-black text-amber-900 flex items-center gap-1.5">
+                      <Star className="w-3.5 h-3.5 text-amber-600 fill-amber-500" />
+                      {ui.untenantedSupreme}
+                    </span>
+                    <div className="flex flex-wrap gap-1.5 mt-0.5">
+                      {result.untenanted_planets.map((p) => (
+                        <span
+                          key={`untenanted-badge-${p}`}
+                          className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-2xs"
+                        >
+                          {translateKPPlanet(p, language)} ★
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
+              </div>
             </div>
 
             {/* Interactive Focused Question Instant Verdict Banner */}

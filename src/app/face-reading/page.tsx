@@ -56,6 +56,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Alert, Button, LoadingBlock } from "@/components/ui";
 import { faceReadingApi } from "@/lib/api";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import { ApiError } from "@/lib/api/client";
 import {
   detectFromVideo,
@@ -2963,10 +2965,22 @@ function CoupleMatchView({
               </h3>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-lg font-bold px-4 py-1.5 rounded-full bg-rose-50 text-rose-950 border border-rose-300 shadow-2xs">
                 {result.overall_compatibility_score}% {isBn ? "মিল" : "Match"}
               </span>
+              <FeaturePdfButton
+                endpoint={endpoints.faceReading.coupleMatchPdf}
+                filenamePrefix="CoupleMukhaMilan"
+                subjectName="Couple_Match"
+                compact
+                getPayload={(pdfLang) => ({
+                  match_data: result as unknown as Record<string, unknown>,
+                  partner_a_name: "Partner A",
+                  partner_b_name: "Partner B",
+                  language: pdfLang,
+                })}
+              />
             </div>
           </div>
 

@@ -34,6 +34,8 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import { tarotApi } from "@/lib/api";
 import { useLanguage } from "@/providers/language-provider";
 import { useFeaturePricing } from "@/hooks/use-feature-pricing";
@@ -1072,6 +1074,16 @@ export default function TarotPage() {
                     </div>
 
                     <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
+                      <FeaturePdfButton
+                        endpoint={endpoints.tarot.pdf}
+                        filenamePrefix="Tarot"
+                        subjectName={readingResult.spread_name || "Spread"}
+                        getPayload={(pdfLang) => ({
+                          draw_data: readingResult as unknown as Record<string, unknown>,
+                          subject_name: readingResult.question || "Seeker",
+                          language: pdfLang,
+                        })}
+                      />
                       <button
                         type="button"
                         onClick={() => setFlippedCards((prev) => prev.map(() => true))}

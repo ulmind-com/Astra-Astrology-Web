@@ -87,6 +87,8 @@ import {
   type AIChatMessage,
   type AIChatSessionSummary,
 } from "@/lib/api";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 
 /* ---------------------------------------------------------------------------
    Multilingual UI Strings
@@ -1285,6 +1287,25 @@ export default function AIAstrologerPage() {
                   {language === "bn" ? "হিস্ট্রি" : language === "hi" ? "इतिहास" : "History"}
                 </span>
               </button>
+
+              {messages.length > 0 && (
+                <FeaturePdfButton
+                  endpoint={endpoints.aiAstrologer.pdf}
+                  filenamePrefix="AI_Astrologer_Chat"
+                  subjectName={user?.full_name || "Seeker"}
+                  compact
+                  getPayload={(pdfLang) => ({
+                    ...(sessionId ? { session_id: sessionId } : {}),
+                    session_data: {
+                      session_id: sessionId || "current",
+                      title: "DivinLink AI Astrologer Consultation",
+                      messages,
+                    },
+                    subject_name: user?.full_name || "Seeker",
+                    language: pdfLang,
+                  })}
+                />
+              )}
 
               {/* Purge Cosmic Memory (Privacy) Button */}
               <button

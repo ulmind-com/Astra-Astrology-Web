@@ -48,6 +48,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui";
 import { astrologyApi } from "@/lib/api";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import {
   BirthPlaceField,
   type SelectedPlace,
@@ -1380,6 +1382,17 @@ export default function NakshatraCalculatorPage() {
                       </div>
                     </div>
                   </div>
+
+                  <FeaturePdfButton
+                    endpoint={endpoints.astrology.nakshatraPdf}
+                    filenamePrefix="Nakshatra"
+                    subjectName={result.name || "Seeker"}
+                    getPayload={(pdfLang) => ({
+                      data: result as unknown as Record<string, unknown>,
+                      subject_name: result.name || "Seeker",
+                      language: pdfLang,
+                    })}
+                  />
 
                   <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-sm">
                     <Sparkles className="size-4 text-emerald-400" />

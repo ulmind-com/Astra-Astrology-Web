@@ -26,6 +26,8 @@ import {
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { LoadingBlock } from "@/components/ui";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import { astrologyApi } from "@/lib/api";
 import initialHoroscopeFallback from "@/components/home/initial-horoscope.json";
 import { useAuth } from "@/providers/auth-provider";
@@ -470,6 +472,23 @@ export default function PanchangPage() {
                     if (e.target.value) setSelectedDate(e.target.value);
                   }}
                   className="rounded-xl border border-amber-900/15 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 shadow-2xs focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
+                />
+                <FeaturePdfButton
+                  endpoint={endpoints.astrology.panchangPdf}
+                  filenamePrefix="Panchang"
+                  subjectName={selectedDate}
+                  getPayload={(pdfLang) => ({
+                    date: selectedDate,
+                    latitude: obsLat,
+                    longitude: obsLon,
+                    timezone: obsTz,
+                    ayanamsa,
+                    city: selectedPlace?.place || selectedPlace?.displayName || "Kolkata, India",
+                    ...(birthNakshatra != null ? { birth_nakshatra_index: birthNakshatra } : {}),
+                    ...(birthRashi != null ? { birth_rashi_index: birthRashi } : {}),
+                    data: panchang as unknown as Record<string, unknown>,
+                    language: pdfLang,
+                  })}
                 />
               </div>
             </div>

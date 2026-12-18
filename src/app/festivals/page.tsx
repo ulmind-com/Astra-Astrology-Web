@@ -34,6 +34,8 @@ import {
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
 import { astrologyApi } from "@/lib/api";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import {
   BENGALI_FESTIVAL_IDS,
   NAKSHATRA_NAMES_TRI,
@@ -846,16 +848,36 @@ export default function FestivalsPage() {
                   </div>
                 </div>
 
-                <Link
-                  href="/appointments"
-                  className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold text-xs shadow-md hover:shadow-lg transition-all"
-                >
-                  <Video className="size-3.5" />
-                  <span>
-                    {tr("Consult Astrologer for Muhurat", "পূজা ও মুহূর্তের পরামর্শ বুক করুন", "मुहूर्त व पूजा हेतु परामर्श लें")}
-                  </span>
-                  <ArrowRight className="size-3.5" />
-                </Link>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <FeaturePdfButton
+                    endpoint={endpoints.astrology.festivalsPdf}
+                    filenamePrefix="Festivals"
+                    subjectName={String(selectedYear)}
+                    getPayload={(pdfLang) => ({
+                      year: selectedYear,
+                      ref_date: todayIso,
+                      city: selectedCity.name,
+                      latitude: selectedCity.lat,
+                      longitude: selectedCity.lon,
+                      timezone_name: selectedCity.tz,
+                      ayanamsa,
+                      tradition,
+                      include_all: true,
+                      ...(calendarData ? { data: calendarData as unknown as Record<string, unknown> } : {}),
+                      language: pdfLang,
+                    })}
+                  />
+                  <Link
+                    href="/appointments"
+                    className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-700 hover:to-orange-700 text-white font-bold text-xs shadow-md hover:shadow-lg transition-all"
+                  >
+                    <Video className="size-3.5" />
+                    <span>
+                      {tr("Consult Astrologer for Muhurat", "পূজা ও মুহূর্তের পরামর্শ বুক করুন", "मुहूर्त व पूजा हेतु परामर्श लें")}
+                    </span>
+                    <ArrowRight className="size-3.5" />
+                  </Link>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">

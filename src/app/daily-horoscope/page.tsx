@@ -36,6 +36,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui";
 import { astrologyApi } from "@/lib/api";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import { useLanguage } from "@/providers/language-provider";
 import { useAuth } from "@/providers/auth-provider";
 import { useProfile } from "@/hooks/use-profile";
@@ -1424,6 +1426,17 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <span>{t.gulika}: <strong>{horoscopeData.panchang.gulika_kaal}</strong></span>
                     </div>
                   )}
+                  <FeaturePdfButton
+                    endpoint={endpoints.astrology.dailyHoroscopePdf}
+                    filenamePrefix="DailyHoroscope"
+                    subjectName={horoscopeData.date}
+                    getPayload={(pdfLang) => ({
+                      data: horoscopeData as unknown as Record<string, unknown>,
+                      sign_index: activeSignIndex,
+                      subject_name: horoscopeData.date || "Daily",
+                      language: pdfLang,
+                    })}
+                  />
                   <button
                     type="button"
                     onClick={() => {

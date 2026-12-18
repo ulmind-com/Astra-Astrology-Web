@@ -2834,6 +2834,15 @@ export const earningsApi = {
   deleteUpiQr: () => api.delete<{ deleted: boolean }>("/earnings/upi-qr"),
 };
 
+/** Download an A4 PDF dossier from any feature PDF endpoint. */
+export function downloadFeaturePdf(
+  endpoint: string,
+  payload: Record<string, unknown>,
+  timeoutMs = 90000,
+): Promise<Blob> {
+  return api.post<Blob>(endpoint, payload, { timeoutMs });
+}
+
 
 
 
