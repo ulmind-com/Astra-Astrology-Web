@@ -923,6 +923,16 @@ export default function LiveGocharPage() {
                 {data.chandrashtama && data.chandrashtama_note && (
                   <p className="text-xs font-bold text-rose-700">⚠ {data.chandrashtama_note}</p>
                 )}
+                {!data.chandrashtama && data.next_chandrashtama_start && (
+                  <p className="text-[11px] font-mono opacity-80">
+                    {lang === "bn"
+                      ? "পরবর্তী চন্দ্রাষ্টম (৮ম চন্দ্র):"
+                      : lang === "hi"
+                        ? "आगामी चंद्राष्टम (8वाँ चंद्र):"
+                        : "Next Chandrashtama:"}{" "}
+                    {data.next_chandrashtama_start} → {data.next_chandrashtama_end}
+                  </p>
+                )}
               </div>
             )}
             {/* Chart + Side Info */}
@@ -1056,9 +1066,10 @@ export default function LiveGocharPage() {
                               </span>
                             )}
                           </div>
-                          {(p.dignity || p.dignity_bn || p.dignity_hi) && (
+                          {(p.dignity || p.dignity_bn || p.dignity_hi || p.murti) && (
                             <div className="text-[10px] font-normal text-[#6E5345] mt-0.5">
                               {pickLang(p.dignity || "", p.dignity_bn || "", p.dignity_hi || "")}
+                              {p.murti ? ` · ${pickLang(p.murti, p.murti_bn || "", p.murti_hi || "")}` : ""}
                             </div>
                           )}
                         </td>
@@ -1075,7 +1086,14 @@ export default function LiveGocharPage() {
                           {p.dms_in_sign}
                         </td>
                         <td className="py-3 px-4 whitespace-nowrap text-[#3B2314]">
-                          <div>{pickLang(p.nakshatra, p.nakshatra_bn, p.nakshatra_hi)} · P{p.nakshatra_pada}</div>
+                          <div>
+                            {pickLang(p.nakshatra, p.nakshatra_bn, p.nakshatra_hi)} · P{p.nakshatra_pada}
+                            {p.tara_name ? (
+                              <span className={`ml-1 text-[10px] font-semibold ${p.tara_auspicious ? "text-emerald-700" : "text-amber-800"}`}>
+                                ({p.tara_name})
+                              </span>
+                            ) : null}
+                          </div>
                           <div className="text-[10px] text-[#6E5345]">
                             {lang === "bn" ? "স্বামী:" : lang === "hi" ? "स्वामी:" : "Lord:"}{" "}
                             {pickLang(p.nakshatra_lord, p.nakshatra_lord_bn || p.nakshatra_lord, p.nakshatra_lord_hi || p.nakshatra_lord)}
@@ -1184,6 +1202,38 @@ export default function LiveGocharPage() {
                         {st.local_date} · {pickLang(st.sign_name, st.sign_bn, st.sign_hi)} {st.degree_in_sign.toFixed(1)}°
                         {st.house_from_moon ? ` · H${st.house_from_moon}` : ""}
                       </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Upcoming Nakshatra Ingresses (60 Days) */}
+            {data.nakshatra_ingresses && data.nakshatra_ingresses.length > 0 && (
+              <section className="rounded-3xl border border-amber-200/80 bg-white p-6 shadow-soft space-y-4">
+                <h2 className="font-serif font-bold text-xl text-[#2D1A10]">
+                  {lang === "bn"
+                    ? "আগামী ৬০ দিনের নক্ষত্র গোচর"
+                    : lang === "hi"
+                      ? "आगामी 60 दिनों के नक्षत्र गोचर"
+                      : "Upcoming Nakshatra Transits (Next 60 Days)"}
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {data.nakshatra_ingresses.slice(0, 15).map((ni, idx) => (
+                    <div key={`lni-${ni.planet}-${ni.at}-${idx}`} className="rounded-xl border border-amber-200/70 bg-amber-50/20 p-3 flex items-center justify-between gap-2 text-xs">
+                      <div>
+                        <div className="font-bold text-[#2D1A10]">
+                          {pickLang(ni.planet, ni.planet_bn, ni.planet_hi)} → {pickLang(ni.nakshatra, ni.nakshatra_bn, ni.nakshatra_hi)} (P{ni.pada})
+                        </div>
+                        <div className="text-[11px] font-mono text-[#6E5345] mt-0.5">
+                          {ni.local_date} {ni.local_time} · {ni.sign_local}
+                        </div>
+                      </div>
+                      {ni.tara_name && (
+                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold border whitespace-nowrap ${ni.tara_auspicious ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
+                          {ni.tara_name}
+                        </span>
+                      )}
                     </div>
                   ))}
                 </div>

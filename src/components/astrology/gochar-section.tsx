@@ -415,6 +415,62 @@ export function GocharSection({
                   ⚠ {data.tara_bala.chandrashtama_note}
                 </p>
               )}
+              {!data.tara_bala.chandrashtama && data.tara_bala.next_chandrashtama_start && (
+                <p className="text-[11px] font-mono opacity-80 pt-0.5">
+                  {language === "bn"
+                    ? "পরবর্তী চন্দ্রাষ্টম (৮ম চন্দ্র):"
+                    : language === "hi"
+                      ? "आगामी चंद्राष्टम (8वाँ चंद्र):"
+                      : "Next Chandrashtama Window:"}{" "}
+                  {data.tara_bala.next_chandrashtama_start} → {data.tara_bala.next_chandrashtama_end}
+                </p>
+              )}
+            </div>
+          )}
+
+          {/* Dasha x Gochar Synergy Quadrant Card */}
+          {data.dasha_gochar_synergy && (
+            <div
+              className={`rounded-2xl border p-4 sm:p-5 space-y-2.5 ${
+                data.dasha_gochar_synergy.quadrant === "double_yes"
+                  ? "border-emerald-300 bg-emerald-50/45 text-emerald-950"
+                  : data.dasha_gochar_synergy.quadrant === "patience_and_remedy"
+                    ? "border-rose-200 bg-rose-50/40 text-[#3B2314]"
+                    : "border-amber-200 bg-amber-50/45 text-[#3B2314]"
+              }`}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-serif font-bold text-base text-[#2D1A10]">
+                  {language === "bn"
+                    ? "দশা × গোচর সমন্বয় রায়"
+                    : language === "hi"
+                      ? "दशा × गोचर समन्वय निर्णय"
+                      : "Dasha × Gochar Synergy Verdict"}{" "}
+                  <span className="text-xs font-sans font-semibold text-amber-800 ml-1">
+                    ({data.dasha_gochar_synergy.mahadasha_lord_local}
+                    {data.dasha_gochar_synergy.antardasha_lord_local
+                      ? `–${data.dasha_gochar_synergy.antardasha_lord_local}`
+                      : ""})
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
+                  <span className="rounded-full bg-white/90 border border-current/20 px-2.5 py-0.5 font-bold">
+                    {data.dasha_gochar_synergy.synergy_score}%
+                  </span>
+                  <span className="rounded-full bg-white/75 border border-current/15 px-2 py-0.5">
+                    {language === "bn" ? "দশা" : language === "hi" ? "दशा" : "Dasha"} {data.dasha_gochar_synergy.dasha_score}%
+                  </span>
+                  <span className="rounded-full bg-white/75 border border-current/15 px-2 py-0.5">
+                    {language === "bn" ? "গোচর" : language === "hi" ? "गोचर" : "Gochar"} {data.dasha_gochar_synergy.gochar_score}%
+                  </span>
+                </div>
+              </div>
+              <div className="text-xs font-bold">{data.dasha_gochar_synergy.quadrant_label}</div>
+              <p className="text-xs opacity-90 leading-relaxed">{data.dasha_gochar_synergy.verdict_summary}</p>
+              <div className="flex flex-col sm:flex-row gap-2 text-[11px] opacity-85">
+                {data.dasha_gochar_synergy.md_transit_note && <span>• {data.dasha_gochar_synergy.md_transit_note}</span>}
+                {data.dasha_gochar_synergy.ad_transit_note && <span>• {data.dasha_gochar_synergy.ad_transit_note}</span>}
+              </div>
             </div>
           )}
 
@@ -554,9 +610,10 @@ export function GocharSection({
                             </span>
                           )}
                         </div>
-                        {(p.dignity || p.dignity_bn || p.dignity_hi) && (
+                        {(p.dignity || p.dignity_bn || p.dignity_hi || p.murti) && (
                           <div className="text-[10px] font-normal text-[#6E5345] mt-0.5">
                             {pickLang(p.dignity || "", p.dignity_bn || "", p.dignity_hi || "")}
+                            {p.murti ? ` · ${pickLang(p.murti, p.murti_bn || "", p.murti_hi || "")}` : ""}
                           </div>
                         )}
                       </td>
@@ -569,6 +626,11 @@ export function GocharSection({
                         </div>
                         <div className="text-[10px] text-[#6E5345] mt-0.5">
                           {p.nakshatra ? `${pickLang(p.nakshatra, p.nakshatra_bn || "", p.nakshatra_hi || "")} P${p.nakshatra_pada || 1}` : ""}
+                          {p.tara_name ? (
+                            <span className={`ml-1 font-medium ${p.tara_auspicious ? "text-emerald-700" : "text-amber-800"}`}>
+                              ({p.tara_name})
+                            </span>
+                          ) : null}
                           {p.kakshya_lord ? (
                             <span className="ml-1.5 font-medium">
                               · {language === "bn" ? "কক্ষ্যা" : language === "hi" ? "कक्ष्या" : "Kakshya"}:{" "}
@@ -721,6 +783,50 @@ export function GocharSection({
                 </div>
               </details>
             )}
+
+            {/* 8-Slot Prastara Kakshya Schedule */}
+            {data.kakshya_schedule && data.kakshya_schedule.length > 0 && (
+              <div className="pt-4 border-t border-amber-200/70 space-y-3">
+                <div className="text-xs font-bold uppercase tracking-wider text-amber-900/90">
+                  {language === "bn"
+                    ? "অষ্টকবর্গ কক্ষ্যা সময়সূচি (প্রতি গ্রহের ৮×৩.৭৫° স্লট ও বিন্দু)"
+                    : language === "hi"
+                      ? "अष्टकवर्ग कक्ष्या अनुसूची (8×3.75° स्लॉट व बिंदु)"
+                      : "Prastara Kakshya 8-Slot Schedule (3.75° Precision Sub-Windows)"}
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                  {data.kakshya_schedule.map((ks) => (
+                    <div key={`ks-${ks.planet}`} className="rounded-xl border border-amber-200/70 bg-amber-50/20 p-3 space-y-2 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-[#2D1A10]">
+                          {ks.planet_local} · {ks.sign_local} ({ks.degree_in_sign.toFixed(1)}°)
+                        </span>
+                        <span className="text-[11px] font-semibold text-amber-900">
+                          {ks.current_kakshya_lord} {ks.current_has_bindu ? "✓ Bindu" : ks.current_has_bindu === false ? "· 0 Bindu" : ""}
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-4 sm:grid-cols-8 gap-1">
+                        {ks.slots.map((sl) => (
+                          <div
+                            key={`${ks.planet}-sl-${sl.kakshya_idx}`}
+                            className={`rounded-lg px-1.5 py-1 text-center border text-[10px] ${
+                              sl.is_current
+                                ? "border-amber-600 bg-amber-100 font-bold text-[#2D1A10]"
+                                : sl.has_bindu
+                                  ? "border-emerald-200 bg-emerald-50/60 text-emerald-900"
+                                  : "border-amber-100 bg-white/70 text-[#6E5345]"
+                            }`}
+                          >
+                            <div className="truncate">{sl.lord_local}</div>
+                            <div className="font-mono text-[9px]">{sl.has_bindu ? "✓" : "·"}</div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Upcoming Sign Ingresses (with Murti Nirnaya) */}
@@ -815,7 +921,73 @@ export function GocharSection({
             </div>
           )}
 
-          {/* Lagna-Chart Jupiter & Saturn Natal-Planet Overlays & Event Triggers */}
+          {/* Upcoming Nakshatra Ingresses (60 Days) */}
+          {data.nakshatra_ingresses && data.nakshatra_ingresses.length > 0 && (
+            <div className="space-y-3">
+              <h4 className="font-serif font-bold text-lg text-[#2D1A10]">
+                {language === "bn"
+                  ? "আগামী ৬০ দিনের নক্ষত্র গোচর ও তারাবল"
+                  : language === "hi"
+                    ? "आगामी 60 दिनों के नक्षत्र गोचर व ताराबल"
+                    : "Upcoming Nakshatra Transits (Next 60 Days)"}
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {data.nakshatra_ingresses.slice(0, 15).map((ni, idx) => (
+                  <div
+                    key={`nak-ing-${ni.planet}-${ni.at}-${idx}`}
+                    className="rounded-xl border border-amber-200/70 bg-white p-3 flex items-center justify-between gap-2 text-xs"
+                  >
+                    <div>
+                      <div className="font-bold text-[#2D1A10]">
+                        {pickLang(ni.planet, ni.planet_bn, ni.planet_hi)} →{" "}
+                        {pickLang(ni.nakshatra, ni.nakshatra_bn, ni.nakshatra_hi)} (P{ni.pada})
+                      </div>
+                      <div className="text-[11px] font-mono text-[#6E5345] mt-0.5">
+                        {ni.local_date} {ni.local_time} · {ni.sign_local}
+                      </div>
+                    </div>
+                    {ni.tara_name && (
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-semibold border whitespace-nowrap ${
+                          ni.tara_auspicious
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                            : "border-amber-200 bg-amber-50 text-amber-900"
+                        }`}
+                      >
+                        {ni.tara_name}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* BNN Strategic Insights (Property Direction, Foreign Visa, Marriage Shield, Progeny) */}
+          {data.bnn_insights && data.bnn_insights.length > 0 && (
+            <div className="space-y-3">
+              <h4 className="font-serif font-bold text-lg text-[#2D1A10]">
+                {language === "bn"
+                  ? "বিশেষ BNN গোচর নির্দেশ (সম্পত্তি, বিদেশ, দাম্পত্য ও সন্তান)"
+                  : language === "hi"
+                    ? "विशेष BNN गोचर मार्गदर्शन (संपत्ति, विदेश, दांपत्य व संतान)"
+                    : "BNN Strategic Insights (Direction, Visa, Marriage & Progeny)"}
+              </h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {data.bnn_insights.map((bi, idx) => (
+                  <div key={`bnn-ins-${bi.domain}-${idx}`} className="rounded-2xl border border-amber-200/80 bg-amber-50/25 p-4 space-y-1.5 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-bold text-[#2D1A10]">{bi.title}</span>
+                      <span className="rounded-full bg-white border border-amber-200 px-2.5 py-0.5 text-[10px] font-bold text-amber-900">
+                        {bi.highlight}
+                      </span>
+                    </div>
+                    <p className="text-[#4A3222] leading-relaxed">{bi.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
           {((data.event_triggers && data.event_triggers.length > 0) ||
             (data.lagna_overlays && data.lagna_overlays.length > 0)) && (
             <div className="rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/50 to-orange-50/30 p-5 space-y-4">

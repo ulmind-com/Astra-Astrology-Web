@@ -3214,6 +3214,11 @@ export interface GocharPlanetItem {
   kakshya_lord_bn?: string;
   kakshya_lord_hi?: string;
   kakshya_has_bindu?: boolean | null;
+  murti?: string;
+  murti_bn?: string;
+  murti_hi?: string;
+  tara_name?: string;
+  tara_auspicious?: boolean | null;
   sign: string;
   sign_bn: string;
   sign_hi: string;
@@ -3315,6 +3320,78 @@ export interface GocharTaraBalaInfo {
   guidance: string;
   chandrashtama: boolean;
   chandrashtama_note?: string;
+  next_chandrashtama_start?: string;
+  next_chandrashtama_end?: string;
+}
+
+export interface GocharNakshatraIngressItem {
+  planet: string;
+  planet_bn: string;
+  planet_hi: string;
+  at: string;
+  local_date: string;
+  local_time: string;
+  sign_num: number;
+  sign_local: string;
+  nakshatra_idx: number;
+  nakshatra: string;
+  nakshatra_bn: string;
+  nakshatra_hi: string;
+  nakshatra_lord_local?: string;
+  pada: number;
+  tara_name?: string;
+  tara_auspicious?: boolean | null;
+}
+
+export interface GocharKakshyaSlotItem {
+  kakshya_idx: number;
+  lord: string;
+  lord_local: string;
+  degree_range: string;
+  has_bindu?: boolean | null;
+  is_current: boolean;
+}
+
+export interface GocharKakshyaScheduleItem {
+  planet: string;
+  planet_local: string;
+  sign_local: string;
+  degree_in_sign: number;
+  current_kakshya_lord: string;
+  current_has_bindu?: boolean | null;
+  slots: GocharKakshyaSlotItem[];
+}
+
+export interface GocharDashaSynergyInfo {
+  mahadasha_lord: string;
+  mahadasha_lord_local: string;
+  antardasha_lord: string;
+  antardasha_lord_local: string;
+  md_gochar_house?: number | null;
+  md_gochar_result?: string;
+  md_bav_bindus?: number | null;
+  ad_gochar_house?: number | null;
+  ad_gochar_result?: string;
+  ad_bav_bindus?: number | null;
+  dasha_score: number;
+  gochar_score: number;
+  synergy_score: number;
+  quadrant:
+    | "double_yes"
+    | "good_gochar_testing_dasha"
+    | "good_dasha_cautious_gochar"
+    | "patience_and_remedy";
+  quadrant_label: string;
+  verdict_summary: string;
+  md_transit_note?: string;
+  ad_transit_note?: string;
+}
+
+export interface GocharBnnInsightItem {
+  domain: string;
+  title: string;
+  highlight: string;
+  detail: string;
 }
 
 export interface GocharBavRow {
@@ -3425,8 +3502,12 @@ export interface GocharCalculateResult {
     ashtama_dhaiya?: GocharSaturnPeriodSpan[];
   };
   ingresses: GocharIngressItem[];
+  nakshatra_ingresses?: GocharNakshatraIngressItem[];
   retrograde_stations?: GocharRetrogradeStationItem[];
+  kakshya_schedule?: GocharKakshyaScheduleItem[];
   tara_bala?: GocharTaraBalaInfo | null;
+  dasha_gochar_synergy?: GocharDashaSynergyInfo | null;
+  bnn_insights?: GocharBnnInsightItem[];
   lagna_overlays?: GocharLagnaOverlayItem[];
   event_triggers?: GocharEventTriggerItem[];
   medical_watches?: GocharMedicalWatchItem[];
@@ -3460,6 +3541,11 @@ export interface LiveGocharPlanetItem {
   kakshya_lord?: string;
   kakshya_lord_bn?: string;
   kakshya_lord_hi?: string;
+  murti?: string;
+  murti_bn?: string;
+  murti_hi?: string;
+  tara_name?: string;
+  tara_auspicious?: boolean | null;
   sign: string;
   sign_bn: string;
   sign_hi: string;
@@ -3518,11 +3604,14 @@ export interface LiveGocharResult {
     ashtama_dhaiya?: GocharSaturnPeriodSpan[];
   };
   ingresses: LiveGocharIngressItem[];
+  nakshatra_ingresses?: GocharNakshatraIngressItem[];
   retrograde_stations?: GocharRetrogradeStationItem[];
   tara_bala?: GocharTaraBalaInfo | null;
   remedies?: GocharRemedyItem[];
   chandrashtama?: boolean;
   chandrashtama_note?: string;
+  next_chandrashtama_start?: string;
+  next_chandrashtama_end?: string;
 }
 
 
