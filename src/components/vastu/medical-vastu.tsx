@@ -161,12 +161,12 @@ export function MedicalVastu({ language = "bn" }: MedicalVastuProps) {
 
   React.useEffect(() => {
     vastuApi
-      .getMedicalCatalog()
+      .getMedicalCatalog(language)
       .then((res) => {
         if (res && res.length > 0) setItems(res);
       })
       .catch(() => {});
-  }, []);
+  }, [language]);
 
   const selectedItem = items.find((i) => i.ailment_id === selectedId) || items[0];
 
@@ -252,7 +252,7 @@ export function MedicalVastu({ language = "bn" }: MedicalVastuProps) {
                         isSelected ? "text-rose-600 dark:text-rose-400" : "text-foreground"
                       }`}
                     >
-                      {language === "bn" ? item.name_bn : item.name_en}
+                      {item.name_bn || item.name_en}
                     </p>
                     <p className="text-[11px] text-muted-foreground truncate">
                       {item.body_organ_bn} • {item.dosha}
@@ -283,7 +283,7 @@ export function MedicalVastu({ language = "bn" }: MedicalVastuProps) {
                   {t.diagnosedAilment}
                 </span>
                 <h4 className="text-lg sm:text-xl font-bold text-foreground">
-                  {language === "bn" ? selectedItem.name_bn : selectedItem.name_en}
+                  {selectedItem.name_bn || selectedItem.name_en}
                 </h4>
               </div>
 

@@ -253,6 +253,9 @@ export const endpoints = {
     ayadi: "/vastu/ayadi",
     medical: "/vastu/medical",
     astrovastu: "/vastu/astrovastu",
+    astrovastuChart: "/vastu/astrovastu/chart",
+    devtas: "/vastu/devtas",
+    gramarambha: "/vastu/gramarambha",
   },
   cms: {
     homepage: "/cms/homepage",

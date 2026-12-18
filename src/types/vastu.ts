@@ -48,12 +48,30 @@ export interface VastuRemedyItem {
   action_bn: string;
   target_zone: string;
   item_required: string;
+  zones?: string[];
+  kind?: "place" | "correct";
+  source?: string;
+  group?: string;
+}
+
+export type VastuLanguage = "en" | "bn" | "hi";
+
+export interface PlanScoreItem {
+  key: string;
+  label: string;
+  placed: string;
+  points: number;
+  max_points: number;
+  note: string;
 }
 
 export interface VastuAuditRequest {
   property_type?: "residential" | "commercial" | "industrial";
   main_entrance_degree: number;
   placements: Record<string, string>;
+  language?: VastuLanguage;
+  cuts?: string[];
+  centre_open?: boolean | null;
 }
 
 export interface VastuAuditResponse {
@@ -66,12 +84,37 @@ export interface VastuAuditResponse {
   elemental_balance: Record<string, number>;
   key_remedies: VastuRemedyItem[];
   warnings_critical: string[];
+  property_type?: string;
+  property_notes?: string[];
+  plan_score?: number | null;
+  plan_score_grade?: string;
+  plan_score_items?: PlanScoreItem[];
+  cut_effects?: string[];
+  language?: string;
 }
 
 export interface AyadiCalculationRequest {
   length: number;
   width: number;
-  unit?: "feet" | "meter" | "hasta";
+  unit?: "feet" | "meter" | "hasta" | "yard";
+  language?: VastuLanguage;
+  owner_nakshatra?: number | null;
+}
+
+export interface AyadiVargaCheck {
+  key: string;
+  label: string;
+  value: string;
+  status: "good" | "bad" | "neutral";
+}
+
+export interface AyadiDimensionOption {
+  length: number;
+  width: number;
+  kshetraphala: number;
+  aaya_number: number;
+  good_vargas: number;
+  text: string;
 }
 
 export interface AyadiCalculationResponse {
@@ -82,6 +125,8 @@ export interface AyadiCalculationResponse {
   area_hasta?: number;
   perimeter_ft?: number;
   perimeter_hasta?: number;
+  area_sq_yards?: number;
+  kshetraphala?: number;
 
   // 1. Aaya (আয়)
   aaya_number: number;
@@ -112,6 +157,8 @@ export interface AyadiCalculationResponse {
   building_nakshatra_number: number;
   building_nakshatra_name: string;
   building_nakshatra_name_bn?: string;
+  is_nakshatra_auspicious?: boolean;
+  tara_number?: number | null;
 
   // 6. Tithi (তিথি)
   tithi_number?: number;
@@ -119,6 +166,7 @@ export interface AyadiCalculationResponse {
   tithi_name_bn?: string;
 
   // 7. Vara (বার)
+  vara_number?: number;
   vara_name?: string;
   vara_name_bn?: string;
 
@@ -126,12 +174,26 @@ export interface AyadiCalculationResponse {
   structure_longevity_years: number;
   longevity_verdict_bn?: string;
 
+  // Amsa, Yoga, Dikpati
+  amsa_number?: number;
+  amsa_meaning?: string;
+  is_amsa_auspicious?: boolean;
+  yoga_number?: number;
+  yoga_name?: string;
+  dikpati_number?: number;
+  dikpati_name?: string;
+  dikpati_meaning?: string;
+  varga_checks?: AyadiVargaCheck[];
+  shadvarga_good_count?: number;
+
   // Overall Score, Verdict & Rectifications
   shadvarga_score?: number;
   shadvarga_grade?: string;
   shadvarga_verdict_bn?: string;
   best_facing_directions_bn: string[];
+  better_dimensions?: AyadiDimensionOption[];
   rectification_suggestions_bn?: string[];
+  language?: string;
 }
 
 export interface MedicalVastuItem {
@@ -157,3 +219,62 @@ export interface AstroVastuRule {
   talismanic_remedy_bn: string;
 }
 
+
+export interface AstroVastuSign {
+  sign_num: number;
+  sign: string;
+  planets: string[];
+  percent: number;
+}
+
+export interface AstroVastuElement {
+  element: "fire" | "earth" | "air" | "water";
+  label: string;
+  signs: AstroVastuSign[];
+  percent: number;
+  status: "strong" | "weak";
+  zones: string[];
+  remedies: string[];
+}
+
+export interface AstroVastuChartResponse {
+  elements: AstroVastuElement[];
+  weak_elements: string[];
+  summary: string;
+  mahadasha_lord: string;
+  antardasha_lord: string;
+  dasha_rules: AstroVastuRule[];
+  method_note: string;
+  language: string;
+}
+
+export interface DevtaInfo {
+  devta_id: string;
+  layer: "center" | "inner" | "intermediate" | "outer";
+  zone: string;
+  pada_code: string;
+  name: string;
+  role: string;
+  effect: string;
+}
+
+export interface GramarambhaMethodResult {
+  method_name: string;
+  dhana: number;
+  rina: number;
+  result: "favorable" | "neutral" | "unfavorable";
+  note: string;
+}
+
+export interface GramarambhaResponse {
+  person_name: string;
+  city_name: string;
+  person_varga: string;
+  person_lord: string;
+  city_varga: string;
+  city_lord: string;
+  overall_result: "favorable" | "neutral" | "unfavorable";
+  overall_verdict: string;
+  methods: GramarambhaMethodResult[];
+  language: string;
+}

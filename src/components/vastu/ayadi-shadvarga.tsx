@@ -27,7 +27,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui";
 import { vastuApi } from "@/lib/api";
-import type { AyadiCalculationResponse } from "@/types/vastu";
+import type { AyadiCalculationResponse, GramarambhaResponse } from "@/types/vastu";
 import type { AstrologyLanguage } from "@/types";
 import { VASTU_I18N } from "@/lib/vastu-translations";
 
@@ -354,8 +354,9 @@ function buildAyadiLocalizedSummary(
 function computeLocalAyadi(
   length: number,
   width: number,
-  unit: "feet" | "meter" | "hasta",
-  lang: AstrologyLanguage = "en"
+  unit: "feet" | "meter" | "hasta" | "yard",
+  lang: AstrologyLanguage = "en",
+  ownerNakshatra: number | null = null
 ): AyadiCalculationResponse {
   let length_ft = length;
   let width_ft = width;
@@ -365,37 +366,46 @@ function computeLocalAyadi(
   } else if (unit === "hasta") {
     length_ft = length * 1.5;
     width_ft = width * 1.5;
+  } else if (unit === "yard") {
+    length_ft = length * 3.0;
+    width_ft = width * 3.0;
   }
 
   const area_sqft = Math.round(length_ft * width_ft * 100) / 100;
+  const area_sq_yards = Math.round((area_sqft / 9.0) * 100) / 100;
   const area_hasta = Math.round((area_sqft / 2.25) * 100) / 100;
   const perimeter_ft = Math.round(2 * (length_ft + width_ft) * 100) / 100;
   const perimeter_hasta = Math.round((perimeter_ft / 1.5) * 100) / 100;
-  const int_area = Math.max(Math.round(area_sqft), 1);
+  // Classical Kshetraphala (K.P.) in square yards per Essentials of Vastu (pages 11-13, 31-34)
+  const kp = Math.max(Math.round(area_sq_yards), 1);
 
-  const aaya_rem = (int_area * 8) % 8;
-  const aaya_num = aaya_rem === 0 ? 8 : aaya_rem;
+  const aaya_num = (kp * 9) % 8 || 8;
   const aaya_info = AAYA_DATA[aaya_num];
 
-  const dhana = ((int_area * 8) % 12) || 12;
-  const rina = ((int_area * 3) % 8) || 8;
-  const is_dhana_dominant = dhana >= rina;
+  const dhana = (kp * 8) % 12 || 12;
+  const rina = (kp * 3) % 8 || 8;
+  const is_dhana_dominant = dhana > rina;
 
   const yoni_num = aaya_num;
   const yoni_info = YONI_DATA[yoni_num];
 
-  const varna_num = (int_area % 4) + 1;
+  const varna_num = (kp % 4) + 1;
   const varna_info = VARNA_DATA[varna_num];
 
-  const aayu_years = ((int_area * 27) % 100) || 100;
-  const nakshatra_idx = (int_area * 8) % 27;
+  const aayu_years = (kp * 8) % 120;
+  const nakshatra_num = (kp * 8) % 27 || 27;
+  const nakshatra_idx = nakshatra_num - 1;
   const nakshatra_name = NAKSHATRA_NAMES[nakshatra_idx];
   const nakshatra_name_bn = NAKSHATRA_NAMES_BN[nakshatra_idx];
+  const amsa_num = (kp * 6) % 9 || 9;
+  const goodNaks = new Set([6, 7, 8, 9, 10, 11, 24, 25, 26]);
+  const tara_num = ownerNakshatra ? ((nakshatra_num - ownerNakshatra + 27) % 27) % 9 || 9 : null;
+  const is_nak_good = goodNaks.has(nakshatra_num) || (tara_num !== null && [2, 4, 6, 8, 9].includes(tara_num));
 
-  const tithi_val = ((int_area * 8) % 30) || 30;
+  const tithi_val = (kp * 8) % 30 || 30;
   const tithi_entry = TITHI_NAMES[tithi_val - 1] || TITHI_NAMES[0];
 
-  const vara_val = ((int_area * 9) % 7) || 7;
+  const vara_val = (kp * 9) % 7 || 7;
   const vara_entry = VARA_DATA[vara_val] || VARA_DATA[1];
 
   let score = 0;
@@ -405,11 +415,8 @@ function computeLocalAyadi(
   if ([2, 4, 5, 6].includes(vara_val)) score += 15;
   else if (vara_val === 1) score += 10;
   else score += 5;
-  if ([2, 3, 5, 7, 10, 11, 13, 15].includes(tithi_val)) score += 10;
-  else score += 5;
-  if (aayu_years >= 60) score += 20;
-  else if (aayu_years >= 40) score += 12;
-  else score += 5;
+  if ([2, 3, 7, 8, 9].includes(amsa_num)) score += 15;
+  if (is_nak_good) score += 15;
   score = Math.min(score, 100);
 
   const summary = buildAyadiLocalizedSummary(
@@ -471,18 +478,34 @@ interface AyadiShadvargaProps {
 
 export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
   const t = VASTU_I18N[language] || VASTU_I18N.en;
-  const [length, setLength] = React.useState<number>(40);
-  const [width, setWidth] = React.useState<number>(30);
-  const [unit, setUnit] = React.useState<"feet" | "meter" | "hasta">("feet");
+  const [length, setLength] = React.useState<number>(11);
+  const [width, setWidth] = React.useState<number>(13);
+  const [unit, setUnit] = React.useState<"feet" | "meter" | "hasta" | "yard">("yard");
+  const [ownerNakshatra, setOwnerNakshatra] = React.useState<number | null>(null);
   const [result, setResult] = React.useState<AyadiCalculationResponse>(() =>
-    computeLocalAyadi(40, 30, "feet", language)
+    computeLocalAyadi(11, 13, "yard", language, null)
   );
   const [loading, setLoading] = React.useState(false);
 
+  // Gramarambha (City/Town compatibility)
+  const [personName, setPersonName] = React.useState("Raman");
+  const [cityName, setCityName] = React.useState("Kolkata");
+  const [gramResult, setGramResult] = React.useState<GramarambhaResponse | null>(null);
+  const [gramLoading, setGramLoading] = React.useState(false);
+
+  React.useEffect(() => {
+    vastuApi
+      .calculateAyadi({ length, width, unit, language, owner_nakshatra: ownerNakshatra })
+      .then((res) => {
+        if (res) setResult(res);
+      })
+      .catch(() => {});
+  }, [language]);
+
   const presets = [
+    { label: language === "bn" ? "বইয়ের আদর্শ উদাহরণ (১১×১৩ গজ)" : language === "hi" ? "शास्त्रीय उदाहरण (11×13 गज)" : "Book Example (11×13 yards)", l: 11, w: 13, u: "yard" as const },
     { label: language === "bn" ? "আদর্শ ৩-বেডরুম (৪০×৩০ ফুট)" : language === "hi" ? "आदर्श 3-BHK (40×30 फुट)" : "Standard 3-BHK (40×30 ft)", l: 40, w: 30, u: "feet" as const },
     { label: language === "bn" ? "কমপ্যাক্ট ২-বেডরুম (৩০×২০ ফুট)" : language === "hi" ? "कॉम्पैक्ट 2-BHK (30×20 फुट)" : "Compact 2-BHK (30×20 ft)", l: 30, w: 20, u: "feet" as const },
-    { label: language === "bn" ? "বিশাল ভিলা (৬০×৪০ ফুট)" : language === "hi" ? "भव्य विला (60×40 फुट)" : "Luxury Villa (60×40 ft)", l: 60, w: 40, u: "feet" as const },
     { label: language === "bn" ? "শাস্ত্রীয় হস্ত মাপ (২৪×১৬ হাত)" : language === "hi" ? "वैदिक हस्त माप (24×16 हाथ)" : "Classical Hasta (24×16 cubits)", l: 24, w: 16, u: "hasta" as const },
   ];
 
@@ -490,7 +513,10 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
     setLength(p.l);
     setWidth(p.w);
     setUnit(p.u);
-    setResult(computeLocalAyadi(p.l, p.w, p.u, language));
+    vastuApi
+      .calculateAyadi({ length: p.l, width: p.w, unit: p.u, language, owner_nakshatra: ownerNakshatra })
+      .then((res) => setResult(res || computeLocalAyadi(p.l, p.w, p.u, language, ownerNakshatra)))
+      .catch(() => setResult(computeLocalAyadi(p.l, p.w, p.u, language, ownerNakshatra)));
   };
 
   const handleCalculate = async () => {
@@ -500,18 +526,36 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
     }
     setLoading(true);
     try {
-      const res = await vastuApi.calculateAyadi({ length, width, unit });
+      const res = await vastuApi.calculateAyadi({ length, width, unit, language, owner_nakshatra: ownerNakshatra });
       if (res) {
         setResult(res);
       } else {
-        setResult(computeLocalAyadi(length, width, unit, language));
+        setResult(computeLocalAyadi(length, width, unit, language, ownerNakshatra));
       }
       toast.success(t.ayadiSuccess);
     } catch {
-      setResult(computeLocalAyadi(length, width, unit, language));
+      setResult(computeLocalAyadi(length, width, unit, language, ownerNakshatra));
       toast.success(t.ayadiSuccess);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleCalculateGramarambha = async (e?: React.FormEvent) => {
+    e?.preventDefault();
+    if (!personName.trim() || !cityName.trim()) return;
+    setGramLoading(true);
+    try {
+      const res = await vastuApi.calculateGramarambha({
+        person_name: personName.trim(),
+        city_name: cityName.trim(),
+        language,
+      });
+      if (res) setGramResult(res);
+    } catch {
+      toast.error(language === "bn" ? "গ্রামারম্ভ হিসাব করতে সমস্যা হয়েছে।" : language === "hi" ? "ग्रामारंभ गणना में त्रुटि।" : "Failed to calculate Gramarambha.");
+    } finally {
+      setGramLoading(false);
     }
   };
 
@@ -656,11 +700,12 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
             </span>
           </h4>
 
-          {/* Unit Toggle: Feet, Meter, Hasta */}
-          <div className="inline-flex p-1 rounded-xl bg-surface-muted border border-border/80 print:hidden">
+          {/* Unit Toggle: Feet, Meter, Hasta, Yard */}
+          <div className="inline-flex flex-wrap p-1 rounded-xl bg-surface-muted border border-border/80 print:hidden">
             {(
               [
                 { id: "feet", label: t.feetUnit },
+                { id: "yard", label: language === "bn" ? "গজ (Yard)" : language === "hi" ? "गज (Yard)" : "Yard" },
                 { id: "meter", label: t.meterUnit },
                 { id: "hasta", label: t.hastaUnit },
               ] as const
@@ -679,6 +724,27 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
               </button>
             ))}
           </div>
+        </div>
+
+        {/* Owner Nakshatra for Tara Check */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 text-xs">
+          <label className="font-semibold text-muted-foreground shrink-0">
+            {language === "bn" ? "গৃহস্বামীর জন্ম/নাম নক্ষত্র (ঐচ্ছিক — তারা বিচারের জন্য):" : language === "hi" ? "गृहस्वामी का जन्म/नाम नक्षत्र (वैकल्पिक — तारा विचार हेतु):" : "Owner Birth/Name Nakshatra (Optional — Tara Check):"}
+          </label>
+          <select
+            value={ownerNakshatra ?? ""}
+            onChange={(e) => setOwnerNakshatra(e.target.value ? Number(e.target.value) : null)}
+            className="bg-surface-muted/40 border border-border/80 rounded-xl px-3 py-1.5 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+          >
+            <option value="">
+              {language === "bn" ? "স্বয়ংক্রিয় শাস্ত্রীয় তালিকা" : language === "hi" ? "शास्त्रीय मानक सूची" : "Standard Classical List"}
+            </option>
+            {NAKSHATRA_NAMES.map((enName, i) => (
+              <option key={enName} value={i + 1}>
+                {i + 1}. {language === "bn" ? NAKSHATRA_NAMES_BN[i] : language === "hi" ? NAKSHATRA_NAMES_HI[i] : enName}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5 items-end">
@@ -1125,6 +1191,98 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
             </div>
           </div>
 
+          {/* Complete Varga Checks (Vishwakarma Prakashika: 6 Shadvarga + 3 Additional) */}
+          {result.varga_checks && result.varga_checks.length > 0 && (
+            <div className="rounded-2xl bg-surface border border-border p-5 sm:p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-3">
+                <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <Star className="size-4 text-amber-500" />
+                  <span>
+                    {language === "bn"
+                      ? `বিশ্বকর্মা প্রকাশিকা নববর্গ বিচার (ক্ষেত্রেফল ${result.kshetraphala ?? Math.round((result.area_sqft || 0) / 9)} বর্গগজ)`
+                      : language === "hi"
+                      ? `विश्वकर्मा प्रकाशिका नववर्ग विचार (क्षेत्रफल ${result.kshetraphala ?? Math.round((result.area_sqft || 0) / 9)} वर्ग गज)`
+                      : `Vishwakarma Prakashika 9-Varga Audit (Kshetraphala: ${result.kshetraphala ?? Math.round((result.area_sqft || 0) / 9)} sq yds)`}
+                  </span>
+                </h4>
+                {typeof result.shadvarga_good_count === "number" && (
+                  <span className="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-900 dark:text-amber-300 border border-amber-500/30">
+                    {result.shadvarga_good_count} / 6 {language === "bn" ? "ষড়বর্গ শুভ" : language === "hi" ? "षड्वर्ग शुभ" : "Shadvarga Good"}
+                  </span>
+                )}
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {result.varga_checks.map((vc) => (
+                  <div
+                    key={vc.key}
+                    className={`p-3 rounded-xl border text-xs flex items-center justify-between gap-2 ${
+                      vc.status === "good"
+                        ? "bg-emerald-500/5 border-emerald-500/30"
+                        : vc.status === "bad"
+                        ? "bg-rose-500/5 border-rose-500/30"
+                        : "bg-surface-muted/40 border-border/70"
+                    }`}
+                  >
+                    <div>
+                      <p className="text-[11px] font-semibold text-muted-foreground">{vc.label}</p>
+                      <p className="font-bold text-foreground mt-0.5">{vc.value}</p>
+                    </div>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                        vc.status === "good"
+                          ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                          : vc.status === "bad"
+                          ? "bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                          : "bg-stone-500/15 text-stone-600 dark:text-stone-300"
+                      }`}
+                    >
+                      {vc.status}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Better Nearby Dimensions Finder */}
+          {result.better_dimensions && result.better_dimensions.length > 0 && (
+            <div className="rounded-2xl bg-emerald-500/5 border border-emerald-500/30 p-5 sm:p-6 space-y-3 print:hidden">
+              <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+                <CheckCircle2 className="size-4 text-emerald-600" />
+                <span>
+                  {language === "bn"
+                    ? "অল্প পরিবর্তনে শ্রেষ্ঠতম বাস্তু পরিমাপ (এক-ক্লিকে প্রয়োগ করুন)"
+                    : language === "hi"
+                    ? "हल्के बदलाव से सर्वश्रेष्ठ वास्तु माप (एक क्लिक में लागू करें)"
+                    : "Better Auspicious Dimensions Nearby (1-Click Apply)"}
+                </span>
+              </h4>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {result.better_dimensions.map((opt, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => {
+                      setLength(opt.length);
+                      setWidth(opt.width);
+                      vastuApi
+                        .calculateAyadi({ length: opt.length, width: opt.width, unit, language, owner_nakshatra: ownerNakshatra })
+                        .then((r) => r && setResult(r))
+                        .catch(() => {});
+                    }}
+                    className="text-left p-3 rounded-xl bg-surface border border-emerald-500/30 hover:border-emerald-500 hover:bg-emerald-500/10 transition-all cursor-pointer space-y-1"
+                  >
+                    <div className="flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                      <span>{opt.length} × {opt.width} {unit}</span>
+                      <span>{opt.good_vargas}/6</span>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground leading-snug">{opt.text}</p>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Architectural Rectification Engine */}
           {view.rectifications.length > 0 && (
             <div className="rounded-2xl bg-amber-500/5 border border-amber-500/30 p-5 sm:p-6 space-y-3">
@@ -1149,6 +1307,94 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
               </div>
             </div>
           )}
+
+          {/* Gramarambha (City / Town Residence Compatibility per Essentials of Vastu) */}
+          <div className="rounded-2xl bg-surface border border-border p-5 sm:p-6 space-y-4 print:hidden">
+            <div className="border-b border-border/60 pb-3">
+              <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+                <Building2 className="size-4 text-amber-500" />
+                <span>
+                  {language === "bn"
+                    ? "গ্রামারম্ভ বিচার — আপনার নামের সাথে কোন শহর/গ্রাম বসবাসের জন্য শুভ?"
+                    : language === "hi"
+                    ? "ग्रामारंभ विचार — आपके नाम के साथ किस शहर/गाँव का वास्तु शुभ है?"
+                    : "Gramarambha Audit — City & Town Compatibility (Essentials of Vastu)"}
+                </span>
+              </h4>
+              <p className="text-xs text-muted-foreground mt-1">
+                {language === "bn"
+                  ? "কাকিনী, মুহূর্ত চিন্তামণি ও বাস্তু প্রদীপ অনুসারে ব্যক্তির নামের প্রথম অক্ষর এবং শহরের নামের প্রথম অক্ষরের ৮-বর্গ সমন্বয়ে শুভ ফল নির্ণয় করুন।"
+                  : language === "hi"
+                  ? "काकिनी, मुहूर्त चिंतामणि और वास्तु प्रदीप के अनुसार व्यक्ति व शहर के नाम के आद्य अक्षर से 8-वर्ग अनुकूलता जाँचें।"
+                  : "Evaluates 8-Varga phonetic harmony (Kakini, Muhurta Chintamani, and Vastu Pradeepa) between resident name and city/town name."}
+              </p>
+            </div>
+
+            <form onSubmit={handleCalculateGramarambha} className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-muted-foreground">
+                  {language === "bn" ? "আপনার নাম" : language === "hi" ? "आपका नाम" : "Resident Name"}
+                </label>
+                <input
+                  type="text"
+                  value={personName}
+                  onChange={(e) => setPersonName(e.target.value)}
+                  className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-surface-muted/40 border border-border/80 text-foreground"
+                />
+              </div>
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-muted-foreground">
+                  {language === "bn" ? "শহর / গ্রামের নাম" : language === "hi" ? "शहर / गाँव का नाम" : "City / Town Name"}
+                </label>
+                <input
+                  type="text"
+                  value={cityName}
+                  onChange={(e) => setCityName(e.target.value)}
+                  className="w-full px-3 py-2 text-xs sm:text-sm rounded-xl bg-surface-muted/40 border border-border/80 text-foreground"
+                />
+              </div>
+              <Button
+                type="submit"
+                disabled={gramLoading}
+                className="w-full py-2.5 rounded-xl font-bold bg-amber-500 hover:bg-amber-600 text-amber-950 cursor-pointer"
+              >
+                {gramLoading
+                  ? "..."
+                  : language === "bn"
+                  ? "শহর সামঞ্জস্য যাচাই করুন"
+                  : language === "hi"
+                  ? "शहर अनुकूलता जाँचें"
+                  : "Check City Compatibility"}
+              </Button>
+            </form>
+
+            {gramResult && (
+              <div className="space-y-3 pt-2">
+                <div
+                  className={`p-4 rounded-xl border text-xs sm:text-sm space-y-1.5 ${
+                    gramResult.overall_result === "favorable"
+                      ? "bg-emerald-500/10 border-emerald-500/30"
+                      : gramResult.overall_result === "unfavorable"
+                      ? "bg-rose-500/10 border-rose-500/30"
+                      : "bg-amber-500/10 border-amber-500/30"
+                  }`}
+                >
+                  <p className="font-bold text-foreground">{gramResult.overall_verdict}</p>
+                  <p className="text-[11px] text-muted-foreground">
+                    {gramResult.person_name}: {gramResult.person_varga} ({gramResult.person_lord}) · {gramResult.city_name}: {gramResult.city_varga} ({gramResult.city_lord})
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  {gramResult.methods.map((m, idx) => (
+                    <div key={idx} className="p-3 rounded-xl bg-surface-muted/40 border border-border/80 space-y-1 text-xs">
+                      <p className="font-bold text-foreground">{m.method_name}</p>
+                      <p className="text-muted-foreground">{m.note}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>

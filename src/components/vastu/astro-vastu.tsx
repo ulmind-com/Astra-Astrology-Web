@@ -17,7 +17,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui";
 import { vastuApi } from "@/lib/api";
-import type { AstroVastuRule } from "@/types/vastu";
+import type { AstroVastuChartResponse, AstroVastuRule } from "@/types/vastu";
 import type { AstrologyLanguage } from "@/types";
 import { VASTU_I18N } from "@/lib/vastu-translations";
 
@@ -95,24 +95,56 @@ const LOCAL_PLANETS_RULES: AstroVastuRule[] = [
   {
     planet_id: "rahu",
     planet_name_bn: "রাহু (Rahu)",
-    governing_direction: "SW (দক্ষিণ-পশ্চিম / নৈঋত)",
+    governing_direction: "SSW (দক্ষিণ-দক্ষিণ-পশ্চিম / বিসর্জন জোন)",
     element: "Earth (পৃথিবী)",
-    importance_during_dasha_bn: "রাহুর মহাদশায় আকস্মিক দুর্ঘটনা, আইনি ঝামেলা ও পারিবারিক সংকট এড়াতে দক্ষিণ-পশ্চিম কোণ সুরক্ষিত রাখা জীবনরক্ষাকারী।",
-    critical_dos_bn: ["দক্ষিণ-পশ্চিম সবচেয়ে উঁচু ও ভারী রাখুন", "হলুদ বা মাটির রঙ ব্যবহার করুন", "মাস্টার বেডরুম এখানে রাখুন"],
-    critical_donts_bn: ["নৈঋতে টয়লেট বা আন্ডারগ্রাউন্ড ওয়াটার চরম বিপর্যয় ডেকে আনে", "SW-তে কাটা কোণ রাখবেন না"],
-    talismanic_remedy_bn: "দক্ষিণ-পশ্চিমের মেঝের খাঁজে ৪ মিমি ব্রাস ও লেড স্ট্রিপ বসিয়ে সিল করুন এবং ভারী পিতলের হাতি রাখুন।",
+    importance_during_dasha_bn: "রাহুর মহাদশায় আকস্মিক বিভ্রান্তি, আইনি ঝামেলা ও অপ্রয়োজনীয় খরচ এড়াতে দক্ষিণ-দক্ষিণ-পশ্চিম (SSW) বিসর্জন জোন পরিষ্কার ও সঠিকভাবে ব্যবহার করা জরুরি।",
+    critical_dos_bn: ["SSW জোনে টয়লেট বা ডাস্টবিন রাখা উপযুক্ত", "SSW জোন নিয়মিত পরিষ্কার রাখুন ও অপ্রয়োজনীয় জিনিস বিসর্জন দিন", "হলুদ বা মাটির রঙ ব্যবহার করুন"],
+    critical_donts_bn: ["SSW জোনে শোবার ঘর, লকার বা পড়ার টেবিল রাখবেন না", "SSW জোনে পূজা ঘর রাখবেন না"],
+    talismanic_remedy_bn: "SSW জোনে লকার বা শোবার ঘর থাকলে মেঝের খাঁজে ৪ মিমি লেড (সিসা) স্ট্রিপ বসিয়ে জোনটি সিল করুন।",
   },
   {
     planet_id: "ketu",
     planet_name_bn: "কেতু (Ketu)",
-    governing_direction: "NE / Brahmasthan (কেন্দ্র ও ঈশান)",
-    element: "Ether (আকাশ)",
-    importance_during_dasha_bn: "কেতুর মহাদশায় মোক্ষ, গুপ্তবিদ্যা ও আত্মিক জাগরণে ব্রহ্মস্থান সম্পূর্ণ ফাঁকা ও আলোকিত রাখা উচিত।",
-    critical_dos_bn: ["ঘরের কেন্দ্র সম্পূর্ণ ভারমুক্ত ও পরিচ্ছন্ন রাখুন", "ঈশানে রূপার স্বস্তিক প্রতীক রাখুন"],
-    critical_donts_bn: ["ব্রহ্মস্থানে পিলার, ভারী দেওয়াল বা সেপটিক ট্যাংক রাখবেন না"],
-    talismanic_remedy_bn: "ব্রহ্মস্থানে একটি অষ্টকোণী পিতলের সূর্য বা শ্রীযন্ত্র স্থাপন করুন।",
+    governing_direction: "NNE (উত্তর-উত্তর-পূর্ব / স্বাস্থ্য জোন)",
+    element: "Water (জল)",
+    importance_during_dasha_bn: "কেতুর মহাদশায় রোগ প্রতিরোধ ক্ষমতা, আরোগ্য ও আত্মিক জাগরণের জন্য উত্তর-উত্তর-পূর্ব (NNE) স্বাস্থ্য জোন হালকা, পরিষ্কার ও বাধামুক্ত রাখা উচিত।",
+    critical_dos_bn: ["NNE জোনে পরিবারের ওষুধ ও তুলসী রাখুন", "NNE জোনে ধ্যান বা প্রার্থনার স্থান রাখুন"],
+    critical_donts_bn: ["NNE জোনে টয়লেট, ইনভার্টার বা ডাস্টবিন রাখবেন না", "NNE জোনে রান্নাঘর বা ভারী আবর্জনা রাখবেন না"],
+    talismanic_remedy_bn: "NNE জোনে একটি জলের পাত্রে খাঁটি তুলসী পাতা রাখুন এবং জোনটি সর্বদা আলোকিত রাখুন।",
   },
 ];
+
+const QUICK_CITIES = [
+  { label: "Kolkata", lat: 22.5726, lon: 88.3639, tz: 5.5 },
+  { label: "Delhi", lat: 28.6139, lon: 77.209, tz: 5.5 },
+  { label: "Mumbai", lat: 19.076, lon: 72.8777, tz: 5.5 },
+  { label: "Bengaluru", lat: 12.9716, lon: 77.5946, tz: 5.5 },
+  { label: "Dhaka", lat: 23.8103, lon: 90.4125, tz: 6.0 },
+  { label: "Chennai", lat: 13.0827, lon: 80.2707, tz: 5.5 },
+  { label: "Ahmedabad", lat: 23.0225, lon: 72.5714, tz: 5.5 },
+  { label: "London", lat: 51.5074, lon: -0.1278, tz: 0.0 },
+];
+
+const SIDDH_ASTRO_VASTU_SUTRAS = {
+  en: [
+    "Rule #441: Never store medicines in North-East (NE) — move medicine boxes to North-West (NW) or NNE for faster recovery.",
+    "Rule #458: Heavy rooftop clutter damages Ketu + Saturn balance and drains domestic peace; keep roof NE/Center light.",
+    "Rule #531–533: Clogged sewer at entrance blocks inflow; low false ceiling creates Rahu pressure; damp walls mirror Saturn + Moon affliction.",
+    "Rule #536: Keeping an earthen clay piggy bank in the West (gains) zone steadily strengthens Saturn & wealth accumulation.",
+  ],
+  bn: [
+    "সূত্র #৪৪১: ঈশান কোণে (NE) কখনোই ওষুধ রাখবেন না — আরোগ্যের জন্য ওষুধ NW বা NNE-তে সরিয়ে রাখুন।",
+    "সূত্র #৪৫৮: ছাদে ভারী জঞ্জাল রাখলে কেতু+শনি পীড়িত হয় ও পারিবারিক শান্তি নষ্ট হয়; ছাদ পরিষ্কার রাখুন।",
+    "সূত্র #৫৩১–৫৩৩: প্রবেশদ্বারে আটকে থাকা ড্রেন অর্থপ্রবাহ রোধ করে; অতিরিক্ত নিচু ফলস সিলিং রাহু দোষ ও স্যাঁতসেঁতে দেওয়াল শনি+চন্দ্র দোষ তৈরি করে।",
+    "সূত্র #৫৩৬: পশ্চিম দিকে একটি মাটির ভাঁড় (গোল্লা) রাখলে শনি ও লাভের ঘর শক্তিশালী হয়ে স্থায়ী সঞ্চয় বাড়ে।",
+  ],
+  hi: [
+    "सूत्र #441: ईशान कोण (NE) में दवाइयाँ न रखें — शीघ्र स्वास्थ्य लाभ हेतु इन्हें NW या NNE में रखें।",
+    "सूत्र #458: छत पर भारी कबाड़ केतु+शनि को पीड़ित करता है; छत का ईशान व केंद्र भाग हल्का रखें।",
+    "सूत्र #531–533: प्रवेश द्वार पर अवरुद्ध नाली धन प्रवाह रोकती है; बहुत नीची फॉल्स सीलिंग राहु दोष व सीलन वाली दीवारें शनि+चंद्र दोष बनाती हैं।",
+    "सूत्र #536: पश्चिम दिशा में मिट्टी की गुल्लक रखने से शनि व लाभ भाव मजबूत होकर बचत बढ़ती है।",
+  ],
+};
 
 interface AstroVastuProps {
   language?: AstrologyLanguage;
@@ -123,14 +155,66 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
   const [rules, setRules] = React.useState<AstroVastuRule[]>(LOCAL_PLANETS_RULES);
   const [activePlanet, setActivePlanet] = React.useState<string>("rahu");
 
+  // Birth Chart Astro-Vastu Synergy state
+  const [birthDate, setBirthDate] = React.useState("1992-05-15");
+  const [birthTime, setBirthTime] = React.useState("09:30");
+  const [cityIdx, setCityIdx] = React.useState(0);
+  const [chartResult, setChartResult] = React.useState<AstroVastuChartResponse | null>(null);
+  const [chartLoading, setChartLoading] = React.useState(false);
+
   React.useEffect(() => {
     vastuApi
-      .getAstroVastuRules()
+      .getAstroVastuRules(undefined, language)
       .then((res) => {
         if (res && res.length > 0) setRules(res);
       })
       .catch(() => {});
-  }, []);
+  }, [language]);
+
+  const handleAnalyzeChart = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const c = QUICK_CITIES[cityIdx] || QUICK_CITIES[0];
+    const [year, month, day] = birthDate.split("-").map(Number);
+    const [hour, minute] = birthTime.split(":").map(Number);
+    if (!year || !month || !day) return;
+    setChartLoading(true);
+    try {
+      const res = await vastuApi.astroVastuChart(
+        {
+          year,
+          month,
+          day,
+          hour: hour || 0,
+          minute: minute || 0,
+          second: 0,
+          latitude: c.lat,
+          longitude: c.lon,
+          timezone: c.tz,
+        },
+        language
+      );
+      if (res) {
+        setChartResult(res);
+        toast.success(
+          language === "bn"
+            ? "কুণ্ডলী অ্যাস্ট্রো-বাস্তু বিশ্লেষণ সম্পন্ন হয়েছে!"
+            : language === "hi"
+            ? "कुंडली एस्ट्रो-वास्तु विश्लेषण पूर्ण हुआ!"
+            : "Birth Chart Astro-Vastu analysis complete!"
+        );
+      }
+    } catch {
+      toast.error(
+        language === "bn"
+          ? "কুণ্ডলী বিশ্লেষণ ব্যর্থ হয়েছে।"
+          : language === "hi"
+          ? "कुंडली विश्लेषण में त्रुटि।"
+          : "Failed to analyze birth chart."
+      );
+    } finally {
+      setChartLoading(false);
+    }
+  };
 
   const selectedRule = rules.find((r) => r.planet_id === activePlanet) || rules[0];
 
@@ -166,6 +250,126 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Personal Birth-Chart AstroVastu Element Balance (Deepak Rajput Ch.6) */}
+      <div className="rounded-2xl bg-surface border border-border p-5 sm:p-6 space-y-4 shadow-sm">
+        <div className="border-b border-border/60 pb-3">
+          <h4 className="text-sm sm:text-base font-bold text-foreground flex items-center gap-2">
+            <Compass className="size-4 text-indigo-500" />
+            <span>
+              {language === "bn"
+                ? "জন্মকুণ্ডলী থেকে ৪-তত্ত্ব বাস্তু ব্যালেন্স ও চলমান দশা (Deepak Rajput Ch.6)"
+                : language === "hi"
+                ? "जन्मकुंडली से 4-तत्व वास्तु संतुलन व वर्तमान दशा (Deepak Rajput Ch.6)"
+                : "Personal Birth Chart 4-Element Vastu & Active Dasha Analyzer"}
+            </span>
+          </h4>
+          <p className="text-xs text-muted-foreground mt-1">
+            {language === "bn"
+              ? "জন্মতারিখ, সময় ও শহর দিন — আপনার কুণ্ডলীর অগ্নি, পৃথিবী, বায়ু ও জল তত্ত্বের শতাংশ (<৬০% দুর্বল) এবং বর্তমান মহাদশা-অন্তর্দশার বাস্তু প্রতিকার জানুন।"
+              : language === "hi"
+              ? "जन्म तिथि, समय व शहर चुनें — कुंडली के अग्नि, पृथ्वी, वायु व जल तत्वों का प्रतिशत और वर्तमान महादशा के वास्तु उपाय जानें।"
+              : "Enter birth details to calculate Fire, Earth, Air & Water zodiac occupancy percentages, weak house zones to boost (<60%), and running Mahadasha rules."}
+          </p>
+        </div>
+
+        <form onSubmit={handleAnalyzeChart} className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+          <div className="space-y-1">
+            <label className="text-xs font-semibold text-muted-foreground">
+              {language === "bn" ? "জন্মতারিখ" : language === "hi" ? "जन्म तिथि" : "Birth Date"}
+            </label>
+            <input
+              type="date"
+              value={birthDate}
+              onChange={(e) => setBirthDate(e.target.value)}
+              className="w-full px-3 py-2 text-xs rounded-xl bg-surface-muted/40 border border-border/80 text-foreground"
+            />
+          </div>
+          <div className="space-y-1">
+            <label className="text-xs font-semibold text-muted-foreground">
+              {language === "bn" ? "জন্মসময়" : language === "hi" ? "जन्म समय" : "Birth Time"}
+            </label>
+            <input
+              type="time"
+              value={birthTime}
+              onChange={(e) => setBirthTime(e.target.value)}
+              className="w-full px-3 py-2 text-xs rounded-xl bg-surface-muted/40 border border-border/80 text-foreground"
+            />
+          </div>
+          <div className="space-y-1">
+            <label className="text-xs font-semibold text-muted-foreground">
+              {language === "bn" ? "জন্মস্থান" : language === "hi" ? "जन्म स्थान" : "Birth City"}
+            </label>
+            <select
+              value={cityIdx}
+              onChange={(e) => setCityIdx(Number(e.target.value))}
+              className="w-full px-3 py-2 text-xs rounded-xl bg-surface-muted/40 border border-border/80 text-foreground"
+            >
+              {QUICK_CITIES.map((c, idx) => (
+                <option key={c.label} value={idx}>{c.label}</option>
+              ))}
+            </select>
+          </div>
+          <Button
+            type="submit"
+            disabled={chartLoading}
+            className="w-full py-2.5 rounded-xl font-bold bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer"
+          >
+            {chartLoading
+              ? "..."
+              : language === "bn"
+              ? "কুণ্ডলী বাস্তু বিশ্লেষণ"
+              : language === "hi"
+              ? "कुंडली वास्तु विश्लेषण"
+              : "Analyze My Chart Vastu"}
+          </Button>
+        </form>
+
+        {chartResult && (
+          <div className="space-y-4 pt-2">
+            <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 space-y-1.5 text-xs sm:text-sm">
+              <div className="flex flex-wrap items-center gap-2 font-bold text-indigo-800 dark:text-indigo-300">
+                <span>Mahadasha: {chartResult.mahadasha_lord}</span>
+                {chartResult.antardasha_lord && <span>• Antardasha: {chartResult.antardasha_lord}</span>}
+              </div>
+              <p className="text-foreground font-medium">{chartResult.summary}</p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {chartResult.elements.map((el) => (
+                <div
+                  key={el.element}
+                  className={`p-3.5 rounded-xl border space-y-2 text-xs ${
+                    el.status === "weak"
+                      ? "bg-rose-500/5 border-rose-500/30"
+                      : "bg-emerald-500/5 border-emerald-500/30"
+                  }`}
+                >
+                  <div className="flex items-center justify-between font-bold">
+                    <span>{el.label}</span>
+                    <span className={el.status === "weak" ? "text-rose-600" : "text-emerald-600"}>
+                      {el.percent.toFixed(0)}% ({el.status})
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">
+                    Zones: {el.zones.join(", ")}
+                  </div>
+                  {el.remedies.length > 0 && (
+                    <ul className="space-y-1 text-[11px] text-foreground/90 pt-1 border-t border-border/50">
+                      {el.remedies.slice(0, 2).map((rem, i) => (
+                        <li key={i}>• {rem}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+            {chartResult.method_note && (
+              <p className="text-[11px] text-muted-foreground">{chartResult.method_note}</p>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Planetary Selector Buttons */}
@@ -271,6 +475,25 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
                 {selectedRule.talismanic_remedy_bn}
               </p>
             </div>
+          </div>
+
+          {/* Siddh Jyotish Sutra §2 Home Astro-Vastu Sutras */}
+          <div className="p-4 rounded-xl bg-surface-muted/50 border border-border/70 space-y-2">
+            <p className="text-xs font-bold text-foreground flex items-center gap-1.5">
+              <Layers className="size-3.5 text-indigo-500" />
+              <span>
+                {language === "bn"
+                  ? "সিদ্ধ জ্যোতিষ সূত্র — গৃহ ও গ্রহ অ্যাস্ট্রো-বাস্তু"
+                  : language === "hi"
+                  ? "सिद्ध ज्योतिष सूत्र — गृह व ग्रह एस्ट्रो-वास्तु"
+                  : "Classical Siddh Sutras — Astro-Vastu Home Balance"}
+              </span>
+            </p>
+            <ul className="space-y-1.5 text-xs text-muted-foreground">
+              {(SIDDH_ASTRO_VASTU_SUTRAS[language] || SIDDH_ASTRO_VASTU_SUTRAS.en).map((sutra, idx) => (
+                <li key={idx}>• {sutra}</li>
+              ))}
+            </ul>
           </div>
         </div>
       )}

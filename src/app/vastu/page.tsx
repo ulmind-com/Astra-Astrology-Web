@@ -23,6 +23,8 @@ import {
   Activity,
   Calculator,
   Sun,
+  Printer,
+  Search,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -40,7 +42,7 @@ import { VastuCompass } from "@/components/vastu/vastu-compass";
 import { MedicalVastu } from "@/components/vastu/medical-vastu";
 import { AstroVastu } from "@/components/vastu/astro-vastu";
 import { AyadiShadvarga } from "@/components/vastu/ayadi-shadvarga";
-import type { PadaInfo, VastuAuditResponse, VastuZoneInfo, VastuRemedyItem } from "@/types/vastu";
+import type { DevtaInfo, PadaInfo, VastuAuditResponse, VastuZoneInfo, VastuRemedyItem } from "@/types/vastu";
 import type { AstrologyLanguage } from "@/types";
 import { VASTU_I18N } from "@/lib/vastu-translations";
 
@@ -58,7 +60,7 @@ export default function VastuPage() {
   const [activeTab, setActiveTab] = React.useState<"compass" | "medical" | "astrovastu" | "ayadi" | "audit" | "zones" | "remedies">("compass");
 
 
-  // Placement selections
+  // Placement selections covering residential, commercial, industrial & 100-pt plan rooms
   const [placements, setPlacements] = React.useState<Record<string, string>>({
     kitchen: "SE",
     master_bed: "SW",
@@ -68,34 +70,103 @@ export default function VastuPage() {
     overhead_tank: "W",
     locker: "N",
     staircase: "S",
+    living_room: "N",
+    dining: "W",
+    children_bed: "NW",
+    guest_bed: "NW",
+    bathroom: "E",
+    owner_cabin: "SW",
+    accounts_cash: "N",
+    conference: "E",
+    reception: "SE",
+    sales_marketing: "NW",
+    machinery: "S",
+    raw_material: "S",
+    finished_goods: "NW",
+    generator: "SE",
   });
+  const [cuts, setCuts] = React.useState<string[]>([]);
+  const [centreOpen, setCentreOpen] = React.useState<boolean | null>(true);
 
   const [auditLoading, setAuditLoading] = React.useState(false);
   const [auditResult, setAuditResult] = React.useState<VastuAuditResponse | null>(null);
   const [allZones, setAllZones] = React.useState<VastuZoneInfo[]>([]);
+  const [allDevtas, setAllDevtas] = React.useState<DevtaInfo[]>([]);
+  const [devtaLayerFilter, setDevtaLayerFilter] = React.useState<"all" | "center" | "inner" | "intermediate" | "outer">("all");
   const [allRemedies, setAllRemedies] = React.useState<VastuRemedyItem[]>([]);
   const [selectedRemedyCat, setSelectedRemedyCat] = React.useState<string>("all");
+  const [selectedRemedyZone, setSelectedRemedyZone] = React.useState<string>("all");
+  const [remedySearch, setRemedySearch] = React.useState<string>("");
 
-  // Fetch initial compass pada & zones & remedies
+  // Fetch localized compass pada, zones, devtas & remedies whenever language changes
   React.useEffect(() => {
-    vastuApi.resolveDegree(entranceDegree).then((res) => {
+    vastuApi.resolveDegree(entranceDegree, language).then((res) => {
       if (res) setCurrentPada(res);
-    });
-    vastuApi.getZones().then((res) => {
+    }).catch(() => {});
+    vastuApi.getZones(language).then((res) => {
       if (res) setAllZones(res);
-    });
-    vastuApi.getRemedies().then((res) => {
+    }).catch(() => {});
+    vastuApi.getRemedies(undefined, language).then((res) => {
       if (res) setAllRemedies(res);
-    });
-  }, []);
+    }).catch(() => {});
+    vastuApi.getDevtas(language).then((res) => {
+      if (res) setAllDevtas(res);
+    }).catch(() => {});
+  }, [language]);
 
   const handleDegreeChange = async (deg: number) => {
     setEntranceDegree(deg);
     try {
-      const res = await vastuApi.resolveDegree(deg);
+      const res = await vastuApi.resolveDegree(deg, language);
       if (res) setCurrentPada(res);
     } catch {}
   };
+
+  const roomsForType = React.useMemo(() => {
+    const residential = [
+      { id: "kitchen", label: t.roomKitchen },
+      { id: "master_bed", label: t.roomMasterBed },
+      { id: "toilet", label: t.roomToilet },
+      { id: "puja_room", label: t.roomPuja },
+      { id: "underground_water", label: t.roomBorewell },
+      { id: "overhead_tank", label: t.roomOverheadTank },
+      { id: "locker", label: t.roomCashLocker },
+      { id: "staircase", label: t.roomStaircase },
+      { id: "living_room", label: language === "bn" ? "লিভিং রুম (Living Room)" : language === "hi" ? "लिविंग रूम" : "Living Room" },
+      { id: "dining", label: language === "bn" ? "ডাইনিং (Dining Area)" : language === "hi" ? "डाइनिंग" : "Dining Area" },
+      { id: "children_bed", label: language === "bn" ? "শিশুদের ঘর (Children Bed)" : language === "hi" ? "बच्चों का कक्ष" : "Children Bedroom" },
+      { id: "guest_bed", label: language === "bn" ? "অতিথি কক্ষ (Guest Bed)" : language === "hi" ? "अतिथि कक्ष" : "Guest Bedroom" },
+      { id: "bathroom", label: language === "bn" ? "বাথরুম (Bathroom)" : language === "hi" ? "बाथरूम" : "Bathroom" },
+    ];
+    const commercial = [
+      { id: "owner_cabin", label: language === "bn" ? "মালিক / এমডি কেবিন" : language === "hi" ? "मालिक / एमडी केबिन" : "Owner / MD Cabin" },
+      { id: "accounts_cash", label: language === "bn" ? "হিসাব ও ক্যাশ কাউন্টার" : language === "hi" ? "हिसाब व कैश काउंटर" : "Accounts & Cash Counter" },
+      { id: "conference", label: language === "bn" ? "কনফারেন্স / মিটিং রুম" : language === "hi" ? "मीटिंग / कॉन्फ़्रेंस रूम" : "Conference Room" },
+      { id: "reception", label: language === "bn" ? "রিসেপশন / ফ্রন্ট ডেস্ক" : language === "hi" ? "रिसेप्शन / फ़्रंट डेस्क" : "Reception" },
+      { id: "sales_marketing", label: language === "bn" ? "সেলস ও মার্কেটিং" : language === "hi" ? "सेल्स व मार्केटिंग" : "Sales & Marketing" },
+      { id: "locker", label: t.roomCashLocker },
+      { id: "toilet", label: t.roomToilet },
+      { id: "puja_room", label: t.roomPuja },
+      { id: "kitchen", label: language === "bn" ? "প্যান্ট্রি / কিচেন" : language === "hi" ? "पैंट्री / रसोई" : "Pantry / Kitchen" },
+      { id: "staircase", label: t.roomStaircase },
+      { id: "generator", label: language === "bn" ? "ইনভার্টার / জেনারেটর" : language === "hi" ? "इन्वर्टर / जनरेटर" : "Generator / Inverter" },
+    ];
+    const industrial = [
+      { id: "owner_cabin", label: language === "bn" ? "মালিক / ডিরেক্টর অফিস" : language === "hi" ? "मालिक / निदेशक कक्ष" : "Owner Office" },
+      { id: "accounts_cash", label: language === "bn" ? "হিসাব ও বিলিং বিভাগ" : language === "hi" ? "लेखा व बिलिंग विभाग" : "Accounts & Finance" },
+      { id: "machinery", label: language === "bn" ? "ভারী মেশিনারি ও প্ল্যান্ট" : language === "hi" ? "भारी मशीनरी / प्लांट" : "Heavy Machinery" },
+      { id: "raw_material", label: language === "bn" ? "কাঁচামাল গুদাম (Raw Material)" : language === "hi" ? "कच्चा माल भंडार" : "Raw Material Store" },
+      { id: "finished_goods", label: language === "bn" ? "প্রস্তুত পণ্য / ডিসপ্যাচ" : language === "hi" ? "तैयार माल / डिस्पैच" : "Finished Goods / Dispatch" },
+      { id: "generator", label: language === "bn" ? "বৈদ্যুতিক প্যানেল / জেনারেটর" : language === "hi" ? "जनरेटर / विद्युत पैनल" : "Generator / Panel" },
+      { id: "reception", label: language === "bn" ? "রিসেপশন / গেট" : language === "hi" ? "रिसेप्शन" : "Reception" },
+      { id: "toilet", label: t.roomToilet },
+      { id: "kitchen", label: language === "bn" ? "ক্যান্টিন / কিচেন" : language === "hi" ? "कैंटीन / रसोई" : "Canteen / Kitchen" },
+      { id: "underground_water", label: t.roomBorewell },
+      { id: "overhead_tank", label: t.roomOverheadTank },
+      { id: "locker", label: t.roomCashLocker },
+    ];
+    return propertyType === "commercial" ? commercial : propertyType === "industrial" ? industrial : residential;
+  }, [propertyType, language, t]);
 
   const handleAudit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -111,12 +182,20 @@ export default function VastuPage() {
       return;
     }
 
+    const activePlacements: Record<string, string> = {};
+    for (const r of roomsForType) {
+      if (placements[r.id]) activePlacements[r.id] = placements[r.id];
+    }
+
     setAuditLoading(true);
     try {
       const res = await vastuApi.audit({
         property_type: propertyType,
         main_entrance_degree: entranceDegree,
-        placements,
+        placements: activePlacements,
+        language,
+        cuts,
+        centre_open: centreOpen,
       });
       if (res) {
         setAuditResult(res);
@@ -392,16 +471,7 @@ export default function VastuPage() {
                     {t.roomPositionsTitle}
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {[
-                      { id: "kitchen", label: t.roomKitchen },
-                      { id: "master_bed", label: t.roomMasterBed },
-                      { id: "toilet", label: t.roomToilet },
-                      { id: "puja_room", label: t.roomPuja },
-                      { id: "underground_water", label: t.roomBorewell },
-                      { id: "overhead_tank", label: t.roomOverheadTank },
-                      { id: "locker", label: t.roomCashLocker },
-                      { id: "staircase", label: t.roomStaircase },
-                    ].map((item) => (
+                    {roomsForType.map((item) => (
                       <div key={item.id} className="p-3 bg-surface rounded-xl border border-border/80 space-y-1.5">
                         <label className="block text-xs font-semibold text-foreground truncate">{item.label}</label>
                         <select
@@ -417,6 +487,79 @@ export default function VastuPage() {
                         </select>
                       </div>
                     ))}
+                  </div>
+                </div>
+
+                {/* Cuts (Missing Corners) & Brahmasthan Center */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 p-4 rounded-xl bg-surface border border-border/80">
+                  <div className="lg:col-span-2 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-foreground uppercase tracking-wider">
+                        {language === "bn" ? "প্লট / ভবনে কাটা কোণ (Cuts / Missing Zones)" : language === "hi" ? "भवन / भूखंड में कटा भाग (Cuts)" : "Missing Corners / Plot Cuts (Optional)"}
+                      </span>
+                      {cuts.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setCuts([])}
+                          className="text-[11px] font-semibold text-amber-600 hover:underline cursor-pointer"
+                        >
+                          {language === "bn" ? "রিসেট" : language === "hi" ? "रीसेट" : "Reset"}
+                        </button>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {ZONES_LIST.map((z) => {
+                        const active = cuts.includes(z.code);
+                        return (
+                          <button
+                            key={z.code}
+                            type="button"
+                            onClick={() =>
+                              setCuts((prev) =>
+                                prev.includes(z.code) ? prev.filter((x) => x !== z.code) : [...prev, z.code]
+                              )
+                            }
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                              active
+                                ? "bg-rose-500 text-white border-rose-600"
+                                : "bg-surface-muted/50 text-muted-foreground border-border/80 hover:text-foreground"
+                            }`}
+                          >
+                            {z.code}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <span className="block text-xs font-semibold text-foreground uppercase tracking-wider">
+                      {language === "bn" ? "ব্রহ্মস্থান (কেন্দ্র)" : language === "hi" ? "ब्रह्मस्थान (केंद्र)" : "Brahmasthan (Center)"}
+                    </span>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setCentreOpen(true)}
+                        className={`px-3 py-2 rounded-lg text-xs font-bold border cursor-pointer ${
+                          centreOpen === true
+                            ? "bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-300"
+                            : "bg-surface-muted/40 border-border text-muted-foreground"
+                        }`}
+                      >
+                        {language === "bn" ? "খোলা ও হালকা" : language === "hi" ? "खुला व हल्का" : "Open & Light"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCentreOpen(false)}
+                        className={`px-3 py-2 rounded-lg text-xs font-bold border cursor-pointer ${
+                          centreOpen === false
+                            ? "bg-rose-500/15 border-rose-500 text-rose-700 dark:text-rose-300"
+                            : "bg-surface-muted/40 border-border text-muted-foreground"
+                        }`}
+                      >
+                        {language === "bn" ? "ভারী / টয়লেট" : language === "hi" ? "भारी / शौचालय" : "Heavy / Occupied"}
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -443,14 +586,27 @@ export default function VastuPage() {
                 {/* Score & Summary Banner */}
                 <div className="card-surface rounded-2xl border border-border/80 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
                   <div className="space-y-2 text-center md:text-left">
-                    <div className="inline-block px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-bold rounded-full">
-                      {t.gradeLabel(auditResult.grade)}
+                    <div className="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                      <span className="inline-block px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs font-bold rounded-full">
+                        {t.gradeLabel(auditResult.grade)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => window.print()}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface border border-border text-xs font-semibold text-foreground hover:bg-surface-muted cursor-pointer print:hidden"
+                      >
+                        <Printer className="size-3.5" />
+                        <span>{t.printAuditBtn}</span>
+                      </button>
                     </div>
                     <h3 className="text-xl sm:text-2xl font-serif font-bold text-foreground">
                       {t.harmonyScoreLabel(auditResult.overall_score)}
                     </h3>
                     <p className="text-xs sm:text-sm text-muted-foreground max-w-xl leading-relaxed">
                       {auditResult.summary_bn}
+                    </p>
+                    <p className="text-xs font-semibold text-amber-700 dark:text-amber-300">
+                      {auditResult.entrance_verdict}
                     </p>
                   </div>
 
@@ -564,6 +720,84 @@ export default function VastuPage() {
                     ))}
                   </div>
                 </div>
+
+                {/* 100-Point Plan Score & Directional Notes (Deepak Rajput P.14-20) */}
+                {auditResult.plan_score_items && auditResult.plan_score_items.length > 0 && (
+                  <div className="card-surface rounded-2xl border border-border/80 p-6 sm:p-8 space-y-4 shadow-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <h3 className="text-base font-serif font-bold text-foreground flex items-center gap-2">
+                        <Award className="size-4 text-amber-500" />
+                        <span>
+                          {language === "bn"
+                            ? "১০০-পয়েন্ট প্ল্যান রিপোর্ট (Deepak Rajput পদ্ধতি)"
+                            : language === "hi"
+                            ? "100-अंक वास्तु प्लान रिपोर्ट (Deepak Rajput विधि)"
+                            : "100-Point Plan Report (Deepak Rajput Method)"}
+                        </span>
+                      </h3>
+                      {typeof auditResult.plan_score === "number" && (
+                        <span className="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-xs font-extrabold text-amber-800 dark:text-amber-300">
+                          {auditResult.plan_score}/100 · {auditResult.plan_score_grade}
+                        </span>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                      {auditResult.plan_score_items.map((item) => (
+                        <div key={item.key} className="p-3 rounded-xl bg-surface border border-border/80 space-y-1 text-xs">
+                          <div className="flex items-center justify-between font-bold">
+                            <span className="text-foreground">{item.label}</span>
+                            <span className={item.points >= 7 ? "text-emerald-600" : item.points >= 4 ? "text-amber-600" : "text-rose-600"}>
+                              {item.points}/{item.max_points}
+                            </span>
+                          </div>
+                          <p className="text-[11px] font-medium text-muted-foreground">{item.placed}</p>
+                          <p className="text-[11px] text-foreground/80">{item.note}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Property / Cut Notes */}
+                {(auditResult.property_notes?.length || auditResult.cut_effects?.length) ? (
+                  <div className="p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl space-y-2 text-xs">
+                    <div className="font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider">
+                      {language === "bn" ? "বিশেষ দিকনির্দেশনা ও কাটা কোণের প্রভাব" : language === "hi" ? "विशेष वास्तु व कटे कोण का प्रभाव" : "Directional Notes & Cut Effects"}
+                    </div>
+                    <ul className="space-y-1 text-foreground/90">
+                      {(auditResult.property_notes || []).map((n, i) => <li key={`pn-${i}`}>• {n}</li>)}
+                      {(auditResult.cut_effects || []).map((c, i) => <li key={`ce-${i}`} className="text-rose-700 dark:text-rose-300 font-medium">• {c}</li>)}
+                    </ul>
+                  </div>
+                ) : null}
+
+                {/* Targeted Remedies for Faulty Zones */}
+                {auditResult.key_remedies && auditResult.key_remedies.length > 0 && (
+                  <div className="card-surface rounded-2xl border border-border/80 p-6 sm:p-8 space-y-4 shadow-xs">
+                    <h3 className="text-base font-serif font-bold text-foreground flex items-center gap-2">
+                      <Flame className="size-4 text-amber-500" />
+                      <span>
+                        {language === "bn"
+                          ? "চিহ্নিত দোষ অনুযায়ী সুনির্দিষ্ট অ-ভাঙচুর প্রতিকার"
+                          : language === "hi"
+                          ? "दोषों के अनुसार सटीक बिना-तोड़फोड़ उपाय"
+                          : "Targeted Non-Demolition Remedies for Detected Faults"}
+                      </span>
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {auditResult.key_remedies.map((rem) => (
+                        <div key={`${rem.remedy_id}-${rem.source || "cat"}`} className="p-4 rounded-xl bg-surface border border-border/80 space-y-1.5 text-xs">
+                          <div className="flex items-center justify-between font-bold">
+                            <span className="text-amber-700 dark:text-amber-300">{rem.category}</span>
+                            <span className="text-muted-foreground">{rem.target_zone}</span>
+                          </div>
+                          <p className="font-bold text-sm text-foreground">{rem.title_bn}</p>
+                          <p className="text-foreground/85 leading-relaxed">{rem.action_bn}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -578,7 +812,7 @@ export default function VastuPage() {
               language={language}
               onAngleSelect={(deg) => {
                 setEntranceDegree(deg);
-                vastuApi.resolveDegree(deg).then((res) => {
+                vastuApi.resolveDegree(deg, language).then((res) => {
                   if (res) setCurrentPada(res);
                 }).catch(() => {});
               }}
@@ -684,22 +918,108 @@ export default function VastuPage() {
                 </div>
               ))}
             </div>
+
+            {/* 45 Devtas of Vastu Purusha Mandala (a0df3a72402320df) */}
+            {allDevtas.length > 0 && (
+              <div className="pt-8 space-y-4">
+                <div className="text-center max-w-2xl mx-auto space-y-1">
+                  <h3 className="text-xl font-serif font-bold text-foreground">
+                    {language === "bn"
+                      ? "৪৫ দেবতা — বাস্তু পুরুষ মণ্ডল শক্তি ক্ষেত্র (45 Devtas Mandala)"
+                      : language === "hi"
+                      ? "45 देवता — वास्तु पुरुष मंडल ऊर्जा क्षेत्र"
+                      : "45 Energy Fields (Devtas) of Vastu Purusha Mandala"}
+                  </h3>
+                  <p className="text-xs text-muted-foreground">
+                    {language === "bn"
+                      ? "কেন্দ্রে ব্রহ্মা, ভেতরের ৪ দেবতা, মধ্যবর্তী ৮ দেবতা এবং বাইরের ৩২ পদ দেবতা সহ সম্পূর্ণ ৪৫টি শক্তিক্ষেত্র।"
+                      : language === "hi"
+                      ? "केंद्र में ब्रह्मा, आंतरिक 4 देवता, मध्यवर्ती 8 देवता तथा बाहरी 32 पद देवताओं सहित पूर्ण 45 ऊर्जा क्षेत्र।"
+                      : "Complete 45-field energetic grid: Center Brahma, 4 Inner Cardinals, 8 Intermediate Guardians, and 32 Outer Pada Deities."}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap justify-center gap-2">
+                  {(
+                    [
+                      { id: "all", bn: "সকল (৪৫)", hi: "सभी (45)", en: "All (45)" },
+                      { id: "center", bn: "কেন্দ্র (১)", hi: "केंद्र (1)", en: "Center (1)" },
+                      { id: "inner", bn: "অভ্যন্তর (৪)", hi: "आंतरिक (4)", en: "Inner (4)" },
+                      { id: "intermediate", bn: "মধ্যবর্তী (৮)", hi: "मध्यवर्ती (8)", en: "Intermediate (8)" },
+                      { id: "outer", bn: "বাইরের ৩২ পদ", hi: "बाहरी 32 पद", en: "Outer 32 Padas" },
+                    ] as const
+                  ).map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setDevtaLayerFilter(f.id)}
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer ${
+                        devtaLayerFilter === f.id
+                          ? "bg-brand-500 text-brand-foreground"
+                          : "bg-surface border border-border text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {language === "bn" ? f.bn : language === "hi" ? f.hi : f.en}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {allDevtas
+                    .filter((d) => devtaLayerFilter === "all" || d.layer === devtaLayerFilter)
+                    .map((d) => (
+                      <div key={d.devta_id} className="card-surface p-4 rounded-xl border border-border/80 space-y-1.5 text-xs">
+                        <div className="flex items-center justify-between">
+                          <span className="font-bold text-sm text-foreground">{d.name}</span>
+                          <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold text-[10px]">
+                            {d.zone} · {d.pada_code}
+                          </span>
+                        </div>
+                        <p className="font-semibold text-amber-700 dark:text-amber-400">{d.role}</p>
+                        <p className="text-muted-foreground leading-relaxed">{d.effect}</p>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
 
         {/* =========================================================================
-            TAB 4: 120 REMEDIES CATALOG
+            TAB 4: 120+ REMEDIES CATALOG
         ========================================================================= */}
         {activeTab === "remedies" && (
           <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
+              <div className="relative w-full sm:max-w-sm">
+                <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />
+                <input
+                  type="text"
+                  value={remedySearch}
+                  onChange={(e) => setRemedySearch(e.target.value)}
+                  placeholder={language === "bn" ? "প্রতিকার বা দিক খুঁজুন..." : language === "hi" ? "उपाय या दिशा खोजें..." : "Search all 160+ remedies..."}
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-surface border border-border/80 text-foreground"
+                />
+              </div>
+              <select
+                value={selectedRemedyZone}
+                onChange={(e) => setSelectedRemedyZone(e.target.value)}
+                className="w-full sm:w-auto px-3 py-2 text-xs rounded-xl bg-surface border border-border/80 text-foreground font-semibold"
+              >
+                <option value="all">{language === "bn" ? "সকল ১৬টি জোন" : language === "hi" ? "सभी 16 ज़ोन" : "All 16 Zones"}</option>
+                {ZONES_LIST.map((z) => (
+                  <option key={z.code} value={z.code}>{z.code}</option>
+                ))}
+              </select>
+            </div>
+
             <div className="flex flex-wrap gap-2 justify-center">
               {[
                 { id: "all", label: t.remedyCatAll },
-                { id: "Financial Growth", label: t.remedyCatFinance },
-                { id: "Health & Vitality", label: t.remedyCatHealth },
-                { id: "Brand & Fame", label: t.remedyCatFame },
-                { id: "Social Ties", label: t.remedyCatSocial },
-                { id: "Opportunities", label: t.remedyCatOpportunity },
+                ...Array.from(new Set(allRemedies.map((r) => r.category))).map((cat) => ({
+                  id: cat,
+                  label: cat,
+                })),
               ].map((cat) => (
                 <button
                   key={cat.id}
@@ -718,9 +1038,24 @@ export default function VastuPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {allRemedies
                 .filter((r) => selectedRemedyCat === "all" || r.category === selectedRemedyCat)
+                .filter((r) =>
+                  selectedRemedyZone === "all" ||
+                  (r.zones && r.zones.includes(selectedRemedyZone)) ||
+                  r.target_zone.toUpperCase().includes(selectedRemedyZone)
+                )
+                .filter((r) => {
+                  const q = remedySearch.trim().toLowerCase();
+                  if (!q) return true;
+                  return (
+                    r.title_bn.toLowerCase().includes(q) ||
+                    r.action_bn.toLowerCase().includes(q) ||
+                    r.target_zone.toLowerCase().includes(q) ||
+                    r.category.toLowerCase().includes(q)
+                  );
+                })
                 .map((rem) => (
                   <div
-                    key={rem.remedy_id}
+                    key={`${rem.remedy_id}-${rem.source || "cat"}`}
                     className="card-surface p-5 rounded-2xl border border-border/80 space-y-3 shadow-2xs"
                   >
                     <div className="flex items-center justify-between text-xs">
@@ -731,8 +1066,11 @@ export default function VastuPage() {
                     </div>
                     <h4 className="text-sm font-bold text-foreground">{rem.title_bn}</h4>
                     <p className="text-xs text-foreground/80 leading-relaxed">{rem.action_bn}</p>
-                    <div className="text-[11px] text-amber-600 dark:text-amber-400 font-medium pt-2 border-t border-border/80">
-                      {t.requiredItemLabel} {rem.item_required}
+                    <div className="flex items-center justify-between text-[11px] text-amber-600 dark:text-amber-400 font-medium pt-2 border-t border-border/80">
+                      <span>{t.requiredItemLabel} {rem.item_required}</span>
+                      {rem.source && rem.source !== "catalog" && (
+                        <span className="font-mono text-[10px] text-muted-foreground">#{rem.source}</span>
+                      )}
                     </div>
                   </div>
                 ))}

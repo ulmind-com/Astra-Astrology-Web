@@ -1532,6 +1532,10 @@ import type {
   AyadiCalculationResponse,
   MedicalVastuItem,
   AstroVastuRule,
+  AstroVastuChartResponse,
+  DevtaInfo,
+  GramarambhaResponse,
+  VastuLanguage,
 } from "@/types/vastu";
 
 export const numerologyApi = {
@@ -1570,26 +1574,39 @@ export const vastuApi = {
   audit: (body: VastuAuditRequest) =>
     api.post<VastuAuditResponse>(endpoints.vastu.audit, body),
 
-  resolveDegree: (degree: number) =>
-    api.get<PadaInfo>(endpoints.vastu.compassResolve, { query: { degree } }),
+  resolveDegree: (degree: number, language: VastuLanguage = "bn") =>
+    api.get<PadaInfo>(endpoints.vastu.compassResolve, { query: { degree, language } }),
 
-  getPadas: () =>
-    api.get<PadaInfo[]>(endpoints.vastu.compassPadas),
+  getPadas: (language: VastuLanguage = "bn") =>
+    api.get<PadaInfo[]>(endpoints.vastu.compassPadas, { query: { language } }),
 
-  getZones: () =>
-    api.get<VastuZoneInfo[]>(endpoints.vastu.zones),
+  getZones: (language: VastuLanguage = "bn") =>
+    api.get<VastuZoneInfo[]>(endpoints.vastu.zones, { query: { language } }),
 
-  getRemedies: (category?: string) =>
-    api.get<VastuRemedyItem[]>(endpoints.vastu.remedies, { query: category ? { category } : undefined }),
+  getRemedies: (category?: string, language: VastuLanguage = "bn", zone?: string) =>
+    api.get<VastuRemedyItem[]>(endpoints.vastu.remedies, {
+      query: { language, ...(category ? { category } : {}), ...(zone ? { zone } : {}) },
+    }),
 
   calculateAyadi: (body: AyadiCalculationRequest) =>
     api.post<AyadiCalculationResponse>(endpoints.vastu.ayadi, body),
 
-  getMedicalCatalog: () =>
-    api.get<MedicalVastuItem[]>(endpoints.vastu.medical),
+  getMedicalCatalog: (language: VastuLanguage = "bn") =>
+    api.get<MedicalVastuItem[]>(endpoints.vastu.medical, { query: { language } }),
 
-  getAstroVastuRules: (planet_id?: string) =>
-    api.get<AstroVastuRule[]>(endpoints.vastu.astrovastu, { query: planet_id ? { planet_id } : undefined }),
+  getAstroVastuRules: (planet_id?: string, language: VastuLanguage = "bn") =>
+    api.get<AstroVastuRule[]>(endpoints.vastu.astrovastu, {
+      query: { language, ...(planet_id ? { planet_id } : {}) },
+    }),
+
+  astroVastuChart: (body: Record<string, unknown>, language: VastuLanguage = "bn") =>
+    api.post<AstroVastuChartResponse>(endpoints.vastu.astrovastuChart, body, { query: { language } }),
+
+  getDevtas: (language: VastuLanguage = "bn") =>
+    api.get<DevtaInfo[]>(endpoints.vastu.devtas, { query: { language } }),
+
+  calculateGramarambha: (body: { person_name: string; city_name: string; language?: VastuLanguage }) =>
+    api.post<GramarambhaResponse>(endpoints.vastu.gramarambha, body),
 };
 
 export interface HeroSlide {
