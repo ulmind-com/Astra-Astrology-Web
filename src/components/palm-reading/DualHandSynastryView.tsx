@@ -16,7 +16,7 @@ import {
   Info,
 } from "lucide-react";
 import { Button } from "@/components/ui";
-import { cn } from "@/lib/utils";
+import { cn, createSafeObjectUrl } from "@/lib/utils";
 import { palmReadingApi } from "@/lib/api";
 import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
 import { endpoints } from "@/lib/api/endpoints";
@@ -62,8 +62,8 @@ export function DualHandSynastryView({
     const file = e.target.files?.[0];
     if (!file) return;
     setCounterpartFile(file);
-    const url = URL.createObjectURL(file);
-    setCounterpartPreview(url);
+    const url = createSafeObjectUrl(file);
+    if (url) setCounterpartPreview(url);
   };
 
   const runDualMatch = async () => {

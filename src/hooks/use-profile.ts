@@ -1,5 +1,6 @@
 "use client";
 
+import * as React from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
@@ -27,14 +28,13 @@ function resolveInitialLanguage(user: unknown): "en" | "bn" | "hi" {
 }
 
 export function useProfile(options?: { enabled?: boolean }) {
-  return useQuery({
-    queryKey: PROFILE_KEY,
-    queryFn: userApi.profile,
-    initialDataUpdatedAt: 0,
-    initialData: () => {
-      const u = session.user;
-      if (!u) return undefined;
-      return {
+  const queryClient = useQueryClient();
+
+  React.useEffect(() => {
+    if (options?.enabled === false) return;
+    const u = session.user;
+    if (u && !queryClient.getQueryData(PROFILE_KEY)) {
+      queryClient.setQueryData(PROFILE_KEY, {
         id: u.id,
         email: u.email,
         first_name: u.first_name,
@@ -58,8 +58,13 @@ export function useProfile(options?: { enabled?: boolean }) {
         addresses: (u as any).addresses ?? [],
         created_at: u.created_at,
         updated_at: u.created_at,
-      } as unknown as UserProfile;
-    },
+      } as unknown as UserProfile);
+    }
+  }, [options?.enabled, queryClient]);
+
+  return useQuery({
+    queryKey: PROFILE_KEY,
+    queryFn: userApi.profile,
     enabled: options?.enabled,
   });
 }

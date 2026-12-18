@@ -50,6 +50,19 @@ function loadCheckout(): Promise<void> {
 }
 
 export function useWallet(enabled = true) {
+  const queryClient = useQueryClient();
+
+  React.useEffect(() => {
+    if (!enabled) return;
+    const c = session.coins;
+    if (c !== null && !queryClient.getQueryData(WALLET_KEY)) {
+      queryClient.setQueryData(WALLET_KEY, {
+        wallet: { balance_coins: c, is_frozen: false },
+        recent: [],
+      } as WalletSummary);
+    }
+  }, [enabled, queryClient]);
+
   return useQuery({
     queryKey: WALLET_KEY,
     queryFn: async () => {
@@ -59,15 +72,6 @@ export function useWallet(enabled = true) {
       }
       return data;
     },
-    initialData: () => {
-      const c = session.coins;
-      if (c === null) return undefined;
-      return {
-        wallet: { balance_coins: c, is_frozen: false },
-        recent: [],
-      } as WalletSummary;
-    },
-    initialDataUpdatedAt: 0,
     enabled,
     staleTime: 30_000,
   });

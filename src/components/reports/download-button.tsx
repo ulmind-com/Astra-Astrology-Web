@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import { reportsApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
+import { createSafeObjectUrl } from "@/lib/utils";
 import type { ReportOrder } from "@/types";
 
 import { REPORT_COPY, type ReportLang } from "./report-copy";
@@ -19,7 +20,8 @@ export function ReportDownloadButton({ order, lang, compact }: { order: ReportOr
     setBusy(true);
     try {
       const blob = await reportsApi.download(order.id);
-      const url = URL.createObjectURL(blob);
+      const url = createSafeObjectUrl(blob);
+      if (!url) throw new Error(ui.loadFailed);
       const a = document.createElement("a");
       a.href = url;
       a.download = order.filename || `${order.order_number}.pdf`;
