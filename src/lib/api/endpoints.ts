@@ -271,6 +271,7 @@ export const endpoints = {
     spread: (id: string) => `/tarot/spreads/${id}`,
     draw: "/tarot/draw",
     daily: "/tarot/daily",
+    profileResonance: "/tarot/profile-resonance",
     history: "/tarot/history",
     deleteHistory: (drawId: string) => `/tarot/history/${drawId}`,
   },

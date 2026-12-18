@@ -316,6 +316,26 @@ export function TarotReadingDetail({
             </div>
           )}
 
+          {reading.special_signals && reading.special_signals.length > 0 && (
+            <div className="space-y-2 pt-1">
+              <p className="text-xs font-bold text-rose-900">
+                {language === "bn"
+                  ? "বিশেষ জীবন-সংকেত (সন্তান, চক্র, আস্থা ও সুযোগ):"
+                  : language === "hi"
+                  ? "विशेष जीवन संकेत (संतान, चक्र, विश्वास व अवसर):"
+                  : "Special Master Course Life Signals:"}
+              </p>
+              {reading.special_signals.map((sig, sIdx) => (
+                <div
+                  key={`sig-${sIdx}`}
+                  className="text-xs sm:text-sm text-rose-950 bg-rose-50/70 border border-rose-200 rounded-xl px-3.5 py-2 font-medium"
+                >
+                  ✦ {sig}
+                </div>
+              ))}
+            </div>
+          )}
+
           {reading.court_personas && reading.court_personas.length > 0 && (
             <div className="pt-2 border-t border-amber-200/60">
               <p className="text-xs font-bold text-slate-700 mb-2">
@@ -478,6 +498,12 @@ export function TarotReadingDetail({
                   {cardDetail.court_persona && (
                     <div className="mb-2.5 px-3 py-1.5 rounded-lg bg-indigo-50/70 border border-indigo-200 text-xs font-medium text-indigo-950">
                       {cardDetail.court_persona}
+                    </div>
+                  )}
+
+                  {cardDetail.special_signal && (
+                    <div className="mb-2.5 px-3 py-1.5 rounded-lg bg-rose-50/80 border border-rose-200 text-xs font-semibold text-rose-950">
+                      ✦ {cardDetail.special_signal}
                     </div>
                   )}
 

@@ -83,6 +83,7 @@ export interface DrawnCardDetail {
   space_element?: string | null;
   court_persona?: string | null;
   affirmation?: string | null;
+  special_signal?: string | null;
   symbols?: string[];
   professions?: string[];
 }
@@ -140,6 +141,17 @@ export interface TarotDrawResponse {
   court_personas?: string[];
   number_planet_resonance?: string | null;
   space_akasha_percentage?: number;
+  special_signals?: string[];
+  detected_moon_sign?: string | null;
+  detected_dasha_lord?: string | null;
+}
+
+export interface TarotProfileResonance {
+  has_birth_profile: boolean;
+  moon_sign?: string | null;
+  nakshatra?: string | null;
+  mahadasha?: string | null;
+  antardasha?: string | null;
 }
 
 export interface TarotHistoryItem {

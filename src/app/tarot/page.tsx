@@ -151,6 +151,7 @@ export default function TarotPage() {
   const [question, setQuestion] = React.useState<string>("");
   const [moonSign, setMoonSign] = React.useState<string>("");
   const [dashaLord, setDashaLord] = React.useState<string>("");
+  const [profileAttuned, setProfileAttuned] = React.useState<string | null>(null);
 
   // Interactive draw state with real Fisher-Yates shuffled order
   const [deckOrder, setDeckOrder] = React.useState<number[]>(() => createShuffledOrder());
@@ -197,6 +198,19 @@ export default function TarotPage() {
       }
     }
     loadTarotInitialData();
+    tarotApi
+      .getProfileResonance()
+      .then((prof) => {
+        if (!mounted || !prof?.has_birth_profile) return;
+        if (prof.moon_sign) setMoonSign((prev) => prev || prof.moon_sign!);
+        if (prof.mahadasha) setDashaLord((prev) => prev || prof.mahadasha!);
+        if (prof.moon_sign || prof.mahadasha) {
+          setProfileAttuned(
+            [prof.moon_sign, prof.nakshatra, prof.mahadasha].filter(Boolean).join(" • ")
+          );
+        }
+      })
+      .catch(() => {});
     return () => {
       mounted = false;
     };
@@ -779,7 +793,19 @@ export default function TarotPage() {
                   />
                 </div>
 
-                {/* Optional Astrological Parameters */}
+                {/* Optional Astrological Parameters (Auto-Attuned from Kundli Profile) */}
+                {profileAttuned && (
+                  <div className="mb-4 px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900 flex items-center gap-2">
+                    <Sparkles className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <span>
+                      {language === "bn"
+                        ? `আপনার জন্মকুণ্ডলী থেকে স্বয়ংক্রিয়ভাবে যুক্ত: ${profileAttuned}`
+                        : language === "hi"
+                        ? `आपकी कुंडली प्रोफ़ाइल से स्वतः जुड़ा: ${profileAttuned}`
+                        : `Auto-attuned from your Birth Chart: ${profileAttuned}`}
+                    </span>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
                   <div>
                     <label className="block text-xs font-medium text-stone-600 mb-1.5">

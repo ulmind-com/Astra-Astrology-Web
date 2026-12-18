@@ -128,6 +128,7 @@ import type {
   TarotDrawResponse,
   DailyTarotRequest,
   TarotHistoryItem,
+  TarotProfileResonance,
 } from "@/types/tarot";
 
 // ------------------------------------------------------------------- auth
@@ -1719,6 +1720,8 @@ export const tarotApi = {
     api.post<TarotDrawResponse>(endpoints.tarot.draw, body),
   daily: (body: DailyTarotRequest) =>
     api.post<TarotDrawResponse>(endpoints.tarot.daily, body, { auth: false }),
+  getProfileResonance: () =>
+    api.get<TarotProfileResonance>(endpoints.tarot.profileResonance),
   getHistory: (limit = 20) =>
     api.get<TarotHistoryItem[]>(endpoints.tarot.history, { query: { limit } }),
   deleteHistory: (drawId: string) =>
