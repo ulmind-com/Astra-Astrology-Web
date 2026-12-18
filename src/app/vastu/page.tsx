@@ -96,6 +96,10 @@ export default function VastuPage() {
   const [cuts, setCuts] = React.useState<string[]>([]);
   const [extensions, setExtensions] = React.useState<string[]>([]);
   const [focusGoal, setFocusGoal] = React.useState<string>("");
+  const [zoneColors, setZoneColors] = React.useState<Record<string, string>>({});
+  const [selectedGridZone, setSelectedGridZone] = React.useState<string>("NE");
+  const [plotShape, setPlotShape] = React.useState<string>("rectangle");
+  const [plotSlope, setPlotSlope] = React.useState<string>("ne_low");
   const [showExtendedRooms, setShowExtendedRooms] = React.useState<boolean>(false);
   const [centreOpen, setCentreOpen] = React.useState<boolean | null>(true);
 
@@ -202,6 +206,14 @@ export default function VastuPage() {
     { id: "store_room", label: language === "bn" ? "স্টোর রুম" : language === "hi" ? "स्टोर रूम" : "Heavy Store Room" },
     { id: "family_photos", label: language === "bn" ? "পারিবারিক ছবি" : language === "hi" ? "पारिवारिक चित्र" : "Family / Ancestor Photos" },
     { id: "ac_cooler", label: language === "bn" ? "এসি / কুলার" : language === "hi" ? "एसी / कूलर" : "AC / Cooler" },
+    { id: "shaft", label: language === "bn" ? "শ্যাফট / ওপেন ডাক্ট" : language === "hi" ? "शाफ़्ट / डक्ट" : "Open Shaft / Duct" },
+    { id: "drain_pipes", label: language === "bn" ? "ড্রেন পাইপ / নর্দমা" : language === "hi" ? "ड्रेन पाइप / नाली" : "Drain Pipes & Sewer" },
+    { id: "crockery", label: language === "bn" ? "ক্রকারি ও বাসনপত্র" : language === "hi" ? "क्रॉकरी व बर्तन" : "Crockery / Pantry Units" },
+    { id: "pet_place", label: language === "bn" ? "পোষ্য প্রাণীর স্থান" : language === "hi" ? "पालतू पशु स्थान" : "Pet House / Corner" },
+    { id: "security_room", label: language === "bn" ? "নিরাপত্তা কক্ষ / গার্ড" : language === "hi" ? "सुरक्षा / गार्ड रूम" : "Security Guard Room" },
+    { id: "tv_music", label: language === "bn" ? "টিভি ও বিনোদন" : language === "hi" ? "टीवी व मनोरंजन" : "TV / Entertainment Lounge" },
+    { id: "plants", label: language === "bn" ? "ইনডোর গাছপালা" : language === "hi" ? "इनडोर पौधे" : "Indoor Plants & Planters" },
+    { id: "heater", label: language === "bn" ? "গিজার / হিটার" : language === "hi" ? "हीटर / गीज़र" : "Heater / Geyser" },
   ], [language]);
 
   const handleAudit = async (e: React.FormEvent) => {
@@ -238,6 +250,9 @@ export default function VastuPage() {
         cuts,
         extensions,
         focus_goal: focusGoal || null,
+        zone_colors: zoneColors,
+        plot_shape: plotShape || null,
+        plot_slope: plotSlope || null,
         centre_open: centreOpen,
       });
       if (res) {
@@ -661,7 +676,135 @@ export default function VastuPage() {
                   </div>
                 </div>
 
-                {/* Toggleable 14 Extended Household Appliances/Spaces */}
+                {/* Plot Shape, Slope & Interactive 16-Zone Floor-Plan Mandala Builder */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4 rounded-xl bg-surface border border-border/80">
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
+                      {language === "bn" ? "প্লটের আকার (Plot Shape)" : language === "hi" ? "भूखंड का आकार (Plot Shape)" : "Plot Shape / Geometry"}
+                    </label>
+                    <select
+                      value={plotShape}
+                      onChange={(e) => setPlotShape(e.target.value)}
+                      className="w-full bg-surface-muted/60 border border-input rounded-lg px-3 py-2 text-xs text-foreground font-medium"
+                    >
+                      <option value="square">{language === "bn" ? "বর্গাকার (Square — সর্বশ্রেষ্ঠ)" : language === "hi" ? "वर्गाकार (Square)" : "Square (Chaturasra)"}</option>
+                      <option value="rectangle">{language === "bn" ? "আয়তাকার (Rectangle ১:১.৫–২)" : language === "hi" ? "आयताकार (Rectangle)" : "Rectangle (1:1.5–2)"}</option>
+                      <option value="gomukhi">{language === "bn" ? "গোমুখী (Gomukhi — গৃহ শুভ)" : language === "hi" ? "गोमुखी (Gomukhi)" : "Gomukhi (Residential Auspicious)"}</option>
+                      <option value="vyaghramukhi">{language === "bn" ? "সিংহমুখী (Sher-mukhi — ব্যবসা)" : language === "hi" ? "सिंहमुखी (Sher-mukhi)" : "Sher-mukhi (Commercial)"}</option>
+                      <option value="irregular">{language === "bn" ? "অনিয়মিত / ত্রিভুজ / L-আকৃতি" : language === "hi" ? "अनियमित / त्रिकोणीय" : "Irregular / Triangular / L-Shape"}</option>
+                    </select>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
+                      {language === "bn" ? "জমির ঢাল (Plot Slope / Declivity)" : language === "hi" ? "भूमि की ढलान (Plot Slope)" : "Plot Slope / Declivity Direction"}
+                    </label>
+                    <select
+                      value={plotSlope}
+                      onChange={(e) => setPlotSlope(e.target.value)}
+                      className="w-full bg-surface-muted/60 border border-input rounded-lg px-3 py-2 text-xs text-foreground font-medium"
+                    >
+                      <option value="ne_low">{language === "bn" ? "NE নিচু (ধন-বীথি — সর্বোচ্চ শুভ)" : language === "hi" ? "NE नीचा (धन-वीथी)" : "NE Lowest (Dhana Veedhi — Best)"}</option>
+                      <option value="n_low">{language === "bn" ? "উত্তর নিচু (গজ-বীথি — শুভ)" : language === "hi" ? "उत्तर नीचा (गज-वीथी)" : "North Lowest (Gaja Veedhi)"}</option>
+                      <option value="e_low">{language === "bn" ? "পূর্ব নিচু (গো-বীথি — শুভ)" : language === "hi" ? "पूर्व नीचा (गो-वीथी)" : "East Lowest (Go Veedhi)"}</option>
+                      <option value="flat">{language === "bn" ? "সমতল (Flat / Level)" : language === "hi" ? "समतल (Flat)" : "Flat / Level"}</option>
+                      <option value="sw_low">{language === "bn" ? "SW নিচু (নাগ-বীথি — অশুভ)" : language === "hi" ? "SW नीचा (नाग-वीथी)" : "SW Lowest (Naga Veedhi Defect)"}</option>
+                      <option value="s_low">{language === "bn" ? "দক্ষিণ নিচু (প্রেত-বীথি — অশুভ)" : language === "hi" ? "दक्षिण नीचा (प्रेत-वीथी)" : "South Lowest (Preta Veedhi)"}</option>
+                      <option value="se_low">{language === "bn" ? "SE নিচু (বহ্নি-বীথি — অশুভ)" : language === "hi" ? "SE नीचा (वह्नि-वीथी)" : "SE Lowest (Vahni Veedhi)"}</option>
+                    </select>
+                  </div>
+                </div>
+
+                {/* Interactive 4x4 Floor-Plan & Wall Color Matrix */}
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-foreground">
+                      {language === "bn"
+                        ? "ইন্টারেক্টিভ ১৬-জোন ফ্লোর-প্ল্যান ও দেওয়াল রঙ ম্যাপ (যেকোনো জোনে ট্যাপ করুন)"
+                        : language === "hi"
+                        ? "इंटरैक्टिव 16-ज़ोन फ़्लोर-प्लान व दीवार रंग ग्रिड (ज़ोन चुनें)"
+                        : "Interactive 16-Zone Floor-Plan Grid & Wall Color Checker (Tap any zone)"}
+                    </span>
+                    <span className="text-[11px] font-mono text-amber-700 dark:text-amber-300 font-bold">
+                      Active: {selectedGridZone}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+                    {ZONES_LIST.map((z) => {
+                      const assigned = Object.entries(placements)
+                        .filter(([, pZone]) => pZone === z.code)
+                        .map(([rKey]) => rKey.replace(/_/g, " "))
+                        .slice(0, 2);
+                      const zColor = zoneColors[z.code] || "";
+                      const isCut = cuts.includes(z.code);
+                      const isExt = extensions.includes(z.code);
+                      return (
+                        <button
+                          key={`grid-${z.code}`}
+                          type="button"
+                          onClick={() => setSelectedGridZone(z.code)}
+                          className={`p-2 rounded-lg border text-left transition-all cursor-pointer space-y-0.5 ${
+                            selectedGridZone === z.code
+                              ? "bg-amber-500/20 border-amber-500 shadow-xs"
+                              : "bg-surface border-border/80 hover:bg-surface-muted/50"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between text-[11px] font-bold">
+                            <span>{z.code}</span>
+                            {isCut && <span className="text-rose-600 text-[9px]">CUT</span>}
+                            {!isCut && isExt && <span className="text-emerald-600 text-[9px]">EXT</span>}
+                          </div>
+                          <div className="text-[9px] text-muted-foreground truncate">
+                            {assigned.length ? assigned.join(", ") : "—"}
+                          </div>
+                          {zColor && (
+                            <div className="text-[9px] font-semibold text-amber-700 dark:text-amber-300 uppercase">
+                              {zColor}
+                            </div>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-border/60 text-xs">
+                    <span className="font-semibold text-muted-foreground">
+                      {language === "bn" ? `${selectedGridZone} জোনের দেওয়ালের রঙ:` : language === "hi" ? `${selectedGridZone} ज़ोन का रंग:` : `Wall Colour for ${selectedGridZone}:`}
+                    </span>
+                    {[
+                      { id: "", label: language === "bn" ? "ডিফল্ট" : "None" },
+                      { id: "red", label: language === "bn" ? "লাল" : "Red" },
+                      { id: "blue", label: language === "bn" ? "নীল" : "Blue" },
+                      { id: "green", label: language === "bn" ? "সবুজ" : "Green" },
+                      { id: "yellow", label: language === "bn" ? "হলুদ" : "Yellow" },
+                      { id: "white", label: language === "bn" ? "সাদা" : "White" },
+                      { id: "black", label: language === "bn" ? "কালো" : "Black" },
+                    ].map((col) => (
+                      <button
+                        key={col.id || "none"}
+                        type="button"
+                        onClick={() =>
+                          setZoneColors((prev) => {
+                            const next = { ...prev };
+                            if (!col.id) delete next[selectedGridZone];
+                            else next[selectedGridZone] = col.id;
+                            return next;
+                          })
+                        }
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border cursor-pointer ${
+                          (zoneColors[selectedGridZone] || "") === col.id
+                            ? "bg-brand-500 text-brand-foreground border-brand-500"
+                            : "bg-surface border-border text-muted-foreground"
+                        }`}
+                      >
+                        {col.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Toggleable 22 Extended Household Appliances/Spaces */}
                 <div className="rounded-xl border border-border/80 bg-surface p-4 space-y-3">
                   <button
                     type="button"
@@ -670,10 +813,10 @@ export default function VastuPage() {
                   >
                     <span>
                       {language === "bn"
-                        ? "অতিরিক্ত ১৪টি গৃহসামগ্রী ও যন্ত্রপাতি (ডাস্টবিন, ওয়াশিং মেশিন, আয়না, ওষুধ, সেপটিক ট্যাংক...) যোগ করুন"
+                        ? "অতিরিক্ত ২২টি গৃহসামগ্রী (মোট ৪৪ ক্যাটাগরি: ডাস্টবিন, আয়না, ওষুধ, শ্যাফট, ড্রেন, গিজার, গাছ...)"
                         : language === "hi"
-                        ? "अतिरिक्त 14 घरेलू वस्तुएँ व उपकरण (कूड़ादान, वॉशिंग मशीन, दर्पण, दवा, सेप्टिक टैंक...) जोड़ें"
-                        : "Add 14 Extended Items (Dustbin, Washing Machine, Mirror, Medicine Box, Septic Tank...)"}
+                        ? "अतिरिक्त 22 वस्तुएँ (कुल 44 श्रेणियाँ: कूड़ादान, दर्पण, दवा, शाफ़्ट, ड्रेन, हीटर...)"
+                        : "Add 22 Extended Items (All 44 Categories: Dustbin, Mirror, Medicine, Shaft, Drain, Heater...)"}
                     </span>
                     {showExtendedRooms ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
                   </button>
@@ -895,16 +1038,20 @@ export default function VastuPage() {
                   </div>
                 )}
 
-                {/* Property / Cut / Extension / Goal Notes */}
+                {/* Property / Cut / Extension / Goal / Color / Plot Notes */}
                 {(auditResult.property_notes?.length ||
                   auditResult.cut_effects?.length ||
                   auditResult.extension_effects?.length ||
-                  auditResult.goal_findings?.length) ? (
+                  auditResult.goal_findings?.length ||
+                  auditResult.color_warnings?.length ||
+                  auditResult.plot_verdict) ? (
                   <div className="p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl space-y-2 text-xs">
                     <div className="font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider">
-                      {language === "bn" ? "বিশেষ দিকনির্দেশনা, বর্ধিত অংশ, কাটা কোণ ও লক্ষ্য তদন্ত" : language === "hi" ? "विशेष दिशा-निर्देश, विस्तार, कटाव व लक्ष्य जाँच" : "Directional Notes, Extensions, Cuts & Goal Findings"}
+                      {language === "bn" ? "বিশেষ দিকনির্দেশনা, বর্ধিত অংশ, কাটা কোণ, রঙ ও প্লট বিশ্লেষণ" : language === "hi" ? "विशेष दिशा-निर्देश, विस्तार, कटाव, रंग व भूखंड" : "Directional Notes, Extensions, Cuts, Color Clashes & Plot Findings"}
                     </div>
                     <ul className="space-y-1.5 text-foreground/90">
+                      {auditResult.plot_verdict && <li className="font-semibold text-amber-800 dark:text-amber-200">◈ {auditResult.plot_verdict}</li>}
+                      {(auditResult.color_warnings || []).map((cw, i) => <li key={`cw-${i}`} className="text-rose-700 dark:text-rose-300 font-semibold">🎨 {cw}</li>)}
                       {(auditResult.goal_findings || []).map((g, i) => <li key={`gf-${i}`} className="font-semibold text-indigo-700 dark:text-indigo-300">★ {g}</li>)}
                       {(auditResult.extension_effects || []).map((ex, i) => <li key={`ex-${i}`} className="text-emerald-700 dark:text-emerald-300 font-medium">◆ {ex}</li>)}
                       {(auditResult.property_notes || []).map((n, i) => <li key={`pn-${i}`}>• {n}</li>)}

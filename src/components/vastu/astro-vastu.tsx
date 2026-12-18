@@ -332,6 +332,16 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
               <div className="flex flex-wrap items-center gap-2 font-bold text-indigo-800 dark:text-indigo-300">
                 <span>Mahadasha: {chartResult.mahadasha_lord}</span>
                 {chartResult.antardasha_lord && <span>• Antardasha: {chartResult.antardasha_lord}</span>}
+                {chartResult.lagna_lord && (
+                  <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-[11px]">
+                    Lagna Lord: {chartResult.lagna_lord}
+                  </span>
+                )}
+                {chartResult.bhagya_lord && (
+                  <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[11px]">
+                    9th Bhagyesh: {chartResult.bhagya_lord}
+                  </span>
+                )}
               </div>
               <p className="text-foreground font-medium">{chartResult.summary}</p>
             </div>

@@ -73,6 +73,9 @@ export interface VastuAuditRequest {
   cuts?: string[];
   extensions?: string[];
   focus_goal?: string | null;
+  zone_colors?: Record<string, string>;
+  plot_shape?: string | null;
+  plot_slope?: string | null;
   centre_open?: boolean | null;
 }
 
@@ -94,6 +97,8 @@ export interface VastuAuditResponse {
   cut_effects?: string[];
   extension_effects?: string[];
   goal_findings?: string[];
+  color_warnings?: string[];
+  plot_verdict?: string;
   language?: string;
 }
 
@@ -247,6 +252,8 @@ export interface AstroVastuChartResponse {
   summary: string;
   mahadasha_lord: string;
   antardasha_lord: string;
+  lagna_lord?: string;
+  bhagya_lord?: string;
   dasha_rules: AstroVastuRule[];
   method_note: string;
   language: string;
