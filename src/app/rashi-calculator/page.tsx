@@ -42,6 +42,8 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui";
 import { astrologyApi } from "@/lib/api";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import {
   BirthPlaceField,
   type SelectedPlace,
@@ -1201,6 +1203,19 @@ export default function RashiCalculatorPage() {
                 <p className="mt-3 text-xs sm:text-[13px] text-ink-700 max-w-2xl leading-relaxed font-medium">
                   {activeTraits.overview}
                 </p>
+
+                <div className="mt-4 flex justify-center">
+                  <FeaturePdfButton
+                    endpoint={endpoints.astrology.rashiPdf}
+                    filenamePrefix="Rashi"
+                    subjectName={result.name || "Seeker"}
+                    getPayload={(pdfLang) => ({
+                      data: result as unknown as Record<string, unknown>,
+                      subject_name: result.name || "Seeker",
+                      language: pdfLang,
+                    })}
+                  />
+                </div>
 
                 {/* Vargottama Moon Badge */}
                 {result.is_vargottama && (

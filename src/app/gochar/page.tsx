@@ -26,6 +26,8 @@ import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart"
 import { useAuth } from "@/providers/auth-provider";
 import { useProfile } from "@/hooks/use-profile";
 import { astrologyApi } from "@/lib/api";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import { useLanguage } from "@/providers/language-provider";
 import type {
   AyanamsaType,
@@ -544,6 +546,33 @@ export default function LiveGocharPage() {
                   ? "मेरी जन्म कुंडली गोचर (337 बिंदु + BNN)"
                   : "My Birth Chart Gochar (337-Bindu + BNN)"}
             </button>
+            <FeaturePdfButton
+              endpoint={endpoints.astrology.gocharPdf}
+              filenamePrefix="Gochar"
+              subjectName={submittedNatalPayload?.name || (rashi ? `Rashi_${rashi}` : "Live_Sky")}
+              disabled={mode === "natal" && !submittedNatalPayload}
+              getPayload={(pdfLang) =>
+                mode === "natal" && submittedNatalPayload
+                  ? {
+                      request: { ...submittedNatalPayload, language: pdfLang },
+                      subject_name: submittedNatalPayload.name || "Native",
+                      language: pdfLang,
+                    }
+                  : {
+                      live_params: {
+                        date: transitDate,
+                        time: transitTime,
+                        timezone_name: timezoneName,
+                        ayanamsa,
+                        ...(rashi != null ? { rashi } : {}),
+                        ...(birthNakshatra != null ? { birth_nakshatra_index: birthNakshatra } : {}),
+                      },
+                      ...(data ? { data: data as unknown as Record<string, unknown> } : {}),
+                      subject_name: rashi ? `Rashi_${rashi}` : "Live_Sky",
+                      language: pdfLang,
+                    }
+              }
+            />
           </div>
 
           {mode === "live" ? (

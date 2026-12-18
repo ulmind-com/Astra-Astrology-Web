@@ -34,6 +34,8 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { astrologyApi } from "@/lib/api";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import {
   BirthPlaceField,
   placeFromSavedBirth,
@@ -1021,6 +1023,16 @@ export default function DashaCalculatorPage() {
                 <span className="rounded-lg bg-slate-100 border border-slate-300 px-3 py-1 text-xs font-bold text-slate-800">
                   {ui.moonPrefix} {translateRashiName(result.panchang.moon_rashi, language)} ({translateNakshatraName(result.panchang.moon_nakshatra, language)})
                 </span>
+                <FeaturePdfButton
+                  endpoint={endpoints.astrology.dashaPdf}
+                  filenamePrefix="Dasha"
+                  subjectName={result.name || name || "Seeker"}
+                  getPayload={(pdfLang) => ({
+                    data: result as unknown as Record<string, unknown>,
+                    subject_name: result.name || name || "Seeker",
+                    language: pdfLang,
+                  })}
+                />
               </div>
             </div>
 

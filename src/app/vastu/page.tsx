@@ -30,6 +30,8 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import { vastuApi } from "@/lib/api";
 import { useLanguage } from "@/providers/language-provider";
 import { useFeaturePricing } from "@/hooks/use-feature-pricing";
@@ -878,6 +880,17 @@ export default function VastuPage() {
                         <Printer className="size-3.5" />
                         <span>{t.printAuditBtn}</span>
                       </button>
+                      <FeaturePdfButton
+                        endpoint={endpoints.vastu.pdf}
+                        filenamePrefix="Vastu"
+                        subjectName={propertyType || "Property"}
+                        className="print:hidden"
+                        getPayload={(pdfLang) => ({
+                          audit: auditResult as unknown as Record<string, unknown>,
+                          subject_name: propertyType || "Property",
+                          language: pdfLang,
+                        })}
+                      />
                     </div>
                     <h3 className="text-xl sm:text-2xl font-serif font-bold text-foreground">
                       {t.harmonyScoreLabel(auditResult.overall_score)}

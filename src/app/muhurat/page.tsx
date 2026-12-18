@@ -23,6 +23,8 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
+import { endpoints } from "@/lib/api/endpoints";
 import { useLanguage } from "@/providers/language-provider";
 import {
   AbhijitSunVictoryClipart,
@@ -509,6 +511,23 @@ export default function MuhuratPage() {
               </span>
             </div>
           )}
+
+          <div className="mt-4 flex justify-center">
+            <FeaturePdfButton
+              endpoint={endpoints.astrology.muhuratPdf}
+              filenamePrefix="Muhurat"
+              subjectName={apiData?.date || "Today"}
+              getPayload={(pdfLang) => ({
+                date: apiData?.date,
+                latitude: 22.5726,
+                longitude: 88.3639,
+                timezone: 5.5,
+                city: "Kolkata, India",
+                ...(apiData ? { data: apiData as unknown as Record<string, unknown> } : {}),
+                language: pdfLang,
+              })}
+            />
+          </div>
 
           {/* Today's Sacred Kaal Timings Dashboard */}
           <div className="mt-8 rounded-2xl border border-amber-200/90 bg-white/90 backdrop-blur-sm p-5 sm:p-6 shadow-sm">
