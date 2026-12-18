@@ -1535,6 +1535,9 @@ import type {
   AstroVastuChartResponse,
   DevtaInfo,
   GramarambhaResponse,
+  VastuGoalChecklist,
+  VastuPlotGuideItem,
+  VastuTherapyItem,
   VastuLanguage,
 } from "@/types/vastu";
 
@@ -1607,6 +1610,15 @@ export const vastuApi = {
 
   calculateGramarambha: (body: { person_name: string; city_name: string; language?: VastuLanguage }) =>
     api.post<GramarambhaResponse>(endpoints.vastu.gramarambha, body),
+
+  getTherapies: (language: VastuLanguage = "bn") =>
+    api.get<VastuTherapyItem[]>(endpoints.vastu.therapies, { query: { language } }),
+
+  getGoals: (language: VastuLanguage = "bn") =>
+    api.get<VastuGoalChecklist[]>(endpoints.vastu.goals, { query: { language } }),
+
+  getPlotGuide: (language: VastuLanguage = "bn") =>
+    api.get<VastuPlotGuideItem[]>(endpoints.vastu.plotGuide, { query: { language } }),
 };
 
 export interface HeroSlide {

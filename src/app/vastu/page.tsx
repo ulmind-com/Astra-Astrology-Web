@@ -42,7 +42,15 @@ import { VastuCompass } from "@/components/vastu/vastu-compass";
 import { MedicalVastu } from "@/components/vastu/medical-vastu";
 import { AstroVastu } from "@/components/vastu/astro-vastu";
 import { AyadiShadvarga } from "@/components/vastu/ayadi-shadvarga";
-import type { DevtaInfo, PadaInfo, VastuAuditResponse, VastuZoneInfo, VastuRemedyItem } from "@/types/vastu";
+import type {
+  DevtaInfo,
+  PadaInfo,
+  VastuAuditResponse,
+  VastuGoalChecklist,
+  VastuRemedyItem,
+  VastuTherapyItem,
+  VastuZoneInfo,
+} from "@/types/vastu";
 import type { AstrologyLanguage } from "@/types";
 import { VASTU_I18N } from "@/lib/vastu-translations";
 
@@ -86,19 +94,24 @@ export default function VastuPage() {
     generator: "SE",
   });
   const [cuts, setCuts] = React.useState<string[]>([]);
+  const [extensions, setExtensions] = React.useState<string[]>([]);
+  const [focusGoal, setFocusGoal] = React.useState<string>("");
+  const [showExtendedRooms, setShowExtendedRooms] = React.useState<boolean>(false);
   const [centreOpen, setCentreOpen] = React.useState<boolean | null>(true);
 
   const [auditLoading, setAuditLoading] = React.useState(false);
   const [auditResult, setAuditResult] = React.useState<VastuAuditResponse | null>(null);
   const [allZones, setAllZones] = React.useState<VastuZoneInfo[]>([]);
   const [allDevtas, setAllDevtas] = React.useState<DevtaInfo[]>([]);
+  const [allTherapies, setAllTherapies] = React.useState<VastuTherapyItem[]>([]);
+  const [allGoals, setAllGoals] = React.useState<VastuGoalChecklist[]>([]);
   const [devtaLayerFilter, setDevtaLayerFilter] = React.useState<"all" | "center" | "inner" | "intermediate" | "outer">("all");
   const [allRemedies, setAllRemedies] = React.useState<VastuRemedyItem[]>([]);
   const [selectedRemedyCat, setSelectedRemedyCat] = React.useState<string>("all");
   const [selectedRemedyZone, setSelectedRemedyZone] = React.useState<string>("all");
   const [remedySearch, setRemedySearch] = React.useState<string>("");
 
-  // Fetch localized compass pada, zones, devtas & remedies whenever language changes
+  // Fetch localized compass pada, zones, devtas, therapies, goals & remedies whenever language changes
   React.useEffect(() => {
     vastuApi.resolveDegree(entranceDegree, language).then((res) => {
       if (res) setCurrentPada(res);
@@ -111,6 +124,12 @@ export default function VastuPage() {
     }).catch(() => {});
     vastuApi.getDevtas(language).then((res) => {
       if (res) setAllDevtas(res);
+    }).catch(() => {});
+    vastuApi.getTherapies(language).then((res) => {
+      if (res) setAllTherapies(res);
+    }).catch(() => {});
+    vastuApi.getGoals(language).then((res) => {
+      if (res) setAllGoals(res);
     }).catch(() => {});
   }, [language]);
 
@@ -168,6 +187,23 @@ export default function VastuPage() {
     return propertyType === "commercial" ? commercial : propertyType === "industrial" ? industrial : residential;
   }, [propertyType, language, t]);
 
+  const extendedHouseholdRooms = React.useMemo(() => [
+    { id: "dustbin", label: language === "bn" ? "ডাস্টবিন (Dustbin)" : language === "hi" ? "कूड़ादान (Dustbin)" : "Dustbin" },
+    { id: "washing_machine", label: language === "bn" ? "ওয়াশিং মেশিন" : language === "hi" ? "वॉशिंग मशीन" : "Washing Machine" },
+    { id: "study_room", label: language === "bn" ? "পড়ার ঘর / স্টাডি" : language === "hi" ? "अध्ययन कक्ष" : "Study Room / Desk" },
+    { id: "septic_tank", label: language === "bn" ? "সেপটিক ট্যাংক" : language === "hi" ? "सेप्टिक टैंक" : "Septic Tank" },
+    { id: "inverter", label: language === "bn" ? "ইনভার্টার / UPS" : language === "hi" ? "इन्वर्टर / UPS" : "Inverter / UPS" },
+    { id: "mirror", label: language === "bn" ? "বড় আয়না (Mirror)" : language === "hi" ? "बड़ा दर्पण" : "Dressing / Wall Mirror" },
+    { id: "medicine_box", label: language === "bn" ? "ওষুধের বাক্স (Medicine)" : language === "hi" ? "दवाई बॉक्स" : "Medicine Box" },
+    { id: "bar", label: language === "bn" ? "বার / পানীয়" : language === "hi" ? "होम बार" : "Home Bar" },
+    { id: "aquarium", label: language === "bn" ? "অ্যাকোয়ারিয়াম" : language === "hi" ? "एक्वेरियम" : "Aquarium / Fountain" },
+    { id: "shoe_rack", label: language === "bn" ? "জুতোর র‍্যাক" : language === "hi" ? "शू रैक" : "Shoe Rack" },
+    { id: "servant_room", label: language === "bn" ? "সার্ভেন্ট রুম" : language === "hi" ? "सेवक कक्ष" : "Servant Quarter" },
+    { id: "store_room", label: language === "bn" ? "স্টোর রুম" : language === "hi" ? "स्टोर रूम" : "Heavy Store Room" },
+    { id: "family_photos", label: language === "bn" ? "পারিবারিক ছবি" : language === "hi" ? "पारिवारिक चित्र" : "Family / Ancestor Photos" },
+    { id: "ac_cooler", label: language === "bn" ? "এসি / কুলার" : language === "hi" ? "एसी / कूलर" : "AC / Cooler" },
+  ], [language]);
+
   const handleAudit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -186,6 +222,11 @@ export default function VastuPage() {
     for (const r of roomsForType) {
       if (placements[r.id]) activePlacements[r.id] = placements[r.id];
     }
+    if (showExtendedRooms) {
+      for (const er of extendedHouseholdRooms) {
+        if (placements[er.id]) activePlacements[er.id] = placements[er.id];
+      }
+    }
 
     setAuditLoading(true);
     try {
@@ -195,6 +236,8 @@ export default function VastuPage() {
         placements: activePlacements,
         language,
         cuts,
+        extensions,
+        focus_goal: focusGoal || null,
         centre_open: centreOpen,
       });
       if (res) {
@@ -563,6 +606,100 @@ export default function VastuPage() {
                   </div>
                 </div>
 
+                {/* Plot Extensions & Goal Investigation + 14 Extended Household Appliances */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 p-4 rounded-xl bg-surface border border-border/80">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-foreground uppercase tracking-wider">
+                        {language === "bn" ? "বর্ধিত জোন (Extended Corners)" : language === "hi" ? "बढ़े हुए ज़ोन (Extensions)" : "Extended Plot Zones (Optional)"}
+                      </span>
+                      {extensions.length > 0 && (
+                        <button type="button" onClick={() => setExtensions([])} className="text-[11px] font-semibold text-amber-600 hover:underline cursor-pointer">
+                          {language === "bn" ? "রিসেট" : language === "hi" ? "रीसेट" : "Reset"}
+                        </button>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {ZONES_LIST.map((z) => {
+                        const active = extensions.includes(z.code);
+                        return (
+                          <button
+                            key={`ext-${z.code}`}
+                            type="button"
+                            onClick={() =>
+                              setExtensions((prev) =>
+                                prev.includes(z.code) ? prev.filter((x) => x !== z.code) : [...prev, z.code]
+                              )
+                            }
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                              active
+                                ? "bg-emerald-600 text-white border-emerald-700"
+                                : "bg-surface-muted/50 text-muted-foreground border-border/80 hover:text-foreground"
+                            }`}
+                          >
+                            {z.code}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold text-foreground uppercase tracking-wider">
+                      {language === "bn" ? "জীবনের লক্ষ্য / বিশেষ সমস্যা তদন্ত (Goal Checklist)" : language === "hi" ? "जीवन लक्ष्य / समस्या जाँच (Goal Checklist)" : "Investigation Focus Goal (Optional)"}
+                    </label>
+                    <select
+                      value={focusGoal}
+                      onChange={(e) => setFocusGoal(e.target.value)}
+                      className="w-full bg-surface-muted/60 border border-input rounded-lg px-3 py-2 text-xs text-foreground font-medium"
+                    >
+                      <option value="">{language === "bn" ? "সাধারণ সম্পূর্ণ অডিট" : language === "hi" ? "सामान्य संपूर्ण ऑडिट" : "General Complete Audit"}</option>
+                      {allGoals.map((g) => (
+                        <option key={g.goal_id} value={g.goal_id}>{g.title}</option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Toggleable 14 Extended Household Appliances/Spaces */}
+                <div className="rounded-xl border border-border/80 bg-surface p-4 space-y-3">
+                  <button
+                    type="button"
+                    onClick={() => setShowExtendedRooms((s) => !s)}
+                    className="w-full flex items-center justify-between text-xs font-bold text-foreground cursor-pointer"
+                  >
+                    <span>
+                      {language === "bn"
+                        ? "অতিরিক্ত ১৪টি গৃহসামগ্রী ও যন্ত্রপাতি (ডাস্টবিন, ওয়াশিং মেশিন, আয়না, ওষুধ, সেপটিক ট্যাংক...) যোগ করুন"
+                        : language === "hi"
+                        ? "अतिरिक्त 14 घरेलू वस्तुएँ व उपकरण (कूड़ादान, वॉशिंग मशीन, दर्पण, दवा, सेप्टिक टैंक...) जोड़ें"
+                        : "Add 14 Extended Items (Dustbin, Washing Machine, Mirror, Medicine Box, Septic Tank...)"}
+                    </span>
+                    {showExtendedRooms ? <ChevronUp className="size-4" /> : <ChevronDown className="size-4" />}
+                  </button>
+                  {showExtendedRooms && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-border/60">
+                      {extendedHouseholdRooms.map((item) => (
+                        <div key={item.id} className="p-2.5 bg-surface-muted/30 rounded-xl border border-border/70 space-y-1">
+                          <label className="block text-[11px] font-semibold text-foreground truncate">{item.label}</label>
+                          <select
+                            value={placements[item.id] || ""}
+                            onChange={(e) => setPlacements({ ...placements, [item.id]: e.target.value })}
+                            className="w-full bg-surface border border-input rounded-lg px-2 py-1 text-xs text-foreground"
+                          >
+                            <option value="">{language === "bn" ? "নির্বাচন করুন" : language === "hi" ? "चुनें" : "Select Zone"}</option>
+                            {ZONES_LIST.map((z) => (
+                              <option key={z.code} value={z.code}>
+                                {language === "bn" ? z.bn : language === "hi" ? z.hi : z.en}
+                              </option>
+                            ))}
+                          </select>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
                 <Button
                   type="submit"
                   disabled={auditLoading}
@@ -758,13 +895,18 @@ export default function VastuPage() {
                   </div>
                 )}
 
-                {/* Property / Cut Notes */}
-                {(auditResult.property_notes?.length || auditResult.cut_effects?.length) ? (
+                {/* Property / Cut / Extension / Goal Notes */}
+                {(auditResult.property_notes?.length ||
+                  auditResult.cut_effects?.length ||
+                  auditResult.extension_effects?.length ||
+                  auditResult.goal_findings?.length) ? (
                   <div className="p-5 bg-amber-500/10 border border-amber-500/30 rounded-2xl space-y-2 text-xs">
                     <div className="font-bold text-amber-900 dark:text-amber-300 uppercase tracking-wider">
-                      {language === "bn" ? "বিশেষ দিকনির্দেশনা ও কাটা কোণের প্রভাব" : language === "hi" ? "विशेष वास्तु व कटे कोण का प्रभाव" : "Directional Notes & Cut Effects"}
+                      {language === "bn" ? "বিশেষ দিকনির্দেশনা, বর্ধিত অংশ, কাটা কোণ ও লক্ষ্য তদন্ত" : language === "hi" ? "विशेष दिशा-निर्देश, विस्तार, कटाव व लक्ष्य जाँच" : "Directional Notes, Extensions, Cuts & Goal Findings"}
                     </div>
-                    <ul className="space-y-1 text-foreground/90">
+                    <ul className="space-y-1.5 text-foreground/90">
+                      {(auditResult.goal_findings || []).map((g, i) => <li key={`gf-${i}`} className="font-semibold text-indigo-700 dark:text-indigo-300">★ {g}</li>)}
+                      {(auditResult.extension_effects || []).map((ex, i) => <li key={`ex-${i}`} className="text-emerald-700 dark:text-emerald-300 font-medium">◆ {ex}</li>)}
                       {(auditResult.property_notes || []).map((n, i) => <li key={`pn-${i}`}>• {n}</li>)}
                       {(auditResult.cut_effects || []).map((c, i) => <li key={`ce-${i}`} className="text-rose-700 dark:text-rose-300 font-medium">• {c}</li>)}
                     </ul>
@@ -989,7 +1131,35 @@ export default function VastuPage() {
             TAB 4: 120+ REMEDIES CATALOG
         ========================================================================= */}
         {activeTab === "remedies" && (
-          <div className="space-y-6">
+          <div className="space-y-8">
+            {/* Deepak Rajput 15 Remedy Therapies & 3 Nadis (Ida, Pingala, Sushumna) */}
+            {allTherapies.length > 0 && (
+              <div className="space-y-4">
+                <div className="text-center max-w-2xl mx-auto space-y-1">
+                  <h3 className="text-xl font-serif font-bold text-foreground">
+                    {language === "bn"
+                      ? "১৫টি অ্যাডভান্সড বাস্তু থেরাপি, ধাতু/রত্নদীপ গ্রিড ও ৩ নাড়ী (Deepak Rajput)"
+                      : language === "hi"
+                      ? "15 एडवांस्ड वास्तु थेरेपी, धातु/रत्नदीप ग्रिड व 3 नाड़ी (Deepak Rajput)"
+                      : "15 Deepak Rajput Vastu Therapies, Dhatu/Ratnadeep Grid & 3 Nadis"}
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {allTherapies.map((th) => (
+                    <div key={th.therapy_id} className="card-surface p-4 rounded-xl border border-amber-500/25 space-y-1.5 text-xs">
+                      <div className="flex items-center justify-between">
+                        <span className="font-bold text-amber-700 dark:text-amber-300">#{th.number} · {th.sanskrit_term}</span>
+                      </div>
+                      <h4 className="font-bold text-sm text-foreground">{th.name}</h4>
+                      <p className="text-amber-800 dark:text-amber-200 font-semibold">{th.focus}</p>
+                      <p className="text-foreground/85 leading-relaxed">{th.application}</p>
+                      <p className="text-[11px] text-rose-600 dark:text-rose-400">⚠ {th.caution}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <div className="flex flex-col sm:flex-row gap-3 items-center justify-between">
               <div className="relative w-full sm:max-w-sm">
                 <Search className="absolute left-3 top-2.5 size-4 text-muted-foreground" />

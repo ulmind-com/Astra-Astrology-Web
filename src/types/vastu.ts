@@ -71,6 +71,8 @@ export interface VastuAuditRequest {
   placements: Record<string, string>;
   language?: VastuLanguage;
   cuts?: string[];
+  extensions?: string[];
+  focus_goal?: string | null;
   centre_open?: boolean | null;
 }
 
@@ -90,6 +92,8 @@ export interface VastuAuditResponse {
   plan_score_grade?: string;
   plan_score_items?: PlanScoreItem[];
   cut_effects?: string[];
+  extension_effects?: string[];
+  goal_findings?: string[];
   language?: string;
 }
 
@@ -277,4 +281,29 @@ export interface GramarambhaResponse {
   overall_verdict: string;
   methods: GramarambhaMethodResult[];
   language: string;
+}
+
+export interface VastuTherapyItem {
+  therapy_id: string;
+  number: number;
+  name: string;
+  sanskrit_term: string;
+  focus: string;
+  application: string;
+  caution: string;
+}
+
+export interface VastuGoalChecklist {
+  goal_id: string;
+  title: string;
+  key_zones: string[];
+  checkpoints: string[];
+}
+
+export interface VastuPlotGuideItem {
+  guide_id: string;
+  category: string;
+  name: string;
+  status: "auspicious" | "inauspicious" | "remedy";
+  description: string;
 }

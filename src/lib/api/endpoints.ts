@@ -256,6 +256,9 @@ export const endpoints = {
     astrovastuChart: "/vastu/astrovastu/chart",
     devtas: "/vastu/devtas",
     gramarambha: "/vastu/gramarambha",
+    therapies: "/vastu/therapies",
+    goals: "/vastu/goals",
+    plotGuide: "/vastu/plot-guide",
   },
   cms: {
     homepage: "/cms/homepage",

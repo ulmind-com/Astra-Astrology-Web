@@ -27,7 +27,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui";
 import { vastuApi } from "@/lib/api";
-import type { AyadiCalculationResponse, GramarambhaResponse } from "@/types/vastu";
+import type { AyadiCalculationResponse, GramarambhaResponse, VastuPlotGuideItem } from "@/types/vastu";
 import type { AstrologyLanguage } from "@/types";
 import { VASTU_I18N } from "@/lib/vastu-translations";
 
@@ -487,17 +487,24 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
   );
   const [loading, setLoading] = React.useState(false);
 
-  // Gramarambha (City/Town compatibility)
+  // Gramarambha (City/Town compatibility) & Plot Guide
   const [personName, setPersonName] = React.useState("Raman");
   const [cityName, setCityName] = React.useState("Kolkata");
   const [gramResult, setGramResult] = React.useState<GramarambhaResponse | null>(null);
   const [gramLoading, setGramLoading] = React.useState(false);
+  const [plotGuide, setPlotGuide] = React.useState<VastuPlotGuideItem[]>([]);
 
   React.useEffect(() => {
     vastuApi
       .calculateAyadi({ length, width, unit, language, owner_nakshatra: ownerNakshatra })
       .then((res) => {
         if (res) setResult(res);
+      })
+      .catch(() => {});
+    vastuApi
+      .getPlotGuide(language)
+      .then((res) => {
+        if (res) setPlotGuide(res);
       })
       .catch(() => {});
   }, [language]);
@@ -1395,6 +1402,41 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
               </div>
             )}
           </div>
+
+          {/* Plot Slopes, Veedhi Shoola, Door Vedhas & Site Soil Tests (Essentials of Vastu) */}
+          {plotGuide.length > 0 && (
+            <div className="rounded-2xl bg-surface border border-border p-5 sm:p-6 space-y-4 print:hidden">
+              <div className="border-b border-border/60 pb-3">
+                <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <Compass className="size-4 text-amber-500" />
+                  <span>
+                    {language === "bn"
+                      ? "প্লটের ঢাল, বীথি শূল, ১৬ বেধ ও মাটি পরীক্ষা (Essentials of Vastu)"
+                      : language === "hi"
+                      ? "भूखंड ढलान, वीथी शूल, 16 वेध व भूमि परीक्षण (Essentials of Vastu)"
+                      : "Plot Slope, Veedhi Shoola, 16 Vedhas & Site Soil Guide (Essentials of Vastu)"}
+                  </span>
+                </h4>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {plotGuide.map((pg) => (
+                  <div
+                    key={pg.guide_id}
+                    className={`p-4 rounded-xl border space-y-1.5 text-xs ${
+                      pg.status === "auspicious"
+                        ? "bg-emerald-500/5 border-emerald-500/30"
+                        : pg.status === "inauspicious"
+                        ? "bg-rose-500/5 border-rose-500/30"
+                        : "bg-amber-500/5 border-amber-500/30"
+                    }`}
+                  >
+                    <p className="font-bold text-foreground">{pg.name}</p>
+                    <p className="text-muted-foreground leading-relaxed">{pg.description}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>
