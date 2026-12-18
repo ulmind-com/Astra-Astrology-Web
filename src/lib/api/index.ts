@@ -902,6 +902,20 @@ export const palmReadingApi = {
 
   detail: (id: string) => api.get<PalmReadingRecord>(endpoints.palmReading.detail(id)),
 
+  downloadPdfById: (id: string, language: "en" | "bn" | "hi" = "en", name?: string) =>
+    api.get<Blob>(endpoints.palmReading.pdfById(id), {
+      query: { language, ...(name ? { name } : {}) },
+      timeoutMs: 60000,
+    }),
+
+  generatePdf: (payload: {
+    reading_id?: string | null;
+    scan_data?: Record<string, unknown> | null;
+    subject_name?: string;
+    language: "en" | "bn" | "hi";
+  }) =>
+    api.post<Blob>(endpoints.palmReading.pdf, payload, { timeoutMs: 60000 }),
+
   /** Classical 1-year resolution palm timeline forecast */
   timelineAge: (age: number, gender: string = "male") =>
     api.get<any>(endpoints.palmReading.timelineAge, {
@@ -982,6 +996,20 @@ export const faceReadingApi = {
   mine: () => api.get<FaceReading[]>(endpoints.faceReading.mine),
 
   get: (id: string) => api.get<FaceReading>(endpoints.faceReading.detail(id)),
+
+  downloadPdfById: (id: string, language: "en" | "bn" | "hi" = "en", name?: string) =>
+    api.get<Blob>(endpoints.faceReading.pdfById(id), {
+      query: { language, ...(name ? { name } : {}) },
+      timeoutMs: 60000,
+    }),
+
+  generatePdf: (payload: {
+    reading_id?: string | null;
+    scan_data?: Record<string, unknown> | null;
+    subject_name?: string;
+    language: "en" | "bn" | "hi";
+  }) =>
+    api.post<Blob>(endpoints.faceReading.pdf, payload, { timeoutMs: 60000 }),
 
   /** Classical 100-year timeline forecast for a specific age */
   timelineAge: (age: number, gender: string = "male") =>
@@ -1558,6 +1586,9 @@ export const numerologyApi = {
 
   compareMobile: (body: MobileCompareRequest) =>
     api.post<MobileCompareResponse>(endpoints.numerology.mobileCompare, body),
+
+  correctMobile: (body: import("@/types/numerology").MobileCorrectionRequest) =>
+    api.post<import("@/types/numerology").MobileCorrectionResponse>(endpoints.numerology.mobileCorrect, body),
 
   evaluateBusiness: (body: BusinessNumerologyRequest) =>
     api.post<BusinessNumerologyResponse>(endpoints.numerology.business, body),

@@ -54,6 +54,7 @@ export interface NumerologyOptionsInput {
   calling_names_count?: number;
   compare_mobiles?: string[];
   profession?: string;
+  target_goal?: string;
   business_name?: string;
   business_industry?: string;
   vehicle_number?: string;

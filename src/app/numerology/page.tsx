@@ -52,6 +52,7 @@ import {
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
 import { NameCorrectionSection } from "@/components/numerology/name-correction";
 import { MobileComparisonSection } from "@/components/numerology/mobile-comparison";
+import { MobileCorrectionSection } from "@/components/numerology/mobile-correction";
 import { BusinessNumerologySection } from "@/components/numerology/business-numerology";
 import { VehicleBankAuditSection } from "@/components/numerology/vehicle-bank-audit";
 import {
@@ -121,6 +122,7 @@ export default function NumerologyPage() {
     | "name"
     | "name_correct"
     | "mobile"
+    | "mobile_correct"
     | "mobile_compare"
     | "business"
     | "vehicle_bank"
@@ -684,6 +686,16 @@ export default function NumerologyPage() {
                     { id: "name", label: t.tabName, icon: UserCheck },
                     { id: "name_correct", label: t.tabNameCorrect, icon: Wand2 },
                     { id: "mobile", label: t.tabMobile, icon: Phone },
+                    {
+                      id: "mobile_correct",
+                      label:
+                        language === "bn"
+                          ? "মোবাইল সংশোধন"
+                          : language === "hi"
+                          ? "मोबाइल सुधार"
+                          : "Mobile Correction",
+                      icon: Wand2,
+                    },
                     { id: "mobile_compare", label: t.tabMobileCompare, icon: Trophy },
                     { id: "business", label: t.tabBusiness, icon: Building2 },
                     { id: "vehicle_bank", label: t.tabVehicleBank, icon: Car },
@@ -1342,11 +1354,26 @@ export default function NumerologyPage() {
                     </p>
                   </div>
 
-                  <div className="px-4 py-2 bg-surface-muted/60 border border-border/80 rounded-xl text-left sm:text-right">
-                    <div className="text-[11px] text-muted-foreground">{t.auditVerdict}</div>
-                    <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
-                      {data.mobile_analysis.overall_verdict}
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                    <div className="px-4 py-2 bg-surface-muted/60 border border-border/80 rounded-xl text-left sm:text-right">
+                      <div className="text-[11px] text-muted-foreground">{t.auditVerdict}</div>
+                      <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                        {data.mobile_analysis.overall_verdict}
+                      </div>
                     </div>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setActiveTab("mobile_correct")}
+                      className="gap-1.5 font-bold"
+                    >
+                      <Wand2 className="size-3.5 text-brand-600" />
+                      {language === "bn"
+                        ? "নম্বর সংশোধন করুন →"
+                        : language === "hi"
+                        ? "नंबर सुधारें →"
+                        : "Correct Number →"}
+                    </Button>
                   </div>
                 </div>
 
@@ -1425,6 +1452,16 @@ export default function NumerologyPage() {
             )}
 
             {/* Tab 5: Missing Numbers & Remedies */}
+            {activeTab === "mobile_correct" && (
+              <MobileCorrectionSection
+                initialMobile={mobileNumber}
+                mulank={derivedNumbers.mulank}
+                bhagyank={derivedNumbers.bhagyank}
+                birthDate={birthDate}
+                language={language}
+              />
+            )}
+
             {activeTab === "remedies" && (
               <div className="rounded-2xl border border-border/80 bg-surface p-5 sm:p-7 shadow-xs space-y-5">
                 <div className="border-b border-border/70 pb-3">

@@ -411,11 +411,59 @@ export default function PalmReadingPage() {
     };
   }, [subjectName, user, syncKundli, birthDate, birthTime, biometricGender, manualHandLengthCm, referenceObjectMode, language]);
 
+  React.useEffect(() => {
+    if (language === "en" || language === "bn" || language === "hi") {
+      setPdfLang(language);
+    }
+  }, [language]);
+
+  async function handleDownloadPalmPdf() {
+    if (!result || downloadingPdf) return;
+    setDownloadingPdf(true);
+    try {
+      const resolvedSubject =
+        subjectName.trim() ||
+        (user as any)?.full_name ||
+        (user as any)?.first_name ||
+        "Seeker";
+      const blob = await palmReadingApi.generatePdf({
+        reading_id: result.reading_id ?? null,
+        scan_data: result as unknown as Record<string, unknown>,
+        subject_name: resolvedSubject,
+        language: pdfLang,
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      const safe = resolvedSubject.replace(/[^A-Za-z0-9_-]+/g, "_") || "Seeker";
+      a.download = `DivinLink_Palmistry_${safe}.pdf`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      toast.success(
+        pdfLang === "bn"
+          ? "হস্তরেখা PDF ডাউনলোড হয়েছে!"
+          : pdfLang === "hi"
+          ? "हस्तरेखा PDF डाउनलोड हो गई!"
+          : "Palmistry PDF downloaded!",
+      );
+    } catch (err: any) {
+      toast.error(err?.message || "Could not generate Palmistry PDF.");
+    } finally {
+      setDownloadingPdf(false);
+    }
+  }
+
   const fileInput = React.useRef<HTMLInputElement>(null);
   const resultsRef = React.useRef<HTMLDivElement>(null);
 
   // --- Scan mode: single hand or dual-hand bilateral scan ---
   const [scanMode, setScanMode] = React.useState<"single" | "dual">("single");
+  const [pdfLang, setPdfLang] = React.useState<"en" | "bn" | "hi">(() =>
+    language === "bn" || language === "hi" ? language : "en",
+  );
+  const [downloadingPdf, setDownloadingPdf] = React.useState(false);
   const [leftHandFile, setLeftHandFile] = React.useState<File | null>(null);
   const [leftHandPreview, setLeftHandPreview] = React.useState<string | null>(null);
   const [rightHandFile, setRightHandFile] = React.useState<File | null>(null);
@@ -2219,7 +2267,40 @@ export default function PalmReadingPage() {
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <select
+                        aria-label="Palmistry PDF Language"
+                        value={pdfLang}
+                        onChange={(e) => setPdfLang(e.target.value as "en" | "bn" | "hi")}
+                        className="rounded-xl border border-amber-300 bg-white px-2.5 py-1.5 text-xs font-bold text-stone-800 cursor-pointer"
+                      >
+                        <option value="en">PDF: English</option>
+                        <option value="bn">PDF: বাংলা</option>
+                        <option value="hi">PDF: हिन्दी</option>
+                      </select>
+                      <Button
+                        size="sm"
+                        disabled={downloadingPdf}
+                        onClick={() => void handleDownloadPalmPdf()}
+                        className="gap-1.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-stone-950 font-bold hover:from-amber-600 hover:to-yellow-500 cursor-pointer"
+                      >
+                        {downloadingPdf ? (
+                          <Loader2 className="size-3.5 animate-spin" />
+                        ) : (
+                          <Download className="size-3.5" />
+                        )}
+                        {downloadingPdf
+                          ? language === "bn"
+                            ? "তৈরি হচ্ছে..."
+                            : language === "hi"
+                            ? "बन रही है..."
+                            : "Generating..."
+                          : language === "bn"
+                          ? "বিস্তারিত PDF ডাউনলোড"
+                          : language === "hi"
+                          ? "विस्तृत PDF डाउनलोड"
+                          : "Download PDF Report"}
+                      </Button>
                       <Button
                         variant="outline"
                         size="sm"

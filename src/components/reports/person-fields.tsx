@@ -386,6 +386,7 @@ export interface NumerologyExtrasDraft {
   callingNamesText: string;
   compareMobilesText: string;
   profession: string;
+  targetGoal: string;
   businessName: string;
   businessIndustry: string;
   vehicleNumber: string;
@@ -398,6 +399,7 @@ export function emptyNumerologyExtras(): NumerologyExtrasDraft {
     callingNamesText: "",
     compareMobilesText: "",
     profession: "",
+    targetGoal: "general",
     businessName: "",
     businessIndustry: "technology",
     vehicleNumber: "",
@@ -446,6 +448,7 @@ export function toNumerologyOptionsInput(
     callingNames.length > 0 ||
     compareMobiles.length > 0 ||
     Boolean(extras.profession.trim()) ||
+    Boolean(extras.targetGoal && extras.targetGoal !== "general") ||
     Boolean(extras.businessName.trim()) ||
     Boolean(extras.vehicleNumber.trim()) ||
     Boolean(extras.bankAccountNumber.trim()) ||
@@ -457,6 +460,7 @@ export function toNumerologyOptionsInput(
     calling_names: callingNames.length ? callingNames : undefined,
     compare_mobiles: compareMobiles.length ? compareMobiles : undefined,
     profession: extras.profession.trim() || undefined,
+    target_goal: extras.targetGoal && extras.targetGoal !== "general" ? extras.targetGoal : undefined,
     business_name: extras.businessName.trim() || undefined,
     business_industry: extras.businessName.trim() ? extras.businessIndustry || "technology" : undefined,
     vehicle_number: extras.vehicleNumber.trim() || undefined,
@@ -467,8 +471,9 @@ export function toNumerologyOptionsInput(
 
 const EXTRA_LABELS = {
   en: {
-    toggle: "Optional Audits: Calling Names, Compare Numbers, Business, Vehicle & Bank",
-    sub: "Add any extra details you want evaluated inside this PDF report (no extra charge).",
+    toggle: "Full Numerology Profile: Calling Names, Mobile Correction Goal, Compare SIMs, Business, Vehicle & Bank",
+    sub: "Fill any of these fields to include them in your PDF dossier along with automatic Lucky Mobile Number Correction suggestions.",
+    goal: "Primary Focus / Mobile Correction Goal",
     calling: "Calling / Nicknames (comma-separated)",
     callingPh: "e.g. Sam, Sunny",
     compare: "Extra 10-digit Mobile Numbers to Compare",
@@ -484,8 +489,9 @@ const EXTRA_LABELS = {
     year: "Target Prediction Year",
   },
   bn: {
-    toggle: "ঐচ্ছিক বিশ্লেষণ: ডাকনাম, একাধিক মোবাইল তুলনা, ব্যবসা, গাড়ি ও ব্যাংক",
-    sub: "রিপোর্টে যুক্ত করতে চাইলে নিচের তথ্যগুলো দিন (অতিরিক্ত কোনো চার্জ নেই)।",
+    toggle: "সম্পূর্ণ নিউমেরোলজি তথ্য: ডাকনাম, মোবাইল সংশোধন লক্ষ্য, একাধিক নম্বর, ব্যবসা, গাড়ি ও ব্যাংক",
+    sub: "নিচের যেকোনো তথ্য দিন — রিপোর্টে স্বয়ংক্রিয় শুভ মোবাইল নম্বর সংশোধন পরামর্শসহ সব যুক্ত থাকবে।",
+    goal: "মূল লক্ষ্য / মোবাইল কারেকশন ফোকাস",
     calling: "ডাকনাম / প্রচলিত নাম (কমা দিয়ে)",
     callingPh: "যেমন: সোনা, বাবু",
     compare: "তুলনার জন্য অতিরিক্ত ১০ অঙ্কের মোবাইল নম্বর",
@@ -501,8 +507,9 @@ const EXTRA_LABELS = {
     year: "ভবিষ্যৎবাণীর বছর",
   },
   hi: {
-    toggle: "वैकल्पिक जाँच: उपनाम, अतिरिक्त मोबाइल तुलना, व्यवसाय, वाहन और बैंक",
-    sub: "इस PDF रिपोर्ट में शामिल करने के लिए अतिरिक्त विवरण जोड़ें (कोई अतिरिक्त शुल्क नहीं)।",
+    toggle: "पूर्ण अंक ज्योतिष विवरण: उपनाम, मोबाइल सुधार लक्ष्य, सिम तुलना, व्यवसाय, वाहन और बैंक",
+    sub: "रिपोर्ट में शामिल करने के लिए ये विवरण भरें — शुभ मोबाइल नंबर सुधार सुझाव स्वचालित रूप से जुड़ेंगे।",
+    goal: "मुख्य लक्ष्य / मोबाइल सुधार उद्देश्य",
     calling: "पुकारने के नाम / उपनाम (कॉमा से अलग)",
     callingPh: "जैसे: सोनू, सैम",
     compare: "तुलना के लिए अतिरिक्त 10-अंकीय मोबाइल नंबर",
@@ -528,7 +535,7 @@ export function NumerologyExtraFields({
   onChange: (next: NumerologyExtrasDraft) => void;
   lang: ReportLang;
 }) {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(true);
   const L = EXTRA_LABELS[lang];
   const set = <K extends keyof NumerologyExtrasDraft>(key: K, v: NumerologyExtrasDraft[K]) =>
     onChange({ ...value, [key]: v });
@@ -553,19 +560,40 @@ export function NumerologyExtraFields({
 
       {open && (
         <div className="mt-4 space-y-3 border-t border-amber-100 pt-4 text-xs">
-          <div>
-            <label htmlFor="num-calling" className="mb-1 block font-semibold text-stone-700">
-              {L.calling}
-            </label>
-            <input
-              id="num-calling"
-              type="text"
-              maxLength={120}
-              placeholder={L.callingPh}
-              value={value.callingNamesText}
-              onChange={(e) => set("callingNamesText", e.target.value)}
-              className={INPUT}
-            />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label htmlFor="num-calling" className="mb-1 block font-semibold text-stone-700">
+                {L.calling}
+              </label>
+              <input
+                id="num-calling"
+                type="text"
+                maxLength={120}
+                placeholder={L.callingPh}
+                value={value.callingNamesText}
+                onChange={(e) => set("callingNamesText", e.target.value)}
+                className={INPUT}
+              />
+            </div>
+            <div>
+              <label htmlFor="num-goal" className="mb-1 block font-semibold text-stone-700">
+                {L.goal}
+              </label>
+              <select
+                id="num-goal"
+                value={value.targetGoal}
+                onChange={(e) => set("targetGoal", e.target.value)}
+                className={INPUT}
+              >
+                <option value="general">All-Round Balance + Mobile Correction</option>
+                <option value="wealth">Wealth &amp; Money Flow</option>
+                <option value="business">Business Growth</option>
+                <option value="career">Job / Promotion / Govt</option>
+                <option value="marriage">Marriage &amp; Relationships</option>
+                <option value="foreign">Foreign Settlement / Travel</option>
+                <option value="education">Education &amp; Research</option>
+              </select>
+            </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">

@@ -101,6 +101,7 @@ export function ReportProductView({ slug }: { slug: string }) {
         if (incOpts?.calling_names?.length) nextExtras.callingNamesText = incOpts.calling_names.join(", ");
         if (incOpts?.compare_mobiles?.length) nextExtras.compareMobilesText = incOpts.compare_mobiles.join(", ");
         if (incOpts?.profession) nextExtras.profession = incOpts.profession;
+        if (incOpts?.target_goal) nextExtras.targetGoal = incOpts.target_goal;
         if (incOpts?.business_name) nextExtras.businessName = incOpts.business_name;
         if (incOpts?.business_industry) nextExtras.businessIndustry = incOpts.business_industry;
         if (incOpts?.vehicle_number) nextExtras.vehicleNumber = incOpts.vehicle_number;

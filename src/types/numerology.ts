@@ -519,3 +519,46 @@ export interface VehicleBankAuditResponse {
   remedy_bn: string;
 }
 
+export interface MobileCorrectionRequest {
+  mobile_number: string;
+  mulank?: number;
+  bhagyank?: number;
+  birth_date?: string;
+  profession?: string;
+  target_goal?: string;
+  language?: "en" | "bn" | "hi";
+}
+
+export interface MobileCorrectionSuggestion {
+  suggested_number: string;
+  prefix_kept: string;
+  new_suffix: string;
+  change_scope: "last_4" | "last_6";
+  new_total_sum: number;
+  new_single_digit: number;
+  compound_quality: string;
+  compatibility_score: number;
+  grade: string;
+  positive_pairs_added: string[];
+  missing_dob_filled: number[];
+  why_lucky: string;
+}
+
+export interface MobileCorrectionResponse {
+  original_number: string;
+  original_total_sum: number;
+  original_single_digit: number;
+  original_score: number;
+  needs_correction: boolean;
+  issues_found: string[];
+  recommended_roots: number[];
+  recommended_compounds: number[];
+  digits_to_prioritize: number[];
+  digits_to_avoid: number[];
+  suggestions: MobileCorrectionSuggestion[];
+  non_change_remedies: string[];
+  switching_protocol: string[];
+  charging_direction: string;
+  lucky_pins: Array<{ length: number; pin_suggestion: string; root_total: number; note?: string }>;
+}
+

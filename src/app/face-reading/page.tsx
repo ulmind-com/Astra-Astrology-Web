@@ -25,6 +25,7 @@ import {
   Clock,
   Compass,
   Crosshair,
+  Download,
   Eye,
   Flame,
   Globe,
@@ -1204,6 +1205,12 @@ function Reading({
   const [activeTab, setActiveTab] = React.useState<ReadingTab>("features");
   const [viewMode, setViewMode] = React.useState<"grouped" | "primary">("grouped");
   const [showBiometrics, setShowBiometrics] = React.useState(false);
+  const [pdfLang, setPdfLang] = React.useState<"en" | "bn" | "hi">(language);
+  const [downloadingPdf, setDownloadingPdf] = React.useState(false);
+
+  React.useEffect(() => {
+    setPdfLang(language);
+  }, [language]);
 
   // Group sections by canonical Vedic facial feature order
   const groupedFeatures = React.useMemo(() => {
@@ -1303,6 +1310,74 @@ function Reading({
             : "facial features analyzed with Samudrik Shastra"}
           {reading.coins_charged > 0 && ` · ${reading.coins_charged} ${ui.coinsDebited}`}
         </p>
+
+        {/* Download Detailed Face Reading PDF (PyMuPDF A4 Dossier) */}
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <select
+            aria-label="Face Reading PDF Language"
+            value={pdfLang}
+            onChange={(e) => setPdfLang(e.target.value as "en" | "bn" | "hi")}
+            className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-bold text-stone-800 cursor-pointer"
+          >
+            <option value="en">PDF: English</option>
+            <option value="bn">PDF: বাংলা</option>
+            <option value="hi">PDF: हिन्दी</option>
+          </select>
+          <Button
+            size="sm"
+            disabled={downloadingPdf}
+            onClick={async () => {
+              setDownloadingPdf(true);
+              try {
+                const payloadData: Record<string, unknown> = {
+                  ...(reading as unknown as Record<string, unknown>),
+                  ...(scanResult ? (scanResult as unknown as Record<string, unknown>) : {}),
+                };
+                const subj = resolvedSubjectName || "Seeker";
+                const blob = await faceReadingApi.generatePdf({
+                  reading_id: reading.id,
+                  scan_data: payloadData,
+                  subject_name: subj,
+                  language: pdfLang,
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                const safe = subj.replace(/[^A-Za-z0-9_-]+/g, "_") || "Seeker";
+                a.download = `DivinLink_FaceReading_${safe}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                toast.success(
+                  pdfLang === "bn"
+                    ? "ফেস রিডিং PDF ডাউনলোড হয়েছে!"
+                    : pdfLang === "hi"
+                    ? "फेस रीडिंग PDF डाउनलोड हो गई!"
+                    : "Face Reading PDF downloaded!",
+                );
+              } catch (err: any) {
+                toast.error(err?.message || "Could not generate Face Reading PDF.");
+              } finally {
+                setDownloadingPdf(false);
+              }
+            }}
+            className="gap-1.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-stone-950 font-bold hover:from-amber-600 hover:to-yellow-500 cursor-pointer"
+          >
+            {downloadingPdf ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
+            {downloadingPdf
+              ? isBn
+                ? "PDF তৈরি হচ্ছে..."
+                : isHi
+                ? "PDF बन रही है..."
+                : "Generating PDF..."
+              : isBn
+              ? "বিস্তারিত PDF ডাউনলোড"
+              : isHi
+              ? "विस्तृत PDF डाउनलोड"
+              : "Download PDF Report"}
+          </Button>
+        </div>
 
         {/* 6-Tab Navigation Bar */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-t border-ink-900/10 pt-3 no-scrollbar">
