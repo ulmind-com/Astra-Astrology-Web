@@ -114,3 +114,23 @@ export function debounce<A extends unknown[]>(fn: (...args: A) => void, ms = 300
     timer = setTimeout(() => fn(...args), ms);
   };
 }
+
+/** Null-safe `URL.createObjectURL` wrapper that never throws `Overload resolution failed`. */
+export function createSafeObjectUrl(input: unknown): string | null {
+  if (typeof URL === "undefined" || typeof URL.createObjectURL !== "function") return null;
+  if (typeof Blob === "undefined" || !(input instanceof Blob)) return null;
+  try {
+    return URL.createObjectURL(input);
+  } catch {
+    return null;
+  }
+}
+
+export function readBlobAsDataUrl(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
+    reader.onerror = () => reject(reader.error ?? new Error("Could not read media blob."));
+    reader.readAsDataURL(blob);
+  });
+}

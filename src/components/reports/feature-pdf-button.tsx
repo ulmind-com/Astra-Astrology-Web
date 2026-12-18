@@ -5,7 +5,7 @@ import * as React from "react";
 import { toast } from "sonner";
 
 import { downloadFeaturePdf } from "@/lib/api";
-import { cn } from "@/lib/utils";
+import { cn, createSafeObjectUrl } from "@/lib/utils";
 import { useLanguage } from "@/providers/language-provider";
 
 export type PdfLang = "en" | "bn" | "hi";
@@ -49,7 +49,8 @@ export function FeaturePdfButton({
     try {
       const payload = getPayload(pdfLang);
       const blob = await downloadFeaturePdf(endpoint, payload);
-      const url = URL.createObjectURL(blob);
+      const url = createSafeObjectUrl(blob);
+      if (!url) throw new Error("Could not prepare PDF download.");
       const a = document.createElement("a");
       a.href = url;
       const cleanPrefix = filenamePrefix.replace(/[^A-Za-z0-9_-]+/g, "_") || "Report";

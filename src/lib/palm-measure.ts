@@ -537,9 +537,13 @@ export function captureFrame(
   targetAspectRatio: number = 3 / 4,
 ): Promise<Blob> {
   return new Promise((resolve, reject) => {
+    if (!video || video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+      reject(new Error("Camera frame is not ready yet. Please hold steady and try again."));
+      return;
+    }
     const canvas = document.createElement("canvas");
-    const vw = video.videoWidth || 1280;
-    const vh = video.videoHeight || 720;
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
     const videoAspect = vw / vh;
 
     let sx = 0;
@@ -572,7 +576,10 @@ export function captureFrame(
 
     ctx.drawImage(video, sx, sy, sw, sh, 0, 0, sw, sh);
     canvas.toBlob(
-      (blob) => (blob ? resolve(blob) : reject(new Error("The frame could not be encoded."))),
+      (blob) =>
+        blob instanceof Blob && blob.size > 0
+          ? resolve(blob)
+          : reject(new Error("The frame could not be encoded.")),
       "image/jpeg",
       // High quality: creases are fine details, 0.95 preserves sub-pixel edges
       0.95,

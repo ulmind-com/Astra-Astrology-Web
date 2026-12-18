@@ -69,7 +69,7 @@ import {
   I18N_UI,
   translateReadingSection,
 } from "@/lib/face-reading-i18n";
-import { cn } from "@/lib/utils";
+import { cn, createSafeObjectUrl, readBlobAsDataUrl } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import type { CoupleMatchResult, FaceReading, FaceScanResponse } from "@/types";
@@ -287,11 +287,16 @@ export default function FaceReadingPage() {
             enableKundliSync={enableKundliSync}
             setEnableKundliSync={setEnableKundliSync}
             onMeasuring={() => setStage("measuring")}
-            onScanImage={(img, bDetails) => {
-              setScanPhoto({
-                url: URL.createObjectURL(img),
-                source: img instanceof File ? "upload" : "camera",
-              });
+            onScanImage={async (img, bDetails) => {
+              const url =
+                createSafeObjectUrl(img) ??
+                (img instanceof Blob ? await readBlobAsDataUrl(img).catch(() => "") : "");
+              if (url) {
+                setScanPhoto({
+                  url,
+                  source: img instanceof File ? "upload" : "camera",
+                });
+              }
               scanMutation.mutate({ image: img, birthDetails: bDetails });
             }}
             onCancelled={() => setStage("intro")}
@@ -1342,7 +1347,8 @@ function Reading({
                   subject_name: subj,
                   language: pdfLang,
                 });
-                const url = URL.createObjectURL(blob);
+                const url = createSafeObjectUrl(blob);
+                if (!url) throw new Error("Could not prepare PDF download.");
                 const a = document.createElement("a");
                 a.href = url;
                 const safe = subj.replace(/[^A-Za-z0-9_-]+/g, "_") || "Seeker";
@@ -2805,21 +2811,21 @@ function CoupleMatchView({
   const [loading, setLoading] = React.useState(false);
   const [result, setResult] = React.useState<CoupleMatchResult | null>(null);
 
-  const handlePartnerAFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePartnerAFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       setPartnerABlob(file);
-      const url = URL.createObjectURL(file);
-      setPartnerAImg(url);
+      const url = createSafeObjectUrl(file) ?? (await readBlobAsDataUrl(file).catch(() => ""));
+      if (url) setPartnerAImg(url);
     }
   };
 
-  const handlePartnerBFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePartnerBFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       setPartnerBBlob(file);
-      const url = URL.createObjectURL(file);
-      setPartnerBImg(url);
+      const url = createSafeObjectUrl(file) ?? (await readBlobAsDataUrl(file).catch(() => ""));
+      if (url) setPartnerBImg(url);
     }
   };
 

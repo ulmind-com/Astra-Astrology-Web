@@ -81,7 +81,7 @@ import {
   loadPersonalHandScale,
   type PersonalHandScaleRecord,
 } from "@/lib/personal-hand-scale";
-import { cn } from "@/lib/utils";
+import { cn, createSafeObjectUrl, readBlobAsDataUrl } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
 import { NameVibrationCard } from "@/components/astro/name-vibration-card";
@@ -432,7 +432,8 @@ export default function PalmReadingPage() {
         subject_name: resolvedSubject,
         language: pdfLang,
       });
-      const url = URL.createObjectURL(blob);
+      const url = createSafeObjectUrl(blob);
+      if (!url) throw new Error("Could not prepare PDF download in this browser.");
       const a = document.createElement("a");
       a.href = url;
       const safe = resolvedSubject.replace(/[^A-Za-z0-9_-]+/g, "_") || "Seeker";
@@ -661,6 +662,10 @@ export default function PalmReadingPage() {
     if (!validateSeekerDetails()) return;
     setCameraError(null);
     setResult(null);
+    setPreview((old) => {
+      if (old?.startsWith("blob:")) URL.revokeObjectURL(old);
+      return null;
+    });
     burstSamplesRef.current = [];
     setBurstCount(0);
     setAutoCountdown(null);
@@ -793,9 +798,10 @@ export default function PalmReadingPage() {
 
     burstSamplesRef.current = [];
     setBurstCount(0);
+    const previewUrl = createSafeObjectUrl(file) ?? (await readBlobAsDataUrl(file));
     setPreview((old) => {
       if (old?.startsWith("blob:")) URL.revokeObjectURL(old);
-      return URL.createObjectURL(file);
+      return previewUrl;
     });
     setResult(null);
     setScanning(true);
@@ -853,25 +859,31 @@ export default function PalmReadingPage() {
       reader.readAsDataURL(file);
     });
 
-  const handleLeftFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleLeftFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setLeftHandFile(file);
-    setLeftHandPreview((old) => {
-      if (old?.startsWith("blob:")) URL.revokeObjectURL(old);
-      return URL.createObjectURL(file);
-    });
+    const url = createSafeObjectUrl(file) ?? (await readBlobAsDataUrl(file).catch(() => ""));
+    if (url) {
+      setLeftHandPreview((old) => {
+        if (old?.startsWith("blob:")) URL.revokeObjectURL(old);
+        return url;
+      });
+    }
     toast.success(t.handSelectedSuccess);
   };
 
-  const handleRightFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleRightFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setRightHandFile(file);
-    setRightHandPreview((old) => {
-      if (old?.startsWith("blob:")) URL.revokeObjectURL(old);
-      return URL.createObjectURL(file);
-    });
+    const url = createSafeObjectUrl(file) ?? (await readBlobAsDataUrl(file).catch(() => ""));
+    if (url) {
+      setRightHandPreview((old) => {
+        if (old?.startsWith("blob:")) URL.revokeObjectURL(old);
+        return url;
+      });
+    }
     toast.success(t.handSelectedSuccess);
   };
 
@@ -1049,11 +1061,17 @@ export default function PalmReadingPage() {
 
     try {
       const blob = await captureFrame(element);
+      if (typeof Blob === "undefined" || !(blob instanceof Blob) || blob.size === 0) {
+        throw new Error("Could not capture a valid camera frame.");
+      }
+      const previewUrl = createSafeObjectUrl(blob) ?? (await readBlobAsDataUrl(blob));
       stopCamera();
-      await scanBlob(blob, URL.createObjectURL(blob));
+      capturingRef.current = true;
+      await scanBlob(blob, previewUrl);
     } catch (error) {
-      capturingRef.current = false;
       toast.error(error instanceof Error ? error.message : "Failed to capture photo.");
+    } finally {
+      capturingRef.current = false;
     }
   }, [scanBlob, scanning, stopCamera]);
 
