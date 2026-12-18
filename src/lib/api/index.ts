@@ -1708,7 +1708,7 @@ export const cmsApi = {
 };
 
 export const tarotApi = {
-  getDeck: (params?: { arcana?: string; suit?: string; lang?: string }) =>
+  getDeck: (params?: { arcana?: string; suit?: string; element?: string; yes_no?: string; q?: string; lang?: string }) =>
     api.get<TarotCard[]>(endpoints.tarot.deck, { query: params, auth: false }),
   getCard: (id: string, lang?: string) =>
     api.get<TarotCard>(endpoints.tarot.card(id), { query: lang ? { lang } : undefined, auth: false }),
@@ -1720,6 +1720,8 @@ export const tarotApi = {
     api.post<TarotDrawResponse>(endpoints.tarot.draw, body),
   daily: (body: DailyTarotRequest) =>
     api.post<TarotDrawResponse>(endpoints.tarot.daily, body, { auth: false }),
+  random: (params?: { category?: string; lang?: string; question?: string }) =>
+    api.get<TarotDrawResponse>("/tarot/random", { query: params, auth: false }),
   getProfileResonance: () =>
     api.get<TarotProfileResonance>(endpoints.tarot.profileResonance),
   getHistory: (limit = 20) =>

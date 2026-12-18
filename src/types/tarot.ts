@@ -32,7 +32,13 @@ export interface TarotCard {
   timing_season?: string | null;
   timing_speed?: string | null;
   yes_no?: string | null;
+  yes_no_summary?: string | null;
   one_liner?: string | null;
+  rank?: string | null;
+  decan?: number | null;
+  western_dates?: string | null;
+  elemental_dignity?: string | null;
+  image_url?: string | null;
   archetype_tag?: string | null;
   space_element?: string | null;
   court_persona?: string | null;
@@ -78,7 +84,13 @@ export interface DrawnCardDetail {
   timing_speed?: string | null;
   yes_no?: string | null;
   yes_no_polarity?: number;
+  yes_no_summary?: string | null;
   one_liner?: string | null;
+  rank?: string | null;
+  decan?: number | null;
+  western_dates?: string | null;
+  elemental_dignity?: string | null;
+  image_url?: string | null;
   archetype_tag?: string | null;
   space_element?: string | null;
   court_persona?: string | null;

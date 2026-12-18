@@ -165,6 +165,8 @@ export default function TarotPage() {
   const [searchQuery, setSearchQuery] = React.useState("");
   const [filterArcana, setFilterArcana] = React.useState<"all" | "major" | "minor">("all");
   const [filterSuit, setFilterSuit] = React.useState<"all" | "wands" | "cups" | "swords" | "pentacles">("all");
+  const [filterElement, setFilterElement] = React.useState<"all" | "fire" | "water" | "air" | "earth">("all");
+  const [filterYesNo, setFilterYesNo] = React.useState<"all" | "YES" | "MAYBE" | "NO">("all");
   const [selectedExplorerCard, setSelectedExplorerCard] = React.useState<TarotCard | null>(null);
   const [explorerAspect, setExplorerAspect] = React.useState<QuestionCategory>("general");
 
@@ -263,6 +265,30 @@ export default function TarotPage() {
     setTimeout(() => {
       setIsShuffling(false);
     }, 800);
+  };
+
+  // Quick Random 1-Card Yes/No Oracle (/tarot/random)
+  const handleQuickYesNoPull = async () => {
+    try {
+      setDailyLoading(true);
+      const res = await tarotApi.random({
+        category,
+        lang: language,
+        question: question.trim() || undefined,
+      });
+      if (res && res.drawn_cards) {
+        setSelectedSpreadId("daily_guidance");
+        setReadingResult(res);
+        setFlippedCards([true]);
+        setMainTab("reading");
+        setStep(4);
+        fireCelestialConfetti();
+      }
+    } catch (err: any) {
+      toast.error(err?.message || "Could not draw Yes/No card.");
+    } finally {
+      setDailyLoading(false);
+    }
   };
 
   // Fetch Deterministic Card of the Day (/tarot/daily)
@@ -388,17 +414,25 @@ export default function TarotPage() {
     return deck.filter((c) => {
       if (filterArcana !== "all" && c.arcana !== filterArcana) return false;
       if (filterSuit !== "all" && c.suit !== filterSuit) return false;
+      if (filterElement !== "all" && (c.element || "").toLowerCase() !== filterElement) return false;
+      if (filterYesNo !== "all") {
+        const yn = (c.yes_no || "").toUpperCase();
+        if (filterYesNo === "YES" && (!yn.startsWith("YES") || yn.includes("MAYBE"))) return false;
+        if (filterYesNo === "MAYBE" && !yn.includes("MAYBE")) return false;
+        if (filterYesNo === "NO" && !yn.startsWith("NO")) return false;
+      }
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
         const matchName = c.name.toLowerCase().includes(q);
         const matchLoc = (CARD_NAMES_LOCALIZED[language]?.[c.id] || "").toLowerCase().includes(q);
         const matchAstro = c.astrology.toLowerCase().includes(q);
         const matchGraha = c.vedic_graha.toLowerCase().includes(q);
-        if (!matchName && !matchLoc && !matchAstro && !matchGraha) return false;
+        const matchKw = (c.upright?.keywords || []).some((k) => k.toLowerCase().includes(q));
+        if (!matchName && !matchLoc && !matchAstro && !matchGraha && !matchKw) return false;
       }
       return true;
     });
-  }, [deck, filterArcana, filterSuit, searchQuery, language]);
+  }, [deck, filterArcana, filterSuit, filterElement, filterYesNo, searchQuery, language]);
 
   const spreadList = Object.values(
     SPREADS_METADATA_I18N[language] || SPREADS_METADATA_I18N.en
@@ -625,24 +659,41 @@ export default function TarotPage() {
                       </p>
                     </div>
                   </div>
-                  <Button
-                    onClick={handleQuickDailyCard}
-                    disabled={dailyLoading}
-                    className="bg-[#f39419] hover:bg-amber-400 text-stone-950 font-extrabold px-5 py-2.5 rounded-full shrink-0 cursor-pointer"
-                  >
-                    {dailyLoading ? (
-                      <RotateCw className="w-4 h-4 animate-spin mr-1.5" />
-                    ) : (
-                      <Eye className="w-4 h-4 mr-1.5" />
-                    )}
-                    <span>
-                      {language === "bn"
-                        ? "আজকের কার্ড দেখুন"
-                        : language === "hi"
-                        ? "आज का कार्ड देखें"
-                        : "Draw Daily Card"}
-                    </span>
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                    <Button
+                      onClick={handleQuickDailyCard}
+                      disabled={dailyLoading}
+                      className="bg-[#f39419] hover:bg-amber-400 text-stone-950 font-extrabold px-5 py-2.5 rounded-full cursor-pointer"
+                    >
+                      {dailyLoading ? (
+                        <RotateCw className="w-4 h-4 animate-spin mr-1.5" />
+                      ) : (
+                        <Eye className="w-4 h-4 mr-1.5" />
+                      )}
+                      <span>
+                        {language === "bn"
+                          ? "আজকের কার্ড দেখুন"
+                          : language === "hi"
+                          ? "आज का कार्ड देखें"
+                          : "Draw Daily Card"}
+                      </span>
+                    </Button>
+                    <Button
+                      onClick={handleQuickYesNoPull}
+                      disabled={dailyLoading}
+                      variant="outline"
+                      className="border-amber-400/70 bg-amber-950/50 hover:bg-amber-900/70 text-amber-100 font-bold px-4 py-2.5 rounded-full cursor-pointer"
+                    >
+                      <Sparkles className="w-4 h-4 mr-1.5 text-amber-300" />
+                      <span>
+                        {language === "bn"
+                          ? "দ্রুত হ্যাঁ / না ড্র"
+                          : language === "hi"
+                          ? "त्वरित हाँ / नहीं कार्ड"
+                          : "Quick Yes / No"}
+                      </span>
+                    </Button>
+                  </div>
                 </div>
 
                 <div className="text-center mb-6">
@@ -1082,63 +1133,104 @@ export default function TarotPage() {
             </div>
 
             {/* Filter and Search Bar */}
-            <div className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
-              {/* Search */}
-              <div className="relative w-full md:w-80">
-                <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={
-                    language === "bn"
-                      ? "কার্ডের নাম বা গ্রহ দিয়ে খুঁজুন..."
-                      : language === "hi"
-                      ? "कार्ड का नाम या ग्रह से खोजें..."
-                      : "Search by card name, sign or graha..."
-                  }
-                  className="w-full rounded-xl border border-stone-200 bg-stone-50/60 pl-10 pr-4 py-2 text-xs text-stone-900 placeholder-stone-400 focus:border-amber-500 focus:bg-white focus:outline-none"
-                />
+            <div className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5 space-y-3 shadow-sm">
+              <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+                {/* Search */}
+                <div className="relative w-full md:w-80">
+                  <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={
+                      language === "bn"
+                        ? "কার্ডের নাম, গ্রহ বা কীওয়ার্ড দিয়ে খুঁজুন..."
+                        : language === "hi"
+                        ? "कार्ड नाम, ग्रह या कीवर्ड से खोजें..."
+                        : "Search by card name, sign, graha or keyword..."
+                    }
+                    className="w-full rounded-xl border border-stone-200 bg-stone-50/60 pl-10 pr-4 py-2 text-xs text-stone-900 placeholder-stone-400 focus:border-amber-500 focus:bg-white focus:outline-none"
+                  />
+                </div>
+
+                {/* Arcana Filter */}
+                <div className="flex items-center gap-2 flex-wrap text-xs">
+                  <span className="text-stone-500 font-semibold">
+                    {language === "bn" ? "আর্খানা:" : language === "hi" ? "आर्काना:" : "Arcana:"}
+                  </span>
+                  {(["all", "major", "minor"] as const).map((arc) => (
+                    <button
+                      key={arc}
+                      onClick={() => setFilterArcana(arc)}
+                      className={`px-3 py-1 rounded-full border capitalize transition-colors font-semibold cursor-pointer ${
+                        filterArcana === arc
+                          ? "border-amber-500 bg-[#f39419] text-stone-950 font-bold shadow-2xs"
+                          : "border-stone-200 bg-white text-stone-600 hover:text-stone-900"
+                      }`}
+                    >
+                      {arc}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Suit Filter */}
+                <div className="flex items-center gap-2 flex-wrap text-xs">
+                  <span className="text-stone-500 font-semibold">
+                    {language === "bn" ? "স্যুট:" : language === "hi" ? "सूट:" : "Suit:"}
+                  </span>
+                  {(["all", "wands", "cups", "swords", "pentacles"] as const).map((suit) => (
+                    <button
+                      key={suit}
+                      onClick={() => setFilterSuit(suit)}
+                      className={`px-3 py-1 rounded-full border capitalize transition-colors font-semibold cursor-pointer ${
+                        filterSuit === suit
+                          ? "border-amber-500 bg-[#f39419] text-stone-950 font-bold shadow-2xs"
+                          : "border-stone-200 bg-white text-stone-600 hover:text-stone-900"
+                      }`}
+                    >
+                      {suit}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              {/* Arcana Filter */}
-              <div className="flex items-center gap-2 flex-wrap text-xs">
-                <span className="text-stone-500 font-semibold">
-                  {language === "bn" ? "আর্খানা:" : language === "hi" ? "आर्काना:" : "Arcana:"}
-                </span>
-                {(["all", "major", "minor"] as const).map((arc) => (
-                  <button
-                    key={arc}
-                    onClick={() => setFilterArcana(arc)}
-                    className={`px-3 py-1 rounded-full border capitalize transition-colors font-semibold cursor-pointer ${
-                      filterArcana === arc
-                        ? "border-amber-500 bg-[#f39419] text-stone-950 font-bold shadow-2xs"
-                        : "border-stone-200 bg-white text-stone-600 hover:text-stone-900"
-                    }`}
-                  >
-                    {arc}
-                  </button>
-                ))}
-              </div>
+              {/* Element & Yes/No Polarity Filters */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-stone-100 text-xs">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-stone-500 font-semibold">
+                    {language === "bn" ? "উপাদান:" : language === "hi" ? "तत्व:" : "Element:"}
+                  </span>
+                  {(["all", "fire", "water", "air", "earth"] as const).map((el) => (
+                    <button
+                      key={el}
+                      onClick={() => setFilterElement(el)}
+                      className={`px-2.5 py-0.5 rounded-full border capitalize font-semibold cursor-pointer ${
+                        filterElement === el
+                          ? "border-amber-500 bg-amber-100 text-amber-950"
+                          : "border-stone-200 bg-white text-stone-600 hover:text-stone-900"
+                      }`}
+                    >
+                      {el === "all" ? "All" : ELEMENTS_LOCALIZED[language]?.[el.charAt(0).toUpperCase() + el.slice(1)] || el}
+                    </button>
+                  ))}
+                </div>
 
-              {/* Suit Filter */}
-              <div className="flex items-center gap-2 flex-wrap text-xs">
-                <span className="text-stone-500 font-semibold">
-                  {language === "bn" ? "স্যুট:" : language === "hi" ? "सूट:" : "Suit:"}
-                </span>
-                {(["all", "wands", "cups", "swords", "pentacles"] as const).map((suit) => (
-                  <button
-                    key={suit}
-                    onClick={() => setFilterSuit(suit)}
-                    className={`px-3 py-1 rounded-full border capitalize transition-colors font-semibold cursor-pointer ${
-                      filterSuit === suit
-                        ? "border-amber-500 bg-[#f39419] text-stone-950 font-bold shadow-2xs"
-                        : "border-stone-200 bg-white text-stone-600 hover:text-stone-900"
-                    }`}
-                  >
-                    {suit}
-                  </button>
-                ))}
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-stone-500 font-semibold">Yes / No:</span>
+                  {(["all", "YES", "MAYBE", "NO"] as const).map((yn) => (
+                    <button
+                      key={yn}
+                      onClick={() => setFilterYesNo(yn)}
+                      className={`px-2.5 py-0.5 rounded-full border font-bold cursor-pointer ${
+                        filterYesNo === yn
+                          ? "border-indigo-500 bg-indigo-100 text-indigo-950"
+                          : "border-stone-200 bg-white text-stone-600 hover:text-stone-900"
+                      }`}
+                    >
+                      {yn === "all" ? "All" : yn}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -1340,6 +1432,32 @@ export default function TarotPage() {
                           .filter(Boolean)
                           .join(" • ")}
                       </span>
+                    </p>
+                  )}
+
+                  {(selectedExplorerCard.decan || selectedExplorerCard.western_dates || selectedExplorerCard.elemental_dignity) && (
+                    <div className="flex flex-wrap gap-1.5 justify-center sm:justify-start text-[11px]">
+                      {selectedExplorerCard.decan != null && (
+                        <span className="font-semibold text-stone-700 bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-md">
+                          Decan {selectedExplorerCard.decan}
+                        </span>
+                      )}
+                      {selectedExplorerCard.western_dates && (
+                        <span className="font-semibold text-stone-700 bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-md">
+                          {selectedExplorerCard.western_dates}
+                        </span>
+                      )}
+                      {selectedExplorerCard.elemental_dignity && (
+                        <span className="font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                          Dignity: {selectedExplorerCard.elemental_dignity}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {selectedExplorerCard.yes_no_summary && (
+                    <p className="text-xs text-indigo-950 bg-indigo-50/70 border border-indigo-200 rounded-lg px-3 py-1.5">
+                      <strong>Yes/No Reason:</strong> {selectedExplorerCard.yes_no_summary}
                     </p>
                   )}
 

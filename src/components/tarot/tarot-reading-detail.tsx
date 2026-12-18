@@ -507,6 +507,32 @@ export function TarotReadingDetail({
                     </div>
                   )}
 
+                  {cardDetail.yes_no_summary && (
+                    <div className="mb-2.5 px-3 py-1.5 rounded-lg bg-indigo-50/70 border border-indigo-200 text-xs font-medium text-indigo-950">
+                      <strong>Yes/No Reason:</strong> {cardDetail.yes_no_summary}
+                    </div>
+                  )}
+
+                  {(cardDetail.decan || cardDetail.western_dates || cardDetail.elemental_dignity) && (
+                    <div className="flex flex-wrap gap-1.5 mb-2.5 text-[11px]">
+                      {cardDetail.decan != null && (
+                        <span className="font-semibold text-stone-700 bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-md">
+                          Decan {cardDetail.decan}
+                        </span>
+                      )}
+                      {cardDetail.western_dates && (
+                        <span className="font-semibold text-stone-700 bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-md">
+                          {cardDetail.western_dates}
+                        </span>
+                      )}
+                      {cardDetail.elemental_dignity && (
+                        <span className="font-bold text-amber-900 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">
+                          Dignity: {cardDetail.elemental_dignity}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
                   {cardDetail.one_liner && (
                     <div className="mb-3 px-3 py-1.5 rounded-lg bg-amber-50/70 border border-amber-200 text-xs font-medium text-amber-950 italic">
                       &ldquo;{cardDetail.one_liner}&rdquo;
