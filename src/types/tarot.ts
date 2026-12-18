@@ -5,13 +5,14 @@
 export type ArcanaType = "major" | "minor";
 export type SuitType = "wands" | "cups" | "swords" | "pentacles";
 export type OrientationType = "upright" | "reversed";
-export type QuestionCategory = "general" | "love" | "career" | "finance" | "spiritual";
+export type QuestionCategory = "general" | "love" | "career" | "finance" | "health" | "spiritual";
 
 export interface CardAspectInterpretation {
   general: string;
   love: string;
   career: string;
   finance: string;
+  health?: string;
   spiritual: string;
   keywords: string[];
 }
@@ -32,6 +33,9 @@ export interface TarotCard {
   timing_speed?: string | null;
   yes_no?: string | null;
   one_liner?: string | null;
+  archetype_tag?: string | null;
+  space_element?: string | null;
+  court_persona?: string | null;
   symbols?: string[];
   professions?: string[];
   upright: CardAspectInterpretation;
@@ -73,7 +77,12 @@ export interface DrawnCardDetail {
   timing_season?: string | null;
   timing_speed?: string | null;
   yes_no?: string | null;
+  yes_no_polarity?: number;
   one_liner?: string | null;
+  archetype_tag?: string | null;
+  space_element?: string | null;
+  court_persona?: string | null;
+  affirmation?: string | null;
   symbols?: string[];
   professions?: string[];
 }
@@ -107,6 +116,7 @@ export interface TarotDrawResponse {
     dominant_element: string;
     aligned_with_user_moon: boolean;
     aligned_with_active_dasha: boolean;
+    space_akasha_cards?: number;
   };
   karmic_synthesis: string;
   actionable_guidance: string;
@@ -121,10 +131,32 @@ export interface TarotDrawResponse {
     verdict_card?: string;
     orientation?: string;
     card_yes_no?: string;
+    number_planet_day?: string;
   } | null;
   favorable_score?: number | null;
   auspicious_day?: string | null;
   auspicious_color?: string | null;
+  spread_patterns?: string[];
+  court_personas?: string[];
+  number_planet_resonance?: string | null;
+  space_akasha_percentage?: number;
+}
+
+export interface TarotHistoryItem {
+  draw_id: string;
+  spread_id: string;
+  spread_name: string;
+  category: string;
+  language: string;
+  question?: string | null;
+  favorable_score?: number | null;
+  divine_verdict?: string | null;
+  predicted_timeframe?: string | null;
+  auspicious_day?: string | null;
+  cards_summary: Array<{ id: string; name: string; orientation: string; position_title: string }>;
+  karmic_synthesis: string;
+  created_at: string;
+  reading_payload?: TarotDrawResponse | null;
 }
 
 export interface DailyTarotRequest {

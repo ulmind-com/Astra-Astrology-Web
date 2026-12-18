@@ -151,24 +151,68 @@ export function TarotSpreadLayout({
     );
   }
 
-  // Grand Celtic Cross (10 cards)
+  // Grand Celtic Cross (10 cards: Authentic Cross [1-6] + Staff Pillar [7-10] on desktop)
+  const renderCard = (idx: number) => (
+    <TarotCardView
+      key={idx}
+      cardDetail={cards[idx]}
+      isFlipped={flippedState[idx] ?? true}
+      language={language}
+      onFlip={() => {
+        onFlipCard(idx);
+        onSelectCardDetail?.(cards[idx]);
+      }}
+      size="sm"
+    />
+  );
+
   return (
     <div className="py-6">
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 justify-items-center items-start">
-        {cards.map((c, idx) => (
-          <TarotCardView
-            key={idx}
-            cardDetail={c}
-            isFlipped={flippedState[idx] ?? true}
-            language={language}
-            onFlip={() => {
-              onFlipCard(idx);
-              onSelectCardDetail?.(c);
-            }}
-            size="sm"
-          />
-        ))}
-      </div>
+      {/* Desktop authentic Celtic Cross diagram (Cross 1-6 + Staff 7-10) */}
+      {cards.length === 10 ? (
+        <>
+          <div className="hidden lg:grid lg:grid-cols-12 gap-6 items-center">
+            {/* Left Cross Formation (cols 1..8) */}
+            <div className="lg:col-span-9 grid grid-cols-3 gap-5 items-center justify-items-center">
+              {/* Row 1: Crown (5) */}
+              <div />
+              <div>{renderCard(4)}</div>
+              <div />
+
+              {/* Row 2: Recent Past (4), Present + Crossing (1 & 2), Near Future (6) */}
+              <div>{renderCard(3)}</div>
+              <div className="flex flex-col items-center gap-4">
+                {renderCard(0)}
+                <div className="border-t border-dashed border-amber-300 pt-3">
+                  {renderCard(1)}
+                </div>
+              </div>
+              <div>{renderCard(5)}</div>
+
+              {/* Row 3: Root / Distant Past (3) */}
+              <div />
+              <div>{renderCard(2)}</div>
+              <div />
+            </div>
+
+            {/* Right Vertical Staff Pillar (cols 9..12): 10 Outcome top -> 7 Self bottom */}
+            <div className="lg:col-span-3 flex flex-col items-center gap-5 border-l border-amber-200/80 pl-5">
+              {renderCard(9)}
+              {renderCard(8)}
+              {renderCard(7)}
+              {renderCard(6)}
+            </div>
+          </div>
+
+          <div className="lg:hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 justify-items-center items-start">
+            {cards.map((_, idx) => renderCard(idx))}
+          </div>
+        </>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 justify-items-center items-start">
+          {cards.map((_, idx) => renderCard(idx))}
+        </div>
+      )}
     </div>
   );
 }

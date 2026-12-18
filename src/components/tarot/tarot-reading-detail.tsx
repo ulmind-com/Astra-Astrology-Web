@@ -231,9 +231,20 @@ export function TarotReadingDetail({
               {t.elementalBreakdownTitle}
             </h3>
           </div>
-          <div className="text-xs text-amber-950 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full font-bold self-start">
-            {t.dominantElementLabel}:{" "}
-            <strong className="text-amber-800">{dominantElemLocalized}</strong>
+          <div className="text-xs text-amber-950 bg-amber-100 border border-amber-300 px-3 py-1 rounded-full font-bold self-start flex items-center gap-2 flex-wrap">
+            <span>
+              {t.dominantElementLabel}:{" "}
+              <strong className="text-amber-800">{dominantElemLocalized}</strong>
+            </span>
+            {reading.space_akasha_percentage != null && reading.space_akasha_percentage > 0 && (
+              <span className="text-[11px] bg-white/85 text-purple-900 border border-purple-200 px-2 py-0.5 rounded-full">
+                {language === "bn"
+                  ? `আকাশ তত্ত্ব: ${reading.space_akasha_percentage}%`
+                  : language === "hi"
+                  ? `आकाश तत्व: ${reading.space_akasha_percentage}%`
+                  : `Space / Akasha: ${reading.space_akasha_percentage}%`}
+              </span>
+            )}
           </div>
         </div>
 
@@ -268,6 +279,66 @@ export function TarotReadingDetail({
           })}
         </div>
       </div>
+
+      {/* PDF Canon: Spread Patterns, Court Personas & Number-Planet Resonance */}
+      {(Boolean(reading.number_planet_resonance) ||
+        (reading.spread_patterns && reading.spread_patterns.length > 0) ||
+        (reading.court_personas && reading.court_personas.length > 0)) && (
+        <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50/70 via-white to-orange-50/40 p-6 sm:p-7 shadow-sm space-y-4">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <h3 className="text-lg font-display font-bold text-slate-900 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-amber-600" />
+              <span>
+                {language === "bn"
+                  ? "মাস্টার কোর্স সংকেত: সংখ্যা-গ্রহ ও কোর্ট ব্যক্তিত্ব"
+                  : language === "hi"
+                  ? "मास्टर कोर्स संकेत: अंक-ग्रह व कोर्ट व्यक्तित्व"
+                  : "Tarot Master Course Signals: Numerology & Court Profiles"}
+              </span>
+            </h3>
+            {reading.number_planet_resonance && (
+              <span className="text-xs font-bold text-purple-900 bg-purple-50 border border-purple-200 px-3 py-1 rounded-full">
+                {reading.number_planet_resonance}
+              </span>
+            )}
+          </div>
+
+          {reading.spread_patterns && reading.spread_patterns.length > 0 && (
+            <div className="space-y-2">
+              {reading.spread_patterns.map((pat, pIdx) => (
+                <div
+                  key={pIdx}
+                  className="text-xs sm:text-sm text-amber-950 bg-white border border-amber-200/80 rounded-xl px-3.5 py-2.5 font-medium"
+                >
+                  • {pat}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {reading.court_personas && reading.court_personas.length > 0 && (
+            <div className="pt-2 border-t border-amber-200/60">
+              <p className="text-xs font-bold text-slate-700 mb-2">
+                {language === "bn"
+                  ? "কার্ডে নির্দেশিত ব্যক্তির স্বভাব ও বয়স:"
+                  : language === "hi"
+                  ? "कार्ड द्वारा दर्शाए गए व्यक्ति (आयु व स्वभाव):"
+                  : "Real-Life Person Archetypes (Age & Gender):"}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {reading.court_personas.map((cp, idx) => (
+                  <span
+                    key={idx}
+                    className="text-xs bg-indigo-50 text-indigo-950 border border-indigo-200 px-3 py-1 rounded-lg font-medium"
+                  >
+                    {cp}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Vedic Remedy & Sacred Mantra */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -392,7 +463,23 @@ export function TarotReadingDetail({
                         {cardDetail.yes_no}
                       </span>
                     )}
+                    {cardDetail.archetype_tag && (
+                      <span className="text-[11px] font-bold text-amber-950 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-full">
+                        {cardDetail.archetype_tag}
+                      </span>
+                    )}
+                    {cardDetail.space_element && (
+                      <span className="text-[11px] font-semibold text-purple-900 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full">
+                        {cardDetail.space_element}
+                      </span>
+                    )}
                   </div>
+
+                  {cardDetail.court_persona && (
+                    <div className="mb-2.5 px-3 py-1.5 rounded-lg bg-indigo-50/70 border border-indigo-200 text-xs font-medium text-indigo-950">
+                      {cardDetail.court_persona}
+                    </div>
+                  )}
 
                   {cardDetail.one_liner && (
                     <div className="mb-3 px-3 py-1.5 rounded-lg bg-amber-50/70 border border-amber-200 text-xs font-medium text-amber-950 italic">
@@ -516,15 +603,39 @@ export function TarotReadingDetail({
           </p>
         </div>
 
-        <Link href="/astrologers?skill=tarot">
-          <Button
-            size="lg"
-            className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold px-8 shadow-md rounded-xl"
+        <div className="flex flex-wrap items-center gap-3 justify-center">
+          <Link
+            href={`/ai-astrologer?prompt=${encodeURIComponent(
+              `Tarot Reading (${reading.spread_name}): ${reading.drawn_cards
+                .map((c) => `${c.position_title}=${c.card.name} (${c.orientation})`)
+                .join(", ")}. Question: ${reading.question || reading.category}`
+            )}`}
           >
-            <span>{t.consultNowBtn}</span>
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Button>
-        </Link>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-amber-400 bg-white hover:bg-amber-50 text-amber-950 font-bold px-6 rounded-xl"
+            >
+              <Sparkles className="w-4 h-4 mr-2 text-amber-600" />
+              <span>
+                {language === "bn"
+                  ? "AI জ্যোতিষীকে প্রশ্ন করুন"
+                  : language === "hi"
+                  ? "AI ज्योतिषी से पूछें"
+                  : "Ask AI Astrologer"}
+              </span>
+            </Button>
+          </Link>
+          <Link href="/astrologers?skill=tarot">
+            <Button
+              size="lg"
+              className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold px-8 shadow-md rounded-xl"
+            >
+              <span>{t.consultNowBtn}</span>
+              <ArrowRight className="w-4 h-4 ml-2" />
+            </Button>
+          </Link>
+        </div>
       </div>
     </div>
   );

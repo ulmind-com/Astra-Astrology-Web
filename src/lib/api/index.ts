@@ -127,6 +127,7 @@ import type {
   TarotDrawRequest,
   TarotDrawResponse,
   DailyTarotRequest,
+  TarotHistoryItem,
 } from "@/types/tarot";
 
 // ------------------------------------------------------------------- auth
@@ -1706,10 +1707,10 @@ export const cmsApi = {
 };
 
 export const tarotApi = {
-  getDeck: (params?: { arcana?: string; suit?: string }) =>
+  getDeck: (params?: { arcana?: string; suit?: string; lang?: string }) =>
     api.get<TarotCard[]>(endpoints.tarot.deck, { query: params, auth: false }),
-  getCard: (id: string) =>
-    api.get<TarotCard>(endpoints.tarot.card(id), { auth: false }),
+  getCard: (id: string, lang?: string) =>
+    api.get<TarotCard>(endpoints.tarot.card(id), { query: lang ? { lang } : undefined, auth: false }),
   getSpreads: () =>
     api.get<SpreadConfig[]>(endpoints.tarot.spreads, { auth: false }),
   getSpread: (id: string) =>
@@ -1717,7 +1718,11 @@ export const tarotApi = {
   draw: (body: TarotDrawRequest) =>
     api.post<TarotDrawResponse>(endpoints.tarot.draw, body),
   daily: (body: DailyTarotRequest) =>
-    api.post<TarotDrawResponse>(endpoints.tarot.daily, body),
+    api.post<TarotDrawResponse>(endpoints.tarot.daily, body, { auth: false }),
+  getHistory: (limit = 20) =>
+    api.get<TarotHistoryItem[]>(endpoints.tarot.history, { query: { limit } }),
+  deleteHistory: (drawId: string) =>
+    api.delete<{ deleted: boolean }>(endpoints.tarot.deleteHistory(drawId)),
 };
 
 export interface PasskeyInfo {

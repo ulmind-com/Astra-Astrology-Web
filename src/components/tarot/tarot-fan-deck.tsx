@@ -10,6 +10,7 @@ interface TarotFanDeckProps {
   isShuffling: boolean;
   onTogglePick: (deckIndex: number) => void;
   language: "en" | "bn" | "hi";
+  deckOrder?: number[];
 }
 
 const TOTAL_CARDS = 78;
@@ -21,6 +22,7 @@ export function TarotFanDeck({
   isShuffling,
   onTogglePick,
   language,
+  deckOrder,
 }: TarotFanDeckProps) {
   // 3 graceful arched tiers of 26 cards each (0..25, 26..51, 52..77) so all 78 cards fan cleanly on any screen
   const [activeTier, setActiveTier] = React.useState<0 | 1 | 2>(0);
@@ -97,8 +99,9 @@ export function TarotFanDeck({
       <div className="relative z-10 hidden md:flex items-end justify-center h-[296px] pt-8 pb-4 select-none overflow-hidden">
         <div className="relative w-full max-w-[920px] h-[236px]">
           {Array.from({ length: ARC_SIZE }).map((_, localIdx) => {
-            const cardIndex = startIdx + localIdx;
-            if (cardIndex >= TOTAL_CARDS) return null;
+            const slotPos = startIdx + localIdx;
+            if (slotPos >= TOTAL_CARDS) return null;
+            const cardIndex = deckOrder && deckOrder.length === TOTAL_CARDS ? deckOrder[slotPos] : slotPos;
 
             const pickOrder = selectedIndices.indexOf(cardIndex);
             const isChosen = pickOrder !== -1;
@@ -166,8 +169,9 @@ export function TarotFanDeck({
       {/* Mobile / Tablet Curved Swipeable Strip */}
       <div className="relative z-10 md:hidden flex items-end gap-2.5 overflow-x-auto pb-4 pt-6 px-2 snap-x">
         {Array.from({ length: ARC_SIZE }).map((_, localIdx) => {
-          const cardIndex = startIdx + localIdx;
-          if (cardIndex >= TOTAL_CARDS) return null;
+          const slotPos = startIdx + localIdx;
+          if (slotPos >= TOTAL_CARDS) return null;
+          const cardIndex = deckOrder && deckOrder.length === TOTAL_CARDS ? deckOrder[slotPos] : slotPos;
           const pickOrder = selectedIndices.indexOf(cardIndex);
           const isChosen = pickOrder !== -1;
 

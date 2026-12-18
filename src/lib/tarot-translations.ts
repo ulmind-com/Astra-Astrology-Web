@@ -330,6 +330,7 @@ export interface TarotTranslations {
   catLove: string;
   catCareer: string;
   catFinance: string;
+  catHealth: string;
   catSpiritual: string;
 
   questionLabel: string;
@@ -388,6 +389,7 @@ export const TAROT_I18N: Record<AstrologyLanguage, TarotTranslations> = {
     catLove: "Love & Union",
     catCareer: "Career & Mission",
     catFinance: "Wealth & Finance",
+    catHealth: "Health & Vitality",
     catSpiritual: "Spiritual Path",
 
     questionLabel: "Your Question or Sacred Intention",
@@ -445,6 +447,7 @@ export const TAROT_I18N: Record<AstrologyLanguage, TarotTranslations> = {
     catLove: "প্রেম ও সম্পর্ক",
     catCareer: "কর্ম ও জীবিকা",
     catFinance: "অর্থ ও সম্পত্তি",
+    catHealth: "স্বাস্থ্য ও প্রাণশক্তি",
     catSpiritual: "আধ্যাত্মিক সাধনা",
 
     questionLabel: "আপনার প্রশ্ন বা পবিত্র সংকল্প",
@@ -502,6 +505,7 @@ export const TAROT_I18N: Record<AstrologyLanguage, TarotTranslations> = {
     catLove: "प्रेम व संबंध",
     catCareer: "करियर व आजीविका",
     catFinance: "धन व संपत्ति",
+    catHealth: "स्वास्थ्य व प्राणशक्ति",
     catSpiritual: "आध्यात्मिक मार्ग",
 
     questionLabel: "आपका प्रश्न या पवित्र संकल्प",
