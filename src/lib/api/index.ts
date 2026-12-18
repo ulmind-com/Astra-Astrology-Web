@@ -1047,6 +1047,8 @@ export const astrologyApi = {
     ayanamsa?: string;
     rashi?: number | null;
     ingress_days?: number;
+    language?: string;
+    birth_nakshatra?: number | null;
   }) => {
     const qs = new URLSearchParams();
     if (params?.transit_date) qs.set("transit_date", params.transit_date);
@@ -1055,6 +1057,10 @@ export const astrologyApi = {
     if (params?.ayanamsa) qs.set("ayanamsa", params.ayanamsa);
     if (params?.rashi) qs.set("rashi", String(params.rashi));
     if (params?.ingress_days) qs.set("ingress_days", String(params.ingress_days));
+    if (params?.language) qs.set("language", params.language);
+    if (params?.birth_nakshatra !== null && params?.birth_nakshatra !== undefined) {
+      qs.set("birth_nakshatra", String(params.birth_nakshatra));
+    }
     const q = qs.toString();
     return api.get<LiveGocharResult>(
       q ? `${endpoints.astrology.gocharLive}?${q}` : endpoints.astrology.gocharLive
