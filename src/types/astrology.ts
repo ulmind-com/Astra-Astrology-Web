@@ -3164,6 +3164,9 @@ export interface FestivalItemData {
   hindu_month?: Record<string, string>;
   samvat_info?: string;
   nakshatra?: Record<string, string>;
+  nakshatra_index?: number;
+  moon_rashi_index?: number;
+  calculation_basis?: string;
   remedy?: Record<string, string>;
   caution?: Record<string, string>;
   is_adhika?: boolean;

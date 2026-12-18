@@ -31,6 +31,9 @@ export interface StaticFestivalItem {
   hindu_month?: Record<string, string>;
   samvat_info?: string;
   nakshatra?: Record<string, string>;
+  nakshatra_index?: number;
+  moon_rashi_index?: number;
+  calculation_basis?: string;
   remedy?: Record<string, string>;
   caution?: Record<string, string>;
   is_adhika?: boolean;
@@ -89,6 +92,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুনর্বসু",
         "hi": "पुनर्वसु"
       },
+      "nakshatra_index": 6,
+      "moon_rashi_index": 3,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Lal Kitab & Sutra Remedy: Offer copper-vessel Surya Arghya with red sandalwood and donate black sesame + jaggery to elders.",
         "bn": "সিদ্ধ সূত্র ও লাল কিতাব উপায়: তামার পাত্রে সূর্যার্ঘ্য ও কালো তিল-গুড় দান সূর্য ও শনি দোষ প্রশমন করে।",
@@ -171,6 +177,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরভাদ্রপদ",
         "hi": "उत्तरभाद्रपद"
       },
+      "nakshatra_index": 25,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Budha & Guru Strength (Sutra): Keep North-East study desk bright & clean; offer yellow flowers for focus and speech clarity.",
         "bn": "বুধ ও বৃহস্পতি বলবর্ধক উপায়: ঈশান কোণে পড়ার টেবিল পরিষ্কার রেখে মা সরস্বতীকে পলাশ ও হলুদ ফুল নিবেদন করুন।",
@@ -253,6 +262,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "ধনিষ্ঠা",
         "hi": "धनिष्ठा"
       },
+      "nakshatra_index": 22,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon, Rahu & Saturn Shield (Sutra #441): Offer raw milk + water on Shivling with 3-leaf Belpatra and chant Om Namah Shivaya 108x.",
         "bn": "চন্দ্র, রাহু ও শনি শান্তি (সূত্র #৪৪১): শিবলিঙ্গে কাঁচা দুধ-জল ও অখণ্ড বেলপাতা অর্পণ করে ১০৮ বার 'ওঁ নমঃ শিবায়' জপ করুন।",
@@ -335,6 +347,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বফল্গুনী",
         "hi": "पूर्व फाल्गुनी"
       },
+      "nakshatra_index": 10,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Chandra & Mangal Harmony (Siddh Sutra): Light camphor & offer coconut in Holika fire for mental clarity and obstacle removal.",
         "bn": "সিদ্ধ সূত্র উপায়: হোলিকা অগ্নিতে কর্পূর ও নারকেল আহুতি দিয়ে পূর্ণিমার চন্দ্রকে পায়েস অর্পণ করলে মানসিক অস্থিরতা দূর হয়।",
@@ -417,6 +432,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রেবতী",
         "hi": "रेवती"
       },
+      "nakshatra_index": 26,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Lagna & New Year Sankalp: Consume neem leaves + mishri at dawn (Ugadi/Gudi Padwa) and keep North-East sacred corner lit.",
         "bn": "নববর্ষ উপায়: প্রাতঃকালে নিমপাতা-মিশ্রি গ্রহণ ও ঈশান কোণে ঘটস্থাপন বছরভর আরোগ্য ও সুরক্ষা দেয়।",
@@ -499,6 +517,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুষ্যা",
         "hi": "पुष्य"
       },
+      "nakshatra_index": 7,
+      "moon_rashi_index": 3,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Surya & Dharma Alignment (Sutra): Recite Sri Rama Raksha Stotra or Sundarkand at noon to stabilize leadership and family peace.",
         "bn": "ধর্ম ও সূর্য বল বৃদ্ধি: মধ্যাহ্নে শ্রীরাম রক্ষা স্তোত্র বা সুন্দরকাণ্ড পাঠ কর্মক্ষেত্রে মর্যাদা ও গৃহে শান্তি আনে।",
@@ -581,6 +602,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani & Manglik Relief (Lal Kitab): Offer jasmine oil + sindoor Chola to Hanumanji and distribute sweet boondi.",
         "bn": "শনি ও মাঙ্গলিক দোষ শান্তি: চামেলি তেল-সিঁদুর অর্পণ করে সুন্দরকাণ্ড বা হনুমান চালিশা পাঠ করুন।",
@@ -663,6 +687,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shiva & Progeny Shield: Mothers observe fast, light ghee diya on Shivling in evening, and offer Bilva leaves & Sabudana/fruits.",
         "bn": "সন্তান রক্ষা ও চন্দ্র-শনি শান্তি: সন্ধ্যায় শিবলিঙ্গে নীলকণ্ঠ/আকন্দ ফুল, বেলপাতা ও ঘিয়ের প্রদীপ দিয়ে মায়েরা সন্তানের মঙ্গলকামনা করেন।",
@@ -742,6 +769,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 6,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Year-End Karmic Cleansing & Shani Relief: Take Chhatu/Neem-bitter herbs cleanly, donate earthen water pots, and chant Om Namah Shivaya.",
         "bn": "বর্ষশেষের শুদ্ধি ও শনি শান্তি: ছাতু-গুড়, নিম ও তিক্ত শাক সেবন এবং গাজন সন্ন্যাসীদের জল-দান পুরোনো বছর-দোষ কাটায়।",
@@ -821,6 +851,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "স্বাতী",
         "hi": "स्वाति"
       },
+      "nakshatra_index": 14,
+      "moon_rashi_index": 6,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Vyapar & Budha-Shukra Boost: Draw Swastika with vermilion on fresh ledger/notebook and feed green fodder or sweets.",
         "bn": "ব্যবসা উন্নতি উপায়: নতুন খাতায় সিঁদুর দিয়ে স্বস্তিক এঁকে গণেশ-লক্ষ্মী বন্দনা অর্থনৈতিক সমৃদ্ধি আনে।",
@@ -903,6 +936,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রোহিণী",
         "hi": "रोहिणी"
       },
+      "nakshatra_index": 3,
+      "moon_rashi_index": 1,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shukra & Guru Abundance (Lal Kitab): Donate cool drinking water pot (Ghada), rice, and barley; keep silver coin cleanly in North vault.",
         "bn": "লক্ষ্মী ও বৃহস্পতি কৃপা: জলভরা মাটির কলসি, চাল ও যব দান এবং উত্তর দিকের আলমারিতে রূপোর কয়েন স্থাপন করুন।",
@@ -985,6 +1021,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "কৃত্তিকা",
         "hi": "कृत्तिका"
       },
+      "nakshatra_index": 2,
+      "moon_rashi_index": 0,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani, Pitru & Marital Harmony: Wrap raw cotton thread 7 times around a Banyan (Vat) tree, offer Pitru Tarpan, and light a mustard-oil diya in the evening.",
         "bn": "শনি-পিতৃ ও দাম্পত্য সুরক্ষা: বটগাছের তলায় কাঁচা সুতো বেঁধে জল অর্পণ ও সন্ধ্যায় অশ্বত্থ বা বটমূলে প্রদীপ জ্বালান।",
@@ -1067,6 +1106,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অশ্লেষা",
         "hi": "आश्लेषा"
       },
+      "nakshatra_index": 8,
+      "moon_rashi_index": 3,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Putrakaraka Blessing: Tie turmeric-dyed sacred thread (Shaat) and offer seasonal mango/jackfruit to elders.",
         "bn": "সন্তান ও দাম্পত্য মঙ্গল: মা ষষ্ঠীর হলুদ সুতো ধারণ করে আম-জাম-কাঁঠাল ও তালের পাখা দিয়ে আশীর্বাদ গ্রহণ করুন।",
@@ -1149,6 +1191,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুনর্বসু",
         "hi": "पुनर्वसु"
       },
+      "nakshatra_index": 6,
+      "moon_rashi_index": 3,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Pitra & Moksha Grace: Chant 'Jai Jagannath' offering Tulsi-malpua prasad and feeding pilgrims.",
         "bn": "গুরু কৃপা ও পাপক্ষয়: তুলসীপত্রসহ মালপোয়া/গজা নিবেদন ও 'জয় জগন্নাথ' কীর্তনে গৃহের অশান্তি দূর হয়।",
@@ -1231,6 +1276,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুষ্যা",
         "hi": "पुष्य"
       },
+      "nakshatra_index": 7,
+      "moon_rashi_index": 3,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -1313,6 +1361,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বফল্গুনী",
         "hi": "पूर्व फाल्गुनी"
       },
+      "nakshatra_index": 10,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -1395,6 +1446,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "স্বাতী",
         "hi": "स्वाति"
       },
+      "nakshatra_index": 14,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -1477,6 +1531,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বাষাঢ়া",
         "hi": "पूर्वाषाढ़ा"
       },
+      "nakshatra_index": 19,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Moon Balance (Siddh Sutra #56): Apply saffron/turmeric tilak, offer yellow sweets/kheer to Guru/elders.",
         "bn": "বৃহস্পতি ও চন্দ্র শান্তি (সূত্র #৫৬): কপালে কেশর-হলুদের তিলক পরুন এবং গুরু বা গুরুজনকে হলুদ মিষ্টি ও পায়েস অর্পণ করুন।",
@@ -1559,6 +1616,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শ্রবণা",
         "hi": "श्रवण"
       },
+      "nakshatra_index": 21,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Mars Shield (Siddh Sutra): Tie sacred silk/cotton Rakhi avoiding Bhadra Kaal; offer kheer to Moon in evening.",
         "bn": "চন্দ্র-মঙ্গল সমন্বয়: ভদ্রা বর্জন করে রাখী বাঁধুন ও সন্ধ্যায় চন্দ্রকে পায়েস ভোগ দিয়ে পরিবারের শান্তি কামনা করুন।",
@@ -1645,6 +1705,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "ভরণী",
         "hi": "भरणी"
       },
+      "nakshatra_index": 1,
+      "moon_rashi_index": 0,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Progeny Blessing (Sutra): Offer Tulsi leaf with Makhan-Mishri & silver flute to Bal Gopal for children's wellbeing.",
         "bn": "সন্তান ও চন্দ্র কৃপা: নাড়ুগোপালকে তুলসীপত্রসহ মাখন-মিশ্রি নিবেদন করলে গৃহে সুখ ও সন্তানের উন্নতি হয়।",
@@ -1727,6 +1790,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Ketu & Obstacle Removal (Lal Kitab + Sutra): Recite Ganapati Atharvashirsha and avoid moon-sighting at night on Shukla Chaturthi.",
         "bn": "কেতু ও বাধা-নাশ উপায়: ২১টি দূর্বা নিবেদন করে গণপতি অথর্বশীর্ষ পাঠ এবং আজ রাতে চন্দ্রদর্শন বর্জন শাস্ত্রসম্মত।",
@@ -1809,6 +1875,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরফল্গুনী",
         "hi": "उत्तर फाल्गुनी"
       },
+      "nakshatra_index": 11,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Pitru Dosha & Surya-Rahu Pacification: Offer black sesame + Kusha water facing South in Aparahna and feed crows/cows.",
         "bn": "পিতৃদোষ ও রাহু-সূর্য শান্তি: অপরাহ্নে দক্ষিণমুখী হয়ে কুশ-তিল-জল তর্পণ ও কাক/গরুকে অন্নদান পিতৃআশীর্বাদ এনে দেয়।",
@@ -1891,6 +1960,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরফল্গুনী",
         "hi": "उत्तर फाल्गुनी"
       },
+      "nakshatra_index": 11,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Navagraha & Shukra Strength: Light pure ghee lamp daily and recite Argala Stotram / Siddha Kunjika Stotra.",
         "bn": "নবগ্রহ ও শুক্র সুরক্ষা: প্রতিদিন সন্ধ্যায় ঘিয়ের প্রদীপ জ্বালিয়ে অর্গলা স্তোত্র ও দেবী কবচ পাঠ করুন।",
@@ -1926,11 +1998,175 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "maha-sashthi",
+      "name": {
+        "en": "Durga Puja Maha Sashthi (Bodhon)",
+        "bn": "শারদীয়া মহাষষ্ঠী ও দেবী বোধন",
+        "hi": "दुर्गा पूजा महाषष्ठी व बिल्व निमंत्रण"
+      },
+      "dateStr": "2025-09-27",
+      "date": {
+        "en": "September 27, 2025",
+        "bn": "২৭ সেপ্টেম্বর, ২০২৫",
+        "hi": "२७ सितंबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Sashthi",
+        "bn": "আশ্বিন শুক্লা মহাষষ্ঠী",
+        "hi": "अश्विन शुक्ल षष्ठी"
+      },
+      "tithi_window": "12:04 PM – 2:27 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Devi Bodhon",
+        "bn": "মহাষষ্ঠী বোধন",
+        "hi": "महाषष्ठी"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:39 PM – 3:03 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:39 PM – 3:03 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:39 PM – 3:03 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Anuradha",
+        "bn": "অনুরাধা",
+        "hi": "अनुराधा"
+      },
+      "nakshatra_index": 16,
+      "moon_rashi_index": 7,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Devi Grace & Family Harmony: Offer Bilva leaves, red sandalwood, and yellow/red sacred thread at evening Bodhon.",
+        "bn": "মা দুর্গার বোধন আশীর্বাদ: সন্ধ্যায় বিল্ববৃক্ষ বা প্রতিমার সম্মুখে প্রদীপ, লাল সুতো ও চন্দন অর্পণ করে পারিবারিক শান্তি প্রার্থনা করুন।",
+        "hi": "माता कृपा उपाय: सायंकाल बेल वृक्ष व देवी के समक्ष घी का दीपक, रोली व चंदन अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ बेलवृक्ष समाश्रित्य स्थिता त्वं परमेश्वरि । देवि श्रीदुर्गे महामाये गृहाणार्घ्यं नमोऽस्तु ते ॥",
+      "desc": {
+        "en": "Welcoming Maa Durga to Earth with Kalparambha, Bilva Nimantran (invoking Devi under the Bilva tree), and sacred evening Bodhon & Amantran.",
+        "bn": "বিল্ববৃক্ষ তলে দেবীর বোধন, অধিবাস ও আমন্ত্রণের মাধ্যমে শারদীয়া দুর্গোৎসবের পুণ্য সূচনা — ঢাকের বাদ্য ও শঙ্খধ্বনিতে মহামায়ার আবাহন।",
+        "hi": "बिल्व वृक्ष के नीचे देवी बोधन, कल्पारंभ और आमंत्रण के साथ दुर्गा पूजा महापर्व का भव्य शुभारंभ।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Kalparambha & Devi Bodhon in evening",
+          "Invite Maa Durga at Bilva tree (Amantran & Adhivas)",
+          "Tie yellow Shashthi Devi thread around children's wrist"
+        ],
+        "bn": [
+          "সকালে কল্পারম্ভ ও সন্ধ্যায় বেলতলায় দেবী বোধন",
+          "আমন্ত্রণ ও অধিবাস পূজা",
+          "সন্তানদের মঙ্গলে ষষ্ঠী সূত্র ধারণ ও চণ্ডীপাঠ"
+        ],
+        "hi": [
+          "कल्पारंभ व संध्या बिल्व निमंत्रण",
+          "देवी बोधन व अधिवास पूजन",
+          "बच्चों व परिवार के कल्याण की प्रार्थना"
+        ]
+      }
+    },
+    {
+      "id": "maha-saptami",
+      "name": {
+        "en": "Durga Puja Maha Saptami (Navapatrika)",
+        "bn": "শারদীয়া মহাসপ্তমী ও নবপত্রিকা প্রবেশ",
+        "hi": "दुर्गा पूजा महासप्तमी व नवपत्रिका"
+      },
+      "dateStr": "2025-09-29",
+      "date": {
+        "en": "September 29, 2025",
+        "bn": "২৯ সেপ্টেম্বর, ২০২৫",
+        "hi": "२९ सितंबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Saptami",
+        "bn": "আশ্বিন শুক্লা মহাসপ্তমী",
+        "hi": "अश्विन शुक्ल सप्तमी"
+      },
+      "tithi_window": "2:27 PM – 4:32 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Pran Pratishtha",
+        "bn": "নবপত্রিকা স্নান",
+        "hi": "महासप्तमी"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:27 AM – 8:27 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:27 AM – 8:27 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:27 AM – 8:27 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Mula",
+        "bn": "মূলা",
+        "hi": "मूल"
+      },
+      "nakshatra_index": 18,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Planetary Balance via 9 Plants: Offer 9 seasonal fruits/flowers at Saptami morning Anjali to harmonize all 9 Navagrahas.",
+        "bn": "নবগ্রহ শান্তি (নবপত্রিকা দর্শন): মহাসপ্তমীর সকালে নবপত্রিকা দর্শন ও অঞ্জলি নবগ্রহের অশুভ প্রভাব দূর করে।",
+        "hi": "नवग्रह संतुलन: महासप्तमी प्रातः नवपत्रिका दर्शन व 9 प्रकार के फल-पुष्प अर्पण से नवग्रह शांत होते हैं।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नवपत्रिका वासिन्यै श्रीदुर्गायै नमो नमः ॥",
+      "desc": {
+        "en": "Morning river bath of Navapatrika (nine sacred plants symbolizing nine forms of Durga — 'Kolabou'), followed by Chakshu Daan and Pran Pratishtha.",
+        "bn": "প্রভাতে গঙ্গাতীরে কলাবউ বা নবপত্রিকা স্নান, চক্ষুদান ও প্রাণপ্রতিষ্ঠার মধ্য দিয়ে মৃন্ময়ী প্রতিমায় চিন্ময়ী মায়ের আবির্ভাব ও অঞ্জলি।",
+        "hi": "प्रातः नवपत्रिका (नौ दिव्य वनस्पतियों) के महास्नान व प्राण-प्रतिष्ठा द्वारा मां दुर्गा के विग्रह में चैतन्य आवहन।"
+      },
+      "rituals": {
+        "en": [
+          "Perform sacred river/pond bath of Navapatrika at dawn",
+          "Complete Chakshu Daan & Pran Pratishtha of Maa Durga",
+          "Offer Maha Saptami Pushpanjali"
+        ],
+        "bn": [
+          "প্রভাতে নবপত্রিকা (কলাবউ) স্নান ও স্থাপন",
+          "চক্ষুদান, প্রাণপ্রতিষ্ঠা ও সপ্তমী বিহিত পূজা",
+          "প্রভাতে পুষ্পাঞ্জলি ও ভোগ নিবেদন"
+        ],
+        "hi": [
+          "प्रातः नवपत्रिका महास्नान व स्थापना",
+          "देवी नेत्रदान एवं प्राण-प्रतिष्ठा",
+          "सप्तमी पुष्पांजलि व भोग अर्पण"
+        ]
+      }
+    },
+    {
       "id": "durga-puja",
       "name": {
-        "en": "Durga Puja (Maha Saptami – Ashtami & Sandhi Puja)",
-        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – সন্ধিপূজা)",
-        "hi": "शारदीय दुर्गा पूजा (महाष्टमी व संधि पूजा)"
+        "en": "Durga Puja Maha Ashtami & Sandhi Puja",
+        "bn": "মহাষ্টমী ও সন্ধিপূজা (৪৮ মিনিট সন্ধিক্ষণ)",
+        "hi": "दुर्गा महाष्टमी एवं संधि पूजा"
       },
       "dateStr": "2025-09-30",
       "date": {
@@ -1977,6 +2213,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বাষাঢ়া",
         "hi": "पूर्वाषाढ़ा"
       },
+      "nakshatra_index": 19,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Rahu, Ketu & Fear Removal (Sutra): Light lotus/108 lamps during exact Sandhi Kaal and offer red hibiscus to Devi.",
         "bn": "রাহু-কেতু ও বাধা ধ্বংস: সন্ধিপূজার ৪৮ মিনিটের সন্ধিক্ষণে প্রদীপ প্রজ্জ্বলন ও রক্তজবা পুষ্পাঞ্জলি অসীম সুরক্ষা দেয়।",
@@ -2008,6 +2247,88 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
           "कन्या पूजन व भोजन अर्पण",
           "सटीक संधि पूजा समय में 108 दीप व कमल अर्पण",
           "मां दुर्गा की भव्य संध्या आरती"
+        ]
+      }
+    },
+    {
+      "id": "maha-navami",
+      "name": {
+        "en": "Durga Puja Maha Navami (Homa & Yajna)",
+        "bn": "শারদীয়া মহানবমী ও মহাযজ্ঞ",
+        "hi": "दुर्गा महानवमी व हवन"
+      },
+      "dateStr": "2025-10-01",
+      "date": {
+        "en": "October 1, 2025",
+        "bn": "১ অক্টোবর, ২০২৫",
+        "hi": "१ अक्टूबर २०२५"
+      },
+      "dayOfWeek": {
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Navami",
+        "bn": "আশ্বিন শুক্লা মহানবমী",
+        "hi": "अश्विन शुक्ल नवमी"
+      },
+      "tithi_window": "6:06 PM – 7:01 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Maha Homa & Yajna",
+        "bn": "মহানবমী যজ্ঞ",
+        "hi": "महानवमी"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:27 AM – 8:27 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:27 AM – 8:27 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:27 AM – 8:27 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2082 · Shaka 1947 · বঙ্গাব্দ 1432",
+      "nakshatra": {
+        "en": "Purva Ashadha",
+        "bn": "পূর্বাষাঢ়া",
+        "hi": "पूर्वाषाढ़ा"
+      },
+      "nakshatra_index": 19,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Mars & Ketu Fire Purification: Perform or attend Navami Homa with pure cow ghee, sesame & Bilva wood; honor young girls with sweets.",
+        "bn": "মঙ্গল ও কেতু শুদ্ধি: মহানবমীর হোমযজ্ঞে বেলকাঠ-ঘি-তিল আহুতি এবং কুমারী কন্যাদের মিষ্টি ও বস্ত্র দান কর্মবাধা কাটায়।",
+        "hi": "मंगल व केतु शुद्धि: महानवमी हवन में गाय का घी, तिल व बेल समिधा अर्पित कर कन्या पूजन करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नमस्ते शरण्ये शिवे सानुकम्पे नमस्ते जगद्व्यापिके विश्वरूपे ॥",
+      "desc": {
+        "en": "Ninth day of Shakti worship featuring Maha Navami Pushpanjali, Kanya Pujan (for Siddhidatri Maa), and the grand sacred Homa (fire sacrifice).",
+        "bn": "শারদীয়া দুর্গোৎসবের নবমী তিথি — প্রভাতে মহানবমী পূজা, কুমারী/কন্যা পূজন, ১০৮ বলিদান-হোমযজ্ঞ ও সন্ধ্যায় আরতি।",
+        "hi": "मां सिद्धिदात्री की आराधना का पावन महानवमी पर्व। प्रातः कन्या पूजन, चंडी हवन (महायज्ञ) एवं भव्य आरती।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Maha Navami Pushpanjali & Devi Stuti",
+          "Conduct Kanya Pujan (honoring nine girls)",
+          "Offer Purnahuti in sacred Maha Navami Homa"
+        ],
+        "bn": [
+          "প্রভাতে মহানবমীর বিহিত পূজা ও পুষ্পাঞ্জলি",
+          "বেলকাঠ ও শুদ্ধ ঘিতে হোম-যজ্ঞ ও পূর্ণাহুতি",
+          "নবমীর মহাভোগ ও সন্ধ্যায় আরতি"
+        ],
+        "hi": [
+          "महानवमी विशेष पूजन व पुष्पांजलि",
+          "नौ कन्याओं का पूजन व भोज",
+          "हवन में पूर्णाहुति व महाआरती"
         ]
       }
     },
@@ -2059,6 +2380,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শ্রবণা",
         "hi": "श्रवण"
       },
+      "nakshatra_index": 21,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani & Victory Yoga (Aparahna): Worship Shami tree leaves and perform Aparajita Devi prayer in Aparahna.",
         "bn": "শনি ও কর্ম-বিজয় উপায়: অপরাহ্নে অপরাজিতা পূজা ও শমীপত্র অর্পণ নতুন কর্মে সাফল্য এনে দেয়।",
@@ -2141,6 +2465,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরভাদ্রপদ",
         "hi": "उत्तरभाद्रपद"
       },
+      "nakshatra_index": 25,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Lakshmi Siddhi (Sutra #56): Place cow-milk Kheer under moonlight in a silver/clean vessel and eat next morning for vitality.",
         "bn": "চন্দ্র-লক্ষ্মী যোগ (সূত্র #৫৬): খোলা আকাশের নিচে চন্দ্রালোকে পায়েস রেখে পরদিন গ্রহণ করলে চন্দ্রদোষ নাশ ও স্বাস্থ্য-ধন বৃদ্ধি হয়।",
@@ -2227,6 +2554,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "কৃত্তিকা",
         "hi": "कृत्तिका"
       },
+      "nakshatra_index": 2,
+      "moon_rashi_index": 1,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Venus & Moon Harmony: Offer Arghya to rising Moon through sieve with raw milk & white flowers for relationship harmony.",
         "bn": "শুক্র ও চন্দ্র মঙ্গল: চন্দ্রোদয়ের পর চালুনি ও কাঁচা দুধের অর্ঘ্যে দাম্পত্য সম্পর্ক মধুর ও স্থায়ী হয়।",
@@ -2309,6 +2639,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরফল্গুনী",
         "hi": "उत्तर फाल्गुनी"
       },
+      "nakshatra_index": 11,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Health & Wealth Protection (Lal Kitab): Light 4-wick mustard-oil Yama Deepam outside doorway facing South in Pradosh Kaal.",
         "bn": "আরোগ্য ও অর্থ রক্ষা: প্রদোষ কালে ঘরের বাইরে দক্ষিণমুখী চৌমুখী প্রদীপ (যমদীপ) জ্বালিয়ে ধনে বীজ ও ধাতু ক্রয় করুন।",
@@ -2391,6 +2724,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen ghee/mustard diyas in every corner and keep a clay piggy bank in the West direction.",
         "bn": "সর্বগ্রহ ও লক্ষ্মী কৃপা: প্রতিটি ঘরে ঘিয়ের প্রদীপ ও পশ্চিম কোণে মাটির ভাঁড়ে সঞ্চয় স্থাপন করলে অর্থ-স্থায়িত্ব বাড়ে।",
@@ -2473,6 +2809,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Rahu, Shani & Fear Removal (Lal Kitab): Offer 108 red hibiscus garland & mustard-oil lamp in Nishita Kaal; recite Kali Kavach.",
         "bn": "রাহু-শনি ও অশুভ নাশ: নিশীথ কালে ১০৮ রক্তজবার মালা ও সর্ষের তেলের প্রদীপ নিবেদন করে কালী কবচ পাঠ করুন।",
@@ -2555,6 +2894,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "বিশাখা",
         "hi": "विशाखा"
       },
+      "nakshatra_index": 15,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Yama & Mars Shield: Apply white sandalwood + kajal/curd Phonta in Aparahna and exchange gifts harmoniously.",
         "bn": "দীর্ঘায়ু ও ভ্রাতৃ-মঙ্গল: অপরাহ্নে শ্বেতচন্দন, দই ও কাজলের ফোঁটা দিয়ে প্রীতি-উপহার বিনিময় করুন।",
@@ -2637,6 +2979,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বাষাঢ়া",
         "hi": "पूर्वाषाढ़ा"
       },
+      "nakshatra_index": 19,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Surya, Health & Progeny Blessing (Sutra): Offer raw cow milk + water Arghya standing in river/pond facing Sun cleanly.",
         "bn": "সূর্য, স্বাস্থ্য ও সন্তান মঙ্গল: সূর্যকে কাঁচা দুধ ও জলের অর্ঘ্য নিবেদন করলে নেত্র, অস্থি ও সন্তান-ভাগ্য সুদৃঢ় হয়।",
@@ -2723,6 +3068,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বভাদ্রপদ",
         "hi": "पूर्वभाद्रपद"
       },
+      "nakshatra_index": 24,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Vishnu & Marital Harmony: Light ghee lamp beneath Tulsi plant in evening and break fast in next morning's Parana window.",
         "bn": "বিষ্ণু ও দাম্পত্য মঙ্গল: সন্ধ্যায় তুলসী তলায় ঘিয়ের প্রদীপ জ্বালিয়ে পরদিন নির্দিষ্ট দ্বাদশী পারণ সময়ে ব্রত ভঙ্গ করুন।",
@@ -2809,6 +3157,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রেবতী",
         "hi": "रेवती"
       },
+      "nakshatra_index": 26,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Dharma Clarity: Recite Bhagavad Gita Chapter 12/15 and gift a Gita book to a sincere student.",
         "bn": "ধর্ম ও গুরু-কৃপা: শ্রীমদ্ভগবদ্গীতার দ্বাদশ বা পঞ্চদশ অধ্যায় পাঠ এবং গীতা গ্রন্থ দান মানসিক দ্বন্দ্ব ও পিতৃ-বাধা দূর করে।",
@@ -2893,6 +3244,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অনুরাধা",
         "hi": "अनुराधा"
       },
+      "nakshatra_index": 16,
+      "moon_rashi_index": 7,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Lal Kitab & Sutra Remedy: Offer copper-vessel Surya Arghya with red sandalwood and donate black sesame + jaggery to elders.",
         "bn": "সিদ্ধ সূত্র ও লাল কিতাব উপায়: তামার পাত্রে সূর্যার্ঘ্য ও কালো তিল-গুড় দান সূর্য ও শনি দোষ প্রশমন করে।",
@@ -2975,6 +3329,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বভাদ্রপদ",
         "hi": "पूर्वभाद्रपद"
       },
+      "nakshatra_index": 24,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Budha & Guru Strength (Sutra): Keep North-East study desk bright & clean; offer yellow flowers for focus and speech clarity.",
         "bn": "বুধ ও বৃহস্পতি বলবর্ধক উপায়: ঈশান কোণে পড়ার টেবিল পরিষ্কার রেখে মা সরস্বতীকে পলাশ ও হলুদ ফুল নিবেদন করুন।",
@@ -3057,6 +3414,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শ্রবণা",
         "hi": "श्रवण"
       },
+      "nakshatra_index": 21,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon, Rahu & Saturn Shield (Sutra #441): Offer raw milk + water on Shivling with 3-leaf Belpatra and chant Om Namah Shivaya 108x.",
         "bn": "চন্দ্র, রাহু ও শনি শান্তি (সূত্র #৪৪১): শিবলিঙ্গে কাঁচা দুধ-জল ও অখণ্ড বেলপাতা অর্পণ করে ১০৮ বার 'ওঁ নমঃ শিবায়' জপ করুন।",
@@ -3139,6 +3499,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মঘা",
         "hi": "मघा"
       },
+      "nakshatra_index": 9,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Chandra & Mangal Harmony (Siddh Sutra): Light camphor & offer coconut in Holika fire for mental clarity and obstacle removal.",
         "bn": "সিদ্ধ সূত্র উপায়: হোলিকা অগ্নিতে কর্পূর ও নারকেল আহুতি দিয়ে পূর্ণিমার চন্দ্রকে পায়েস অর্পণ করলে মানসিক অস্থিরতা দূর হয়।",
@@ -3225,6 +3588,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরভাদ্রপদ",
         "hi": "उत्तरभाद्रपद"
       },
+      "nakshatra_index": 25,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Lagna & New Year Sankalp: Consume neem leaves + mishri at dawn (Ugadi/Gudi Padwa) and keep North-East sacred corner lit.",
         "bn": "নববর্ষ উপায়: প্রাতঃকালে নিমপাতা-মিশ্রি গ্রহণ ও ঈশান কোণে ঘটস্থাপন বছরভর আরোগ্য ও সুরক্ষা দেয়।",
@@ -3307,6 +3673,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "আর্দ্রা",
         "hi": "आर्द्रा"
       },
+      "nakshatra_index": 5,
+      "moon_rashi_index": 2,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Surya & Dharma Alignment (Sutra): Recite Sri Rama Raksha Stotra or Sundarkand at noon to stabilize leadership and family peace.",
         "bn": "ধর্ম ও সূর্য বল বৃদ্ধি: মধ্যাহ্নে শ্রীরাম রক্ষা স্তোত্র বা সুন্দরকাণ্ড পাঠ কর্মক্ষেত্রে মর্যাদা ও গৃহে শান্তি আনে।",
@@ -3389,6 +3758,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani & Manglik Relief (Lal Kitab): Offer jasmine oil + sindoor Chola to Hanumanji and distribute sweet boondi.",
         "bn": "শনি ও মাঙ্গলিক দোষ শান্তি: চামেলি তেল-সিঁদুর অর্পণ করে সুন্দরকাণ্ড বা হনুমান চালিশা পাঠ করুন।",
@@ -3471,6 +3843,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শতভিষা",
         "hi": "शतभिषा"
       },
+      "nakshatra_index": 23,
+      "moon_rashi_index": 10,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shiva & Progeny Shield: Mothers observe fast, light ghee diya on Shivling in evening, and offer Bilva leaves & Sabudana/fruits.",
         "bn": "সন্তান রক্ষা ও চন্দ্র-শনি শান্তি: সন্ধ্যায় শিবলিঙ্গে নীলকণ্ঠ/আকন্দ ফুল, বেলপাতা ও ঘিয়ের প্রদীপ দিয়ে মায়েরা সন্তানের মঙ্গলকামনা করেন।",
@@ -3550,6 +3925,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শতভিষা",
         "hi": "शतभिषा"
       },
+      "nakshatra_index": 23,
+      "moon_rashi_index": 10,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Year-End Karmic Cleansing & Shani Relief: Take Chhatu/Neem-bitter herbs cleanly, donate earthen water pots, and chant Om Namah Shivaya.",
         "bn": "বর্ষশেষের শুদ্ধি ও শনি শান্তি: ছাতু-গুড়, নিম ও তিক্ত শাক সেবন এবং গাজন সন্ন্যাসীদের জল-দান পুরোনো বছর-দোষ কাটায়।",
@@ -3629,6 +4007,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শতভিষা",
         "hi": "शतभिषा"
       },
+      "nakshatra_index": 23,
+      "moon_rashi_index": 10,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Vyapar & Budha-Shukra Boost: Draw Swastika with vermilion on fresh ledger/notebook and feed green fodder or sweets.",
         "bn": "ব্যবসা উন্নতি উপায়: নতুন খাতায় সিঁদুর দিয়ে স্বস্তিক এঁকে গণেশ-লক্ষ্মী বন্দনা অর্থনৈতিক সমৃদ্ধি আনে।",
@@ -3711,6 +4092,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রোহিণী",
         "hi": "रोहिणी"
       },
+      "nakshatra_index": 3,
+      "moon_rashi_index": 1,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shukra & Guru Abundance (Lal Kitab): Donate cool drinking water pot (Ghada), rice, and barley; keep silver coin cleanly in North vault.",
         "bn": "লক্ষ্মী ও বৃহস্পতি কৃপা: জলভরা মাটির কলসি, চাল ও যব দান এবং উত্তর দিকের আলমারিতে রূপোর কয়েন স্থাপন করুন।",
@@ -3793,6 +4177,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "ভরণী",
         "hi": "भरणी"
       },
+      "nakshatra_index": 1,
+      "moon_rashi_index": 0,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani, Pitru & Marital Harmony: Wrap raw cotton thread 7 times around a Banyan (Vat) tree, offer Pitru Tarpan, and light a mustard-oil diya in the evening.",
         "bn": "শনি-পিতৃ ও দাম্পত্য সুরক্ষা: বটগাছের তলায় কাঁচা সুতো বেঁধে জল অর্পণ ও সন্ধ্যায় অশ্বত্থ বা বটমূলে প্রদীপ জ্বালান।",
@@ -3875,6 +4262,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মঘা",
         "hi": "मघा"
       },
+      "nakshatra_index": 9,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Putrakaraka Blessing: Tie turmeric-dyed sacred thread (Shaat) and offer seasonal mango/jackfruit to elders.",
         "bn": "সন্তান ও দাম্পত্য মঙ্গল: মা ষষ্ঠীর হলুদ সুতো ধারণ করে আম-জাম-কাঁঠাল ও তালের পাখা দিয়ে আশীর্বাদ গ্রহণ করুন।",
@@ -3957,6 +4347,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অশ্লেষা",
         "hi": "आश्लेषा"
       },
+      "nakshatra_index": 8,
+      "moon_rashi_index": 3,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Pitra & Moksha Grace: Chant 'Jai Jagannath' offering Tulsi-malpua prasad and feeding pilgrims.",
         "bn": "গুরু কৃপা ও পাপক্ষয়: তুলসীপত্রসহ মালপোয়া/গজা নিবেদন ও 'জয় জগন্নাথ' কীর্তনে গৃহের অশান্তি দূর হয়।",
@@ -4039,6 +4432,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বফল্গুনী",
         "hi": "पूर्व फाल्गुनी"
       },
+      "nakshatra_index": 10,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -4121,6 +4517,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -4203,6 +4602,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরাষাঢ়া",
         "hi": "उत्तराषाढ़ा"
       },
+      "nakshatra_index": 20,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Moon Balance (Siddh Sutra #56): Apply saffron/turmeric tilak, offer yellow sweets/kheer to Guru/elders.",
         "bn": "বৃহস্পতি ও চন্দ্র শান্তি (সূত্র #৫৬): কপালে কেশর-হলুদের তিলক পরুন এবং গুরু বা গুরুজনকে হলুদ মিষ্টি ও পায়েস অর্পণ করুন।",
@@ -4285,6 +4687,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শতভিষা",
         "hi": "शतभिषा"
       },
+      "nakshatra_index": 23,
+      "moon_rashi_index": 10,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Mars Shield (Siddh Sutra): Tie sacred silk/cotton Rakhi avoiding Bhadra Kaal; offer kheer to Moon in evening.",
         "bn": "চন্দ্র-মঙ্গল সমন্বয়: ভদ্রা বর্জন করে রাখী বাঁধুন ও সন্ধ্যায় চন্দ্রকে পায়েস ভোগ দিয়ে পরিবারের শান্তি কামনা করুন।",
@@ -4367,6 +4772,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মৃগশিরা",
         "hi": "मृगशिरा"
       },
+      "nakshatra_index": 4,
+      "moon_rashi_index": 1,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Progeny Blessing (Sutra): Offer Tulsi leaf with Makhan-Mishri & silver flute to Bal Gopal for children's wellbeing.",
         "bn": "সন্তান ও চন্দ্র কৃপা: নাড়ুগোপালকে তুলসীপত্রসহ মাখন-মিশ্রি নিবেদন করলে গৃহে সুখ ও সন্তানের উন্নতি হয়।",
@@ -4449,6 +4857,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Ketu & Obstacle Removal (Lal Kitab + Sutra): Recite Ganapati Atharvashirsha and avoid moon-sighting at night on Shukla Chaturthi.",
         "bn": "কেতু ও বাধা-নাশ উপায়: ২১টি দূর্বা নিবেদন করে গণপতি অথর্বশীর্ষ পাঠ এবং আজ রাতে চন্দ্রদর্শন বর্জন শাস্ত্রসম্মত।",
@@ -4531,6 +4942,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Pitru Dosha & Surya-Rahu Pacification: Offer black sesame + Kusha water facing South in Aparahna and feed crows/cows.",
         "bn": "পিতৃদোষ ও রাহু-সূর্য শান্তি: অপরাহ্নে দক্ষিণমুখী হয়ে কুশ-তিল-জল তর্পণ ও কাক/গরুকে অন্নদান পিতৃআশীর্বাদ এনে দেয়।",
@@ -4613,6 +5027,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Navagraha & Shukra Strength: Light pure ghee lamp daily and recite Argala Stotram / Siddha Kunjika Stotra.",
         "bn": "নবগ্রহ ও শুক্র সুরক্ষা: প্রতিদিন সন্ধ্যায় ঘিয়ের প্রদীপ জ্বালিয়ে অর্গলা স্তোত্র ও দেবী কবচ পাঠ করুন।",
@@ -4648,11 +5065,175 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "maha-sashthi",
+      "name": {
+        "en": "Durga Puja Maha Sashthi (Bodhon)",
+        "bn": "শারদীয়া মহাষষ্ঠী ও দেবী বোধন",
+        "hi": "दुर्गा पूजा महाषष्ठी व बिल्व निमंत्रण"
+      },
+      "dateStr": "2026-10-16",
+      "date": {
+        "en": "October 16, 2026",
+        "bn": "১৬ অক্টোবর, ২০২৬",
+        "hi": "१६ अक्टूबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Sashthi",
+        "bn": "আশ্বিন শুক্লা মহাষষ্ঠী",
+        "hi": "अश्विन शुक्ल षष्ठी"
+      },
+      "tithi_window": "3:25 AM – 5:54 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Devi Bodhon",
+        "bn": "মহাষষ্ঠী বোধন",
+        "hi": "महाषष्ठी"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:31 PM – 2:51 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:31 PM – 2:51 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:31 PM – 2:51 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Mula",
+        "bn": "মূলা",
+        "hi": "मूल"
+      },
+      "nakshatra_index": 18,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Devi Grace & Family Harmony: Offer Bilva leaves, red sandalwood, and yellow/red sacred thread at evening Bodhon.",
+        "bn": "মা দুর্গার বোধন আশীর্বাদ: সন্ধ্যায় বিল্ববৃক্ষ বা প্রতিমার সম্মুখে প্রদীপ, লাল সুতো ও চন্দন অর্পণ করে পারিবারিক শান্তি প্রার্থনা করুন।",
+        "hi": "माता कृपा उपाय: सायंकाल बेल वृक्ष व देवी के समक्ष घी का दीपक, रोली व चंदन अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ बेलवृक्ष समाश्रित्य स्थिता त्वं परमेश्वरि । देवि श्रीदुर्गे महामाये गृहाणार्घ्यं नमोऽस्तु ते ॥",
+      "desc": {
+        "en": "Welcoming Maa Durga to Earth with Kalparambha, Bilva Nimantran (invoking Devi under the Bilva tree), and sacred evening Bodhon & Amantran.",
+        "bn": "বিল্ববৃক্ষ তলে দেবীর বোধন, অধিবাস ও আমন্ত্রণের মাধ্যমে শারদীয়া দুর্গোৎসবের পুণ্য সূচনা — ঢাকের বাদ্য ও শঙ্খধ্বনিতে মহামায়ার আবাহন।",
+        "hi": "बिल्व वृक्ष के नीचे देवी बोधन, कल्पारंभ और आमंत्रण के साथ दुर्गा पूजा महापर्व का भव्य शुभारंभ।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Kalparambha & Devi Bodhon in evening",
+          "Invite Maa Durga at Bilva tree (Amantran & Adhivas)",
+          "Tie yellow Shashthi Devi thread around children's wrist"
+        ],
+        "bn": [
+          "সকালে কল্পারম্ভ ও সন্ধ্যায় বেলতলায় দেবী বোধন",
+          "আমন্ত্রণ ও অধিবাস পূজা",
+          "সন্তানদের মঙ্গলে ষষ্ঠী সূত্র ধারণ ও চণ্ডীপাঠ"
+        ],
+        "hi": [
+          "कल्पारंभ व संध्या बिल्व निमंत्रण",
+          "देवी बोधन व अधिवास पूजन",
+          "बच्चों व परिवार के कल्याण की प्रार्थना"
+        ]
+      }
+    },
+    {
+      "id": "maha-saptami",
+      "name": {
+        "en": "Durga Puja Maha Saptami (Navapatrika)",
+        "bn": "শারদীয়া মহাসপ্তমী ও নবপত্রিকা প্রবেশ",
+        "hi": "दुर्गा पूजा महासप्तमी व नवपत्रिका"
+      },
+      "dateStr": "2026-10-18",
+      "date": {
+        "en": "October 18, 2026",
+        "bn": "১৮ অক্টোবর, ২০২৬",
+        "hi": "१८ अक्टूबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Sunday",
+        "bn": "রবিবার",
+        "hi": "रविवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Saptami",
+        "bn": "আশ্বিন শুক্লা মহাসপ্তমী",
+        "hi": "अश्विन शुक्ल सप्तमी"
+      },
+      "tithi_window": "5:54 AM – 8:28 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Pran Pratishtha",
+        "bn": "নবপত্রিকা স্নান",
+        "hi": "महासप्तमी"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:33 AM – 8:33 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:33 AM – 8:33 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:33 AM – 8:33 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Purva Ashadha",
+        "bn": "পূর্বাষাঢ়া",
+        "hi": "पूर्वाषाढ़ा"
+      },
+      "nakshatra_index": 19,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Planetary Balance via 9 Plants: Offer 9 seasonal fruits/flowers at Saptami morning Anjali to harmonize all 9 Navagrahas.",
+        "bn": "নবগ্রহ শান্তি (নবপত্রিকা দর্শন): মহাসপ্তমীর সকালে নবপত্রিকা দর্শন ও অঞ্জলি নবগ্রহের অশুভ প্রভাব দূর করে।",
+        "hi": "नवग्रह संतुलन: महासप्तमी प्रातः नवपत्रिका दर्शन व 9 प्रकार के फल-पुष्प अर्पण से नवग्रह शांत होते हैं।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नवपत्रिका वासिन्यै श्रीदुर्गायै नमो नमः ॥",
+      "desc": {
+        "en": "Morning river bath of Navapatrika (nine sacred plants symbolizing nine forms of Durga — 'Kolabou'), followed by Chakshu Daan and Pran Pratishtha.",
+        "bn": "প্রভাতে গঙ্গাতীরে কলাবউ বা নবপত্রিকা স্নান, চক্ষুদান ও প্রাণপ্রতিষ্ঠার মধ্য দিয়ে মৃন্ময়ী প্রতিমায় চিন্ময়ী মায়ের আবির্ভাব ও অঞ্জলি।",
+        "hi": "प्रातः नवपत्रिका (नौ दिव्य वनस्पतियों) के महास्नान व प्राण-प्रतिष्ठा द्वारा मां दुर्गा के विग्रह में चैतन्य आवहन।"
+      },
+      "rituals": {
+        "en": [
+          "Perform sacred river/pond bath of Navapatrika at dawn",
+          "Complete Chakshu Daan & Pran Pratishtha of Maa Durga",
+          "Offer Maha Saptami Pushpanjali"
+        ],
+        "bn": [
+          "প্রভাতে নবপত্রিকা (কলাবউ) স্নান ও স্থাপন",
+          "চক্ষুদান, প্রাণপ্রতিষ্ঠা ও সপ্তমী বিহিত পূজা",
+          "প্রভাতে পুষ্পাঞ্জলি ও ভোগ নিবেদন"
+        ],
+        "hi": [
+          "प्रातः नवपत्रिका महास्नान व स्थापना",
+          "देवी नेत्रदान एवं प्राण-प्रतिष्ठा",
+          "सप्तमी पुष्पांजलि व भोग अर्पण"
+        ]
+      }
+    },
+    {
       "id": "durga-puja",
       "name": {
-        "en": "Durga Puja (Maha Saptami – Ashtami & Sandhi Puja)",
-        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – সন্ধিপূজা)",
-        "hi": "शारदीय दुर्गा पूजा (महाष्टमी व संधि पूजा)"
+        "en": "Durga Puja Maha Ashtami & Sandhi Puja",
+        "bn": "মহাষ্টমী ও সন্ধিপূজা (৪৮ মিনিট সন্ধিক্ষণ)",
+        "hi": "दुर्गा महाष्टमी एवं संधि पूजा"
       },
       "dateStr": "2026-10-19",
       "date": {
@@ -4699,6 +5280,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরাষাঢ়া",
         "hi": "उत्तराषाढ़ा"
       },
+      "nakshatra_index": 20,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Rahu, Ketu & Fear Removal (Sutra): Light lotus/108 lamps during exact Sandhi Kaal and offer red hibiscus to Devi.",
         "bn": "রাহু-কেতু ও বাধা ধ্বংস: সন্ধিপূজার ৪৮ মিনিটের সন্ধিক্ষণে প্রদীপ প্রজ্জ্বলন ও রক্তজবা পুষ্পাঞ্জলি অসীম সুরক্ষা দেয়।",
@@ -4781,6 +5365,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শ্রবণা",
         "hi": "श्रवण"
       },
+      "nakshatra_index": 21,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani & Victory Yoga (Aparahna): Worship Shami tree leaves and perform Aparajita Devi prayer in Aparahna.",
         "bn": "শনি ও কর্ম-বিজয় উপায়: অপরাহ্নে অপরাজিতা পূজা ও শমীপত্র অর্পণ নতুন কর্মে সাফল্য এনে দেয়।",
@@ -4812,6 +5399,88 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
           "सिंदूर खेला व मां की विदाई",
           "शमी पत्र धारण व बड़ों का चरण स्पर्श",
           "रावण दहन कर असत्य पर सत्य की विजय स्मरण"
+        ]
+      }
+    },
+    {
+      "id": "maha-navami",
+      "name": {
+        "en": "Durga Puja Maha Navami (Homa & Yajna)",
+        "bn": "শারদীয়া মহানবমী ও মহাযজ্ঞ",
+        "hi": "दुर्गा महानवमी व हवन"
+      },
+      "dateStr": "2026-10-20",
+      "date": {
+        "en": "October 20, 2026",
+        "bn": "২০ অক্টোবর, ২০২৬",
+        "hi": "२० अक्टूबर २०२६"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Navami",
+        "bn": "আশ্বিন শুক্লা মহানবমী",
+        "hi": "अश्विन शुक्ल नवमी"
+      },
+      "tithi_window": "10:52 AM – 12:50 PM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Maha Homa & Yajna",
+        "bn": "মহানবমী যজ্ঞ",
+        "hi": "महानवमी"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:34 AM – 8:34 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:34 AM – 8:34 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:34 AM – 8:34 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2083 · Shaka 1948 · বঙ্গাব্দ 1433",
+      "nakshatra": {
+        "en": "Shravana",
+        "bn": "শ্রবণা",
+        "hi": "श्रवण"
+      },
+      "nakshatra_index": 21,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Mars & Ketu Fire Purification: Perform or attend Navami Homa with pure cow ghee, sesame & Bilva wood; honor young girls with sweets.",
+        "bn": "মঙ্গল ও কেতু শুদ্ধি: মহানবমীর হোমযজ্ঞে বেলকাঠ-ঘি-তিল আহুতি এবং কুমারী কন্যাদের মিষ্টি ও বস্ত্র দান কর্মবাধা কাটায়।",
+        "hi": "मंगल व केतु शुद्धि: महानवमी हवन में गाय का घी, तिल व बेल समिधा अर्पित कर कन्या पूजन करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नमस्ते शरण्ये शिवे सानुकम्पे नमस्ते जगद्व्यापिके विश्वरूपे ॥",
+      "desc": {
+        "en": "Ninth day of Shakti worship featuring Maha Navami Pushpanjali, Kanya Pujan (for Siddhidatri Maa), and the grand sacred Homa (fire sacrifice).",
+        "bn": "শারদীয়া দুর্গোৎসবের নবমী তিথি — প্রভাতে মহানবমী পূজা, কুমারী/কন্যা পূজন, ১০৮ বলিদান-হোমযজ্ঞ ও সন্ধ্যায় আরতি।",
+        "hi": "मां सिद्धिदात्री की आराधना का पावन महानवमी पर्व। प्रातः कन्या पूजन, चंडी हवन (महायज्ञ) एवं भव्य आरती।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Maha Navami Pushpanjali & Devi Stuti",
+          "Conduct Kanya Pujan (honoring nine girls)",
+          "Offer Purnahuti in sacred Maha Navami Homa"
+        ],
+        "bn": [
+          "প্রভাতে মহানবমীর বিহিত পূজা ও পুষ্পাঞ্জলি",
+          "বেলকাঠ ও শুদ্ধ ঘিতে হোম-যজ্ঞ ও পূর্ণাহুতি",
+          "নবমীর মহাভোগ ও সন্ধ্যায় আরতি"
+        ],
+        "hi": [
+          "महानवमी विशेष पूजन व पुष्पांजलि",
+          "नौ कन्याओं का पूजन व भोज",
+          "हवन में पूर्णाहुति व महाआरती"
         ]
       }
     },
@@ -4863,6 +5532,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অশ্বিনী",
         "hi": "अश्विनी"
       },
+      "nakshatra_index": 0,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Lakshmi Siddhi (Sutra #56): Place cow-milk Kheer under moonlight in a silver/clean vessel and eat next morning for vitality.",
         "bn": "চন্দ্র-লক্ষ্মী যোগ (সূত্র #৫৬): খোলা আকাশের নিচে চন্দ্রালোকে পায়েস রেখে পরদিন গ্রহণ করলে চন্দ্রদোষ নাশ ও স্বাস্থ্য-ধন বৃদ্ধি হয়।",
@@ -4949,6 +5621,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মৃগশিরা",
         "hi": "मृगशिरा"
       },
+      "nakshatra_index": 4,
+      "moon_rashi_index": 1,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Venus & Moon Harmony: Offer Arghya to rising Moon through sieve with raw milk & white flowers for relationship harmony.",
         "bn": "শুক্র ও চন্দ্র মঙ্গল: চন্দ্রোদয়ের পর চালুনি ও কাঁচা দুধের অর্ঘ্যে দাম্পত্য সম্পর্ক মধুর ও স্থায়ী হয়।",
@@ -5031,6 +5706,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Health & Wealth Protection (Lal Kitab): Light 4-wick mustard-oil Yama Deepam outside doorway facing South in Pradosh Kaal.",
         "bn": "আরোগ্য ও অর্থ রক্ষা: প্রদোষ কালে ঘরের বাইরে দক্ষিণমুখী চৌমুখী প্রদীপ (যমদীপ) জ্বালিয়ে ধনে বীজ ও ধাতু ক্রয় করুন।",
@@ -5113,6 +5791,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "স্বাতী",
         "hi": "स्वाति"
       },
+      "nakshatra_index": 14,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen ghee/mustard diyas in every corner and keep a clay piggy bank in the West direction.",
         "bn": "সর্বগ্রহ ও লক্ষ্মী কৃপা: প্রতিটি ঘরে ঘিয়ের প্রদীপ ও পশ্চিম কোণে মাটির ভাঁড়ে সঞ্চয় স্থাপন করলে অর্থ-স্থায়িত্ব বাড়ে।",
@@ -5195,6 +5876,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "স্বাতী",
         "hi": "स्वाति"
       },
+      "nakshatra_index": 14,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Rahu, Shani & Fear Removal (Lal Kitab): Offer 108 red hibiscus garland & mustard-oil lamp in Nishita Kaal; recite Kali Kavach.",
         "bn": "রাহু-শনি ও অশুভ নাশ: নিশীথ কালে ১০৮ রক্তজবার মালা ও সর্ষের তেলের প্রদীপ নিবেদন করে কালী কবচ পাঠ করুন।",
@@ -5277,6 +5961,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "জ্যেষ্ঠা",
         "hi": "ज्येष्ठा"
       },
+      "nakshatra_index": 17,
+      "moon_rashi_index": 7,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Yama & Mars Shield: Apply white sandalwood + kajal/curd Phonta in Aparahna and exchange gifts harmoniously.",
         "bn": "দীর্ঘায়ু ও ভ্রাতৃ-মঙ্গল: অপরাহ্নে শ্বেতচন্দন, দই ও কাজলের ফোঁটা দিয়ে প্রীতি-উপহার বিনিময় করুন।",
@@ -5359,6 +6046,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরাষাঢ়া",
         "hi": "उत्तराषाढ़ा"
       },
+      "nakshatra_index": 20,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Surya, Health & Progeny Blessing (Sutra): Offer raw cow milk + water Arghya standing in river/pond facing Sun cleanly.",
         "bn": "সূর্য, স্বাস্থ্য ও সন্তান মঙ্গল: সূর্যকে কাঁচা দুধ ও জলের অর্ঘ্য নিবেদন করলে নেত্র, অস্থি ও সন্তান-ভাগ্য সুদৃঢ় হয়।",
@@ -5445,6 +6135,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরভাদ্রপদ",
         "hi": "उत्तरभाद्रपद"
       },
+      "nakshatra_index": 25,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Vishnu & Marital Harmony: Light ghee lamp beneath Tulsi plant in evening and break fast in next morning's Parana window.",
         "bn": "বিষ্ণু ও দাম্পত্য মঙ্গল: সন্ধ্যায় তুলসী তলায় ঘিয়ের প্রদীপ জ্বালিয়ে পরদিন নির্দিষ্ট দ্বাদশী পারণ সময়ে ব্রত ভঙ্গ করুন।",
@@ -5531,6 +6224,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অশ্বিনী",
         "hi": "अश्विनी"
       },
+      "nakshatra_index": 0,
+      "moon_rashi_index": 0,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Dharma Clarity: Recite Bhagavad Gita Chapter 12/15 and gift a Gita book to a sincere student.",
         "bn": "ধর্ম ও গুরু-কৃপা: শ্রীমদ্ভগবদ্গীতার দ্বাদশ বা পঞ্চদশ অধ্যায় পাঠ এবং গীতা গ্রন্থ দান মানসিক দ্বন্দ্ব ও পিতৃ-বাধা দূর করে।",
@@ -5615,6 +6311,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরভাদ্রপদ",
         "hi": "उत्तरभाद्रपद"
       },
+      "nakshatra_index": 25,
+      "moon_rashi_index": 11,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Lal Kitab & Sutra Remedy: Offer copper-vessel Surya Arghya with red sandalwood and donate black sesame + jaggery to elders.",
         "bn": "সিদ্ধ সূত্র ও লাল কিতাব উপায়: তামার পাত্রে সূর্যার্ঘ্য ও কালো তিল-গুড় দান সূর্য ও শনি দোষ প্রশমন করে।",
@@ -5697,6 +6396,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রেবতী",
         "hi": "रेवती"
       },
+      "nakshatra_index": 26,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Budha & Guru Strength (Sutra): Keep North-East study desk bright & clean; offer yellow flowers for focus and speech clarity.",
         "bn": "বুধ ও বৃহস্পতি বলবর্ধক উপায়: ঈশান কোণে পড়ার টেবিল পরিষ্কার রেখে মা সরস্বতীকে পলাশ ও হলুদ ফুল নিবেদন করুন।",
@@ -5779,6 +6481,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "ধনিষ্ঠা",
         "hi": "धनिष्ठा"
       },
+      "nakshatra_index": 22,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon, Rahu & Saturn Shield (Sutra #441): Offer raw milk + water on Shivling with 3-leaf Belpatra and chant Om Namah Shivaya 108x.",
         "bn": "চন্দ্র, রাহু ও শনি শান্তি (সূত্র #৪৪১): শিবলিঙ্গে কাঁচা দুধ-জল ও অখণ্ড বেলপাতা অর্পণ করে ১০৮ বার 'ওঁ নমঃ শিবায়' জপ করুন।",
@@ -5861,6 +6566,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরফল্গুনী",
         "hi": "उत्तर फाल्गुनी"
       },
+      "nakshatra_index": 11,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Chandra & Mangal Harmony (Siddh Sutra): Light camphor & offer coconut in Holika fire for mental clarity and obstacle removal.",
         "bn": "সিদ্ধ সূত্র উপায়: হোলিকা অগ্নিতে কর্পূর ও নারকেল আহুতি দিয়ে পূর্ণিমার চন্দ্রকে পায়েস অর্পণ করলে মানসিক অস্থিরতা দূর হয়।",
@@ -5947,6 +6655,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রেবতী",
         "hi": "रेवती"
       },
+      "nakshatra_index": 26,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Lagna & New Year Sankalp: Consume neem leaves + mishri at dawn (Ugadi/Gudi Padwa) and keep North-East sacred corner lit.",
         "bn": "নববর্ষ উপায়: প্রাতঃকালে নিমপাতা-মিশ্রি গ্রহণ ও ঈশান কোণে ঘটস্থাপন বছরভর আরোগ্য ও সুরক্ষা দেয়।",
@@ -6029,6 +6740,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুনর্বসু",
         "hi": "पुनर्वसु"
       },
+      "nakshatra_index": 6,
+      "moon_rashi_index": 2,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shiva & Progeny Shield: Mothers observe fast, light ghee diya on Shivling in evening, and offer Bilva leaves & Sabudana/fruits.",
         "bn": "সন্তান রক্ষা ও চন্দ্র-শনি শান্তি: সন্ধ্যায় শিবলিঙ্গে নীলকণ্ঠ/আকন্দ ফুল, বেলপাতা ও ঘিয়ের প্রদীপ দিয়ে মায়েরা সন্তানের মঙ্গলকামনা করেন।",
@@ -6108,6 +6822,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুনর্বসু",
         "hi": "पुनर्वसु"
       },
+      "nakshatra_index": 6,
+      "moon_rashi_index": 3,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Year-End Karmic Cleansing & Shani Relief: Take Chhatu/Neem-bitter herbs cleanly, donate earthen water pots, and chant Om Namah Shivaya.",
         "bn": "বর্ষশেষের শুদ্ধি ও শনি শান্তি: ছাতু-গুড়, নিম ও তিক্ত শাক সেবন এবং গাজন সন্ন্যাসীদের জল-দান পুরোনো বছর-দোষ কাটায়।",
@@ -6187,6 +6904,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুষ্যা",
         "hi": "पुष्य"
       },
+      "nakshatra_index": 7,
+      "moon_rashi_index": 3,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Vyapar & Budha-Shukra Boost: Draw Swastika with vermilion on fresh ledger/notebook and feed green fodder or sweets.",
         "bn": "ব্যবসা উন্নতি উপায়: নতুন খাতায় সিঁদুর দিয়ে স্বস্তিক এঁকে গণেশ-লক্ষ্মী বন্দনা অর্থনৈতিক সমৃদ্ধি আনে।",
@@ -6269,6 +6989,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অশ্লেষা",
         "hi": "आश्लेषा"
       },
+      "nakshatra_index": 8,
+      "moon_rashi_index": 3,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Surya & Dharma Alignment (Sutra): Recite Sri Rama Raksha Stotra or Sundarkand at noon to stabilize leadership and family peace.",
         "bn": "ধর্ম ও সূর্য বল বৃদ্ধি: মধ্যাহ্নে শ্রীরাম রক্ষা স্তোত্র বা সুন্দরকাণ্ড পাঠ কর্মক্ষেত্রে মর্যাদা ও গৃহে শান্তি আনে।",
@@ -6351,6 +7074,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani & Manglik Relief (Lal Kitab): Offer jasmine oil + sindoor Chola to Hanumanji and distribute sweet boondi.",
         "bn": "শনি ও মাঙ্গলিক দোষ শান্তি: চামেলি তেল-সিঁদুর অর্পণ করে সুন্দরকাণ্ড বা হনুমান চালিশা পাঠ করুন।",
@@ -6433,6 +7159,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মৃগশিরা",
         "hi": "मृगशिरा"
       },
+      "nakshatra_index": 4,
+      "moon_rashi_index": 2,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shukra & Guru Abundance (Lal Kitab): Donate cool drinking water pot (Ghada), rice, and barley; keep silver coin cleanly in North vault.",
         "bn": "লক্ষ্মী ও বৃহস্পতি কৃপা: জলভরা মাটির কলসি, চাল ও যব দান এবং উত্তর দিকের আলমারিতে রূপোর কয়েন স্থাপন করুন।",
@@ -6515,6 +7244,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রোহিণী",
         "hi": "रोहिणी"
       },
+      "nakshatra_index": 3,
+      "moon_rashi_index": 1,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani, Pitru & Marital Harmony: Wrap raw cotton thread 7 times around a Banyan (Vat) tree, offer Pitru Tarpan, and light a mustard-oil diya in the evening.",
         "bn": "শনি-পিতৃ ও দাম্পত্য সুরক্ষা: বটগাছের তলায় কাঁচা সুতো বেঁধে জল অর্পণ ও সন্ধ্যায় অশ্বত্থ বা বটমূলে প্রদীপ জ্বালান।",
@@ -6597,6 +7329,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মঘা",
         "hi": "मघा"
       },
+      "nakshatra_index": 9,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Putrakaraka Blessing: Tie turmeric-dyed sacred thread (Shaat) and offer seasonal mango/jackfruit to elders.",
         "bn": "সন্তান ও দাম্পত্য মঙ্গল: মা ষষ্ঠীর হলুদ সুতো ধারণ করে আম-জাম-কাঁঠাল ও তালের পাখা দিয়ে আশীর্বাদ গ্রহণ করুন।",
@@ -6679,6 +7414,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুনর্বসু",
         "hi": "पुनर्वसु"
       },
+      "nakshatra_index": 6,
+      "moon_rashi_index": 3,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Pitra & Moksha Grace: Chant 'Jai Jagannath' offering Tulsi-malpua prasad and feeding pilgrims.",
         "bn": "গুরু কৃপা ও পাপক্ষয়: তুলসীপত্রসহ মালপোয়া/গজা নিবেদন ও 'জয় জগন্নাথ' কীর্তনে গৃহের অশান্তি দূর হয়।",
@@ -6761,6 +7499,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুষ্যা",
         "hi": "पुष्य"
       },
+      "nakshatra_index": 7,
+      "moon_rashi_index": 3,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -6843,6 +7584,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -6925,6 +7669,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "বিশাখা",
         "hi": "विशाखा"
       },
+      "nakshatra_index": 15,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -7007,6 +7754,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বাষাঢ়া",
         "hi": "पूर्वाषाढ़ा"
       },
+      "nakshatra_index": 19,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Moon Balance (Siddh Sutra #56): Apply saffron/turmeric tilak, offer yellow sweets/kheer to Guru/elders.",
         "bn": "বৃহস্পতি ও চন্দ্র শান্তি (সূত্র #৫৬): কপালে কেশর-হলুদের তিলক পরুন এবং গুরু বা গুরুজনকে হলুদ মিষ্টি ও পায়েস অর্পণ করুন।",
@@ -7089,6 +7839,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "ধনিষ্ঠা",
         "hi": "धनिष्ठा"
       },
+      "nakshatra_index": 22,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Mars Shield (Siddh Sutra): Tie sacred silk/cotton Rakhi avoiding Bhadra Kaal; offer kheer to Moon in evening.",
         "bn": "চন্দ্র-মঙ্গল সমন্বয়: ভদ্রা বর্জন করে রাখী বাঁধুন ও সন্ধ্যায় চন্দ্রকে পায়েস ভোগ দিয়ে পরিবারের শান্তি কামনা করুন।",
@@ -7175,6 +7928,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "কৃত্তিকা",
         "hi": "कृत्तिका"
       },
+      "nakshatra_index": 2,
+      "moon_rashi_index": 0,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Progeny Blessing (Sutra): Offer Tulsi leaf with Makhan-Mishri & silver flute to Bal Gopal for children's wellbeing.",
         "bn": "সন্তান ও চন্দ্র কৃপা: নাড়ুগোপালকে তুলসীপত্রসহ মাখন-মিশ্রি নিবেদন করলে গৃহে সুখ ও সন্তানের উন্নতি হয়।",
@@ -7257,6 +8013,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Ketu & Obstacle Removal (Lal Kitab + Sutra): Recite Ganapati Atharvashirsha and avoid moon-sighting at night on Shukla Chaturthi.",
         "bn": "কেতু ও বাধা-নাশ উপায়: ২১টি দূর্বা নিবেদন করে গণপতি অথর্বশীর্ষ পাঠ এবং আজ রাতে চন্দ্রদর্শন বর্জন শাস্ত্রসম্মত।",
@@ -7339,6 +8098,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরফল্গুনী",
         "hi": "उत्तर फाल्गुनी"
       },
+      "nakshatra_index": 11,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Pitru Dosha & Surya-Rahu Pacification: Offer black sesame + Kusha water facing South in Aparahna and feed crows/cows.",
         "bn": "পিতৃদোষ ও রাহু-সূর্য শান্তি: অপরাহ্নে দক্ষিণমুখী হয়ে কুশ-তিল-জল তর্পণ ও কাক/গরুকে অন্নদান পিতৃআশীর্বাদ এনে দেয়।",
@@ -7421,6 +8183,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Navagraha & Shukra Strength: Light pure ghee lamp daily and recite Argala Stotram / Siddha Kunjika Stotra.",
         "bn": "নবগ্রহ ও শুক্র সুরক্ষা: প্রতিদিন সন্ধ্যায় ঘিয়ের প্রদীপ জ্বালিয়ে অর্গলা স্তোত্র ও দেবী কবচ পাঠ করুন।",
@@ -7456,11 +8221,175 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "maha-sashthi",
+      "name": {
+        "en": "Durga Puja Maha Sashthi (Bodhon)",
+        "bn": "শারদীয়া মহাষষ্ঠী ও দেবী বোধন",
+        "hi": "दुर्गा पूजा महाषष्ठी व बिल्व निमंत्रण"
+      },
+      "dateStr": "2027-10-05",
+      "date": {
+        "en": "October 5, 2027",
+        "bn": "৫ অক্টোবর, ২০২৭",
+        "hi": "५ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Tuesday",
+        "bn": "মঙ্গলবার",
+        "hi": "मंगलवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Sashthi",
+        "bn": "আশ্বিন শুক্লা মহাষষ্ঠী",
+        "hi": "अश्विन शुक्ल षष्ठी"
+      },
+      "tithi_window": "1:36 AM – 2:33 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Devi Bodhon",
+        "bn": "মহাষষ্ঠী বোধন",
+        "hi": "महाषष्ठी"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:36 PM – 2:58 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:36 PM – 2:58 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:36 PM – 2:58 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Jyeshtha",
+        "bn": "জ্যেষ্ঠা",
+        "hi": "ज्येष्ठा"
+      },
+      "nakshatra_index": 17,
+      "moon_rashi_index": 7,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Devi Grace & Family Harmony: Offer Bilva leaves, red sandalwood, and yellow/red sacred thread at evening Bodhon.",
+        "bn": "মা দুর্গার বোধন আশীর্বাদ: সন্ধ্যায় বিল্ববৃক্ষ বা প্রতিমার সম্মুখে প্রদীপ, লাল সুতো ও চন্দন অর্পণ করে পারিবারিক শান্তি প্রার্থনা করুন।",
+        "hi": "माता कृपा उपाय: सायंकाल बेल वृक्ष व देवी के समक्ष घी का दीपक, रोली व चंदन अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ बेलवृक्ष समाश्रित्य स्थिता त्वं परमेश्वरि । देवि श्रीदुर्गे महामाये गृहाणार्घ्यं नमोऽस्तु ते ॥",
+      "desc": {
+        "en": "Welcoming Maa Durga to Earth with Kalparambha, Bilva Nimantran (invoking Devi under the Bilva tree), and sacred evening Bodhon & Amantran.",
+        "bn": "বিল্ববৃক্ষ তলে দেবীর বোধন, অধিবাস ও আমন্ত্রণের মাধ্যমে শারদীয়া দুর্গোৎসবের পুণ্য সূচনা — ঢাকের বাদ্য ও শঙ্খধ্বনিতে মহামায়ার আবাহন।",
+        "hi": "बिल्व वृक्ष के नीचे देवी बोधन, कल्पारंभ और आमंत्रण के साथ दुर्गा पूजा महापर्व का भव्य शुभारंभ।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Kalparambha & Devi Bodhon in evening",
+          "Invite Maa Durga at Bilva tree (Amantran & Adhivas)",
+          "Tie yellow Shashthi Devi thread around children's wrist"
+        ],
+        "bn": [
+          "সকালে কল্পারম্ভ ও সন্ধ্যায় বেলতলায় দেবী বোধন",
+          "আমন্ত্রণ ও অধিবাস পূজা",
+          "সন্তানদের মঙ্গলে ষষ্ঠী সূত্র ধারণ ও চণ্ডীপাঠ"
+        ],
+        "hi": [
+          "कल्पारंभ व संध्या बिल्व निमंत्रण",
+          "देवी बोधन व अधिवास पूजन",
+          "बच्चों व परिवार के कल्याण की प्रार्थना"
+        ]
+      }
+    },
+    {
+      "id": "maha-saptami",
+      "name": {
+        "en": "Durga Puja Maha Saptami (Navapatrika)",
+        "bn": "শারদীয়া মহাসপ্তমী ও নবপত্রিকা প্রবেশ",
+        "hi": "दुर्गा पूजा महासप्तमी व नवपत्रिका"
+      },
+      "dateStr": "2027-10-06",
+      "date": {
+        "en": "October 6, 2027",
+        "bn": "৬ অক্টোবর, ২০২৭",
+        "hi": "६ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Saptami",
+        "bn": "আশ্বিন শুক্লা মহাসপ্তমী",
+        "hi": "अश्विन शुक्ल सप्तमी"
+      },
+      "tithi_window": "2:33 AM – 4:13 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Pran Pratishtha",
+        "bn": "নবপত্রিকা স্নান",
+        "hi": "महासप्तमी"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:29 AM – 8:29 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:29 AM – 8:29 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:29 AM – 8:29 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Mula",
+        "bn": "মূলা",
+        "hi": "मूल"
+      },
+      "nakshatra_index": 18,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Planetary Balance via 9 Plants: Offer 9 seasonal fruits/flowers at Saptami morning Anjali to harmonize all 9 Navagrahas.",
+        "bn": "নবগ্রহ শান্তি (নবপত্রিকা দর্শন): মহাসপ্তমীর সকালে নবপত্রিকা দর্শন ও অঞ্জলি নবগ্রহের অশুভ প্রভাব দূর করে।",
+        "hi": "नवग्रह संतुलन: महासप्तमी प्रातः नवपत्रिका दर्शन व 9 प्रकार के फल-पुष्प अर्पण से नवग्रह शांत होते हैं।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नवपत्रिका वासिन्यै श्रीदुर्गायै नमो नमः ॥",
+      "desc": {
+        "en": "Morning river bath of Navapatrika (nine sacred plants symbolizing nine forms of Durga — 'Kolabou'), followed by Chakshu Daan and Pran Pratishtha.",
+        "bn": "প্রভাতে গঙ্গাতীরে কলাবউ বা নবপত্রিকা স্নান, চক্ষুদান ও প্রাণপ্রতিষ্ঠার মধ্য দিয়ে মৃন্ময়ী প্রতিমায় চিন্ময়ী মায়ের আবির্ভাব ও অঞ্জলি।",
+        "hi": "प्रातः नवपत्रिका (नौ दिव्य वनस्पतियों) के महास्नान व प्राण-प्रतिष्ठा द्वारा मां दुर्गा के विग्रह में चैतन्य आवहन।"
+      },
+      "rituals": {
+        "en": [
+          "Perform sacred river/pond bath of Navapatrika at dawn",
+          "Complete Chakshu Daan & Pran Pratishtha of Maa Durga",
+          "Offer Maha Saptami Pushpanjali"
+        ],
+        "bn": [
+          "প্রভাতে নবপত্রিকা (কলাবউ) স্নান ও স্থাপন",
+          "চক্ষুদান, প্রাণপ্রতিষ্ঠা ও সপ্তমী বিহিত পূজা",
+          "প্রভাতে পুষ্পাঞ্জলি ও ভোগ নিবেদন"
+        ],
+        "hi": [
+          "प्रातः नवपत्रिका महास्नान व स्थापना",
+          "देवी नेत्रदान एवं प्राण-प्रतिष्ठा",
+          "सप्तमी पुष्पांजलि व भोग अर्पण"
+        ]
+      }
+    },
+    {
       "id": "durga-puja",
       "name": {
-        "en": "Durga Puja (Maha Saptami – Ashtami & Sandhi Puja)",
-        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – সন্ধিপূজা)",
-        "hi": "शारदीय दुर्गा पूजा (महाष्टमी व संधि पूजा)"
+        "en": "Durga Puja Maha Ashtami & Sandhi Puja",
+        "bn": "মহাষ্টমী ও সন্ধিপূজা (৪৮ মিনিট সন্ধিক্ষণ)",
+        "hi": "दुर्गा महाष्टमी एवं संधि पूजा"
       },
       "dateStr": "2027-10-08",
       "date": {
@@ -7507,6 +8436,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বাষাঢ়া",
         "hi": "पूर्वाषाढ़ा"
       },
+      "nakshatra_index": 19,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Rahu, Ketu & Fear Removal (Sutra): Light lotus/108 lamps during exact Sandhi Kaal and offer red hibiscus to Devi.",
         "bn": "রাহু-কেতু ও বাধা ধ্বংস: সন্ধিপূজার ৪৮ মিনিটের সন্ধিক্ষণে প্রদীপ প্রজ্জ্বলন ও রক্তজবা পুষ্পাঞ্জলি অসীম সুরক্ষা দেয়।",
@@ -7589,6 +8521,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শ্রবণা",
         "hi": "श्रवण"
       },
+      "nakshatra_index": 21,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani & Victory Yoga (Aparahna): Worship Shami tree leaves and perform Aparajita Devi prayer in Aparahna.",
         "bn": "শনি ও কর্ম-বিজয় উপায়: অপরাহ্নে অপরাজিতা পূজা ও শমীপত্র অর্পণ নতুন কর্মে সাফল্য এনে দেয়।",
@@ -7620,6 +8555,88 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
           "सिंदूर खेला व मां की विदाई",
           "शमी पत्र धारण व बड़ों का चरण स्पर्श",
           "रावण दहन कर असत्य पर सत्य की विजय स्मरण"
+        ]
+      }
+    },
+    {
+      "id": "maha-navami",
+      "name": {
+        "en": "Durga Puja Maha Navami (Homa & Yajna)",
+        "bn": "শারদীয়া মহানবমী ও মহাযজ্ঞ",
+        "hi": "दुर्गा महानवमी व हवन"
+      },
+      "dateStr": "2027-10-09",
+      "date": {
+        "en": "October 9, 2027",
+        "bn": "৯ অক্টোবর, ২০২৭",
+        "hi": "९ अक्टूबर २०२७"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Navami",
+        "bn": "আশ্বিন শুক্লা মহানবমী",
+        "hi": "अश्विन शुक्ल नवमी"
+      },
+      "tithi_window": "6:28 AM – 9:02 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Maha Homa & Yajna",
+        "bn": "মহানবমী যজ্ঞ",
+        "hi": "महानवमी"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:30 AM – 8:30 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:30 AM – 8:30 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:30 AM – 8:30 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2084 · Shaka 1949 · বঙ্গাব্দ 1434",
+      "nakshatra": {
+        "en": "Uttara Ashadha",
+        "bn": "উত্তরাষাঢ়া",
+        "hi": "उत्तराषाढ़ा"
+      },
+      "nakshatra_index": 20,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Mars & Ketu Fire Purification: Perform or attend Navami Homa with pure cow ghee, sesame & Bilva wood; honor young girls with sweets.",
+        "bn": "মঙ্গল ও কেতু শুদ্ধি: মহানবমীর হোমযজ্ঞে বেলকাঠ-ঘি-তিল আহুতি এবং কুমারী কন্যাদের মিষ্টি ও বস্ত্র দান কর্মবাধা কাটায়।",
+        "hi": "मंगल व केतु शुद्धि: महानवमी हवन में गाय का घी, तिल व बेल समिधा अर्पित कर कन्या पूजन करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नमस्ते शरण्ये शिवे सानुकम्पे नमस्ते जगद्व्यापिके विश्वरूपे ॥",
+      "desc": {
+        "en": "Ninth day of Shakti worship featuring Maha Navami Pushpanjali, Kanya Pujan (for Siddhidatri Maa), and the grand sacred Homa (fire sacrifice).",
+        "bn": "শারদীয়া দুর্গোৎসবের নবমী তিথি — প্রভাতে মহানবমী পূজা, কুমারী/কন্যা পূজন, ১০৮ বলিদান-হোমযজ্ঞ ও সন্ধ্যায় আরতি।",
+        "hi": "मां सिद्धिदात्री की आराधना का पावन महानवमी पर्व। प्रातः कन्या पूजन, चंडी हवन (महायज्ञ) एवं भव्य आरती।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Maha Navami Pushpanjali & Devi Stuti",
+          "Conduct Kanya Pujan (honoring nine girls)",
+          "Offer Purnahuti in sacred Maha Navami Homa"
+        ],
+        "bn": [
+          "প্রভাতে মহানবমীর বিহিত পূজা ও পুষ্পাঞ্জলি",
+          "বেলকাঠ ও শুদ্ধ ঘিতে হোম-যজ্ঞ ও পূর্ণাহুতি",
+          "নবমীর মহাভোগ ও সন্ধ্যায় আরতি"
+        ],
+        "hi": [
+          "महानवमी विशेष पूजन व पुष्पांजलि",
+          "नौ कन्याओं का पूजन व भोज",
+          "हवन में पूर्णाहुति व महाआरती"
         ]
       }
     },
@@ -7671,6 +8688,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রেবতী",
         "hi": "रेवती"
       },
+      "nakshatra_index": 26,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Lakshmi Siddhi (Sutra #56): Place cow-milk Kheer under moonlight in a silver/clean vessel and eat next morning for vitality.",
         "bn": "চন্দ্র-লক্ষ্মী যোগ (সূত্র #৫৬): খোলা আকাশের নিচে চন্দ্রালোকে পায়েস রেখে পরদিন গ্রহণ করলে চন্দ্রদোষ নাশ ও স্বাস্থ্য-ধন বৃদ্ধি হয়।",
@@ -7757,6 +8777,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "কৃত্তিকা",
         "hi": "कृत्तिका"
       },
+      "nakshatra_index": 2,
+      "moon_rashi_index": 1,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Venus & Moon Harmony: Offer Arghya to rising Moon through sieve with raw milk & white flowers for relationship harmony.",
         "bn": "শুক্র ও চন্দ্র মঙ্গল: চন্দ্রোদয়ের পর চালুনি ও কাঁচা দুধের অর্ঘ্যে দাম্পত্য সম্পর্ক মধুর ও স্থায়ী হয়।",
@@ -7839,6 +8862,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Health & Wealth Protection (Lal Kitab): Light 4-wick mustard-oil Yama Deepam outside doorway facing South in Pradosh Kaal.",
         "bn": "আরোগ্য ও অর্থ রক্ষা: প্রদোষ কালে ঘরের বাইরে দক্ষিণমুখী চৌমুখী প্রদীপ (যমদীপ) জ্বালিয়ে ধনে বীজ ও ধাতু ক্রয় করুন।",
@@ -7921,6 +8947,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Rahu, Shani & Fear Removal (Lal Kitab): Offer 108 red hibiscus garland & mustard-oil lamp in Nishita Kaal; recite Kali Kavach.",
         "bn": "রাহু-শনি ও অশুভ নাশ: নিশীথ কালে ১০৮ রক্তজবার মালা ও সর্ষের তেলের প্রদীপ নিবেদন করে কালী কবচ পাঠ করুন।",
@@ -8003,6 +9032,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "স্বাতী",
         "hi": "स्वाति"
       },
+      "nakshatra_index": 14,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen ghee/mustard diyas in every corner and keep a clay piggy bank in the West direction.",
         "bn": "সর্বগ্রহ ও লক্ষ্মী কৃপা: প্রতিটি ঘরে ঘিয়ের প্রদীপ ও পশ্চিম কোণে মাটির ভাঁড়ে সঞ্চয় স্থাপন করলে অর্থ-স্থায়িত্ব বাড়ে।",
@@ -8085,6 +9117,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অনুরাধা",
         "hi": "अनुराधा"
       },
+      "nakshatra_index": 16,
+      "moon_rashi_index": 7,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Yama & Mars Shield: Apply white sandalwood + kajal/curd Phonta in Aparahna and exchange gifts harmoniously.",
         "bn": "দীর্ঘায়ু ও ভ্রাতৃ-মঙ্গল: অপরাহ্নে শ্বেতচন্দন, দই ও কাজলের ফোঁটা দিয়ে প্রীতি-উপহার বিনিময় করুন।",
@@ -8167,6 +9202,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরাষাঢ়া",
         "hi": "उत्तराषाढ़ा"
       },
+      "nakshatra_index": 20,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Surya, Health & Progeny Blessing (Sutra): Offer raw cow milk + water Arghya standing in river/pond facing Sun cleanly.",
         "bn": "সূর্য, স্বাস্থ্য ও সন্তান মঙ্গল: সূর্যকে কাঁচা দুধ ও জলের অর্ঘ্য নিবেদন করলে নেত্র, অস্থি ও সন্তান-ভাগ্য সুদৃঢ় হয়।",
@@ -8253,6 +9291,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরভাদ্রপদ",
         "hi": "उत्तरभाद्रपद"
       },
+      "nakshatra_index": 25,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Vishnu & Marital Harmony: Light ghee lamp beneath Tulsi plant in evening and break fast in next morning's Parana window.",
         "bn": "বিষ্ণু ও দাম্পত্য মঙ্গল: সন্ধ্যায় তুলসী তলায় ঘিয়ের প্রদীপ জ্বালিয়ে পরদিন নির্দিষ্ট দ্বাদশী পারণ সময়ে ব্রত ভঙ্গ করুন।",
@@ -8339,6 +9380,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রেবতী",
         "hi": "रेवती"
       },
+      "nakshatra_index": 26,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Dharma Clarity: Recite Bhagavad Gita Chapter 12/15 and gift a Gita book to a sincere student.",
         "bn": "ধর্ম ও গুরু-কৃপা: শ্রীমদ্ভগবদ্গীতার দ্বাদশ বা পঞ্চদশ অধ্যায় পাঠ এবং গীতা গ্রন্থ দান মানসিক দ্বন্দ্ব ও পিতৃ-বাধা দূর করে।",
@@ -8423,6 +9467,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মঘা",
         "hi": "मघा"
       },
+      "nakshatra_index": 9,
+      "moon_rashi_index": 4,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Lal Kitab & Sutra Remedy: Offer copper-vessel Surya Arghya with red sandalwood and donate black sesame + jaggery to elders.",
         "bn": "সিদ্ধ সূত্র ও লাল কিতাব উপায়: তামার পাত্রে সূর্যার্ঘ্য ও কালো তিল-গুড় দান সূর্য ও শনি দোষ প্রশমন করে।",
@@ -8505,6 +9552,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরভাদ্রপদ",
         "hi": "उत्तरभाद्रपद"
       },
+      "nakshatra_index": 25,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Budha & Guru Strength (Sutra): Keep North-East study desk bright & clean; offer yellow flowers for focus and speech clarity.",
         "bn": "বুধ ও বৃহস্পতি বলবর্ধক উপায়: ঈশান কোণে পড়ার টেবিল পরিষ্কার রেখে মা সরস্বতীকে পলাশ ও হলুদ ফুল নিবেদন করুন।",
@@ -8587,6 +9637,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শ্রবণা",
         "hi": "श्रवण"
       },
+      "nakshatra_index": 21,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon, Rahu & Saturn Shield (Sutra #441): Offer raw milk + water on Shivling with 3-leaf Belpatra and chant Om Namah Shivaya 108x.",
         "bn": "চন্দ্র, রাহু ও শনি শান্তি (সূত্র #৪৪১): শিবলিঙ্গে কাঁচা দুধ-জল ও অখণ্ড বেলপাতা অর্পণ করে ১০৮ বার 'ওঁ নমঃ শিবায়' জপ করুন।",
@@ -8669,6 +9722,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বফল্গুনী",
         "hi": "पूर्व फाल्गुनी"
       },
+      "nakshatra_index": 10,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Chandra & Mangal Harmony (Siddh Sutra): Light camphor & offer coconut in Holika fire for mental clarity and obstacle removal.",
         "bn": "সিদ্ধ সূত্র উপায়: হোলিকা অগ্নিতে কর্পূর ও নারকেল আহুতি দিয়ে পূর্ণিমার চন্দ্রকে পায়েস অর্পণ করলে মানসিক অস্থিরতা দূর হয়।",
@@ -8751,6 +9807,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রেবতী",
         "hi": "रेवती"
       },
+      "nakshatra_index": 26,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Lagna & New Year Sankalp: Consume neem leaves + mishri at dawn (Ugadi/Gudi Padwa) and keep North-East sacred corner lit.",
         "bn": "নববর্ষ উপায়: প্রাতঃকালে নিমপাতা-মিশ্রি গ্রহণ ও ঈশান কোণে ঘটস্থাপন বছরভর আরোগ্য ও সুরক্ষা দেয়।",
@@ -8833,6 +9892,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুনর্বসু",
         "hi": "पुनर्वसु"
       },
+      "nakshatra_index": 6,
+      "moon_rashi_index": 2,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Surya & Dharma Alignment (Sutra): Recite Sri Rama Raksha Stotra or Sundarkand at noon to stabilize leadership and family peace.",
         "bn": "ধর্ম ও সূর্য বল বৃদ্ধি: মধ্যাহ্নে শ্রীরাম রক্ষা স্তোত্র বা সুন্দরকাণ্ড পাঠ কর্মক্ষেত্রে মর্যাদা ও গৃহে শান্তি আনে।",
@@ -8915,6 +9977,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani & Manglik Relief (Lal Kitab): Offer jasmine oil + sindoor Chola to Hanumanji and distribute sweet boondi.",
         "bn": "শনি ও মাঙ্গলিক দোষ শান্তি: চামেলি তেল-সিঁদুর অর্পণ করে সুন্দরকাণ্ড বা হনুমান চালিশা পাঠ করুন।",
@@ -8997,6 +10062,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অনুরাধা",
         "hi": "अनुराधा"
       },
+      "nakshatra_index": 16,
+      "moon_rashi_index": 7,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shiva & Progeny Shield: Mothers observe fast, light ghee diya on Shivling in evening, and offer Bilva leaves & Sabudana/fruits.",
         "bn": "সন্তান রক্ষা ও চন্দ্র-শনি শান্তি: সন্ধ্যায় শিবলিঙ্গে নীলকণ্ঠ/আকন্দ ফুল, বেলপাতা ও ঘিয়ের প্রদীপ দিয়ে মায়েরা সন্তানের মঙ্গলকামনা করেন।",
@@ -9076,6 +10144,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অনুরাধা",
         "hi": "अनुराधा"
       },
+      "nakshatra_index": 16,
+      "moon_rashi_index": 7,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Year-End Karmic Cleansing & Shani Relief: Take Chhatu/Neem-bitter herbs cleanly, donate earthen water pots, and chant Om Namah Shivaya.",
         "bn": "বর্ষশেষের শুদ্ধি ও শনি শান্তি: ছাতু-গুড়, নিম ও তিক্ত শাক সেবন এবং গাজন সন্ন্যাসীদের জল-দান পুরোনো বছর-দোষ কাটায়।",
@@ -9155,6 +10226,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "জ্যেষ্ঠা",
         "hi": "ज्येष्ठा"
       },
+      "nakshatra_index": 17,
+      "moon_rashi_index": 7,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Vyapar & Budha-Shukra Boost: Draw Swastika with vermilion on fresh ledger/notebook and feed green fodder or sweets.",
         "bn": "ব্যবসা উন্নতি উপায়: নতুন খাতায় সিঁদুর দিয়ে স্বস্তিক এঁকে গণেশ-লক্ষ্মী বন্দনা অর্থনৈতিক সমৃদ্ধি আনে।",
@@ -9237,6 +10311,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "কৃত্তিকা",
         "hi": "कृत्तिका"
       },
+      "nakshatra_index": 2,
+      "moon_rashi_index": 1,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shukra & Guru Abundance (Lal Kitab): Donate cool drinking water pot (Ghada), rice, and barley; keep silver coin cleanly in North vault.",
         "bn": "লক্ষ্মী ও বৃহস্পতি কৃপা: জলভরা মাটির কলসি, চাল ও যব দান এবং উত্তর দিকের আলমারিতে রূপোর কয়েন স্থাপন করুন।",
@@ -9319,6 +10396,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "কৃত্তিকা",
         "hi": "कृत्तिका"
       },
+      "nakshatra_index": 2,
+      "moon_rashi_index": 0,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani, Pitru & Marital Harmony: Wrap raw cotton thread 7 times around a Banyan (Vat) tree, offer Pitru Tarpan, and light a mustard-oil diya in the evening.",
         "bn": "শনি-পিতৃ ও দাম্পত্য সুরক্ষা: বটগাছের তলায় কাঁচা সুতো বেঁধে জল অর্পণ ও সন্ধ্যায় অশ্বত্থ বা বটমূলে প্রদীপ জ্বালান।",
@@ -9401,6 +10481,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুষ্যা",
         "hi": "पुष्य"
       },
+      "nakshatra_index": 7,
+      "moon_rashi_index": 3,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Putrakaraka Blessing: Tie turmeric-dyed sacred thread (Shaat) and offer seasonal mango/jackfruit to elders.",
         "bn": "সন্তান ও দাম্পত্য মঙ্গল: মা ষষ্ঠীর হলুদ সুতো ধারণ করে আম-জাম-কাঁঠাল ও তালের পাখা দিয়ে আশীর্বাদ গ্রহণ করুন।",
@@ -9483,6 +10566,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুনর্বসু",
         "hi": "पुनर्वसु"
       },
+      "nakshatra_index": 6,
+      "moon_rashi_index": 2,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Pitra & Moksha Grace: Chant 'Jai Jagannath' offering Tulsi-malpua prasad and feeding pilgrims.",
         "bn": "গুরু কৃপা ও পাপক্ষয়: তুলসীপত্রসহ মালপোয়া/গজা নিবেদন ও 'জয় জগন্নাথ' কীর্তনে গৃহের অশান্তি দূর হয়।",
@@ -9565,6 +10651,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মঘা",
         "hi": "मघा"
       },
+      "nakshatra_index": 9,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -9647,6 +10736,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -9729,6 +10821,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মূলা",
         "hi": "मूल"
       },
+      "nakshatra_index": 18,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Moon Balance (Siddh Sutra #56): Apply saffron/turmeric tilak, offer yellow sweets/kheer to Guru/elders.",
         "bn": "বৃহস্পতি ও চন্দ্র শান্তি (সূত্র #৫৬): কপালে কেশর-হলুদের তিলক পরুন এবং গুরু বা গুরুজনকে হলুদ মিষ্টি ও পায়েস অর্পণ করুন।",
@@ -9811,6 +10906,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শ্রবণা",
         "hi": "श्रवण"
       },
+      "nakshatra_index": 21,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Mars Shield (Siddh Sutra): Tie sacred silk/cotton Rakhi avoiding Bhadra Kaal; offer kheer to Moon in evening.",
         "bn": "চন্দ্র-মঙ্গল সমন্বয়: ভদ্রা বর্জন করে রাখী বাঁধুন ও সন্ধ্যায় চন্দ্রকে পায়েস ভোগ দিয়ে পরিবারের শান্তি কামনা করুন।",
@@ -9897,6 +10995,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "কৃত্তিকা",
         "hi": "कृत्तिका"
       },
+      "nakshatra_index": 2,
+      "moon_rashi_index": 0,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Progeny Blessing (Sutra): Offer Tulsi leaf with Makhan-Mishri & silver flute to Bal Gopal for children's wellbeing.",
         "bn": "সন্তান ও চন্দ্র কৃপা: নাড়ুগোপালকে তুলসীপত্রসহ মাখন-মিশ্রি নিবেদন করলে গৃহে সুখ ও সন্তানের উন্নতি হয়।",
@@ -9979,6 +11080,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Ketu & Obstacle Removal (Lal Kitab + Sutra): Recite Ganapati Atharvashirsha and avoid moon-sighting at night on Shukla Chaturthi.",
         "bn": "কেতু ও বাধা-নাশ উপায়: ২১টি দূর্বা নিবেদন করে গণপতি অথর্বশীর্ষ পাঠ এবং আজ রাতে চন্দ্রদর্শন বর্জন শাস্ত্রসম্মত।",
@@ -10061,6 +11165,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বফল্গুনী",
         "hi": "पूर्व फाल्गुनी"
       },
+      "nakshatra_index": 10,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Pitru Dosha & Surya-Rahu Pacification: Offer black sesame + Kusha water facing South in Aparahna and feed crows/cows.",
         "bn": "পিতৃদোষ ও রাহু-সূর্য শান্তি: অপরাহ্নে দক্ষিণমুখী হয়ে কুশ-তিল-জল তর্পণ ও কাক/গরুকে অন্নদান পিতৃআশীর্বাদ এনে দেয়।",
@@ -10143,6 +11250,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরফল্গুনী",
         "hi": "उत्तर फाल्गुनी"
       },
+      "nakshatra_index": 11,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Navagraha & Shukra Strength: Light pure ghee lamp daily and recite Argala Stotram / Siddha Kunjika Stotra.",
         "bn": "নবগ্রহ ও শুক্র সুরক্ষা: প্রতিদিন সন্ধ্যায় ঘিয়ের প্রদীপ জ্বালিয়ে অর্গলা স্তোত্র ও দেবী কবচ পাঠ করুন।",
@@ -10178,11 +11288,175 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "maha-sashthi",
+      "name": {
+        "en": "Durga Puja Maha Sashthi (Bodhon)",
+        "bn": "শারদীয়া মহাষষ্ঠী ও দেবী বোধন",
+        "hi": "दुर्गा पूजा महाषष्ठी व बिल्व निमंत्रण"
+      },
+      "dateStr": "2028-09-23",
+      "date": {
+        "en": "September 23, 2028",
+        "bn": "২৩ সেপ্টেম্বর, ২০২৮",
+        "hi": "२३ सितंबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Sashthi",
+        "bn": "আশ্বিন শুক্লা মহাষষ্ঠী",
+        "hi": "अश्विन शुक्ल षष्ठी"
+      },
+      "tithi_window": "8:12 AM – 6:57 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Devi Bodhon",
+        "bn": "মহাষষ্ঠী বোধন",
+        "hi": "महाषष्ठी"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:41 PM – 3:06 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:41 PM – 3:06 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:41 PM – 3:06 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Anuradha",
+        "bn": "অনুরাধা",
+        "hi": "अनुराधा"
+      },
+      "nakshatra_index": 16,
+      "moon_rashi_index": 7,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Devi Grace & Family Harmony: Offer Bilva leaves, red sandalwood, and yellow/red sacred thread at evening Bodhon.",
+        "bn": "মা দুর্গার বোধন আশীর্বাদ: সন্ধ্যায় বিল্ববৃক্ষ বা প্রতিমার সম্মুখে প্রদীপ, লাল সুতো ও চন্দন অর্পণ করে পারিবারিক শান্তি প্রার্থনা করুন।",
+        "hi": "माता कृपा उपाय: सायंकाल बेल वृक्ष व देवी के समक्ष घी का दीपक, रोली व चंदन अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ बेलवृक्ष समाश्रित्य स्थिता त्वं परमेश्वरि । देवि श्रीदुर्गे महामाये गृहाणार्घ्यं नमोऽस्तु ते ॥",
+      "desc": {
+        "en": "Welcoming Maa Durga to Earth with Kalparambha, Bilva Nimantran (invoking Devi under the Bilva tree), and sacred evening Bodhon & Amantran.",
+        "bn": "বিল্ববৃক্ষ তলে দেবীর বোধন, অধিবাস ও আমন্ত্রণের মাধ্যমে শারদীয়া দুর্গোৎসবের পুণ্য সূচনা — ঢাকের বাদ্য ও শঙ্খধ্বনিতে মহামায়ার আবাহন।",
+        "hi": "बिल्व वृक्ष के नीचे देवी बोधन, कल्पारंभ और आमंत्रण के साथ दुर्गा पूजा महापर्व का भव्य शुभारंभ।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Kalparambha & Devi Bodhon in evening",
+          "Invite Maa Durga at Bilva tree (Amantran & Adhivas)",
+          "Tie yellow Shashthi Devi thread around children's wrist"
+        ],
+        "bn": [
+          "সকালে কল্পারম্ভ ও সন্ধ্যায় বেলতলায় দেবী বোধন",
+          "আমন্ত্রণ ও অধিবাস পূজা",
+          "সন্তানদের মঙ্গলে ষষ্ঠী সূত্র ধারণ ও চণ্ডীপাঠ"
+        ],
+        "hi": [
+          "कल्पारंभ व संध्या बिल्व निमंत्रण",
+          "देवी बोधन व अधिवास पूजन",
+          "बच्चों व परिवार के कल्याण की प्रार्थना"
+        ]
+      }
+    },
+    {
+      "id": "maha-saptami",
+      "name": {
+        "en": "Durga Puja Maha Saptami (Navapatrika)",
+        "bn": "শারদীয়া মহাসপ্তমী ও নবপত্রিকা প্রবেশ",
+        "hi": "दुर्गा पूजा महासप्तमी व नवपत्रिका"
+      },
+      "dateStr": "2028-09-25",
+      "date": {
+        "en": "September 25, 2028",
+        "bn": "২৫ সেপ্টেম্বর, ২০২৮",
+        "hi": "२५ सितंबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Saptami",
+        "bn": "আশ্বিন শুক্লা মহাসপ্তমী",
+        "hi": "अश्विन शुक्ल सप्तमी"
+      },
+      "tithi_window": "6:57 AM – 6:33 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Pran Pratishtha",
+        "bn": "নবপত্রিকা স্নান",
+        "hi": "महासप्तमी"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:26 AM – 8:26 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:26 AM – 8:26 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:26 AM – 8:26 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Mula",
+        "bn": "মূলা",
+        "hi": "मूल"
+      },
+      "nakshatra_index": 18,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Planetary Balance via 9 Plants: Offer 9 seasonal fruits/flowers at Saptami morning Anjali to harmonize all 9 Navagrahas.",
+        "bn": "নবগ্রহ শান্তি (নবপত্রিকা দর্শন): মহাসপ্তমীর সকালে নবপত্রিকা দর্শন ও অঞ্জলি নবগ্রহের অশুভ প্রভাব দূর করে।",
+        "hi": "नवग्रह संतुलन: महासप्तमी प्रातः नवपत्रिका दर्शन व 9 प्रकार के फल-पुष्प अर्पण से नवग्रह शांत होते हैं।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नवपत्रिका वासिन्यै श्रीदुर्गायै नमो नमः ॥",
+      "desc": {
+        "en": "Morning river bath of Navapatrika (nine sacred plants symbolizing nine forms of Durga — 'Kolabou'), followed by Chakshu Daan and Pran Pratishtha.",
+        "bn": "প্রভাতে গঙ্গাতীরে কলাবউ বা নবপত্রিকা স্নান, চক্ষুদান ও প্রাণপ্রতিষ্ঠার মধ্য দিয়ে মৃন্ময়ী প্রতিমায় চিন্ময়ী মায়ের আবির্ভাব ও অঞ্জলি।",
+        "hi": "प्रातः नवपत्रिका (नौ दिव्य वनस्पतियों) के महास्नान व प्राण-प्रतिष्ठा द्वारा मां दुर्गा के विग्रह में चैतन्य आवहन।"
+      },
+      "rituals": {
+        "en": [
+          "Perform sacred river/pond bath of Navapatrika at dawn",
+          "Complete Chakshu Daan & Pran Pratishtha of Maa Durga",
+          "Offer Maha Saptami Pushpanjali"
+        ],
+        "bn": [
+          "প্রভাতে নবপত্রিকা (কলাবউ) স্নান ও স্থাপন",
+          "চক্ষুদান, প্রাণপ্রতিষ্ঠা ও সপ্তমী বিহিত পূজা",
+          "প্রভাতে পুষ্পাঞ্জলি ও ভোগ নিবেদন"
+        ],
+        "hi": [
+          "प्रातः नवपत्रिका महास्नान व स्थापना",
+          "देवी नेत्रदान एवं प्राण-प्रतिष्ठा",
+          "सप्तमी पुष्पांजलि व भोग अर्पण"
+        ]
+      }
+    },
+    {
       "id": "durga-puja",
       "name": {
-        "en": "Durga Puja (Maha Saptami – Ashtami & Sandhi Puja)",
-        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – সন্ধিপূজা)",
-        "hi": "शारदीय दुर्गा पूजा (महाष्टमी व संधि पूजा)"
+        "en": "Durga Puja Maha Ashtami & Sandhi Puja",
+        "bn": "মহাষ্টমী ও সন্ধিপূজা (৪৮ মিনিট সন্ধিক্ষণ)",
+        "hi": "दुर्गा महाष्टमी एवं संधि पूजा"
       },
       "dateStr": "2028-09-26",
       "date": {
@@ -10229,6 +11503,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বাষাঢ়া",
         "hi": "पूर्वाषाढ़ा"
       },
+      "nakshatra_index": 19,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Rahu, Ketu & Fear Removal (Sutra): Light lotus/108 lamps during exact Sandhi Kaal and offer red hibiscus to Devi.",
         "bn": "রাহু-কেতু ও বাধা ধ্বংস: সন্ধিপূজার ৪৮ মিনিটের সন্ধিক্ষণে প্রদীপ প্রজ্জ্বলন ও রক্তজবা পুষ্পাঞ্জলি অসীম সুরক্ষা দেয়।",
@@ -10311,6 +11588,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরাষাঢ়া",
         "hi": "उत्तराषाढ़ा"
       },
+      "nakshatra_index": 20,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani & Victory Yoga (Aparahna): Worship Shami tree leaves and perform Aparajita Devi prayer in Aparahna.",
         "bn": "শনি ও কর্ম-বিজয় উপায়: অপরাহ্নে অপরাজিতা পূজা ও শমীপত্র অর্পণ নতুন কর্মে সাফল্য এনে দেয়।",
@@ -10342,6 +11622,88 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
           "सिंदूर खेला व मां की विदाई",
           "शमी पत्र धारण व बड़ों का चरण स्पर्श",
           "रावण दहन कर असत्य पर सत्य की विजय स्मरण"
+        ]
+      }
+    },
+    {
+      "id": "maha-navami",
+      "name": {
+        "en": "Durga Puja Maha Navami (Homa & Yajna)",
+        "bn": "শারদীয়া মহানবমী ও মহাযজ্ঞ",
+        "hi": "दुर्गा महानवमी व हवन"
+      },
+      "dateStr": "2028-09-27",
+      "date": {
+        "en": "September 27, 2028",
+        "bn": "২৭ সেপ্টেম্বর, ২০২৮",
+        "hi": "२७ सितंबर २०२८"
+      },
+      "dayOfWeek": {
+        "en": "Wednesday",
+        "bn": "বুধবার",
+        "hi": "बुधवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Navami",
+        "bn": "আশ্বিন শুক্লা মহানবমী",
+        "hi": "अश्विन शुक्ल नवमी"
+      },
+      "tithi_window": "6:58 AM – 8:09 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Maha Homa & Yajna",
+        "bn": "মহানবমী যজ্ঞ",
+        "hi": "महानवमी"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:26 AM – 8:26 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:26 AM – 8:26 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:26 AM – 8:26 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2085 · Shaka 1950 · বঙ্গাব্দ 1435",
+      "nakshatra": {
+        "en": "Uttara Ashadha",
+        "bn": "উত্তরাষাঢ়া",
+        "hi": "उत्तराषाढ़ा"
+      },
+      "nakshatra_index": 20,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Mars & Ketu Fire Purification: Perform or attend Navami Homa with pure cow ghee, sesame & Bilva wood; honor young girls with sweets.",
+        "bn": "মঙ্গল ও কেতু শুদ্ধি: মহানবমীর হোমযজ্ঞে বেলকাঠ-ঘি-তিল আহুতি এবং কুমারী কন্যাদের মিষ্টি ও বস্ত্র দান কর্মবাধা কাটায়।",
+        "hi": "मंगल व केतु शुद्धि: महानवमी हवन में गाय का घी, तिल व बेल समिधा अर्पित कर कन्या पूजन करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नमस्ते शरण्ये शिवे सानुकम्पे नमस्ते जगद्व्यापिके विश्वरूपे ॥",
+      "desc": {
+        "en": "Ninth day of Shakti worship featuring Maha Navami Pushpanjali, Kanya Pujan (for Siddhidatri Maa), and the grand sacred Homa (fire sacrifice).",
+        "bn": "শারদীয়া দুর্গোৎসবের নবমী তিথি — প্রভাতে মহানবমী পূজা, কুমারী/কন্যা পূজন, ১০৮ বলিদান-হোমযজ্ঞ ও সন্ধ্যায় আরতি।",
+        "hi": "मां सिद्धिदात्री की आराधना का पावन महानवमी पर्व। प्रातः कन्या पूजन, चंडी हवन (महायज्ञ) एवं भव्य आरती।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Maha Navami Pushpanjali & Devi Stuti",
+          "Conduct Kanya Pujan (honoring nine girls)",
+          "Offer Purnahuti in sacred Maha Navami Homa"
+        ],
+        "bn": [
+          "প্রভাতে মহানবমীর বিহিত পূজা ও পুষ্পাঞ্জলি",
+          "বেলকাঠ ও শুদ্ধ ঘিতে হোম-যজ্ঞ ও পূর্ণাহুতি",
+          "নবমীর মহাভোগ ও সন্ধ্যায় আরতি"
+        ],
+        "hi": [
+          "महानवमी विशेष पूजन व पुष्पांजलि",
+          "नौ कन्याओं का पूजन व भोज",
+          "हवन में पूर्णाहुति व महाआरती"
         ]
       }
     },
@@ -10393,6 +11755,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরভাদ্রপদ",
         "hi": "उत्तरभाद्रपद"
       },
+      "nakshatra_index": 25,
+      "moon_rashi_index": 10,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Lakshmi Siddhi (Sutra #56): Place cow-milk Kheer under moonlight in a silver/clean vessel and eat next morning for vitality.",
         "bn": "চন্দ্র-লক্ষ্মী যোগ (সূত্র #৫৬): খোলা আকাশের নিচে চন্দ্রালোকে পায়েস রেখে পরদিন গ্রহণ করলে চন্দ্রদোষ নাশ ও স্বাস্থ্য-ধন বৃদ্ধি হয়।",
@@ -10479,6 +11844,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "কৃত্তিকা",
         "hi": "कृत्तिका"
       },
+      "nakshatra_index": 2,
+      "moon_rashi_index": 0,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Venus & Moon Harmony: Offer Arghya to rising Moon through sieve with raw milk & white flowers for relationship harmony.",
         "bn": "শুক্র ও চন্দ্র মঙ্গল: চন্দ্রোদয়ের পর চালুনি ও কাঁচা দুধের অর্ঘ্যে দাম্পত্য সম্পর্ক মধুর ও স্থায়ী হয়।",
@@ -10561,6 +11929,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বফল্গুনী",
         "hi": "पूर्व फाल्गुनी"
       },
+      "nakshatra_index": 10,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Health & Wealth Protection (Lal Kitab): Light 4-wick mustard-oil Yama Deepam outside doorway facing South in Pradosh Kaal.",
         "bn": "আরোগ্য ও অর্থ রক্ষা: প্রদোষ কালে ঘরের বাইরে দক্ষিণমুখী চৌমুখী প্রদীপ (যমদীপ) জ্বালিয়ে ধনে বীজ ও ধাতু ক্রয় করুন।",
@@ -10643,6 +12014,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen ghee/mustard diyas in every corner and keep a clay piggy bank in the West direction.",
         "bn": "সর্বগ্রহ ও লক্ষ্মী কৃপা: প্রতিটি ঘরে ঘিয়ের প্রদীপ ও পশ্চিম কোণে মাটির ভাঁড়ে সঞ্চয় স্থাপন করলে অর্থ-স্থায়িত্ব বাড়ে।",
@@ -10725,6 +12099,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Rahu, Shani & Fear Removal (Lal Kitab): Offer 108 red hibiscus garland & mustard-oil lamp in Nishita Kaal; recite Kali Kavach.",
         "bn": "রাহু-শনি ও অশুভ নাশ: নিশীথ কালে ১০৮ রক্তজবার মালা ও সর্ষের তেলের প্রদীপ নিবেদন করে কালী কবচ পাঠ করুন।",
@@ -10807,6 +12184,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "স্বাতী",
         "hi": "स्वाति"
       },
+      "nakshatra_index": 14,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Yama & Mars Shield: Apply white sandalwood + kajal/curd Phonta in Aparahna and exchange gifts harmoniously.",
         "bn": "দীর্ঘায়ু ও ভ্রাতৃ-মঙ্গল: অপরাহ্নে শ্বেতচন্দন, দই ও কাজলের ফোঁটা দিয়ে প্রীতি-উপহার বিনিময় করুন।",
@@ -10889,6 +12269,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বাষাঢ়া",
         "hi": "पूर्वाषाढ़ा"
       },
+      "nakshatra_index": 19,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Surya, Health & Progeny Blessing (Sutra): Offer raw cow milk + water Arghya standing in river/pond facing Sun cleanly.",
         "bn": "সূর্য, স্বাস্থ্য ও সন্তান মঙ্গল: সূর্যকে কাঁচা দুধ ও জলের অর্ঘ্য নিবেদন করলে নেত্র, অস্থি ও সন্তান-ভাগ্য সুদৃঢ় হয়।",
@@ -10975,6 +12358,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শতভিষা",
         "hi": "शतभिषा"
       },
+      "nakshatra_index": 23,
+      "moon_rashi_index": 10,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Vishnu & Marital Harmony: Light ghee lamp beneath Tulsi plant in evening and break fast in next morning's Parana window.",
         "bn": "বিষ্ণু ও দাম্পত্য মঙ্গল: সন্ধ্যায় তুলসী তলায় ঘিয়ের প্রদীপ জ্বালিয়ে পরদিন নির্দিষ্ট দ্বাদশী পারণ সময়ে ব্রত ভঙ্গ করুন।",
@@ -11061,6 +12447,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরভাদ্রপদ",
         "hi": "उत्तरभाद्रपद"
       },
+      "nakshatra_index": 25,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Dharma Clarity: Recite Bhagavad Gita Chapter 12/15 and gift a Gita book to a sincere student.",
         "bn": "ধর্ম ও গুরু-কৃপা: শ্রীমদ্ভগবদ্গীতার দ্বাদশ বা পঞ্চদশ অধ্যায় পাঠ এবং গীতা গ্রন্থ দান মানসিক দ্বন্দ্ব ও পিতৃ-বাধা দূর করে।",
@@ -11145,6 +12534,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বাষাঢ়া",
         "hi": "पूर्वाषाढ़ा"
       },
+      "nakshatra_index": 19,
+      "moon_rashi_index": 8,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Lal Kitab & Sutra Remedy: Offer copper-vessel Surya Arghya with red sandalwood and donate black sesame + jaggery to elders.",
         "bn": "সিদ্ধ সূত্র ও লাল কিতাব উপায়: তামার পাত্রে সূর্যার্ঘ্য ও কালো তিল-গুড় দান সূর্য ও শনি দোষ প্রশমন করে।",
@@ -11227,6 +12619,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বভাদ্রপদ",
         "hi": "पूर्वभाद्रपद"
       },
+      "nakshatra_index": 24,
+      "moon_rashi_index": 10,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Budha & Guru Strength (Sutra): Keep North-East study desk bright & clean; offer yellow flowers for focus and speech clarity.",
         "bn": "বুধ ও বৃহস্পতি বলবর্ধক উপায়: ঈশান কোণে পড়ার টেবিল পরিষ্কার রেখে মা সরস্বতীকে পলাশ ও হলুদ ফুল নিবেদন করুন।",
@@ -11309,6 +12704,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শ্রবণা",
         "hi": "श्रवण"
       },
+      "nakshatra_index": 21,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon, Rahu & Saturn Shield (Sutra #441): Offer raw milk + water on Shivling with 3-leaf Belpatra and chant Om Namah Shivaya 108x.",
         "bn": "চন্দ্র, রাহু ও শনি শান্তি (সূত্র #৪৪১): শিবলিঙ্গে কাঁচা দুধ-জল ও অখণ্ড বেলপাতা অর্পণ করে ১০৮ বার 'ওঁ নমঃ শিবায়' জপ করুন।",
@@ -11391,6 +12789,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মঘা",
         "hi": "मघा"
       },
+      "nakshatra_index": 9,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Chandra & Mangal Harmony (Siddh Sutra): Light camphor & offer coconut in Holika fire for mental clarity and obstacle removal.",
         "bn": "সিদ্ধ সূত্র উপায়: হোলিকা অগ্নিতে কর্পূর ও নারকেল আহুতি দিয়ে পূর্ণিমার চন্দ্রকে পায়েস অর্পণ করলে মানসিক অস্থিরতা দূর হয়।",
@@ -11477,6 +12878,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরভাদ্রপদ",
         "hi": "उत्तरभाद्रपद"
       },
+      "nakshatra_index": 25,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shiva & Progeny Shield: Mothers observe fast, light ghee diya on Shivling in evening, and offer Bilva leaves & Sabudana/fruits.",
         "bn": "সন্তান রক্ষা ও চন্দ্র-শনি শান্তি: সন্ধ্যায় শিবলিঙ্গে নীলকণ্ঠ/আকন্দ ফুল, বেলপাতা ও ঘিয়ের প্রদীপ দিয়ে মায়েরা সন্তানের মঙ্গলকামনা করেন।",
@@ -11556,6 +12960,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রেবতী",
         "hi": "रेवती"
       },
+      "nakshatra_index": 26,
+      "moon_rashi_index": 11,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Year-End Karmic Cleansing & Shani Relief: Take Chhatu/Neem-bitter herbs cleanly, donate earthen water pots, and chant Om Namah Shivaya.",
         "bn": "বর্ষশেষের শুদ্ধি ও শনি শান্তি: ছাতু-গুড়, নিম ও তিক্ত শাক সেবন এবং গাজন সন্ন্যাসীদের জল-দান পুরোনো বছর-দোষ কাটায়।",
@@ -11635,6 +13042,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অশ্বিনী",
         "hi": "अश्विनी"
       },
+      "nakshatra_index": 0,
+      "moon_rashi_index": 0,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Lagna & New Year Sankalp: Consume neem leaves + mishri at dawn (Ugadi/Gudi Padwa) and keep North-East sacred corner lit.",
         "bn": "নববর্ষ উপায়: প্রাতঃকালে নিমপাতা-মিশ্রি গ্রহণ ও ঈশান কোণে ঘটস্থাপন বছরভর আরোগ্য ও সুরক্ষা দেয়।",
@@ -11717,6 +13127,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অশ্বিনী",
         "hi": "अश्विनी"
       },
+      "nakshatra_index": 0,
+      "moon_rashi_index": 0,
+      "calculation_basis": "solar_ingress",
       "remedy": {
         "en": "Vyapar & Budha-Shukra Boost: Draw Swastika with vermilion on fresh ledger/notebook and feed green fodder or sweets.",
         "bn": "ব্যবসা উন্নতি উপায়: নতুন খাতায় সিঁদুর দিয়ে স্বস্তিক এঁকে গণেশ-লক্ষ্মী বন্দনা অর্থনৈতিক সমৃদ্ধি আনে।",
@@ -11799,6 +13212,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অশ্লেষা",
         "hi": "आश्लेषा"
       },
+      "nakshatra_index": 8,
+      "moon_rashi_index": 3,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Surya & Dharma Alignment (Sutra): Recite Sri Rama Raksha Stotra or Sundarkand at noon to stabilize leadership and family peace.",
         "bn": "ধর্ম ও সূর্য বল বৃদ্ধি: মধ্যাহ্নে শ্রীরাম রক্ষা স্তোত্র বা সুন্দরকাণ্ড পাঠ কর্মক্ষেত্রে মর্যাদা ও গৃহে শান্তি আনে।",
@@ -11881,6 +13297,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "স্বাতী",
         "hi": "स्वाति"
       },
+      "nakshatra_index": 14,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani & Manglik Relief (Lal Kitab): Offer jasmine oil + sindoor Chola to Hanumanji and distribute sweet boondi.",
         "bn": "শনি ও মাঙ্গলিক দোষ শান্তি: চামেলি তেল-সিঁদুর অর্পণ করে সুন্দরকাণ্ড বা হনুমান চালিশা পাঠ করুন।",
@@ -11963,6 +13382,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মৃগশিরা",
         "hi": "मृगशिरा"
       },
+      "nakshatra_index": 4,
+      "moon_rashi_index": 2,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shukra & Guru Abundance (Lal Kitab): Donate cool drinking water pot (Ghada), rice, and barley; keep silver coin cleanly in North vault.",
         "bn": "লক্ষ্মী ও বৃহস্পতি কৃপা: জলভরা মাটির কলসি, চাল ও যব দান এবং উত্তর দিকের আলমারিতে রূপোর কয়েন স্থাপন করুন।",
@@ -12045,6 +13467,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রোহিণী",
         "hi": "रोहिणी"
       },
+      "nakshatra_index": 3,
+      "moon_rashi_index": 1,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani, Pitru & Marital Harmony: Wrap raw cotton thread 7 times around a Banyan (Vat) tree, offer Pitru Tarpan, and light a mustard-oil diya in the evening.",
         "bn": "শনি-পিতৃ ও দাম্পত্য সুরক্ষা: বটগাছের তলায় কাঁচা সুতো বেঁধে জল অর্পণ ও সন্ধ্যায় অশ্বত্থ বা বটমূলে প্রদীপ জ্বালান।",
@@ -12127,6 +13552,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পূর্বফল্গুনী",
         "hi": "पूर्व फाल्गुनी"
       },
+      "nakshatra_index": 10,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Putrakaraka Blessing: Tie turmeric-dyed sacred thread (Shaat) and offer seasonal mango/jackfruit to elders.",
         "bn": "সন্তান ও দাম্পত্য মঙ্গল: মা ষষ্ঠীর হলুদ সুতো ধারণ করে আম-জাম-কাঁঠাল ও তালের পাখা দিয়ে আশীর্বাদ গ্রহণ করুন।",
@@ -12209,6 +13637,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "পুষ্যা",
         "hi": "पुष्य"
       },
+      "nakshatra_index": 7,
+      "moon_rashi_index": 3,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Pitra & Moksha Grace: Chant 'Jai Jagannath' offering Tulsi-malpua prasad and feeding pilgrims.",
         "bn": "গুরু কৃপা ও পাপক্ষয়: তুলসীপত্রসহ মালপোয়া/গজা নিবেদন ও 'জয় জগন্নাথ' কীর্তনে গৃহের অশান্তি দূর হয়।",
@@ -12291,6 +13722,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অশ্লেষা",
         "hi": "आश्लेषा"
       },
+      "nakshatra_index": 8,
+      "moon_rashi_index": 4,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -12373,6 +13807,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরফল্গুনী",
         "hi": "उत्तर फाल्गुनी"
       },
+      "nakshatra_index": 11,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Mangal/Shani Crisis Shield: Offer 13 fruits, 13 hibiscus/flowers, and tie the 13-knotted red Bipattarini Dora thread.",
         "bn": "সর্ববিপদ নাশ ও মঙ্গল-শনি রক্ষা: ১৩ প্রকার ফল, ১৩ ফুল, ১৩ পান ও লাল তেরো-গিঁট তাগা (ডোরা) ধারণ করুন।",
@@ -12455,6 +13892,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরাষাঢ়া",
         "hi": "उत्तराषाढ़ा"
       },
+      "nakshatra_index": 20,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Moon Balance (Siddh Sutra #56): Apply saffron/turmeric tilak, offer yellow sweets/kheer to Guru/elders.",
         "bn": "বৃহস্পতি ও চন্দ্র শান্তি (সূত্র #৫৬): কপালে কেশর-হলুদের তিলক পরুন এবং গুরু বা গুরুজনকে হলুদ মিষ্টি ও পায়েস অর্পণ করুন।",
@@ -12537,6 +13977,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "ধনিষ্ঠা",
         "hi": "धनिष्ठा"
       },
+      "nakshatra_index": 22,
+      "moon_rashi_index": 10,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Mars Shield (Siddh Sutra): Tie sacred silk/cotton Rakhi avoiding Bhadra Kaal; offer kheer to Moon in evening.",
         "bn": "চন্দ্র-মঙ্গল সমন্বয়: ভদ্রা বর্জন করে রাখী বাঁধুন ও সন্ধ্যায় চন্দ্রকে পায়েস ভোগ দিয়ে পরিবারের শান্তি কামনা করুন।",
@@ -12619,6 +14062,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "কৃত্তিকা",
         "hi": "कृत्तिका"
       },
+      "nakshatra_index": 2,
+      "moon_rashi_index": 1,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Progeny Blessing (Sutra): Offer Tulsi leaf with Makhan-Mishri & silver flute to Bal Gopal for children's wellbeing.",
         "bn": "সন্তান ও চন্দ্র কৃপা: নাড়ুগোপালকে তুলসীপত্রসহ মাখন-মিশ্রি নিবেদন করলে গৃহে সুখ ও সন্তানের উন্নতি হয়।",
@@ -12701,6 +14147,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Ketu & Obstacle Removal (Lal Kitab + Sutra): Recite Ganapati Atharvashirsha and avoid moon-sighting at night on Shukla Chaturthi.",
         "bn": "কেতু ও বাধা-নাশ উপায়: ২১টি দূর্বা নিবেদন করে গণপতি অথর্বশীর্ষ পাঠ এবং আজ রাতে চন্দ্রদর্শন বর্জন শাস্ত্রসম্মত।",
@@ -12783,6 +14232,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "হস্তা",
         "hi": "हस्त"
       },
+      "nakshatra_index": 12,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Pitru Dosha & Surya-Rahu Pacification: Offer black sesame + Kusha water facing South in Aparahna and feed crows/cows.",
         "bn": "পিতৃদোষ ও রাহু-সূর্য শান্তি: অপরাহ্নে দক্ষিণমুখী হয়ে কুশ-তিল-জল তর্পণ ও কাক/গরুকে অন্নদান পিতৃআশীর্বাদ এনে দেয়।",
@@ -12865,6 +14317,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Navagraha & Shukra Strength: Light pure ghee lamp daily and recite Argala Stotram / Siddha Kunjika Stotra.",
         "bn": "নবগ্রহ ও শুক্র সুরক্ষা: প্রতিদিন সন্ধ্যায় ঘিয়ের প্রদীপ জ্বালিয়ে অর্গলা স্তোত্র ও দেবী কবচ পাঠ করুন।",
@@ -12900,11 +14355,175 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       }
     },
     {
+      "id": "maha-sashthi",
+      "name": {
+        "en": "Durga Puja Maha Sashthi (Bodhon)",
+        "bn": "শারদীয়া মহাষষ্ঠী ও দেবী বোধন",
+        "hi": "दुर्गा पूजा महाषष्ठी व बिल्व निमंत्रण"
+      },
+      "dateStr": "2029-10-12",
+      "date": {
+        "en": "October 12, 2029",
+        "bn": "১২ অক্টোবর, ২০২৯",
+        "hi": "१२ अक्टूबर २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Friday",
+        "bn": "শুক্রবার",
+        "hi": "शुक्रवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Sashthi",
+        "bn": "আশ্বিন শুক্লা মহাষষ্ঠী",
+        "hi": "अश्विन शुक्ल षष्ठी"
+      },
+      "tithi_window": "8:04 AM – 6:11 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Devi Bodhon",
+        "bn": "মহাষষ্ঠী বোধন",
+        "hi": "महाषष्ठी"
+      },
+      "accentColor": "#E11D48",
+      "muhurat": {
+        "en": "Aparahna Muhurat: 12:33 PM – 2:53 PM",
+        "bn": "অপরাহ্ন শুভ মুহূর্ত: 12:33 PM – 2:53 PM",
+        "hi": "अपराह्न शुभ मुहूर्त: 12:33 PM – 2:53 PM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Jyeshtha",
+        "bn": "জ্যেষ্ঠা",
+        "hi": "ज्येष्ठा"
+      },
+      "nakshatra_index": 17,
+      "moon_rashi_index": 7,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Devi Grace & Family Harmony: Offer Bilva leaves, red sandalwood, and yellow/red sacred thread at evening Bodhon.",
+        "bn": "মা দুর্গার বোধন আশীর্বাদ: সন্ধ্যায় বিল্ববৃক্ষ বা প্রতিমার সম্মুখে প্রদীপ, লাল সুতো ও চন্দন অর্পণ করে পারিবারিক শান্তি প্রার্থনা করুন।",
+        "hi": "माता कृपा उपाय: सायंकाल बेल वृक्ष व देवी के समक्ष घी का दीपक, रोली व चंदन अर्पित करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ बेलवृक्ष समाश्रित्य स्थिता त्वं परमेश्वरि । देवि श्रीदुर्गे महामाये गृहाणार्घ्यं नमोऽस्तु ते ॥",
+      "desc": {
+        "en": "Welcoming Maa Durga to Earth with Kalparambha, Bilva Nimantran (invoking Devi under the Bilva tree), and sacred evening Bodhon & Amantran.",
+        "bn": "বিল্ববৃক্ষ তলে দেবীর বোধন, অধিবাস ও আমন্ত্রণের মাধ্যমে শারদীয়া দুর্গোৎসবের পুণ্য সূচনা — ঢাকের বাদ্য ও শঙ্খধ্বনিতে মহামায়ার আবাহন।",
+        "hi": "बिल्व वृक्ष के नीचे देवी बोधन, कल्पारंभ और आमंत्रण के साथ दुर्गा पूजा महापर्व का भव्य शुभारंभ।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Kalparambha & Devi Bodhon in evening",
+          "Invite Maa Durga at Bilva tree (Amantran & Adhivas)",
+          "Tie yellow Shashthi Devi thread around children's wrist"
+        ],
+        "bn": [
+          "সকালে কল্পারম্ভ ও সন্ধ্যায় বেলতলায় দেবী বোধন",
+          "আমন্ত্রণ ও অধিবাস পূজা",
+          "সন্তানদের মঙ্গলে ষষ্ঠী সূত্র ধারণ ও চণ্ডীপাঠ"
+        ],
+        "hi": [
+          "कल्पारंभ व संध्या बिल्व निमंत्रण",
+          "देवी बोधन व अधिवास पूजन",
+          "बच्चों व परिवार के कल्याण की प्रार्थना"
+        ]
+      }
+    },
+    {
+      "id": "maha-saptami",
+      "name": {
+        "en": "Durga Puja Maha Saptami (Navapatrika)",
+        "bn": "শারদীয়া মহাসপ্তমী ও নবপত্রিকা প্রবেশ",
+        "hi": "दुर्गा पूजा महासप्तमी व नवपत्रिका"
+      },
+      "dateStr": "2029-10-13",
+      "date": {
+        "en": "October 13, 2029",
+        "bn": "১৩ অক্টোবর, ২০২৯",
+        "hi": "१३ अक्टूबर २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Saturday",
+        "bn": "শনিবার",
+        "hi": "शनिवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Saptami",
+        "bn": "আশ্বিন শুক্লা মহাসপ্তমী",
+        "hi": "अश्विन शुक्ल सप्तमी"
+      },
+      "tithi_window": "6:11 AM – 4:59 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Pran Pratishtha",
+        "bn": "নবপত্রিকা স্নান",
+        "hi": "महासप्तमी"
+      },
+      "accentColor": "#DC2626",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:32 AM – 8:32 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:32 AM – 8:32 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:32 AM – 8:32 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Mula",
+        "bn": "মূলা",
+        "hi": "मूल"
+      },
+      "nakshatra_index": 18,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Planetary Balance via 9 Plants: Offer 9 seasonal fruits/flowers at Saptami morning Anjali to harmonize all 9 Navagrahas.",
+        "bn": "নবগ্রহ শান্তি (নবপত্রিকা দর্শন): মহাসপ্তমীর সকালে নবপত্রিকা দর্শন ও অঞ্জলি নবগ্রহের অশুভ প্রভাব দূর করে।",
+        "hi": "नवग्रह संतुलन: महासप्तमी प्रातः नवपत्रिका दर्शन व 9 प्रकार के फल-पुष्प अर्पण से नवग्रह शांत होते हैं।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नवपत्रिका वासिन्यै श्रीदुर्गायै नमो नमः ॥",
+      "desc": {
+        "en": "Morning river bath of Navapatrika (nine sacred plants symbolizing nine forms of Durga — 'Kolabou'), followed by Chakshu Daan and Pran Pratishtha.",
+        "bn": "প্রভাতে গঙ্গাতীরে কলাবউ বা নবপত্রিকা স্নান, চক্ষুদান ও প্রাণপ্রতিষ্ঠার মধ্য দিয়ে মৃন্ময়ী প্রতিমায় চিন্ময়ী মায়ের আবির্ভাব ও অঞ্জলি।",
+        "hi": "प्रातः नवपत्रिका (नौ दिव्य वनस्पतियों) के महास्नान व प्राण-प्रतिष्ठा द्वारा मां दुर्गा के विग्रह में चैतन्य आवहन।"
+      },
+      "rituals": {
+        "en": [
+          "Perform sacred river/pond bath of Navapatrika at dawn",
+          "Complete Chakshu Daan & Pran Pratishtha of Maa Durga",
+          "Offer Maha Saptami Pushpanjali"
+        ],
+        "bn": [
+          "প্রভাতে নবপত্রিকা (কলাবউ) স্নান ও স্থাপন",
+          "চক্ষুদান, প্রাণপ্রতিষ্ঠা ও সপ্তমী বিহিত পূজা",
+          "প্রভাতে পুষ্পাঞ্জলি ও ভোগ নিবেদন"
+        ],
+        "hi": [
+          "प्रातः नवपत्रिका महास्नान व स्थापना",
+          "देवी नेत्रदान एवं प्राण-प्रतिष्ठा",
+          "सप्तमी पुष्पांजलि व भोग अर्पण"
+        ]
+      }
+    },
+    {
       "id": "durga-puja",
       "name": {
-        "en": "Durga Puja (Maha Saptami – Ashtami & Sandhi Puja)",
-        "bn": "শারদীয়া দুর্গোৎসব (মহা সপ্তমী – সন্ধিপূজা)",
-        "hi": "शारदीय दुर्गा पूजा (महाष्टमी व संधि पूजा)"
+        "en": "Durga Puja Maha Ashtami & Sandhi Puja",
+        "bn": "মহাষ্টমী ও সন্ধিপূজা (৪৮ মিনিট সন্ধিক্ষণ)",
+        "hi": "दुर्गा महाष्टमी एवं संधि पूजा"
       },
       "dateStr": "2029-10-14",
       "date": {
@@ -12951,6 +14570,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরাষাঢ়া",
         "hi": "उत्तराषाढ़ा"
       },
+      "nakshatra_index": 20,
+      "moon_rashi_index": 8,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Rahu, Ketu & Fear Removal (Sutra): Light lotus/108 lamps during exact Sandhi Kaal and offer red hibiscus to Devi.",
         "bn": "রাহু-কেতু ও বাধা ধ্বংস: সন্ধিপূজার ৪৮ মিনিটের সন্ধিক্ষণে প্রদীপ প্রজ্জ্বলন ও রক্তজবা পুষ্পাঞ্জলি অসীম সুরক্ষা দেয়।",
@@ -12982,6 +14604,88 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
           "कन्या पूजन व भोजन अर्पण",
           "सटीक संधि पूजा समय में 108 दीप व कमल अर्पण",
           "मां दुर्गा की भव्य संध्या आरती"
+        ]
+      }
+    },
+    {
+      "id": "maha-navami",
+      "name": {
+        "en": "Durga Puja Maha Navami (Homa & Yajna)",
+        "bn": "শারদীয়া মহানবমী ও মহাযজ্ঞ",
+        "hi": "दुर्गा महानवमी व हवन"
+      },
+      "dateStr": "2029-10-15",
+      "date": {
+        "en": "October 15, 2029",
+        "bn": "১৫ অক্টোবর, ২০২৯",
+        "hi": "१५ अक्टूबर २०२९"
+      },
+      "dayOfWeek": {
+        "en": "Monday",
+        "bn": "সোমবার",
+        "hi": "सोमवार"
+      },
+      "tithi": {
+        "en": "Ashvina Shukla Navami",
+        "bn": "আশ্বিন শুক্লা মহানবমী",
+        "hi": "अश्विन शुक्ल नवमी"
+      },
+      "tithi_window": "4:28 AM – 4:38 AM (+1d)",
+      "category": "major",
+      "badge": {
+        "en": "Maha Homa & Yajna",
+        "bn": "মহানবমী যজ্ঞ",
+        "hi": "महानवमी"
+      },
+      "accentColor": "#EA580C",
+      "muhurat": {
+        "en": "Auspicious Morning: 5:32 AM – 8:32 AM",
+        "bn": "শুভ প্রাতঃ মুহূর্ত: 5:32 AM – 8:32 AM",
+        "hi": "शुभ प्रातः मुहूर्त: 5:32 AM – 8:32 AM"
+      },
+      "parana": {},
+      "hindu_month": {
+        "en": "Ashvina",
+        "bn": "আশ্বিন",
+        "hi": "अश्विन"
+      },
+      "samvat_info": "Vikram Samvat 2086 · Shaka 1951 · বঙ্গাব্দ 1436",
+      "nakshatra": {
+        "en": "Uttara Ashadha",
+        "bn": "উত্তরাষাঢ়া",
+        "hi": "उत्तराषाढ़ा"
+      },
+      "nakshatra_index": 20,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
+      "remedy": {
+        "en": "Mars & Ketu Fire Purification: Perform or attend Navami Homa with pure cow ghee, sesame & Bilva wood; honor young girls with sweets.",
+        "bn": "মঙ্গল ও কেতু শুদ্ধি: মহানবমীর হোমযজ্ঞে বেলকাঠ-ঘি-তিল আহুতি এবং কুমারী কন্যাদের মিষ্টি ও বস্ত্র দান কর্মবাধা কাটায়।",
+        "hi": "मंगल व केतु शुद्धि: महानवमी हवन में गाय का घी, तिल व बेल समिधा अर्पित कर कन्या पूजन करें।"
+      },
+      "caution": {},
+      "is_adhika": false,
+      "shloka": "॥ नमस्ते शरण्ये शिवे सानुकम्पे नमस्ते जगद्व्यापिके विश्वरूपे ॥",
+      "desc": {
+        "en": "Ninth day of Shakti worship featuring Maha Navami Pushpanjali, Kanya Pujan (for Siddhidatri Maa), and the grand sacred Homa (fire sacrifice).",
+        "bn": "শারদীয়া দুর্গোৎসবের নবমী তিথি — প্রভাতে মহানবমী পূজা, কুমারী/কন্যা পূজন, ১০৮ বলিদান-হোমযজ্ঞ ও সন্ধ্যায় আরতি।",
+        "hi": "मां सिद्धिदात्री की आराधना का पावन महानवमी पर्व। प्रातः कन्या पूजन, चंडी हवन (महायज्ञ) एवं भव्य आरती।"
+      },
+      "rituals": {
+        "en": [
+          "Perform Maha Navami Pushpanjali & Devi Stuti",
+          "Conduct Kanya Pujan (honoring nine girls)",
+          "Offer Purnahuti in sacred Maha Navami Homa"
+        ],
+        "bn": [
+          "প্রভাতে মহানবমীর বিহিত পূজা ও পুষ্পাঞ্জলি",
+          "বেলকাঠ ও শুদ্ধ ঘিতে হোম-যজ্ঞ ও পূর্ণাহুতি",
+          "নবমীর মহাভোগ ও সন্ধ্যায় আরতি"
+        ],
+        "hi": [
+          "महानवमी विशेष पूजन व पुष्पांजलि",
+          "नौ कन्याओं का पूजन व भोज",
+          "हवन में पूर्णाहुति व महाआरती"
         ]
       }
     },
@@ -13033,6 +14737,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "শ্রবণা",
         "hi": "श्रवण"
       },
+      "nakshatra_index": 21,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Shani & Victory Yoga (Aparahna): Worship Shami tree leaves and perform Aparajita Devi prayer in Aparahna.",
         "bn": "শনি ও কর্ম-বিজয় উপায়: অপরাহ্নে অপরাজিতা পূজা ও শমীপত্র অর্পণ নতুন কর্মে সাফল্য এনে দেয়।",
@@ -13115,6 +14822,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "রেবতী",
         "hi": "रेवती"
       },
+      "nakshatra_index": 26,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Moon & Lakshmi Siddhi (Sutra #56): Place cow-milk Kheer under moonlight in a silver/clean vessel and eat next morning for vitality.",
         "bn": "চন্দ্র-লক্ষ্মী যোগ (সূত্র #৫৬): খোলা আকাশের নিচে চন্দ্রালোকে পায়েস রেখে পরদিন গ্রহণ করলে চন্দ্রদোষ নাশ ও স্বাস্থ্য-ধন বৃদ্ধি হয়।",
@@ -13201,6 +14911,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "মৃগশিরা",
         "hi": "मृगशिरा"
       },
+      "nakshatra_index": 4,
+      "moon_rashi_index": 1,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Venus & Moon Harmony: Offer Arghya to rising Moon through sieve with raw milk & white flowers for relationship harmony.",
         "bn": "শুক্র ও চন্দ্র মঙ্গল: চন্দ্রোদয়ের পর চালুনি ও কাঁচা দুধের অর্ঘ্যে দাম্পত্য সম্পর্ক মধুর ও স্থায়ী হয়।",
@@ -13283,6 +14996,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "চিত্রা",
         "hi": "चित्रा"
       },
+      "nakshatra_index": 13,
+      "moon_rashi_index": 5,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Health & Wealth Protection (Lal Kitab): Light 4-wick mustard-oil Yama Deepam outside doorway facing South in Pradosh Kaal.",
         "bn": "আরোগ্য ও অর্থ রক্ষা: প্রদোষ কালে ঘরের বাইরে দক্ষিণমুখী চৌমুখী প্রদীপ (যমদীপ) জ্বালিয়ে ধনে বীজ ও ধাতু ক্রয় করুন।",
@@ -13365,6 +15081,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "স্বাতী",
         "hi": "स्वाति"
       },
+      "nakshatra_index": 14,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Sarva-Graha Illumination (Siddh Sutra): Light earthen ghee/mustard diyas in every corner and keep a clay piggy bank in the West direction.",
         "bn": "সর্বগ্রহ ও লক্ষ্মী কৃপা: প্রতিটি ঘরে ঘিয়ের প্রদীপ ও পশ্চিম কোণে মাটির ভাঁড়ে সঞ্চয় স্থাপন করলে অর্থ-স্থায়িত্ব বাড়ে।",
@@ -13447,6 +15166,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "স্বাতী",
         "hi": "स्वाति"
       },
+      "nakshatra_index": 14,
+      "moon_rashi_index": 6,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Rahu, Shani & Fear Removal (Lal Kitab): Offer 108 red hibiscus garland & mustard-oil lamp in Nishita Kaal; recite Kali Kavach.",
         "bn": "রাহু-শনি ও অশুভ নাশ: নিশীথ কালে ১০৮ রক্তজবার মালা ও সর্ষের তেলের প্রদীপ নিবেদন করে কালী কবচ পাঠ করুন।",
@@ -13529,6 +15251,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অনুরাধা",
         "hi": "अनुराधा"
       },
+      "nakshatra_index": 16,
+      "moon_rashi_index": 7,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Yama & Mars Shield: Apply white sandalwood + kajal/curd Phonta in Aparahna and exchange gifts harmoniously.",
         "bn": "দীর্ঘায়ু ও ভ্রাতৃ-মঙ্গল: অপরাহ্নে শ্বেতচন্দন, দই ও কাজলের ফোঁটা দিয়ে প্রীতি-উপহার বিনিময় করুন।",
@@ -13611,6 +15336,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরাষাঢ়া",
         "hi": "उत्तराषाढ़ा"
       },
+      "nakshatra_index": 20,
+      "moon_rashi_index": 9,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Surya, Health & Progeny Blessing (Sutra): Offer raw cow milk + water Arghya standing in river/pond facing Sun cleanly.",
         "bn": "সূর্য, স্বাস্থ্য ও সন্তান মঙ্গল: সূর্যকে কাঁচা দুধ ও জলের অর্ঘ্য নিবেদন করলে নেত্র, অস্থি ও সন্তান-ভাগ্য সুদৃঢ় হয়।",
@@ -13697,6 +15425,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "উত্তরভাদ্রপদ",
         "hi": "उत्तरभाद्रपद"
       },
+      "nakshatra_index": 25,
+      "moon_rashi_index": 11,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Vishnu & Marital Harmony: Light ghee lamp beneath Tulsi plant in evening and break fast in next morning's Parana window.",
         "bn": "বিষ্ণু ও দাম্পত্য মঙ্গল: সন্ধ্যায় তুলসী তলায় ঘিয়ের প্রদীপ জ্বালিয়ে পরদিন নির্দিষ্ট দ্বাদশী পারণ সময়ে ব্রত ভঙ্গ করুন।",
@@ -13783,6 +15514,9 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
         "bn": "অশ্বিনী",
         "hi": "अश्विनी"
       },
+      "nakshatra_index": 0,
+      "moon_rashi_index": 0,
+      "calculation_basis": "amanta",
       "remedy": {
         "en": "Jupiter & Dharma Clarity: Recite Bhagavad Gita Chapter 12/15 and gift a Gita book to a sincere student.",
         "bn": "ধর্ম ও গুরু-কৃপা: শ্রীমদ্ভগবদ্গীতার দ্বাদশ বা পঞ্চদশ অধ্যায় পাঠ এবং গীতা গ্রন্থ দান মানসিক দ্বন্দ্ব ও পিতৃ-বাধা দূর করে।",

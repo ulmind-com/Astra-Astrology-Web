@@ -34,6 +34,12 @@ import {
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
 import { astrologyApi } from "@/lib/api";
+import {
+  BENGALI_FESTIVAL_IDS,
+  NAKSHATRA_NAMES_TRI,
+  RASHI_NAMES_TRI,
+  computePersonalTaraTip,
+} from "@/lib/festival-tara-bala";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/providers/language-provider";
 import {
@@ -59,7 +65,7 @@ import {
 } from "@/components/astro/festival-cliparts";
 import type { FestivalCategory, FestivalItemData } from "@/types";
 
-type CategoryFilter = "all" | FestivalCategory;
+type CategoryFilter = "all" | FestivalCategory | "bengali";
 type ClipartComponentType = React.ComponentType<{
   size?: number;
   color?: string;
@@ -84,6 +90,9 @@ interface FestivalViewModel {
   hinduMonth?: Record<string, string>;
   samvatInfo?: string;
   nakshatra?: Record<string, string>;
+  nakshatraIndex?: number;
+  moonRashiIndex?: number;
+  calculationBasis?: string;
   remedy?: Record<string, string>;
   caution?: Record<string, string>;
   isAdhika?: boolean;
@@ -156,7 +165,10 @@ const FESTIVAL_CLIPART_MAP: Record<string, ClipartComponentType> = {
   "ganesh-chaturthi": PohelaBoishakhHaalkhataClipart,
   "mahalaya": DurgaPujaTrishulClipart,
   "sharad-navratri": NavratriGhatSthapanaClipart,
+  "maha-sashthi": DurgaPujaTrishulClipart,
+  "maha-saptami": DurgaPujaTrishulClipart,
   "durga-puja": DurgaPujaTrishulClipart,
+  "maha-navami": DurgaPujaTrishulClipart,
   "dussehra-vijayadashami": DurgaPujaTrishulClipart,
   "kojagari-lakshmi-puja": DiwaliLakshmiDiyaClipart,
   "karwa-chauth": ChhathPujaSuryaArghyaClipart,
@@ -201,6 +213,9 @@ function mapApiFestival(f: FestivalItemData): FestivalViewModel {
     hinduMonth: f.hindu_month,
     samvatInfo: f.samvat_info,
     nakshatra: f.nakshatra,
+    nakshatraIndex: f.nakshatra_index,
+    moonRashiIndex: f.moon_rashi_index,
+    calculationBasis: f.calculation_basis,
     remedy: f.remedy,
     caution: f.caution,
     isAdhika: f.is_adhika,
@@ -231,6 +246,9 @@ function mapStaticFestival(f: StaticFestivalItem): FestivalViewModel {
     hinduMonth: f.hindu_month,
     samvatInfo: f.samvat_info,
     nakshatra: f.nakshatra,
+    nakshatraIndex: f.nakshatra_index,
+    moonRashiIndex: f.moon_rashi_index,
+    calculationBasis: f.calculation_basis,
     remedy: f.remedy,
     caution: f.caution,
     isAdhika: f.is_adhika,
@@ -272,8 +290,43 @@ export default function FestivalsPage() {
   });
   const [tradition, setTradition] = React.useState<"amanta" | "purnimanta">("amanta");
   const [ayanamsa, setAyanamsa] = React.useState<string>("lahiri");
+  const [birthRashiIdx, setBirthRashiIdx] = React.useState<number | null>(null);
+  const [birthNakIdx, setBirthNakIdx] = React.useState<number | null>(null);
   const [search, setSearch] = React.useState<string>("");
   const [expandedId, setExpandedId] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    try {
+      const sr = window.localStorage.getItem("astra.festivals.rashi");
+      const sn = window.localStorage.getItem("astra.festivals.nak");
+      if (sr !== null && sr !== "") setBirthRashiIdx(Number(sr));
+      if (sn !== null && sn !== "") setBirthNakIdx(Number(sn));
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const handleRashiChange = (val: string) => {
+    const next = val === "" ? null : Number(val);
+    setBirthRashiIdx(next);
+    try {
+      if (next === null) window.localStorage.removeItem("astra.festivals.rashi");
+      else window.localStorage.setItem("astra.festivals.rashi", String(next));
+    } catch {
+      // ignore
+    }
+  };
+
+  const handleNakChange = (val: string) => {
+    const next = val === "" ? null : Number(val);
+    setBirthNakIdx(next);
+    try {
+      if (next === null) window.localStorage.removeItem("astra.festivals.nak");
+      else window.localStorage.setItem("astra.festivals.nak", String(next));
+    } catch {
+      // ignore
+    }
+  };
 
   const selectedCity = React.useMemo(
     () => ({
@@ -364,10 +417,12 @@ export default function FestivalsPage() {
       sankranti: 0,
       purnima: 0,
       amavasya: 0,
+      bengali: 0,
       eclipse: 0,
     };
     for (const f of activeFestivals) {
       counts[f.category] = (counts[f.category] || 0) + 1;
+      if (BENGALI_FESTIVAL_IDS.has(f.id)) counts.bengali += 1;
       if (f.id === "gita-jayanti" || f.id === "devutthana-ekadashi") {
         counts.ekadashi += 1;
       }
@@ -420,6 +475,9 @@ export default function FestivalsPage() {
           category === "amavasya" &&
           ["mahalaya", "diwali", "kali-puja", "vat-savitri"].includes(f.id)
         ) {
+          return true;
+        }
+        if (category === "bengali" && BENGALI_FESTIVAL_IDS.has(f.id)) {
           return true;
         }
         return false;
@@ -690,6 +748,49 @@ export default function FestivalsPage() {
                   </select>
                 </label>
               </div>
+
+              {/* Personal Janma Rashi & Nakshatra Tara Bala Tip Selectors */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-100">
+                <label className="flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50/50 px-3 py-2 text-xs">
+                  <Sparkles className="size-3.5 text-amber-600 shrink-0" />
+                  <span className="font-bold text-amber-950 shrink-0">
+                    {tr("My Rashi (Chandra Bala):", "আমার জন্মরাশি:", "मेरी जन्म राशि:")}
+                  </span>
+                  <select
+                    aria-label="Birth Rashi"
+                    value={birthRashiIdx === null ? "" : String(birthRashiIdx)}
+                    onChange={(e) => handleRashiChange(e.target.value)}
+                    className="flex-1 bg-transparent font-bold text-slate-900 focus:outline-hidden cursor-pointer"
+                  >
+                    <option value="">{tr("Optional — Any Rashi", "ঐচ্ছিক — নির্বাচন করুন", "वैकल्पिक — चुनें")}</option>
+                    {RASHI_NAMES_TRI.map((r, i) => (
+                      <option key={r.en} value={i}>
+                        {r[lang]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="flex items-center gap-2 rounded-xl border border-amber-200/80 bg-amber-50/50 px-3 py-2 text-xs">
+                  <Star className="size-3.5 text-amber-600 shrink-0" />
+                  <span className="font-bold text-amber-950 shrink-0">
+                    {tr("My Nakshatra (Tara Bala):", "আমার জন্ম নক্ষত্র:", "मेरा जन्म नक्षत्र:")}
+                  </span>
+                  <select
+                    aria-label="Birth Nakshatra"
+                    value={birthNakIdx === null ? "" : String(birthNakIdx)}
+                    onChange={(e) => handleNakChange(e.target.value)}
+                    className="flex-1 bg-transparent font-bold text-slate-900 focus:outline-hidden cursor-pointer"
+                  >
+                    <option value="">{tr("Optional — Any Nakshatra", "ঐচ্ছিক — নির্বাচন করুন", "वैकल्पिक — चुनें")}</option>
+                    {NAKSHATRA_NAMES_TRI.map((n, i) => (
+                      <option key={n.en} value={i}>
+                        {n[lang]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
             </div>
           </div>
 
@@ -817,6 +918,7 @@ export default function FestivalsPage() {
                 [
                   { id: "all", label: tr("All Dates", "সকল উৎসব", "सभी पर्व") },
                   { id: "major", label: tr("Major Festivals", "প্রধান মহোৎসব", "प्रमुख महापर्व") },
+                  { id: "bengali", label: tr("Bengali & Regional", "বাঙালি উৎসব", "बंगाल व क्षेत्रीय") },
                   { id: "vrat", label: tr("Vrats & Shivaratri", "ব্রত ও শিবরাত্রি", "व्रत व शिवरात्रि") },
                   { id: "ekadashi", label: tr("Ekadashi", "একাদশী", "एकादशी") },
                   { id: "pradosh", label: tr("Pradosh", "প্রদোষ", "प्रदोष") },
@@ -920,6 +1022,13 @@ export default function FestivalsPage() {
                 {filteredFestivals.map((f) => {
                   const ClipartComponent = f.clipart;
                   const isExpanded = expandedId === f.id;
+                  const personalTip = computePersonalTaraTip(
+                    f.nakshatraIndex,
+                    f.moonRashiIndex,
+                    birthNakIdx,
+                    birthRashiIdx,
+                    lang,
+                  );
 
                   return (
                     <div
@@ -951,6 +1060,27 @@ export default function FestivalsPage() {
                                   )}
                                 >
                                   {f.hinduMonth[lang]}
+                                </span>
+                              )}
+                              {f.calculationBasis && (
+                                <span className="rounded-full bg-orange-50 border border-orange-200/70 text-orange-900 text-[10px] font-semibold px-2 py-0.5">
+                                  {f.calculationBasis === "solar_ingress"
+                                    ? tr("Solar Ingress", "সৌর সংক্রান্তি", "सौर संक्रांति")
+                                    : f.calculationBasis === "purnimanta"
+                                    ? tr("Purnimanta", "পূর্ণিমান্ত", "पूर्णिमांत")
+                                    : tr("Amanta", "অমান্ত", "अमांत")}
+                                </span>
+                              )}
+                              {personalTip && (
+                                <span
+                                  className={cn(
+                                    "rounded-full text-[10px] font-bold px-2 py-0.5",
+                                    personalTip.isAuspicious
+                                      ? "bg-emerald-100 text-emerald-900"
+                                      : "bg-amber-200 text-amber-950",
+                                  )}
+                                >
+                                  {personalTip.badge}
                                 </span>
                               )}
                               <span className="text-xs text-slate-500 font-medium">
@@ -1031,6 +1161,31 @@ export default function FestivalsPage() {
                                   </span>
                                 </div>
                               )}
+                            </div>
+                          )}
+
+                          {/* Personal Rashi-Tara Tip Box */}
+                          {personalTip && (
+                            <div
+                              className={cn(
+                                "rounded-2xl border p-3.5 text-xs flex items-start gap-2.5",
+                                personalTip.isAuspicious
+                                  ? "border-emerald-300 bg-emerald-50/90 text-emerald-950"
+                                  : "border-amber-300 bg-amber-50/90 text-amber-950",
+                              )}
+                            >
+                              <Sparkles
+                                className={cn(
+                                  "size-4 shrink-0 mt-0.5",
+                                  personalTip.isAuspicious ? "text-emerald-600" : "text-amber-600",
+                                )}
+                              />
+                              <div>
+                                <span className="font-extrabold uppercase tracking-wider text-[10px] block">
+                                  {tr("Personal Rashi & Tara Bala Guidance", "ব্যক্তিগত রাশি ও তারা-বল পরামর্শ", "व्यक्तिगत राशि एवं ताराबल सुझाव")}
+                                </span>
+                                <p className="font-semibold leading-relaxed">{personalTip.tip}</p>
+                              </div>
                             </div>
                           )}
 
