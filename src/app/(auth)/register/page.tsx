@@ -184,6 +184,18 @@ function RegisterForm() {
         It takes a minute. We will email you a code to confirm it is you.
       </p>
 
+      <div className="mt-5">
+        <GoogleButton label="Continue with Google" onSignedIn={() => router.replace("/account/birth-details")} />
+      </div>
+
+      <div className="my-5 flex items-center gap-3">
+        <span className="h-px flex-1 bg-border" />
+        <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+          or with email
+        </span>
+        <span className="h-px flex-1 bg-border" />
+      </div>
+
       {error && error.status !== 422 && (
         <Alert tone="error" className="mt-5">
           {error.message}
@@ -279,18 +291,6 @@ function RegisterForm() {
           <ArrowRight className="size-4" />
         </Button>
       </form>
-
-      {/* A line rather than a second heading: the two routes lead to the same
-          place, so neither should look like the main one. */}
-      <div className="my-6 flex items-center gap-3">
-        <span className="h-px flex-1 bg-border" />
-        <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          or
-        </span>
-        <span className="h-px flex-1 bg-border" />
-      </div>
-
-      <GoogleButton label="Sign up with Google" onSignedIn={() => router.replace("/account/birth-details")} />
 
       <p className="mt-4 text-center text-xs text-muted-foreground">
         By signing up, you agree to DivinLink&apos;s{" "}

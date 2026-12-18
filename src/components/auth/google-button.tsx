@@ -67,6 +67,11 @@ export function GoogleButton({
       const idToken = await signInWithGoogle();
       const result = await authApi.google(idToken);
       signIn(result);
+      toast.success(
+        result.is_new_user
+          ? `Welcome to DivinLink, ${result.user.first_name}!`
+          : `Welcome back, ${result.user.first_name}!`,
+      );
       onSignedIn?.();
     } catch (error) {
       if (error instanceof GoogleSignInError) {
@@ -88,9 +93,9 @@ export function GoogleButton({
       onClick={start}
       disabled={busy}
       className={cn(
-        "inline-flex h-[51px] w-full items-center justify-center gap-3 rounded-full",
-        "border border-border-strong bg-surface text-[15px] font-semibold text-foreground",
-        "transition-colors hover:bg-brand-100 disabled:cursor-not-allowed disabled:opacity-60",
+        "inline-flex h-[48px] w-full cursor-pointer items-center justify-center gap-3 rounded-xl",
+        "border border-stone-300/90 bg-white text-[15px] font-semibold text-stone-900 shadow-2xs",
+        "transition-all hover:bg-stone-50 hover:shadow-soft disabled:cursor-not-allowed disabled:opacity-60",
         className,
       )}
     >
