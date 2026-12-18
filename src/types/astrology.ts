@@ -3429,6 +3429,8 @@ export interface GocharLagnaOverlayItem {
   strength?: "strong" | "moderate" | "mild" | "";
   strength_label?: string;
   source?: "client_canon" | "bnn" | "";
+  degree_orb?: number | null;
+  exact_degree?: boolean;
 }
 
 export interface GocharEventTriggerItem {

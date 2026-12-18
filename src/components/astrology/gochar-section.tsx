@@ -721,13 +721,13 @@ export function GocharSection({
             {data.bav_table && data.bav_table.length > 0 && (
               <details className="rounded-2xl border border-amber-200/70 bg-amber-50/25 p-3.5">
                 <summary className="cursor-pointer select-none text-xs font-bold text-amber-900 flex flex-wrap items-center justify-between gap-2">
-                  <span>
-                    {language === "bn"
-                      ? "পূর্ণ ৭×১২ ভিন্নাষ্টকবর্গ (BAV) ও ত্রিকোণ/একাধিপত্য শোধন দেখুন"
-                      : language === "hi"
-                        ? "पूर्ण 7×12 भिन्नाष्टकवर्ग (BAV) व त्रिकोण/एकाधिपत्य शोधन देखें"
-                        : "View Full 7×12 Bhinnashtakavarga (BAV) & Trikona / Ekadhipatya Shodhana"}
-                  </span>
+                      <span>
+                        {language === "bn"
+                          ? "পূর্ণ ৮×১২ অষ্টকবর্গ (BAV + SAV) ও ত্রিকোণ/একাধিপত্য শোধন দেখুন"
+                          : language === "hi"
+                            ? "पूर्ण 8×12 अष्टकवर्ग (BAV + SAV) व त्रिकोण/एकाधिपत्य शोधन देखें"
+                            : "View Full 8×12 Ashtakavarga (BAV + SAV) & Trikona / Ekadhipatya Shodhana"}
+                      </span>
                   {data.total_shodhya_pinda ? (
                     <span className="font-mono text-[11px] text-[#6E5345]">
                       {language === "bn" ? "মোট শোধ্য পিণ্ড:" : language === "hi" ? "कुल शोध्य पिंड:" : "Total Shodhya Pinda:"}{" "}
@@ -744,7 +744,7 @@ export function GocharSection({
                           <th key={i} className="py-1.5 px-1.5">{sn.slice(0, 3)}</th>
                         ))}
                         <th className="py-1.5 px-2">∑</th>
-                        <th className="py-1.5 px-2">Pinda</th>
+                        <th className="py-1.5 px-2">{language === "bn" ? "পিণ্ড" : language === "hi" ? "पिंड" : "Pinda"}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-amber-100">
@@ -760,6 +760,18 @@ export function GocharSection({
                           <td className="py-1.5 px-2 font-mono">{row.shodhya_pinda}</td>
                         </tr>
                       ))}
+                      {data.sarvashtakavarga.length === 12 && (
+                        <tr className="bg-emerald-50/70 font-bold text-[#2D1A10]">
+                          <td className="py-1.5 px-2 text-left">
+                            {language === "bn" ? "সর্বাষ্টকবর্গ (মোট)" : language === "hi" ? "सर्वाष्टकवर्ग (कुल)" : "Sarvashtakavarga (SAV)"}
+                          </td>
+                          {data.sarvashtakavarga.map((b, i) => (
+                            <td key={`savr-${i}`} className="py-1.5 px-1.5 font-mono">{b}</td>
+                          ))}
+                          <td className="py-1.5 px-2 font-mono">{data.sarvashtakavarga.reduce((a, b) => a + b, 0)}</td>
+                          <td className="py-1.5 px-2 font-mono">{data.total_shodhya_pinda || "-"}</td>
+                        </tr>
+                      )}
                       {data.sav_trikona && data.sav_trikona.length === 12 && (
                         <tr className="bg-amber-50/70 font-semibold">
                           <td className="py-1.5 px-2 text-left">{language === "bn" ? "ত্রিকোণ শোধন" : language === "hi" ? "त्रिकोण शोधन" : "Trikona Shodhana"}</td>
@@ -802,7 +814,12 @@ export function GocharSection({
                           {ks.planet_local} · {ks.sign_local} ({ks.degree_in_sign.toFixed(1)}°)
                         </span>
                         <span className="text-[11px] font-semibold text-amber-900">
-                          {ks.current_kakshya_lord} {ks.current_has_bindu ? "✓ Bindu" : ks.current_has_bindu === false ? "· 0 Bindu" : ""}
+                          {ks.current_kakshya_lord}{" "}
+                          {ks.current_has_bindu
+                            ? language === "bn" ? "✓ বিন্দু" : language === "hi" ? "✓ बिंदु" : "✓ Bindu"
+                            : ks.current_has_bindu === false
+                              ? language === "bn" ? "· ০ বিন্দু" : language === "hi" ? "· 0 बिंदु" : "· 0 Bindu"
+                              : ""}
                         </span>
                       </div>
                       <div className="grid grid-cols-4 sm:grid-cols-8 gap-1">
