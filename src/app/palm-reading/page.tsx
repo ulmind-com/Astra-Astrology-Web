@@ -67,10 +67,14 @@ import { PalmHeightPredictorCard } from "@/components/palm-reading/PalmHeightPre
 import { Button } from "@/components/ui";
 import { palmReadingApi } from "@/lib/api";
 import {
+  captureBestSharpFrame,
   captureFrame,
   computeTrimmedMedianCm,
   detectFromVideo,
   drawHandOverlay,
+  PalmStabilityTracker,
+  resetQualityMonitor,
+  VIEWFINDER_ASPECT,
   type PalmStatus,
 } from "@/lib/palm-measure";
 import {
@@ -308,6 +312,11 @@ export default function PalmReadingPage() {
   const [editingSeeker, setEditingSeeker] = React.useState(false);
   const [autoCaptureEnabled, setAutoCaptureEnabled] = React.useState(true);
   const [autoCountdown, setAutoCountdown] = React.useState<number | null>(null);
+  const [holdProgress, setHoldProgress] = React.useState(0);
+  const stabilityTrackerRef = React.useRef<PalmStabilityTracker | null>(null);
+  const holdStartMsRef = React.useRef<number | null>(null);
+  const lastSteadyMsRef = React.useRef<number | null>(null);
+  const captureTriggerRef = React.useRef<() => Promise<void>>(async () => {});
   const [levelTilt, setLevelTilt] = React.useState<{
     beta: number;
     gamma: number;
@@ -433,6 +442,9 @@ export default function PalmReadingPage() {
         subject_name: resolvedSubject,
         language: pdfLang,
       });
+      if (typeof Blob === "undefined" || !(blob instanceof Blob) || blob.size === 0) {
+        throw new Error("Server returned an empty PDF file. Please try again.");
+      }
       const url = createSafeObjectUrl(blob);
       if (!url) throw new Error("Could not prepare PDF download in this browser.");
       const a = document.createElement("a");
@@ -442,7 +454,7 @@ export default function PalmReadingPage() {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      URL.revokeObjectURL(url);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
       toast.success(
         pdfLang === "bn"
           ? "হস্তরেখা PDF ডাউনলোড হয়েছে!"
@@ -528,6 +540,12 @@ export default function PalmReadingPage() {
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
+    holdStartMsRef.current = null;
+    lastSteadyMsRef.current = null;
+    stabilityTrackerRef.current?.reset();
+    resetQualityMonitor();
+    setAutoCountdown(null);
+    setHoldProgress(0);
     setStatus(null);
     setCameraOn(false);
     capturingRef.current = false;
@@ -669,7 +687,16 @@ export default function PalmReadingPage() {
     });
     burstSamplesRef.current = [];
     setBurstCount(0);
+    holdStartMsRef.current = null;
+    lastSteadyMsRef.current = null;
+    if (!stabilityTrackerRef.current) {
+      stabilityTrackerRef.current = new PalmStabilityTracker();
+    } else {
+      stabilityTrackerRef.current.reset();
+    }
+    resetQualityMonitor();
     setAutoCountdown(null);
+    setHoldProgress(0);
     // Request iOS Safari DeviceOrientation permission safely inside user gesture
     try {
       const devEvt = window.DeviceOrientationEvent as unknown as {
@@ -716,18 +743,67 @@ export default function PalmReadingPage() {
         }
 
         try {
-          const next = await detectFromVideo(element, performance.now());
+          const now = performance.now();
+          const next = await detectFromVideo(
+            element,
+            now,
+            stabilityTrackerRef.current ?? undefined,
+            VIEWFINDER_ASPECT,
+          );
           setStatus(next);
 
-          if (
-            next.found &&
-            next.aligned &&
-            typeof next.estimatedHandLengthCm === "number"
-          ) {
-            const buf = burstSamplesRef.current;
-            buf.push(next.estimatedHandLengthCm);
-            if (buf.length > 12) buf.shift();
-            setBurstCount(buf.length);
+          const isReadyAndSteady = Boolean(
+            next.found && next.aligned && next.steady && next.qualityOk,
+          );
+
+          if (isReadyAndSteady) {
+            lastSteadyMsRef.current = now;
+            if (holdStartMsRef.current === null) {
+              holdStartMsRef.current = now;
+            }
+
+            if (typeof next.estimatedHandLengthCm === "number" && next.isLengthReliable !== false) {
+              const buf = burstSamplesRef.current;
+              buf.push(next.estimatedHandLengthCm);
+              if (buf.length > 36) buf.shift();
+              setBurstCount(buf.length);
+            }
+
+            if (autoCaptureEnabled && !capturingRef.current) {
+              const elapsedMs = now - holdStartMsRef.current;
+              const HOLD_LOCK_MS = 3000;
+              const remainingSec = Math.max(1, Math.ceil((HOLD_LOCK_MS - elapsedMs) / 1000));
+              const pct = Math.min(100, Math.max(0, Math.round((elapsedMs / HOLD_LOCK_MS) * 100)));
+
+              setAutoCountdown((prev) => (prev === remainingSec ? prev : remainingSec));
+              setHoldProgress((prev) => (Math.abs(prev - pct) >= 3 || pct === 100 ? pct : prev));
+
+              if (elapsedMs >= HOLD_LOCK_MS && burstSamplesRef.current.length >= 6) {
+                holdStartMsRef.current = null;
+                lastSteadyMsRef.current = null;
+                setAutoCountdown(null);
+                setHoldProgress(100);
+                void captureTriggerRef.current();
+                return;
+              }
+            } else {
+              setAutoCountdown(null);
+              setHoldProgress(0);
+            }
+          } else {
+            const sinceLastSteady =
+              lastSteadyMsRef.current !== null ? now - lastSteadyMsRef.current : Infinity;
+            // Allow <= 380ms single-frame micro-flicker without resetting, otherwise clear timer & stale samples
+            if (sinceLastSteady > 380) {
+              if (holdStartMsRef.current !== null || burstSamplesRef.current.length > 0) {
+                holdStartMsRef.current = null;
+                lastSteadyMsRef.current = null;
+                burstSamplesRef.current = [];
+                setBurstCount(0);
+                setAutoCountdown(null);
+                setHoldProgress(0);
+              }
+            }
           }
 
           if (overlayRef.current) {
@@ -736,7 +812,7 @@ export default function PalmReadingPage() {
               canvas.width = element.videoWidth || 1280;
               canvas.height = element.videoHeight || 720;
             }
-            drawHandOverlay(canvas, next.landmarks, next.aligned);
+            drawHandOverlay(canvas, next.landmarks, isReadyAndSteady);
           }
         } catch {
           // Ignore dropped frames
@@ -1061,7 +1137,9 @@ export default function PalmReadingPage() {
     setTimeout(() => setFlashActive(false), 240);
 
     try {
-      const blob = await captureFrame(element);
+      const blob = await captureBestSharpFrame(element, VIEWFINDER_ASPECT, 3).catch(() =>
+        captureFrame(element, VIEWFINDER_ASPECT),
+      );
       if (typeof Blob === "undefined" || !(blob instanceof Blob) || blob.size === 0) {
         throw new Error("Could not capture a valid camera frame.");
       }
@@ -1075,6 +1153,10 @@ export default function PalmReadingPage() {
       capturingRef.current = false;
     }
   }, [scanBlob, scanning, stopCamera]);
+
+  React.useEffect(() => {
+    captureTriggerRef.current = handleManualCapture;
+  }, [handleManualCapture]);
 
   // DeviceOrientation 90-degree flat level listener when live camera is active
   React.useEffect(() => {
@@ -1096,33 +1178,15 @@ export default function PalmReadingPage() {
     return () => window.removeEventListener("deviceorientation", handleOrientation);
   }, [cameraOn]);
 
-  // Hands-free 3..2..1.. auto-capture countdown once palm is aligned & burst buffered
+  // Clear 3s lock timer immediately if user toggles auto-capture off
   React.useEffect(() => {
-    if (!cameraOn || !autoCaptureEnabled || scanning || capturingRef.current) {
+    if (!cameraOn || !autoCaptureEnabled || scanning) {
+      holdStartMsRef.current = null;
+      lastSteadyMsRef.current = null;
       setAutoCountdown(null);
-      return;
+      setHoldProgress(0);
     }
-    const isSteady = Boolean(status?.aligned) && burstCount >= 4;
-    if (!isSteady) {
-      setAutoCountdown(null);
-      return;
-    }
-
-    let step = 3;
-    setAutoCountdown(3);
-    const interval = window.setInterval(() => {
-      step -= 1;
-      if (step >= 1) {
-        setAutoCountdown(step);
-      } else {
-        window.clearInterval(interval);
-        setAutoCountdown(null);
-        void handleManualCapture();
-      }
-    }, 360);
-
-    return () => window.clearInterval(interval);
-  }, [cameraOn, autoCaptureEnabled, scanning, status?.aligned, burstCount >= 4, handleManualCapture]);
+  }, [cameraOn, autoCaptureEnabled, scanning]);
 
   // Group sections by life area
   const byArea = React.useMemo(() => {
@@ -1985,15 +2049,27 @@ export default function PalmReadingPage() {
                         </div>
                       )}
 
-                      {/* Hands-Free Auto-Capture Countdown Overlay */}
+                      {/* Hands-Free 3-Second Biometric Steady-Lock Countdown Overlay */}
                       {autoCountdown !== null && (
-                        <div className="absolute top-14 z-30 flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-600/90 px-4 py-1.5 text-sm font-black text-white shadow-xl animate-bounce">
-                          <span>📸</span>
-                          <span>
-                            {language === "bn"
-                              ? `স্থির থাকুন... ${autoCountdown}`
-                              : `Hold steady... ${autoCountdown}`}
-                          </span>
+                        <div className="absolute top-14 z-30 flex flex-col items-center gap-1.5 rounded-2xl border border-emerald-300/80 bg-emerald-950/90 px-4 py-2 text-white shadow-2xl backdrop-blur-md">
+                          <div className="flex items-center gap-2 text-sm font-black">
+                            <span className="inline-flex size-6 items-center justify-center rounded-full bg-emerald-500 text-xs font-black text-white tabular-nums">
+                              {autoCountdown}
+                            </span>
+                            <span>
+                              {language === "bn"
+                                ? `হাত স্থির রাখুন… ${autoCountdown} সেকেন্ড`
+                                : language === "hi"
+                                ? `हाथ स्थिर रखें… ${autoCountdown} सेकंड`
+                                : `Hold steady… ${autoCountdown}s`}
+                            </span>
+                          </div>
+                          <div className="h-1.5 w-44 overflow-hidden rounded-full bg-white/20">
+                            <div
+                              className="h-full rounded-full bg-emerald-400 transition-all duration-150"
+                              style={{ width: `${holdProgress}%` }}
+                            />
+                          </div>
                         </div>
                       )}
 
@@ -2002,7 +2078,7 @@ export default function PalmReadingPage() {
                           viewBox="0 0 220 300"
                           className={cn(
                             "w-60 sm:w-72 h-auto max-h-[56vh] transition-all duration-300 filter",
-                            status?.aligned
+                            status?.aligned && status?.steady && status?.qualityOk
                               ? "text-emerald-400 drop-shadow-[0_0_24px_rgba(52,211,153,0.85)] scale-[1.03]"
                               : status?.found
                               ? "text-amber-400 drop-shadow-[0_0_16px_rgba(251,191,36,0.6)]"
@@ -2017,7 +2093,11 @@ export default function PalmReadingPage() {
                           {/* Hand Contour (Wrist -> Thumb -> 4 Fingers -> Percussion) */}
                           <path
                             d="M 80 280 C 76 250, 64 220, 52 195 C 40 170, 22 152, 16 136 C 11 123, 20 114, 32 118 C 45 123, 60 144, 68 162 C 65 130, 63 60, 65 34 C 67 22, 82 22, 84 34 C 88 70, 89 125, 92 142 C 94 115, 96 45, 101 16 C 103 4, 119 4, 121 16 C 124 55, 124 120, 126 142 C 129 120, 134 55, 139 32 C 141 21, 156 21, 157 32 C 160 70, 158 128, 159 152 C 162 135, 171 95, 177 78 C 180 70, 194 74, 192 86 C 188 120, 182 175, 178 202 C 170 240, 154 268, 144 280"
-                            strokeDasharray={status?.aligned ? undefined : "6 4"}
+                            strokeDasharray={
+                              status?.aligned && status?.steady && status?.qualityOk
+                                ? undefined
+                                : "6 4"
+                            }
                           />
                           {/* Planetary Mount Beacons */}
                           <g fill="currentColor" stroke="none">
@@ -2043,8 +2123,8 @@ export default function PalmReadingPage() {
                       </div>
 
                       {/* Live Alignment Feedback Pill */}
-                      <div className="mt-4 flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide shadow-lg backdrop-blur-md transition-all">
-                        {status?.aligned ? (
+                      <div className="mt-4 flex flex-wrap items-center justify-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-bold tracking-wide shadow-lg backdrop-blur-md transition-all">
+                        {status?.aligned && status?.steady && status?.qualityOk ? (
                           <span className="flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-950/80 px-4 py-1.5 text-emerald-200 shadow-[0_0_15px_rgba(52,211,153,0.3)]">
                             <CheckCircle2 className="size-4 text-emerald-400" />
                             {t.alignedReady}
@@ -2067,7 +2147,7 @@ export default function PalmReadingPage() {
                         )}
                         {burstCount >= 1 && (
                           <span className="rounded-full border border-emerald-400/40 bg-emerald-950/75 px-2.5 py-1 text-[10px] font-bold text-emerald-200 tabular-nums">
-                            {burstCount >= 3 ? `3D Burst ${burstCount}/12` : `Locking ${burstCount}/12`}
+                            {burstCount >= 6 ? `3D Lock ${burstCount}/36` : `Sampling ${burstCount}/36`}
                           </span>
                         )}
                       </div>
