@@ -903,7 +903,7 @@ export const palmReadingApi = {
   detail: (id: string) => api.get<PalmReadingRecord>(endpoints.palmReading.detail(id)),
 
   downloadPdfById: (id: string, language: "en" | "bn" | "hi" = "en", name?: string) =>
-    api.get<Blob>(endpoints.palmReading.pdfById(id), {
+    api.getBlob(endpoints.palmReading.pdfById(id), {
       query: { language, ...(name ? { name } : {}) },
       timeoutMs: 60000,
     }),
@@ -914,7 +914,7 @@ export const palmReadingApi = {
     subject_name?: string;
     language: "en" | "bn" | "hi";
   }) =>
-    api.post<Blob>(endpoints.palmReading.pdf, payload, { timeoutMs: 60000 }),
+    api.postBlob(endpoints.palmReading.pdf, payload, { timeoutMs: 60000 }),
 
   /** Classical 1-year resolution palm timeline forecast */
   timelineAge: (age: number, gender: string = "male") =>
@@ -998,7 +998,7 @@ export const faceReadingApi = {
   get: (id: string) => api.get<FaceReading>(endpoints.faceReading.detail(id)),
 
   downloadPdfById: (id: string, language: "en" | "bn" | "hi" = "en", name?: string) =>
-    api.get<Blob>(endpoints.faceReading.pdfById(id), {
+    api.getBlob(endpoints.faceReading.pdfById(id), {
       query: { language, ...(name ? { name } : {}) },
       timeoutMs: 60000,
     }),
@@ -1009,7 +1009,7 @@ export const faceReadingApi = {
     subject_name?: string;
     language: "en" | "bn" | "hi";
   }) =>
-    api.post<Blob>(endpoints.faceReading.pdf, payload, { timeoutMs: 60000 }),
+    api.postBlob(endpoints.faceReading.pdf, payload, { timeoutMs: 60000 }),
 
   /** Classical 100-year timeline forecast for a specific age */
   timelineAge: (age: number, gender: string = "male") =>
@@ -2840,7 +2840,7 @@ export function downloadFeaturePdf(
   payload: Record<string, unknown>,
   timeoutMs = 90000,
 ): Promise<Blob> {
-  return api.post<Blob>(endpoint, payload, { timeoutMs });
+  return api.postBlob(endpoint, payload, { timeoutMs });
 }
 
 
