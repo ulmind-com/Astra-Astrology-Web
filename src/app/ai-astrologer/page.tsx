@@ -3,6 +3,7 @@
 import * as React from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import Image from "next/image";
 import {
   AlertCircle,
@@ -1900,16 +1901,15 @@ export default function AIAstrologerPage() {
               )}
 
               {/* Inputs Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     {t.dobLabel}
                   </label>
-                  <input
-                    type="date"
+                  <KundliDateInput
+                    compact
                     value={birthDate}
-                    onChange={(e) => setBirthDate(e.target.value)}
-                    className="w-full rounded-xl border border-amber-200/80 bg-amber-50/20 px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                    onChange={setBirthDate}
                   />
                 </div>
 
@@ -1917,15 +1917,15 @@ export default function AIAstrologerPage() {
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     {t.tobLabel}
                   </label>
-                  <input
-                    type="time"
+                  <KundliTimeInput
+                    compact
+                    showSeconds={false}
                     value={birthTime}
-                    onChange={(e) => setBirthTime(e.target.value)}
-                    className="w-full rounded-xl border border-amber-200/80 bg-amber-50/20 px-3 py-2 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500/40"
+                    onChange={setBirthTime}
                   />
                 </div>
 
-                <div>
+                <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     {t.pobLabel}
                   </label>

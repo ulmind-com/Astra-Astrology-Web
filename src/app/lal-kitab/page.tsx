@@ -27,6 +27,7 @@ import { toast } from "sonner";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import { FeatureCoinBadge, FeatureCoinModal } from "@/components/astrology/feature-pricing-banner";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
@@ -591,12 +592,12 @@ export default function LalKitabPage() {
       person: {
         name: name.trim() || report?.name || "",
         gender: profile?.gender === "female" || profile?.gender === "other" ? profile.gender : "male",
-        day,
-        month,
-        year,
+        day: Number.isNaN(day) ? 15 : day,
+        month: Number.isNaN(month) ? 8 : month,
+        year: Number.isNaN(year) ? 1995 : year,
         timeKnown: true,
-        hour12: hour,
-        minute,
+        hour12: Number.isNaN(hour) ? 10 : hour,
+        minute: Number.isNaN(minute) ? 30 : minute,
         period,
         place: inferPlaceWithTimezone(rawPlace),
       },
@@ -623,7 +624,11 @@ export default function LalKitabPage() {
     }
     void run({
       name: name.trim() || "Native",
-      day, month, year, hour, minute,
+      day: Number.isNaN(day) ? 15 : Math.min(31, Math.max(1, day)),
+      month: Number.isNaN(month) ? 8 : Math.min(12, Math.max(1, month)),
+      year: Number.isNaN(year) ? 1995 : Math.min(2100, Math.max(1800, year)),
+      hour: Number.isNaN(hour) ? 10 : Math.min(12, Math.max(1, hour)),
+      minute: Number.isNaN(minute) ? 30 : Math.min(59, Math.max(0, minute)),
       period,
       place: place.displayName || place.place,
       latitude: place.latitude,
@@ -686,53 +691,43 @@ export default function LalKitabPage() {
               </div>
 
               <div>
-                <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-stone-700">
-                  <Calendar className="size-3.5 text-amber-600" />
-                  <span>{ui.date}</span>
-                </label>
-                <div className="grid grid-cols-3 gap-3">
-                  <input type="number" min={1} max={31} required value={day} aria-label="day"
-                    onChange={(e) => setDay(parseInt(e.target.value, 10) || 1)}
-                    className="rounded-xl border border-stone-300 px-3 py-2 text-center text-sm focus:border-amber-500 focus:outline-hidden" />
-                  <select value={month} aria-label="month" onChange={(e) => setMonth(parseInt(e.target.value, 10))}
-                    className="rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-hidden">
-                    {["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].map((m, i) => (
-                      <option key={m} value={i + 1}>{m}</option>
-                    ))}
-                  </select>
-                  <input type="number" min={1800} max={2100} required value={year} aria-label="year"
-                    onChange={(e) => setYear(parseInt(e.target.value, 10) || 2000)}
-                    className="rounded-xl border border-stone-300 px-3 py-2 text-center text-sm focus:border-amber-500 focus:outline-hidden" />
-                </div>
+                <label className="mb-1.5 block text-xs font-semibold text-stone-700">{ui.date}</label>
+                <KundliDateInput
+                  day={Number.isNaN(day) ? "" : String(day)}
+                  month={Number.isNaN(month) ? "" : String(month)}
+                  year={Number.isNaN(year) ? "" : String(year)}
+                  onDayChange={(v) => setDay(v === "" ? Number.NaN : parseInt(v, 10))}
+                  onMonthChange={(v) => setMonth(v === "" ? Number.NaN : parseInt(v, 10))}
+                  onYearChange={(v) => setYear(v === "" ? Number.NaN : parseInt(v, 10))}
+                />
               </div>
 
               <div>
-                <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-stone-700">
-                  <Clock className="size-3.5 text-amber-600" />
-                  <span>{ui.time}</span>
-                </label>
-                <div className="grid grid-cols-3 gap-3">
-                  <input type="number" min={1} max={12} required value={hour} aria-label="hour"
-                    onChange={(e) => setHour(parseInt(e.target.value, 10) || 12)}
-                    className="rounded-xl border border-stone-300 px-3 py-2 text-center text-sm focus:border-amber-500 focus:outline-hidden" />
-                  <input type="number" min={0} max={59} required value={minute} aria-label="minute"
-                    onChange={(e) => setMinute(parseInt(e.target.value, 10) || 0)}
-                    className="rounded-xl border border-stone-300 px-3 py-2 text-center text-sm focus:border-amber-500 focus:outline-hidden" />
-                  <div className="grid grid-cols-2 gap-1">
-                    {(["AM", "PM"] as const).map((p) => (
-                      <button key={p} type="button" onClick={() => setPeriod(p)}
-                        className={`cursor-pointer rounded-xl py-2 text-xs font-bold ${period === p ? "bg-amber-600 text-white" : "bg-stone-100 text-stone-600 hover:bg-stone-200"}`}>
-                        {p}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                <label className="mb-1.5 block text-xs font-semibold text-stone-700">{ui.time}</label>
+                <KundliTimeInput
+                  showSeconds={false}
+                  hour={Number.isNaN(hour) ? "" : String(hour)}
+                  minute={Number.isNaN(minute) ? "" : String(minute)}
+                  period={period}
+                  onHourChange={(v) => setHour(v === "" ? Number.NaN : parseInt(v, 10))}
+                  onMinuteChange={(v) => setMinute(v === "" ? Number.NaN : parseInt(v, 10))}
+                  onPeriodChange={setPeriod}
+                />
                 <p className="mt-1 text-[11px] text-stone-500">{ui.timeNote}</p>
               </div>
 
               <div>
                 <label className="mb-1 block text-xs font-semibold text-stone-700">{ui.place}</label>
-                <BirthPlaceField value={place} onChange={setPlace} birthDate={{ year, month, day }} language={lang} />
+                <BirthPlaceField
+                  value={place}
+                  onChange={setPlace}
+                  birthDate={{
+                    year: Number.isNaN(year) ? 1995 : year,
+                    month: Number.isNaN(month) ? 8 : month,
+                    day: Number.isNaN(day) ? 15 : day,
+                  }}
+                  language={lang}
+                />
               </div>
 
               <button

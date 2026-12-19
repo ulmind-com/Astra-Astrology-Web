@@ -17,6 +17,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui";
 import { vastuApi } from "@/lib/api";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import type { AstroVastuChartResponse, AstroVastuRule } from "@/types/vastu";
 import type { AstrologyLanguage } from "@/types";
 import { VASTU_I18N } from "@/lib/vastu-translations";
@@ -274,27 +275,26 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
           </p>
         </div>
 
-        <form onSubmit={handleAnalyzeChart} className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+        <form onSubmit={handleAnalyzeChart} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-muted-foreground">
+            <label className="text-xs font-semibold text-muted-foreground block">
               {language === "bn" ? "জন্মতারিখ" : language === "hi" ? "जन्म तिथि" : "Birth Date"}
             </label>
-            <input
-              type="date"
+            <KundliDateInput
+              compact
               value={birthDate}
-              onChange={(e) => setBirthDate(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl bg-surface-muted/40 border border-border/80 text-foreground"
+              onChange={setBirthDate}
             />
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-muted-foreground">
+            <label className="text-xs font-semibold text-muted-foreground block">
               {language === "bn" ? "জন্মসময়" : language === "hi" ? "जन्म समय" : "Birth Time"}
             </label>
-            <input
-              type="time"
+            <KundliTimeInput
+              compact
+              showSeconds={false}
               value={birthTime}
-              onChange={(e) => setBirthTime(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl bg-surface-muted/40 border border-border/80 text-foreground"
+              onChange={setBirthTime}
             />
           </div>
           <div className="space-y-1">

@@ -18,6 +18,7 @@ import {
   Switch,
 } from "@/components/ui";
 import { useProfile, useUpdateProfile } from "@/hooks/use-profile";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { ApiError } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 
@@ -204,31 +205,23 @@ export default function BirthDetailsPage() {
         <CardBody className="grid gap-4 pt-0 sm:grid-cols-2">
           <Field
             label="Date of birth"
-            htmlFor="dob"
             error={fieldErrors["birth.date_of_birth"]}
           >
-            <Input
-              id="dob"
-              type="date"
-              max={new Date().toISOString().slice(0, 10)}
+            <KundliDateInput
               value={birth.date_of_birth}
-              invalid={Boolean(fieldErrors["birth.date_of_birth"])}
-              onChange={(e) => setBirth({ ...birth, date_of_birth: e.target.value })}
+              onChange={(v) => setBirth({ ...birth, date_of_birth: v })}
             />
           </Field>
 
           <Field
             label="Time of birth"
-            htmlFor="tob"
-            hint="24-hour, as written on the certificate"
+            hint="12-hour with AM/PM (stored as 24-hour)"
             error={fieldErrors["birth.time_of_birth"]}
           >
-            <Input
-              id="tob"
-              type="time"
+            <KundliTimeInput
+              showSeconds={false}
               value={birth.time_of_birth}
-              invalid={Boolean(fieldErrors["birth.time_of_birth"])}
-              onChange={(e) => setBirth({ ...birth, time_of_birth: e.target.value })}
+              onChange={(v) => setBirth({ ...birth, time_of_birth: v })}
             />
           </Field>
 

@@ -23,6 +23,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui";
 import { numerologyApi } from "@/lib/api";
+import { KundliDateInput } from "@/components/astrology/birth-datetime-inputs";
 import type { AstrologyLanguage } from "@/types";
 import type {
   CoupleNumerologyResponse,
@@ -934,15 +935,13 @@ export function CoupleNumerologySection({
               />
             </div>
             <div>
-              <label className="block font-semibold text-foreground-muted mb-1">
+              <label className="block font-semibold text-foreground-muted mb-1.5">
                 {pick(language, "Partner 1 DOB", "সঙ্গী ১-এর জন্মতারিখ", "पार्टनर 1 जन्म तिथि")}
               </label>
-              <input
-                type="date"
+              <KundliDateInput
+                compact
                 value={p1Dob}
-                onChange={(e) => setP1DobOverride(e.target.value)}
-                required
-                className="w-full bg-surface border border-border/80 rounded-xl px-3 py-2 text-sm text-foreground"
+                onChange={setP1DobOverride}
               />
             </div>
             <div>
@@ -958,15 +957,13 @@ export function CoupleNumerologySection({
               />
             </div>
             <div>
-              <label className="block font-semibold text-foreground-muted mb-1">
+              <label className="block font-semibold text-foreground-muted mb-1.5">
                 {pick(language, "Partner 2 DOB", "সঙ্গী ২-এর জন্মতারিখ", "पार्टनर 2 जन्म तिथि")}
               </label>
-              <input
-                type="date"
+              <KundliDateInput
+                compact
                 value={p2Dob}
-                onChange={(e) => setP2Dob(e.target.value)}
-                required
-                className="w-full bg-surface border border-border/80 rounded-xl px-3 py-2 text-sm text-foreground"
+                onChange={setP2Dob}
               />
             </div>
           </div>

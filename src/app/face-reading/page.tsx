@@ -11,6 +11,7 @@
  */
 
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import {
   Activity,
   AlertTriangle,
@@ -863,22 +864,21 @@ function Capture({
               <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
                 {language === "bn" ? "জন্ম তারিখ" : language === "hi" ? "जन्म तिथि" : "Birth Date"}
               </label>
-              <input
-                type="date"
+              <KundliDateInput
+                compact
                 value={birthDetails.dob}
-                onChange={(e) => setBirthDetails((prev) => ({ ...prev, dob: e.target.value }))}
-                className="w-full px-2.5 py-1.5 rounded-lg border border-ink-900/15 bg-white text-ink-900 text-xs focus:ring-1 focus:ring-brand-500"
+                onChange={(v) => setBirthDetails((prev) => ({ ...prev, dob: v }))}
               />
             </div>
             <div>
               <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
                 {language === "bn" ? "জন্ম সময়" : language === "hi" ? "जन्म समय" : "Birth Time"}
               </label>
-              <input
-                type="time"
+              <KundliTimeInput
+                compact
+                showSeconds={false}
                 value={birthDetails.tob}
-                onChange={(e) => setBirthDetails((prev) => ({ ...prev, tob: e.target.value }))}
-                className="w-full px-2.5 py-1.5 rounded-lg border border-ink-900/15 bg-white text-ink-900 text-xs focus:ring-1 focus:ring-brand-500"
+                onChange={(v) => setBirthDetails((prev) => ({ ...prev, tob: v }))}
               />
             </div>
             <div className="sm:col-span-2">

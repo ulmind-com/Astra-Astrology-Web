@@ -32,6 +32,7 @@ import { toast } from "sonner";
 import { useQuery } from "@tanstack/react-query";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { CartDrawer } from "@/components/shop/CartDrawer";
 import { CouponOfferSelector } from "@/components/shop/CouponOfferSelector";
 import { PrintableInvoiceModal } from "@/components/shop/PrintableInvoiceModal";
@@ -1006,28 +1007,23 @@ export default function CheckoutPage() {
                         className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm focus:border-amber-600 focus:outline-none transition-colors"
                       />
                     </div>
-                    <div className="space-y-1">
-                      <label className="text-xs font-semibold text-stone-700">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-stone-700 block">
                         {isBn ? "জন্ম তারিখ" : "Date of Birth"}
                       </label>
-                      <input
-                        type="date"
-                        name="date_of_birth"
+                      <KundliDateInput
                         value={sankalpa.date_of_birth}
-                        onChange={handleSankalpaChange}
-                        className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm focus:border-amber-600 focus:outline-none transition-colors"
+                        onChange={(v) => setSankalpa((prev) => ({ ...prev, date_of_birth: v }))}
                       />
                     </div>
-                    <div className="space-y-1">
-                      <label className="text-xs font-semibold text-stone-700">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-semibold text-stone-700 block">
                         {isBn ? "জন্ম সময়" : "Birth Time"}
                       </label>
-                      <input
-                        type="time"
-                        name="birth_time"
+                      <KundliTimeInput
+                        showSeconds={false}
                         value={sankalpa.birth_time}
-                        onChange={handleSankalpaChange}
-                        className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm focus:border-amber-600 focus:outline-none transition-colors"
+                        onChange={(v) => setSankalpa((prev) => ({ ...prev, birth_time: v }))}
                       />
                     </div>
                     <div className="space-y-1">

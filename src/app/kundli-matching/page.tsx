@@ -69,6 +69,7 @@ import {
   BirthPlaceField,
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import {
   KundliDiamondChart,
   type ChartStyleType,
@@ -1098,41 +1099,14 @@ export default function KundliMatchingPage() {
                 <label className="block text-xs font-bold text-stone-700">
                   {t.form.dobLabel} <span className="text-rose-500">*</span>
                 </label>
-                <div className="rounded-2xl border border-stone-200 hover:border-stone-300 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 bg-white px-3.5 py-2 flex items-center gap-2 shadow-2xs">
-                  <Calendar className="size-4 text-stone-400 shrink-0" />
-                  <div className="grid grid-cols-3 gap-2 flex-1">
-                    <input
-                      ref={groomDayRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={groom.day}
-                      onChange={handleGroomDayChange}
-                      placeholder={t.form.dayPlaceholder || "DD"}
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <input
-                      ref={groomMonthRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={groom.month}
-                      onChange={handleGroomMonthChange}
-                      placeholder={t.form.monthPlaceholder || "MM"}
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400 border-x border-stone-200 px-1"
-                    />
-                    <input
-                      ref={groomYearRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={4}
-                      value={groom.year}
-                      onChange={handleGroomYearChange}
-                      placeholder={t.form.yearPlaceholder || "YYYY"}
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                  </div>
-                </div>
+                <KundliDateInput
+                  day={groom.day}
+                  month={groom.month}
+                  year={groom.year}
+                  onDayChange={(v) => setGroom((p) => ({ ...p, day: v }))}
+                  onMonthChange={(v) => setGroom((p) => ({ ...p, month: v }))}
+                  onYearChange={(v) => setGroom((p) => ({ ...p, year: v }))}
+                />
               </div>
 
               {/* Birth Time (optional) */}
@@ -1143,50 +1117,16 @@ export default function KundliMatchingPage() {
                   </label>
                   <span className="text-[11px] text-stone-400">{t.timeDefaultHint}</span>
                 </div>
-                <div className="rounded-2xl border border-stone-200 hover:border-stone-300 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 bg-white px-3.5 py-2 flex items-center gap-2 shadow-2xs">
-                  <Clock className="size-4 text-stone-400 shrink-0" />
-                  <div className="grid grid-cols-4 gap-1.5 flex-1 items-center">
-                    <input
-                      ref={groomHourRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={groom.hour}
-                      onChange={handleGroomHourChange}
-                      placeholder="HH"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <input
-                      ref={groomMinuteRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={groom.minute}
-                      onChange={handleGroomMinuteChange}
-                      placeholder="MM"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400 border-x border-stone-200 px-1"
-                    />
-                    <input
-                      ref={groomSecondRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={groom.second}
-                      onChange={handleGroomSecondChange}
-                      placeholder="SS"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <select
-                      aria-label="AM or PM"
-                      value={groom.period ?? "AM"}
-                      onChange={(e) => setGroom((p) => ({ ...p, period: e.target.value as "AM" | "PM" }))}
-                      className="w-full text-center text-xs font-bold text-stone-800 bg-stone-100 rounded-lg py-1 outline-none cursor-pointer"
-                    >
-                      <option value="AM">AM</option>
-                      <option value="PM">PM</option>
-                    </select>
-                  </div>
-                </div>
+                <KundliTimeInput
+                  hour={groom.hour}
+                  minute={groom.minute}
+                  second={groom.second}
+                  period={groom.period ?? "AM"}
+                  onHourChange={(v) => setGroom((p) => ({ ...p, hour: v }))}
+                  onMinuteChange={(v) => setGroom((p) => ({ ...p, minute: v }))}
+                  onSecondChange={(v) => setGroom((p) => ({ ...p, second: v }))}
+                  onPeriodChange={(v) => setGroom((p) => ({ ...p, period: v }))}
+                />
               </div>
 
               {/* Birth Place */}
@@ -1351,41 +1291,14 @@ export default function KundliMatchingPage() {
                 <label className="block text-xs font-bold text-stone-700">
                   {t.form.dobLabel} <span className="text-rose-500">*</span>
                 </label>
-                <div className="rounded-2xl border border-stone-200 hover:border-stone-300 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 bg-white px-3.5 py-2 flex items-center gap-2 shadow-2xs">
-                  <Calendar className="size-4 text-stone-400 shrink-0" />
-                  <div className="grid grid-cols-3 gap-2 flex-1">
-                    <input
-                      ref={brideDayRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={bride.day}
-                      onChange={handleBrideDayChange}
-                      placeholder={t.form.dayPlaceholder || "DD"}
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <input
-                      ref={brideMonthRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={bride.month}
-                      onChange={handleBrideMonthChange}
-                      placeholder={t.form.monthPlaceholder || "MM"}
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400 border-x border-stone-200 px-1"
-                    />
-                    <input
-                      ref={brideYearRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={4}
-                      value={bride.year}
-                      onChange={handleBrideYearChange}
-                      placeholder={t.form.yearPlaceholder || "YYYY"}
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                  </div>
-                </div>
+                <KundliDateInput
+                  day={bride.day}
+                  month={bride.month}
+                  year={bride.year}
+                  onDayChange={(v) => setBride((p) => ({ ...p, day: v }))}
+                  onMonthChange={(v) => setBride((p) => ({ ...p, month: v }))}
+                  onYearChange={(v) => setBride((p) => ({ ...p, year: v }))}
+                />
               </div>
 
               {/* Birth Time (optional) */}
@@ -1396,50 +1309,16 @@ export default function KundliMatchingPage() {
                   </label>
                   <span className="text-[11px] text-stone-400">{t.timeDefaultHint}</span>
                 </div>
-                <div className="rounded-2xl border border-stone-200 hover:border-stone-300 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 bg-white px-3.5 py-2 flex items-center gap-2 shadow-2xs">
-                  <Clock className="size-4 text-stone-400 shrink-0" />
-                  <div className="grid grid-cols-4 gap-1.5 flex-1 items-center">
-                    <input
-                      ref={brideHourRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={bride.hour}
-                      onChange={handleBrideHourChange}
-                      placeholder="HH"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <input
-                      ref={brideMinuteRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={bride.minute}
-                      onChange={handleBrideMinuteChange}
-                      placeholder="MM"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400 border-x border-stone-200 px-1"
-                    />
-                    <input
-                      ref={brideSecondRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={bride.second}
-                      onChange={handleBrideSecondChange}
-                      placeholder="SS"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <select
-                      aria-label="AM or PM"
-                      value={bride.period ?? "AM"}
-                      onChange={(e) => setBride((p) => ({ ...p, period: e.target.value as "AM" | "PM" }))}
-                      className="w-full text-center text-xs font-bold text-stone-800 bg-stone-100 rounded-lg py-1 outline-none cursor-pointer"
-                    >
-                      <option value="AM">AM</option>
-                      <option value="PM">PM</option>
-                    </select>
-                  </div>
-                </div>
+                <KundliTimeInput
+                  hour={bride.hour}
+                  minute={bride.minute}
+                  second={bride.second}
+                  period={bride.period ?? "AM"}
+                  onHourChange={(v) => setBride((p) => ({ ...p, hour: v }))}
+                  onMinuteChange={(v) => setBride((p) => ({ ...p, minute: v }))}
+                  onSecondChange={(v) => setBride((p) => ({ ...p, second: v }))}
+                  onPeriodChange={(v) => setBride((p) => ({ ...p, period: v }))}
+                />
               </div>
 
               {/* Birth Place */}

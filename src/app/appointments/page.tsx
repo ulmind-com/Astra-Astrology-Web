@@ -47,6 +47,7 @@ import * as React from "react";
 import { toast } from "sonner";
 
 import { SiteFooter } from "@/components/layout/site-footer";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { SiteHeader } from "@/components/layout/site-header";
 import { AppointmentCalendarPicker } from "@/components/appointments/appointment-calendar-picker";
 import {
@@ -1867,25 +1868,24 @@ function AppointmentsContent() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <div>
-                    <label className="text-[10px] font-medium text-slate-500">
+                    <label className="text-[10px] font-medium text-slate-500 block mb-1">
                       {language === "bn" ? "জন্ম তারিখ (Date of Birth)" : "Date of Birth"}
                     </label>
-                    <input
-                      type="date"
+                    <KundliDateInput
+                      compact
                       value={birthDetails.date_of_birth}
-                      onChange={(e) => setBirthDetails((prev) => ({ ...prev, date_of_birth: e.target.value }))}
-                      className="w-full mt-0.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900"
+                      onChange={(v) => setBirthDetails((prev) => ({ ...prev, date_of_birth: v }))}
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-medium text-slate-500">
+                    <label className="text-[10px] font-medium text-slate-500 block mb-1">
                       {language === "bn" ? "জন্ম সময় (Time of Birth)" : "Time of Birth"}
                     </label>
-                    <input
-                      type="time"
+                    <KundliTimeInput
+                      compact
+                      showSeconds={false}
                       value={birthDetails.time_of_birth}
-                      onChange={(e) => setBirthDetails((prev) => ({ ...prev, time_of_birth: e.target.value }))}
-                      className="w-full mt-0.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs text-slate-900"
+                      onChange={(v) => setBirthDetails((prev) => ({ ...prev, time_of_birth: v }))}
                     />
                   </div>
                   <div className="sm:col-span-2">
