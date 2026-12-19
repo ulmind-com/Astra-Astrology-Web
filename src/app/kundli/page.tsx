@@ -47,6 +47,7 @@ import {
   BirthPlaceField,
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import { KundliEnrichmentSections } from "@/components/astrology/kundli-enrichment-sections";
 import {
@@ -1350,43 +1351,15 @@ export default function KundliPage() {
                     <label className="block text-xs font-bold text-stone-700">
                       {t.dobLabel} <span className="text-rose-500">*</span>
                     </label>
-                    <div className="relative rounded-2xl border border-stone-200 hover:border-stone-300 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 bg-white px-3 py-2 flex items-center gap-2 transition-all shadow-2xs min-h-11">
-                      <Calendar className="size-4 text-stone-400 shrink-0" />
-                      <div className="grid grid-cols-3 gap-1 flex-1 items-center">
-                        <input
-                          ref={dayRef}
-                          type="text"
-                          inputMode="numeric"
-                          maxLength={2}
-                          value={day}
-                          onChange={handleDayChange}
-                          placeholder="dd"
-                          className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                        />
-                        <span className="text-stone-300 text-center select-none font-bold">/</span>
-                        <input
-                          ref={monthRef}
-                          type="text"
-                          inputMode="numeric"
-                          maxLength={2}
-                          value={month}
-                          onChange={handleMonthChange}
-                          placeholder="mm"
-                          className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                        />
-                        <span className="text-stone-300 text-center select-none font-bold">/</span>
-                        <input
-                          ref={yearRef}
-                          type="text"
-                          inputMode="numeric"
-                          maxLength={4}
-                          value={year}
-                          onChange={handleYearChange}
-                          placeholder="yyyy"
-                          className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                        />
-                      </div>
-                    </div>
+                    <KundliDateInput
+                      day={day}
+                      month={month}
+                      year={year}
+                      onDayChange={setDay}
+                      onMonthChange={setMonth}
+                      onYearChange={setYear}
+                      ariaLabelPrefix="Birth date"
+                    />
                   </div>
                 </div>
 
@@ -1400,50 +1373,17 @@ export default function KundliPage() {
                         ({t.tobOptional})
                       </span>
                     </label>
-                    <div className="relative rounded-2xl border border-stone-200 hover:border-stone-300 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 bg-white px-3 py-2 flex items-center gap-2 transition-all shadow-2xs min-h-11">
-                      <Clock className="size-4 text-stone-400 shrink-0" />
-                      <div className="grid grid-cols-4 gap-1 flex-1 items-center">
-                        <input
-                          ref={hourRef}
-                          type="text"
-                          inputMode="numeric"
-                          maxLength={2}
-                          value={hour}
-                          onChange={handleHourChange}
-                          placeholder="HH"
-                          className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                        />
-                        <input
-                          ref={minuteRef}
-                          type="text"
-                          inputMode="numeric"
-                          maxLength={2}
-                          value={minute}
-                          onChange={handleMinuteChange}
-                          placeholder="MM"
-                          className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                        />
-                        <input
-                          ref={secondRef}
-                          type="text"
-                          inputMode="numeric"
-                          maxLength={2}
-                          value={second}
-                          onChange={handleSecondChange}
-                          placeholder="SS"
-                          className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                        />
-                        <select
-                          aria-label="AM or PM"
-                          value={period}
-                          onChange={(e) => setPeriod(e.target.value as any)}
-                          className="w-full text-center text-xs font-bold text-stone-800 bg-stone-100 rounded-lg py-1 outline-none cursor-pointer"
-                        >
-                          <option value="AM">AM</option>
-                          <option value="PM">PM</option>
-                        </select>
-                      </div>
-                    </div>
+                    <KundliTimeInput
+                      hour={hour}
+                      minute={minute}
+                      second={second}
+                      period={period}
+                      onHourChange={setHour}
+                      onMinuteChange={setMinute}
+                      onSecondChange={setSecond}
+                      onPeriodChange={setPeriod}
+                      ariaLabelPrefix="Birth time"
+                    />
                   </div>
 
                   {/* Birth Place */}

@@ -41,6 +41,7 @@ import {
   placeFromSavedBirth,
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { KPChartViewer } from "@/components/astrology/kp-chart-viewer";
 import { DashaMultiCanonTab } from "@/components/astrology/dasha-multi-canon-tab";
 import { KP_PLANET_NAMES } from "@/lib/kp-translations";
@@ -723,53 +724,15 @@ export default function DashaCalculatorPage() {
                 <label className="block text-xs font-bold text-stone-700">
                   {ui.formDob} <span className="text-rose-500">*</span>
                 </label>
-                <div className="rounded-2xl border border-stone-200 hover:border-stone-300 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 bg-stone-50/50 hover:bg-white focus-within:bg-white px-3.5 py-2 flex items-center gap-2 shadow-2xs transition-all">
-                  <Calendar className="size-4 text-stone-400 shrink-0" />
-                  <div className="grid grid-cols-3 gap-2 flex-1">
-                    <input
-                      ref={dayRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={day}
-                      onChange={(e) => {
-                        const v = e.target.value.replace(/\D/g, "").slice(0, 2);
-                        setDay(v);
-                        if (v.length === 2) monthRef.current?.focus();
-                      }}
-                      placeholder="DD"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <input
-                      ref={monthRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={month}
-                      onChange={(e) => {
-                        const v = e.target.value.replace(/\D/g, "").slice(0, 2);
-                        setMonth(v);
-                        if (v.length === 2) yearRef.current?.focus();
-                      }}
-                      placeholder="MM"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400 border-x border-stone-200 px-1"
-                    />
-                    <input
-                      ref={yearRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={4}
-                      value={year}
-                      onChange={(e) => {
-                        const v = e.target.value.replace(/\D/g, "").slice(0, 4);
-                        setYear(v);
-                        if (v.length === 4) hourRef.current?.focus();
-                      }}
-                      placeholder="YYYY"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                  </div>
-                </div>
+                <KundliDateInput
+                  day={day}
+                  month={month}
+                  year={year}
+                  onDayChange={setDay}
+                  onMonthChange={setMonth}
+                  onYearChange={setYear}
+                  ariaLabelPrefix="Birth date"
+                />
               </div>
 
               {/* TOB */}
@@ -782,69 +745,17 @@ export default function DashaCalculatorPage() {
                     {language === "bn" ? "না দিলে দুপুর ১২:০০ ধরা হবে" : language === "hi" ? "खाली रहने पर 12:00 PM माना जाएगा" : "Defaults to 12:00 PM"}
                   </span>
                 </div>
-                <div className="rounded-2xl border border-stone-200 hover:border-stone-300 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 bg-stone-50/50 hover:bg-white focus-within:bg-white px-3.5 py-2 flex items-center gap-2 shadow-2xs transition-all">
-                  <Clock className="size-4 text-stone-400 shrink-0" />
-                  <div className="grid grid-cols-4 gap-1.5 flex-1 items-center">
-                    <input
-                      ref={hourRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={hour}
-                      onChange={(e) => {
-                        const v = e.target.value.replace(/\D/g, "").slice(0, 2);
-                        setHour(v);
-                        if (v.length === 2) minuteRef.current?.focus();
-                      }}
-                      placeholder="HH"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <input
-                      ref={minuteRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={minute}
-                      onChange={(e) => {
-                        const v = e.target.value.replace(/\D/g, "").slice(0, 2);
-                        setMinute(v);
-                        if (v.length === 2) secondRef.current?.focus();
-                      }}
-                      placeholder="MM"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400 border-x border-stone-200 px-1"
-                    />
-                    <input
-                      ref={secondRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={second}
-                      onChange={(e) => setSecond(e.target.value.replace(/\D/g, "").slice(0, 2))}
-                      placeholder="SS"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <div className="flex rounded-lg border border-stone-200 bg-stone-100 p-0.5 overflow-hidden">
-                      <button
-                        type="button"
-                        onClick={() => setPeriod("AM")}
-                        className={`flex-1 text-[11px] font-bold py-1 rounded-md transition-all cursor-pointer ${
-                          period === "AM" ? "bg-[#f39419] text-stone-950 font-extrabold shadow-2xs" : "text-stone-600 hover:text-stone-900"
-                        }`}
-                      >
-                        AM
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setPeriod("PM")}
-                        className={`flex-1 text-[11px] font-bold py-1 rounded-md transition-all cursor-pointer ${
-                          period === "PM" ? "bg-[#f39419] text-stone-950 font-extrabold shadow-2xs" : "text-stone-600 hover:text-stone-900"
-                        }`}
-                      >
-                        PM
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                <KundliTimeInput
+                  hour={hour}
+                  minute={minute}
+                  second={second}
+                  period={period}
+                  onHourChange={setHour}
+                  onMinuteChange={setMinute}
+                  onSecondChange={setSecond}
+                  onPeriodChange={setPeriod}
+                  ariaLabelPrefix="Birth time"
+                />
               </div>
             </div>
 
@@ -931,11 +842,12 @@ export default function DashaCalculatorPage() {
                         : "Target Date (Optional)"}
                     </label>
                     <div className="flex items-center gap-1.5">
-                      <input
-                        type="date"
+                      <KundliDateInput
+                        compact
                         value={targetDate}
-                        onChange={(e) => setTargetDate(e.target.value)}
-                        className="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-medium text-stone-800 outline-none focus:border-amber-500 shadow-2xs"
+                        onChange={setTargetDate}
+                        className="flex-1"
+                        ariaLabelPrefix="Target date"
                       />
                       {targetDate && (
                         <button
@@ -1049,12 +961,13 @@ export default function DashaCalculatorPage() {
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <input
-                  type="date"
+                <KundliDateInput
+                  compact
                   value={targetDate}
-                  onChange={(e) => handleEvaluateTargetDate(e.target.value)}
+                  onChange={handleEvaluateTargetDate}
                   disabled={loading}
-                  className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 outline-none focus:border-amber-600"
+                  className="w-48"
+                  ariaLabelPrefix="Evaluate date"
                 />
                 {([
                   { label: language === "bn" ? "আজ" : language === "hi" ? "आज" : "Today", years: 0 },

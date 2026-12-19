@@ -30,6 +30,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { DivinLinkQrCard } from "@/components/ui/divinlink-qr-card";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
 import { inferPlaceWithTimezone, saveReportPrefill } from "@/lib/report-prefill";
@@ -238,12 +239,17 @@ export default function AnnualHoroscopePage() {
       return;
     }
 
+    const safeDay = Number.isNaN(birthDay) ? 15 : Math.min(31, Math.max(1, birthDay));
+    const safeMonth = Number.isNaN(birthMonth) ? 8 : Math.min(12, Math.max(1, birthMonth));
+    const safeYear = Number.isNaN(birthYear) ? 1995 : Math.min(2026, Math.max(1920, birthYear));
+    const safeHour = Number.isNaN(birthHour) ? 10 : Math.min(12, Math.max(1, birthHour));
+    const safeMinute = Number.isNaN(birthMinute) ? 30 : Math.min(59, Math.max(0, birthMinute));
     const pad = (n: number) => String(n).padStart(2, "0");
-    const date_of_birth = `${birthYear}-${pad(birthMonth)}-${pad(birthDay)}`;
-    let h24 = birthHour;
+    const date_of_birth = `${safeYear}-${pad(safeMonth)}-${pad(safeDay)}`;
+    let h24 = safeHour;
     if (birthPeriod === "PM" && h24 < 12) h24 += 12;
     if (birthPeriod === "AM" && h24 === 12) h24 = 0;
-    const time_of_birth = `${pad(h24)}:${pad(birthMinute)}`;
+    const time_of_birth = `${pad(h24)}:${pad(safeMinute)}`;
 
     const payload: AnnualHoroscopeRequest = {
       client_name: clientName.trim(),
@@ -489,124 +495,33 @@ export default function AnnualHoroscopePage() {
 
                 {/* Birth Date */}
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 mb-1 flex items-center gap-1.5">
-                    <Calendar className="size-3.5 text-amber-600" />
-                    <span>{lang === "bn" ? "জন্ম তারিখ (দিন / মাস / বছর)" : "Birth Date (Day / Month / Year)"}</span>
+                  <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                    {lang === "bn" ? "জন্ম তারিখ (দিন / মাস / বছর)" : "Birth Date (Day / Month / Year)"}
                   </label>
-                  <div className="grid grid-cols-3 gap-3">
-                    <input
-                      type="number"
-                      min={1}
-                      max={31}
-                      value={Number.isNaN(birthDay) ? "" : birthDay}
-                      onChange={(e) => {
-                        const raw = e.target.value;
-                        if (!raw) {
-                          setBirthDay(Number.NaN);
-                          return;
-                        }
-                        const n = parseInt(raw, 10);
-                        if (!Number.isNaN(n)) setBirthDay(n);
-                      }}
-                      onBlur={() => setBirthDay((d) => (Number.isNaN(d) ? 15 : Math.min(31, Math.max(1, d))))}
-                      className="rounded-xl border border-stone-300 px-3 py-2 text-sm text-center focus:border-amber-500 focus:outline-hidden"
-                      placeholder="DD"
-                    />
-                    <select
-                      value={birthMonth}
-                      onChange={(e) => setBirthMonth(parseInt(e.target.value, 10))}
-                      className="rounded-xl border border-stone-300 px-3 py-2 text-sm focus:border-amber-500 focus:outline-hidden"
-                    >
-                      {[
-                        "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                        "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
-                      ].map((m, idx) => (
-                        <option key={m} value={idx + 1}>
-                          {m}
-                        </option>
-                      ))}
-                    </select>
-                    <input
-                      type="number"
-                      min={1920}
-                      max={2026}
-                      value={Number.isNaN(birthYear) ? "" : birthYear}
-                      onChange={(e) => {
-                        const raw = e.target.value;
-                        if (!raw) {
-                          setBirthYear(Number.NaN);
-                          return;
-                        }
-                        const n = parseInt(raw, 10);
-                        if (!Number.isNaN(n)) setBirthYear(n);
-                      }}
-                      onBlur={() => setBirthYear((y) => (Number.isNaN(y) ? 1995 : Math.min(2026, Math.max(1920, y))))}
-                      className="rounded-xl border border-stone-300 px-3 py-2 text-sm text-center focus:border-amber-500 focus:outline-hidden"
-                      placeholder="YYYY"
-                    />
-                  </div>
+                  <KundliDateInput
+                    day={Number.isNaN(birthDay) ? "" : String(birthDay)}
+                    month={Number.isNaN(birthMonth) ? "" : String(birthMonth)}
+                    year={Number.isNaN(birthYear) ? "" : String(birthYear)}
+                    onDayChange={(v) => setBirthDay(v === "" ? Number.NaN : parseInt(v, 10))}
+                    onMonthChange={(v) => setBirthMonth(v === "" ? Number.NaN : parseInt(v, 10))}
+                    onYearChange={(v) => setBirthYear(v === "" ? Number.NaN : parseInt(v, 10))}
+                  />
                 </div>
 
                 {/* Birth Time */}
                 <div>
-                  <label className="block text-xs font-semibold text-stone-700 mb-1 flex items-center gap-1.5">
-                    <Clock className="size-3.5 text-amber-600" />
-                    <span>{lang === "bn" ? "জন্ম সময় (ঘণ্টা : মিনিট)" : "Birth Time (Hour : Minute)"}</span>
+                  <label className="block text-xs font-semibold text-stone-700 mb-1.5">
+                    {lang === "bn" ? "জন্ম সময় (ঘণ্টা : মিনিট)" : "Birth Time (Hour : Minute)"}
                   </label>
-                  <div className="grid grid-cols-3 gap-3">
-                    <input
-                      type="number"
-                      min={1}
-                      max={12}
-                      value={Number.isNaN(birthHour) ? "" : birthHour}
-                      onChange={(e) => {
-                        const raw = e.target.value;
-                        if (!raw) {
-                          setBirthHour(Number.NaN);
-                          return;
-                        }
-                        const n = parseInt(raw, 10);
-                        if (!Number.isNaN(n)) setBirthHour(n);
-                      }}
-                      onBlur={() => setBirthHour((h) => (Number.isNaN(h) ? 10 : Math.min(12, Math.max(1, h))))}
-                      className="rounded-xl border border-stone-300 px-3 py-2 text-sm text-center focus:border-amber-500 focus:outline-hidden"
-                      placeholder="Hour"
-                    />
-                    <input
-                      type="number"
-                      min={0}
-                      max={59}
-                      value={Number.isNaN(birthMinute) ? "" : birthMinute}
-                      onChange={(e) => {
-                        const raw = e.target.value;
-                        if (!raw) {
-                          setBirthMinute(Number.NaN);
-                          return;
-                        }
-                        const n = parseInt(raw, 10);
-                        if (!Number.isNaN(n)) setBirthMinute(n);
-                      }}
-                      onBlur={() => setBirthMinute((m) => (Number.isNaN(m) ? 30 : Math.min(59, Math.max(0, m))))}
-                      className="rounded-xl border border-stone-300 px-3 py-2 text-sm text-center focus:border-amber-500 focus:outline-hidden"
-                      placeholder="Minute"
-                    />
-                    <div className="grid grid-cols-2 gap-1">
-                      {(["AM", "PM"] as const).map((p) => (
-                        <button
-                          key={p}
-                          type="button"
-                          onClick={() => setBirthPeriod(p)}
-                          className={`rounded-xl py-2 text-xs font-bold cursor-pointer ${
-                            birthPeriod === p
-                              ? "bg-amber-600 text-white"
-                              : "bg-stone-100 text-stone-600 hover:bg-stone-200"
-                          }`}
-                        >
-                          {p}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                  <KundliTimeInput
+                    showSeconds={false}
+                    hour={Number.isNaN(birthHour) ? "" : String(birthHour)}
+                    minute={Number.isNaN(birthMinute) ? "" : String(birthMinute)}
+                    period={birthPeriod}
+                    onHourChange={(v) => setBirthHour(v === "" ? Number.NaN : parseInt(v, 10))}
+                    onMinuteChange={(v) => setBirthMinute(v === "" ? Number.NaN : parseInt(v, 10))}
+                    onPeriodChange={setBirthPeriod}
+                  />
                 </div>
 
                 {/* Birth Place */}

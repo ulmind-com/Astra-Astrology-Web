@@ -37,6 +37,7 @@ import {
   BirthPlaceField,
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
+import { KundliDateInput } from "@/components/astrology/birth-datetime-inputs";
 import {
   SuryaChandraHorizonArc,
   TithiMoonClipart,
@@ -461,17 +462,16 @@ export default function PanchangPage() {
               </div>
 
               {/* Custom Date Picker */}
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <span className="text-xs font-bold text-slate-500">
                   {pick(lang, "Custom Date:", "নির্দিষ্ট তারিখ:", "तिथि चुनें:")}
                 </span>
-                <input
-                  type="date"
+                <KundliDateInput
+                  compact
                   value={selectedDate}
-                  onChange={(e) => {
-                    if (e.target.value) setSelectedDate(e.target.value);
+                  onChange={(v) => {
+                    if (v) setSelectedDate(v);
                   }}
-                  className="rounded-xl border border-amber-900/15 bg-white px-3 py-1.5 text-xs font-bold text-slate-800 shadow-2xs focus:ring-2 focus:ring-amber-500 focus:outline-hidden"
                 />
                 <FeaturePdfButton
                   endpoint={endpoints.astrology.panchangPdf}

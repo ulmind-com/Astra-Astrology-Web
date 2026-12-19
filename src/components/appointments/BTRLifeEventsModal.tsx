@@ -31,6 +31,7 @@ import * as React from "react";
 import { toast } from "sonner";
 
 import { Button, Modal } from "@/components/ui";
+import { KundliDateInput } from "@/components/astrology/birth-datetime-inputs";
 import { appointmentApi } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { Appointment } from "@/types";
@@ -254,12 +255,10 @@ export function BTRLifeEventsModal({
               <label className="block text-[11px] font-semibold text-foreground mb-1">
                 {isBn ? "জন্ম তারিখ *" : "Date of Birth *"}
               </label>
-              <input
-                type="date"
-                required
+              <KundliDateInput
+                compact
                 value={birthDate}
-                onChange={(e) => setBirthDate(e.target.value)}
-                className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
+                onChange={setBirthDate}
               />
             </div>
 

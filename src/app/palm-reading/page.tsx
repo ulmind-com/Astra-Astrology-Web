@@ -10,6 +10,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import {
   Activity,
   AlertTriangle,
@@ -1555,30 +1556,29 @@ export default function PalmReadingPage() {
                 </div>
 
                 {syncKundli && (
-                  <div className="mt-4 pt-3 border-t border-border grid grid-cols-1 sm:grid-cols-3 gap-3 fade-in">
+                  <div className="mt-4 pt-3 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-3 fade-in">
                     <div>
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
                         {language === "bn" ? "জন্ম তারিখ" : language === "hi" ? "जन्म तिथि" : "Birth Date"}
                       </label>
-                      <input
-                        type="date"
+                      <KundliDateInput
+                        compact
                         value={birthDate}
-                        onChange={(e) => setBirthDate(e.target.value)}
-                        className="w-full rounded-xl border border-border bg-white px-3 py-1.5 text-xs font-bold text-foreground focus:border-brand-500 focus:outline-none"
+                        onChange={setBirthDate}
                       />
                     </div>
                     <div>
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
                         {language === "bn" ? "জন্ম সময়" : language === "hi" ? "जन्म समय" : "Birth Time"}
                       </label>
-                      <input
-                        type="time"
+                      <KundliTimeInput
+                        compact
+                        showSeconds={false}
                         value={birthTime}
-                        onChange={(e) => setBirthTime(e.target.value)}
-                        className="w-full rounded-xl border border-border bg-white px-3 py-1.5 text-xs font-bold text-foreground focus:border-brand-500 focus:outline-none"
+                        onChange={setBirthTime}
                       />
                     </div>
-                    <div>
+                    <div className="sm:col-span-2">
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
                         {language === "bn" ? "জন্ম স্থান" : language === "hi" ? "जन्म स्थान" : "Birth Place"}
                       </label>
@@ -1587,7 +1587,7 @@ export default function PalmReadingPage() {
                         value={birthPlace}
                         onChange={(e) => setBirthPlace(e.target.value)}
                         placeholder="e.g. Kolkata, India"
-                        className="w-full rounded-xl border border-border bg-white px-3 py-1.5 text-xs font-bold text-foreground focus:border-brand-500 focus:outline-none"
+                        className="w-full rounded-xl border border-border bg-white px-3 py-2 text-xs font-bold text-foreground focus:border-brand-500 focus:outline-none"
                       />
                     </div>
                   </div>

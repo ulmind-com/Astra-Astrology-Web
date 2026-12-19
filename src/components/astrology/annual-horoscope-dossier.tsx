@@ -32,6 +32,7 @@ import {
 import { toast } from "sonner";
 import { Button } from "@/components/ui";
 import { astrologyApi } from "@/lib/api";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { useAuth } from "@/providers/auth-provider";
 import { useProfile } from "@/hooks/use-profile";
 import { useFeaturePricing } from "@/hooks/use-feature-pricing";
@@ -363,35 +364,24 @@ export function AnnualHoroscopeGeneratorModal({
             {/* Birth Date & Time */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">
+                <label className="block text-xs font-bold text-stone-700 mb-1.5">
                   {selectedLanguage === "bn" ? "জন্ম তারিখ *" : selectedLanguage === "hi" ? "जन्म तिथि *" : "Date of Birth *"}
                 </label>
-                <div className="relative">
-                  <Calendar className="absolute left-3 top-2.5 size-4 text-stone-400" />
-                  <input
-                    type="date"
-                    required
-                    value={birthDate}
-                    onChange={(e) => setBirthDate(e.target.value)}
-                    className="w-full rounded-xl border border-stone-300 bg-white pl-10 pr-3 py-2 text-sm focus:border-amber-600 focus:outline-hidden"
-                  />
-                </div>
+                <KundliDateInput
+                  value={birthDate}
+                  onChange={setBirthDate}
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">
+                <label className="block text-xs font-bold text-stone-700 mb-1.5">
                   {selectedLanguage === "bn" ? "জন্ম সময় *" : selectedLanguage === "hi" ? "जन्म समय *" : "Time of Birth *"}
                 </label>
-                <div className="relative">
-                  <Clock className="absolute left-3 top-2.5 size-4 text-stone-400" />
-                  <input
-                    type="time"
-                    required
-                    value={birthTime}
-                    onChange={(e) => setBirthTime(e.target.value)}
-                    className="w-full rounded-xl border border-stone-300 bg-white pl-10 pr-3 py-2 text-sm focus:border-amber-600 focus:outline-hidden"
-                  />
-                </div>
+                <KundliTimeInput
+                  showSeconds={false}
+                  value={birthTime}
+                  onChange={setBirthTime}
+                />
               </div>
             </div>
 

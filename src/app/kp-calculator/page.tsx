@@ -51,6 +51,7 @@ import {
   placeFromSavedBirth,
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { KPChartViewer } from "@/components/astrology/kp-chart-viewer";
 import { KpCanonExtensionsPanel } from "@/components/astrology/kp-canon-extensions";
 import { UnifiedEventTimingCard } from "@/components/astrology/unified-event-timing-card";
@@ -699,41 +700,15 @@ export default function KPCalculatorPage() {
                     {ui.dobNotice}
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-2">
-                  <input
-                    ref={dayRef}
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={2}
-                    value={day}
-                    onChange={handleDayChange}
-                    onKeyDown={(e) => handleKeyDown(e)}
-                    placeholder="DD"
-                    className="w-full text-center py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
-                  />
-                  <input
-                    ref={monthRef}
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={2}
-                    value={month}
-                    onChange={handleMonthChange}
-                    onKeyDown={(e) => handleKeyDown(e, dayRef)}
-                    placeholder="MM"
-                    className="w-full text-center py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
-                  />
-                  <input
-                    ref={yearRef}
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={4}
-                    value={year}
-                    onChange={handleYearChange}
-                    onKeyDown={(e) => handleKeyDown(e, monthRef)}
-                    placeholder="YYYY"
-                    className="w-full text-center py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
-                  />
-                </div>
+                <KundliDateInput
+                  day={day}
+                  month={month}
+                  year={year}
+                  onDayChange={setDay}
+                  onMonthChange={setMonth}
+                  onYearChange={setYear}
+                  ariaLabelPrefix="Birth date"
+                />
               </div>
 
               {/* Optional Time of Birth */}
@@ -746,48 +721,17 @@ export default function KPCalculatorPage() {
                     {ui.tobNotice}
                   </span>
                 </div>
-                <div className="grid grid-cols-4 gap-1.5">
-                  <input
-                    ref={hourRef}
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={2}
-                    value={hour}
-                    onChange={handleHourChange}
-                    onKeyDown={(e) => handleKeyDown(e, yearRef)}
-                    placeholder="HH"
-                    className="w-full text-center py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
-                  />
-                  <input
-                    ref={minuteRef}
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={2}
-                    value={minute}
-                    onChange={handleMinuteChange}
-                    onKeyDown={(e) => handleKeyDown(e, hourRef)}
-                    placeholder="MM"
-                    className="w-full text-center py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
-                  />
-                  <input
-                    ref={secondRef}
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={2}
-                    value={second}
-                    onChange={handleSecondChange}
-                    onKeyDown={(e) => handleKeyDown(e, minuteRef)}
-                    placeholder="SS"
-                    className="w-full text-center py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setPeriod(period === "AM" ? "PM" : "AM")}
-                    className="py-2.5 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 press transition-colors"
-                  >
-                    {period}
-                  </button>
-                </div>
+                <KundliTimeInput
+                  hour={hour}
+                  minute={minute}
+                  second={second}
+                  period={period}
+                  onHourChange={setHour}
+                  onMinuteChange={setMinute}
+                  onSecondChange={setSecond}
+                  onPeriodChange={setPeriod}
+                  ariaLabelPrefix="Birth time"
+                />
               </div>
 
               {/* Birth Place */}

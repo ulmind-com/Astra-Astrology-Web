@@ -21,6 +21,7 @@ import * as React from "react";
 import { toast } from "sonner";
 
 import { Badge, Button } from "@/components/ui";
+import { KundliDateInput } from "@/components/astrology/birth-datetime-inputs";
 import { appointmentApi, astrologerApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
@@ -236,15 +237,11 @@ export function AuspiciousDaySurgeCard() {
 
         {/* Date Selector */}
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <div className="flex items-center gap-1.5 rounded-lg border border-border bg-background px-2.5 py-1 text-xs">
-            <Calendar className="size-3.5 text-muted-foreground" />
-            <input
-              type="date"
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              className="bg-transparent text-foreground focus:outline-hidden text-xs cursor-pointer"
-            />
-          </div>
+          <KundliDateInput
+            compact
+            value={selectedDate}
+            onChange={(v) => v && setSelectedDate(v)}
+          />
           <button
             type="button"
             onClick={() => refetchTransit()}

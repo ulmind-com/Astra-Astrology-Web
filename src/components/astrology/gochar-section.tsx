@@ -16,6 +16,7 @@ import {
   Orbit,
 } from "lucide-react";
 import { astrologyApi } from "@/lib/api";
+import { KundliDateInput } from "@/components/astrology/birth-datetime-inputs";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import type {
   GocharBnnEventWindow,
@@ -279,18 +280,16 @@ export function GocharSection({
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <label className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50/50 px-3 py-2 text-xs font-semibold text-[#3B2314]">
-            <Calendar className="h-4 w-4 text-amber-700" />
-            <span>{t.transitDate}</span>
-            <input
-              type="date"
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold text-[#3B2314]">{t.transitDate}</span>
+            <KundliDateInput
+              compact
               value={transitDate}
-              onChange={(e) => {
-                if (e.target.value) setTransitDate(e.target.value);
+              onChange={(v) => {
+                if (v) setTransitDate(v);
               }}
-              className="bg-transparent font-mono text-xs text-[#2D1A10] focus:outline-none"
             />
-          </label>
+          </div>
           <button
             type="button"
             onClick={() => setTransitDate(getTodayIsoDate())}

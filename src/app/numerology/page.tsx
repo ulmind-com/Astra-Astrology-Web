@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { KundliDateInput } from "@/components/astrology/birth-datetime-inputs";
 import { useRouter } from "next/navigation";
 import {
   Sparkles,
@@ -561,16 +562,12 @@ export default function NumerologyPage() {
                   </div>
 
                   <div>
-                    <label htmlFor="num-birth-date" className="block text-xs font-semibold text-foreground-muted mb-1.5">
+                    <label className="block text-xs font-semibold text-foreground-muted mb-1.5">
                       {t.birthDate}
                     </label>
-                    <input
-                      type="date"
-                      id="num-birth-date"
+                    <KundliDateInput
                       value={birthDate}
-                      onChange={(e) => setBirthDate(e.target.value)}
-                      required
-                      className="w-full bg-surface border border-border/80 rounded-xl px-3 py-2 text-sm text-foreground focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
+                      onChange={setBirthDate}
                     />
                   </div>
 

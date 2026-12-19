@@ -54,6 +54,7 @@ import {
   BirthPlaceField,
   type SelectedPlace,
 } from "@/components/astrology/birth-place-field";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { PanchangStrip } from "@/components/astrology/panchang-strip";
 import { NakshatraTechniquesPanel } from "@/components/astrology/nakshatra-techniques-panel";
 import {
@@ -989,44 +990,15 @@ export default function NakshatraCalculatorPage() {
                 <label className="block text-xs font-bold text-stone-700">
                   {ui.dobLabel} <span className="text-rose-500">*</span>
                 </label>
-                <div className="rounded-2xl border border-stone-200 hover:border-stone-300 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 bg-stone-50/50 hover:bg-white focus-within:bg-white px-3.5 py-2 flex items-center gap-2 shadow-2xs transition-all">
-                  <Calendar className="size-4 text-stone-400 shrink-0" />
-                  <div className="grid grid-cols-3 gap-2 flex-1">
-                    <input
-                      ref={dayRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={day}
-                      onChange={handleDayChange}
-                      onKeyDown={(e) => handleKeyDown(e)}
-                      placeholder={ui.dayPlaceholder}
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <input
-                      ref={monthRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={month}
-                      onChange={handleMonthChange}
-                      onKeyDown={(e) => handleKeyDown(e, dayRef)}
-                      placeholder={ui.monthPlaceholder}
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400 border-x border-stone-200 px-1"
-                    />
-                    <input
-                      ref={yearRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={4}
-                      value={year}
-                      onChange={handleYearChange}
-                      onKeyDown={(e) => handleKeyDown(e, monthRef)}
-                      placeholder={ui.yearPlaceholder}
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                  </div>
-                </div>
+                <KundliDateInput
+                  day={day}
+                  month={month}
+                  year={year}
+                  onDayChange={setDay}
+                  onMonthChange={setMonth}
+                  onYearChange={setYear}
+                  ariaLabelPrefix="Birth date"
+                />
               </div>
 
               {/* TOB */}
@@ -1041,64 +1013,17 @@ export default function NakshatraCalculatorPage() {
                       : ""}
                   </span>
                 </div>
-                <div className="rounded-2xl border border-stone-200 hover:border-stone-300 focus-within:border-amber-500 focus-within:ring-2 focus-within:ring-amber-500/20 bg-stone-50/50 hover:bg-white focus-within:bg-white px-3.5 py-2 flex items-center gap-2 shadow-2xs transition-all">
-                  <Clock className="size-4 text-stone-400 shrink-0" />
-                  <div className="grid grid-cols-4 gap-1.5 flex-1 items-center">
-                    <input
-                      ref={hourRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={hour}
-                      onChange={handleHourChange}
-                      onKeyDown={(e) => handleKeyDown(e, yearRef)}
-                      placeholder={ui.hourPlaceholder}
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <input
-                      ref={minuteRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={minute}
-                      onChange={handleMinuteChange}
-                      onKeyDown={(e) => handleKeyDown(e, hourRef)}
-                      placeholder={ui.minutePlaceholder}
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400 border-x border-stone-200 px-1"
-                    />
-                    <input
-                      ref={secondRef}
-                      type="text"
-                      inputMode="numeric"
-                      maxLength={2}
-                      value={second}
-                      onChange={handleSecondChange}
-                      onKeyDown={(e) => handleKeyDown(e, minuteRef)}
-                      placeholder="SS"
-                      className="w-full text-center text-xs sm:text-sm font-semibold text-stone-900 bg-transparent outline-none placeholder:text-stone-400"
-                    />
-                    <div className="flex rounded-lg border border-stone-200 bg-stone-100 p-0.5 overflow-hidden">
-                      <button
-                        type="button"
-                        onClick={() => setPeriod("AM")}
-                        className={`flex-1 text-[11px] font-bold py-1 rounded-md transition-all cursor-pointer ${
-                          period === "AM" ? "bg-[#f39419] text-stone-950 font-extrabold shadow-2xs" : "text-stone-600 hover:text-stone-900"
-                        }`}
-                      >
-                        AM
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setPeriod("PM")}
-                        className={`flex-1 text-[11px] font-bold py-1 rounded-md transition-all cursor-pointer ${
-                          period === "PM" ? "bg-[#f39419] text-stone-950 font-extrabold shadow-2xs" : "text-stone-600 hover:text-stone-900"
-                        }`}
-                      >
-                        PM
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                <KundliTimeInput
+                  hour={hour}
+                  minute={minute}
+                  second={second}
+                  period={period}
+                  onHourChange={setHour}
+                  onMinuteChange={setMinute}
+                  onSecondChange={setSecond}
+                  onPeriodChange={setPeriod}
+                  ariaLabelPrefix="Birth time"
+                />
 
                 {/* Unknown birth time checkbox - Astrotalk matching */}
                 <div className="pt-1.5 flex items-center justify-between">

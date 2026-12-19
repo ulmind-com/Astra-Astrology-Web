@@ -21,6 +21,7 @@ import {
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { GocharSection } from "@/components/astrology/gochar-section";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import { useAuth } from "@/providers/auth-provider";
@@ -578,41 +579,34 @@ export default function LiveGocharPage() {
           {mode === "live" ? (
             <div className="mt-5 space-y-3">
               {/* Live Mode Controls */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
-                <label className="flex flex-col gap-1 rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs">
-                  <span className="font-semibold text-[#6E5345] flex items-center gap-1">
-                    <Calendar className="h-3.5 w-3.5 text-amber-700" />
-                    {t.date}
-                  </span>
-                  <input
-                    type="date"
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                <div className="flex flex-col gap-1.5 text-xs">
+                  <span className="font-semibold text-[#6E5345]">{t.date}</span>
+                  <KundliDateInput
+                    compact
                     value={transitDate}
-                    onChange={(e) => e.target.value && setTransitDate(e.target.value)}
-                    className="font-mono text-sm text-[#2D1A10] focus:outline-none"
+                    onChange={(v) => v && setTransitDate(v)}
                   />
-                </label>
+                </div>
 
-                <label className="flex flex-col gap-1 rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs">
-                  <span className="font-semibold text-[#6E5345] flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5 text-amber-700" />
-                    {t.time}
-                  </span>
+                <div className="flex flex-col gap-1.5 text-xs">
                   <div className="flex items-center justify-between gap-2">
-                    <input
-                      type="time"
-                      value={transitTime}
-                      onChange={(e) => e.target.value && setTransitTime(e.target.value)}
-                      className="font-mono text-sm text-[#2D1A10] focus:outline-none"
-                    />
+                    <span className="font-semibold text-[#6E5345]">{t.time}</span>
                     <button
                       type="button"
                       onClick={handleLiveNow}
-                      className="rounded-lg bg-amber-100 px-2 py-1 text-[11px] font-bold text-amber-900 hover:bg-amber-200 transition-colors"
+                      className="rounded-lg bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900 hover:bg-amber-200 transition-colors cursor-pointer"
                     >
                       {t.liveNow}
                     </button>
                   </div>
-                </label>
+                  <KundliTimeInput
+                    compact
+                    showSeconds={false}
+                    value={transitTime}
+                    onChange={(v) => v && setTransitTime(v)}
+                  />
+                </div>
 
                 <div className="flex flex-col gap-1 rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs">
                   <div className="flex items-center justify-between gap-1">
@@ -768,68 +762,35 @@ export default function LiveGocharPage() {
                   </select>
                 </label>
 
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-1.5">
                   <span className="font-semibold text-[#6E5345]">
-                    {lang === "bn" ? "জন্ম তারিখ (DD/MM/YYYY)" : lang === "hi" ? "जन्म तिथि (DD/MM/YYYY)" : "Birth Date (DD/MM/YYYY)"}
+                    {lang === "bn" ? "জন্ম তারিখ (dd / mm / yyyy)" : lang === "hi" ? "जन्म तिथि (dd / mm / yyyy)" : "Birth Date (dd / mm / yyyy)"}
                   </span>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    <input
-                      type="text"
-                      value={bDay}
-                      onChange={(e) => setBDay(e.target.value)}
-                      placeholder="DD"
-                      maxLength={2}
-                      className="rounded-xl border border-amber-200 px-2 py-2 text-center font-mono text-sm"
-                    />
-                    <input
-                      type="text"
-                      value={bMonth}
-                      onChange={(e) => setBMonth(e.target.value)}
-                      placeholder="MM"
-                      maxLength={2}
-                      className="rounded-xl border border-amber-200 px-2 py-2 text-center font-mono text-sm"
-                    />
-                    <input
-                      type="text"
-                      value={bYear}
-                      onChange={(e) => setBYear(e.target.value)}
-                      placeholder="YYYY"
-                      maxLength={4}
-                      className="rounded-xl border border-amber-200 px-2 py-2 text-center font-mono text-sm"
-                    />
-                  </div>
+                  <KundliDateInput
+                    compact
+                    day={bDay}
+                    month={bMonth}
+                    year={bYear}
+                    onDayChange={setBDay}
+                    onMonthChange={setBMonth}
+                    onYearChange={setBYear}
+                  />
                 </div>
 
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-1.5">
                   <span className="font-semibold text-[#6E5345]">
                     {lang === "bn" ? "জন্ম সময়" : lang === "hi" ? "जन्म समय" : "Birth Time"}
                   </span>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    <input
-                      type="text"
-                      value={bHour}
-                      onChange={(e) => setBHour(e.target.value)}
-                      placeholder="HH"
-                      maxLength={2}
-                      className="rounded-xl border border-amber-200 px-2 py-2 text-center font-mono text-sm"
-                    />
-                    <input
-                      type="text"
-                      value={bMin}
-                      onChange={(e) => setBMin(e.target.value)}
-                      placeholder="MM"
-                      maxLength={2}
-                      className="rounded-xl border border-amber-200 px-2 py-2 text-center font-mono text-sm"
-                    />
-                    <select
-                      value={bPeriod}
-                      onChange={(e) => setBPeriod(e.target.value as "AM" | "PM")}
-                      className="rounded-xl border border-amber-200 px-2 py-2 text-sm bg-white"
-                    >
-                      <option value="AM">AM</option>
-                      <option value="PM">PM</option>
-                    </select>
-                  </div>
+                  <KundliTimeInput
+                    compact
+                    showSeconds={false}
+                    hour={bHour}
+                    minute={bMin}
+                    period={bPeriod}
+                    onHourChange={setBHour}
+                    onMinuteChange={setBMin}
+                    onPeriodChange={setBPeriod}
+                  />
                 </div>
               </div>
 

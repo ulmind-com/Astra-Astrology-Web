@@ -36,6 +36,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui";
 import { astrologyApi } from "@/lib/api";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
 import { endpoints } from "@/lib/api/endpoints";
 import { useLanguage } from "@/providers/language-provider";
@@ -1016,14 +1017,12 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
 
               {/* Custom Date Input */}
               <div className="flex items-center gap-1.5 ml-1 sm:ml-2 pl-2 border-l border-[#e2d0bf]">
-                <Calendar className="size-3.5 text-[#8a7f83]" />
-                <input
-                  type="date"
+                <KundliDateInput
+                  compact
                   value={selectedDate}
-                  onChange={(e) => {
-                    if (e.target.value) setSelectedDate(e.target.value);
+                  onChange={(v) => {
+                    if (v) setSelectedDate(v);
                   }}
-                  className="min-h-9 rounded-lg border border-[#e2d0bf] bg-[#fff8f3] px-2 py-2 text-xs text-[#5c5156] focus:outline-none focus:ring-1 focus:ring-[#b06d4e]"
                 />
               </div>
             </div>
@@ -1169,25 +1168,20 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
 
                 {/* Method 2: Birth Date & Time */}
                 <div>
-                  <label className="block text-xs font-bold text-[#5c5156] mb-1">
+                  <label className="block text-xs font-bold text-[#5c5156] mb-1.5">
                     {t.personalizeStep2}
                   </label>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="date"
-                      aria-label={t.birthDatePlaceholder}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <KundliDateInput
+                      compact
                       value={birthDateInput}
-                      onChange={(e) => setBirthDateInput(e.target.value)}
-                      placeholder={t.birthDatePlaceholder}
-                      className="w-1/2 rounded-xl border border-[#e2d0bf] bg-[#fff8f3] px-2.5 py-1.5 text-xs text-[#5c5156] focus:outline-none focus:ring-1 focus:ring-[#b06d4e]"
+                      onChange={setBirthDateInput}
                     />
-                    <input
-                      type="time"
-                      aria-label={t.birthTimePlaceholder}
+                    <KundliTimeInput
+                      compact
+                      showSeconds={false}
                       value={birthTimeInput}
-                      onChange={(e) => setBirthTimeInput(e.target.value)}
-                      placeholder={t.birthTimePlaceholder}
-                      className="w-1/2 rounded-xl border border-[#e2d0bf] bg-[#fff8f3] px-2.5 py-1.5 text-xs text-[#5c5156] focus:outline-none focus:ring-1 focus:ring-[#b06d4e]"
+                      onChange={setBirthTimeInput}
                     />
                   </div>
                 </div>

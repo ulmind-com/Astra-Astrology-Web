@@ -33,6 +33,7 @@ import {
   X,
 } from "lucide-react";
 import * as React from "react";
+import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { toast } from "sonner";
 
 import { COPILOT_KEY, useCoPilot } from "@/hooks/use-copilot";
@@ -304,18 +305,11 @@ function BirthEntryForm({
         >
           DATE OF BIRTH (জন্মতারিখ) *
         </label>
-        <div className="relative mt-1">
-          <input
-            type="date"
+        <div className="mt-1">
+          <KundliDateInput
+            compact
             value={dateOfBirth}
-            onChange={(e) => setDateOfBirth(e.target.value)}
-            required
-            className={cn(
-              "w-full rounded-lg border px-2.5 py-1.5 text-xs focus:outline-none",
-              isDark
-                ? "border-white/15 bg-white/5 text-white placeholder-white/40 focus:border-amber-400"
-                : "border-amber-300/80 bg-white text-slate-900 placeholder-slate-400 focus:border-amber-500",
-            )}
+            onChange={setDateOfBirth}
           />
         </div>
       </div>
@@ -349,17 +343,12 @@ function BirthEntryForm({
           </label>
         </div>
         {!isTimeUnknown && (
-          <div className="relative mt-1">
-            <input
-              type="time"
+          <div className="mt-1">
+            <KundliTimeInput
+              compact
+              showSeconds={false}
               value={timeOfBirth}
-              onChange={(e) => setTimeOfBirth(e.target.value)}
-              className={cn(
-                "w-full rounded-lg border px-2.5 py-1.5 text-xs focus:outline-none",
-                isDark
-                  ? "border-white/15 bg-white/5 text-white placeholder-white/40 focus:border-amber-400"
-                  : "border-amber-300/80 bg-white text-slate-900 placeholder-slate-400 focus:border-amber-500",
-              )}
+              onChange={setTimeOfBirth}
             />
           </div>
         )}
