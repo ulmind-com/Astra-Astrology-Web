@@ -2400,6 +2400,9 @@ export const reportsApi = {
   myOrders: (page = 1) =>
     api.get<PaginatedResult<ReportOrder>>(endpoints.reports.orders, { query: { page, limit: 20 } }),
 
+  deleteOrder: (orderId: string) =>
+    api.delete<{ deleted: boolean; id: string }>(endpoints.reports.order(orderId)),
+
   download: (orderId: string) =>
     api.getBlob(endpoints.reports.download(orderId), { timeoutMs: 120000 }),
 };
