@@ -203,10 +203,10 @@ export function OurServicesSection() {
 
                 {/* Icon tile */}
                 <div
-                  className={`relative flex size-11 sm:size-14 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br ${svc.tile} text-white shadow-lg transition-transform duration-300 group-hover:scale-105`}
-                  style={{ boxShadow: `0 8px 18px -6px ${svc.glow}` }}
+                  className={`dl-gloss-badge relative flex size-11 sm:size-14 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br ${svc.tile} text-white border border-white/55 shadow-lg transition-transform duration-300 group-hover:scale-105`}
+                  style={{ "--badge-glow": svc.glow, boxShadow: `0 8px 18px -6px ${svc.glow}` } as React.CSSProperties}
                 >
-                  <Icon className="size-5 sm:size-7 stroke-[2]" />
+                  <Icon className="relative z-10 size-5 sm:size-7 stroke-[2.2] drop-shadow-[0_1px_3px_rgba(0,0,0,0.28)]" />
                 </div>
 
                 {/* Text */}

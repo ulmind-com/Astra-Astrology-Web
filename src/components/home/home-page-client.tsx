@@ -16,6 +16,7 @@ import { HomeMarquee } from "@/components/home/home-marquee";
 import { HomeBottomCta, HomeTrustSections } from "@/components/home/home-trust-sections";
 import { OurServicesSection } from "@/components/home/our-services-section";
 import { PdfReportsSection } from "@/components/home/pdf-reports-section";
+import { ToolRail } from "@/components/home/tool-rail";
 import { INITIAL_TOP_ASTROLOGERS, TopAstrologersSection } from "@/components/home/top-astrologers-section";
 import { VedicFestivalsSection } from "@/components/home/vedic-festivals-section";
 import { CinematicHero } from "@/components/home/home-cinematic-hero";
@@ -142,6 +143,7 @@ export function HomePageClient({
         <HomeMarquee language={language} />
 
         <div className="dl-legacy">
+          <ToolRail />
           <TopAstrologersSection initialAstrologers={initialAstrologers} />
           <HeroAstroyogi initialCms={initialCms} />
           <AstrologyPredictionZodiac />

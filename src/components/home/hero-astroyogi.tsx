@@ -103,6 +103,8 @@ const QUICK_ACTIONS = [
     subtitle: "Instant Consultation",
     href: "/astrologers",
     icon: Phone,
+    gradient: "linear-gradient(135deg, #34d399 0%, #059669 55%, #065f46 100%)",
+    glow: "rgba(5, 150, 105, 0.5)",
   },
   {
     key: "love",
@@ -110,6 +112,8 @@ const QUICK_ACTIONS = [
     subtitle: "Relationship Clarity",
     href: "/kundli-matching",
     icon: Heart,
+    gradient: "linear-gradient(135deg, #fb7185 0%, #e11d48 55%, #9f1239 100%)",
+    glow: "rgba(225, 29, 72, 0.5)",
   },
   {
     key: "chat",
@@ -117,6 +121,8 @@ const QUICK_ACTIONS = [
     subtitle: "Private Messaging",
     href: "/astrologers",
     icon: MessageSquare,
+    gradient: "linear-gradient(135deg, #a78bfa 0%, #7c3aed 55%, #4c1d95 100%)",
+    glow: "rgba(124, 58, 237, 0.5)",
   },
   {
     key: "horoscope",
@@ -124,6 +130,8 @@ const QUICK_ACTIONS = [
     subtitle: "Today's Prediction",
     href: "/daily-horoscope",
     icon: Sparkles,
+    gradient: "linear-gradient(135deg, #fbbf24 0%, #f97316 55%, #c2410c 100%)",
+    glow: "rgba(234, 88, 12, 0.52)",
   },
 ];
 
@@ -438,7 +446,7 @@ export function HeroAstroyogi({
 
         {/* 4 Quick Action Cards */}
         <div className="dl-quick">
-          {quickActions.map((action) => {
+          {quickActions.map((action, idx) => {
             const Icon = action.icon;
             return (
               <Link
@@ -447,8 +455,17 @@ export function HeroAstroyogi({
                 className="group dl-quick-tile"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="dl-quick-icon">
-                    <Icon className="size-5" strokeWidth={1.6} />
+                  <div
+                    className="dl-quick-icon dl-gloss-badge border border-white/55"
+                    style={
+                      {
+                        background: action.gradient,
+                        "--badge-glow": action.glow,
+                        "--sheen-delay": `${(idx * 0.55).toFixed(2)}s`,
+                      } as React.CSSProperties
+                    }
+                  >
+                    <Icon className="relative z-10 size-5 drop-shadow-[0_1px_3px_rgba(0,0,0,0.3)]" strokeWidth={2.2} />
                   </div>
                   <div className="flex flex-col min-w-0">
                     <span className="dl-quick-title">
