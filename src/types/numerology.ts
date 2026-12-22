@@ -259,6 +259,7 @@ export interface NumerologyCalculateRequest {
   calling_names_count?: number;
   calling_names?: string[];
   language?: "en" | "bn" | "hi";
+  preview_mode?: boolean;
 }
 
 export interface VedicGridCell {
@@ -388,6 +389,14 @@ export interface NumerologyCalculateResponse {
   name_analysis: NameAnalysisResponse;
   mobile_analysis: MobileAnalysisResponse | null;
   vedic_numerology?: VedicNumerologyReport | null;
+  is_preview?: boolean;
+  is_locked?: boolean;
+  unlock_coins?: number;
+  pdf_coins?: number;
+  locked_sections?: string[];
+  guest_previews_remaining?: number | null;
+  coins_spent?: number;
+  wallet_balance?: number | null;
 }
 
 export interface NameCorrectionRequest {

@@ -16,6 +16,7 @@ import {
   Wallet as WalletIcon,
 } from "lucide-react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import * as React from "react";
 import { toast } from "sonner";
 
@@ -169,6 +170,11 @@ function TransactionRow({ txn }: { txn: WalletTransaction }) {
 }
 
 export default function WalletPage() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const rawNext = searchParams.get("next") ?? "";
+  const safeNext = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "";
+
   const { user } = useAuth();
   const { data: profile } = useProfile();
   const { data: summary, isLoading, error } = useWallet();
@@ -189,11 +195,19 @@ export default function WalletPage() {
       toast.info("Loading your account details… Please try again in a moment.");
       return;
     }
-    void start(amountPaise, {
-      name: contactPerson.full_name,
-      email: contactPerson.email,
-      contact: contactPerson.phone,
-    });
+    void start(
+      amountPaise,
+      {
+        name: contactPerson.full_name,
+        email: contactPerson.email,
+        contact: contactPerson.phone,
+      },
+      safeNext
+        ? () => {
+            setTimeout(() => router.replace(safeNext), 500);
+          }
+        : undefined,
+    );
   }
 
   function rechargeCustom(event: React.FormEvent) {
@@ -229,6 +243,16 @@ export default function WalletPage() {
 
   return (
     <div className="space-y-6">
+      {safeNext && (
+        <div className="rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-sm text-amber-950 shadow-2xs">
+          <span>
+            Recharge your wallet to unlock your report — you will be returned automatically right after payment.
+          </span>
+          <Button type="button" size="sm" variant="outline" onClick={() => router.replace(safeNext)}>
+            Return to Report
+          </Button>
+        </div>
+      )}
       {/* --------------------------------------------------------- balance cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {/* Card 1: Available / Spendable Balance */}

@@ -30,6 +30,8 @@ import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birt
 import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import { FeatureCoinBadge, FeatureCoinModal } from "@/components/astrology/feature-pricing-banner";
+import { PreviewLockGate } from "@/components/astrology/preview-lock-gate";
+import { consumePreviewDraft, savePreviewDraft } from "@/lib/preview-unlock-draft";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
 import { buildSelectedPlaceFallback, inferPlaceWithTimezone, saveReportPrefill } from "@/lib/report-prefill";
 import { useFeaturePricing } from "@/hooks/use-feature-pricing";
@@ -476,8 +478,9 @@ export default function LalKitabPage() {
   const ui: Ui = UI[lang];
   const { isSignedIn } = useAuth();
   const { data: profile } = useProfile({ enabled: isSignedIn });
-  const { getFeature, checkAccess, walletBalance, refresh: refreshWallet } = useFeaturePricing();
+  const { getFeature, walletBalance, refresh: refreshWallet } = useFeaturePricing();
   const feature = getFeature(FEATURE_ID);
+  const pdfFeature = getFeature("lal_kitab_pdf");
 
   const [name, setName] = React.useState("");
   const [day, setDay] = React.useState(15);
@@ -503,7 +506,9 @@ export default function LalKitabPage() {
   const [lastPayload, setLastPayload] = React.useState<LalKitabRequest | null>(null);
   const [showAlternate, setShowAlternate] = React.useState(false);
   const [downloadingPdf, setDownloadingPdf] = React.useState(false);
+  const [unlocking, setUnlocking] = React.useState(false);
   const [pdfStatusText, setPdfStatusText] = React.useState<string | null>(null);
+  const autoResumeRan = React.useRef(false);
   const [coinModalOpen, setCoinModalOpen] = React.useState(false);
   const [coinReason, setCoinReason] = React.useState<"unauthorized" | "insufficient_coins" | "disabled">("insufficient_coins");
 
@@ -533,7 +538,7 @@ export default function LalKitabPage() {
   // Re-render the same chart in the language the visitor switches to.
   React.useEffect(() => {
     if (report && lastPayload && report.language !== lang) {
-      void run({ ...lastPayload, language: lang, sections: "full" }, { silent: true });
+      void run({ ...lastPayload, language: lang, sections: "full", preview_mode: Boolean(report.is_locked) }, { silent: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lang]);
@@ -541,7 +546,11 @@ export default function LalKitabPage() {
   async function run(payload: LalKitabRequest, opts: { silent?: boolean } = {}) {
     setLoading(true);
     try {
-      const reqPayload: LalKitabRequest = { ...payload, sections: payload.sections ?? "full" };
+      const reqPayload: LalKitabRequest = {
+        ...payload,
+        sections: payload.sections ?? "full",
+        preview_mode: payload.preview_mode ?? true,
+      };
       const res = await astrologyApi.lalKitab(reqPayload);
       if (reqPayload.sections === "varshphal") {
         setReport((prev) =>
@@ -563,7 +572,11 @@ export default function LalKitabPage() {
       if (!opts.silent) window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (caught: unknown) {
       const err = caught as { code?: string; status?: number; message?: string } | null;
-      if (err?.code === "insufficient_coins") {
+      if (err?.code === "guest_preview_limit_reached" || err?.status === 429) {
+        toast.error(err?.message || "Hourly free preview limit reached. Please sign in.");
+        setCoinReason("unauthorized");
+        setCoinModalOpen(true);
+      } else if (err?.code === "insufficient_coins") {
         setCoinReason("insufficient_coins");
         setCoinModalOpen(true);
       } else if (err?.code === "authentication_required" || err?.status === 401) {
@@ -577,33 +590,130 @@ export default function LalKitabPage() {
     }
   }
 
+  const handleUnlockLalKitab = React.useCallback(
+    async (explicitPayload?: LalKitabRequest) => {
+      const target = explicitPayload || lastPayload;
+      if (!target) return;
+      if (!isSignedIn) {
+        savePreviewDraft("lal_kitab", target, "unlock");
+        router.push(`/login?next=${encodeURIComponent("/lal-kitab?auto_unlock=1")}`);
+        return;
+      }
+      const needed = report?.unlock_coins ?? feature?.coins ?? 20;
+      if (needed > 0 && walletBalance < needed) {
+        savePreviewDraft("lal_kitab", target, "unlock");
+        router.push(`/account/wallet?next=${encodeURIComponent("/lal-kitab?auto_unlock=1")}`);
+        return;
+      }
+      setUnlocking(true);
+      try {
+        const res = await astrologyApi.unlockLalKitab({ ...target, language: lang, sections: "full", preview_mode: false });
+        setReport(res);
+        setLastPayload({ ...target, language: lang, sections: "full" });
+        if (res.coins_spent > 0) refreshWallet();
+        toast.success(lang === "bn" ? "সম্পূর্ণ লাল কিতাব রিপোর্ট আনলক হয়েছে!" : lang === "hi" ? "सम्पूर्ण लाल किताब रिपोर्ट अनलॉक हो गई!" : "Full Lal Kitab unlocked!");
+      } catch (caught: any) {
+        if (caught?.code === "insufficient_coins") {
+          savePreviewDraft("lal_kitab", target, "unlock");
+          router.push(`/account/wallet?next=${encodeURIComponent("/lal-kitab?auto_unlock=1")}`);
+        } else if (caught?.code === "authentication_required" || caught?.status === 401) {
+          savePreviewDraft("lal_kitab", target, "unlock");
+          router.push(`/login?next=${encodeURIComponent("/lal-kitab?auto_unlock=1")}`);
+        } else {
+          toast.error(caught?.message || ui.failed);
+        }
+      } finally {
+        setUnlocking(false);
+      }
+    },
+    [feature?.coins, isSignedIn, lang, lastPayload, refreshWallet, report?.unlock_coins, router, ui.failed, walletBalance],
+  );
+
+  const runDirectLalKitabPdf = React.useCallback(
+    async (explicitPayload?: LalKitabRequest) => {
+      const target = explicitPayload || lastPayload;
+      if (!target) return;
+      if (pdfFeature && !pdfFeature.enabled) {
+        toast.error(ui.failed);
+        return;
+      }
+      const pdfCoins = pdfFeature?.coins ?? report?.pdf_coins ?? 50;
+      if (!isSignedIn) {
+        savePreviewDraft("lal_kitab", target, "pdf");
+        router.push(`/login?next=${encodeURIComponent("/lal-kitab?auto_pdf=1")}`);
+        return;
+      }
+      if (pdfCoins > 0 && walletBalance < pdfCoins) {
+        savePreviewDraft("lal_kitab", target, "pdf");
+        router.push(`/account/wallet?next=${encodeURIComponent("/lal-kitab?auto_pdf=1")}`);
+        return;
+      }
+      setDownloadingPdf(true);
+      setPdfStatusText(ui.preparingPdf);
+      try {
+        let status = await astrologyApi.createLalKitabPdfJob({ ...target, language: lang });
+        while (status.status !== "done" && status.status !== "failed") {
+          await new Promise((r) => setTimeout(r, status.poll_after_ms || 2500));
+          status = await astrologyApi.getLalKitabPdfJob(status.job_id);
+        }
+        if (status.status !== "done") throw new Error(status.error || ui.failed);
+        const blob = await astrologyApi.downloadLalKitabPdfJob(status.job_id);
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = status.filename || `DivinLink_LalKitab_${target.name || "Chart"}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+        if (status.coins_charged > 0) refreshWallet();
+        toast.success(ui.pdfReady);
+      } catch (caught: any) {
+        if (caught?.code === "insufficient_coins") {
+          savePreviewDraft("lal_kitab", target, "pdf");
+          router.push(`/account/wallet?next=${encodeURIComponent("/lal-kitab?auto_pdf=1")}`);
+        } else if (caught?.code === "authentication_required" || caught?.status === 401) {
+          savePreviewDraft("lal_kitab", target, "pdf");
+          router.push(`/login?next=${encodeURIComponent("/lal-kitab?auto_pdf=1")}`);
+        } else {
+          toast.error(caught?.message || ui.failed);
+        }
+      } finally {
+        setDownloadingPdf(false);
+        setPdfStatusText(null);
+      }
+    },
+    [isSignedIn, lang, lastPayload, pdfFeature, refreshWallet, report?.pdf_coins, router, ui.failed, ui.pdfReady, ui.preparingPdf, walletBalance],
+  );
+
+  React.useEffect(() => {
+    if (autoResumeRan.current || !isSignedIn || typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const wantsUnlock = sp.get("auto_unlock") === "1";
+    const wantsPdf = sp.get("auto_pdf") === "1";
+    if (!wantsUnlock && !wantsPdf) return;
+    const draft = consumePreviewDraft<LalKitabRequest>("lal_kitab");
+    if (!draft?.payload) return;
+    autoResumeRan.current = true;
+    const p = draft.payload;
+    setLastPayload(p);
+    if (wantsPdf || draft.action === "pdf") {
+      void (async () => {
+        try {
+          const prev = await astrologyApi.lalKitab({ ...p, preview_mode: true });
+          setReport(prev);
+        } catch {
+          // ignore
+        }
+        await runDirectLalKitabPdf(p);
+      })();
+    } else {
+      void handleUnlockLalKitab(p);
+    }
+  }, [handleUnlockLalKitab, isSignedIn, runDirectLalKitabPdf]);
+
   function handleDownloadPdf() {
-    const rawPlace =
-      place ??
-      buildSelectedPlaceFallback({
-        place: lastPayload?.place,
-        latitude: lastPayload?.latitude,
-        longitude: lastPayload?.longitude,
-        timezone: lastPayload?.timezone,
-        timezoneName: lastPayload?.timezone_name,
-      });
-    saveReportPrefill({
-      targetSlug: "lal-kitab-report",
-      person: {
-        name: name.trim() || report?.name || "",
-        gender: profile?.gender === "female" || profile?.gender === "other" ? profile.gender : "male",
-        day: Number.isNaN(day) ? 15 : day,
-        month: Number.isNaN(month) ? 8 : month,
-        year: Number.isNaN(year) ? 1995 : year,
-        timeKnown: true,
-        hour12: Number.isNaN(hour) ? 10 : hour,
-        minute: Number.isNaN(minute) ? 30 : minute,
-        period,
-        place: inferPlaceWithTimezone(rawPlace),
-      },
-      reportLanguage: lang,
-    });
-    router.push("/shop/reports/lal-kitab-report?prefill=1");
+    void runDirectLalKitabPdf();
   }
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -612,14 +722,8 @@ export default function LalKitabPage() {
       toast.error(ui.placeNeeded);
       return;
     }
-    const access = checkAccess(FEATURE_ID);
-    if (!access.allowed) {
-      if (access.reason === "disabled") {
-        toast.error(ui.failed);
-        return;
-      }
-      setCoinReason(access.reason || "insufficient_coins");
-      setCoinModalOpen(true);
+    if (feature && !feature.enabled) {
+      toast.error(ui.failed);
       return;
     }
     void run({
@@ -636,6 +740,7 @@ export default function LalKitabPage() {
       timezone: place.timezoneOffset ?? 5.5,
       timezone_name: place.timezoneName ?? null,
       language: lang,
+      preview_mode: true,
     });
   };
 
@@ -765,7 +870,7 @@ export default function LalKitabPage() {
                   title={ui.pdfIncluded}
                 >
                   {downloadingPdf ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
-                  <span>{pdfStatusText || ui.downloadPdf}</span>
+                  <span>{pdfStatusText || `${ui.downloadPdf} (${pdfFeature?.coins ?? report.pdf_coins ?? 50} 🪙)`}</span>
                 </button>
               </div>
             </div>
@@ -869,7 +974,32 @@ export default function LalKitabPage() {
                 />
               </div>
               <div className="rounded-3xl border border-amber-200/80 bg-white p-4 shadow-sm">
-                {v ? (
+                {report.is_locked || report.is_preview ? (
+                  <div className="relative h-full min-h-[260px] flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/40 p-5 text-center space-y-3">
+                    <div className="blur-[4px] opacity-40 pointer-events-none select-none w-full">
+                      <KundliDiamondChart
+                        title={`${ui.annual} · ${ui.yearOfLife}`}
+                        planets={toChartPlanets(activeNatal?.planets ?? report.natal.planets, lang, false)}
+                        ascSignNum={1}
+                      />
+                    </div>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/75 backdrop-blur-xs p-4 space-y-2">
+                      <span className="rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-extrabold text-amber-900">
+                        🔒 {lang === "bn" ? "বর্ষফল ছক লক" : lang === "hi" ? "वर्षफल लॉक" : "Varshphal Chart Locked"}
+                      </span>
+                      <button
+                        type="button"
+                        disabled={unlocking}
+                        onClick={() => void handleUnlockLalKitab()}
+                        className="rounded-full bg-amber-500 hover:bg-amber-600 text-white px-4 py-1.5 text-xs font-extrabold shadow-sm cursor-pointer"
+                      >
+                        {lang === "bn"
+                          ? `আনলক (${report.unlock_coins ?? feature?.coins ?? 20} 🪙)`
+                          : `Unlock (${report.unlock_coins ?? feature?.coins ?? 20} 🪙)`}
+                      </button>
+                    </div>
+                  </div>
+                ) : v ? (
                   <KundliDiamondChart
                     title={`${ui.annual} · ${ui.yearOfLife} ${v.year}`}
                     planets={toChartPlanets(v.planets, lang, false)}
@@ -878,7 +1008,7 @@ export default function LalKitabPage() {
                 ) : (
                   <p className="p-6 text-sm text-stone-600">{report.varshphal_note || ui.noTable}</p>
                 )}
-                {v ? (
+                {!report.is_locked && !report.is_preview && v ? (
                   <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
                     <button type="button" aria-label={ui.prev} disabled={loading || v.year <= 1} onClick={() => goToYear(v.year - 1)}
                       className="cursor-pointer rounded-full border border-amber-300 p-2 hover:bg-amber-50 disabled:opacity-40">
@@ -897,6 +1027,40 @@ export default function LalKitabPage() {
               </div>
             </div>
 
+            {(report.is_locked || report.is_preview) && lastPayload ? (
+              <PreviewLockGate
+                tool="lal_kitab"
+                payload={lastPayload}
+                unlockCoins={report.unlock_coins ?? feature?.coins ?? 20}
+                walletBalance={walletBalance}
+                language={lang}
+                guestPreviewsRemaining={report.guest_previews_remaining}
+                unlocking={unlocking}
+                onUnlock={() => void handleUnlockLalKitab()}
+                title={
+                  lang === "bn"
+                    ? "সম্পূর্ণ লাল কিতাব টেবা, ঋণ ও বর্ষফল আনলক করুন"
+                    : lang === "hi"
+                    ? "सम्पूर्ण लाल किताब टेवा, ऋण व वर्षफल अनलॉक करें"
+                    : "Unlock Complete Lal Kitab Tewa, Rin & Varshphal"
+                }
+                description={
+                  lang === "bn"
+                    ? "আপনি জন্ম টেবা (লগ্ন ছক) দেখেছেন। কর্মফল ঋণ (Rin), শীর্ষ ৩ উপায়, ১২ মাসের ছক এবং বর্ষফল দেখতে আনলক করুন।"
+                    : lang === "hi"
+                    ? "आपने जन्म टेवा (लग्न चार्ट) देख लिया है। कर्म ऋण, शीर्ष उपाय, 12 मासिक चार्ट व वर्षफल देखने हेतु अनलॉक करें।"
+                    : "You've viewed your Natal Tewa chart. Login and unlock to reveal Karmic Debts (Rin), Priority Remedies, 12 Monthly Charts, and Annual Varshphal."
+                }
+                highlights={
+                  lang === "bn"
+                    ? ["শীর্ষ ৩ মহাপ্রতিকার", "কর্মঋণ (Rin) ও খণ্ডন", "গ্রহ বিশ্লেষণ ও সতর্কতা", "বর্ষফল ও ১২ মাসিক ছক", "মসনুই গ্রহ ও টক্কর"]
+                    : lang === "hi"
+                    ? ["शीर्ष 3 महाउपाय", "कर्म ऋण (Rin) विश्लेषण", "ग्रह फल व सावधानियाँ", "वर्षफल व 12 मासिक चार्ट", "मसनूई ग्रह व टक्कर"]
+                    : ["Top 3 Priority Remedies", "Karmic Debts (Rin)", "Planet Remedies & Cautions", "Annual Varshphal & 12 Months", "Artificial Planets & Takkar"]
+                }
+              />
+            ) : (
+              <>
             {activeNatal?.top_remedies ? (
               <TopRemediesCard items={activeNatal.top_remedies} title={ui.topRemedies} ui={ui} />
             ) : null}
@@ -1043,6 +1207,8 @@ export default function LalKitabPage() {
               <p className="text-sm leading-relaxed text-stone-700">{report.conventions}</p>
               <p className="text-xs text-stone-500">{report.source}</p>
             </Card>
+              </>
+            )}
           </div>
         )}
       </main>

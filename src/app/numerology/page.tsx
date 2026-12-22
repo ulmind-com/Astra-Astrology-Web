@@ -51,6 +51,9 @@ import {
   FeatureCoinModal,
 } from "@/components/astrology/feature-pricing-banner";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
+import { PreviewLockGate } from "@/components/astrology/preview-lock-gate";
+import { consumePreviewDraft, savePreviewDraft } from "@/lib/preview-unlock-draft";
+import { Download } from "lucide-react";
 import { NameCorrectionSection } from "@/components/numerology/name-correction";
 import { MobileComparisonSection } from "@/components/numerology/mobile-comparison";
 import { MobileCorrectionSection } from "@/components/numerology/mobile-correction";
@@ -99,8 +102,13 @@ function calculateMulankBhagyank(dob: string): { mulank: number; bhagyank: numbe
 export default function NumerologyPage() {
   const { user, isSignedIn } = useAuth();
   const { data: profile } = useProfile({ enabled: isSignedIn });
-  const { getFeature, checkAccess, walletBalance, refresh: refreshWallet } = useFeaturePricing();
+  const { getFeature, walletBalance, refresh: refreshWallet } = useFeaturePricing();
   const numerologyFeature = getFeature("numerology");
+  const numerologyPdfFeature = getFeature("numerology_pdf");
+  const [lastPayload, setLastPayload] = React.useState<any>(null);
+  const [unlocking, setUnlocking] = React.useState(false);
+  const [downloadingPdf, setDownloadingPdf] = React.useState(false);
+  const autoResumeRan = React.useRef(false);
   const [coinModalOpen, setCoinModalOpen] = React.useState(false);
   const [coinModalReason, setCoinModalReason] = React.useState<"unauthorized" | "insufficient_coins" | "disabled">("insufficient_coins");
 
@@ -157,18 +165,12 @@ export default function NumerologyPage() {
       return;
     }
 
-    const access = checkAccess("numerology");
-    if (!access.allowed) {
-      if (access.reason === "disabled") {
-        toast.error(
-          language === "bn"
-            ? "নিউমারোলজি ফিচারটি বর্তমানে অ্যাডমিন দ্বারা বন্ধ রয়েছে।"
-            : "Numerology feature is temporarily unavailable."
-        );
-        return;
-      }
-      setCoinModalReason(access.reason || "insufficient_coins");
-      setCoinModalOpen(true);
+    if (numerologyFeature && !numerologyFeature.enabled) {
+      toast.error(
+        language === "bn"
+          ? "নিউমারোলজি ফিচারটি বর্তমানে অ্যাডমিন দ্বারা বন্ধ রয়েছে।"
+          : "Numerology feature is temporarily unavailable.",
+      );
       return;
     }
 
@@ -178,36 +180,44 @@ export default function NumerologyPage() {
       .filter(Boolean)
       .slice(0, 5);
 
+    const reqPayload = {
+      full_name: fullName.trim(),
+      birth_date: birthDate,
+      gender,
+      mobile_number: mobileNumber.trim() ? mobileNumber.trim() : undefined,
+      prediction_year: predictionYear || undefined,
+      calling_names_count: Math.max(callingNamesCount, parsedCallingNames.length ? 1 + parsedCallingNames.length : 1),
+      calling_names: parsedCallingNames.length ? parsedCallingNames : undefined,
+      language,
+      preview_mode: true,
+    };
+
     setLoading(true);
     try {
-      const res = await numerologyApi.calculate({
-        full_name: fullName.trim(),
-        birth_date: birthDate,
-        gender,
-        mobile_number: mobileNumber.trim() ? mobileNumber.trim() : undefined,
-        prediction_year: predictionYear || undefined,
-        calling_names_count: Math.max(callingNamesCount, parsedCallingNames.length ? 1 + parsedCallingNames.length : 1),
-        calling_names: parsedCallingNames.length ? parsedCallingNames : undefined,
-        language,
-      });
+      const res = await numerologyApi.calculate(reqPayload);
       if (res) {
         setData(res);
-        if (numerologyFeature && numerologyFeature.coins > 0) {
+        setLastPayload(reqPayload);
+        if (res.coins_spent && res.coins_spent > 0) {
           refreshWallet();
           toast.success(
             language === "bn"
-              ? `${numerologyFeature.coins} কয়েন ব্যালেন্স থেকে কাটা হয়েছে`
-              : `${numerologyFeature.coins} coins deducted from wallet`
+              ? `${res.coins_spent} কয়েন ব্যালেন্স থেকে কাটা হয়েছে`
+              : `${res.coins_spent} coins deducted from wallet`,
           );
         }
         toast.success(
           language === "bn"
             ? "বৈদিক ও চ্যালডিয়ান নিউমারোলজি গণনা সফলভাবে সম্পন্ন হয়েছে!"
-            : "Vedic Numerology calculated successfully!"
+            : "Vedic Numerology calculated successfully!",
         );
       }
     } catch (err: any) {
-      if (err?.code === "insufficient_coins") {
+      if (err?.code === "guest_preview_limit_reached" || err?.status === 429) {
+        toast.error(err?.message || "Hourly free preview limit reached. Please sign in.");
+        setCoinModalReason("unauthorized");
+        setCoinModalOpen(true);
+      } else if (err?.code === "insufficient_coins") {
         setCoinModalReason("insufficient_coins");
         setCoinModalOpen(true);
       } else if (err?.code === "authentication_required" || err?.status === 401) {
@@ -220,6 +230,126 @@ export default function NumerologyPage() {
       setLoading(false);
     }
   };
+
+  const handleUnlockNumerology = React.useCallback(
+    async (explicitPayload?: any) => {
+      const target = explicitPayload || lastPayload;
+      if (!target) return;
+      if (!isSignedIn) {
+        savePreviewDraft("numerology", target, "unlock");
+        router.push(`/login?next=${encodeURIComponent("/numerology?auto_unlock=1")}`);
+        return;
+      }
+      const needed = data?.unlock_coins ?? numerologyFeature?.coins ?? 20;
+      if (needed > 0 && walletBalance < needed) {
+        savePreviewDraft("numerology", target, "unlock");
+        router.push(`/account/wallet?next=${encodeURIComponent("/numerology?auto_unlock=1")}`);
+        return;
+      }
+      setUnlocking(true);
+      try {
+        const res = await numerologyApi.unlock({ ...target, language, preview_mode: false });
+        setData(res);
+        setLastPayload(target);
+        if (res.coins_spent && res.coins_spent > 0) {
+          refreshWallet();
+          toast.success(
+            language === "bn" ? `${res.coins_spent} কয়েন ব্যালেন্স থেকে কাটা হয়েছে` : `${res.coins_spent} coins deducted`,
+          );
+        } else {
+          toast.success(language === "bn" ? "সম্পূর্ণ নিউমারোলজি আনলক হয়েছে!" : "Full Numerology unlocked!");
+        }
+      } catch (err: any) {
+        if (err?.code === "insufficient_coins") {
+          savePreviewDraft("numerology", target, "unlock");
+          router.push(`/account/wallet?next=${encodeURIComponent("/numerology?auto_unlock=1")}`);
+        } else if (err?.code === "authentication_required" || err?.status === 401) {
+          savePreviewDraft("numerology", target, "unlock");
+          router.push(`/login?next=${encodeURIComponent("/numerology?auto_unlock=1")}`);
+        } else {
+          toast.error(err?.message || "Failed to unlock Numerology.");
+        }
+      } finally {
+        setUnlocking(false);
+      }
+    },
+    [data?.unlock_coins, isSignedIn, language, lastPayload, numerologyFeature?.coins, refreshWallet, router, walletBalance],
+  );
+
+  const runDirectNumerologyPdf = React.useCallback(
+    async (explicitPayload?: any) => {
+      const target = explicitPayload || lastPayload;
+      if (!target) return;
+      if (numerologyPdfFeature && !numerologyPdfFeature.enabled) {
+        toast.error("Numerology PDF is currently unavailable.");
+        return;
+      }
+      const pdfCoins = numerologyPdfFeature?.coins ?? data?.pdf_coins ?? 50;
+      if (!isSignedIn) {
+        savePreviewDraft("numerology", target, "pdf");
+        router.push(`/login?next=${encodeURIComponent("/numerology?auto_pdf=1")}`);
+        return;
+      }
+      if (pdfCoins > 0 && walletBalance < pdfCoins) {
+        savePreviewDraft("numerology", target, "pdf");
+        router.push(`/account/wallet?next=${encodeURIComponent("/numerology?auto_pdf=1")}`);
+        return;
+      }
+      setDownloadingPdf(true);
+      try {
+        const blob = await numerologyApi.downloadPdf({ ...target, language, preview_mode: false });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `DivinLink_Numerology_${target?.full_name || "Report"}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+        if (pdfCoins > 0) refreshWallet();
+        toast.success(language === "bn" ? "নিউমারোলজি PDF ডাউনলোড হয়েছে!" : "Numerology PDF downloaded!");
+      } catch (err: any) {
+        if (err?.code === "insufficient_coins") {
+          savePreviewDraft("numerology", target, "pdf");
+          router.push(`/account/wallet?next=${encodeURIComponent("/numerology?auto_pdf=1")}`);
+        } else if (err?.code === "authentication_required" || err?.status === 401) {
+          savePreviewDraft("numerology", target, "pdf");
+          router.push(`/login?next=${encodeURIComponent("/numerology?auto_pdf=1")}`);
+        } else {
+          toast.error(err?.message || "Failed to generate Numerology PDF.");
+        }
+      } finally {
+        setDownloadingPdf(false);
+      }
+    },
+    [data?.pdf_coins, isSignedIn, language, lastPayload, numerologyPdfFeature, refreshWallet, router, walletBalance],
+  );
+
+  React.useEffect(() => {
+    if (autoResumeRan.current || !isSignedIn || typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const wantsUnlock = sp.get("auto_unlock") === "1";
+    const wantsPdf = sp.get("auto_pdf") === "1";
+    if (!wantsUnlock && !wantsPdf) return;
+    const draft = consumePreviewDraft<any>("numerology");
+    if (!draft?.payload) return;
+    autoResumeRan.current = true;
+    const p = draft.payload;
+    setLastPayload(p);
+    if (wantsPdf || draft.action === "pdf") {
+      void (async () => {
+        try {
+          const prev = await numerologyApi.calculate({ ...p, preview_mode: true });
+          setData(prev);
+        } catch {
+          // ignore
+        }
+        await runDirectNumerologyPdf(p);
+      })();
+    } else {
+      void handleUnlockNumerology(p);
+    }
+  }, [handleUnlockNumerology, isSignedIn, runDirectNumerologyPdf]);
 
   const handleAskAiAboutNumerology = React.useCallback(() => {
     if (!data) return;
@@ -675,8 +805,9 @@ export default function NumerologyPage() {
             {/* RESULTS SECTION */}
             {data && (
               <div className="space-y-8 reveal-cascade">
-                {/* Pill Navigation Tabs (Matching Daily Horoscope Drawer Tabs) */}
-                <div className="flex flex-wrap gap-2 border-b border-border/80 pb-3">
+                {/* Pill Navigation Tabs (Hidden while locked) */}
+                {!(data.is_locked || data.is_preview) && (
+                  <div className="flex flex-wrap gap-2 border-b border-border/80 pb-3">
                   {[
                     { id: "loshu", label: t.tabLoshu, icon: Layers },
                     { id: "dasha", label: t.tabDasha, icon: Compass },
@@ -716,10 +847,11 @@ export default function NumerologyPage() {
                       </button>
                     );
                   })}
-                </div>
+                  </div>
+                )}
 
             {/* Tab 1: Vedic & Lo Shu Grids & Planes */}
-            {activeTab === "loshu" && (
+            {((data.is_locked || data.is_preview) || activeTab === "loshu") && (
               <div className="space-y-6 sm:space-y-8">
               {data.vedic_numerology && (
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
@@ -935,10 +1067,70 @@ export default function NumerologyPage() {
                   </div>
                 </div>
               </div>
-              <NumerologyDobBhagyankPanel data={data} language={language} />
+              {!(data.is_locked || data.is_preview) && (
+                <NumerologyDobBhagyankPanel data={data} language={language} />
+              )}
               </div>
             )}
 
+            {(data.is_locked || data.is_preview) && lastPayload ? (
+              <div className="space-y-4">
+                <PreviewLockGate
+                  tool="numerology"
+                  payload={lastPayload}
+                  unlockCoins={data.unlock_coins ?? numerologyFeature?.coins ?? 20}
+                  walletBalance={walletBalance}
+                  language={language}
+                  guestPreviewsRemaining={data.guest_previews_remaining}
+                  unlocking={unlocking}
+                  onUnlock={() => void handleUnlockNumerology()}
+                  title={
+                    language === "bn"
+                      ? "সম্পূর্ণ নিউমারোলজি, মোবাইল/নাম সংশোধন ও দশা আনলক করুন"
+                      : language === "hi"
+                      ? "सम्पूर्ण अंक ज्योतिष, नाम/मोबाइल सुधार व दशा अनलॉक करें"
+                      : "Unlock Complete Numerology, Dasha & Remedies"
+                  }
+                  description={
+                    language === "bn"
+                      ? "আপনি আপনার মূলাঙ্ক, ভাগ্যাঙ্ক, কুয়া এবং বৈদিক ও লো-শু গ্রিড দেখেছেন। প্লেন, রাজযোগ, দশা চক্র, নাম/মোবাইল সংশোধন ও প্রতিকার দেখতে আনলক করুন।"
+                      : language === "hi"
+                      ? "आपने अपना मूलांक, भाग्यांक व लो-शू ग्रिड देख लिया है। राजयोग, दशा, नाम/मोबाइल विश्लेषण व उपाय देखने हेतु अनलॉक करें।"
+                      : "You've viewed your Mulank, Bhagyank, Kua, and Vedic & Lo Shu Grids. Login and unlock for Planes, Raj Yogas, Dasha, Name/Mobile Audits & Remedies."
+                  }
+                  highlights={
+                    language === "bn"
+                      ? ["প্লেন ও রাজযোগ বিশ্লেষণ", "সংখ্যা দশা (MD/AD) চক্র", "নাম ধ্বনি ও বানান সংশোধন", "মোবাইল ও ব্যাংক অডিট", "অনুপস্থিত সংখ্যার প্রতিকার"]
+                      : language === "hi"
+                      ? ["प्लेन व राजयोग विश्लेषण", "अंक दशा चक्र", "नाम ध्वनि व स्पेलिंग सुधार", "मोबाइल व बैंक ऑडिट", "अनुपस्थित अंक उपाय"]
+                      : ["Planes & Raj Yogas", "Numerology Dasha Cycle", "Name & Spelling Correction", "Mobile & Bank Audits", "Missing Digit Remedies"]
+                  }
+                />
+                {(!numerologyPdfFeature || numerologyPdfFeature.enabled !== false) && (
+                  <div className="flex justify-center">
+                    <Button
+                      type="button"
+                      size="sm"
+                      disabled={downloadingPdf}
+                      onClick={() => void runDirectNumerologyPdf()}
+                      className="bg-amber-600 text-white font-bold hover:bg-amber-700 cursor-pointer flex items-center gap-1.5"
+                    >
+                      <Download className="size-3.5" />
+                      <span>
+                        {downloadingPdf
+                          ? (language === "bn" ? "তৈরি হচ্ছে..." : language === "hi" ? "तैयार हो रहा है..." : "Preparing...")
+                          : (language === "bn"
+                              ? `PDF ডাউনলোড (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)`
+                              : language === "hi"
+                              ? `PDF डाउनलोड (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)`
+                              : `Download PDF (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)`)}
+                      </span>
+                    </Button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
             {/* Tab 2: Dasha Timeline */}
             {activeTab === "dasha" && (
               <div className="rounded-2xl border border-border/80 bg-surface p-5 sm:p-7 shadow-xs space-y-5">
@@ -1596,6 +1788,22 @@ export default function NumerologyPage() {
                 <Button
                   type="button"
                   size="sm"
+                  disabled={downloadingPdf}
+                  onClick={() => void runDirectNumerologyPdf()}
+                  className="bg-amber-600 text-white font-bold hover:bg-amber-700 cursor-pointer flex items-center gap-1.5"
+                >
+                  <Download className="size-3.5" />
+                  <span>
+                    {downloadingPdf
+                      ? (language === "bn" ? "তৈরি হচ্ছে..." : "Preparing...")
+                      : (language === "bn"
+                          ? `PDF ডাউনলোড (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)`
+                          : `Download PDF (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)`)}
+                  </span>
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
                   variant="outline"
                   onClick={handleAskAiAboutNumerology}
                   className="font-bold border-amber-500/40 text-amber-900 dark:text-amber-200 hover:bg-amber-500/10 cursor-pointer flex items-center gap-1.5"
@@ -1610,9 +1818,11 @@ export default function NumerologyPage() {
                 </Link>
               </div>
             </div>
-          </div>
+          </>
         )}
       </div>
+    )}
+    </div>
     )}
   </main>
 

@@ -1620,6 +1620,7 @@ export interface KundliCalculatePayload {
   house_system?: HouseSystemType;
   chart_style?: ChartStyleType;
   language?: AstrologyLanguage;
+  preview_mode?: boolean;
 }
 
 export interface KundliPersonalDetails {
@@ -2285,6 +2286,14 @@ export interface KundliCalculateResult {
 
   selected_language: AstrologyLanguage;
   translations?: Record<string, unknown>;
+  is_preview?: boolean;
+  is_locked?: boolean;
+  unlock_coins?: number;
+  pdf_coins?: number;
+  locked_sections?: string[];
+  guest_previews_remaining?: number | null;
+  coins_spent?: number;
+  wallet_balance?: number | null;
 }
 
 // ---------------------------------------------------------------- Kundli Matching
@@ -2311,6 +2320,7 @@ export interface KundliMatchingPayload {
   groom: KundliMatchingPersonInput;
   bride: KundliMatchingPersonInput;
   language?: AstrologyLanguage;
+  preview_mode?: boolean;
 }
 
 export interface KundliMatchingPersonProfile {
@@ -2616,6 +2626,14 @@ export interface KundliMatchingResult {
       compatibility_score: number;
     } | null;
   } | null;
+  is_preview?: boolean;
+  is_locked?: boolean;
+  unlock_coins?: number;
+  pdf_coins?: number;
+  locked_sections?: string[];
+  guest_previews_remaining?: number | null;
+  coins_spent?: number;
+  wallet_balance?: number | null;
 }
 
 
@@ -3675,6 +3693,7 @@ export interface LalKitabRequest {
   language: AstrologyLanguage;
   varshphal_year?: number | null;
   sections?: "full" | "varshphal";
+  preview_mode?: boolean;
 }
 
 export interface LalKitabPlanetAttributes {
@@ -3910,4 +3929,10 @@ export interface LalKitabResponse {
   source: string;
   coins_spent: number;
   wallet_balance: number | null;
+  is_preview?: boolean;
+  is_locked?: boolean;
+  unlock_coins?: number;
+  pdf_coins?: number;
+  locked_sections?: string[];
+  guest_previews_remaining?: number | null;
 }

@@ -56,7 +56,9 @@ import {
   houseMapToChartPlanets,
 } from "@/components/astrology/kundli-horosoft-sections";
 import { GocharSection } from "@/components/astrology/gochar-section";
+import { PreviewLockGate } from "@/components/astrology/preview-lock-gate";
 import { PlanetaryStrengthRadarChart } from "@/components/astrology/planetary-strength-radar-chart";
+import { consumePreviewDraft, savePreviewDraft } from "@/lib/preview-unlock-draft";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
 import { buildSelectedPlaceFallback, inferPlaceWithTimezone, parseTimeStringsToDraft, saveReportPrefill } from "@/lib/report-prefill";
 import { useAuth } from "@/providers/auth-provider";
@@ -588,6 +590,8 @@ export default function KundliPage() {
   const [selectedShodash, setSelectedShodash] = React.useState<string>("D2");
   const [selectedArudhaSub, setSelectedArudhaSub] = React.useState<"karkamsa" | "swamsa" | "pada">("karkamsa");
   const [unlockingTopic, setUnlockingTopic] = React.useState<string | null>(null);
+  const [unlocking, setUnlocking] = React.useState(false);
+  const autoResumeRan = React.useRef(false);
   const [activeHouseTab, setActiveHouseTab] = React.useState<number>(1);
 
   // Loading & Result
@@ -1080,16 +1084,11 @@ export default function KundliPage() {
           ? "east_indian"
           : "north_indian",
       language,
+      preview_mode: true,
     };
 
-    const access = checkAccess("kundli");
-    if (!access.allowed) {
-      if (access.reason === "disabled") {
-        toast.error(t.toastDisabled);
-        return;
-      }
-      setCoinModalReason(access.reason || "insufficient_coins");
-      setCoinModalOpen(true);
+    if (kundliFeature && !kundliFeature.enabled) {
+      toast.error(t.toastDisabled);
       return;
     }
 
@@ -1098,8 +1097,8 @@ export default function KundliPage() {
       const resp = await astrologyApi.calculateKundli(payload);
       setResult(resp);
       setLastPayload(payload);
-      if (access.requiredCoins > 0) {
-        toast.success(t.toastSuccessCoins(access.requiredCoins));
+      if (resp.coins_spent && resp.coins_spent > 0) {
+        toast.success(t.toastSuccessCoins(resp.coins_spent));
         refreshWallet();
       } else {
         toast.success(t.toastSuccess);
@@ -1109,7 +1108,11 @@ export default function KundliPage() {
       }, 150);
     } catch (err: any) {
       console.error("Kundli calculation error:", err);
-      if (err?.code === "insufficient_coins") {
+      if (err?.code === "guest_preview_limit_reached" || err?.status === 429) {
+        toast.error(err?.message || (language === "bn" ? "ঘন্টায় ফ্রি প্রিভিউ সীমা শেষ হয়েছে। অনুগ্রহ করে লগইন করুন।" : language === "hi" ? "प्रति घंटा फ्री प्रिव्यू सीमा समाप्त। कृपया लॉगिन करें।" : "Hourly free preview limit reached. Please sign in."));
+        setCoinModalReason("unauthorized");
+        setCoinModalOpen(true);
+      } else if (err?.code === "insufficient_coins") {
         setCoinModalReason("insufficient_coins");
         setCoinModalOpen(true);
       } else if (err?.code === "authentication_required" || err?.status === 401) {
@@ -1129,6 +1132,157 @@ export default function KundliPage() {
     }
   };
 
+  const handleUnlockFullKundli = React.useCallback(
+    async (explicitPayload?: KundliCalculatePayload) => {
+      const payloadToUnlock = explicitPayload || lastPayload;
+      if (!payloadToUnlock) return;
+      if (!isSignedIn) {
+        savePreviewDraft("kundli", payloadToUnlock, "unlock");
+        router.push(`/login?next=${encodeURIComponent("/kundli?auto_unlock=1")}`);
+        return;
+      }
+      const needed = result?.unlock_coins ?? kundliFeature?.coins ?? 0;
+      if (needed > 0 && walletBalance < needed) {
+        savePreviewDraft("kundli", payloadToUnlock, "unlock");
+        router.push(`/account/wallet?next=${encodeURIComponent("/kundli?auto_unlock=1")}`);
+        return;
+      }
+      setUnlocking(true);
+      try {
+        const unlocked = await astrologyApi.unlockKundli({
+          ...payloadToUnlock,
+          language,
+          preview_mode: false,
+        });
+        setResult(unlocked);
+        setLastPayload(payloadToUnlock);
+        if (unlocked.coins_spent && unlocked.coins_spent > 0) {
+          toast.success(t.toastSuccessCoins(unlocked.coins_spent));
+          refreshWallet();
+        } else {
+          toast.success(t.toastSuccess);
+        }
+      } catch (err: any) {
+        if (err?.code === "insufficient_coins") {
+          savePreviewDraft("kundli", payloadToUnlock, "unlock");
+          router.push(`/account/wallet?next=${encodeURIComponent("/kundli?auto_unlock=1")}`);
+        } else if (err?.code === "authentication_required" || err?.status === 401) {
+          savePreviewDraft("kundli", payloadToUnlock, "unlock");
+          router.push(`/login?next=${encodeURIComponent("/kundli?auto_unlock=1")}`);
+        } else {
+          toast.error(err?.message || "Failed to unlock Kundli.");
+        }
+      } finally {
+        setUnlocking(false);
+      }
+    },
+    [isSignedIn, kundliFeature?.coins, language, lastPayload, refreshWallet, result?.unlock_coins, router, t, walletBalance],
+  );
+
+  const runDirectKundliPdf = React.useCallback(
+    async (explicitPayload?: KundliCalculatePayload, explicitLang?: "en" | "bn" | "hi") => {
+      const targetPayload = explicitPayload || lastPayload;
+      if (!targetPayload) return;
+      const targetLang = explicitLang || pdfLanguage;
+      const pdfCoinsCost = kundliPdfFeature?.coins ?? result?.pdf_coins ?? 50;
+
+      if (!isSignedIn) {
+        savePreviewDraft("kundli", targetPayload, "pdf", { pdfLanguage: targetLang });
+        router.push(`/login?next=${encodeURIComponent("/kundli?auto_pdf=1")}`);
+        return;
+      }
+      if (pdfCoinsCost > 0 && walletBalance < pdfCoinsCost) {
+        savePreviewDraft("kundli", targetPayload, "pdf", { pdfLanguage: targetLang });
+        router.push(`/account/wallet?next=${encodeURIComponent("/kundli?auto_pdf=1")}`);
+        return;
+      }
+
+      setDownloadingPdf(true);
+      setPdfStatusText(language === "bn" ? "পিডিএফ তৈরি হচ্ছে..." : language === "hi" ? "PDF बन रही है..." : "Preparing PDF...");
+      try {
+        const jobReq: KundliCalculatePayload = {
+          ...targetPayload,
+          language: targetLang,
+          preview_mode: false,
+        };
+        let status = await astrologyApi.createKundliPdfJob(jobReq);
+        while (!pdfCancelledRef.current && status.status !== "done" && status.status !== "failed") {
+          setPdfStatusText(
+            status.queue_position > 0
+              ? (language === "bn" ? `সারিতে ${status.queue_position} জন আগে...` : `In queue (${status.queue_position} ahead)...`)
+              : (language === "bn" ? "পিডিএফ তৈরি হচ্ছে..." : language === "hi" ? "PDF तैयार हो रही है..." : "Generating PDF..."),
+          );
+          await new Promise((r) => setTimeout(r, status.poll_after_ms || 2500));
+          status = await astrologyApi.getKundliPdfJob(status.job_id);
+        }
+        if (pdfCancelledRef.current) return;
+        if (status.status !== "done") {
+          throw new Error(status.error || "PDF generation failed.");
+        }
+        const blob = await astrologyApi.downloadKundliPdfJob(status.job_id);
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = status.filename || `DivinLink_Kundli_${targetPayload.name || "Chart"}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+        if (status.coins_charged > 0) {
+          refreshWallet();
+          toast.success(t.toastSuccessCoins(status.coins_charged));
+        } else {
+          toast.success(language === "bn" ? "কুণ্ডলী PDF ডাউনলোড হয়েছে!" : "Kundli PDF downloaded!");
+        }
+      } catch (err: any) {
+        if (err?.code === "insufficient_coins") {
+          savePreviewDraft("kundli", targetPayload, "pdf", { pdfLanguage: targetLang });
+          router.push(`/account/wallet?next=${encodeURIComponent("/kundli?auto_pdf=1")}`);
+        } else if (err?.code === "authentication_required" || err?.status === 401) {
+          savePreviewDraft("kundli", targetPayload, "pdf", { pdfLanguage: targetLang });
+          router.push(`/login?next=${encodeURIComponent("/kundli?auto_pdf=1")}`);
+        } else {
+          toast.error(err?.message || "Failed to generate Kundli PDF.");
+        }
+      } finally {
+        setDownloadingPdf(false);
+        setPdfStatusText(null);
+      }
+    },
+    [isSignedIn, kundliPdfFeature?.coins, language, lastPayload, pdfLanguage, refreshWallet, result?.pdf_coins, router, t, walletBalance],
+  );
+
+  React.useEffect(() => {
+    if (autoResumeRan.current || !isSignedIn || typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const wantsUnlock = sp.get("auto_unlock") === "1";
+    const wantsPdf = sp.get("auto_pdf") === "1";
+    if (!wantsUnlock && !wantsPdf) return;
+    const draft = consumePreviewDraft<KundliCalculatePayload>("kundli");
+    if (!draft?.payload) return;
+    autoResumeRan.current = true;
+    const p = draft.payload;
+    setName(p.name || "");
+    setDay(String(p.day));
+    setMonth(String(p.month));
+    setYear(String(p.year));
+    setLastPayload(p);
+    if (wantsPdf || draft.action === "pdf") {
+      const pLang = (draft.extra?.pdfLanguage as "en" | "bn" | "hi" | undefined) || pdfLanguage;
+      void (async () => {
+        try {
+          const prev = await astrologyApi.calculateKundli({ ...p, preview_mode: true });
+          setResult(prev);
+        } catch {
+          // ignore preview error
+        }
+        await runDirectKundliPdf(p, pLang);
+      })();
+    } else {
+      void handleUnlockFullKundli(p);
+    }
+  }, [handleUnlockFullKundli, isSignedIn, pdfLanguage, runDirectKundliPdf]);
+
   // Printable Download PDF Handler
   const handlePrintDownload = () => {
     if (typeof window !== "undefined") {
@@ -1136,36 +1290,12 @@ export default function KundliPage() {
     }
   };
 
-  // Option A: Redirect straight to Personalised Kundli PDF checkout in /shop with prefilled details
   const handleDownloadPdf = () => {
-    const rawPlace =
-      selectedPlace ??
-      buildSelectedPlaceFallback({
-        place: lastPayload?.place || place,
-        latitude: lastPayload?.latitude ?? latitude,
-        longitude: lastPayload?.longitude ?? longitude,
-        timezone: lastPayload?.timezone ?? (parseFloat(timezone) || 5.5),
-        timezoneName:
-          lastPayload?.timezone_name ??
-          (typeof profile?.birth?.timezone === "string" && isNaN(Number(profile.birth.timezone))
-            ? profile.birth.timezone
-            : null),
-      });
-    const tInfo = parseTimeStringsToDraft(hour, minute, period);
-    saveReportPrefill({
-      targetSlug: "kundli-report",
-      person: {
-        name: name.trim() || result?.personal_details?.name || "",
-        gender,
-        day: parseInt(day, 10) || lastPayload?.day || 1,
-        month: parseInt(month, 10) || lastPayload?.month || 1,
-        year: parseInt(year, 10) || lastPayload?.year || 1995,
-        ...tInfo,
-        place: inferPlaceWithTimezone(rawPlace),
-      },
-      reportLanguage: pdfLanguage,
-    });
-    router.push("/shop/reports/kundli-report?prefill=1");
+    if (kundliPdfFeature && !kundliPdfFeature.enabled) {
+      toast.error(t.toastDisabled);
+      return;
+    }
+    void runDirectKundliPdf();
   };
 
   return (
@@ -2156,19 +2286,147 @@ export default function KundliPage() {
                   />
                 </div>
 
-                {/* 2. Navamsa Chart (D9) */}
-                <div className="w-full flex flex-col items-center">
-                  <KundliDiamondChart
-                    title={t.navamsaChartTitle}
-                    planets={result.d9_planets}
-                    ascSignNum={result.d9_asc_sign}
-                    isNavamsa={true}
-                    chartStyle={chartStyle}
-                  />
+                {/* 2. Navamsa Chart (D9) — blurred & locked when in Preview Mode */}
+                <div className="w-full flex flex-col items-center relative">
+                  {result.is_locked || result.is_preview ? (
+                    <div className="relative w-full max-w-[340px] rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/40 p-5 text-center overflow-hidden">
+                      <div className="blur-[5px] opacity-55 pointer-events-none select-none">
+                        <KundliDiamondChart
+                          title={t.navamsaChartTitle}
+                          planets={result.d1_planets}
+                          ascSignNum={result.d1_asc_sign}
+                          isNavamsa={true}
+                          chartStyle={chartStyle}
+                        />
+                      </div>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/75 backdrop-blur-xs p-4 space-y-2">
+                        <Lock className="size-8 text-amber-600" />
+                        <p className="font-bold text-sm text-stone-900">
+                          {language === "bn"
+                            ? "নবাংশ (D9) ও ১৬-বর্গ ছক লক"
+                            : language === "hi"
+                            ? "नवांश (D9) व षोडशवर्ग लॉक"
+                            : "Navamsa (D9) & 16 Charts Locked"}
+                        </p>
+                        <button
+                          type="button"
+                          disabled={unlocking}
+                          onClick={() => void handleUnlockFullKundli()}
+                          className="rounded-full bg-amber-500 hover:bg-amber-600 text-white px-4 py-1.5 text-xs font-extrabold shadow-sm cursor-pointer"
+                        >
+                          {language === "bn"
+                            ? `আনলক (${result.unlock_coins ?? kundliFeature?.coins ?? 20} 🪙)`
+                            : language === "hi"
+                            ? `अनलॉक (${result.unlock_coins ?? kundliFeature?.coins ?? 20} 🪙)`
+                            : `Unlock (${result.unlock_coins ?? kundliFeature?.coins ?? 20} 🪙)`}
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <KundliDiamondChart
+                      title={t.navamsaChartTitle}
+                      planets={result.d9_planets}
+                      ascSignNum={result.d9_asc_sign}
+                      isNavamsa={true}
+                      chartStyle={chartStyle}
+                    />
+                  )}
                 </div>
               </div>
             </div>
 
+            {/* Primary Planetary Positions Table — Always Visible in Free Preview */}
+            <div className="rounded-3xl border border-amber-200/80 bg-white p-5 sm:p-6 shadow-soft space-y-4">
+              <div className="text-center space-y-1">
+                <h3 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+                  {t.planetTableTitle}
+                </h3>
+                <GoldDiamondDivider />
+              </div>
+
+              <div className="overflow-x-auto rounded-2xl border border-amber-200/80">
+                <table className="w-full border-collapse text-left text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-amber-100/90 text-amber-950 font-bold border-b border-amber-300">
+                      <th className="py-3 px-4 font-bold text-center">{t.thPlanet}</th>
+                      <th className="py-3 px-4 font-bold text-center">{t.thLongitude}</th>
+                      <th className="py-3 px-4 font-bold text-center">{t.thNakshatra}</th>
+                      <th className="py-3 px-4 font-bold text-center">{t.thNakshatraLord}</th>
+                      <th className="py-3 px-4 font-bold text-center">{t.thPada}</th>
+                      <th className="py-3 px-4 font-bold text-center">{t.thSubLord}</th>
+                      <th className="py-3 px-4 font-bold text-center">{t.thFullDegree}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-amber-100/80 bg-white">
+                    {result.planets_table.map((row, idx) => (
+                      <tr
+                        key={`planet-row-${idx}`}
+                        className="hover:bg-amber-50/60 transition-colors"
+                      >
+                        <td className="py-3 px-4 text-center font-bold text-foreground">
+                          {translatePlanetName(row.name, language)}
+                        </td>
+                        <td className="py-3 px-4 text-center font-bold text-foreground tabular-nums">
+                          {translateDmsStyled(row.longitude_formatted, language)}
+                        </td>
+                        <td className="py-3 px-4 text-center text-foreground-muted">
+                          {translateNakshatraName(row.nakshatra, language)}
+                        </td>
+                        <td className="py-3 px-4 text-center text-foreground-muted">
+                          {translatePlanetName(row.nakshatra_lord, language)}
+                        </td>
+                        <td className="py-3 px-4 text-center font-bold text-amber-800 tabular-nums">
+                          {toLocalizedDigits(row.pada, language)}
+                        </td>
+                        <td className="py-3 px-4 text-center font-bold text-foreground">
+                          {translatePlanetName(row.sub_lord, language)}
+                        </td>
+                        <td className="py-3 px-4 text-center text-foreground-muted tabular-nums">
+                          {toLocalizedDigits(row.full_degree_formatted, language)}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {(result.is_locked || result.is_preview) && lastPayload && (
+              <PreviewLockGate
+                tool="kundli"
+                payload={lastPayload}
+                unlockCoins={result.unlock_coins ?? kundliFeature?.coins ?? 20}
+                walletBalance={walletBalance}
+                language={language}
+                guestPreviewsRemaining={result.guest_previews_remaining}
+                unlocking={unlocking}
+                onUnlock={() => void handleUnlockFullKundli()}
+                title={
+                  language === "bn"
+                    ? "সম্পূর্ণ জন্মকুণ্ডলী ও দশা-যোগ-প্রতিকার আনলক করুন"
+                    : language === "hi"
+                    ? "सम्पूर्ण जन्मकुंडली, दशा, योग व उपाय अनलॉक करें"
+                    : "Unlock Complete Vedic Kundli Dossier"
+                }
+                description={
+                  language === "bn"
+                    ? "আপনি লগ্ন (D1) ছক, পঞ্চাঙ্গ ও প্রাথমিক গ্রহ অবস্থান দেখেছেন। নিচের সব প্রিমিয়াম বিশ্লেষণ দেখতে লগইন ও আনলক করুন।"
+                    : language === "hi"
+                    ? "आपने लग्न (D1) चार्ट, पंचांग व ग्रह स्थिति देख ली है। नीचे के सभी प्रीमियम विश्लेषण देखने हेतु अनलॉक करें।"
+                    : "You've viewed your D1 Lagna chart, Panchang summary, and planetary positions. Login and unlock to access the complete horoscope."
+                }
+                highlights={
+                  language === "bn"
+                    ? ["নবাংশ D9 ও ১৬ বর্গ", "বিংশোত্তরী ও যোগিনী দশা", "অষ্টকবর্গ ও ষড়বল", "মাঙ্গলিক, যোগ ও দোষ", "KP, লাল কিতাব ও প্রতিকার", "লাইফ টপিক ডসিয়ার"]
+                    : language === "hi"
+                    ? ["नवांश D9 व षोडशवर्ग", "विंशोत्तरी व योगिनी दशा", "अष्टकवर्ग व षड्बल", "मांगलिक, योग व दोष", "KP, लाल किताब व उपाय", "लाइफ टॉपिक रिपोर्ट"]
+                    : ["Navamsa D9 & Shodashvarga", "Vimshottari & Yogini Dashas", "Ashtakavarga & Shadbala", "Yogas & Dosha Analysis", "KP System & Remedies", "Life Topic Dossiers"]
+                }
+              />
+            )}
+
+            {!(result.is_locked || result.is_preview) && (
+              <>
             {lastPayload && (
               <GocharSection
                 natalPayload={lastPayload}
@@ -2305,64 +2563,8 @@ export default function KundliPage() {
             <KundliHorosoftSections result={result} language={language} />
 
             {/* ─────────────────────────────────────────────────────────────
-                SECTION 3: Planet & House Tables (Screenshot 3)
+                SECTION 3: House Table
             ───────────────────────────────────────────────────────────── */}
-            {/* Table 1: Planet Table */}
-            <div className="rounded-3xl border border-amber-200/80 bg-white p-5 sm:p-6 shadow-soft space-y-4">
-              <div className="text-center space-y-1">
-                <h3 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
-                  {t.planetTableTitle}
-                </h3>
-                <GoldDiamondDivider />
-              </div>
-
-              <div className="overflow-x-auto rounded-2xl border border-amber-200/80">
-                <table className="w-full border-collapse text-left text-xs sm:text-sm">
-                  <thead>
-                    <tr className="bg-amber-100/90 text-amber-950 font-bold border-b border-amber-300">
-                      <th className="py-3 px-4 font-bold text-center">{t.thPlanet}</th>
-                      <th className="py-3 px-4 font-bold text-center">{t.thLongitude}</th>
-                      <th className="py-3 px-4 font-bold text-center">{t.thNakshatra}</th>
-                      <th className="py-3 px-4 font-bold text-center">{t.thNakshatraLord}</th>
-                      <th className="py-3 px-4 font-bold text-center">{t.thPada}</th>
-                      <th className="py-3 px-4 font-bold text-center">{t.thSubLord}</th>
-                      <th className="py-3 px-4 font-bold text-center">{t.thFullDegree}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-amber-100/80 bg-white">
-                    {result.planets_table.map((row, idx) => (
-                      <tr
-                        key={`planet-row-${idx}`}
-                        className="hover:bg-amber-50/60 transition-colors"
-                      >
-                        <td className="py-3 px-4 text-center font-bold text-foreground">
-                          {translatePlanetName(row.name, language)}
-                        </td>
-                        <td className="py-3 px-4 text-center font-bold text-foreground tabular-nums">
-                          {translateDmsStyled(row.longitude_formatted, language)}
-                        </td>
-                        <td className="py-3 px-4 text-center text-foreground-muted">
-                          {translateNakshatraName(row.nakshatra, language)}
-                        </td>
-                        <td className="py-3 px-4 text-center text-foreground-muted">
-                          {translatePlanetName(row.nakshatra_lord, language)}
-                        </td>
-                        <td className="py-3 px-4 text-center font-bold text-amber-800 tabular-nums">
-                          {toLocalizedDigits(row.pada, language)}
-                        </td>
-                        <td className="py-3 px-4 text-center font-bold text-foreground">
-                          {translatePlanetName(row.sub_lord, language)}
-                        </td>
-                        <td className="py-3 px-4 text-center text-foreground-muted tabular-nums">
-                          {toLocalizedDigits(row.full_degree_formatted, language)}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
             {/* Table 2: House Table */}
             <div className="rounded-3xl border border-amber-200/80 bg-white p-5 sm:p-6 shadow-soft space-y-4">
               <div className="text-center space-y-1">
@@ -3442,6 +3644,8 @@ export default function KundliPage() {
                   </div>
                 </div>
               </div>
+            )}
+              </>
             )}
           </div>
         )}
