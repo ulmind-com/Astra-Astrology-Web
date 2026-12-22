@@ -54,6 +54,8 @@ import { NumberTicker } from "@/components/ui/number-ticker";
 import { fireCelestialConfetti } from "@/components/ui/confetti";
 import { AshtakootaRadarChart } from "@/components/astrology/ashtakoota-radar-chart";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
+import { PreviewLockGate } from "@/components/astrology/preview-lock-gate";
+import { consumePreviewDraft, savePreviewDraft } from "@/lib/preview-unlock-draft";
 import { inferPlaceWithTimezone, parseTimeStringsToDraft, saveReportPrefill } from "@/lib/report-prefill";
 import { takeMatchingPrefill } from "@/lib/kundli-prefill";
 import { useAuth } from "@/providers/auth-provider";
@@ -457,8 +459,13 @@ export default function KundliMatchingPage() {
   // about the same person.
   const { isSignedIn, user } = useAuth();
   const { data: profile } = useProfile({ enabled: Boolean(isSignedIn) });
-  const { getFeature, checkAccess, walletBalance, refresh: refreshWallet } = useFeaturePricing();
+  const { getFeature, walletBalance, refresh: refreshWallet } = useFeaturePricing();
   const matchingFeature = getFeature("kundli_matching");
+  const matchingPdfFeature = getFeature("kundli_matching_pdf");
+  const [lastPayload, setLastPayload] = React.useState<any>(null);
+  const [unlocking, setUnlocking] = React.useState(false);
+  const [downloadingPdf, setDownloadingPdf] = React.useState(false);
+  const autoResumeRan = React.useRef(false);
   const [coinModalOpen, setCoinModalOpen] = React.useState(false);
   const [coinModalReason, setCoinModalReason] = React.useState<"unauthorized" | "insufficient_coins" | "disabled">("insufficient_coins");
 
@@ -816,16 +823,11 @@ export default function KundliMatchingPage() {
           house_system: bride.houseSystem,
         },
         language,
+        preview_mode: true,
       };
 
-      const access = checkAccess("kundli_matching");
-      if (!access.allowed) {
-        if (access.reason === "disabled") {
-          toast.error(t.toastDisabled);
-          return;
-        }
-        setCoinModalReason(access.reason || "insufficient_coins");
-        setCoinModalOpen(true);
+      if (matchingFeature && !matchingFeature.enabled) {
+        toast.error(t.toastDisabled);
         return;
       }
 
@@ -833,13 +835,14 @@ export default function KundliMatchingPage() {
       const res = await astrologyApi.calculateKundliMatching(payload);
       if (res) {
         setResult(res);
+        setLastPayload(payload);
         if (res.total_received >= 20 || res.is_compatible) {
           setTimeout(() => {
             fireCelestialConfetti();
           }, 450);
         }
-        if (access.requiredCoins > 0) {
-          toast.success(t.toastSuccessCoins(access.requiredCoins));
+        if (res.coins_spent && res.coins_spent > 0) {
+          toast.success(t.toastSuccessCoins(res.coins_spent));
           refreshWallet();
         } else {
           toast.success(t.toastSuccess);
@@ -850,7 +853,11 @@ export default function KundliMatchingPage() {
       }
     } catch (err: any) {
       console.error("Kundli Matching Error:", err);
-      if (err?.code === "insufficient_coins") {
+      if (err?.code === "guest_preview_limit_reached" || err?.status === 429) {
+        toast.error(err?.message || "Hourly free preview limit reached. Please sign in.");
+        setCoinModalReason("unauthorized");
+        setCoinModalOpen(true);
+      } else if (err?.code === "insufficient_coins") {
         setCoinModalReason("insufficient_coins");
         setCoinModalOpen(true);
       } else if (err?.code === "authentication_required" || err?.status === 401) {
@@ -863,6 +870,124 @@ export default function KundliMatchingPage() {
       setIsLoading(false);
     }
   };
+
+  const handleUnlockMatching = React.useCallback(
+    async (explicitPayload?: any) => {
+      const target = explicitPayload || lastPayload;
+      if (!target) return;
+      if (!isSignedIn) {
+        savePreviewDraft("kundli_matching", target, "unlock");
+        router.push(`/login?next=${encodeURIComponent("/kundli-matching?auto_unlock=1")}`);
+        return;
+      }
+      const needed = result?.unlock_coins ?? matchingFeature?.coins ?? 20;
+      if (needed > 0 && walletBalance < needed) {
+        savePreviewDraft("kundli_matching", target, "unlock");
+        router.push(`/account/wallet?next=${encodeURIComponent("/kundli-matching?auto_unlock=1")}`);
+        return;
+      }
+      setUnlocking(true);
+      try {
+        const res = await astrologyApi.unlockKundliMatching({ ...target, language, preview_mode: false });
+        setResult(res);
+        setLastPayload(target);
+        if (res.coins_spent && res.coins_spent > 0) {
+          toast.success(t.toastSuccessCoins(res.coins_spent));
+          refreshWallet();
+        } else {
+          toast.success(t.toastSuccess);
+        }
+      } catch (err: any) {
+        if (err?.code === "insufficient_coins") {
+          savePreviewDraft("kundli_matching", target, "unlock");
+          router.push(`/account/wallet?next=${encodeURIComponent("/kundli-matching?auto_unlock=1")}`);
+        } else if (err?.code === "authentication_required" || err?.status === 401) {
+          savePreviewDraft("kundli_matching", target, "unlock");
+          router.push(`/login?next=${encodeURIComponent("/kundli-matching?auto_unlock=1")}`);
+        } else {
+          toast.error(err?.message || t.toastErrorCalc);
+        }
+      } finally {
+        setUnlocking(false);
+      }
+    },
+    [isSignedIn, language, lastPayload, matchingFeature?.coins, refreshWallet, result?.unlock_coins, router, t, walletBalance],
+  );
+
+  const runDirectMatchingPdf = React.useCallback(
+    async (explicitPayload?: any) => {
+      const target = explicitPayload || lastPayload;
+      if (!target) return;
+      if (matchingPdfFeature && !matchingPdfFeature.enabled) {
+        toast.error(t.toastDisabled);
+        return;
+      }
+      const pdfCoins = matchingPdfFeature?.coins ?? result?.pdf_coins ?? 50;
+      if (!isSignedIn) {
+        savePreviewDraft("kundli_matching", target, "pdf");
+        router.push(`/login?next=${encodeURIComponent("/kundli-matching?auto_pdf=1")}`);
+        return;
+      }
+      if (pdfCoins > 0 && walletBalance < pdfCoins) {
+        savePreviewDraft("kundli_matching", target, "pdf");
+        router.push(`/account/wallet?next=${encodeURIComponent("/kundli-matching?auto_pdf=1")}`);
+        return;
+      }
+      setDownloadingPdf(true);
+      try {
+        const blob = await astrologyApi.downloadKundliMatchingPdf({ ...target, language, preview_mode: false });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `DivinLink_Matching_${target?.groom?.name || "Groom"}_${target?.bride?.name || "Bride"}.pdf`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+        if (pdfCoins > 0) refreshWallet();
+        toast.success(language === "bn" ? "মিলন PDF ডাউনলোড সম্পন্ন হয়েছে!" : "Matching PDF downloaded!");
+      } catch (err: any) {
+        if (err?.code === "insufficient_coins") {
+          savePreviewDraft("kundli_matching", target, "pdf");
+          router.push(`/account/wallet?next=${encodeURIComponent("/kundli-matching?auto_pdf=1")}`);
+        } else if (err?.code === "authentication_required" || err?.status === 401) {
+          savePreviewDraft("kundli_matching", target, "pdf");
+          router.push(`/login?next=${encodeURIComponent("/kundli-matching?auto_pdf=1")}`);
+        } else {
+          toast.error(err?.message || "Failed to generate Matching PDF.");
+        }
+      } finally {
+        setDownloadingPdf(false);
+      }
+    },
+    [isSignedIn, language, lastPayload, matchingPdfFeature, refreshWallet, result?.pdf_coins, router, t.toastDisabled, walletBalance],
+  );
+
+  React.useEffect(() => {
+    if (autoResumeRan.current || !isSignedIn || typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const wantsUnlock = sp.get("auto_unlock") === "1";
+    const wantsPdf = sp.get("auto_pdf") === "1";
+    if (!wantsUnlock && !wantsPdf) return;
+    const draft = consumePreviewDraft<any>("kundli_matching");
+    if (!draft?.payload) return;
+    autoResumeRan.current = true;
+    const p = draft.payload;
+    setLastPayload(p);
+    if (wantsPdf || draft.action === "pdf") {
+      void (async () => {
+        try {
+          const prev = await astrologyApi.calculateKundliMatching({ ...p, preview_mode: true });
+          setResult(prev);
+        } catch {
+          // ignore
+        }
+        await runDirectMatchingPdf(p);
+      })();
+    } else {
+      void handleUnlockMatching(p);
+    }
+  }, [handleUnlockMatching, isSignedIn, runDirectMatchingPdf]);
 
   // Reset form
   const handleReset = () => {
@@ -1857,6 +1982,40 @@ export default function KundliMatchingPage() {
               </div>
             </div>
 
+            {(result.is_locked || result.is_preview) && lastPayload ? (
+              <PreviewLockGate
+                tool="kundli_matching"
+                payload={lastPayload}
+                unlockCoins={result.unlock_coins ?? matchingFeature?.coins ?? 20}
+                walletBalance={walletBalance}
+                language={language}
+                guestPreviewsRemaining={result.guest_previews_remaining}
+                unlocking={unlocking}
+                onUnlock={() => void handleUnlockMatching()}
+                title={
+                  language === "bn"
+                    ? "সম্পূর্ণ বিবাহ মিলন, ৩৬ গুণ বিশ্লেষণ ও দোষ খণ্ডন আনলক করুন"
+                    : language === "hi"
+                    ? "सम्पूर्ण विवाह मिलान, 36 गुण व दोष परिहार अनलॉक करें"
+                    : "Unlock Complete 36-Guna Matching & Remedies"
+                }
+                description={
+                  language === "bn"
+                    ? "আপনি বর-কনের প্রাথমিক জন্মতথ্য ও মোট গুণ স্কোর দেখেছেন। অষ্টকূট বিস্তারিত, দশকূট, মাঙ্গলিক-নড়ী দোষ খণ্ডন ও প্রতিকার দেখতে আনলক করুন।"
+                    : language === "hi"
+                    ? "आपने वर-वधू का मुख्य मिलान स्कोर देख लिया है। अष्टकूट, दशकूट, मांगलिक-नाड़ी दोष परिहार व उपाय देखने हेतु अनलॉक करें।"
+                    : "You've viewed the summary score and couple profiles. Login and unlock to reveal full Ashtakoot, Dashakoot, Dosha Cancellations, Synastry & Remedies."
+                }
+                highlights={
+                  language === "bn"
+                    ? ["৮টি অষ্টকূট ও দশকূট", "মাঙ্গলিক, রজ্জু ও বেধ দোষ", "দোষ ভঙ্গ (Cancellation)", "পাপসাম্য ও দশা মিল", "BNN ও KP বিবাহ বিচার"]
+                    : language === "hi"
+                    ? ["अष्टकूट व दशकूट", "मांगलिक, रज्जू व वेध दोष", "दोष परिहार विश्लेषण", "पापसाम्य व दशा मिलान", "BNN व KP विवाह विचार"]
+                    : ["Ashtakoot & Dashakoot", "Manglik, Rajju & Vedha", "Dosha Cancellations", "Papasamya & Dasha Match", "BNN & KP Marriage Synastry"]
+                }
+              />
+            ) : (
+              <>
             {/* 3. MANGLIK STATUS BANNER matching screenshot */}
             <div className="rounded-xl border border-amber-200/90 bg-amber-50/70 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xs">
               <div className="flex items-center gap-3 text-center sm:text-left">
@@ -4114,37 +4273,16 @@ export default function KundliMatchingPage() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => {
-                    const gTime = parseTimeStringsToDraft(groom.hour, groom.minute, groom.period ?? "PM");
-                    const bTime = parseTimeStringsToDraft(bride.hour, bride.minute, bride.period ?? "PM");
-                    saveReportPrefill({
-                      targetSlug: "kundli-milan-report",
-                      person: {
-                        name: groom.name.trim() || result.groom.name || "",
-                        gender: groom.gender || "male",
-                        day: parseInt(groom.day, 10) || 1,
-                        month: parseInt(groom.month, 10) || 1,
-                        year: parseInt(groom.year, 10) || 1995,
-                        ...gTime,
-                        place: inferPlaceWithTimezone(groom.selectedPlace),
-                      },
-                      partner: {
-                        name: bride.name.trim() || result.bride.name || "",
-                        gender: bride.gender || "female",
-                        day: parseInt(bride.day, 10) || 1,
-                        month: parseInt(bride.month, 10) || 1,
-                        year: parseInt(bride.year, 10) || 1997,
-                        ...bTime,
-                        place: inferPlaceWithTimezone(bride.selectedPlace),
-                      },
-                      reportLanguage: language === "bn" || language === "hi" ? language : "en",
-                    });
-                    router.push("/shop/reports/kundli-milan-report?prefill=1");
-                  }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs font-bold shadow-xs press transition-all cursor-pointer"
+                  disabled={downloadingPdf}
+                  onClick={() => void runDirectMatchingPdf()}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-950 text-xs font-bold shadow-xs press transition-all cursor-pointer disabled:opacity-60"
                 >
-                  <Download className="size-3.5" />
-                  <span>{t.downloadPdfButton}</span>
+                  {downloadingPdf ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
+                  <span>
+                    {downloadingPdf
+                      ? (language === "bn" ? "তৈরি হচ্ছে..." : "Preparing...")
+                      : `${t.downloadPdfButton} (${matchingPdfFeature?.coins ?? result.pdf_coins ?? 50} 🪙)`}
+                  </span>
                 </button>
 
                 <button
@@ -4165,6 +4303,8 @@ export default function KundliMatchingPage() {
                 </Link>
               </div>
             </div>
+              </>
+            )}
           </div>
         )}
       </main>

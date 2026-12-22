@@ -113,7 +113,11 @@ export function useRecharge() {
   }, [queryClient]);
 
   const start = React.useCallback(
-    async (amountPaise: number, profile: { name: string; email: string; contact?: string | null }) => {
+    async (
+      amountPaise: number,
+      profile: { name: string; email: string; contact?: string | null },
+      onCredited?: () => void,
+    ) => {
       let order: CreateOrderResponse;
       setState("starting");
       try {
@@ -152,6 +156,7 @@ export function useRecharge() {
             toast.success(
               result.credited ? "Wallet recharged." : "This payment was already credited.",
             );
+            onCredited?.();
           } catch (error) {
             // The money may still land: the webhook confirms independently.
             setState("pending");

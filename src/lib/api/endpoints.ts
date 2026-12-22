@@ -201,6 +201,7 @@ export const endpoints = {
     dasha: "/astrology/dasha",
     dashaPdf: "/astrology/dasha/pdf",
     kundli: "/astrology/kundli",
+    kundliUnlock: "/astrology/kundli/unlock",
     kundliTopicUnlock: "/astrology/kundli/topic-unlock",
     kundliPdf: "/astrology/kundli/pdf",
     kundliPdfJobs: "/astrology/kundli/pdf/jobs",
@@ -208,6 +209,8 @@ export const endpoints = {
     kundliPdfJobDownload: (jobId: string) =>
       `/astrology/kundli/pdf/jobs/${encodeURIComponent(jobId)}/download`,
     kundliMatching: "/astrology/kundli-matching",
+    kundliMatchingUnlock: "/astrology/kundli-matching/unlock",
+    kundliMatchingPdf: "/astrology/kundli-matching/pdf",
     gochar: "/astrology/gochar",
     gocharPdf: "/astrology/gochar/pdf",
     gocharLive: "/astrology/gochar/live",
@@ -220,6 +223,7 @@ export const endpoints = {
     panchangPdf: "/astrology/panchang/pdf",
     annualHoroscope: "/astrology/horoscope/annual-lal-kitab",
     lalKitab: "/astrology/lal-kitab",
+    lalKitabUnlock: "/astrology/lal-kitab/unlock",
     lalKitabPdfJobs: "/astrology/lal-kitab/pdf/jobs",
     lalKitabPdfJob: (jobId: string) =>
       `/astrology/lal-kitab/pdf/jobs/${encodeURIComponent(jobId)}`,
@@ -250,6 +254,8 @@ export const endpoints = {
 
   numerology: {
     calculate: "/numerology/calculate",
+    unlock: "/numerology/unlock",
+    pdf: "/numerology/pdf",
     name: "/numerology/name",
     nameCorrect: "/numerology/name/correct",
     mobile: "/numerology/mobile",

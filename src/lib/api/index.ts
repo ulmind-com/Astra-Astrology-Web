@@ -1050,6 +1050,9 @@ export const astrologyApi = {
   calculateKundli: (body: KundliCalculatePayload) =>
     api.post<KundliCalculateResult>(endpoints.astrology.kundli, body),
 
+  unlockKundli: (body: KundliCalculatePayload) =>
+    api.post<KundliCalculateResult>(endpoints.astrology.kundliUnlock, body),
+
   unlockKundliTopic: (body: KundliCalculatePayload & { topic_key: string }) =>
     api.post<KundliTopicReportItem>(endpoints.astrology.kundliTopicUnlock, body),
 
@@ -1068,6 +1071,12 @@ export const astrologyApi = {
 
   calculateKundliMatching: (body: KundliMatchingPayload) =>
     api.post<KundliMatchingResult>(endpoints.astrology.kundliMatching, body),
+
+  unlockKundliMatching: (body: KundliMatchingPayload) =>
+    api.post<KundliMatchingResult>(endpoints.astrology.kundliMatchingUnlock, body),
+
+  downloadKundliMatchingPdf: (body: KundliMatchingPayload) =>
+    api.postBlob(endpoints.astrology.kundliMatchingPdf, body, { timeoutMs: 120000 }),
   calculateGochar: (body: GocharCalculatePayload) =>
     api.post<GocharCalculateResult>(endpoints.astrology.gochar, body),
   getLiveGochar: (params?: {
@@ -1217,6 +1226,9 @@ export const astrologyApi = {
   /** Lal Kitab birth chart (Teva) with one age-table annual chart (Varshphal). */
   lalKitab: (payload: LalKitabRequest) =>
     api.post<LalKitabResponse>(endpoints.astrology.lalKitab, payload),
+
+  unlockLalKitab: (payload: LalKitabRequest) =>
+    api.post<LalKitabResponse>(endpoints.astrology.lalKitabUnlock, payload),
 
   /** Starts (or reuses) a background Lal Kitab PDF; included if birth chart already paid. */
   createLalKitabPdfJob: (payload: LalKitabRequest) =>
@@ -1574,6 +1586,12 @@ import type {
 export const numerologyApi = {
   calculate: (body: NumerologyCalculateRequest) =>
     api.post<NumerologyCalculateResponse>(endpoints.numerology.calculate, body),
+
+  unlock: (body: NumerologyCalculateRequest) =>
+    api.post<NumerologyCalculateResponse>(endpoints.numerology.unlock, body),
+
+  downloadPdf: (body: NumerologyCalculateRequest) =>
+    api.postBlob(endpoints.numerology.pdf, body, { timeoutMs: 120000 }),
 
   analyzeName: (body: { name: string; mulank?: number; bhagyank?: number; language?: "en" | "bn" | "hi" }) =>
     api.post<NameAnalysisResponse>(endpoints.numerology.name, body),
