@@ -1074,61 +1074,44 @@ export default function NumerologyPage() {
             )}
 
             {(data.is_locked || data.is_preview) && lastPayload ? (
-              <div className="space-y-4">
-                <PreviewLockGate
-                  tool="numerology"
-                  payload={lastPayload}
-                  unlockCoins={data.unlock_coins ?? numerologyFeature?.coins ?? 20}
-                  walletBalance={walletBalance}
-                  language={language}
-                  guestPreviewsRemaining={data.guest_previews_remaining}
-                  unlocking={unlocking}
-                  onUnlock={() => void handleUnlockNumerology()}
-                  title={
-                    language === "bn"
-                      ? "সম্পূর্ণ নিউমারোলজি, মোবাইল/নাম সংশোধন ও দশা আনলক করুন"
-                      : language === "hi"
-                      ? "सम्पूर्ण अंक ज्योतिष, नाम/मोबाइल सुधार व दशा अनलॉक करें"
-                      : "Unlock Complete Numerology, Dasha & Remedies"
-                  }
-                  description={
-                    language === "bn"
-                      ? "আপনি আপনার মূলাঙ্ক, ভাগ্যাঙ্ক, কুয়া এবং বৈদিক ও লো-শু গ্রিড দেখেছেন। প্লেন, রাজযোগ, দশা চক্র, নাম/মোবাইল সংশোধন ও প্রতিকার দেখতে আনলক করুন।"
-                      : language === "hi"
-                      ? "आपने अपना मूलांक, भाग्यांक व लो-शू ग्रिड देख लिया है। राजयोग, दशा, नाम/मोबाइल विश्लेषण व उपाय देखने हेतु अनलॉक करें।"
-                      : "You've viewed your Mulank, Bhagyank, Kua, and Vedic & Lo Shu Grids. Login and unlock for Planes, Raj Yogas, Dasha, Name/Mobile Audits & Remedies."
-                  }
-                  highlights={
-                    language === "bn"
-                      ? ["প্লেন ও রাজযোগ বিশ্লেষণ", "সংখ্যা দশা (MD/AD) চক্র", "নাম ধ্বনি ও বানান সংশোধন", "মোবাইল ও ব্যাংক অডিট", "অনুপস্থিত সংখ্যার প্রতিকার"]
-                      : language === "hi"
-                      ? ["प्लेन व राजयोग विश्लेषण", "अंक दशा चक्र", "नाम ध्वनि व स्पेलिंग सुधार", "मोबाइल व बैंक ऑडिट", "अनुपस्थित अंक उपाय"]
-                      : ["Planes & Raj Yogas", "Numerology Dasha Cycle", "Name & Spelling Correction", "Mobile & Bank Audits", "Missing Digit Remedies"]
-                  }
-                />
-                {(!numerologyPdfFeature || numerologyPdfFeature.enabled !== false) && (
-                  <div className="flex justify-center">
-                    <Button
-                      type="button"
-                      size="sm"
-                      disabled={downloadingPdf}
-                      onClick={() => void runDirectNumerologyPdf()}
-                      className="bg-amber-600 text-white font-bold hover:bg-amber-700 cursor-pointer flex items-center gap-1.5"
-                    >
-                      <Download className="size-3.5" />
-                      <span>
-                        {downloadingPdf
-                          ? (language === "bn" ? "তৈরি হচ্ছে..." : language === "hi" ? "तैयार हो रहा है..." : "Preparing...")
-                          : (language === "bn"
-                              ? `PDF ডাউনলোড (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)`
-                              : language === "hi"
-                              ? `PDF डाउनलोड (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)`
-                              : `Download PDF (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)`)}
-                      </span>
-                    </Button>
-                  </div>
-                )}
-              </div>
+              <PreviewLockGate
+                tool="numerology"
+                payload={lastPayload}
+                unlockCoins={data.unlock_coins ?? numerologyFeature?.coins ?? 50}
+                walletBalance={walletBalance}
+                language={language}
+                guestPreviewsRemaining={data.guest_previews_remaining}
+                unlocking={unlocking}
+                onUnlock={() => void handleUnlockNumerology()}
+                pdfCoins={numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50}
+                pdfBusy={downloadingPdf}
+                onDownloadPdf={
+                  !numerologyPdfFeature || numerologyPdfFeature.enabled !== false
+                    ? () => void runDirectNumerologyPdf()
+                    : undefined
+                }
+                title={
+                  language === "bn"
+                    ? "সম্পূর্ণ নিউমারোলজি, মোবাইল/নাম সংশোধন ও দশা আনলক করুন"
+                    : language === "hi"
+                    ? "सम्पूर्ण अंक ज्योतिष, नाम/मोबाइल सुधार व दशा अनलॉक करें"
+                    : "Unlock Complete Numerology, Dasha & Remedies"
+                }
+                description={
+                  language === "bn"
+                    ? "আপনি আপনার মূলাঙ্ক, ভাগ্যাঙ্ক, কুয়া এবং বৈদিক ও লো-শু গ্রিড দেখেছেন। প্লেন, রাজযোগ, দশা চক্র, নাম/মোবাইল সংশোধন ও প্রতিকার দেখতে আনলক করুন।"
+                    : language === "hi"
+                    ? "आपने अपना मूलांक, भाग्यांक व लो-शू ग्रिड देख लिया है। राजयोग, दशा, नाम/मोबाइल विश्लेषण व उपाय देखने हेतु अनलॉक करें।"
+                    : "You've viewed your Mulank, Bhagyank, Kua, and Vedic & Lo Shu Grids. Login and unlock for Planes, Raj Yogas, Dasha, Name/Mobile Audits & Remedies."
+                }
+                highlights={
+                  language === "bn"
+                    ? ["প্লেন ও রাজযোগ বিশ্লেষণ", "সংখ্যা দশা (MD/AD) চক্র", "নাম ধ্বনি ও বানান সংশোধন", "মোবাইল ও ব্যাংক অডিট", "অনুপস্থিত সংখ্যার প্রতিকার"]
+                    : language === "hi"
+                    ? ["प्लेन व राजयोग विश्लेषण", "अंक दशा चक्र", "नाम ध्वनि व स्पेलिंग सुधार", "मोबाइल व बैंक ऑडिट", "अनुपस्थित अंक उपाय"]
+                    : ["Planes & Raj Yogas", "Numerology Dasha Cycle", "Name & Spelling Correction", "Mobile & Bank Audits", "Missing Digit Remedies"]
+                }
+              />
             ) : (
               <>
             {/* Tab 2: Dasha Timeline */}

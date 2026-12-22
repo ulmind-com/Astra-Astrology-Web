@@ -1986,12 +1986,19 @@ export default function KundliMatchingPage() {
               <PreviewLockGate
                 tool="kundli_matching"
                 payload={lastPayload}
-                unlockCoins={result.unlock_coins ?? matchingFeature?.coins ?? 20}
+                unlockCoins={result.unlock_coins ?? matchingFeature?.coins ?? 50}
                 walletBalance={walletBalance}
                 language={language}
                 guestPreviewsRemaining={result.guest_previews_remaining}
                 unlocking={unlocking}
                 onUnlock={() => void handleUnlockMatching()}
+                pdfCoins={matchingPdfFeature?.coins ?? result.pdf_coins ?? 50}
+                pdfBusy={downloadingPdf}
+                onDownloadPdf={
+                  !matchingPdfFeature || matchingPdfFeature.enabled !== false
+                    ? () => void runDirectMatchingPdf()
+                    : undefined
+                }
                 title={
                   language === "bn"
                     ? "সম্পূর্ণ বিবাহ মিলন, ৩৬ গুণ বিশ্লেষণ ও দোষ খণ্ডন আনলক করুন"

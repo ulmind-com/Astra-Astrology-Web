@@ -1037,6 +1037,9 @@ export default function LalKitabPage() {
                 guestPreviewsRemaining={report.guest_previews_remaining}
                 unlocking={unlocking}
                 onUnlock={() => void handleUnlockLalKitab()}
+                pdfCoins={pdfFeature?.coins ?? report.pdf_coins ?? 50}
+                pdfBusy={downloadingPdf}
+                onDownloadPdf={!pdfFeature || pdfFeature.enabled !== false ? handleDownloadPdf : undefined}
                 title={
                   lang === "bn"
                     ? "সম্পূর্ণ লাল কিতাব টেবা, ঋণ ও বর্ষফল আনলক করুন"

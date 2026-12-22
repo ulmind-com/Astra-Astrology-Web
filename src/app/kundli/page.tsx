@@ -2395,12 +2395,15 @@ export default function KundliPage() {
               <PreviewLockGate
                 tool="kundli"
                 payload={lastPayload}
-                unlockCoins={result.unlock_coins ?? kundliFeature?.coins ?? 20}
+                unlockCoins={result.unlock_coins ?? kundliFeature?.coins ?? 50}
                 walletBalance={walletBalance}
                 language={language}
                 guestPreviewsRemaining={result.guest_previews_remaining}
                 unlocking={unlocking}
                 onUnlock={() => void handleUnlockFullKundli()}
+                pdfCoins={kundliPdfFeature?.coins ?? result.pdf_coins ?? 50}
+                pdfBusy={downloadingPdf}
+                onDownloadPdf={!kundliPdfFeature || kundliPdfFeature.enabled !== false ? handleDownloadPdf : undefined}
                 title={
                   language === "bn"
                     ? "সম্পূর্ণ জন্মকুণ্ডলী ও দশা-যোগ-প্রতিকার আনলক করুন"
