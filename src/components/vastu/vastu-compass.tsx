@@ -58,7 +58,9 @@ import {
 } from "@/lib/vastu/compass-data";
 import { lifeDimension, type LifeDimension } from "@/lib/vastu/life-dimensions-data";
 import { entranceEntry, type PadaEntry, type PadaBlock } from "@/lib/vastu/entrance-padas-data";
-import { zoneAnalysis, splitZone, zonePreamble, type ZoneBlock } from "@/lib/vastu/zone-analysis-data";
+import { CompassZoneReading } from "@/components/vastu/compass-zone-reading";
+import { useQuery } from "@tanstack/react-query";
+import { vastuApi } from "@/lib/api";
 
 // ---------------------------------------------------------------------------
 // Props Interface
@@ -143,13 +145,31 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
     onAngleSelect?.(Math.round(effectiveHeading * 10) / 10);
   }, [effectiveHeading, onAngleSelect]);
 
+  // Best / avoid zones come from the API (the client's Vastu rules); the local list is the
+  // offline fallback for names and icons.
+  const apiLang = language === "hi" ? "hi" : language === "bn" ? "bn" : "en";
+  const { data: apiCategories } = useQuery({
+    queryKey: ["vastu", "compass-categories", apiLang],
+    queryFn: () => vastuApi.getCompassCategories(apiLang),
+    staleTime: 30 * 60 * 1000,
+  });
+
   // Active Category
   const activeCategory = React.useMemo<VastuCategory>(() => {
-    return (
-      VASTU_CATEGORIES.find((c) => c.slug === selectedCategorySlug) ||
-      VASTU_CATEGORIES[0]
-    );
-  }, [selectedCategorySlug]);
+    const local =
+      VASTU_CATEGORIES.find((c) => c.slug === selectedCategorySlug) || VASTU_CATEGORIES[0];
+    const remote = apiCategories?.find((c) => c.slug === local.slug);
+    if (!remote) return local;
+    return {
+      ...local,
+      best_directions: remote.best_directions,
+      avoid_directions: remote.avoid_directions,
+      benefit: remote.benefit,
+      benefit_bn: remote.benefit,
+      remedy: remote.remedy,
+      remedy_bn: remote.remedy,
+    };
+  }, [selectedCategorySlug, apiCategories]);
 
   // Derived Vastu properties
   const deg = Math.round(effectiveHeading);
@@ -168,19 +188,6 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
     [effectiveHeading, activeCategory]
   );
   const dimension = React.useMemo(() => lifeDimension(dir16), [dir16]);
-
-  // Category Zone Document (7,000-line dataset)
-  const zoneDoc = React.useMemo(() => {
-    return zoneAnalysis(activeCategory.slug, dir16, language === "bn" ? "bn" : "en");
-  }, [activeCategory.slug, dir16, language]);
-
-  const zonePreambleBlocks = React.useMemo(() => {
-    return zonePreamble(activeCategory.slug, language === "bn" ? "bn" : "en");
-  }, [activeCategory.slug, language]);
-
-  const zoneDocSplit = React.useMemo(() => {
-    return splitZone(zoneDoc);
-  }, [zoneDoc]);
 
   // Entrance 32 Padas Research Documents
   const residentialEntry = React.useMemo(() => entranceEntry("residential", pada.code), [pada.code]);
@@ -1372,12 +1379,14 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
 
             {/* Quick Benefit & Remedy Box */}
             <div className="space-y-2 pt-2">
-              <div className="text-xs font-medium text-foreground leading-relaxed">
-                <strong className="text-primary font-bold">
-                  {language === "bn" ? "বাস্তু প্রভাব: " : "Vastu Impact: "}
-                </strong>
-                {language === "bn" ? activeCategory.benefit_bn : activeCategory.benefit}
-              </div>
+              {activeCategory.benefit && (
+                <div className="text-xs font-medium text-foreground leading-relaxed">
+                  <strong className="text-primary font-bold">
+                    {language === "bn" ? "সেরা জোনে: " : language === "hi" ? "सर्वोत्तम ज़ोन में: " : "In the best zone: "}
+                  </strong>
+                  {activeCategory.benefit}
+                </div>
+              )}
 
               {activeCategory.remedy && (
                 <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-foreground leading-relaxed flex items-start gap-2.5">
@@ -1386,7 +1395,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                     <strong className="text-amber-700 dark:text-amber-300 font-bold">
                       {language === "bn" ? "প্রস্তাবিত প্রতিকার: " : "Recommended Remedy: "}
                     </strong>
-                    {language === "bn" ? activeCategory.remedy_bn : activeCategory.remedy}
+                    {activeCategory.remedy}
                   </div>
                 </div>
               )}
@@ -1499,7 +1508,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
             </div>
           )}
 
-          {/* Category-Specific Detailed Blocks from 7,000-line Zone Analysis */}
+          {/* Category zone reading from the client's Vastu rules (API) */}
           <div className="card-surface p-5 sm:p-6 rounded-3xl border border-border/80 shadow-2xs space-y-4">
             <div className="border-b border-border/60 pb-3">
               <h4 className="text-base font-black text-foreground flex items-center gap-2">
@@ -1510,79 +1519,16 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                 </span>
               </h4>
               <p className="text-xs text-muted-foreground mt-0.5">
-                {zoneDoc?.heading || `${activeCategory.name} in ${DIR16_FULL[dir16] ?? dir16}`}
+                {`${activeCategory.name} in ${DIR16_FULL[dir16] ?? dir16}`}
               </p>
             </div>
 
-            {/* Preamble if present */}
-            {analysisSubTab === "effects" && zonePreambleBlocks && zonePreambleBlocks.length > 0 && (
-              <div className="p-4 rounded-2xl bg-muted/40 border border-border/60 space-y-2">
-                {zonePreambleBlocks.map((b, i) => (
-                  <p key={i} className="text-xs text-muted-foreground leading-relaxed">
-                    {b.text}
-                  </p>
-                ))}
-              </div>
-            )}
-
-            {/* Main Content Blocks */}
-            {(() => {
-              const blocks =
-                analysisSubTab === "effects" ? zoneDocSplit.effects : zoneDocSplit.treatment;
-
-              if (blocks.length === 0) {
-                return (
-                  <div className="p-6 text-center text-xs text-muted-foreground bg-muted/20 rounded-2xl border border-dashed border-border">
-                    {analysisSubTab === "effects"
-                      ? language === "bn"
-                        ? "এই জোনের জন্য কোনো প্রতিকূল প্রভাব নেই (এটি একটি অত্যন্ত শুভ অবস্থান)।"
-                        : "No adverse effects noted. This is an ideal zone."
-                      : language === "bn"
-                      ? "এই জোনে কোনো বিশেষ প্রতিকার প্রয়োজন নেই। স্থানটি পরিষ্কার ও পরিচ্ছন্ন রাখুন।"
-                      : "No special remedies needed. Keep the area tidy and well-ventilated."}
-                  </div>
-                );
-              }
-
-              return (
-                <div className="space-y-3">
-                  {blocks.map((block: ZoneBlock, idx: number) => {
-                    if (block.t === "h") {
-                      return (
-                        <h5
-                          key={idx}
-                          className="text-sm font-extrabold text-foreground pt-2 flex items-center gap-1.5"
-                        >
-                          <ChevronRight className="size-4 text-amber-500" />
-                          <span>{block.text}</span>
-                        </h5>
-                      );
-                    }
-                    if (block.t === "label") {
-                      return (
-                        <div key={idx} className="text-xs text-foreground leading-relaxed">
-                          <strong className="text-primary font-bold">{block.label}: </strong>
-                          <span>{block.text}</span>
-                        </div>
-                      );
-                    }
-                    if (block.t === "li") {
-                      return (
-                        <div key={idx} className="flex items-start gap-2.5 text-xs text-foreground">
-                          <span className="size-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
-                          <span className="leading-relaxed">{block.text}</span>
-                        </div>
-                      );
-                    }
-                    return (
-                      <p key={idx} className="text-xs text-foreground leading-relaxed">
-                        {block.text}
-                      </p>
-                    );
-                  })}
-                </div>
-              );
-            })()}
+            <CompassZoneReading
+              slug={activeCategory.slug}
+              zone={dir16}
+              language={apiLang}
+              mode={analysisSubTab}
+            />
           </div>
 
           {/* Color Spectrum Recommendations for this Zone */}
