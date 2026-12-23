@@ -61,10 +61,13 @@ import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
 import { endpoints } from "@/lib/api/endpoints";
 import { ApiError } from "@/lib/api/client";
 import {
+  captureBestSharpFaceFrame,
   detectFromVideo,
   drawLiveFaceMesh,
+  FaceStabilityTracker,
   type LiveFaceStatus,
 } from "@/lib/face-measure";
+import { SteadyHold } from "@/lib/steady-hold";
 import {
   type FaceReadingLanguage,
   I18N_UI,
@@ -91,8 +94,6 @@ type ReadingTab =
   | "forehead"
   | "remedies";
 
-/** Quality threshold to consider the face well-positioned in frame. */
-const GOOD_QUALITY = 0.58;
 /** Target detection interval (ms) — ~16 fps, smooth and CPU-light. */
 const DETECT_INTERVAL_MS = 60;
 
@@ -300,7 +301,6 @@ export default function FaceReadingPage() {
               }
               scanMutation.mutate({ image: img, birthDetails: bDetails });
             }}
-            onCancelled={() => setStage("intro")}
           />
         )}
       </main>
@@ -327,7 +327,6 @@ function Capture({
   setEnableKundliSync,
   onMeasuring,
   onScanImage,
-  onCancelled,
 }: {
   language: FaceReadingLanguage;
   coins: number;
@@ -345,7 +344,6 @@ function Capture({
   setEnableKundliSync: React.Dispatch<React.SetStateAction<boolean>>;
   onMeasuring: () => void;
   onScanImage: (fileOrBlob: File | Blob, birthDetails?: Record<string, any>) => void;
-  onCancelled: () => void;
 }) {
   const ui = I18N_UI[language];
 
@@ -419,7 +417,32 @@ function Capture({
   // Real-time feedback state
   const [faceStatus, setFaceStatus] = React.useState<LiveFaceStatus | null>(null);
 
+  // The scan button arms the hold; the photo is taken only after the face has
+  // stayed square-on, sharp and still for three seconds. The camera opens by
+  // itself with the page, so holding still alone must never spend coins.
+  const [armed, setArmed] = React.useState(false);
+  const [hold, setHold] = React.useState<{ seconds: number; progress: number } | null>(null);
+  const armedRef = React.useRef(false);
+  const holdRef = React.useRef(new SteadyHold());
+  const trackerRef = React.useRef(new FaceStabilityTracker());
+  const statusRef = React.useRef<LiveFaceStatus | null>(null);
+  const captureRef = React.useRef<() => Promise<void>>(async () => {});
+  // Each camera session gets its own number, so a loop or a slow permission
+  // prompt left over from an earlier one can tell it has been replaced.
+  const sessionRef = React.useRef(0);
+
+  const disarm = React.useCallback(() => {
+    armedRef.current = false;
+    holdRef.current.reset();
+    setArmed(false);
+    setHold(null);
+  }, []);
+
   const stopCamera = React.useCallback(() => {
+    sessionRef.current += 1;
+    disarm();
+    trackerRef.current.reset();
+    statusRef.current = null;
     if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
     animFrameRef.current = 0;
     streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -431,51 +454,68 @@ function Capture({
       const ctx = canvasRef.current.getContext("2d");
       ctx?.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
     }
-  }, []);
+  }, [disarm]);
 
-  React.useEffect(() => stopCamera, [stopCamera]);
+  React.useEffect(
+    () => () => {
+      autoStartedRef.current = false;
+      stopCamera();
+    },
+    [stopCamera],
+  );
 
-  // Capture current high-res frame from video and submit to OpenCV MediaPipe pipeline
-  const doCapture = React.useCallback(async () => {
-    if (!videoRef.current || capturingRef.current) return;
+  const armScan = React.useCallback(() => {
+    if (capturingRef.current) return;
     if (coins > 0 && !canAfford) return;
-    const validName = validateSeekerName();
-    if (!validName) return;
-    capturingRef.current = true;
+    if (!validateSeekerName()) return;
+    holdRef.current.reset();
+    armedRef.current = true;
+    setHold(null);
+    setArmed(true);
+    // The name and gender boxes sit below the camera; bring the face back into view.
+    videoRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [coins, canAfford, validateSeekerName]);
 
-    // Flash animation
+  // Takes the photo once the hold completes; only the detection loop calls this.
+  const doCapture = React.useCallback(async () => {
+    const video = videoRef.current;
+    if (!video || capturingRef.current) return;
+    const validName = coins > 0 && !canAfford ? null : validateSeekerName();
+    if (!validName) {
+      disarm();
+      return;
+    }
+    capturingRef.current = true;
+    const session = sessionRef.current;
+
     setFlashActive(true);
     setTimeout(() => setFlashActive(false), 260);
 
-    const video = videoRef.current;
-    const canvas = document.createElement("canvas");
-    canvas.width = video.videoWidth || 1920;
-    canvas.height = video.videoHeight || 1080;
-    const ctx = canvas.getContext("2d");
-    if (ctx) {
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    try {
+      const blob = await captureBestSharpFaceFrame(video, statusRef.current?.bbox ?? null);
+      // Stopped while the frames were being taken: the person changed their mind.
+      if (session !== sessionRef.current) return;
+      onMeasuring();
+      stopCamera();
+      onScanImage(blob, buildScanMetadata(validName));
+    } catch (err) {
+      if (session !== sessionRef.current) return;
+      capturingRef.current = false;
+      disarm();
+      toast.error(err instanceof Error ? err.message : "Failed to capture video frame.");
     }
+  }, [coins, canAfford, validateSeekerName, disarm, onMeasuring, stopCamera, onScanImage, buildScanMetadata]);
 
-    onMeasuring();
-    stopCamera();
-
-    canvas.toBlob((blob) => {
-      if (blob) {
-        onScanImage(blob, buildScanMetadata(validName));
-      } else {
-        setError("Failed to capture video frame.");
-        onCancelled();
-      }
-    }, "image/jpeg", 0.98);
-  }, [coins, canAfford, validateSeekerName, onMeasuring, stopCamera, onScanImage, buildScanMetadata, onCancelled]);
+  React.useEffect(() => {
+    captureRef.current = doCapture;
+  }, [doCapture]);
 
   // Real-time alignment & 3D facial mesh rendering loop
-  const runDetectionLoop = React.useCallback(() => {
+  const runDetectionLoop = React.useCallback((session: number) => {
     let lastDetect = 0;
 
     const loop = async () => {
+      if (session !== sessionRef.current) return;
       if (!videoRef.current || capturingRef.current || videoRef.current.readyState < 2) {
         animFrameRef.current = requestAnimationFrame(loop);
         return;
@@ -489,10 +529,22 @@ function Capture({
       lastDetect = now;
 
       try {
-        const status = await detectFromVideo(videoRef.current, now);
-        if (capturingRef.current) return;
+        const status = await detectFromVideo(videoRef.current, now, trackerRef.current);
+        if (session !== sessionRef.current) return;
 
+        statusRef.current = status;
         setFaceStatus(status);
+
+        if (armedRef.current && !capturingRef.current) {
+          const state = holdRef.current.update(status.ready, now);
+          setHold((prev) => {
+            if (state.secondsLeft === null) return null;
+            return prev?.seconds === state.secondsLeft && prev.progress === state.progress
+              ? prev
+              : { seconds: state.secondsLeft, progress: state.progress };
+          });
+          if (state.done) void captureRef.current();
+        }
 
         // Continuously render 3D facial mesh markings on the mirrored canvas
         if (canvasRef.current && videoRef.current) {
@@ -504,10 +556,7 @@ function Capture({
           }
 
           if (status.landmarks) {
-            const isCurrentlyAligned = Boolean(
-              status.detected && status.quality >= GOOD_QUALITY && !status.warning,
-            );
-            await drawLiveFaceMesh(canvasRef.current, status.landmarks, isCurrentlyAligned);
+            await drawLiveFaceMesh(canvasRef.current, status.landmarks, status.ready);
           } else {
             const ctx = canvasRef.current.getContext("2d");
             ctx?.clearRect(0, 0, canvasRef.current.width, canvasRef.current.height);
@@ -517,6 +566,7 @@ function Capture({
         // Skip occasional frame glitch
       }
 
+      if (session !== sessionRef.current) return;
       animFrameRef.current = requestAnimationFrame(loop);
     };
 
@@ -525,24 +575,31 @@ function Capture({
 
   const startCamera = React.useCallback(async () => {
     setError(null);
+    const session = ++sessionRef.current;
     try {
       setModelLoading(true);
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
           facingMode: "user",
-          width: { ideal: 1920, min: 1280 },
-          height: { ideal: 1080, min: 720 },
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
         },
         audio: false,
       });
+      if (session !== sessionRef.current) {
+        // Left the page while the permission prompt was open.
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       streamRef.current = stream;
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         await videoRef.current.play().catch(() => {});
       }
       setLive(true);
-      runDetectionLoop();
+      runDetectionLoop(session);
     } catch {
+      if (session !== sessionRef.current) return;
       setError(
         language === "bn"
           ? "ক্যামেরা এক্সেস করা যায়নি। অনুগ্রহ করে ব্রাউজারে ক্যামেরা পারমিশন দিন, অথবা নিচে ছবি আপলোড করুন।"
@@ -579,7 +636,7 @@ function Capture({
   }
 
   // Visual state derived from live feedback
-  const isAligned = Boolean(faceStatus?.detected && faceStatus.quality >= GOOD_QUALITY && !faceStatus.warning);
+  const isReady = Boolean(faceStatus?.ready);
 
   return (
     <div className="card-surface mt-6 sm:mt-8 space-y-5 sm:space-y-6 p-4 sm:p-8 rounded-2xl border border-ink-900/10 shadow-soft">
@@ -630,14 +687,45 @@ function Capture({
           <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center p-4">
             <div
               className={cn(
-                "relative aspect-[3/4] w-44 sm:w-56 rounded-[50%] border-2 transition-all duration-300",
-                isAligned
+                "relative aspect-[3/4] w-44 sm:w-48 rounded-[50%] border-2 transition-all duration-300",
+                isReady
                   ? "border-emerald-400 shadow-[0_0_25px_rgba(52,211,153,0.55)] scale-[1.02]"
                   : faceStatus?.detected
                   ? "border-amber-400/90 shadow-[0_0_15px_rgba(251,191,36,0.35)]"
                   : "border-white/40 border-dashed",
               )}
             >
+              {/* Fills around the oval as the three-second hold runs */}
+              {hold && (
+                <svg
+                  viewBox="0 0 75 100"
+                  aria-hidden
+                  className="absolute -inset-1.5 size-[calc(100%+0.75rem)] overflow-visible"
+                >
+                  <ellipse
+                    cx="37.5"
+                    cy="50"
+                    rx="37"
+                    ry="49.5"
+                    fill="none"
+                    stroke="#34d399"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    pathLength={100}
+                    strokeDasharray="100"
+                    strokeDashoffset={100 - hold.progress}
+                    className="transition-[stroke-dashoffset] duration-100 ease-linear"
+                  />
+                </svg>
+              )}
+              {hold && (
+                <span
+                  aria-hidden
+                  className="absolute inset-0 flex items-center justify-center text-6xl font-black tabular-nums text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]"
+                >
+                  {hold.seconds}
+                </span>
+              )}
               {/* Corner crosshairs */}
               <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-6 h-0.5 bg-white/70" />
               <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-6 h-0.5 bg-white/70" />
@@ -647,22 +735,22 @@ function Capture({
 
             {/* Live Alignment Feedback Pill */}
             <div className="mt-4 px-3.5 py-1.5 rounded-full backdrop-blur-md text-xs font-semibold tracking-wide transition-all duration-300 shadow-md">
-              {faceStatus?.warning ? (
-                <span className="text-amber-200 bg-amber-950/70 px-3 py-1 rounded-full border border-amber-400/30">
-                  {faceStatus.warning}
+              {!faceStatus ? (
+                <span className="text-white/80 bg-black/60 px-3 py-1 rounded-full border border-white/20">
+                  {ui.cameraStarting}
                 </span>
-              ) : isAligned ? (
+              ) : hold ? (
+                <span className="text-emerald-200 bg-emerald-950/70 px-3.5 py-1 rounded-full border border-emerald-400/30">
+                  {ui.holdSteady} {hold.seconds}
+                </span>
+              ) : isReady ? (
                 <span className="text-emerald-200 bg-emerald-950/70 px-3.5 py-1 rounded-full border border-emerald-400/30 flex items-center gap-1.5">
                   <UserCheck className="size-3.5 text-emerald-400" />
-                  {ui.alignedReady}
-                </span>
-              ) : faceStatus?.detected ? (
-                <span className="text-sky-200 bg-sky-950/70 px-3 py-1 rounded-full border border-sky-400/30">
-                  {ui.centerFace}
+                  {armed ? ui.alignedHold : ui.alignedReady}
                 </span>
               ) : (
-                <span className="text-white/80 bg-black/60 px-3 py-1 rounded-full border border-white/20">
-                  {ui.lookStraight}
+                <span className="text-amber-200 bg-amber-950/70 px-3 py-1 rounded-full border border-amber-400/30">
+                  {faceStatus.hint ? ui[faceStatus.hint] : ui.centerFace}
                 </span>
               )}
             </div>
@@ -963,17 +1051,20 @@ function Capture({
         ) : (
           <>
             <Button
-              onClick={doCapture}
+              onClick={armed ? disarm : armScan}
               disabled={busy || (coins > 0 && !canAfford)}
+              aria-pressed={armed}
               className={cn(
                 "flex-1 transition-all h-11 text-base font-semibold",
-                isAligned
+                armed
+                  ? "bg-ink-950 hover:bg-ink-900 text-white"
+                  : isReady
                   ? "shadow-glow bg-emerald-600 hover:bg-emerald-700 text-white"
                   : "bg-brand-500 hover:bg-brand-600 text-ink-950",
               )}
             >
               <ScanFace className="size-5" />
-              {isAligned ? ui.captureReady : ui.captureManual}
+              {armed ? ui.cancelScan : ui.captureReady}
             </Button>
             <Button variant="secondary" onClick={stopCamera} disabled={busy} className="h-11">
               {ui.stopCamera}

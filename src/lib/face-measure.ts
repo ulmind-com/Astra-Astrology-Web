@@ -101,15 +101,19 @@ export type MeasureResult = {
  * of the cheekbones, relative to face width; roll from the tilt of the eye
  * line.
  *
- * Thresholds are deliberately generous. The original 0.09 yaw divisor meant
- * even a 5° head turn scored zero — people sitting in front of a webcam
- * almost never hit that, because the camera angle itself adds offset. Now
- * 0.15 for yaw and 0.25 for roll give a natural tolerance that still rejects
- * obviously turned shots.
+ * `aspect` is the frame's width over its height. Landmarks are 0–1 on both
+ * axes, so angles are only true once x is scaled by it.
  */
-export function assessPose(pts: Pt[]): { quality: number; warning: string | null } {
+export function assessPose(pts: Pt[], aspect = 1): {
+  quality: number;
+  warning: string | null;
+  /** The same warning as an `I18N_UI` key, for the live view. */
+  hint: FaceHint | null;
+} {
   const faceW = dist(pts[P.cheekRight], pts[P.cheekLeft]);
-  if (faceW <= 0) return { quality: 0, warning: "No face was found in that photo." };
+  if (faceW <= 0) {
+    return { quality: 0, warning: "No face was found in that photo.", hint: "moveIntoFrame" };
+  }
 
   // Midline estimate using cheek and outer eye centers for robust stability
   const cheekMidX = (pts[P.cheekRight].x + pts[P.cheekLeft].x) / 2;
@@ -119,30 +123,38 @@ export function assessPose(pts: Pt[]): { quality: number; warning: string | null
 
   const eyeR = pts[P.rEyeOuter];
   const eyeL = pts[P.lEyeOuter];
-  const roll = Math.abs(eyeL.y - eyeR.y) / Math.max(dist(eyeR, eyeL), 1e-6);
+  // In square units: on a 16:9 webcam the raw coordinates stretch a 6° tilt to 11°.
+  const roll =
+    (Math.abs(Math.atan2(eyeL.y - eyeR.y, Math.abs(eyeL.x - eyeR.x) * aspect)) * 180) / Math.PI;
 
   // Height of face for distance / framing guidance
   const faceH = dist(pts[P.foreheadTop], pts[P.chinBottom]);
 
   // Scaled scores
-  const yawScore = Math.max(0, 1 - yaw / 0.16);
-  const rollScore = Math.max(0, 1 - roll / 0.20);
+  // A pass (0.58) is about 13° of turn or tilt, just inside what the server recommends.
+  const yawScore = Math.max(0, 1 - yaw / 0.22);
+  const rollScore = Math.max(0, 1 - roll / 30);
   let quality = Math.min(yawScore, rollScore);
 
   let warning: string | null = null;
+  let hint: FaceHint | null = null;
   // Ideal anthropometric face coverage is between 28% and 68% of frame
   if (faceH < 0.28) {
     warning = "Move closer to the camera.";
+    hint = "tooFar";
     quality = Math.min(quality, 0.45);
   } else if (faceH > 0.68) {
     warning = "Move slightly back from the camera.";
+    hint = "tooClose";
     quality = Math.min(quality, 0.45);
   } else if (yawScore < rollScore && yawScore < 0.55) {
     warning = "Your head is turned. Look straight at the camera.";
+    hint = "lookStraight";
   } else if (rollScore < 0.55) {
     warning = "Your head is tilted. Keep it level.";
+    hint = "headTilted";
   }
-  return { quality, warning };
+  return { quality, warning, hint };
 }
 
 /** Turns landmarks into the ratios the backend's rules are written against. */
@@ -310,7 +322,11 @@ export async function getVideoLandmarker(): Promise<FaceLandmarker> {
           numFaces: 1,
         });
       }
-    })();
+    })().catch((error) => {
+      // A failed download is retried on the next frame, not remembered.
+      landmarkerVideoPromise = null;
+      throw error;
+    });
   }
   return landmarkerVideoPromise;
 }
@@ -342,13 +358,257 @@ export type LiveFaceStatus = {
   detected: boolean;
   quality: number;
   warning: string | null;
+  /** Square-on, the right size and fully inside the visible viewfinder. */
+  aligned: boolean;
+  /** Not moving over the last half second. */
+  steady: boolean;
+  /** Light and focus are good enough to scan. */
+  imageOk: boolean;
+  /** Everything passes: this frame may be captured. */
+  ready: boolean;
+  /** `I18N_UI` key of the one thing to fix now, null when ready. */
+  hint: FaceHint | null;
   /** Normalised bounding box of the detected face [0–1]. */
   bbox: { x: number; y: number; w: number; h: number } | null;
   /** Complete 478 normalized 3D landmarks (x, y, z). */
   landmarks: Pt[] | null;
 };
 
+/** Pose score from which the face counts as square-on. */
+export const GOOD_POSE_QUALITY = 0.58;
+
+/** Keys of the live instructions in `I18N_UI`. */
+export type FaceHint =
+  | "moveIntoFrame"
+  | "tooFar"
+  | "tooClose"
+  | "lookStraight"
+  | "headTilted"
+  | "centerFace"
+  | "tooDark"
+  | "tooBright"
+  | "notSharp"
+  | "faceMoving";
+
+// ------------------------------------------------------------ steadiness
+/** Rigid points only: blinking or talking must not read as head movement. */
+const STEADY_ANCHORS = [
+  P.foreheadTop, P.noseBridgeTop, P.noseTip,
+  P.rEyeOuter, P.lEyeOuter, P.cheekRight, P.cheekLeft,
+];
+const STEADY_WINDOW_MS = 500;
+const STEADY_MIN_SAMPLES = 3;
+/** Largest drift allowed inside the window, as a share of the face's own width. */
+const MAX_FACE_DRIFT = 0.06;
+
+/**
+ * Is the face holding still?
+ *
+ * Looks at how far each point wandered over a window of *time*, not from one
+ * frame to the next: a slow phone at 5 fps and a laptop at 16 fps then judge
+ * the same movement the same way.
+ */
+export class FaceStabilityTracker {
+  private window: { at: number; pts: { x: number; y: number }[] }[] = [];
+
+  reset(): void {
+    this.window = [];
+  }
+
+  update(pts: Pt[] | null, now: number, videoAspect = 1): { steady: boolean; drift: number } {
+    if (!pts) {
+      this.reset();
+      return { steady: false, drift: 1 };
+    }
+    const last = this.window[this.window.length - 1];
+    if (last && now - last.at > 1000) this.reset();
+
+    // Square units, so sideways and up-down movement count alike.
+    this.window.push({
+      at: now,
+      pts: STEADY_ANCHORS.map((i) => ({ x: pts[i].x * videoAspect, y: pts[i].y })),
+    });
+    while (this.window.length > STEADY_MIN_SAMPLES && now - this.window[0].at > STEADY_WINDOW_MS) {
+      this.window.shift();
+    }
+
+    const faceW = Math.hypot(
+      (pts[P.cheekRight].x - pts[P.cheekLeft].x) * videoAspect,
+      pts[P.cheekRight].y - pts[P.cheekLeft].y,
+    );
+    if (faceW <= 0 || this.window.length < STEADY_MIN_SAMPLES) return { steady: false, drift: 1 };
+
+    let drift = 0;
+    for (let a = 0; a < STEADY_ANCHORS.length; a += 1) {
+      const xs = this.window.map((s) => s.pts[a].x);
+      const ys = this.window.map((s) => s.pts[a].y);
+      drift = Math.max(
+        drift,
+        Math.hypot(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / faceW,
+      );
+    }
+    return { steady: drift <= MAX_FACE_DRIFT, drift };
+  }
+}
+
+// ---------------------------------------------------------- light and focus
+// The server's own limits are 25 and 238 for brightness and 15 for focus. Light
+// is held a little tighter here, so a frame that passes is not refused there.
+const MIN_FACE_BRIGHTNESS = 40;
+const MAX_FACE_BRIGHTNESS = 228;
+const MAX_FACE_GLARE = 0.25;
+const MIN_FACE_SHARPNESS = 15;
+/** Largest patch read back, in pixels a side: the middle of a close-up face. */
+const MAX_PROBE = 480;
+
+type Box = { x: number; y: number; w: number; h: number };
+export type FaceImageQuality = { brightness: number; glare: number; sharpness: number };
+
+let probeCanvas: HTMLCanvasElement | null = null;
+
+/**
+ * Brightness, glare and focus of the face area only, or null if unreadable.
+ *
+ * Read at the camera's own resolution, never shrunk: shrinking hides blur, and
+ * the server measures focus on the full-size photo.
+ */
+export function measureFaceImage(
+  source: HTMLVideoElement | HTMLCanvasElement,
+  sourceW: number,
+  sourceH: number,
+  box: Box,
+): FaceImageQuality | null {
+  if (typeof document === "undefined" || !sourceW || !sourceH) return null;
+  const left = Math.max(0, Math.round(box.x * sourceW));
+  const top = Math.max(0, Math.round(box.y * sourceH));
+  const fullW = Math.min(sourceW - left, Math.round(box.w * sourceW));
+  const fullH = Math.min(sourceH - top, Math.round(box.h * sourceH));
+  if (fullW < 16 || fullH < 16) return null;
+  const w = Math.min(fullW, MAX_PROBE);
+  const h = Math.min(fullH, MAX_PROBE);
+  const x0 = left + Math.floor((fullW - w) / 2);
+  const y0 = top + Math.floor((fullH - h) / 2);
+
+  try {
+    if (!probeCanvas) {
+      probeCanvas = document.createElement("canvas");
+      probeCanvas.width = MAX_PROBE;
+      probeCanvas.height = MAX_PROBE;
+    }
+    const ctx = probeCanvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(source, x0, y0, w, h, 0, 0, w, h);
+    const data = ctx.getImageData(0, 0, w, h).data;
+
+    const luma = new Float32Array(w * h);
+    let sum = 0;
+    let glare = 0;
+    for (let i = 0; i < luma.length; i += 1) {
+      const o = i * 4;
+      const v = 0.299 * data[o] + 0.587 * data[o + 1] + 0.114 * data[o + 2];
+      luma[i] = v;
+      sum += v;
+      if (v >= 248) glare += 1;
+    }
+
+    let lapSum = 0;
+    let lapSq = 0;
+    let n = 0;
+    for (let y = 1; y < h - 1; y += 1) {
+      for (let x = 1; x < w - 1; x += 1) {
+        const i = y * w + x;
+        const lap = luma[i - w] + luma[i + w] + luma[i - 1] + luma[i + 1] - 4 * luma[i];
+        lapSum += lap;
+        lapSq += lap * lap;
+        n += 1;
+      }
+    }
+    const mean = lapSum / n;
+    return {
+      brightness: sum / luma.length,
+      glare: glare / luma.length,
+      sharpness: lapSq / n - mean * mean,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** What is wrong with the picture itself, or null. An unreadable probe never blocks. */
+export function imageHint(q: FaceImageQuality | null): FaceHint | null {
+  if (!q) return null;
+  if (q.brightness < MIN_FACE_BRIGHTNESS) return "tooDark";
+  if (q.brightness > MAX_FACE_BRIGHTNESS || q.glare > MAX_FACE_GLARE) return "tooBright";
+  if (q.sharpness < MIN_FACE_SHARPNESS) return "notSharp";
+  return null;
+}
+
+/**
+ * Is the whole face inside the part of the video the person can see?
+ *
+ * The viewfinder shows the video `object-cover`, so its sides or top are cut
+ * off. Without this a face standing outside the visible area would still count.
+ */
+export function faceInView(box: Box, videoAspect: number, viewAspect: number): boolean {
+  const w = videoAspect > viewAspect ? viewAspect / videoAspect : 1;
+  const h = videoAspect < viewAspect ? videoAspect / viewAspect : 1;
+  const left = (box.x - (1 - w) / 2) / w;
+  const top = (box.y - (1 - h) / 2) / h;
+  const right = left + box.w / w;
+  const bottom = top + box.h / h;
+  const cx = (left + right) / 2;
+  const cy = (top + bottom) / 2;
+  return (
+    left >= 0.01 && right <= 0.99 && top >= 0 && bottom <= 1 &&
+    cx >= 0.28 && cx <= 0.72 && cy >= 0.25 && cy <= 0.75
+  );
+}
+
+/**
+ * Three frames about 55 ms apart; keeps the one where the face is sharpest,
+ * so one autofocus twitch does not decide the scan.
+ */
+export async function captureBestSharpFaceFrame(
+  video: HTMLVideoElement,
+  box: Box | null,
+  burst = 3,
+): Promise<Blob> {
+  if (video.readyState < 2 || !video.videoWidth || !video.videoHeight) {
+    throw new Error("Camera frame is not ready yet. Please hold still and try again.");
+  }
+  const area = box ?? { x: 0.25, y: 0.15, w: 0.5, h: 0.7 };
+  let best: HTMLCanvasElement | null = null;
+  let bestScore = -1;
+  for (let i = 0; i < burst; i += 1) {
+    if (i > 0) await new Promise((r) => setTimeout(r, 55));
+    if (!video.videoWidth || !video.videoHeight) break;
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) continue;
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const score = measureFaceImage(canvas, canvas.width, canvas.height, area)?.sharpness ?? 0;
+    if (!best || score > bestScore) {
+      best = canvas;
+      bestScore = score;
+    }
+  }
+  if (!best) throw new Error("This browser could not capture the frame.");
+  const chosen = best;
+  return new Promise<Blob>((resolve, reject) => {
+    chosen.toBlob(
+      (blob) =>
+        blob && blob.size > 0 ? resolve(blob) : reject(new Error("The frame could not be encoded.")),
+      "image/jpeg",
+      0.95,
+    );
+  });
+}
+
 let lastVideoTimestamp = 0;
+let lastImageAt = 0;
+let lastImageHint: FaceHint | null = null;
 
 /**
  * Runs a single frame through the VIDEO-mode landmarker.
@@ -357,6 +617,7 @@ let lastVideoTimestamp = 0;
 export async function detectFromVideo(
   video: HTMLVideoElement,
   timestampMs: number,
+  tracker?: FaceStabilityTracker,
 ): Promise<LiveFaceStatus> {
   const landmarker = await getVideoLandmarker();
 
@@ -368,11 +629,24 @@ export async function detectFromVideo(
   const faces = result.faceLandmarks ?? [];
 
   if (faces.length === 0) {
-    return { detected: false, quality: 0, warning: "No face found — position face in frame", bbox: null, landmarks: null };
+    tracker?.reset();
+    return {
+      detected: false,
+      quality: 0,
+      warning: "No face found — position face in frame",
+      aligned: false,
+      steady: false,
+      imageOk: false,
+      ready: false,
+      hint: "moveIntoFrame",
+      bbox: null,
+      landmarks: null,
+    };
   }
 
   const pts = faces[0] as Pt[];
-  const { quality, warning } = assessPose(pts);
+  const videoAspect = video.videoWidth / Math.max(1, video.videoHeight);
+  const { quality, warning, hint: poseHint } = assessPose(pts, videoAspect);
 
   // Compute a rough bounding box from the face width/height landmarks.
   const xs = [pts[P.cheekRight].x, pts[P.cheekLeft].x, pts[P.foreheadTop].x, pts[P.chinBottom].x];
@@ -382,11 +656,40 @@ export async function detectFromVideo(
   const minY = Math.min(...ys);
   const maxY = Math.max(...ys);
 
+  const bbox = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+
+  const viewAspect =
+    video.clientWidth && video.clientHeight ? video.clientWidth / video.clientHeight : videoAspect;
+  const inView = faceInView(bbox, videoAspect, viewAspect);
+  const aligned = quality >= GOOD_POSE_QUALITY && !poseHint && inView;
+
+  const { steady } = tracker
+    ? tracker.update(pts, timestampMs, videoAspect)
+    : { steady: true };
+
+  // Reading pixels back is the costly part; six times a second is plenty.
+  if (timestampMs - lastImageAt > 160 || timestampMs < lastImageAt) {
+    lastImageAt = timestampMs;
+    lastImageHint = imageHint(measureFaceImage(video, video.videoWidth, video.videoHeight, bbox));
+  }
+  const imageOk = lastImageHint === null;
+
+  const hint: FaceHint | null =
+    poseHint ??
+    (!inView ? "centerFace" : quality < GOOD_POSE_QUALITY ? "lookStraight" : null) ??
+    lastImageHint ??
+    (!steady ? "faceMoving" : null);
+
   return {
     detected: true,
     quality,
     warning,
-    bbox: { x: minX, y: minY, w: maxX - minX, h: maxY - minY },
+    aligned,
+    steady,
+    imageOk,
+    ready: aligned && steady && imageOk,
+    hint,
+    bbox,
     landmarks: pts,
   };
 }
