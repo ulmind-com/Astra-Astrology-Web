@@ -140,7 +140,7 @@ interface PersonFormState {
   hour: string;
   minute: string;
   second: string;
-  period: "AM" | "PM" | null;
+  period: "AM" | "PM";
   place: string;
   selectedPlace: SelectedPlace | null;
   latitude: number | null;
@@ -160,7 +160,7 @@ const defaultPersonState: PersonFormState = {
   hour: "",
   minute: "",
   second: "",
-  period: null,
+  period: "AM",
   place: "",
   selectedPlace: null,
   latitude: null,
@@ -484,6 +484,7 @@ export default function KundliMatchingPage() {
     setGroom((prev) => ({
       ...prev,
       ...parsed,
+      period: parsed.period ?? prev.period ?? "AM",
       // Never overwrite something already typed.
       name: prev.name || user?.full_name || prev.name,
     }));
@@ -502,7 +503,7 @@ export default function KundliMatchingPage() {
       year: String(prefill.year),
       hour: prefill.time ? String(prefill.time.hour).padStart(2, "0") : prev.hour,
       minute: prefill.time ? String(prefill.time.minute).padStart(2, "0") : prev.minute,
-      period: prefill.time ? prefill.time.period : prev.period,
+      period: (prefill.time ? prefill.time.period : prev.period) ?? "AM",
       place: prefill.place?.place || prev.place,
       selectedPlace: prefill.place || prev.selectedPlace,
       latitude: prefill.place?.latitude ?? prev.latitude,
@@ -564,6 +565,7 @@ export default function KundliMatchingPage() {
       setGroom((prev) => ({
         ...prev,
         ...parsed,
+        period: parsed.period ?? prev.period ?? "AM",
         name: prev.name || user?.full_name || "Self",
       }));
       toast.success(
@@ -591,7 +593,7 @@ export default function KundliMatchingPage() {
   const handleLoadSamplePartner = () => {
     setBride({
       ...defaultPersonState,
-      name: language === "bn" ? "প্রিয়া শর্মা" : language === "hi" ? "প্রিয়া शर्मा" : "Priya Sharma",
+      name: language === "bn" ? "প্রিয়া শর্মা" : language === "hi" ? "प्रिया शर्मा" : "Priya Sharma",
       gender: "female",
       day: "15",
       month: "08",
@@ -708,17 +710,6 @@ export default function KundliMatchingPage() {
     }
     if (!p.selectedPlace) {
       toast.error(`${label}: ${t.form.validationPlace}`);
-      return false;
-    }
-    // A time without AM or PM is ambiguous by twelve hours, so it is not accepted.
-    if (p.hour.trim() !== "" && p.period === null) {
-      toast.error(
-        language === "bn"
-          ? `${label}: জন্মসময়ের জন্য AM না PM বেছে নিন`
-          : language === "hi"
-          ? `${label}: जन्म समय हेतु AM अथवा PM चुनें`
-          : `${label}: choose AM or PM for the birth time`,
-      );
       return false;
     }
     return true;
@@ -1246,7 +1237,7 @@ export default function KundliMatchingPage() {
                   hour={groom.hour}
                   minute={groom.minute}
                   second={groom.second}
-                  period={groom.period ?? "AM"}
+                  period={groom.period}
                   onHourChange={(v) => setGroom((p) => ({ ...p, hour: v }))}
                   onMinuteChange={(v) => setGroom((p) => ({ ...p, minute: v }))}
                   onSecondChange={(v) => setGroom((p) => ({ ...p, second: v }))}
@@ -1438,7 +1429,7 @@ export default function KundliMatchingPage() {
                   hour={bride.hour}
                   minute={bride.minute}
                   second={bride.second}
-                  period={bride.period ?? "AM"}
+                  period={bride.period}
                   onHourChange={(v) => setBride((p) => ({ ...p, hour: v }))}
                   onMinuteChange={(v) => setBride((p) => ({ ...p, minute: v }))}
                   onSecondChange={(v) => setBride((p) => ({ ...p, second: v }))}
@@ -1830,8 +1821,8 @@ export default function KundliMatchingPage() {
                 hi: "दोनों के 36 गुण अष्टकूट, दशकूट, मांगलिक, दोष परिहार व BNN विवाह विचार सहित PDF पाएँ।",
               }}
               buildPrefill={() => {
-                const gTime = parseTimeStringsToDraft(groom.hour, groom.minute, groom.period ?? "PM");
-                const bTime = parseTimeStringsToDraft(bride.hour, bride.minute, bride.period ?? "PM");
+                const gTime = parseTimeStringsToDraft(groom.hour, groom.minute, groom.period);
+                const bTime = parseTimeStringsToDraft(bride.hour, bride.minute, bride.period);
                 return {
                   person: {
                     name: groom.name.trim() || result.groom.name || "",

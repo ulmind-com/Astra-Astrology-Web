@@ -356,7 +356,7 @@ export function KundliTimeInput({
       if (nh !== (hour ?? "")) onHourChange?.(nh);
       if (nm !== (minute ?? "")) onMinuteChange?.(nm);
       if (hasSec && ns !== (second ?? "")) onSecondChange?.(ns);
-      if (np !== (period ?? "PM")) onPeriodChange?.(np);
+      if (period === undefined || np !== period) onPeriodChange?.(np);
       return;
     }
     setDraft({ h: nh, m: nm, s: ns, p: np });
