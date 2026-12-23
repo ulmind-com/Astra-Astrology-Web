@@ -77,6 +77,8 @@ import {
   VIEWFINDER_ASPECT,
   type PalmStatus,
 } from "@/lib/palm-measure";
+import { palmHint } from "@/lib/palm-hints";
+import { SteadyHold } from "@/lib/steady-hold";
 import {
   PALM_TRANSLATIONS,
   type PalmLanguage,
@@ -314,8 +316,13 @@ export default function PalmReadingPage() {
   const [autoCountdown, setAutoCountdown] = React.useState<number | null>(null);
   const [holdProgress, setHoldProgress] = React.useState(0);
   const stabilityTrackerRef = React.useRef<PalmStabilityTracker | null>(null);
-  const holdStartMsRef = React.useRef<number | null>(null);
-  const lastSteadyMsRef = React.useRef<number | null>(null);
+  const holdRef = React.useRef(new SteadyHold());
+  // Read inside the camera loop, which outlives the render that started it: a
+  // plain value there would keep auto-capture on after it was switched off.
+  const autoCaptureRef = React.useRef(true);
+  const statusRef = React.useRef<PalmStatus | null>(null);
+  // Numbers each camera session so a leftover loop can tell it was replaced.
+  const cameraSessionRef = React.useRef(0);
   const captureTriggerRef = React.useRef<() => Promise<void>>(async () => {});
   const [levelTilt, setLevelTilt] = React.useState<{
     beta: number;
@@ -533,6 +540,8 @@ export default function PalmReadingPage() {
   }, []);
 
   const stopCamera = React.useCallback(() => {
+    cameraSessionRef.current += 1;
+    statusRef.current = null;
     if (frameRef.current !== null) {
       cancelAnimationFrame(frameRef.current);
       frameRef.current = null;
@@ -540,8 +549,7 @@ export default function PalmReadingPage() {
     streamRef.current?.getTracks().forEach((track) => track.stop());
     streamRef.current = null;
     if (videoRef.current) videoRef.current.srcObject = null;
-    holdStartMsRef.current = null;
-    lastSteadyMsRef.current = null;
+    holdRef.current.reset();
     stabilityTrackerRef.current?.reset();
     resetQualityMonitor();
     setAutoCountdown(null);
@@ -687,8 +695,7 @@ export default function PalmReadingPage() {
     });
     burstSamplesRef.current = [];
     setBurstCount(0);
-    holdStartMsRef.current = null;
-    lastSteadyMsRef.current = null;
+    holdRef.current.reset();
     if (!stabilityTrackerRef.current) {
       stabilityTrackerRef.current = new PalmStabilityTracker();
     } else {
@@ -708,6 +715,7 @@ export default function PalmReadingPage() {
     } catch {
       // Ignore unsupported browsers
     }
+    const session = ++cameraSessionRef.current;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
@@ -717,6 +725,11 @@ export default function PalmReadingPage() {
         },
         audio: false,
       });
+      if (session !== cameraSessionRef.current) {
+        // Left the page while the permission prompt was open.
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
       streamRef.current = stream;
       setCameraOn(true);
 
@@ -732,6 +745,7 @@ export default function PalmReadingPage() {
       await video.play().catch(() => {});
 
       const loop = async () => {
+        if (session !== cameraSessionRef.current) return;
         const element = videoRef.current;
         if (!element || element.readyState < 2) {
           frameRef.current = requestAnimationFrame(() => void loop());
@@ -750,61 +764,40 @@ export default function PalmReadingPage() {
             stabilityTrackerRef.current ?? undefined,
             VIEWFINDER_ASPECT,
           );
+          if (session !== cameraSessionRef.current) return;
+          statusRef.current = next;
           setStatus(next);
 
           const isReadyAndSteady = Boolean(
             next.found && next.aligned && next.steady && next.qualityOk,
           );
 
-          if (isReadyAndSteady) {
-            lastSteadyMsRef.current = now;
-            if (holdStartMsRef.current === null) {
-              holdStartMsRef.current = now;
-            }
-
-            if (typeof next.estimatedHandLengthCm === "number" && next.isLengthReliable !== false) {
-              const buf = burstSamplesRef.current;
-              buf.push(next.estimatedHandLengthCm);
-              if (buf.length > 36) buf.shift();
-              setBurstCount(buf.length);
-            }
-
-            if (autoCaptureEnabled && !capturingRef.current) {
-              const elapsedMs = now - holdStartMsRef.current;
-              const HOLD_LOCK_MS = 3000;
-              const remainingSec = Math.max(1, Math.ceil((HOLD_LOCK_MS - elapsedMs) / 1000));
-              const pct = Math.min(100, Math.max(0, Math.round((elapsedMs / HOLD_LOCK_MS) * 100)));
-
-              setAutoCountdown((prev) => (prev === remainingSec ? prev : remainingSec));
-              setHoldProgress((prev) => (Math.abs(prev - pct) >= 3 || pct === 100 ? pct : prev));
-
-              if (elapsedMs >= HOLD_LOCK_MS && burstSamplesRef.current.length >= 6) {
-                holdStartMsRef.current = null;
-                lastSteadyMsRef.current = null;
-                setAutoCountdown(null);
-                setHoldProgress(100);
-                void captureTriggerRef.current();
-                return;
-              }
-            } else {
-              setAutoCountdown(null);
-              setHoldProgress(0);
-            }
-          } else {
-            const sinceLastSteady =
-              lastSteadyMsRef.current !== null ? now - lastSteadyMsRef.current : Infinity;
-            // Allow <= 380ms single-frame micro-flicker without resetting, otherwise clear timer & stale samples
-            if (sinceLastSteady > 380) {
-              if (holdStartMsRef.current !== null || burstSamplesRef.current.length > 0) {
-                holdStartMsRef.current = null;
-                lastSteadyMsRef.current = null;
-                burstSamplesRef.current = [];
-                setBurstCount(0);
-                setAutoCountdown(null);
-                setHoldProgress(0);
-              }
-            }
+          if (
+            isReadyAndSteady &&
+            typeof next.estimatedHandLengthCm === "number" &&
+            next.isLengthReliable !== false
+          ) {
+            const buf = burstSamplesRef.current;
+            buf.push(next.estimatedHandLengthCm);
+            if (buf.length > 36) buf.shift();
+            setBurstCount(buf.length);
           }
+
+          // Capture only after an unbroken three seconds; a pause in the frames
+          // or a real movement starts the count again.
+          const hold = holdRef.current.update(
+            isReadyAndSteady,
+            now,
+            burstSamplesRef.current.length >= 6,
+          );
+          if (!hold.active && burstSamplesRef.current.length > 0) {
+            burstSamplesRef.current = [];
+            setBurstCount(0);
+          }
+          const counting = autoCaptureRef.current ? hold : null;
+          setAutoCountdown(counting?.secondsLeft ?? null);
+          setHoldProgress(counting?.progress ?? 0);
+          if (counting?.done) void captureTriggerRef.current();
 
           if (overlayRef.current) {
             const canvas = overlayRef.current;
@@ -818,6 +811,7 @@ export default function PalmReadingPage() {
           // Ignore dropped frames
         }
 
+        if (session !== cameraSessionRef.current) return;
         frameRef.current = requestAnimationFrame(() => void loop());
       };
 
@@ -1122,7 +1116,7 @@ export default function PalmReadingPage() {
     if (rightFileInputRef.current) rightFileInputRef.current.value = "";
   };
 
-  const handleManualCapture = React.useCallback(async () => {
+  const capturePalm = React.useCallback(async () => {
     const element = videoRef.current;
     if (!element || capturingRef.current || scanning) return;
     capturingRef.current = true;
@@ -1155,8 +1149,20 @@ export default function PalmReadingPage() {
   }, [scanBlob, scanning, stopCamera]);
 
   React.useEffect(() => {
-    captureTriggerRef.current = handleManualCapture;
-  }, [handleManualCapture]);
+    captureTriggerRef.current = capturePalm;
+  }, [capturePalm]);
+
+  // The button skips the three-second wait, never the checks: a tilted, dark or
+  // blurred hand is refused here with what to fix, before a scan is spent.
+  const handleManualCapture = React.useCallback(() => {
+    if (capturingRef.current || scanning) return;
+    const current = statusRef.current;
+    if (!current?.found || !current.aligned || !current.qualityOk) {
+      toast.error(current?.guidance ? palmHint(current.guidance, language) : t.lookingForHand);
+      return;
+    }
+    void capturePalm();
+  }, [capturePalm, language, scanning, t.lookingForHand]);
 
   // DeviceOrientation 90-degree flat level listener when live camera is active
   React.useEffect(() => {
@@ -1180,9 +1186,11 @@ export default function PalmReadingPage() {
 
   // Clear 3s lock timer immediately if user toggles auto-capture off
   React.useEffect(() => {
+    autoCaptureRef.current = autoCaptureEnabled;
+    // Either way the count starts from three again: switching auto back on must
+    // not finish a hold that ran while it was off.
+    holdRef.current.reset();
     if (!cameraOn || !autoCaptureEnabled || scanning) {
-      holdStartMsRef.current = null;
-      lastSteadyMsRef.current = null;
       setAutoCountdown(null);
       setHoldProgress(0);
     }
@@ -2127,12 +2135,14 @@ export default function PalmReadingPage() {
                         {status?.aligned && status?.steady && status?.qualityOk ? (
                           <span className="flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-950/80 px-4 py-1.5 text-emerald-200 shadow-[0_0_15px_rgba(52,211,153,0.3)]">
                             <CheckCircle2 className="size-4 text-emerald-400" />
-                            {t.alignedReady}
+                            {status.isLengthReliable === false
+                              ? palmHint(status.guidance, language)
+                              : t.alignedReady}
                           </span>
                         ) : status?.found ? (
                           <span className="flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-950/80 px-4 py-1.5 text-amber-200">
                             <Hand className="size-4 text-amber-400" />
-                            {status.guidance || t.handFramingGuide}
+                            {palmHint(status.guidance, language) || t.handFramingGuide}
                           </span>
                         ) : (
                           <span className="flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-4 py-1.5 text-white/80">
