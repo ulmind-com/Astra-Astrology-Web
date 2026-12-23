@@ -2,11 +2,15 @@
 
 import * as React from "react";
 import type { KundliChartPlanet } from "@/types";
+import { EastChartLines, SignNumber } from "./chart-house-labels";
 import {
+  EAST_SIGN_FONT,
   NORTH_SIGN_FONT,
   RETROGRADE_MARK,
   SOUTH_SIGN_FONT,
   degreeRise,
+  eastSignPosition,
+  eastSignShape,
   formatChartDegree,
   layoutHouseLabels,
   northHouseShape,
@@ -107,6 +111,14 @@ export function KundliDiamondChart({
     }
     return out;
   }, [planetsBySign, ascSignNum]);
+
+  const eastLayouts = React.useMemo(() => {
+    const out: Record<number, LabelLayout> = {};
+    for (let sign = 1; sign <= 12; sign++) {
+      out[sign] = layoutHouseLabels(eastSignShape(sign), toLabels(planetsBySign[sign]));
+    }
+    return out;
+  }, [planetsBySign]);
 
   // Sign number inside each house: ((ascSignNum - 1 + (houseNum - 1)) % 12) + 1
   const getHouseSignNumber = (houseNum: number) => {
@@ -251,6 +263,23 @@ export function KundliDiamondChart({
                 </g>
               );
             })}
+          </svg>
+        ) : chartStyle === "east" ? (
+          // East Indian (Bengali) chart: fixed signs, Aries top middle, anticlockwise
+          <svg viewBox="0 0 400 400" className="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+            <EastChartLines stroke="#ea580c" />
+            <text x="200" y="196" textAnchor="middle" fontSize="13" fontWeight="bold" fill="#c2410c">
+              {isNavamsa ? "D9 NAVAMSA" : "D1 RASI"}
+            </text>
+            <text x="200" y="214" textAnchor="middle" fontSize="11" fill="#78716c">
+              East Indian Style
+            </text>
+            {Array.from({ length: 12 }, (_, i) => i + 1).map((sign) => (
+              <g key={`east-${sign}`}>
+                <SignNumber at={eastSignPosition(sign)} sign={sign} size={EAST_SIGN_FONT} color="#c2410c" />
+                {renderLabels(planetsBySign[sign] || [], eastLayouts[sign], `east-${sign}`)}
+              </g>
+            ))}
           </svg>
         ) : (
           // North Indian Diamond Chart (Default & AppliedJyotish matching Screenshot 2)

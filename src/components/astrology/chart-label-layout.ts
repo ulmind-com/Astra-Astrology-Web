@@ -7,7 +7,8 @@
  * house's own lines or the sign number in its corner.
  *
  * Pure and deterministic: the server render and the browser render agree, so
- * there is no hydration mismatch.
+ * there is no hydration mismatch. The App keeps a copy in
+ * `src/components/astro/chart-label-layout.ts`: change both together.
  */
 
 export interface Point {
@@ -318,6 +319,64 @@ export function northHouseShape(house: number): HouseShape {
     polygon,
     anchor,
     avoid: [{ x0: sign.x - 12, x1: sign.x + 12, y0: sign.y - 10, y1: sign.y + 10 }],
+  };
+}
+
+// ---------------------------------------------------------------- East Indian geometry
+
+export const EAST_SIGN_FONT = 13;
+
+const E1 = 133; // the 3 x 3 grid lines
+const E2 = 267;
+
+/**
+ * The twelve signs of the East Indian (Bengali) chart. The signs are fixed:
+ * Aries in the top middle box, then anticlockwise. Each corner box is split by
+ * its diagonal into two triangles.
+ */
+export const EAST_SIGN_POLYGONS: Record<number, Point[]> = {
+  1: [P(E1, LO), P(E2, LO), P(E2, E1), P(E1, E1)],
+  2: [P(LO, LO), P(E1, LO), P(E1, E1)],
+  3: [P(LO, LO), P(E1, E1), P(LO, E1)],
+  4: [P(LO, E1), P(E1, E1), P(E1, E2), P(LO, E2)],
+  5: [P(LO, E2), P(E1, E2), P(LO, HI)],
+  6: [P(E1, E2), P(E1, HI), P(LO, HI)],
+  7: [P(E1, E2), P(E2, E2), P(E2, HI), P(E1, HI)],
+  8: [P(E2, E2), P(HI, HI), P(E2, HI)],
+  9: [P(E2, E2), P(HI, E2), P(HI, HI)],
+  10: [P(E2, E1), P(HI, E1), P(HI, E2), P(E2, E2)],
+  11: [P(HI, LO), P(HI, E1), P(E2, E1)],
+  12: [P(E2, LO), P(HI, LO), P(E2, E1)],
+};
+
+/** Grid lines of the East Indian chart, as [x1, y1, x2, y2]. */
+export const EAST_LINES: [number, number, number, number][] = [
+  [E1, LO, E1, HI], [E2, LO, E2, HI], [LO, E1, HI, E1], [LO, E2, HI, E2],
+  [LO, LO, E1, E1], [HI, LO, E2, E1], [LO, HI, E1, E2], [HI, HI, E2, E2],
+];
+
+/** Sign number position: the square corner of a triangle, the top-left of a box. */
+export function eastSignPosition(sign: number): Point {
+  const polygon = EAST_SIGN_POLYGONS[sign];
+  const xs = polygon.map((p) => p.x);
+  const ys = polygon.map((p) => p.y);
+  const middle = centroid(polygon);
+  if (polygon.length === 4) return P(Math.min(...xs) + 14, Math.min(...ys) + 14);
+  // The right angle is the corner where a triangle's two straight sides meet.
+  const corner = polygon.find(
+    (p) => polygon.some((q) => q !== p && q.x === p.x) && polygon.some((q) => q !== p && q.y === p.y),
+  )!;
+  return P(corner.x + 14 * Math.sign(middle.x - corner.x), corner.y + 13 * Math.sign(middle.y - corner.y));
+}
+
+export function eastSignShape(sign: number): HouseShape {
+  const polygon = EAST_SIGN_POLYGONS[sign];
+  const middle = centroid(polygon);
+  const number = eastSignPosition(sign);
+  return {
+    polygon,
+    anchor: P(Math.round(middle.x), Math.round(middle.y)),
+    avoid: [{ x0: number.x - 11, x1: number.x + 11, y0: number.y - 9, y1: number.y + 9 }],
   };
 }
 
