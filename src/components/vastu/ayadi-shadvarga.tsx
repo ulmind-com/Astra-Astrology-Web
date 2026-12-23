@@ -399,7 +399,7 @@ function computeLocalAyadi(
   const nakshatra_name_bn = NAKSHATRA_NAMES_BN[nakshatra_idx];
   const amsa_num = (kp * 6) % 9 || 9;
   const goodNaks = new Set([6, 7, 8, 9, 10, 11, 24, 25, 26]);
-  const tara_num = ownerNakshatra ? ((nakshatra_num - ownerNakshatra + 27) % 27) % 9 || 9 : null;
+  const tara_num = ownerNakshatra ? (((nakshatra_num - ownerNakshatra + 27) % 27) + 1) % 9 || 9 : null;
   const is_nak_good = goodNaks.has(nakshatra_num) || (tara_num !== null && [2, 4, 6, 8, 9].includes(tara_num));
 
   const tithi_val = (kp * 8) % 30 || 30;
