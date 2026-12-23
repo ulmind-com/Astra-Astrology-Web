@@ -10,6 +10,14 @@ export interface PadaInfo {
   is_auspicious: boolean;
   life_effects: string;
   challenge: string;
+  /** The client's entrance-pada books: verdict, result, relationship effect, element kit, tips. */
+  entrance_rating?: "positive" | "neutral" | "negative" | null;
+  entrance_effect?: string | null;
+  entrance_relationships?: string | null;
+  element?: string | null;
+  colour?: string | null;
+  metal?: string | null;
+  entrance_tips?: string[];
 }
 
 export interface VastuZoneInfo {
@@ -313,4 +321,37 @@ export interface VastuPlotGuideItem {
   name: string;
   status: "auspicious" | "inauspicious" | "remedy";
   description: string;
+}
+
+// ---------------------------------------------------------------------- live compass categories
+
+export type CompassVerdict = "best" | "good" | "neutral" | "avoid";
+
+export interface CompassCategoryInfo {
+  slug: string;
+  name: string;
+  name_en: string;
+  name_bn: string;
+  name_hi: string;
+  category_group: "architecture" | "objects";
+  icon: string;
+  source: "zone_table" | "room_rule" | "entrance_padas" | "zone_meaning";
+  best_directions: string[];
+  good_directions: string[];
+  avoid_directions: string[];
+  benefit: string;
+  remedy: string;
+}
+
+export interface CompassZoneReading {
+  zone: string;
+  zone_name: string;
+  verdict: CompassVerdict;
+  text: string;
+}
+
+export interface CompassCategoryAnalysis extends CompassCategoryInfo {
+  zones: CompassZoneReading[];
+  unlock_coins: number;
+  coins_charged: number;
 }

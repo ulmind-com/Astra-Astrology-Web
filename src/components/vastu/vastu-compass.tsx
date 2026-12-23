@@ -56,9 +56,9 @@ import {
   bestGuidance,
   activePada,
 } from "@/lib/vastu/compass-data";
-import { lifeDimension, type LifeDimension } from "@/lib/vastu/life-dimensions-data";
-import { entranceEntry, type PadaEntry, type PadaBlock } from "@/lib/vastu/entrance-padas-data";
-import { zoneAnalysis, splitZone, zonePreamble, type ZoneBlock } from "@/lib/vastu/zone-analysis-data";
+import { CompassZoneReading } from "@/components/vastu/compass-zone-reading";
+import { useQuery } from "@tanstack/react-query";
+import { vastuApi } from "@/lib/api";
 
 // ---------------------------------------------------------------------------
 // Props Interface
@@ -134,7 +134,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
 
   // Effective heading after 180° flip
   const effectiveHeading = React.useMemo(() => {
-    let h = isFlipped180 ? (heading + 180) % 360 : heading;
+    const h = isFlipped180 ? (heading + 180) % 360 : heading;
     return (h + 360) % 360;
   }, [heading, isFlipped180]);
 
@@ -143,13 +143,34 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
     onAngleSelect?.(Math.round(effectiveHeading * 10) / 10);
   }, [effectiveHeading, onAngleSelect]);
 
+  const pick = (en: string, bn: string, hi: string) =>
+    language === "bn" ? bn : language === "hi" ? hi : en;
+
+  // Best / avoid zones come from the API (the client's Vastu rules); the local list is the
+  // offline fallback for names and icons.
+  const apiLang = language === "hi" ? "hi" : language === "bn" ? "bn" : "en";
+  const { data: apiCategories } = useQuery({
+    queryKey: ["vastu", "compass-categories", apiLang],
+    queryFn: () => vastuApi.getCompassCategories(apiLang),
+    staleTime: 30 * 60 * 1000,
+  });
+
   // Active Category
   const activeCategory = React.useMemo<VastuCategory>(() => {
-    return (
-      VASTU_CATEGORIES.find((c) => c.slug === selectedCategorySlug) ||
-      VASTU_CATEGORIES[0]
-    );
-  }, [selectedCategorySlug]);
+    const local =
+      VASTU_CATEGORIES.find((c) => c.slug === selectedCategorySlug) || VASTU_CATEGORIES[0];
+    const remote = apiCategories?.find((c) => c.slug === local.slug);
+    if (!remote) return local;
+    return {
+      ...local,
+      best_directions: remote.best_directions,
+      avoid_directions: remote.avoid_directions,
+      benefit: remote.benefit,
+      benefit_bn: remote.benefit,
+      remedy: remote.remedy,
+      remedy_bn: remote.remedy,
+    };
+  }, [selectedCategorySlug, apiCategories]);
 
   // Derived Vastu properties
   const deg = Math.round(effectiveHeading);
@@ -167,30 +188,29 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
     () => bestGuidance(effectiveHeading, activeCategory.best_directions),
     [effectiveHeading, activeCategory]
   );
-  const dimension = React.useMemo(() => lifeDimension(dir16), [dir16]);
-
-  // Category Zone Document (7,000-line dataset)
-  const zoneDoc = React.useMemo(() => {
-    return zoneAnalysis(activeCategory.slug, dir16, language === "bn" ? "bn" : "en");
-  }, [activeCategory.slug, dir16, language]);
-
-  const zonePreambleBlocks = React.useMemo(() => {
-    return zonePreamble(activeCategory.slug, language === "bn" ? "bn" : "en");
-  }, [activeCategory.slug, language]);
-
-  const zoneDocSplit = React.useMemo(() => {
-    return splitZone(zoneDoc);
-  }, [zoneDoc]);
+  // Zone meaning, element and organs: the client's 16-zone data (API).
+  const { data: apiZones } = useQuery({
+    queryKey: ["vastu", "zones", apiLang],
+    queryFn: () => vastuApi.getZones(apiLang),
+    staleTime: 30 * 60 * 1000,
+  });
+  const zoneInfo = React.useMemo(() => apiZones?.find((z) => z.zone_code === dir16), [apiZones, dir16]);
 
   // Entrance 32 Padas Research Documents
-  const residentialEntry = React.useMemo(() => entranceEntry("residential", pada.code), [pada.code]);
-  const commercialEntry = React.useMemo(() => entranceEntry("commercial", pada.code), [pada.code]);
-  const remedyEntry = React.useMemo(() => entranceEntry("remedies", pada.code), [pada.code]);
+  // Entrance pada: the client's entrance books (API).
+  const { data: apiPadas } = useQuery({
+    queryKey: ["vastu", "padas", apiLang],
+    queryFn: () => vastuApi.getPadas(apiLang),
+    staleTime: 30 * 60 * 1000,
+  });
+  const padaInfo = React.useMemo(() => apiPadas?.find((p) => p.pada_id === pada.code), [apiPadas, pada.code]);
 
   // ---------------------------------------------------------------------------
   // Touch & Mouse Drag to Rotate Compass
   // ---------------------------------------------------------------------------
   const handlePointerDown = (e: React.PointerEvent) => {
+    // Turning the dial by hand takes over from the live sensor.
+    if (isSensorActive) setIsSensorActive(false);
     isDragging.current = true;
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
     updateAngleFromEvent(e);
@@ -217,7 +237,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
     const y = e.clientY - cy;
 
     // Angle clockwise from 12 o'clock (0° North)
-    let angleRad = Math.atan2(x, -y);
+    const angleRad = Math.atan2(x, -y);
     let angleDeg = (angleRad * 180) / Math.PI;
     if (angleDeg < 0) angleDeg += 360;
 
@@ -226,68 +246,105 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
 
   // Fine-tuning adjustment buttons
   const adjustHeading = (delta: number) => {
+    if (isSensorActive) setIsSensorActive(false);
     setHeading((prev) => ((prev + delta) % 360 + 360) % 360);
   };
 
   // ---------------------------------------------------------------------------
   // Device Compass Sensor (Mobile Web Orientation API)
   // ---------------------------------------------------------------------------
+  const sensorMsg = (en: string, bn: string, hi: string) =>
+    language === "bn" ? bn : language === "hi" ? hi : en;
+
   const requestSensorPermission = async () => {
     if (isSensorActive) {
       setIsSensorActive(false);
-      window.removeEventListener("deviceorientation", handleOrientation);
-      toast.info(language === "bn" ? "সেন্সর নিষ্ক্রিয় করা হয়েছে।" : "Sensor deactivated.");
+      toast.info(sensorMsg("Sensor deactivated.", "সেন্সর নিষ্ক্রিয় করা হয়েছে।", "सेंसर बंद किया गया।"));
       return;
     }
-
-    if (
-      typeof window !== "undefined" &&
-      typeof (DeviceOrientationEvent as any)?.requestPermission === "function"
-    ) {
+    if (typeof window === "undefined" || !("DeviceOrientationEvent" in window)) {
+      toast.error(sensorMsg("Magnetic sensor not supported.", "আপনার ডিভাইসে ম্যাগনেটিক সেন্সর পাওয়া যায়নি।", "आपके डिवाइस में मैग्नेटिक सेंसर नहीं मिला।"));
+      return;
+    }
+    const DOE = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+    if (typeof DOE.requestPermission === "function") {
+      // iOS Safari asks once, from a tap.
       try {
-        const perm = await (DeviceOrientationEvent as any).requestPermission();
-        if (perm === "granted") {
-          window.addEventListener("deviceorientation", handleOrientation);
-          setIsSensorActive(true);
-          toast.success(language === "bn" ? "কম্পাস সেন্সর সক্রিয়!" : "Compass sensor active!");
-        } else {
-          toast.error(language === "bn" ? "সেন্সর অনুমতি প্রত্যাখ্যাত।" : "Sensor permission denied.");
+        const perm = await DOE.requestPermission();
+        if (perm !== "granted") {
+          toast.error(sensorMsg("Sensor permission denied.", "সেন্সর অনুমতি প্রত্যাখ্যাত।", "सेंसर की अनुमति नहीं मिली।"));
+          return;
         }
-      } catch (err) {
-        toast.error(language === "bn" ? "সেন্সর সংযোগ ব্যর্থ।" : "Failed to connect sensor.");
+      } catch {
+        toast.error(sensorMsg("Failed to connect sensor.", "সেন্সর সংযোগ ব্যর্থ।", "सेंसर से जुड़ नहीं पाए।"));
+        return;
       }
-    } else if (typeof window !== "undefined" && "DeviceOrientationEvent" in window) {
-      window.addEventListener("deviceorientation", handleOrientation);
-      setIsSensorActive(true);
-      toast.success(language === "bn" ? "ডিজিটাল কম্পাস সেন্সর সক্রিয়!" : "Digital compass active!");
-    } else {
-      toast.error(
-        language === "bn"
-          ? "আপনার ডিভাইসে ম্যাগনেটিক সেন্সর পাওয়া যায়নি।"
-          : "Magnetic sensor not supported."
-      );
     }
+    setIsSensorActive(true);
+    toast.success(sensorMsg(
+      "Compass sensor active! Hold the phone level, away from metal.",
+      "কম্পাস সেন্সর সক্রিয়! ফোন সমান করে ধরুন, ধাতু থেকে দূরে।",
+      "कंपास सेंसर चालू! फ़ोन को समतल रखें, धातु से दूर।",
+    ));
   };
 
-  const handleOrientation = (e: DeviceOrientationEvent) => {
-    let compassHeading = 0;
-    if ((e as any).webkitCompassHeading) {
-      // iOS Safari provides true compass heading directly
-      compassHeading = (e as any).webkitCompassHeading;
-    } else if (e.alpha !== null) {
-      // Android absolute orientation
-      compassHeading = 360 - e.alpha;
-    }
-    setHeading(Math.round(compassHeading));
-  };
-
+  // Live heading from the phone, as in the App: an absolute (true-North-referenced) reading only,
+  // smoothed with a wrap-aware filter and a dead band so the needle does not shiver.
   React.useEffect(() => {
-    return () => {
-      if (typeof window !== "undefined") {
-        window.removeEventListener("deviceorientation", handleOrientation);
+    if (!isSensorActive || typeof window === "undefined") return;
+    const ALPHA = 0.15;
+    const DEAD_BAND = 1.5;
+    let smoothed: number | null = null;
+    let emitted = 0;
+    let gotReading = false;
+    const delta = (a: number, b: number) => ((b - a + 540) % 360) - 180;
+
+    const onReading = (raw: number) => {
+      if (!Number.isFinite(raw)) return;
+      gotReading = true;
+      // Correct for the screen being turned to landscape.
+      const screenAngle = (window.screen?.orientation?.angle ?? 0) || 0;
+      const h = (((raw + screenAngle) % 360) + 360) % 360;
+      if (smoothed === null) {
+        smoothed = h;
+        emitted = h;
+        setHeading(Math.round(h));
+        return;
+      }
+      smoothed = (smoothed + delta(smoothed, h) * ALPHA + 360) % 360;
+      if (Math.abs(delta(emitted, smoothed)) >= DEAD_BAND) {
+        emitted = smoothed;
+        setHeading(Math.round(smoothed) % 360);
       }
     };
-  }, []);
+
+    const onEvent = (e: DeviceOrientationEvent) => {
+      const ios = (e as DeviceOrientationEvent & { webkitCompassHeading?: number }).webkitCompassHeading;
+      if (typeof ios === "number") return onReading(ios); // iOS: already clockwise from North
+      if (e.absolute && e.alpha !== null) onReading(360 - e.alpha); // Android absolute frame
+    };
+
+    // Android Chrome sends the North-referenced frame on its own event; plain
+    // `deviceorientation` there is relative to wherever the phone started.
+    const hasAbsolute = "ondeviceorientationabsolute" in window;
+    const eventName = (hasAbsolute ? "deviceorientationabsolute" : "deviceorientation") as "deviceorientation";
+    window.addEventListener(eventName, onEvent);
+    const noSignal = window.setTimeout(() => {
+      if (!gotReading) {
+        toast.error(sensorMsg(
+          "No compass reading from this browser. Turn the dial by hand.",
+          "এই ব্রাউজার থেকে কম্পাসের সংকেত আসছে না। ডায়াল হাতে ঘোরান।",
+          "इस ब्राउज़र से कंपास का संकेत नहीं आ रहा। डायल हाथ से घुमाएँ।",
+        ));
+        setIsSensorActive(false);
+      }
+    }, 3000);
+    return () => {
+      window.removeEventListener(eventName, onEvent);
+      window.clearTimeout(noSignal);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSensorActive]);
 
   // ---------------------------------------------------------------------------
   // AR Live Camera Mode
@@ -1326,19 +1383,25 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                   className="text-sm font-extrabold mt-0.5"
                   style={{ color: pada.entrance_rating_color }}
                 >
-                  {pada.entrance_rating_label}
+                  {pada.entrance_rating === "avoid"
+                    ? pick("Negative", "অশুভ", "अशुभ")
+                    : pada.entrance_rating === "conditional"
+                      ? pick("Neutral", "মিশ্র", "मिश्रित")
+                      : pick("Positive", "শুভ", "शुभ")}
                 </div>
               </div>
             </div>
 
             {/* Quick Benefit & Remedy Box */}
             <div className="space-y-2 pt-2">
-              <div className="text-xs font-medium text-foreground leading-relaxed">
-                <strong className="text-primary font-bold">
-                  {language === "bn" ? "বাস্তু প্রভাব: " : "Vastu Impact: "}
-                </strong>
-                {language === "bn" ? activeCategory.benefit_bn : activeCategory.benefit}
-              </div>
+              {activeCategory.benefit && (
+                <div className="text-xs font-medium text-foreground leading-relaxed">
+                  <strong className="text-primary font-bold">
+                    {language === "bn" ? "সেরা জোনে: " : language === "hi" ? "सर्वोत्तम ज़ोन में: " : "In the best zone: "}
+                  </strong>
+                  {activeCategory.benefit}
+                </div>
+              )}
 
               {activeCategory.remedy && (
                 <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-foreground leading-relaxed flex items-start gap-2.5">
@@ -1347,7 +1410,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                     <strong className="text-amber-700 dark:text-amber-300 font-bold">
                       {language === "bn" ? "প্রস্তাবিত প্রতিকার: " : "Recommended Remedy: "}
                     </strong>
-                    {language === "bn" ? activeCategory.remedy_bn : activeCategory.remedy}
+                    {activeCategory.remedy}
                   </div>
                 </div>
               )}
@@ -1390,66 +1453,50 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
             </button>
           </div>
 
-          {/* Life Dimension Card (Principles & Life Area) */}
-          {dimension && (
+          {/* Zone card: the client's 16-zone meaning, element and organs (API) */}
+          {zoneInfo && (
             <div className="card-surface p-5 sm:p-6 rounded-3xl border border-border/80 shadow-2xs space-y-4">
               <div className="flex items-center justify-between border-b border-border/60 pb-3">
                 <div className="space-y-0.5">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-primary">
                     {dir16} ({DIR16_FULL[dir16] ?? dir16})
                   </div>
-                  <h4 className="text-base sm:text-lg font-black text-foreground">
-                    {dimension.title}
-                  </h4>
+                  <h4 className="text-base sm:text-lg font-black text-foreground">{zoneInfo.zone_name}</h4>
                 </div>
                 <div className="px-3 py-1 rounded-full bg-primary/10 text-primary font-black text-xs uppercase tracking-wider">
-                  {dimension.attribute}
+                  {zoneInfo.element}
                 </div>
               </div>
-
-              {dimension.principle && (
-                <div className="p-3.5 rounded-2xl bg-muted/40 border border-border/60 italic text-sm text-foreground">
-                  &ldquo;{dimension.principle}&rdquo;
-                </div>
-              )}
-
-              {dimension.context && (
+              <p className="text-sm text-foreground leading-relaxed">{zoneInfo.life_aspect}</p>
+              {zoneInfo.body_organs && (
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  {dimension.context}
+                  <strong>{pick("Body: ", "শরীর: ", "शरीर: ")}</strong>
+                  {zoneInfo.body_organs}
                 </p>
               )}
-
-              {/* Positive Expression vs Shadow Expression */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-2">
                   <div className="text-xs font-black uppercase text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
                     <CheckCircle2 className="size-4 text-emerald-500" />
-                    <span>{dimension.positiveLabel}</span>
+                    <span>{pick("Suits this zone", "এই জোনে উপযুক্ত", "इस ज़ोन में उपयुक्त")}</span>
                   </div>
                   <ul className="space-y-1.5">
-                    {dimension.positive.map((item, idx) => (
-                      <li
-                        key={idx}
-                        className="text-xs text-emerald-950 dark:text-emerald-100 flex items-start gap-2"
-                      >
+                    {zoneInfo.ideal_placements.map((item, idx) => (
+                      <li key={idx} className="text-xs text-emerald-950 dark:text-emerald-100 flex items-start gap-2">
                         <span className="size-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
                         <span>{item}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-
                 <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/25 space-y-2">
                   <div className="text-xs font-black uppercase text-red-800 dark:text-red-300 flex items-center gap-1.5">
                     <AlertTriangle className="size-4 text-red-500" />
-                    <span>{dimension.shadowLabel}</span>
+                    <span>{pick("Keep out of this zone", "এই জোনে বর্জনীয়", "इस ज़ोन में वर्जित")}</span>
                   </div>
                   <ul className="space-y-1.5">
-                    {dimension.shadow.map((item, idx) => (
-                      <li
-                        key={idx}
-                        className="text-xs text-red-950 dark:text-red-100 flex items-start gap-2"
-                      >
+                    {zoneInfo.prohibited_placements.map((item, idx) => (
+                      <li key={idx} className="text-xs text-red-950 dark:text-red-100 flex items-start gap-2">
                         <span className="size-1.5 rounded-full bg-red-500 mt-1.5 shrink-0" />
                         <span>{item}</span>
                       </li>
@@ -1460,7 +1507,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
             </div>
           )}
 
-          {/* Category-Specific Detailed Blocks from 7,000-line Zone Analysis */}
+          {/* Category zone reading from the client's Vastu rules (API) */}
           <div className="card-surface p-5 sm:p-6 rounded-3xl border border-border/80 shadow-2xs space-y-4">
             <div className="border-b border-border/60 pb-3">
               <h4 className="text-base font-black text-foreground flex items-center gap-2">
@@ -1471,79 +1518,16 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                 </span>
               </h4>
               <p className="text-xs text-muted-foreground mt-0.5">
-                {zoneDoc?.heading || `${activeCategory.name} in ${DIR16_FULL[dir16] ?? dir16}`}
+                {`${activeCategory.name} in ${DIR16_FULL[dir16] ?? dir16}`}
               </p>
             </div>
 
-            {/* Preamble if present */}
-            {analysisSubTab === "effects" && zonePreambleBlocks && zonePreambleBlocks.length > 0 && (
-              <div className="p-4 rounded-2xl bg-muted/40 border border-border/60 space-y-2">
-                {zonePreambleBlocks.map((b, i) => (
-                  <p key={i} className="text-xs text-muted-foreground leading-relaxed">
-                    {b.text}
-                  </p>
-                ))}
-              </div>
-            )}
-
-            {/* Main Content Blocks */}
-            {(() => {
-              const blocks =
-                analysisSubTab === "effects" ? zoneDocSplit.effects : zoneDocSplit.treatment;
-
-              if (blocks.length === 0) {
-                return (
-                  <div className="p-6 text-center text-xs text-muted-foreground bg-muted/20 rounded-2xl border border-dashed border-border">
-                    {analysisSubTab === "effects"
-                      ? language === "bn"
-                        ? "এই জোনের জন্য কোনো প্রতিকূল প্রভাব নেই (এটি একটি অত্যন্ত শুভ অবস্থান)।"
-                        : "No adverse effects noted. This is an ideal zone."
-                      : language === "bn"
-                      ? "এই জোনে কোনো বিশেষ প্রতিকার প্রয়োজন নেই। স্থানটি পরিষ্কার ও পরিচ্ছন্ন রাখুন।"
-                      : "No special remedies needed. Keep the area tidy and well-ventilated."}
-                  </div>
-                );
-              }
-
-              return (
-                <div className="space-y-3">
-                  {blocks.map((block: ZoneBlock, idx: number) => {
-                    if (block.t === "h") {
-                      return (
-                        <h5
-                          key={idx}
-                          className="text-sm font-extrabold text-foreground pt-2 flex items-center gap-1.5"
-                        >
-                          <ChevronRight className="size-4 text-amber-500" />
-                          <span>{block.text}</span>
-                        </h5>
-                      );
-                    }
-                    if (block.t === "label") {
-                      return (
-                        <div key={idx} className="text-xs text-foreground leading-relaxed">
-                          <strong className="text-primary font-bold">{block.label}: </strong>
-                          <span>{block.text}</span>
-                        </div>
-                      );
-                    }
-                    if (block.t === "li") {
-                      return (
-                        <div key={idx} className="flex items-start gap-2.5 text-xs text-foreground">
-                          <span className="size-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
-                          <span className="leading-relaxed">{block.text}</span>
-                        </div>
-                      );
-                    }
-                    return (
-                      <p key={idx} className="text-xs text-foreground leading-relaxed">
-                        {block.text}
-                      </p>
-                    );
-                  })}
-                </div>
-              );
-            })()}
+            <CompassZoneReading
+              slug={activeCategory.slug}
+              zone={dir16}
+              language={apiLang}
+              mode={analysisSubTab}
+            />
           </div>
 
           {/* Color Spectrum Recommendations for this Zone */}
@@ -1674,7 +1658,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                   </span>
                 </h4>
                 <div className="text-xs text-muted-foreground mt-0.5">
-                  {language === "bn" ? "আবাসিক, বাণিজ্যিক ও প্রতিকার নির্দেশিকা" : "Residential, Commercial & Remedies"}
+                  {pick("Effect, relationships and element", "ফল, সম্পর্ক ও তত্ত্ব", "फल, संबंध और तत्व")}
                 </div>
               </div>
 
@@ -1689,7 +1673,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {language === "bn" ? "আবাসিক প্রভাব" : "Residential"}
+                  {pick("Effect", "ফল", "फल")}
                 </button>
                 <button
                   type="button"
@@ -1700,7 +1684,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {language === "bn" ? "বাণিজ্যিক প্রভাব" : "Commercial"}
+                  {pick("Relationships", "সম্পর্ক", "संबंध")}
                 </button>
                 <button
                   type="button"
@@ -1711,55 +1695,60 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  {language === "bn" ? "প্রতিকার" : "Remedies"}
+                  {pick("Element & tips", "তত্ত্ব ও টিপস", "तत्व और टिप्स")}
                 </button>
               </div>
             </div>
 
-            {/* Display Selected Entrance Dataset */}
-            {(() => {
-              const currentEntry =
-                nexusSubTab === "residential"
-                  ? residentialEntry
-                  : nexusSubTab === "commercial"
-                  ? commercialEntry
-                  : remedyEntry;
-
-              if (!currentEntry) {
-                return (
-                  <div className="p-5 text-center text-xs text-muted-foreground bg-muted/20 rounded-2xl">
-                    {language === "bn"
-                      ? "এই পদের জন্য কোনো অতিরিক্ত ডাটা নথিবদ্ধ নেই।"
-                      : "No supplementary entries for this pada."}
-                  </div>
-                );
-              }
-
-              return (
-                <div className="space-y-3">
-                  <h5 className="text-sm font-extrabold text-primary">
-                    {currentEntry.heading}
-                  </h5>
-                  <div className="space-y-2">
-                    {currentEntry.blocks.map((b: PadaBlock, i: number) => {
-                      if (b.t === "li") {
-                        return (
-                          <div key={i} className="flex items-start gap-2.5 text-xs text-foreground">
-                            <span className="size-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
-                            <span className="leading-relaxed">{b.text}</span>
-                          </div>
-                        );
-                      }
-                      return (
-                        <p key={i} className="text-xs text-foreground leading-relaxed">
-                          {b.text}
-                        </p>
-                      );
-                    })}
-                  </div>
+            {/* Entrance pada from the client's entrance books (API) */}
+            {!padaInfo ? (
+              <div className="p-5 text-center text-xs text-muted-foreground bg-muted/20 rounded-2xl">
+                {pick("Loading…", "লোড হচ্ছে…", "लोड हो रहा है…")}
+              </div>
+            ) : nexusSubTab === "residential" ? (
+              <div className="space-y-2">
+                <div
+                  className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-black uppercase ${
+                    padaInfo.entrance_rating === "positive"
+                      ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
+                      : padaInfo.entrance_rating === "neutral"
+                        ? "bg-amber-500/15 text-amber-800 dark:text-amber-200"
+                        : "bg-red-500/15 text-red-800 dark:text-red-200"
+                  }`}
+                >
+                  {padaInfo.pada_id} ·{" "}
+                  {padaInfo.entrance_rating === "positive"
+                    ? pick("Positive", "শুভ", "शुभ")
+                    : padaInfo.entrance_rating === "neutral"
+                      ? pick("Neutral", "মিশ্র", "मिश्रित")
+                      : pick("Negative", "অশুভ", "अशुभ")}
                 </div>
-              );
-            })()}
+                <p className="text-sm text-foreground leading-relaxed">{padaInfo.entrance_effect}</p>
+              </div>
+            ) : nexusSubTab === "commercial" ? (
+              <p className="text-sm text-foreground leading-relaxed">{padaInfo.entrance_relationships}</p>
+            ) : (
+              <div className="space-y-3">
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  {[
+                    [pick("Element", "তত্ত্ব", "तत्व"), padaInfo.element],
+                    [pick("Colour", "রং", "रंग"), padaInfo.colour],
+                    [pick("Metal", "ধাতু", "धातु"), padaInfo.metal],
+                  ].map(([label, value]) => (
+                    <div key={label} className="p-3 rounded-xl bg-muted/40 border border-border/60">
+                      <div className="text-[10px] uppercase font-bold text-muted-foreground">{label}</div>
+                      <div className="text-xs font-black text-foreground">{value}</div>
+                    </div>
+                  ))}
+                </div>
+                {(padaInfo.entrance_tips ?? []).map((tip, i) => (
+                  <div key={i} className="flex items-start gap-2.5 text-xs text-foreground">
+                    <span className="size-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" />
+                    <span className="leading-relaxed">{tip}</span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -1581,6 +1581,8 @@ import type {
   VastuPlotGuideItem,
   VastuTherapyItem,
   VastuLanguage,
+  CompassCategoryInfo,
+  CompassCategoryAnalysis,
 } from "@/types/vastu";
 
 export const numerologyApi = {
@@ -1670,6 +1672,16 @@ export const vastuApi = {
 
   getPlotGuide: (language: VastuLanguage = "bn") =>
     api.get<VastuPlotGuideItem[]>(endpoints.vastu.plotGuide, { query: { language } }),
+
+  /** Free: every compass category with its best, good and avoid zones. */
+  getCompassCategories: (language: VastuLanguage = "bn") =>
+    api.get<CompassCategoryInfo[]>(endpoints.vastu.compassCategories, { query: { language } }),
+
+  /** The 16-zone reading of one category; charges once per day when priced. */
+  getCompassCategory: (slug: string, language: VastuLanguage = "bn") =>
+    api.get<CompassCategoryAnalysis>(`${endpoints.vastu.compassCategories}/${encodeURIComponent(slug)}`, {
+      query: { language },
+    }),
 };
 
 export interface HeroSlide {

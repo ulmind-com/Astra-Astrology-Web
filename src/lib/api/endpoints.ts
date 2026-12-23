@@ -283,6 +283,7 @@ export const endpoints = {
     therapies: "/vastu/therapies",
     goals: "/vastu/goals",
     plotGuide: "/vastu/plot-guide",
+    compassCategories: "/vastu/compass/categories",
     pdf: "/vastu/pdf",
   },
   cms: {
