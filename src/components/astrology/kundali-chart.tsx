@@ -3,6 +3,18 @@
 import * as React from "react";
 import type { ChartStyleType, PlanetPosition } from "@/types";
 import { Sparkles, Sun, Moon as MoonIcon } from "lucide-react";
+import { EastChartLines, HouseLabels, NorthChartLines, SignNumber, type HouseLabel } from "./chart-house-labels";
+import {
+  EAST_SIGN_FONT,
+  NORTH_SIGN_FONT,
+  eastSignPosition,
+  eastSignShape,
+  formatChartDegree,
+  layoutHouseLabels,
+  northHouseShape,
+  northSignPosition,
+  type HouseShape,
+} from "./chart-label-layout";
 
 interface KundaliChartProps {
   planets: PlanetPosition[];
@@ -76,6 +88,55 @@ export function KundaliChart({
   const strokeSubtle = isCosmic ? "rgba(234, 179, 8, 0.35)" : "rgba(197, 155, 39, 0.45)";
   const textColor = isCosmic ? "#fef08a" : "#78350f";
   const ascColor = isCosmic ? "#f59e0b" : "#991b1b";
+
+  const toHouseLabels = (list: PlanetPosition[]): HouseLabel[] =>
+    list.map((p) => ({
+      key: p.name,
+      name: p.name,
+      code: p.name === "Asc" || p.name === "Ascendant" ? "Asc" : p.name.slice(0, 2),
+      retro: p.is_retrograde && !p.name.startsWith("Asc"),
+      degree: formatChartDegree(p.degree_in_sign),
+      color: p.name === "Moon" ? (isCosmic ? "#fbbf24" : "#b45309") : isCosmic ? "#fef3c7" : "#1c1917",
+    }));
+
+  /** The Lagna house names itself in one line at the top; planets keep clear of it. */
+  const withLagnaMark = (shape: HouseShape, mark: { x: number; y: number }): HouseShape => ({
+    ...shape,
+    avoid: [...shape.avoid, { x0: mark.x - 36, x1: mark.x + 36, y0: mark.y - 9, y1: mark.y + 9 }],
+  });
+
+  const renderHouse = (
+    key: string,
+    list: PlanetPosition[],
+    shape: HouseShape,
+    sign: { at: { x: number; y: number }; number: number; size: number },
+    lagnaMark: { x: number; y: number } | null,
+  ) => {
+    const labels = toHouseLabels(list);
+    return (
+      <g key={key}>
+        <SignNumber at={sign.at} sign={sign.number} size={sign.size} color={textColor} />
+        {lagnaMark && (
+          <text
+            x={lagnaMark.x}
+            y={lagnaMark.y}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fontSize="11"
+            fontWeight="800"
+            fill={ascColor}
+          >
+            {getAscendantLabel()}
+          </text>
+        )}
+        <HouseLabels
+          labels={labels}
+          layout={layoutHouseLabels(lagnaMark ? withLagnaMark(shape, lagnaMark) : shape, labels)}
+          degreeColor={isCosmic ? "#fcd34d" : "#64748b"}
+        />
+      </g>
+    );
+  };
 
   const renderPlanetBadges = (list: PlanetPosition[]) => {
     if (!list || list.length === 0) return null;
@@ -163,127 +224,19 @@ export function KundaliChart({
             1. NORTH INDIAN DIAMOND CHART
         =================================================================== */}
         {chartStyle === "north_indian" && (
-          <>
-            <svg viewBox="0 0 400 400" className="w-full h-full">
-              {/* Chart Canvas */}
-              <rect x="0" y="0" width="400" height="400" fill={bgFill} />
-
-              {/* Outer Border */}
-              <rect x="6" y="6" width="388" height="388" fill="none" stroke={strokeColor} strokeWidth="2.5" rx="10" />
-
-              {/* Diagonals */}
-              <line x1="6" y1="6" x2="394" y2="394" stroke={strokeSubtle} strokeWidth="1.8" />
-              <line x1="394" y1="6" x2="6" y2="394" stroke={strokeSubtle} strokeWidth="1.8" />
-
-              {/* Inner Diamond connecting midpoints */}
-              <polygon
-                points="200,6 394,200 200,394 6,200"
-                fill="none"
-                stroke={strokeColor}
-                strokeWidth="2.2"
-              />
-            </svg>
-
-            {/* Overlays for 12 Houses */}
-            {/* House 1: Top Diamond (Center) */}
-            <div className="absolute top-[8%] left-[26%] w-[48%] h-[35%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute top-1 text-[11px] font-black" style={{ color: textColor }}>
-                {getHouseRashiNum(1)}
-              </span>
-              <span className="text-[10px] font-black uppercase tracking-wider mb-0.5" style={{ color: ascColor }}>
-                {getAscendantLabel()}
-              </span>
-              {renderPlanetBadges(planetsByHouse[1])}
-            </div>
-
-            {/* House 2: Top-Left Triangle */}
-            <div className="absolute top-[2%] left-[4%] w-[25%] h-[22%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute top-1 right-2 text-[10px] font-bold opacity-80" style={{ color: textColor }}>
-                {getHouseRashiNum(2)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[2])}
-            </div>
-
-            {/* House 3: Left-Top Triangle */}
-            <div className="absolute top-[26%] left-[2%] w-[22%] h-[24%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute top-1 right-1 text-[10px] font-bold opacity-80" style={{ color: textColor }}>
-                {getHouseRashiNum(3)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[3])}
-            </div>
-
-            {/* House 4: Left Diamond */}
-            <div className="absolute top-[26%] left-[8%] w-[35%] h-[48%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute left-1.5 text-[11px] font-black" style={{ color: textColor }}>
-                {getHouseRashiNum(4)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[4])}
-            </div>
-
-            {/* House 5: Left-Bottom Triangle */}
-            <div className="absolute bottom-[26%] left-[2%] w-[22%] h-[24%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute bottom-1 right-1 text-[10px] font-bold opacity-80" style={{ color: textColor }}>
-                {getHouseRashiNum(5)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[5])}
-            </div>
-
-            {/* House 6: Bottom-Left Triangle */}
-            <div className="absolute bottom-[2%] left-[4%] w-[25%] h-[22%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute bottom-1 right-2 text-[10px] font-bold opacity-80" style={{ color: textColor }}>
-                {getHouseRashiNum(6)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[6])}
-            </div>
-
-            {/* House 7: Bottom Diamond */}
-            <div className="absolute bottom-[8%] left-[26%] w-[48%] h-[35%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute bottom-1 text-[11px] font-black" style={{ color: textColor }}>
-                {getHouseRashiNum(7)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[7])}
-            </div>
-
-            {/* House 8: Bottom-Right Triangle */}
-            <div className="absolute bottom-[2%] right-[4%] w-[25%] h-[22%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute bottom-1 left-2 text-[10px] font-bold opacity-80" style={{ color: textColor }}>
-                {getHouseRashiNum(8)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[8])}
-            </div>
-
-            {/* House 9: Right-Bottom Triangle */}
-            <div className="absolute bottom-[26%] right-[2%] w-[22%] h-[24%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute bottom-1 left-1 text-[10px] font-bold opacity-80" style={{ color: textColor }}>
-                {getHouseRashiNum(9)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[9])}
-            </div>
-
-            {/* House 10: Right Diamond */}
-            <div className="absolute top-[26%] right-[8%] w-[35%] h-[48%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute right-1.5 text-[11px] font-black" style={{ color: textColor }}>
-                {getHouseRashiNum(10)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[10])}
-            </div>
-
-            {/* House 11: Right-Top Triangle */}
-            <div className="absolute top-[26%] right-[2%] w-[22%] h-[24%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute top-1 left-1 text-[10px] font-bold opacity-80" style={{ color: textColor }}>
-                {getHouseRashiNum(11)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[11])}
-            </div>
-
-            {/* House 12: Top-Right Triangle */}
-            <div className="absolute top-[2%] right-[4%] w-[25%] h-[22%] flex flex-col items-center justify-center p-1 pointer-events-none">
-              <span className="absolute top-1 left-2 text-[10px] font-bold opacity-80" style={{ color: textColor }}>
-                {getHouseRashiNum(12)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[12])}
-            </div>
-          </>
+          <svg viewBox="0 0 400 400" className="w-full h-full">
+            <rect x="0" y="0" width="400" height="400" fill={bgFill} />
+            <NorthChartLines stroke={strokeColor} width={2} />
+            {Array.from({ length: 12 }, (_, i) => i + 1).map((h) =>
+              renderHouse(
+                `north-${h}`,
+                planetsByHouse[h],
+                northHouseShape(h),
+                { at: northSignPosition(h), number: getHouseRashiNum(h), size: NORTH_SIGN_FONT },
+                h === 1 ? { x: 200, y: 58 } : null,
+              ),
+            )}
+          </svg>
         )}
 
         {/* ===================================================================
@@ -357,19 +310,17 @@ export function KundaliChart({
           <>
             <svg viewBox="0 0 400 400" className="w-full h-full">
               <rect x="0" y="0" width="400" height="400" fill={bgFill} />
-              <rect x="6" y="6" width="388" height="388" fill="none" stroke={strokeColor} strokeWidth="2.5" rx="10" />
-
-              {/* Grid lines */}
-              <line x1="135" y1="6" x2="135" y2="394" stroke={strokeSubtle} strokeWidth="1.6" />
-              <line x1="265" y1="6" x2="265" y2="394" stroke={strokeSubtle} strokeWidth="1.6" />
-              <line x1="6" y1="135" x2="394" y2="135" stroke={strokeSubtle} strokeWidth="1.6" />
-              <line x1="6" y1="265" x2="394" y2="265" stroke={strokeSubtle} strokeWidth="1.6" />
-
-              {/* Corner Diagonals */}
-              <line x1="6" y1="6" x2="135" y2="135" stroke={strokeSubtle} strokeWidth="1.5" />
-              <line x1="265" y1="6" x2="394" y2="135" stroke={strokeSubtle} strokeWidth="1.5" />
-              <line x1="6" y1="394" x2="135" y2="265" stroke={strokeSubtle} strokeWidth="1.5" />
-              <line x1="265" y1="265" x2="394" y2="394" stroke={strokeSubtle} strokeWidth="1.5" />
+              <EastChartLines stroke={strokeColor} width={1.8} />
+              {/* Fixed signs: Aries top middle, then anticlockwise */}
+              {Array.from({ length: 12 }, (_, i) => i + 1).map((sign) =>
+                renderHouse(
+                  `east-${sign}`,
+                  planetsBySign[sign - 1],
+                  eastSignShape(sign),
+                  { at: eastSignPosition(sign), number: sign, size: EAST_SIGN_FONT },
+                  null,
+                ),
+              )}
             </svg>
 
             {/* Center Label */}
@@ -379,32 +330,6 @@ export function KundaliChart({
               <span className="mt-1 text-[11px] font-extrabold" style={{ color: ascColor }}>
                 {getAscendantLabel()}: {language === "bn" ? RASHI_BN[ascendantRashiIndex] : RASHI_SHORT[ascendantRashiIndex]}
               </span>
-            </div>
-
-            {/* House 1 top-center */}
-            <div className="absolute top-[4%] left-[36%] w-[28%] h-[28%] flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-[10px] font-extrabold mb-0.5" style={{ color: ascColor }}>
-                {getAscendantLabel()} {getHouseRashiNum(1)}
-              </span>
-              {renderPlanetBadges(planetsByHouse[1])}
-            </div>
-
-            {/* House 4 left-center */}
-            <div className="absolute top-[36%] left-[4%] w-[28%] h-[28%] flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-[10px] font-bold" style={{ color: textColor }}>{getHouseRashiNum(4)}</span>
-              {renderPlanetBadges(planetsByHouse[4])}
-            </div>
-
-            {/* House 7 bottom-center */}
-            <div className="absolute bottom-[4%] left-[36%] w-[28%] h-[28%] flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-[10px] font-bold" style={{ color: textColor }}>{getHouseRashiNum(7)}</span>
-              {renderPlanetBadges(planetsByHouse[7])}
-            </div>
-
-            {/* House 10 right-center */}
-            <div className="absolute top-[36%] right-[4%] w-[28%] h-[28%] flex flex-col items-center justify-center pointer-events-none">
-              <span className="text-[10px] font-bold" style={{ color: textColor }}>{getHouseRashiNum(10)}</span>
-              {renderPlanetBadges(planetsByHouse[10])}
             </div>
           </>
         )}

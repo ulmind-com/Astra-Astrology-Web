@@ -4,6 +4,17 @@ import * as React from "react";
 import type { KPPlanetDetail, KPCuspDetail } from "@/types";
 import { Download, Eye, Sparkles } from "lucide-react";
 import { translateKPPlanet, toLocalizedDigits } from "@/lib/kp-translations";
+import { EastChartLines, HouseLabels, NorthChartLines, SignNumber, type HouseLabel } from "./chart-house-labels";
+import {
+  EAST_SIGN_FONT,
+  NORTH_SIGN_FONT,
+  eastSignPosition,
+  eastSignShape,
+  formatChartDegree,
+  layoutHouseLabels,
+  northHouseShape,
+  northSignPosition,
+} from "./chart-label-layout";
 
 export type KPChartStyle = "north" | "south" | "east" | "wheel";
 export type KPChartMode = "combine" | "rashi" | "bhav";
@@ -95,6 +106,18 @@ export function KPChartViewer({
     return { name: p.code || p.name, retro, deg };
   };
 
+  const toHouseLabels = (list: KPPlanetDetail[]): HouseLabel[] =>
+    list.map((p) => ({
+      key: p.name,
+      name: p.name,
+      code: p.code || p.name,
+      retro: p.is_retrograde && p.name !== "Asc",
+      degree: formatChartDegree(p.degree_in_sign),
+      color: PLANET_COLORS[p.code] || PLANET_COLORS[p.name] || "#1e293b",
+    }));
+
+  const togglePlanet = (name: string) => setSelectedPlanet((current) => (current === name ? null : name));
+
   // Sign number inside North Indian house (1=Aries ... 12=Pisces)
   const getNorthHouseSignNumber = (houseNum: number) => {
     return ((ascendantSignIndex + (houseNum - 1)) % 12) + 1;
@@ -120,121 +143,34 @@ export function KPChartViewer({
   // -------------------------------------------------------------
   // North Indian Diamond Chart Renderer
   // -------------------------------------------------------------
-  const renderNorthChart = () => {
-    // Standard North Indian Diamond Kundali (viewBox 0 0 500 500)
-    // House 1: Top Center Diamond (250,0) (500,250) (250,250) (0,250)
-    // House 2: Top Left Triangle
-    // House 3: Top Left Outer Triangle
-    // House 4: Left Diamond
-    // House 5: Bottom Left Outer Triangle
-    // House 6: Bottom Left Triangle
-    // House 7: Bottom Center Diamond
-    // House 8: Bottom Right Triangle
-    // House 9: Bottom Right Outer Triangle
-    // House 10: Right Diamond
-    // House 11: Top Right Outer Triangle
-    // House 12: Top Right Triangle
-
-    const housePositions: Record<number, { textPos: [number, number]; signPos: [number, number] }> = {
-      1: { textPos: [250, 160], signPos: [250, 240] },
-      2: { textPos: [180, 75], signPos: [195, 110] },
-      3: { textPos: [75, 75], signPos: [120, 120] },
-      4: { textPos: [160, 250], signPos: [235, 255] },
-      5: { textPos: [75, 415], signPos: [125, 375] },
-      6: { textPos: [175, 420], signPos: [195, 385] },
-      7: { textPos: [250, 340], signPos: [250, 275] },
-      8: { textPos: [320, 420], signPos: [305, 385] },
-      9: { textPos: [425, 415], signPos: [375, 375] },
-      10: { textPos: [340, 250], signPos: [265, 255] },
-      11: { textPos: [425, 75], signPos: [375, 120] },
-      12: { textPos: [320, 75], signPos: [305, 110] },
-    };
-
-    return (
-      <svg
-        viewBox="0 0 500 500"
-        className="w-full max-w-[520px] aspect-square mx-auto select-none font-sans drop-shadow-md"
-      >
-        <rect width="500" height="500" fill="#ffffff" stroke="#e08e33" strokeWidth="3" />
-
-        {/* Outer Square border */}
-        <line x1="0" y1="0" x2="500" y2="0" stroke="#e08e33" strokeWidth="3" />
-        <line x1="500" y1="0" x2="500" y2="500" stroke="#e08e33" strokeWidth="3" />
-        <line x1="500" y1="500" x2="0" y2="500" stroke="#e08e33" strokeWidth="3" />
-        <line x1="0" y1="500" x2="0" y2="0" stroke="#e08e33" strokeWidth="3" />
-
-        {/* Main Diagonals */}
-        <line x1="0" y1="0" x2="500" y2="500" stroke="#e08e33" strokeWidth="2.5" />
-        <line x1="500" y1="0" x2="0" y2="500" stroke="#e08e33" strokeWidth="2.5" />
-
-        {/* Inner Diamond connecting midpoints */}
-        <polygon
-          points="250,0 500,250 250,500 0,250"
-          fill="none"
-          stroke="#e08e33"
-          strokeWidth="2.5"
-        />
-
-        {/* House Content */}
-        {([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const).map((h) => {
-          const { textPos, signPos } = housePositions[h];
-          const signNum = getNorthHouseSignNumber(h);
-          const housePlanets = planetsByHouse[h] || [];
-
-          return (
-            <g key={`north-house-${h}`}>
-              {/* House / Sign Number */}
-              <text
-                x={signPos[0]}
-                y={signPos[1]}
-                textAnchor="middle"
-                dominantBaseline="central"
-                fontSize="14"
-                fontWeight="700"
-                fill="#475569"
-                className="opacity-75"
-              >
-                {signNum}
-              </text>
-
-              {/* Planets inside house */}
-              <g transform={`translate(${textPos[0]}, ${textPos[1]})`}>
-                {housePlanets.map((p, idx) => {
-                  const { name, retro, deg } = formatPlanetLabel(p);
-                  const isHighlighted = selectedPlanet === p.name;
-                  const color = PLANET_COLORS[p.name] || "#1e293b";
-                  const yOffset = (idx - (housePlanets.length - 1) / 2) * 22;
-
-                  return (
-                    <text
-                      key={p.name}
-                      x="0"
-                      y={yOffset}
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                      fontSize={isHighlighted ? "17" : "15"}
-                      fontWeight="700"
-                      fill={color}
-                      className={`cursor-pointer transition-all duration-150 ${
-                        isHighlighted ? "underline filter drop-shadow" : ""
-                      }`}
-                      onClick={() => setSelectedPlanet(selectedPlanet === p.name ? null : p.name)}
-                    >
-                      {name}
-                      {retro && <tspan fontSize="11" dy="-3">{retro}</tspan>}
-                      <tspan fontSize="11" dy={retro ? "0" : "-5"} fontWeight="600">
-                        {deg}
-                      </tspan>
-                    </text>
-                  );
-                })}
-              </g>
-            </g>
-          );
-        })}
-      </svg>
-    );
-  };
+  const renderNorthChart = () => (
+    <svg
+      viewBox="0 0 400 400"
+      className="w-full max-w-[520px] aspect-square mx-auto select-none font-sans drop-shadow-md"
+    >
+      <rect width="400" height="400" fill="#ffffff" />
+      <NorthChartLines stroke="#e08e33" width={2.2} />
+      {Array.from({ length: 12 }, (_, i) => i + 1).map((h) => {
+        const labels = toHouseLabels(planetsByHouse[h]);
+        return (
+          <g key={`north-house-${h}`}>
+            <SignNumber
+              at={northSignPosition(h)}
+              sign={getNorthHouseSignNumber(h)}
+              size={NORTH_SIGN_FONT}
+              color="#64748b"
+            />
+            <HouseLabels
+              labels={labels}
+              layout={layoutHouseLabels(northHouseShape(h), labels)}
+              selected={selectedPlanet}
+              onSelect={togglePlanet}
+            />
+          </g>
+        );
+      })}
+    </svg>
+  );
 
   // -------------------------------------------------------------
   // South Indian Chart Renderer (Matching screenshot 2)
@@ -360,100 +296,32 @@ export function KPChartViewer({
   // -------------------------------------------------------------
   // East Indian (Bengali) Chart Renderer (Matching screenshot 3)
   // -------------------------------------------------------------
-  const renderEastChart = () => {
-    // East Indian chart format: Outer square divided into 4 triangles and 4 corner trapezoids
-    return (
-      <svg
-        viewBox="0 0 500 500"
-        className="w-full max-w-[520px] aspect-square mx-auto select-none font-sans drop-shadow-md"
-      >
-        <rect width="500" height="500" fill="#ffffff" stroke="#e08e33" strokeWidth="3" />
-
-        {/* Diagonal corners */}
-        <line x1="0" y1="0" x2="166" y2="166" stroke="#e08e33" strokeWidth="2.5" />
-        <line x1="500" y1="0" x2="334" y2="166" stroke="#e08e33" strokeWidth="2.5" />
-        <line x1="0" y1="500" x2="166" y2="334" stroke="#e08e33" strokeWidth="2.5" />
-        <line x1="500" y1="500" x2="334" y2="334" stroke="#e08e33" strokeWidth="2.5" />
-
-        {/* Central square */}
-        <rect
-          x="166"
-          y="166"
-          width="168"
-          height="168"
-          fill="none"
-          stroke="#e08e33"
-          strokeWidth="2.5"
-        />
-
-        {/* Internal division lines */}
-        <line x1="166" y1="0" x2="166" y2="500" stroke="#e08e33" strokeWidth="2.5" />
-        <line x1="334" y1="0" x2="334" y2="500" stroke="#e08e33" strokeWidth="2.5" />
-        <line x1="0" y1="166" x2="500" y2="166" stroke="#e08e33" strokeWidth="2.5" />
-        <line x1="0" y1="334" x2="500" y2="334" stroke="#e08e33" strokeWidth="2.5" />
-
-        {/* House/Sign boxes for East Indian */}
-        {([
-          { h: 1, x: 420, y: 250, sign: getNorthHouseSignNumber(1) },
-          { h: 2, x: 375, y: 195, sign: getNorthHouseSignNumber(2) },
-          { h: 3, x: 345, y: 140, sign: getNorthHouseSignNumber(3) },
-          { h: 4, x: 250, y: 100, sign: getNorthHouseSignNumber(4) },
-          { h: 5, x: 190, y: 140, sign: getNorthHouseSignNumber(5) },
-          { h: 6, x: 140, y: 190, sign: getNorthHouseSignNumber(6) },
-          { h: 7, x: 100, y: 250, sign: getNorthHouseSignNumber(7) },
-          { h: 8, x: 140, y: 310, sign: getNorthHouseSignNumber(8) },
-          { h: 9, x: 190, y: 360, sign: getNorthHouseSignNumber(9) },
-          { h: 10, x: 250, y: 400, sign: getNorthHouseSignNumber(10) },
-          { h: 11, x: 345, y: 360, sign: getNorthHouseSignNumber(11) },
-          { h: 12, x: 375, y: 310, sign: getNorthHouseSignNumber(12) },
-        ]).map(({ h, x, y, sign }) => {
-          const housePlanets = planetsByHouse[h] || [];
-          return (
-            <g key={`east-${h}`}>
-              <text
-                x={x - 20}
-                y={y - 15}
-                fontSize="12"
-                fontWeight="700"
-                fill="#64748b"
-              >
-                {sign}
-              </text>
-              <g transform={`translate(${x}, ${y})`}>
-                {housePlanets.map((p, idx) => {
-                  const { name, retro, deg } = formatPlanetLabel(p);
-                  const isHighlighted = selectedPlanet === p.name;
-                  const color = PLANET_COLORS[p.name] || "#1e293b";
-                  const yOffset = (idx - (housePlanets.length - 1) / 2) * 18;
-
-                  return (
-                    <text
-                      key={p.name}
-                      x="0"
-                      y={yOffset}
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                      fontSize={isHighlighted ? "14.5" : "13"}
-                      fontWeight="700"
-                      fill={color}
-                      className="cursor-pointer"
-                      onClick={() => setSelectedPlanet(selectedPlanet === p.name ? null : p.name)}
-                    >
-                      {name}
-                      {retro && <tspan fontSize="9" dy="-2">{retro}</tspan>}
-                      <tspan fontSize="9" dy={retro ? "0" : "-3"} fontWeight="600">
-                        {deg}
-                      </tspan>
-                    </text>
-                  );
-                })}
-              </g>
-            </g>
-          );
-        })}
-      </svg>
-    );
-  };
+  // The signs are fixed (Aries top middle, then anticlockwise); each box holds
+  // the house whose sign it is.
+  const renderEastChart = () => (
+    <svg
+      viewBox="0 0 400 400"
+      className="w-full max-w-[520px] aspect-square mx-auto select-none font-sans drop-shadow-md"
+    >
+      <rect width="400" height="400" fill="#ffffff" />
+      <EastChartLines stroke="#e08e33" width={2} />
+      {Array.from({ length: 12 }, (_, i) => i + 1).map((sign) => {
+        const house = ((sign - 1 - ascendantSignIndex + 12) % 12) + 1;
+        const labels = toHouseLabels(planetsByHouse[house]);
+        return (
+          <g key={`east-${sign}`}>
+            <SignNumber at={eastSignPosition(sign)} sign={sign} size={EAST_SIGN_FONT} color="#64748b" />
+            <HouseLabels
+              labels={labels}
+              layout={layoutHouseLabels(eastSignShape(sign), labels)}
+              selected={selectedPlanet}
+              onSelect={togglePlanet}
+            />
+          </g>
+        );
+      })}
+    </svg>
+  );
 
   // -------------------------------------------------------------
   // AppliedJyotish Circular Wheel Renderer (Matching screenshot 4)
