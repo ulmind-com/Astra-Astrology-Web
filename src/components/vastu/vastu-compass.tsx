@@ -134,7 +134,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
 
   // Effective heading after 180° flip
   const effectiveHeading = React.useMemo(() => {
-    let h = isFlipped180 ? (heading + 180) % 360 : heading;
+    const h = isFlipped180 ? (heading + 180) % 360 : heading;
     return (h + 360) % 360;
   }, [heading, isFlipped180]);
 
@@ -191,6 +191,8 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
   // Touch & Mouse Drag to Rotate Compass
   // ---------------------------------------------------------------------------
   const handlePointerDown = (e: React.PointerEvent) => {
+    // Turning the dial by hand takes over from the live sensor.
+    if (isSensorActive) setIsSensorActive(false);
     isDragging.current = true;
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
     updateAngleFromEvent(e);
@@ -217,7 +219,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
     const y = e.clientY - cy;
 
     // Angle clockwise from 12 o'clock (0° North)
-    let angleRad = Math.atan2(x, -y);
+    const angleRad = Math.atan2(x, -y);
     let angleDeg = (angleRad * 180) / Math.PI;
     if (angleDeg < 0) angleDeg += 360;
 
@@ -226,68 +228,105 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
 
   // Fine-tuning adjustment buttons
   const adjustHeading = (delta: number) => {
+    if (isSensorActive) setIsSensorActive(false);
     setHeading((prev) => ((prev + delta) % 360 + 360) % 360);
   };
 
   // ---------------------------------------------------------------------------
   // Device Compass Sensor (Mobile Web Orientation API)
   // ---------------------------------------------------------------------------
+  const sensorMsg = (en: string, bn: string, hi: string) =>
+    language === "bn" ? bn : language === "hi" ? hi : en;
+
   const requestSensorPermission = async () => {
     if (isSensorActive) {
       setIsSensorActive(false);
-      window.removeEventListener("deviceorientation", handleOrientation);
-      toast.info(language === "bn" ? "সেন্সর নিষ্ক্রিয় করা হয়েছে।" : "Sensor deactivated.");
+      toast.info(sensorMsg("Sensor deactivated.", "সেন্সর নিষ্ক্রিয় করা হয়েছে।", "सेंसर बंद किया गया।"));
       return;
     }
-
-    if (
-      typeof window !== "undefined" &&
-      typeof (DeviceOrientationEvent as any)?.requestPermission === "function"
-    ) {
+    if (typeof window === "undefined" || !("DeviceOrientationEvent" in window)) {
+      toast.error(sensorMsg("Magnetic sensor not supported.", "আপনার ডিভাইসে ম্যাগনেটিক সেন্সর পাওয়া যায়নি।", "आपके डिवाइस में मैग्नेटिक सेंसर नहीं मिला।"));
+      return;
+    }
+    const DOE = DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> };
+    if (typeof DOE.requestPermission === "function") {
+      // iOS Safari asks once, from a tap.
       try {
-        const perm = await (DeviceOrientationEvent as any).requestPermission();
-        if (perm === "granted") {
-          window.addEventListener("deviceorientation", handleOrientation);
-          setIsSensorActive(true);
-          toast.success(language === "bn" ? "কম্পাস সেন্সর সক্রিয়!" : "Compass sensor active!");
-        } else {
-          toast.error(language === "bn" ? "সেন্সর অনুমতি প্রত্যাখ্যাত।" : "Sensor permission denied.");
+        const perm = await DOE.requestPermission();
+        if (perm !== "granted") {
+          toast.error(sensorMsg("Sensor permission denied.", "সেন্সর অনুমতি প্রত্যাখ্যাত।", "सेंसर की अनुमति नहीं मिली।"));
+          return;
         }
-      } catch (err) {
-        toast.error(language === "bn" ? "সেন্সর সংযোগ ব্যর্থ।" : "Failed to connect sensor.");
+      } catch {
+        toast.error(sensorMsg("Failed to connect sensor.", "সেন্সর সংযোগ ব্যর্থ।", "सेंसर से जुड़ नहीं पाए।"));
+        return;
       }
-    } else if (typeof window !== "undefined" && "DeviceOrientationEvent" in window) {
-      window.addEventListener("deviceorientation", handleOrientation);
-      setIsSensorActive(true);
-      toast.success(language === "bn" ? "ডিজিটাল কম্পাস সেন্সর সক্রিয়!" : "Digital compass active!");
-    } else {
-      toast.error(
-        language === "bn"
-          ? "আপনার ডিভাইসে ম্যাগনেটিক সেন্সর পাওয়া যায়নি।"
-          : "Magnetic sensor not supported."
-      );
     }
+    setIsSensorActive(true);
+    toast.success(sensorMsg(
+      "Compass sensor active! Hold the phone level, away from metal.",
+      "কম্পাস সেন্সর সক্রিয়! ফোন সমান করে ধরুন, ধাতু থেকে দূরে।",
+      "कंपास सेंसर चालू! फ़ोन को समतल रखें, धातु से दूर।",
+    ));
   };
 
-  const handleOrientation = (e: DeviceOrientationEvent) => {
-    let compassHeading = 0;
-    if ((e as any).webkitCompassHeading) {
-      // iOS Safari provides true compass heading directly
-      compassHeading = (e as any).webkitCompassHeading;
-    } else if (e.alpha !== null) {
-      // Android absolute orientation
-      compassHeading = 360 - e.alpha;
-    }
-    setHeading(Math.round(compassHeading));
-  };
-
+  // Live heading from the phone, as in the App: an absolute (true-North-referenced) reading only,
+  // smoothed with a wrap-aware filter and a dead band so the needle does not shiver.
   React.useEffect(() => {
-    return () => {
-      if (typeof window !== "undefined") {
-        window.removeEventListener("deviceorientation", handleOrientation);
+    if (!isSensorActive || typeof window === "undefined") return;
+    const ALPHA = 0.15;
+    const DEAD_BAND = 1.5;
+    let smoothed: number | null = null;
+    let emitted = 0;
+    let gotReading = false;
+    const delta = (a: number, b: number) => ((b - a + 540) % 360) - 180;
+
+    const onReading = (raw: number) => {
+      if (!Number.isFinite(raw)) return;
+      gotReading = true;
+      // Correct for the screen being turned to landscape.
+      const screenAngle = (window.screen?.orientation?.angle ?? 0) || 0;
+      const h = (((raw + screenAngle) % 360) + 360) % 360;
+      if (smoothed === null) {
+        smoothed = h;
+        emitted = h;
+        setHeading(Math.round(h));
+        return;
+      }
+      smoothed = (smoothed + delta(smoothed, h) * ALPHA + 360) % 360;
+      if (Math.abs(delta(emitted, smoothed)) >= DEAD_BAND) {
+        emitted = smoothed;
+        setHeading(Math.round(smoothed) % 360);
       }
     };
-  }, []);
+
+    const onEvent = (e: DeviceOrientationEvent) => {
+      const ios = (e as DeviceOrientationEvent & { webkitCompassHeading?: number }).webkitCompassHeading;
+      if (typeof ios === "number") return onReading(ios); // iOS: already clockwise from North
+      if (e.absolute && e.alpha !== null) onReading(360 - e.alpha); // Android absolute frame
+    };
+
+    // Android Chrome sends the North-referenced frame on its own event; plain
+    // `deviceorientation` there is relative to wherever the phone started.
+    const hasAbsolute = "ondeviceorientationabsolute" in window;
+    const eventName = (hasAbsolute ? "deviceorientationabsolute" : "deviceorientation") as "deviceorientation";
+    window.addEventListener(eventName, onEvent);
+    const noSignal = window.setTimeout(() => {
+      if (!gotReading) {
+        toast.error(sensorMsg(
+          "No compass reading from this browser. Turn the dial by hand.",
+          "এই ব্রাউজার থেকে কম্পাসের সংকেত আসছে না। ডায়াল হাতে ঘোরান।",
+          "इस ब्राउज़र से कंपास का संकेत नहीं आ रहा। डायल हाथ से घुमाएँ।",
+        ));
+        setIsSensorActive(false);
+      }
+    }, 3000);
+    return () => {
+      window.removeEventListener(eventName, onEvent);
+      window.clearTimeout(noSignal);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSensorActive]);
 
   // ---------------------------------------------------------------------------
   // AR Live Camera Mode
