@@ -10,6 +10,14 @@ export interface PadaInfo {
   is_auspicious: boolean;
   life_effects: string;
   challenge: string;
+  /** The client's entrance-pada books: verdict, result, relationship effect, element kit, tips. */
+  entrance_rating?: "positive" | "neutral" | "negative" | null;
+  entrance_effect?: string | null;
+  entrance_relationships?: string | null;
+  element?: string | null;
+  colour?: string | null;
+  metal?: string | null;
+  entrance_tips?: string[];
 }
 
 export interface VastuZoneInfo {
