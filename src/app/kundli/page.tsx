@@ -2355,6 +2355,174 @@ export default function KundliPage() {
               </div>
             </div>
 
+            {/* ─────────────────────────────────────────────────────────────
+                SECTION 4: Vimshottari Dasha 3x3 Grid — Free in Preview
+            ───────────────────────────────────────────────────────────── */}
+            {result.dashas_grid && result.dashas_grid.length > 0 && (
+              <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">
+                <div className="text-center space-y-1">
+                  <h3 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+                    {t.vimshottariDashaTitle}
+                  </h3>
+                  <GoldDiamondDivider />
+                </div>
+
+                {/* 3x3 Grid of 9 Cards */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {result.dashas_grid.map((card, cIdx) => (
+                    <div
+                      key={`dasha-card-${cIdx}`}
+                      className="rounded-2xl border border-amber-200/80 bg-amber-50/30 p-4 shadow-2xs flex flex-col justify-between"
+                    >
+                      <div>
+                        <h4 className="font-display text-center text-xs font-bold uppercase tracking-wider text-amber-950 pb-2 border-b border-amber-200">
+                          {translateDashaCardTitle(card.title, language)}
+                        </h4>
+
+                        <div className="mt-3 overflow-x-auto">
+                          <table className="w-full text-[11px] text-left">
+                            <thead>
+                              <tr className="bg-amber-100/80 text-amber-950 font-bold">
+                                <th className="py-1.5 px-2 font-bold">{t.thAntarDasha}</th>
+                                <th className="py-1.5 px-2 font-bold text-center">{t.thDuration}</th>
+                                <th className="py-1.5 px-2 font-bold text-center">{t.thEndDate}</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-amber-100/60 bg-white/70">
+                              {card.antardashas.map((ant, aIdx) => (
+                                <tr key={`ant-${cIdx}-${aIdx}`} className="hover:bg-amber-50/60">
+                                  <td className="py-1.5 px-2 font-bold text-foreground flex items-center gap-1">
+                                    <span>{translatePlanetName(ant.lord, language)}</span>
+                                    {ant.duration !== "-" && (
+                                      <span className="text-amber-600 text-[9px]">➔</span>
+                                    )}
+                                  </td>
+                                  <td className="py-1.5 px-2 text-center text-foreground-muted tabular-nums">
+                                    {translateDashaDuration(ant.duration, language)}
+                                  </td>
+                                  <td className="py-1.5 px-2 text-center text-foreground-muted tabular-nums">
+                                    {ant.end_date === "-" ? "-" : toLocalizedDigits(ant.end_date, language)}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ─────────────────────────────────────────────────────────────
+                SECTION: Classical Doshas Analysis & Vedic Remedies — Free in Preview
+            ───────────────────────────────────────────────────────────── */}
+            {result.doshas_analysis && result.doshas_analysis.length > 0 && (
+              <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">
+                <div className="text-center space-y-1">
+                  <h3 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+                    {t.doshasAnalysisTitle}
+                  </h3>
+                  <p className="text-xs text-foreground-muted">
+                    {t.doshasAnalysisSub}
+                  </p>
+                  <GoldDiamondDivider />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {result.doshas_analysis.map((d, dIdx) => {
+                    const doshaName = language === "bn" ? d.dosha_name_bn || d.dosha_name : language === "hi" ? d.dosha_name_hi || d.dosha_name : d.dosha_name;
+                    const severity = language === "bn" ? d.severity_bn || d.severity : language === "hi" ? d.severity_hi || d.severity : d.severity;
+                    const specificType =
+                      d.specific_type || d.specific_type_bn || d.specific_type_hi || d.specific_type_en
+                        ? pickLocalized(
+                            d.specific_type_en,
+                            d.specific_type_bn,
+                            d.specific_type_hi,
+                            d.specific_type,
+                            language,
+                          )
+                        : null;
+                    const cancellationReason =
+                      d.cancellation_reason ||
+                      d.cancellation_reason_bn ||
+                      d.cancellation_reason_hi ||
+                      d.cancellation_reason_en
+                        ? pickLocalized(
+                            d.cancellation_reason_en,
+                            d.cancellation_reason_bn,
+                            d.cancellation_reason_hi,
+                            d.cancellation_reason,
+                            language,
+                          )
+                        : null;
+                    const remedy = pickLocalized(
+                      d.remedy_en,
+                      d.remedy_bn,
+                      d.remedy_hi,
+                      d.remedy,
+                      language,
+                    );
+
+                    return (
+                      <div
+                        key={`dosha-${dIdx}`}
+                        className="rounded-2xl border-2 border-amber-200 bg-amber-50/20 p-5 space-y-3 shadow-2xs"
+                      >
+                        <div className="flex items-center justify-between pb-2 border-b border-amber-200">
+                          <div className="flex items-center gap-2">
+                            <span className="size-7 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-sm">
+                              {d.is_present ? "⚠️" : "✨"}
+                            </span>
+                            <h4 className="font-display text-base font-extrabold text-foreground">
+                              {doshaName}
+                            </h4>
+                          </div>
+                          <span
+                            className={`px-3 py-1 rounded-xl text-xs font-bold border ${
+                              d.is_present
+                                ? "bg-rose-100 text-rose-900 border-rose-300"
+                                : "bg-emerald-100 text-emerald-900 border-emerald-300"
+                            }`}
+                          >
+                            {d.is_present
+                              ? `${t.doshaActive} (${severity})`
+                              : t.doshaClean}
+                          </span>
+                        </div>
+
+                        {specificType && (
+                          <div className="text-xs font-bold text-amber-900">
+                            {t.doshaTypeLabel}: {specificType}
+                          </div>
+                        )}
+
+                        {cancellationReason && (
+                          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
+                            <span className="font-bold">
+                              {t.cancellationLabel}:{" "}
+                            </span>
+                            {cancellationReason}
+                          </div>
+                        )}
+
+                        <div className="p-3.5 rounded-xl bg-white border border-amber-200 space-y-1">
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
+                            <ShieldCheck className="size-3.5 text-amber-600" />
+                            <span>{t.remedyLabel}:</span>
+                          </div>
+                          <p className="text-xs text-foreground-muted leading-relaxed">
+                            {remedy}
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
             {/* Gochar Section (Top Transits, Sade Sati & Ashtakavarga UNLOCKED; 5-Year BNN Timeline LOCKED in Preview) */}
             {lastPayload && (
               <GocharSection
@@ -2392,17 +2560,17 @@ export default function KundliPage() {
                   }
                   description={
                     language === "bn"
-                      ? "আপনি লগ্ন (D1), নবাংশ (D9), গ্রহ অবস্থান ও বর্তমান গোচর-অষ্টকবর্গ দেখেছেন। নিচের প্রতিটি অ্যাডভান্সড সেকশনের শিরোনাম দেখতে পাচ্ছেন — সম্পূর্ণ ফলাফল আনলক করতে লগইন ও আনলক করুন।"
+                      ? "আপনি লগ্ন (D1), নবাংশ (D9), গ্রহ অবস্থান, বিংশোত্তরী দশা, বৈদিক দোষ ও বর্তমান গোচর-অষ্টকবর্গ দেখেছেন। নিচের প্রতিটি অ্যাডভান্সড সেকশনের শিরোনাম দেখতে পাচ্ছেন — সম্পূর্ণ ফলাফল আনলক করতে লগইন ও আনলক করুন।"
                       : language === "hi"
-                      ? "आपने लग्न (D1), नवांश (D9), ग्रह स्थिति व वर्तमान गोचर-अष्टकवर्ग देख लिया है। नीचे सभी एडवांस्ड सेक्शन के शीर्षक दिख रहे हैं — पूर्ण परिणाम देखने हेतु अनलॉक करें।"
-                      : "You've viewed D1 Lagna, Navamsa D9, Planetary Positions, and live Gochar/Ashtakavarga. All advanced sections below show their headings — login & unlock to reveal every prediction."
+                      ? "आपने लग्न (D1), नवांश (D9), ग्रह स्थिति, विंशोत्तरी दशा, वैदिक दोष व वर्तमान गोचर-अष्टकवर्ग देख लिया है। नीचे सभी एडवांस्ड सेक्शन के शीर्षक दिख रहे हैं — पूर्ण परिणाम देखने हेतु अनलॉक करें।"
+                      : "You've viewed D1 Lagna, Navamsa D9, Planetary Positions, Vimshottari Dasha, Vedic Doshas, and live Gochar/Ashtakavarga. All advanced sections below show their headings — login & unlock to reveal every prediction."
                   }
                   highlights={
                     language === "bn"
-                      ? ["৫ বছরের BNN টাইমলাইন", "সিদ্ধ সূত্র ও অ্যাস্ট্রো-বাস্তু", "৬টি লাইফ টপিক ডসিয়ার", "বিংশোত্তরী ও কালচক্র দশা", "১৬ বর্গ, ষড়বল ও অষ্টকবর্গ", "যোগ, দোষ ও রত্ন প্রতিকার"]
+                      ? ["৫ বছরের BNN টাইমলাইন", "সিদ্ধ সূত্র ও অ্যাস্ট্রো-বাস্তু", "৬টি লাইফ টপিক ডসিয়ার", "কালচক্র ও অষ্টোত্তরী দশা", "১৬ বর্গ, ষড়বল ও অষ্টকবর্গ", "রাজযোগ ও রত্ন-রুদ্রাক্ষ প্রতিকার"]
                       : language === "hi"
-                      ? ["5-वर्षीय BNN टाइमलाइन", "सिद्ध सूत्र व एस्ट्रो-वास्तु", "6 लाइफ टॉपिक रिपोर्ट", "विंशोत्तरी व कालचक्र दशा", "16 वर्ग, षड्बल व अष्टकवर्ग", "योग, दोष व रत्न उपाय"]
-                      : ["5-Year BNN Timeline", "Siddh Sutras & Astro-Vastu", "6 Life Topic Dossiers", "Vimshottari & Kalachakra Dasha", "16 Vargas & Shadbala", "Yogas, Doshas & Remedies"]
+                      ? ["5-वर्षीय BNN टाइमलाइन", "सिद्ध सूत्र व एस्ट्रो-वास्तु", "6 लाइफ टॉपिक रिपोर्ट", "कालचक्र व अष्टोत्तरी दशा", "16 वर्ग, षड्बल व अष्टकवर्ग", "राजयोग व रत्न-रुद्राक्ष उपाय"]
+                      : ["5-Year BNN Timeline", "Siddh Sutras & Astro-Vastu", "6 Life Topic Dossiers", "Kalachakra & Ashtottari Dasha", "16 Vargas & Shadbala", "Raj Yogas & Gemstone Remedies"]
                   }
                 />
 
@@ -2440,11 +2608,6 @@ export default function KundliPage() {
                     centered: true,
                   },
                   {
-                    title: t.vimshottariDashaTitle,
-                    variant: "table" as const,
-                    centered: true,
-                  },
-                  {
                     title: t.divisionalChartsTitle,
                     variant: "charts" as const,
                     centered: true,
@@ -2457,12 +2620,6 @@ export default function KundliPage() {
                   {
                     title: t.extendedYogasTitle,
                     subtitle: t.extendedYogasSub,
-                    variant: "cards" as const,
-                    centered: true,
-                  },
-                  {
-                    title: t.doshasAnalysisTitle,
-                    subtitle: t.doshasAnalysisSub,
                     variant: "cards" as const,
                     centered: true,
                   },
@@ -2967,64 +3124,6 @@ export default function KundliPage() {
             )}
 
             {/* ─────────────────────────────────────────────────────────────
-                SECTION 4: Vimshottari Dasha 3x3 Grid (Screenshot 4)
-            ───────────────────────────────────────────────────────────── */}
-            <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">
-              <div className="text-center space-y-1">
-                <h3 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
-                  {t.vimshottariDashaTitle}
-                </h3>
-                <GoldDiamondDivider />
-              </div>
-
-              {/* 3x3 Grid of 9 Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                {result.dashas_grid.map((card, cIdx) => (
-                  <div
-                    key={`dasha-card-${cIdx}`}
-                    className="rounded-2xl border border-amber-200/80 bg-amber-50/30 p-4 shadow-2xs flex flex-col justify-between"
-                  >
-                    <div>
-                      <h4 className="font-display text-center text-xs font-bold uppercase tracking-wider text-amber-950 pb-2 border-b border-amber-200">
-                        {translateDashaCardTitle(card.title, language)}
-                      </h4>
-
-                      <div className="mt-3 overflow-x-auto">
-                        <table className="w-full text-[11px] text-left">
-                          <thead>
-                            <tr className="bg-amber-100/80 text-amber-950 font-bold">
-                              <th className="py-1.5 px-2 font-bold">{t.thAntarDasha}</th>
-                              <th className="py-1.5 px-2 font-bold text-center">{t.thDuration}</th>
-                              <th className="py-1.5 px-2 font-bold text-center">{t.thEndDate}</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-amber-100/60 bg-white/70">
-                            {card.antardashas.map((ant, aIdx) => (
-                              <tr key={`ant-${cIdx}-${aIdx}`} className="hover:bg-amber-50/60">
-                                <td className="py-1.5 px-2 font-bold text-foreground flex items-center gap-1">
-                                  <span>{translatePlanetName(ant.lord, language)}</span>
-                                  {ant.duration !== "-" && (
-                                    <span className="text-amber-600 text-[9px]">➔</span>
-                                  )}
-                                </td>
-                                <td className="py-1.5 px-2 text-center text-foreground-muted tabular-nums">
-                                  {translateDashaDuration(ant.duration, language)}
-                                </td>
-                                <td className="py-1.5 px-2 text-center text-foreground-muted tabular-nums">
-                                  {ant.end_date === "-" ? "-" : toLocalizedDigits(ant.end_date, language)}
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* ─────────────────────────────────────────────────────────────
                 SECTION 5: Divisional Charts & Yoga (Screenshot 5)
             ───────────────────────────────────────────────────────────── */}
             <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">
@@ -3414,114 +3513,6 @@ export default function KundliPage() {
                             {t.effectsLabel}:
                           </span>
                           {eyEffects}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* ─────────────────────────────────────────────────────────────
-                SECTION: Classical Doshas Analysis & Vedic Remedies (দোষ ও প্রতিকার)
-            ───────────────────────────────────────────────────────────── */}
-            {result.doshas_analysis && result.doshas_analysis.length > 0 && (
-              <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">
-                <div className="text-center space-y-1">
-                  <h3 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
-                    {t.doshasAnalysisTitle}
-                  </h3>
-                  <p className="text-xs text-foreground-muted">
-                    {t.doshasAnalysisSub}
-                  </p>
-                  <GoldDiamondDivider />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {result.doshas_analysis.map((d, dIdx) => {
-                    const doshaName = language === "bn" ? d.dosha_name_bn || d.dosha_name : language === "hi" ? d.dosha_name_hi || d.dosha_name : d.dosha_name;
-                    const severity = language === "bn" ? d.severity_bn || d.severity : language === "hi" ? d.severity_hi || d.severity : d.severity;
-                    const specificType =
-                      d.specific_type || d.specific_type_bn || d.specific_type_hi || d.specific_type_en
-                        ? pickLocalized(
-                            d.specific_type_en,
-                            d.specific_type_bn,
-                            d.specific_type_hi,
-                            d.specific_type,
-                            language,
-                          )
-                        : null;
-                    const cancellationReason =
-                      d.cancellation_reason ||
-                      d.cancellation_reason_bn ||
-                      d.cancellation_reason_hi ||
-                      d.cancellation_reason_en
-                        ? pickLocalized(
-                            d.cancellation_reason_en,
-                            d.cancellation_reason_bn,
-                            d.cancellation_reason_hi,
-                            d.cancellation_reason,
-                            language,
-                          )
-                        : null;
-                    const remedy = pickLocalized(
-                      d.remedy_en,
-                      d.remedy_bn,
-                      d.remedy_hi,
-                      d.remedy,
-                      language,
-                    );
-
-                    return (
-                      <div
-                        key={`dosha-${dIdx}`}
-                        className="rounded-2xl border-2 border-amber-200 bg-amber-50/20 p-5 space-y-3 shadow-2xs"
-                      >
-                        <div className="flex items-center justify-between pb-2 border-b border-amber-200">
-                          <div className="flex items-center gap-2">
-                            <span className="size-7 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-sm">
-                              {d.is_present ? "⚠️" : "✨"}
-                            </span>
-                            <h4 className="font-display text-base font-extrabold text-foreground">
-                              {doshaName}
-                            </h4>
-                          </div>
-                          <span
-                            className={`px-3 py-1 rounded-xl text-xs font-bold border ${
-                              d.is_present
-                                ? "bg-rose-100 text-rose-900 border-rose-300"
-                                : "bg-emerald-100 text-emerald-900 border-emerald-300"
-                            }`}
-                          >
-                            {d.is_present
-                              ? `${t.doshaActive} (${severity})`
-                              : t.doshaClean}
-                          </span>
-                        </div>
-
-                        {specificType && (
-                          <div className="text-xs font-bold text-amber-900">
-                            {t.doshaTypeLabel}: {specificType}
-                          </div>
-                        )}
-
-                        {cancellationReason && (
-                          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950">
-                            <span className="font-bold">
-                              {t.cancellationLabel}:{" "}
-                            </span>
-                            {cancellationReason}
-                          </div>
-                        )}
-
-                        <div className="p-3.5 rounded-xl bg-white border border-amber-200 space-y-1">
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
-                            <ShieldCheck className="size-3.5 text-amber-600" />
-                            <span>{t.remedyLabel}:</span>
-                          </div>
-                          <p className="text-xs text-foreground-muted leading-relaxed">
-                            {remedy}
-                          </p>
                         </div>
                       </div>
                     );
