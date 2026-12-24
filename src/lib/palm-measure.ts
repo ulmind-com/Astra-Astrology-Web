@@ -48,20 +48,24 @@ const FINGER_CHAINS: ReadonlyArray<readonly [number, number]> = [
 ];
 
 /**
- * Thresholds calibrated for high-precision biometric scanning (tighter than server
- * minimums so auto-captured frames never sit near rejection boundaries):
+ * Limits for the live camera, set from real palm photos the server reads well.
+ *
+ * They sit inside the server's own limits (tilt 36°, roll 45°) so a captured
+ * frame is not refused afterwards, but no tighter than a hand held naturally:
+ * on a flat, open palm the knuckle row is already 13–24° off square, so a limit
+ * of 20° turned away most good hands.
  */
-const MAX_TILT_DEGREES = 20;          // palm must face camera squarely
-const MAX_ROLL_DEGREES = 22;          // fingers pointing straight towards top
-const MAX_Z_ACROSS_PALM = 0.085;      // index-to-pinky depth tilt guard
-const MAX_Z_WRIST_KNUCKLE = 0.11;     // forward/backward palm pitch guard
-const MIN_FINGER_EXTENSION = 0.60;    // average fingers open and straight
-const MIN_SINGLE_FINGER_EXT = 0.50;   // prevent single curled finger (especially middle)
-const MIN_PALM_AREA_RATIO = 0.095;    // close enough in 3:4 crop to resolve creases
+const MAX_TILT_DEGREES = 30;
+const MAX_ROLL_DEGREES = 32;
+const MAX_Z_ACROSS_PALM = 0.13;       // index-to-pinky depth tilt guard
+const MAX_Z_WRIST_KNUCKLE = 0.16;     // forward/backward palm pitch guard
+const MIN_FINGER_EXTENSION = 0.55;    // average fingers open and straight
+const MIN_SINGLE_FINGER_EXT = 0.42;   // prevent a single curled finger
+const MIN_PALM_AREA_RATIO = 0.05;     // a whole hand filling the frame is 0.055–0.12
 const MAX_PALM_AREA_RATIO = 0.68;     // prevents hand clipping outside guide
-const MIN_SPAN_Y = 0.32;              // minimum vertical hand span inside 3:4 frame
-const MAX_SPAN_Y = 0.86;              // maximum vertical hand span inside 3:4 frame
-const SAFE_EDGE_MARGIN = 0.04;        // all 21 landmarks must stay inside [0.04..0.96]
+const MIN_SPAN_Y = 0.36;              // minimum hand length as a share of frame height
+const MAX_SPAN_Y = 0.94;              // maximum hand length as a share of frame height
+const SAFE_EDGE_MARGIN = 0.012;       // all 21 landmarks must stay inside the frame
 
 // Browser-side lightweight image quality bounds (evaluated on 180x240 3:4 preview)
 const MIN_BROWSER_BRIGHTNESS = 42;
@@ -69,9 +73,13 @@ const MAX_BROWSER_BRIGHTNESS = 232;
 const MAX_BROWSER_GLARE_RATIO = 0.20;
 const MIN_BROWSER_SHARPNESS = 6.0;
 
-// Frame-to-frame steadiness thresholds for the 3-second hold
-const MAX_MOTION_DELTA = 0.015;       // < 1.5% of frame per step
-const MAX_LENGTH_SPREAD_CM = 0.90;    // max spread across recent 3D length samples
+// Steadiness, judged over time and not per frame, so a slow phone and a fast one
+// are held to the same rule.
+const STEADY_WINDOW_MS = 300;
+/** On a slow device frames are further apart; an older one still counts up to here. */
+const STEADY_MAX_LOOKBACK_MS = 900;
+/** How far a joint may drift within the window, as a share of the frame. */
+const MAX_DRIFT = 0.045;
 
 export type PalmCheck = {
   id: string;
@@ -107,7 +115,7 @@ export type PalmStatus = {
   steady: boolean;
   /** True when optical focus & lighting are usable (never blocks on unsupported canvas). */
   qualityOk: boolean;
-  /** 0..1 normalized landmark frame-to-frame motion delta. */
+  /** Furthest any joint drifted in the last moments, as a share of the frame. */
   motionDelta: number;
   /** The single most useful thing to say right now. */
   guidance: string;
@@ -249,20 +257,17 @@ function palmAreaRatio(pts: Pt[]): number {
   return Math.abs(area / 2) * 2.4;
 }
 
-const STABILITY_ANCHORS = [WRIST, THUMB_TIP, INDEX_MCP, MIDDLE_MCP, MIDDLE_TIP, PINKY_MCP];
+// The thumb tip is left out: the tracker's own jitter there looks like movement.
+const STABILITY_ANCHORS = [WRIST, INDEX_MCP, MIDDLE_MCP, MIDDLE_TIP, PINKY_MCP];
 
 export class PalmStabilityTracker {
-  private prevPts: Pt[] | null = null;
-  private motionWindow: number[] = [];
-  private lengthWindow: number[] = [];
+  private history: { at: number; pts: Pt[] }[] = [];
 
   reset(): void {
-    this.prevPts = null;
-    this.motionWindow = [];
-    this.lengthWindow = [];
+    this.history = [];
   }
 
-  update(croppedPts: Pt[] | null, estimatedCm: number | null | undefined): {
+  update(croppedPts: Pt[] | null, now: number): {
     steady: boolean;
     motionDelta: number;
     hint: string | null;
@@ -272,55 +277,34 @@ export class PalmStabilityTracker {
       return { steady: false, motionDelta: 1, hint: null };
     }
 
-    let frameDelta = 0;
-    if (this.prevPts) {
+    const recent = this.history.filter((h) => now - h.at <= STEADY_WINDOW_MS);
+    const last = this.history.at(-1);
+    const compare =
+      recent.length > 0
+        ? recent
+        : last && now - last.at <= STEADY_MAX_LOOKBACK_MS
+          ? [last]
+          : [];
+
+    let drift = 0;
+    for (const { pts } of compare) {
       for (const idx of STABILITY_ANCHORS) {
-        const d = Math.hypot(
-          croppedPts[idx].x - this.prevPts[idx].x,
-          croppedPts[idx].y - this.prevPts[idx].y,
+        drift = Math.max(
+          drift,
+          Math.hypot(croppedPts[idx].x - pts[idx].x, croppedPts[idx].y - pts[idx].y),
         );
-        if (d > frameDelta) frameDelta = d;
       }
-      this.motionWindow.push(frameDelta);
-      if (this.motionWindow.length > 6) this.motionWindow.shift();
     }
-    this.prevPts = croppedPts.map((p) => ({ ...p }));
+    this.history = [...recent, { at: now, pts: croppedPts }];
 
-    if (typeof estimatedCm === "number" && Number.isFinite(estimatedCm)) {
-      this.lengthWindow.push(estimatedCm);
-      if (this.lengthWindow.length > 8) this.lengthWindow.shift();
-    }
-
-    const avgDelta =
-      this.motionWindow.length > 0
-        ? this.motionWindow.reduce((s, v) => s + v, 0) / this.motionWindow.length
-        : 0;
-    const peakDelta =
-      this.motionWindow.length > 0 ? Math.max(...this.motionWindow) : 0;
-
-    let lengthSpread = 0;
-    if (this.lengthWindow.length >= 4) {
-      lengthSpread = Math.max(...this.lengthWindow) - Math.min(...this.lengthWindow);
-    }
-
-    const motionOk =
-      this.motionWindow.length >= 2 &&
-      avgDelta <= MAX_MOTION_DELTA &&
-      peakDelta <= MAX_MOTION_DELTA * 1.85;
-    const lengthOk = this.lengthWindow.length < 4 || lengthSpread <= MAX_LENGTH_SPREAD_CM;
-    const steady = motionOk && lengthOk;
-
-    let hint: string | null = null;
-    if (!motionOk && this.motionWindow.length >= 2) {
-      hint = "Hold your hand completely still — movement detected";
-    } else if (!lengthOk) {
-      hint = "Keep steady distance from camera";
-    }
-
+    const steady = compare.length > 0 && drift <= MAX_DRIFT;
     return {
       steady,
-      motionDelta: Math.round(avgDelta * 10000) / 10000,
-      hint,
+      motionDelta: Math.round(drift * 10000) / 10000,
+      hint:
+        compare.length > 0 && !steady
+          ? "Hold your hand completely still — movement detected"
+          : null,
     };
   }
 }
@@ -555,10 +539,10 @@ export function assessPalm(
   const palmCenterX = (croppedPts[WRIST].x + croppedPts[MIDDLE_MCP].x) / 2;
   const palmCenterY = (croppedPts[WRIST].y + croppedPts[MIDDLE_MCP].y) / 2;
   const isCentered =
-    palmCenterX >= 0.26 &&
-    palmCenterX <= 0.74 &&
+    palmCenterX >= 0.2 &&
+    palmCenterX <= 0.8 &&
     palmCenterY >= 0.24 &&
-    palmCenterY <= 0.78;
+    palmCenterY <= 0.84;
 
   const qualityOk = imageQuality ? imageQuality.ok : true;
 
@@ -699,7 +683,7 @@ export async function detectFromVideo(
   const assessed = assessPalm(croppedPoints, viewfinderAspect, imgQuality);
 
   const stability = stabilityTracker
-    ? stabilityTracker.update(croppedPoints, worldDetails.cm)
+    ? stabilityTracker.update(croppedPoints, timestampMs)
     : { steady: true, motionDelta: 0, hint: null };
 
   const isLengthReliable =
@@ -709,9 +693,7 @@ export async function detectFromVideo(
     ? assessed.guidance
     : !stability.steady && stability.hint
       ? stability.hint
-      : worldDetails.flatness > 0 && worldDetails.flatness < 0.94
-        ? "Straighten your middle finger completely"
-        : assessed.guidance;
+      : assessed.guidance;
 
   return {
     found: true,

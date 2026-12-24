@@ -52,14 +52,6 @@ const HINTS: Record<string, { bn: string; hi: string }> = {
     bn: "হাত নড়ছে। একদম স্থির রাখুন",
     hi: "हाथ हिल रहा है। बिल्कुल स्थिर रखें",
   },
-  "Keep steady distance from camera": {
-    bn: "ক্যামেরা থেকে দূরত্ব একই রাখুন",
-    hi: "कैमरे से दूरी एक समान रखें",
-  },
-  "Straighten your middle finger completely": {
-    bn: "মাঝের আঙুল পুরো সোজা করুন",
-    hi: "बीच की उंगली पूरी सीधी करें",
-  },
   "Hold still... locking 3s biometric scan": {
     bn: "স্থির থাকুন… ৩ সেকেন্ডে স্ক্যান হবে",
     hi: "स्थिर रहें… 3 सेकंड में स्कैन होगा",

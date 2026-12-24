@@ -254,9 +254,18 @@ export function PalmHeightPredictorCard({
 
   const handleGenderChange = (nextGender: "female" | "male") => {
     setSelectedGender(nextGender);
-    const src = localSourceOverride ?? prediction?.measurement_source ?? "manual_calibrated";
-    setLocalSourceOverride(src === "unavailable" ? "manual_calibrated" : src);
-    void syncWithBackend(handCm, nextGender, src);
+    // The same hand read for the other gender: the length, and how it was
+    // measured, stay as they are.
+    const next = prediction?.predictions_by_gender?.[nextGender];
+    if (prediction && next && !localSourceOverride) {
+      onUpdatePrediction?.({
+        ...prediction,
+        selected_gender: nextGender,
+        primary_prediction: next,
+      });
+    } else if (localSourceOverride) {
+      void syncWithBackend(handCm, nextGender, localSourceOverride);
+    }
   };
 
   // Prefer backend prediction when matching current UI state, else exact client mirror
@@ -273,6 +282,10 @@ export function PalmHeightPredictorCard({
 
   const effectiveSource: HeightMeasurementSource =
     localSourceOverride ?? prediction?.measurement_source ?? "cv_estimated_3d";
+  const isEstimate =
+    effectiveSource === "cv_estimated_3d" || effectiveSource === "cv_burst_3d";
+  /** Nothing was measured, so there is no height to show until a length is entered. */
+  const noHeight = !localSourceOverride && !prediction?.available;
   const activeSizeBand: HandSizeBand =
     activePred.size_band ?? classifySizeBandLocal(handCm, selectedGender);
   const reverseExpectedCm = React.useMemo(
@@ -321,17 +334,16 @@ export function PalmHeightPredictorCard({
         ? activePred.summary_hi
         : activePred.summary_en;
 
+  const serverNote =
+    language === "bn"
+      ? prediction?.calibration_note_bn
+      : language === "hi"
+        ? prediction?.calibration_note_hi
+        : prediction?.calibration_note_en;
+
   const calNote =
-    effectiveSource === "reference_card_calibrated" ||
-    effectiveSource === "reference_coin_calibrated"
-      ? language === "bn"
-        ? prediction?.calibration_note_bn ||
-          `ছবিতে থাকা রেফারেন্স স্কেল (${prediction?.reference_object?.px_per_cm ?? ""} px/cm) থেকে ±০.২ সেমি নির্ভুলতায় মাপা হয়েছে।`
-        : language === "hi"
-          ? prediction?.calibration_note_hi ||
-            `फोटो में संदर्भ स्केल (${prediction?.reference_object?.px_per_cm ?? ""} px/cm) द्वारा ±0.2 सेमी सटीकता से मापा गया।`
-          : prediction?.calibration_note_en ||
-            `Precision calibrated (~±0.2 cm) via in-frame reference scale (${prediction?.reference_object?.px_per_cm ?? ""} px/cm).`
+    noHeight || effectiveSource.startsWith("reference_")
+      ? serverNote
       : effectiveSource === "screen_dpi_calibrated"
       ? language === "bn"
         ? "ফোনের True-DPI স্ক্রিন রুলার দিয়ে সাব-মিলিমিটার নির্ভুলতায় মাপা হয়েছে (১০০% চার্ট সামঞ্জস্য)।"
@@ -340,30 +352,17 @@ export function PalmHeightPredictorCard({
           : "Measured with True-DPI Screen-to-Card Calibration for sub-millimeter chart accuracy."
       : effectiveSource === "personal_scale_locked"
         ? language === "bn"
-          ? "আপনার সেভ করা পার্সোনাল ফোন স্কেল অনুযায়ী স্বয়ংক্রিয়ভাবে ১০০% নিখুঁত করা হয়েছে।"
+          ? "ছবির অনুমান আপনার সেভ করা মাপ দিয়ে শুধরে নেওয়া হয়েছে। প্রতিটি ছবিতে সামান্য কম-বেশি হতে পারে।"
           : language === "hi"
-            ? "आपके सहेजे गए पर्सनल फोन स्केल के अनुसार स्वचालित रूप से 100% सटीक किया गया।"
-            : "Automatically scaled using your saved Personal Phone Calibration (100% chart fidelity)."
+            ? "फोटो का अनुमान आपके सहेजे गए माप से सुधारा गया है। हर फोटो में थोड़ा कम-ज़्यादा हो सकता है।"
+            : "The photo estimate, corrected with the measurement you saved. It can still vary a little from photo to photo."
       : effectiveSource === "manual_calibrated" || effectiveSource === "pin_calibrated"
         ? language === "bn"
           ? "আপনার প্রদত্ত সঠিক হাতের মাপ অনুযায়ী ক্যালিব্রেটেড (চার্টের সাথে ১০০% সামঞ্জস্যপূর্ণ)।"
           : language === "hi"
             ? "आपके द्वारा दिए गए सटीक हाथ के माप के आधार पर कैलिब्रेटेड (100% चार्ट सटीकता)।"
             : "Calibrated using your exact wrist-to-middle-tip hand length (100% chart fidelity)."
-        : effectiveSource === "cv_burst_3d"
-          ? language === "bn"
-            ? `${prediction?.burst_sample_count ?? 8}টি লাইভ ৩ডি ফ্রেমের Trimmed-Median গড় ও স্কিন-এজ রিফাইনমেন্ট দিয়ে নির্ণীত।`
-            : language === "hi"
-              ? `${prediction?.burst_sample_count ?? 8} लाइव 3D फ़्रेम के Trimmed-Median व स्किन-एज रिफाइनमेंट द्वारा गणना।`
-              : `Computed from ${prediction?.burst_sample_count ?? 8}-frame 3D burst median & sub-pixel skin-edge refinement.`
-          : language === "bn"
-            ? prediction?.calibration_note_bn ||
-              "৩ডি বায়োমেট্রিক ল্যান্ডমার্ক ও স্কিন-বাউন্ডারি ডিটেকশন থেকে অনুমিত। আরও নিখুঁত করতে স্ক্রিন রুলার ব্যবহার করুন।"
-            : language === "hi"
-              ? prediction?.calibration_note_hi ||
-                "3D बायोमेट्रिक लैंडमार्क से अनुमानित। सटीक माप के लिए स्क्रीन रूलर या स्लाइडर का उपयोग करें।"
-              : prediction?.calibration_note_en ||
-                "Estimated from 3D palm landmarks + skin-edge refinement. Try the on-screen True-DPI ruler for 0.1 cm calibration.";
+        : serverNote;
 
   const isCalibrated =
     effectiveSource === "manual_calibrated" ||
@@ -392,24 +391,22 @@ export function PalmHeightPredictorCard({
                 "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold border",
                 isCalibrated
                   ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                  : effectiveSource === "cv_burst_3d"
-                    ? "bg-indigo-50 text-indigo-700 border-indigo-200"
-                    : "bg-sky-50 text-sky-700 border-sky-200",
+                  : "bg-amber-50 text-amber-800 border-amber-300",
               )}
             >
               <Sparkles className="size-2.5" />
               {effectiveSource === "reference_card_calibrated"
                 ? language === "bn"
-                  ? "কার্ড লক (±০.২ সেমি)"
+                  ? "কার্ড লক (±০.৩ সেমি)"
                   : language === "hi"
-                    ? "कार्ड लॉक (±0.2 सेमी)"
-                    : "Card Locked (±0.2 cm)"
+                    ? "कार्ड लॉक (±0.3 सेमी)"
+                    : "Card Locked (±0.3 cm)"
                 : effectiveSource === "reference_coin_calibrated"
                   ? language === "bn"
-                    ? "কয়েন লক (±০.২ সেমি)"
+                    ? "কয়েন মাপ (±০.৫ সেমি)"
                     : language === "hi"
-                      ? "सिक्का लॉक (±0.2 सेमी)"
-                      : "Coin Locked (±0.2 cm)"
+                      ? "सिक्का माप (±0.5 सेमी)"
+                      : "Coin scale (±0.5 cm)"
                   : effectiveSource === "screen_dpi_calibrated"
                     ? language === "bn"
                       ? "True-DPI স্ক্রিন মাপ"
@@ -428,17 +425,17 @@ export function PalmHeightPredictorCard({
                         : language === "hi"
                           ? "100% कैलिब्रेटेड"
                           : "Calibrated Exact"
-                      : effectiveSource === "cv_burst_3d"
+                      : noHeight
                         ? language === "bn"
-                          ? `৩ডি বার্স্ট লক (${prediction?.burst_sample_count ?? 8}f)`
+                          ? "মাপা হয়নি"
                           : language === "hi"
-                            ? `3D बर्स्ट लॉक (${prediction?.burst_sample_count ?? 8}f)`
-                            : `3D Burst Lock (${prediction?.burst_sample_count ?? 8}f)`
+                            ? "नापा नहीं गया"
+                            : "Not measured"
                         : language === "bn"
-                          ? "৩ডি এআই অনুমান"
+                          ? "ছবি থেকে অনুমান"
                           : language === "hi"
-                            ? "3D AI अनुमानित"
-                            : "3D AI Estimated"}
+                            ? "फोटो से अनुमान"
+                            : "Estimated from photo"}
             </span>
             {prediction?.boundary_refinement_factor &&
               prediction.boundary_refinement_factor > 1.001 && (
@@ -497,7 +494,12 @@ export function PalmHeightPredictorCard({
                   ? "अनुमानित कद"
                   : "Predicted Height"}
             </span>
-            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-amber-200">
+            <span
+              className={cn(
+                "rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-amber-200",
+                noHeight && "hidden",
+              )}
+            >
               {activePred.snapped_chart_cm.toFixed(1)} cm{" "}
               {language === "bn" ? "চার্ট" : language === "hi" ? "चार्ट" : "step"}
             </span>
@@ -505,9 +507,24 @@ export function PalmHeightPredictorCard({
 
           <div className="my-3">
             <div className="text-3xl sm:text-4xl font-black tracking-tight text-amber-300 tabular-nums">
-              {activePred.height_range_ft_in}
+              {noHeight ? "—" : `${isEstimate ? "≈ " : ""}${activePred.height_range_ft_in}`}
             </div>
-            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-amber-100/90">
+            {!noHeight && isEstimate && activePred.likely_range_ft_in ? (
+              <div className="mt-1.5 text-xs font-bold text-amber-100">
+                {language === "bn"
+                  ? "হতে পারে: "
+                  : language === "hi"
+                    ? "हो सकता है: "
+                    : "Could be: "}
+                {activePred.likely_range_ft_in}
+              </div>
+            ) : null}
+            <div
+              className={cn(
+                "mt-1.5 flex flex-wrap items-center gap-2 text-xs text-amber-100/90",
+                (noHeight || isEstimate) && "hidden",
+              )}
+            >
               <span className="font-bold">{activePred.height_range_cm}</span>
               <span className="text-amber-300/50">•</span>
               <span>
@@ -521,7 +538,7 @@ export function PalmHeightPredictorCard({
           </div>
 
           <div className="rounded-xl bg-white/10 px-3 py-2 text-[11px] leading-relaxed text-amber-100/90 backdrop-blur-xs">
-            {summary}
+            {noHeight ? calNote : summary}
           </div>
         </div>
 
@@ -537,7 +554,7 @@ export function PalmHeightPredictorCard({
                     : "Hand Length (Wrist Crease → Middle Tip)"}
               </p>
               <p className="text-[11px] text-muted-foreground mt-0.5">
-                {prediction?.cv_estimated_hand_length_cm
+                {prediction?.cv_estimated_hand_length_cm && !noHeight
                   ? language === "bn"
                     ? `৩ডি স্ক্যান অনুমান: ${prediction.cv_estimated_hand_length_cm} সেমি`
                     : language === "hi"
@@ -563,14 +580,18 @@ export function PalmHeightPredictorCard({
                   step="0.5"
                   min="14"
                   max="25"
-                  value={handCm}
+                  value={noHeight ? "" : handCm}
+                  placeholder="—"
                   onChange={(e) => {
                     const v = parseFloat(e.target.value);
                     if (!Number.isNaN(v)) {
                       setHandCm(v);
+                      setLocalSourceOverride("manual_calibrated");
                     }
                   }}
-                  onBlur={() => handleCmChange(handCm, true)}
+                  onBlur={() => {
+                    if (localSourceOverride) handleCmChange(handCm, true);
+                  }}
                   className="w-14 bg-transparent text-center text-sm font-black text-foreground tabular-nums focus:outline-none"
                   aria-label="Hand length in centimeters"
                 />
@@ -791,7 +812,7 @@ export function PalmHeightPredictorCard({
                       {prediction.reference_object.px_per_cm} px/cm)
                     </span>
                   )}
-                  <span className="text-emerald-300">● Tip ({handCm.toFixed(1)} cm)</span>
+                  <span className="text-emerald-300">● Tip{noHeight ? "" : ` (${handCm.toFixed(1)} cm)`}</span>
                 </div>
               </div>
             ) : null}
@@ -827,7 +848,7 @@ export function PalmHeightPredictorCard({
                     },
                   ] as const
                 ).map((band) => {
-                  const isActive = activeSizeBand === band.id;
+                  const isActive = !noHeight && activeSizeBand === band.id;
                   return (
                     <div
                       key={band.id}
