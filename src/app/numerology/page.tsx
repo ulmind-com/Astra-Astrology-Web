@@ -627,9 +627,15 @@ export default function NumerologyPage() {
         {activeTab === "name_correct" ? (
           <div className="space-y-6">
             <NameCorrectionSection
+              key={`${fullName}|${birthDate}`}
               initialName={fullName}
               mulank={derivedNumbers.mulank}
               bhagyank={derivedNumbers.bhagyank}
+              birthDate={birthDate}
+              callingNamesCount={Math.max(
+                callingNamesCount,
+                1 + callingNamesInput.split(",").filter((n) => n.trim()).length,
+              )}
               language={language}
             />
           </div>

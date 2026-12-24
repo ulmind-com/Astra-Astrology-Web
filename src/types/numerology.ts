@@ -399,12 +399,105 @@ export interface NumerologyCalculateResponse {
   wallet_balance?: number | null;
 }
 
+export type NameCorrectionMode = "full_auto" | "first_name" | "surname" | "initial_preserve";
+export type NameNumberStatus = "best" | "safe" | "caution" | "blocked";
+
 export interface NameCorrectionRequest {
   name: string;
   mulank?: number;
   bhagyank?: number;
   target_compound?: number;
   language?: "en" | "bn" | "hi";
+  /** YYYY-MM-DD. When sent, it decides mulank and bhagyank. */
+  birth_date?: string;
+  calling_names_count?: number;
+  correction_mode?: NameCorrectionMode;
+}
+
+export interface NameLetterTile {
+  letter: string;
+  value: number;
+  planet: string;
+  element: string;
+  word: number;
+}
+
+export interface NameLetterChange {
+  letter: string;
+  sign: "+" | "-";
+  value: number;
+  planet: string;
+  element: string;
+}
+
+export interface NameNumberCheck {
+  compound: number;
+  root: number;
+  title: string;
+  quality: string;
+  status: NameNumberStatus;
+  status_label: string;
+  reasons: string[];
+}
+
+export interface NamePartCheck {
+  role_key: "title" | "initial" | "first" | "middle" | "surname";
+  role: string;
+  text: string;
+  compound: number;
+  root: number;
+  planet: string;
+  relation_mulank: string;
+  relation_bhagyank: string;
+  tone: "good" | "mid" | "bad";
+  weakens: boolean;
+  notes: string[];
+}
+
+export interface NameSoundItem {
+  cluster: string;
+  category: string;
+  meaning: string;
+  remedy: string;
+}
+
+export interface NameSutraItem {
+  id: number;
+  title: string;
+  text: string;
+  guidance: string;
+  tone: "good" | "caution";
+  about_spelling: boolean;
+}
+
+export interface NameMissingNumber {
+  digit: number;
+  planet: string;
+  effect: string;
+  letters: string[];
+  supplied_by: string[];
+  supplied: boolean;
+}
+
+export interface NameAudit {
+  spelling: string;
+  letters: NameLetterTile[];
+  compound: number;
+  root: number;
+  planet: string;
+  compound_title: string;
+  compound_meaning: string;
+  number_check: NameNumberCheck;
+  relation_mulank: string;
+  relation_bhagyank: string;
+  parts: NamePartCheck[];
+  sound_score: number;
+  good_sounds: NameSoundItem[];
+  bad_sounds: NameSoundItem[];
+  notes: string[];
+  verdict_key: "keep" | "improve" | "change";
+  verdict: string;
+  reasons: string[];
 }
 
 export interface NameCorrectionSuggestion {
@@ -416,6 +509,21 @@ export interface NameCorrectionSuggestion {
   compound_quality: string;
   sound_harmony: string;
   why_auspicious: string;
+  is_current?: boolean;
+  removed_letters?: string[];
+  changes?: NameLetterChange[];
+  letters?: NameLetterTile[];
+  parts?: NamePartCheck[];
+  number_check?: NameNumberCheck | null;
+  compound_meaning?: string;
+  sound_score?: number;
+  good_sounds?: string[];
+  broken_syllables?: string[];
+  remaining_syllables?: string[];
+  fills_missing?: number[];
+  same_pronunciation?: boolean;
+  pronunciation_label?: string;
+  warnings?: string[];
 }
 
 export interface NameCorrectionResponse {
@@ -425,6 +533,18 @@ export interface NameCorrectionResponse {
   negative_syllables: string[];
   suggestions: NameCorrectionSuggestion[];
   general_guidance: string;
+  mulank?: number;
+  bhagyank?: number;
+  birth_date?: string | null;
+  correction_mode?: string;
+  audit?: NameAudit | null;
+  sutras?: NameSutraItem[];
+  missing_numbers?: NameMissingNumber[];
+  number_guide?: NameNumberCheck[];
+  target_notice?: string | null;
+  notice?: string | null;
+  activation_steps?: string[];
+  first_letter?: LetterSoundProfile | null;
 }
 
 export interface MobileCompareRequest {
