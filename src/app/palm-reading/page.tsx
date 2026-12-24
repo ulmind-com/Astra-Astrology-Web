@@ -1570,14 +1570,14 @@ export default function PalmReadingPage() {
                         >
                           {g === "female"
                             ? language === "bn"
-                              ? "নারী (F)"
+                              ? "নারী"
                               : language === "hi"
-                                ? "महिला (F)"
+                                ? "महिला"
                                 : "Female (F)"
                             : language === "bn"
-                              ? "পুরুষ (M)"
+                              ? "পুরুষ"
                               : language === "hi"
-                                ? "पुरुष (M)"
+                                ? "पुरुष"
                                 : "Male (M)"}
                         </button>
                       ))}
