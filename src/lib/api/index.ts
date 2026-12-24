@@ -872,9 +872,10 @@ export const palmReadingApi = {
       if (birth_details.language) form.append("language", String(birth_details.language));
       if (birth_details.birth_date) form.append("birth_date", birth_details.birth_date);
       if (birth_details.birth_time) form.append("birth_time", birth_details.birth_time);
-      if (birth_details.latitude) form.append("latitude", String(birth_details.latitude));
-      if (birth_details.longitude) form.append("longitude", String(birth_details.longitude));
-      if (birth_details.timezone_offset) form.append("timezone_offset", String(birth_details.timezone_offset));
+      if (birth_details.latitude != null) form.append("latitude", String(birth_details.latitude));
+      // 0 is a real value for all three: London is UTC+0.
+      if (birth_details.longitude != null) form.append("longitude", String(birth_details.longitude));
+      if (birth_details.timezone_offset != null) form.append("timezone_offset", String(birth_details.timezone_offset));
       if (birth_details.gender) form.append("gender", String(birth_details.gender));
       if (birth_details.hand_length_cm !== undefined && birth_details.hand_length_cm !== null && birth_details.hand_length_cm !== "") {
         form.append("hand_length_cm", String(birth_details.hand_length_cm));

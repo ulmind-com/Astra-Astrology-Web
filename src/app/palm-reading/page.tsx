@@ -53,6 +53,7 @@ import {
   Wind,
   XCircle,
   Zap,
+  Plane,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -62,6 +63,8 @@ import { Palm3DViewer } from "@/components/palm-reading/Palm3DViewer";
 import { AudioGuruPlayer } from "@/components/palm-reading/AudioGuruPlayer";
 import { DualHandSynastryView } from "@/components/palm-reading/DualHandSynastryView";
 import { FingersThumbView } from "@/components/palm-reading/FingersThumbView";
+import { ForeignTravelCard, ForeignTravelView } from "@/components/palm-reading/ForeignTravelView";
+import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
 import { PalmBiometricMeshViewer } from "@/components/palm-reading/PalmBiometricMeshViewer";
 import { PalmHeightPredictorCard } from "@/components/palm-reading/PalmHeightPredictorCard";
 import { Button } from "@/components/ui";
@@ -78,6 +81,7 @@ import {
   type PalmStatus,
 } from "@/lib/palm-measure";
 import { palmHint } from "@/lib/palm-hints";
+import { localizePalmSections } from "@/lib/palm-localize";
 import { SteadyHold } from "@/lib/steady-hold";
 import {
   PALM_TRANSLATIONS,
@@ -272,7 +276,12 @@ export default function PalmReadingPage() {
   const [availability, setAvailability] = React.useState<PalmReadingAvailability | null>(null);
   const [preview, setPreview] = React.useState<string | null>(null);
   const [scanning, setScanning] = React.useState(false);
-  const [result, setResult] = React.useState<PalmScanResponse | null>(null);
+  /** As the server sent it: the PDF is built from this, in whichever language is picked there. */
+  const [scanResult, setResult] = React.useState<PalmScanResponse | null>(null);
+  const result = React.useMemo(
+    () => localizePalmSections(scanResult, language as PalmLanguage),
+    [scanResult, language],
+  );
   const [activeTab, setActiveTab] = React.useState<
     | "overview"
     | "dual_hand"
@@ -284,6 +293,7 @@ export default function PalmReadingPage() {
     | "medical"
     | "kundli_sync"
     | "sacred_marks"
+    | "foreign_travel"
     | "lines"
     | "scan3d"
     | "forecasts"
@@ -295,8 +305,9 @@ export default function PalmReadingPage() {
   // Optional Kundli Synchronization & Biometric Height Calibration state
   const [syncKundli, setSyncKundli] = React.useState(false);
   const [birthDate, setBirthDate] = React.useState("");
-  const [birthTime, setBirthTime] = React.useState("12:00");
-  const [birthPlace, setBirthPlace] = React.useState("Kolkata, India");
+  // Left empty until given: a guessed time or place would cast someone else's houses.
+  const [birthTime, setBirthTime] = React.useState("");
+  const [birthPlace, setBirthPlace] = React.useState<SelectedPlace | null>(null);
   const [biometricGender, setBiometricGender] = React.useState<"female" | "male" | "">("");
   const [manualHandLengthCm, setManualHandLengthCm] = React.useState("");
   const [referenceObjectMode, setReferenceObjectMode] = React.useState<
@@ -408,10 +419,14 @@ export default function PalmReadingPage() {
       ...(syncKundli && birthDate
         ? {
             birth_date: birthDate,
-            birth_time: birthTime,
-            latitude: 22.5726,
-            longitude: 88.3639,
-            timezone_offset: 5.5,
+            ...(birthTime ? { birth_time: birthTime } : {}),
+            ...(birthPlace && birthPlace.timezoneOffset !== null
+              ? {
+                  latitude: birthPlace.latitude,
+                  longitude: birthPlace.longitude,
+                  timezone_offset: birthPlace.timezoneOffset,
+                }
+              : {}),
           }
         : {}),
       ...(biometricGender ? { gender: biometricGender } : {}),
@@ -426,7 +441,7 @@ export default function PalmReadingPage() {
       name: resolvedName,
       language,
     };
-  }, [subjectName, user, syncKundli, birthDate, birthTime, biometricGender, manualHandLengthCm, referenceObjectMode, language]);
+  }, [subjectName, user, syncKundli, birthDate, birthTime, birthPlace, biometricGender, manualHandLengthCm, referenceObjectMode, language]);
 
   React.useEffect(() => {
     if (language === "en" || language === "bn" || language === "hi") {
@@ -445,7 +460,7 @@ export default function PalmReadingPage() {
         "Seeker";
       const blob = await palmReadingApi.generatePdf({
         reading_id: result.reading_id ?? null,
-        scan_data: result as unknown as Record<string, unknown>,
+        scan_data: (scanResult ?? result) as unknown as Record<string, unknown>,
         subject_name: resolvedSubject,
         language: pdfLang,
       });
@@ -1654,13 +1669,25 @@ export default function PalmReadingPage() {
                       <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
                         {language === "bn" ? "জন্ম স্থান" : language === "hi" ? "जन्म स्थान" : "Birth Place"}
                       </label>
-                      <input
-                        type="text"
+                      <BirthPlaceField
                         value={birthPlace}
-                        onChange={(e) => setBirthPlace(e.target.value)}
-                        placeholder="e.g. Kolkata, India"
-                        className="w-full rounded-xl border border-border bg-white px-3 py-2 text-xs font-bold text-foreground focus:border-brand-500 focus:outline-none"
+                        onChange={setBirthPlace}
+                        birthDate={{
+                          year: Number(birthDate.slice(0, 4)) || undefined,
+                          month: Number(birthDate.slice(5, 7)) || undefined,
+                          day: Number(birthDate.slice(8, 10)) || undefined,
+                        }}
+                        language={language as PalmLanguage}
                       />
+                      {(!birthTime || !birthPlace) && (
+                        <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                          {language === "bn"
+                            ? "সময় বা স্থান জানা না থাকলে ফাঁকা রাখুন। তখন কুণ্ডলীর ভাব-নির্ভর বিদেশ যোগ হিসাব করা হবে না।"
+                            : language === "hi"
+                              ? "समय या स्थान पता न हो तो ख़ाली छोड़ें। तब कुंडली के भाव पर आधारित विदेश योग नहीं निकाला जाएगा।"
+                              : "Leave time or place empty if you do not know it. The house-based travel yogas are then left out."}
+                        </p>
+                      )}
                     </div>
                   </div>
                 )}
@@ -2502,6 +2529,7 @@ export default function PalmReadingPage() {
                     { id: "loops", label: t.tabs.loops, icon: Waves },
                     { id: "medical", label: t.tabs.medical, icon: Activity },
                     { id: "kundli_sync", label: t.tabs.kundli_sync, icon: Sun },
+                    { id: "foreign_travel", label: t.tabs.foreign_travel, icon: Plane },
                     { id: "sacred_marks", label: t.tabs.sacred_marks, icon: Sparkles },
                     { id: "lines", label: t.tabs.lines, icon: Eye },
                     { id: "scan3d", label: t.tabs.scan3d, icon: Move3d },
@@ -2605,6 +2633,12 @@ export default function PalmReadingPage() {
                         </div>
                       )}
                     </div>
+
+                    <ForeignTravelCard
+                      data={result.foreign_travel}
+                      language={language as PalmLanguage}
+                      onOpen={() => setActiveTab("foreign_travel")}
+                    />
 
                     {/* Samudrika Hand-Length Height Predictor */}
                     <PalmHeightPredictorCard
@@ -3651,6 +3685,10 @@ export default function PalmReadingPage() {
                 )}
 
                 {/* Tab: Sacred Marks & Auspicious Yogas (পবিত্র বৈদিক শুভ যোগ ও চিহ্ন) */}
+                {activeTab === "foreign_travel" && (
+                  <ForeignTravelView data={result.foreign_travel} language={language as PalmLanguage} />
+                )}
+
                 {activeTab === "sacred_marks" && (
                   <div className="space-y-6">
                     {/* Header */}

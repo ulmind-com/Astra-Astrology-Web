@@ -72,6 +72,7 @@ export interface PalmTranslations {
     overview: string;
     timeline: string;
     sacred_marks: string;
+    foreign_travel: string;
     archetype: string;
     marriage: string;
     loops: string;
@@ -176,6 +177,7 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
       overview: "সামগ্রিক বিবরণ",
       timeline: "আয়ু ও কালক্রম",
       sacred_marks: "পবিত্র চিহ্ন ও যোগ",
+      foreign_travel: "বিদেশ যাত্রা ও প্রবাস",
       archetype: "স্বভাব ও প্রকৃতি",
       marriage: "বিবাহ ও দাম্পত্য",
       loops: "চর্মরেখা লুপ",
@@ -362,6 +364,7 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
       overview: "समग्र विवरण",
       timeline: "आयु एवं कालक्रम",
       sacred_marks: "पवित्र चिह्न एवं योग",
+      foreign_travel: "विदेश यात्रा व प्रवास",
       archetype: "प्रकृति और स्वभाव",
       marriage: "विवाह एवं संबंध",
       loops: "त्वचा-रेखा लूप",
@@ -548,6 +551,7 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
       overview: "Overview",
       timeline: "Age Timeline",
       sacred_marks: "Sacred Marks",
+      foreign_travel: "Foreign Travel",
       archetype: "Vedic Archetype",
       marriage: "Marriage Cards",
       loops: "Dermatoglyphic Loops",

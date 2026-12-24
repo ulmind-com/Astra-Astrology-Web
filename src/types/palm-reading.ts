@@ -44,7 +44,43 @@ export interface PalmReadingSection {
   source: string | null;
   /** The measured values that satisfied the rule. */
   because: string[];
+  /** The same finding in the other two languages. */
+  translations?: Partial<
+    Record<"bn" | "hi", Pick<PalmReadingSection, "feature_label" | "label" | "meaning" | "because" | "source">>
+  >;
 }
+
+type Localized<K extends string> = Record<K, string> & Partial<Record<`${K}_bn` | `${K}_hi`, string>>;
+
+/** Foreign travel and settlement. Every text also comes as `_bn` and `_hi`. */
+export type PalmForeignTravel = {
+  readable: boolean;
+  /** Sum of the points shown beside each sign; null when the palm could not be read. */
+  index: number | null;
+  level: string;
+  areas_seen: number;
+  areas_total: number;
+  bracelet_count: number | null;
+  verdict: string;
+  signs: ({
+    id: string;
+    state: "found" | "absent" | "not_visible";
+    points: number;
+    source?: string;
+  } & Localized<"title" | "meaning">)[];
+  travel_lines: Localized<"period_label" | "direction_label">[];
+  purposes: ({ id: string } & Localized<"label">)[];
+  cautions: Localized<"text">[];
+  remedies: Localized<"text">[];
+  check_by_eye: Localized<"title" | "meaning">[];
+  kundli: {
+    status: "ok" | "needs_birth_date" | "needs_birth_time" | "needs_birth_place";
+    index?: number;
+    yogas?: ({ id: string; points: number } & Localized<"title" | "meaning">)[];
+    windows?: ({ start: string; end: string; transit_support: boolean } & Localized<"label" | "dasha">)[];
+  } & Partial<Localized<"message" | "level_label" | "lagna" | "moon_sign">>;
+} & Localized<"level_label" | "verdict_title" | "verdict_text" | "disclaimer"> &
+  Partial<Localized<"agreement_text">>;
 
 export interface PalmSkippedFeature {
   feature: string;
@@ -99,6 +135,7 @@ export interface PalmScanResponse {
 
   /** Astrological additions: Secondary lines, sacred marks, chronological timeline, skin vitality, karmic summary */
   secondary_lines?: Record<string, PalmCrease>;
+  foreign_travel?: PalmForeignTravel | null;
   sacred_marks?: Array<{
     id: string;
     name: string;
@@ -260,6 +297,7 @@ export interface PalmReadingRecord {
   finger_inclinations_3d?: Record<string, number>;
 
   secondary_lines?: Record<string, PalmCrease>;
+  foreign_travel?: PalmForeignTravel | null;
   sacred_marks?: Array<{
     id: string;
     name: string;
