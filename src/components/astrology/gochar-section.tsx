@@ -1113,6 +1113,7 @@ export function GocharSection({
                     : "Year-by-year Double-Transit (Jupiter + Saturn) & BNN event activation windows across 5 years"
               }
               variant="timeline"
+              ctaMode="primary"
               unlockCoins={unlockCoins}
               walletBalance={walletBalance}
               language={language}

@@ -2574,6 +2574,44 @@ export default function KundliPage() {
                   }
                 />
 
+                {/* Unified Bundle Clarity Banner so user knows 1-time unlock opens ALL sections below */}
+                <div className="rounded-2xl border border-emerald-300/80 bg-gradient-to-r from-emerald-50/90 via-[#fffcf2] to-amber-50/90 px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 shadow-2xs">
+                  <div className="flex items-start sm:items-center gap-2.5">
+                    <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-white font-black text-xs">
+                      ✓
+                    </span>
+                    <div>
+                      <p className="text-xs sm:text-sm font-extrabold text-[#2e0f0f]">
+                        {language === "bn"
+                          ? `নিচের সব ১০টি প্রিমিয়াম সেকশনই মাত্র ১ বার ${result.unlock_coins ?? kundliFeature?.coins ?? 50} কয়েন আনলকে অন্তর্ভুক্ত`
+                          : language === "hi"
+                          ? `नीचे के सभी 10 प्रीमियम सेक्शन केवल 1 बार ${result.unlock_coins ?? kundliFeature?.coins ?? 50} कॉइन अनलॉक में शामिल हैं`
+                          : `All 10 Premium Sections Below Are Included in Your Single ${result.unlock_coins ?? kundliFeature?.coins ?? 50}-Coin Unlock`}
+                      </p>
+                      <p className="text-[11px] text-stone-600">
+                        {language === "bn"
+                          ? "প্রতিটি সেকশনের জন্য আলাদা কয়েন কাটে না — উপরের বাটনে একবার আনলক করলেই সবগুলো একসাথে খুলে যাবে।"
+                          : language === "hi"
+                          ? "हर सेक्शन के लिए अलग कॉइन नहीं कटता — ऊपर के बटन से एक बार अनलॉक करते ही सभी एक साथ खुल जाएंगे।"
+                          : "Zero per-section fees — one single unlock opens every heading previewed below together."}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      document.getElementById("preview-unlock-vault")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }}
+                    className="shrink-0 inline-flex items-center justify-center rounded-xl bg-[#5a1414] hover:bg-[#701d1d] border border-[#d9a441] px-3.5 py-2 text-[11px] font-black text-[#fde08d] cursor-pointer transition-colors"
+                  >
+                    {language === "bn"
+                      ? `একবার আনলক (${result.unlock_coins ?? kundliFeature?.coins ?? 50} 🪙) ↑`
+                      : language === "hi"
+                      ? `एक बार अनलॉक (${result.unlock_coins ?? kundliFeature?.coins ?? 50} 🪙) ↑`
+                      : `Unlock All Once (${result.unlock_coins ?? kundliFeature?.coins ?? 50} 🪙) ↑`}
+                  </button>
+                </div>
+
                 {[
                   {
                     badge: language === "bn" ? "সিদ্ধ জ্যোতিষ সূত্র ও উপায়" : language === "hi" ? "सिद्ध ज्योतिष सूत्र एवं उपाय" : "Siddh Jyotish Sutras & Remedies",
@@ -2629,7 +2667,7 @@ export default function KundliPage() {
                     variant: "gems" as const,
                     centered: true,
                   },
-                ].map((sec, idx) => (
+                ].map((sec, idx, arr) => (
                   <LockedHeadingSection
                     key={`locked-sec-${idx}`}
                     badge={sec.badge}
@@ -2637,6 +2675,9 @@ export default function KundliPage() {
                     subtitle={sec.subtitle}
                     variant={sec.variant}
                     centered={sec.centered}
+                    ctaMode="included"
+                    sectionNumber={idx + 1}
+                    totalSections={arr.length}
                     unlockCoins={result.unlock_coins ?? kundliFeature?.coins ?? 50}
                     walletBalance={walletBalance}
                     language={language}

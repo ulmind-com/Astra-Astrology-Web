@@ -64,8 +64,9 @@ const COPY = {
     step2Ready: "Ready",
     step3Title: "3. Forever",
     step3Desc: "EN/BN/HI Free",
-    includedTitle: "What Unlocks Inside This Dossier",
-    noDoubleCharge: "One-time unlock per birth chart • Switch EN / BN / HI anytime with zero extra fee",
+    includedTitle: "All Included in One Single Unlock (No Extra Per-Section Fee)",
+    oneTimePill: "Pay Once = Unlocks ALL Sections Below Together",
+    noDoubleCharge: "One-time unlock per birth chart — unlocks the 5-Year BNN Timeline and ALL advanced sections below together forever, with zero per-section fees & free EN/BN/HI switching.",
     pdfCta: "Or Download Printed PDF Directly",
     pdfPreparing: "Preparing Printed PDF...",
   },
@@ -89,8 +90,9 @@ const COPY = {
     step2Ready: "প্রস্তুত",
     step3Title: "৩. আজীবন অ্যাক্সেস",
     step3Desc: "EN/BN/HI ফ্রি",
-    includedTitle: "আনলক করলেই যে বিশ্লেষণগুলো খুলে যাবে",
-    noDoubleCharge: "একটি ছকে মাত্র একবারই কয়েন কাটে • বাংলা/হিন্দি/ইংরেজি ভাষা বদলালে আর চার্জ লাগে না",
+    includedTitle: "একবার আনলকেই নিচের সবগুলো সেকশন একসাথে খুলবে (আলাদা চার্জ নেই)",
+    oneTimePill: "মাত্র ১ বার পেমেন্ট = নিচের সব সেকশন একসাথে আনলক",
+    noDoubleCharge: "একটি ছকে মাত্র একবারই কয়েন কাটে — উপরের ৫-বছরের BNN টাইমলাইন ও নিচের সব অ্যাডভান্সড সেকশন একসাথে আজীবনের জন্য খুলবে, ভাষা বদলালেও আর চার্জ লাগে না।",
     pdfCta: "অথবা সরাসরি প্রিন্টেড PDF ডাউনলোড করুন",
     pdfPreparing: "প্রিন্টেড PDF তৈরি হচ্ছে...",
   },
@@ -114,8 +116,9 @@ const COPY = {
     step2Ready: "पर्याप्त",
     step3Title: "3. स्थायी एक्सेस",
     step3Desc: "EN/BN/HI फ्री",
-    includedTitle: "अनलॉक करने पर मिलने वाले प्रीमियम विश्लेषण",
-    noDoubleCharge: "प्रति कुंडली केवल एक बार शुल्क • भाषा बदलने पर कोई अतिरिक्त शुल्क नहीं",
+    includedTitle: "एक ही बार अनलॉक में नीचे के सभी अनुभाग एक साथ खुलेंगे",
+    oneTimePill: "केवल 1 बार शुल्क = नीचे के सभी सेक्शन एक साथ अनलॉक",
+    noDoubleCharge: "प्रति कुंडली केवल एक बार कॉइन लगता है — ऊपर की 5-वर्षीय BNN टाइमलाइन व नीचे के सभी सेक्शन एक साथ आजीवन खुलेंगे, भाषा बदलने पर कोई अतिरिक्त शुल्क नहीं।",
     pdfCta: "या सीधे प्रिंटेड PDF डाउनलोड करें",
     pdfPreparing: "प्रिंटेड PDF तैयार हो रही है...",
   },
@@ -312,7 +315,10 @@ export function PreviewLockGate({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border-2 border-[#d9a441] bg-[#fffaf0] shadow-[0_24px_64px_-24px_rgba(92,16,16,0.38)]">
+    <div
+      id="preview-unlock-vault"
+      className="relative overflow-hidden rounded-3xl border-2 border-[#d9a441] bg-[#fffaf0] shadow-[0_24px_64px_-24px_rgba(92,16,16,0.38)] scroll-mt-24"
+    >
       {/* Top Royal Maroon & Gold Vault Bar */}
       <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 bg-gradient-to-r from-[#4b1111] via-[#701d1d] to-[#4b1111] px-4 sm:px-6 py-3 border-b-2 border-[#d9a441]/80 text-[#fff6df]">
         <div className="flex items-center gap-2.5">
@@ -486,6 +492,14 @@ export function PreviewLockGate({
 
             {/* Primary Unlock CTA + Optional Direct PDF CTA */}
             <div className="flex flex-col items-center gap-2.5 pt-1">
+              {unlockCoins > 0 && (
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-300/80 px-3.5 py-1 text-[11px] font-extrabold text-emerald-900">
+                  <CheckCircle2 className="size-3.5 text-emerald-600 shrink-0" />
+                  <span>
+                    {t.oneTimePill} ({unlockCoins} 🪙)
+                  </span>
+                </div>
+              )}
               <button
                 type="button"
                 disabled={unlocking}
@@ -568,32 +582,50 @@ export interface LockedHeadingSectionProps {
   unlocking?: boolean;
   onUnlock: () => void;
   centered?: boolean;
+  ctaMode?: "primary" | "included";
+  sectionNumber?: number;
+  totalSections?: number;
 }
 
 const SECTION_LOCK_COPY = {
   en: {
-    lockedBadge: "Locked Result",
-    ctaUnlock: "Unlock Full Result",
-    ctaLogin: "Login & Unlock",
-    ctaRecharge: "Add Coins & Unlock",
+    lockedBadge: "Full Report Unlock",
+    includedBadge: "Included in One-Time Full Unlock",
+    ctaUnlock: "Unlock Full Report Once",
+    ctaLogin: "Login & Unlock All",
+    ctaRecharge: "Add Coins & Unlock All",
+    ctaIncluded: "Included in Your Single Unlock • Jump to Unlock ↑",
     unlocking: "Unlocking...",
-    hint: "Heading preview • Full analysis unlocks with your report",
+    primaryHint: (coins: number) =>
+      `Pay ${coins} coins only ONCE — unlocks this timeline and ALL advanced sections below together (zero per-section fee).`,
+    includedHint: (coins: number) =>
+      `No extra coins per section — your single ${coins}-coin unlock opens this and every locked section together.`,
   },
   bn: {
-    lockedBadge: "ফলাফল লকড",
-    ctaUnlock: "সম্পূর্ণ ফলাফল আনলক করুন",
-    ctaLogin: "লগইন ও আনলক করুন",
-    ctaRecharge: "কয়েন রিচার্জ ও আনলক",
+    lockedBadge: "ফুল রিপোর্ট আনলক",
+    includedBadge: "একবার আনলকেই অন্তর্ভুক্ত (আলাদা চার্জ নেই)",
+    ctaUnlock: "সম্পূর্ণ রিপোর্ট একবার আনলক করুন",
+    ctaLogin: "লগইন করে সব আনলক করুন",
+    ctaRecharge: "কয়েন যোগ করে সব আনলক",
+    ctaIncluded: "একবার আনলকেই এটিও খুলবে • উপরের আনলক বক্সে যান ↑",
     unlocking: "আনলক হচ্ছে...",
-    hint: "শিরোনাম প্রিভিউ • আনলক করলে সম্পূর্ণ বিশ্লেষণ খুলে যাবে",
+    primaryHint: (coins: number) =>
+      `প্রতি সেকশনে আলাদা কয়েন লাগে না — মাত্র ১ বার ${coins} 🪙 খরচ করলেই এই টাইমলাইনসহ নিচের সব সেকশন একসাথে খুলে যাবে।`,
+    includedHint: (coins: number) =>
+      `এই সেকশনের জন্য আলাদা কোনো কয়েন লাগে না — উপরের একবারের ${coins} 🪙 আনলকেই সব ফলাফল একসাথে খুলবে।`,
   },
   hi: {
-    lockedBadge: "परिणाम लॉक्ड",
-    ctaUnlock: "सम्पूर्ण परिणाम अनलॉक करें",
-    ctaLogin: "लॉगिन व अनलॉक करें",
-    ctaRecharge: "कॉइन रिचार्ज व अनलॉक",
+    lockedBadge: "पूर्ण रिपोर्ट अनलॉक",
+    includedBadge: "एक बार अनलॉक में शामिल (कोई अलग शुल्क नहीं)",
+    ctaUnlock: "पूरी रिपोर्ट एक बार अनलॉक करें",
+    ctaLogin: "लॉगिन कर सभी अनलॉक करें",
+    ctaRecharge: "कॉइन जोड़ें और सभी खोलें",
+    ctaIncluded: "एक ही अनलॉक में शामिल • ऊपर अनलॉक बॉक्स पर जाएं ↑",
     unlocking: "अनलॉक हो रहा है...",
-    hint: "शीर्षक प्रिव्यू • अनलॉक करने पर पूरा विश्लेषण खुलेगा",
+    primaryHint: (coins: number) =>
+      `हर सेक्शन के लिए अलग कॉइन नहीं लगता — केवल 1 बार ${coins} 🪙 से यह टाइमलाइन व नीचे के सभी सेक्शन एक साथ खुलेंगे।`,
+    includedHint: (coins: number) =>
+      `इस अनुभाग का कोई अलग शुल्क नहीं है — ऊपर के एकमात्र ${coins} 🪙 अनलॉक से सभी परिणाम एक साथ खुल जाएंगे।`,
   },
 } as const;
 
@@ -609,34 +641,64 @@ export function LockedHeadingSection({
   unlocking = false,
   onUnlock,
   centered = false,
+  ctaMode = "included",
+  sectionNumber,
+  totalSections,
 }: LockedHeadingSectionProps) {
   const { isSignedIn } = useAuth();
   const c = SECTION_LOCK_COPY[language] ?? SECTION_LOCK_COPY.en;
   const needsRecharge = isSignedIn && unlockCoins > 0 && walletBalance < unlockCoins;
   const missingCoins = Math.max(0, unlockCoins - walletBalance);
+  const isPrimary = ctaMode === "primary";
 
   const ctaLabel = unlocking
     ? c.unlocking
+    : !isPrimary
+    ? c.ctaIncluded
     : !isSignedIn
     ? `${c.ctaLogin} (${unlockCoins} 🪙)`
     : needsRecharge
     ? `${c.ctaRecharge} (+${missingCoins} 🪙)`
     : `${c.ctaUnlock} (${unlockCoins} 🪙)`;
 
+  const handleClick = () => {
+    if (isPrimary) {
+      onUnlock();
+      return;
+    }
+    const vault = typeof document !== "undefined" ? document.getElementById("preview-unlock-vault") : null;
+    if (vault) {
+      vault.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    onUnlock();
+  };
+
   return (
     <div className="rounded-3xl border border-amber-200/80 bg-white p-5 sm:p-7 shadow-soft space-y-4">
       {/* Unblurred Crisp Heading & Subtitle so user sees exact upcoming insights */}
       <div className={`space-y-1.5 ${centered ? "text-center flex flex-col items-center" : ""}`}>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          {typeof sectionNumber === "number" && typeof totalSections === "number" && (
+            <span className="inline-flex items-center rounded-full bg-amber-100/90 border border-amber-300 px-2.5 py-0.5 text-[10px] font-black text-amber-950">
+              {String(sectionNumber).padStart(2, "0")} / {String(totalSections).padStart(2, "0")}
+            </span>
+          )}
           {badge && (
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
               <Sparkles className="size-3" />
               {badge}
             </span>
           )}
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#4b1111]/95 border border-[#d9a441]/70 px-2.5 py-0.5 text-[10px] font-extrabold text-[#fde08d]">
-            <Lock className="size-2.5" />
-            {c.lockedBadge}
+          <span
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border ${
+              isPrimary
+                ? "bg-[#4b1111]/95 border-[#d9a441]/70 text-[#fde08d]"
+                : "bg-emerald-50 border-emerald-300/80 text-emerald-900"
+            }`}
+          >
+            {isPrimary ? <Lock className="size-2.5" /> : <CheckCircle2 className="size-2.5 text-emerald-600" />}
+            {isPrimary ? c.lockedBadge : c.includedBadge}
           </span>
         </div>
 
@@ -738,22 +800,36 @@ export function LockedHeadingSection({
         </div>
 
         {/* Center Lock CTA */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#fffaf0]/60 backdrop-blur-[1.5px] p-4 text-center space-y-2">
-          <button
-            type="button"
-            disabled={unlocking}
-            onClick={onUnlock}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5a1414] via-[#832020] to-[#5a1414] hover:from-[#6b1919] hover:to-[#6b1919] border border-[#e5b654] px-5 py-2.5 text-xs sm:text-sm font-black text-[#fff8e1] shadow-md press transition-all cursor-pointer disabled:opacity-60"
-          >
-            {unlocking ? (
-              <RefreshCw className="size-3.5 animate-spin text-[#fde08d]" />
-            ) : (
-              <Lock className="size-3.5 text-[#fde08d]" />
-            )}
-            <span>{ctaLabel}</span>
-            <ArrowRight className="size-3.5 text-[#fde08d]" />
-          </button>
-          <p className="text-[11px] font-semibold text-[#5a3b2a]">{c.hint}</p>
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#fffaf0]/65 backdrop-blur-[1.5px] p-4 text-center space-y-2.5">
+          {isPrimary ? (
+            <button
+              type="button"
+              disabled={unlocking}
+              onClick={handleClick}
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5a1414] via-[#832020] to-[#5a1414] hover:from-[#6b1919] hover:to-[#6b1919] border border-[#e5b654] px-5 py-2.5 text-xs sm:text-sm font-black text-[#fff8e1] shadow-md press transition-all cursor-pointer disabled:opacity-60"
+            >
+              {unlocking ? (
+                <RefreshCw className="size-3.5 animate-spin text-[#fde08d]" />
+              ) : (
+                <Lock className="size-3.5 text-[#fde08d]" />
+              )}
+              <span>{ctaLabel}</span>
+              <ArrowRight className="size-3.5 text-[#fde08d]" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              disabled={unlocking}
+              onClick={handleClick}
+              className="inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-[#fff6df] border-2 border-[#d9a441] px-4 py-2 text-xs font-extrabold text-[#5a1414] shadow-sm press transition-all cursor-pointer disabled:opacity-60"
+            >
+              <ShieldCheck className="size-4 text-emerald-600 shrink-0" />
+              <span>{ctaLabel}</span>
+            </button>
+          )}
+          <p className="text-[11px] font-semibold text-[#5a3b2a] max-w-md leading-relaxed">
+            {isPrimary ? c.primaryHint(unlockCoins) : c.includedHint(unlockCoins)}
+          </p>
         </div>
       </div>
     </div>
