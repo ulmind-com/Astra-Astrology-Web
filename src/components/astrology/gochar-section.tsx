@@ -18,6 +18,7 @@ import {
 import { astrologyApi } from "@/lib/api";
 import { KundliDateInput } from "@/components/astrology/birth-datetime-inputs";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
+import { LockedHeadingSection } from "@/components/astrology/preview-lock-gate";
 import type {
   GocharBnnEventWindow,
   GocharCalculateResult,
@@ -31,6 +32,11 @@ interface GocharSectionProps {
   natalPayload: KundliCalculatePayload;
   chartStyle: "north" | "east" | "south" | "wheel";
   language: "en" | "bn" | "hi";
+  locked?: boolean;
+  unlockCoins?: number;
+  walletBalance?: number;
+  unlocking?: boolean;
+  onUnlock?: () => void;
 }
 
 const SIGN_NAMES: Record<"en" | "bn" | "hi", string[]> = {
@@ -177,6 +183,11 @@ export function GocharSection({
   natalPayload,
   chartStyle,
   language,
+  locked = false,
+  unlockCoins = 50,
+  walletBalance = 0,
+  unlocking = false,
+  onUnlock,
 }: GocharSectionProps) {
   const t = LABELS[language] || LABELS.en;
   const [transitDate, setTransitDate] = React.useState<string>(getTodayIsoDate);
@@ -204,12 +215,14 @@ export function GocharSection({
       natalPayload.ayanamsa,
       transitDate,
       language,
+      Boolean(locked),
     ],
     queryFn: () =>
       astrologyApi.calculateGochar({
         ...natalPayload,
         transit_date: transitDate,
         language,
+        ...(locked ? { kundli_preview: true, preview_mode: true } : {}),
       }),
     placeholderData: keepPreviousData,
   });
@@ -1082,13 +1095,39 @@ export function GocharSection({
           )}
 
           {/* 5-Year BNN & Parashari Double-Transit Year-by-Year Event Timeline */}
-          {((data.bnn_event_windows && data.bnn_event_windows.length > 0) ||
-            (data.bnn_yearly_timeline && data.bnn_yearly_timeline.length > 0)) && (
-            <BnnFiveYearTimeline
-              windows={data.bnn_event_windows ?? []}
-              yearly={data.bnn_yearly_timeline ?? []}
+          {(locked || data.is_locked || data.is_preview) && onUnlock ? (
+            <LockedHeadingSection
+              icon={<Calendar className="h-5 w-5 text-amber-700 shrink-0" />}
+              title={
+                language === "bn"
+                  ? "আগামী ৫ বছরের BNN ও ডাবল-ট্রানজিট জীবন-ঘটনা টাইমলাইন"
+                  : language === "hi"
+                    ? "आगामी 5 वर्षों की BNN एवं डबल-ट्रांजिट जीवन-घटना टाइमलाइन"
+                    : "5-Year BNN & Double-Transit Life-Event Timeline"
+              }
+              subtitle={
+                language === "bn"
+                  ? "বৃহস্পতি ও শনির ডাবল-ট্রানজিট এবং ভৃগু নন্দী নাড়ী (BNN) অনুযায়ী বিবাহ, চাকরি, সম্পত্তি ও স্বাস্থ্যের সময়সীমা"
+                  : language === "hi"
+                    ? "गुरु-शनि डबल-ट्रांजिट व भृगु नंदी नाड़ी (BNN) आधारित विवाह, करियर, संपत्ति एवं स्वास्थ्य समय-सीमा"
+                    : "Year-by-year Double-Transit (Jupiter + Saturn) & BNN event activation windows across 5 years"
+              }
+              variant="timeline"
+              unlockCoins={unlockCoins}
+              walletBalance={walletBalance}
               language={language}
+              unlocking={unlocking}
+              onUnlock={onUnlock}
             />
+          ) : (
+            ((data.bnn_event_windows && data.bnn_event_windows.length > 0) ||
+              (data.bnn_yearly_timeline && data.bnn_yearly_timeline.length > 0)) && (
+              <BnnFiveYearTimeline
+                windows={data.bnn_event_windows ?? []}
+                yearly={data.bnn_yearly_timeline ?? []}
+                language={language}
+              />
+            )
           )}
         </div>
       )}

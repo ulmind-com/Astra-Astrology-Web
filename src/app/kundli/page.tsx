@@ -56,7 +56,7 @@ import {
   houseMapToChartPlanets,
 } from "@/components/astrology/kundli-horosoft-sections";
 import { GocharSection } from "@/components/astrology/gochar-section";
-import { PreviewLockGate } from "@/components/astrology/preview-lock-gate";
+import { LockedHeadingSection, PreviewLockGate } from "@/components/astrology/preview-lock-gate";
 import { PlanetaryStrengthRadarChart } from "@/components/astrology/planetary-strength-radar-chart";
 import { consumePreviewDraft, savePreviewDraft } from "@/lib/preview-unlock-draft";
 import { CalculatorReportCta } from "@/components/reports/calculator-report-cta";
@@ -2286,51 +2286,15 @@ export default function KundliPage() {
                   />
                 </div>
 
-                {/* 2. Navamsa Chart (D9) — blurred & locked when in Preview Mode */}
+                {/* 2. Navamsa Chart (D9) — Always Visible Above Locked Section */}
                 <div className="w-full flex flex-col items-center relative">
-                  {result.is_locked || result.is_preview ? (
-                    <div className="relative w-full max-w-[340px] rounded-2xl border-2 border-dashed border-amber-300 bg-amber-50/40 p-5 text-center overflow-hidden">
-                      <div className="blur-[5px] opacity-55 pointer-events-none select-none">
-                        <KundliDiamondChart
-                          title={t.navamsaChartTitle}
-                          planets={result.d1_planets}
-                          ascSignNum={result.d1_asc_sign}
-                          isNavamsa={true}
-                          chartStyle={chartStyle}
-                        />
-                      </div>
-                      <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/75 backdrop-blur-xs p-4 space-y-2">
-                        <Lock className="size-8 text-amber-600" />
-                        <p className="font-bold text-sm text-stone-900">
-                          {language === "bn"
-                            ? "নবাংশ (D9) ও ১৬-বর্গ ছক লক"
-                            : language === "hi"
-                            ? "नवांश (D9) व षोडशवर्ग लॉक"
-                            : "Navamsa (D9) & 16 Charts Locked"}
-                        </p>
-                        <button
-                          type="button"
-                          disabled={unlocking}
-                          onClick={() => void handleUnlockFullKundli()}
-                          className="rounded-full bg-amber-500 hover:bg-amber-600 text-white px-4 py-1.5 text-xs font-extrabold shadow-sm cursor-pointer"
-                        >
-                          {language === "bn"
-                            ? `আনলক (${result.unlock_coins ?? kundliFeature?.coins ?? 20} 🪙)`
-                            : language === "hi"
-                            ? `अनलॉक (${result.unlock_coins ?? kundliFeature?.coins ?? 20} 🪙)`
-                            : `Unlock (${result.unlock_coins ?? kundliFeature?.coins ?? 20} 🪙)`}
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <KundliDiamondChart
-                      title={t.navamsaChartTitle}
-                      planets={result.d9_planets}
-                      ascSignNum={result.d9_asc_sign}
-                      isNavamsa={true}
-                      chartStyle={chartStyle}
-                    />
-                  )}
+                  <KundliDiamondChart
+                    title={t.navamsaChartTitle}
+                    planets={result.d9_planets}
+                    ascSignNum={result.d9_asc_sign}
+                    isNavamsa={true}
+                    chartStyle={chartStyle}
+                  />
                 </div>
               </div>
             </div>
@@ -2391,52 +2355,143 @@ export default function KundliPage() {
               </div>
             </div>
 
-            {(result.is_locked || result.is_preview) && lastPayload && (
-              <PreviewLockGate
-                tool="kundli"
-                payload={lastPayload}
-                unlockCoins={result.unlock_coins ?? kundliFeature?.coins ?? 50}
-                walletBalance={walletBalance}
-                language={language}
-                guestPreviewsRemaining={result.guest_previews_remaining}
-                unlocking={unlocking}
-                onUnlock={() => void handleUnlockFullKundli()}
-                pdfCoins={kundliPdfFeature?.coins ?? result.pdf_coins ?? 50}
-                pdfBusy={downloadingPdf}
-                onDownloadPdf={!kundliPdfFeature || kundliPdfFeature.enabled !== false ? handleDownloadPdf : undefined}
-                title={
-                  language === "bn"
-                    ? "সম্পূর্ণ জন্মকুণ্ডলী ও দশা-যোগ-প্রতিকার আনলক করুন"
-                    : language === "hi"
-                    ? "सम्पूर्ण जन्मकुंडली, दशा, योग व उपाय अनलॉक करें"
-                    : "Unlock Complete Vedic Kundli Dossier"
-                }
-                description={
-                  language === "bn"
-                    ? "আপনি লগ্ন (D1) ছক, পঞ্চাঙ্গ ও প্রাথমিক গ্রহ অবস্থান দেখেছেন। নিচের সব প্রিমিয়াম বিশ্লেষণ দেখতে লগইন ও আনলক করুন।"
-                    : language === "hi"
-                    ? "आपने लग्न (D1) चार्ट, पंचांग व ग्रह स्थिति देख ली है। नीचे के सभी प्रीमियम विश्लेषण देखने हेतु अनलॉक करें।"
-                    : "You've viewed your D1 Lagna chart, Panchang summary, and planetary positions. Login and unlock to access the complete horoscope."
-                }
-                highlights={
-                  language === "bn"
-                    ? ["নবাংশ D9 ও ১৬ বর্গ", "বিংশোত্তরী ও যোগিনী দশা", "অষ্টকবর্গ ও ষড়বল", "মাঙ্গলিক, যোগ ও দোষ", "KP, লাল কিতাব ও প্রতিকার", "লাইফ টপিক ডসিয়ার"]
-                    : language === "hi"
-                    ? ["नवांश D9 व षोडशवर्ग", "विंशोत्तरी व योगिनी दशा", "अष्टकवर्ग व षड्बल", "मांगलिक, योग व दोष", "KP, लाल किताब व उपाय", "लाइफ टॉपिक रिपोर्ट"]
-                    : ["Navamsa D9 & Shodashvarga", "Vimshottari & Yogini Dashas", "Ashtakavarga & Shadbala", "Yogas & Dosha Analysis", "KP System & Remedies", "Life Topic Dossiers"]
-                }
-              />
-            )}
-
-            {!(result.is_locked || result.is_preview) && (
-              <>
+            {/* Gochar Section (Top Transits, Sade Sati & Ashtakavarga UNLOCKED; 5-Year BNN Timeline LOCKED in Preview) */}
             {lastPayload && (
               <GocharSection
                 natalPayload={lastPayload}
                 chartStyle={chartStyle}
                 language={language}
+                locked={Boolean(result.is_locked || result.is_preview)}
+                unlockCoins={result.unlock_coins ?? kundliFeature?.coins ?? 50}
+                walletBalance={walletBalance}
+                unlocking={unlocking}
+                onUnlock={() => void handleUnlockFullKundli()}
               />
             )}
+
+            {(result.is_locked || result.is_preview) && lastPayload && (
+              <div className="space-y-8">
+                <PreviewLockGate
+                  tool="kundli"
+                  payload={lastPayload}
+                  unlockCoins={result.unlock_coins ?? kundliFeature?.coins ?? 50}
+                  walletBalance={walletBalance}
+                  language={language}
+                  guestPreviewsRemaining={result.guest_previews_remaining}
+                  unlocking={unlocking}
+                  onUnlock={() => void handleUnlockFullKundli()}
+                  pdfCoins={kundliPdfFeature?.coins ?? result.pdf_coins ?? 50}
+                  pdfBusy={downloadingPdf}
+                  onDownloadPdf={!kundliPdfFeature || kundliPdfFeature.enabled !== false ? handleDownloadPdf : undefined}
+                  title={
+                    language === "bn"
+                      ? "আগামী ৫ বছরের BNN টাইমলাইন ও সম্পূর্ণ কুণ্ডলী আনলক করুন"
+                      : language === "hi"
+                      ? "आगामी 5 वर्षों की BNN टाइमलाइन व सम्पूर्ण कुंडली अनलॉक करें"
+                      : "Unlock 5-Year BNN Timeline & Complete Vedic Kundli"
+                  }
+                  description={
+                    language === "bn"
+                      ? "আপনি লগ্ন (D1), নবাংশ (D9), গ্রহ অবস্থান ও বর্তমান গোচর-অষ্টকবর্গ দেখেছেন। নিচের প্রতিটি অ্যাডভান্সড সেকশনের শিরোনাম দেখতে পাচ্ছেন — সম্পূর্ণ ফলাফল আনলক করতে লগইন ও আনলক করুন।"
+                      : language === "hi"
+                      ? "आपने लग्न (D1), नवांश (D9), ग्रह स्थिति व वर्तमान गोचर-अष्टकवर्ग देख लिया है। नीचे सभी एडवांस्ड सेक्शन के शीर्षक दिख रहे हैं — पूर्ण परिणाम देखने हेतु अनलॉक करें।"
+                      : "You've viewed D1 Lagna, Navamsa D9, Planetary Positions, and live Gochar/Ashtakavarga. All advanced sections below show their headings — login & unlock to reveal every prediction."
+                  }
+                  highlights={
+                    language === "bn"
+                      ? ["৫ বছরের BNN টাইমলাইন", "সিদ্ধ সূত্র ও অ্যাস্ট্রো-বাস্তু", "৬টি লাইফ টপিক ডসিয়ার", "বিংশোত্তরী ও কালচক্র দশা", "১৬ বর্গ, ষড়বল ও অষ্টকবর্গ", "যোগ, দোষ ও রত্ন প্রতিকার"]
+                      : language === "hi"
+                      ? ["5-वर्षीय BNN टाइमलाइन", "सिद्ध सूत्र व एस्ट्रो-वास्तु", "6 लाइफ टॉपिक रिपोर्ट", "विंशोत्तरी व कालचक्र दशा", "16 वर्ग, षड्बल व अष्टकवर्ग", "योग, दोष व रत्न उपाय"]
+                      : ["5-Year BNN Timeline", "Siddh Sutras & Astro-Vastu", "6 Life Topic Dossiers", "Vimshottari & Kalachakra Dasha", "16 Vargas & Shadbala", "Yogas, Doshas & Remedies"]
+                  }
+                />
+
+                {[
+                  {
+                    badge: language === "bn" ? "সিদ্ধ জ্যোতিষ সূত্র ও উপায়" : language === "hi" ? "सिद्ध ज्योतिष सूत्र एवं उपाय" : "Siddh Jyotish Sutras & Remedies",
+                    title: language === "bn" ? "জন্মকুণ্ডলি ভিত্তিক বিশেষ সূত্র, স্বাস্থ্য যোগ, অ্যাস্ট্রো-বাস্তু ও প্রতিকার" : language === "hi" ? "जन्मकुंडली आधारित विशेष सूत्र, स्वास्थ्य योग, एस्ट्रो-वास्तु एवं उपाय" : "Chart-Verified House Sutras, Health Yogas, Astro-Vastu & Remedies",
+                    variant: "cards" as const,
+                  },
+                  {
+                    badge: language === "bn" ? "জীবন-ক্ষেত্র বিশেষ বিশ্লেষণ" : language === "hi" ? "जीवन-क्षेत्र विशेष विश्लेषण" : "Deep Life Topic Dossiers",
+                    title: language === "bn" ? "ভালোবাসা ও বিবাহ, ধন, কর্মজীবন, স্বাস্থ্য, বিদেশ ও আধ্যাত্মিক বিশ্লেষণ" : language === "hi" ? "प्रेम, धन, करियर, स्वास्थ्य, विदेश एवं आध्यात्मिक विश्लेषण" : "Love, Wealth, Career, Health, Foreign & Spiritual Blueprints",
+                    variant: "cards" as const,
+                  },
+                  {
+                    badge: language === "bn" ? "পরাশর, জৈমিনি ও BNN" : language === "hi" ? "पराशर, जैमिनी व BNN" : "Parashari, Jaimini & BNN",
+                    title: language === "bn" ? "ষোড়শবর্গ (D1–D60), ষড়বল, অবকহড়া, জৈমিনি কারক ও গ্রহ দৃষ্টি" : language === "hi" ? "षोडशवर्ग (D1–D60), षड्बल, अवकहड़ा, जैमिनी कारक व ग्रह दृष्टि" : "Shodashvarga (D1–D60), Shadbala, Avakhada, Jaimini & Graha Drishti",
+                    variant: "charts" as const,
+                  },
+                  {
+                    title: t.houseTableTitle,
+                    variant: "table" as const,
+                    centered: true,
+                  },
+                  {
+                    title: t.dignitiesTableTitle,
+                    subtitle: t.dignitiesTableSub,
+                    variant: "table" as const,
+                    centered: true,
+                  },
+                  {
+                    title: t.housesSynthesisTitle,
+                    subtitle: t.housesSynthesisSub,
+                    variant: "cards" as const,
+                    centered: true,
+                  },
+                  {
+                    title: t.vimshottariDashaTitle,
+                    variant: "table" as const,
+                    centered: true,
+                  },
+                  {
+                    title: t.divisionalChartsTitle,
+                    variant: "charts" as const,
+                    centered: true,
+                  },
+                  {
+                    title: t.yogaAnalysisTitle,
+                    variant: "cards" as const,
+                    centered: true,
+                  },
+                  {
+                    title: t.extendedYogasTitle,
+                    subtitle: t.extendedYogasSub,
+                    variant: "cards" as const,
+                    centered: true,
+                  },
+                  {
+                    title: t.doshasAnalysisTitle,
+                    subtitle: t.doshasAnalysisSub,
+                    variant: "cards" as const,
+                    centered: true,
+                  },
+                  {
+                    title: t.remediesTitle,
+                    subtitle: t.remediesSub,
+                    variant: "gems" as const,
+                    centered: true,
+                  },
+                ].map((sec, idx) => (
+                  <LockedHeadingSection
+                    key={`locked-sec-${idx}`}
+                    badge={sec.badge}
+                    title={sec.title}
+                    subtitle={sec.subtitle}
+                    variant={sec.variant}
+                    centered={sec.centered}
+                    unlockCoins={result.unlock_coins ?? kundliFeature?.coins ?? 50}
+                    walletBalance={walletBalance}
+                    language={language}
+                    unlocking={unlocking}
+                    onUnlock={() => void handleUnlockFullKundli()}
+                  />
+                ))}
+              </div>
+            )}
+
+            {!(result.is_locked || result.is_preview) && (
+              <>
 
             {result.siddh_sutras && (
               <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">

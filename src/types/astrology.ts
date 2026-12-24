@@ -3231,6 +3231,8 @@ export interface GocharCalculatePayload extends KundliCalculatePayload {
   transit_time?: string;
   transit_timezone_name?: string;
   ingress_days?: number;
+  kundli_preview?: boolean;
+  preview_mode?: boolean;
 }
 
 export interface GocharPlanetItem {
@@ -3568,6 +3570,8 @@ export interface GocharCalculateResult {
   summary_en: string;
   summary_bn: string;
   summary_hi: string;
+  is_preview?: boolean;
+  is_locked?: boolean;
 }
 
 export interface LiveGocharPlanetItem {

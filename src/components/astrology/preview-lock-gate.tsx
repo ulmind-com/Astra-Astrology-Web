@@ -555,3 +555,207 @@ export function PreviewLockGate({
     </div>
   );
 }
+
+export interface LockedHeadingSectionProps {
+  badge?: string;
+  title: string;
+  subtitle?: string;
+  icon?: React.ReactNode;
+  variant?: "timeline" | "table" | "cards" | "charts" | "gems";
+  unlockCoins: number;
+  walletBalance: number;
+  language?: "en" | "bn" | "hi";
+  unlocking?: boolean;
+  onUnlock: () => void;
+  centered?: boolean;
+}
+
+const SECTION_LOCK_COPY = {
+  en: {
+    lockedBadge: "Locked Result",
+    ctaUnlock: "Unlock Full Result",
+    ctaLogin: "Login & Unlock",
+    ctaRecharge: "Add Coins & Unlock",
+    unlocking: "Unlocking...",
+    hint: "Heading preview • Full analysis unlocks with your report",
+  },
+  bn: {
+    lockedBadge: "ফলাফল লকড",
+    ctaUnlock: "সম্পূর্ণ ফলাফল আনলক করুন",
+    ctaLogin: "লগইন ও আনলক করুন",
+    ctaRecharge: "কয়েন রিচার্জ ও আনলক",
+    unlocking: "আনলক হচ্ছে...",
+    hint: "শিরোনাম প্রিভিউ • আনলক করলে সম্পূর্ণ বিশ্লেষণ খুলে যাবে",
+  },
+  hi: {
+    lockedBadge: "परिणाम लॉक्ड",
+    ctaUnlock: "सम्पूर्ण परिणाम अनलॉक करें",
+    ctaLogin: "लॉगिन व अनलॉक करें",
+    ctaRecharge: "कॉइन रिचार्ज व अनलॉक",
+    unlocking: "अनलॉक हो रहा है...",
+    hint: "शीर्षक प्रिव्यू • अनलॉक करने पर पूरा विश्लेषण खुलेगा",
+  },
+} as const;
+
+export function LockedHeadingSection({
+  badge,
+  title,
+  subtitle,
+  icon,
+  variant = "cards",
+  unlockCoins,
+  walletBalance,
+  language = "en",
+  unlocking = false,
+  onUnlock,
+  centered = false,
+}: LockedHeadingSectionProps) {
+  const { isSignedIn } = useAuth();
+  const c = SECTION_LOCK_COPY[language] ?? SECTION_LOCK_COPY.en;
+  const needsRecharge = isSignedIn && unlockCoins > 0 && walletBalance < unlockCoins;
+  const missingCoins = Math.max(0, unlockCoins - walletBalance);
+
+  const ctaLabel = unlocking
+    ? c.unlocking
+    : !isSignedIn
+    ? `${c.ctaLogin} (${unlockCoins} 🪙)`
+    : needsRecharge
+    ? `${c.ctaRecharge} (+${missingCoins} 🪙)`
+    : `${c.ctaUnlock} (${unlockCoins} 🪙)`;
+
+  return (
+    <div className="rounded-3xl border border-amber-200/80 bg-white p-5 sm:p-7 shadow-soft space-y-4">
+      {/* Unblurred Crisp Heading & Subtitle so user sees exact upcoming insights */}
+      <div className={`space-y-1.5 ${centered ? "text-center flex flex-col items-center" : ""}`}>
+        <div className="flex flex-wrap items-center gap-2">
+          {badge && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+              <Sparkles className="size-3" />
+              {badge}
+            </span>
+          )}
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#4b1111]/95 border border-[#d9a441]/70 px-2.5 py-0.5 text-[10px] font-extrabold text-[#fde08d]">
+            <Lock className="size-2.5" />
+            {c.lockedBadge}
+          </span>
+        </div>
+
+        <h3
+          className={`text-xl sm:text-2xl font-serif font-bold text-[#2D1A10] flex items-center gap-2 ${
+            centered ? "justify-center" : ""
+          }`}
+        >
+          {icon}
+          <span>{title}</span>
+        </h3>
+
+        {subtitle && (
+          <p className={`text-xs sm:text-sm text-[#6E5340] leading-relaxed ${centered ? "max-w-2xl" : ""}`}>
+            {subtitle}
+          </p>
+        )}
+      </div>
+
+      {/* Blurred Result Body + Frosted Lock Overlay */}
+      <div className="relative overflow-hidden rounded-2xl border border-amber-200/80 bg-gradient-to-b from-amber-50/40 via-[#fffcf5] to-amber-50/50">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none blur-[6px] opacity-60 p-4 sm:p-5 space-y-3"
+        >
+          {variant === "timeline" && (
+            <>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {[2026, 2027, 2028, 2029, 2030, 2031].map((yr) => (
+                  <div key={yr} className="rounded-xl border border-amber-200 bg-white/90 p-3.5 space-y-2">
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm font-bold text-stone-800">{yr}</span>
+                      <span className="h-4 w-16 rounded-full bg-amber-200/80" />
+                    </div>
+                    <div className="flex gap-1.5">
+                      <span className="h-4 w-24 rounded bg-emerald-200/70" />
+                      <span className="h-4 w-20 rounded bg-emerald-200/60" />
+                    </div>
+                    <div className="h-2.5 w-full rounded bg-stone-400/50" />
+                    <div className="h-2.5 w-5/6 rounded bg-stone-400/45" />
+                    <div className="h-2.5 w-3/4 rounded bg-stone-400/45" />
+                  </div>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {Array.from({ length: 7 }).map((_, idx) => (
+                  <span key={idx} className="h-6 w-20 rounded-full bg-amber-200/80" />
+                ))}
+              </div>
+            </>
+          )}
+
+          {variant === "table" && (
+            <div className="space-y-2">
+              <div className="h-9 rounded-xl bg-amber-200/75" />
+              {Array.from({ length: 5 }).map((_, idx) => (
+                <div key={idx} className="grid grid-cols-6 gap-2 rounded-lg bg-white/90 p-2.5 border border-amber-100">
+                  {Array.from({ length: 6 }).map((__, col) => (
+                    <div key={col} className="h-3 rounded bg-stone-400/50" />
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+
+          {variant === "charts" && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <div className="mx-auto flex size-44 items-center justify-center rounded-2xl border border-amber-300 bg-white/90 p-3">
+                <svg viewBox="0 0 120 120" className="size-36 text-amber-700/55" fill="none" stroke="currentColor" strokeWidth="1.6">
+                  <rect x="4" y="4" width="112" height="112" rx="4" />
+                  <line x1="4" y1="4" x2="116" y2="116" />
+                  <line x1="116" y1="4" x2="4" y2="116" />
+                  <polygon points="60,4 116,60 60,116 4,60" />
+                </svg>
+              </div>
+              <div className="space-y-2.5">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div key={i} className="h-9 rounded-xl bg-white/90 border border-amber-200/80 p-2.5 flex items-center gap-2">
+                    <span className="h-3 w-24 rounded bg-amber-400/60" />
+                    <span className="h-3 flex-1 rounded bg-stone-400/45" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {(variant === "cards" || variant === "gems") && (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {Array.from({ length: 3 }).map((_, idx) => (
+                <div key={idx} className="rounded-xl border border-amber-200 bg-white/90 p-4 space-y-2.5">
+                  <div className="h-4 w-28 rounded bg-amber-700/40" />
+                  <div className="h-3 w-full rounded bg-stone-400/45" />
+                  <div className="h-3 w-5/6 rounded bg-stone-400/45" />
+                  <div className="h-3 w-2/3 rounded bg-stone-400/45" />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Center Lock CTA */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#fffaf0]/60 backdrop-blur-[1.5px] p-4 text-center space-y-2">
+          <button
+            type="button"
+            disabled={unlocking}
+            onClick={onUnlock}
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#5a1414] via-[#832020] to-[#5a1414] hover:from-[#6b1919] hover:to-[#6b1919] border border-[#e5b654] px-5 py-2.5 text-xs sm:text-sm font-black text-[#fff8e1] shadow-md press transition-all cursor-pointer disabled:opacity-60"
+          >
+            {unlocking ? (
+              <RefreshCw className="size-3.5 animate-spin text-[#fde08d]" />
+            ) : (
+              <Lock className="size-3.5 text-[#fde08d]" />
+            )}
+            <span>{ctaLabel}</span>
+            <ArrowRight className="size-3.5 text-[#fde08d]" />
+          </button>
+          <p className="text-[11px] font-semibold text-[#5a3b2a]">{c.hint}</p>
+        </div>
+      </div>
+    </div>
+  );
+}
