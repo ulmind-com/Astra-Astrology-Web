@@ -656,7 +656,7 @@ export function Palm3DViewer({
             <p className="text-[10px] text-white/70">
               {language === "bn"
                 ? "৩৬০° ড্র্যাগ রোটেশন · মিলিমিটার পর্বত উচ্চতা · সারফেস রিলিফ"
-                : "360° Drag Orbit · Millimeter Mount Elevations · Surface Heatmap"}
+                : language === "hi" ? "360° घुमाएँ · पर्वतों की ऊँचाई (मिमी) · सतह का उभार" : "360° Drag Orbit · Millimeter Mount Elevations · Surface Heatmap"}
             </p>
           </div>
         </div>
@@ -672,7 +672,7 @@ export function Palm3DViewer({
             )}
           >
             <Mountain className="size-3.5" />
-            <span>{language === "bn" ? "৩ডি রিলিফ" : "3D Relief"}</span>
+            <span>{language === "bn" ? "৩ডি রিলিফ" : language === "hi" ? "3D उभार" : "3D Relief"}</span>
           </button>
 
           <button
@@ -684,7 +684,7 @@ export function Palm3DViewer({
             )}
           >
             <Layers className="size-3.5" />
-            <span>{language === "bn" ? "ওয়্যারফ্রেম" : "Wireframe"}</span>
+            <span>{language === "bn" ? "ওয়্যারফ্রেম" : language === "hi" ? "जाल दृश्य" : "Wireframe"}</span>
           </button>
 
           <button
@@ -696,7 +696,7 @@ export function Palm3DViewer({
             )}
           >
             <Activity className="size-3.5" />
-            <span>{language === "bn" ? "মঙ্গল তল" : "Mars Cup"}</span>
+            <span>{language === "bn" ? "মঙ্গল তল" : language === "hi" ? "मंगल तल" : "Mars Cup"}</span>
           </button>
         </div>
       </div>
@@ -715,10 +715,10 @@ export function Palm3DViewer({
 
         {/* On-screen 3D Controls HUD */}
         <div className="pointer-events-none absolute left-4 top-4 flex flex-col gap-1 text-[10px] font-mono text-cyan-300/80 bg-black/60 p-2.5 rounded-xl border border-white/10 backdrop-blur-xs">
-          <span>YAW: {(rotY * (180 / Math.PI)).toFixed(0)}°</span>
-          <span>PITCH: {(rotX * (180 / Math.PI)).toFixed(0)}°</span>
-          <span>ZOOM: {(zoom * 100).toFixed(0)}%</span>
-          <span className="text-emerald-400">STATUS: 360° 3D ORBIT ACTIVE</span>
+          <span>{language === "bn" ? "ঘোরানো" : language === "hi" ? "घुमाव" : "Turn"}: {(rotY * (180 / Math.PI)).toFixed(0)}°</span>
+          <span>{language === "bn" ? "কাত" : language === "hi" ? "झुकाव" : "Tilt"}: {(rotX * (180 / Math.PI)).toFixed(0)}°</span>
+          <span>{language === "bn" ? "জুম" : language === "hi" ? "ज़ूम" : "Zoom"}: {(zoom * 100).toFixed(0)}%</span>
+          <span className="text-emerald-400">{language === "bn" ? "৩৬০° ঘোরানো চালু" : language === "hi" ? "360° घुमाव चालू" : "360° view on"}</span>
         </div>
 
         {/* Zoom & Reset Buttons */}
@@ -759,7 +759,7 @@ export function Palm3DViewer({
             <Orbit className="size-3.5 text-cyan-400 animate-spin" />
             {language === "bn"
               ? "হাতটি ৩৬০° কোণে ঘুরিয়ে দেখতে মাউস বা টাচ টেনে নিন"
-              : "Drag with mouse or touch to rotate 360° in 3D"}
+              : language === "hi" ? "माउस या उंगली से खींचकर हाथ को 360° घुमाएँ" : "Drag with mouse or touch to rotate 360° in 3D"}
           </span>
         </div>
       </div>
@@ -788,7 +788,7 @@ export function Palm3DViewer({
                 >
                   {meta.sym}
                 </span>
-                <span>{language === "bn" ? meta.nameBn : meta.nameEn}</span>
+                <span>{language === "bn" ? meta.nameBn : language === "hi" ? meta.nameHi : meta.nameEn}</span>
                 <span className="font-mono text-cyan-300">+{elev.toFixed(1)}mm</span>
               </button>
             );

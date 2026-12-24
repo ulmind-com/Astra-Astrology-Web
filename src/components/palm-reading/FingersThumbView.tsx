@@ -44,7 +44,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
       thumb_length_ratio: 0.88,
       thumb_class_en: "2000cc Executive Engine (Strong Leadership & Willpower)",
       thumb_class_bn: "২০০০ সিসি এক্সিকিউটিভ ইঞ্জিন (আইএএস বা উচ্চপদস্থ সংকল্প)",
-      thumb_class_hi: "2000cc उच्च प्रशासनिक इंजन (प्रखर इच्छाशक्ति व नेतृत्व)",
+      thumb_class_hi: "2000 सीसी उच्च प्रशासनिक इंजन (प्रखर इच्छाशक्ति व नेतृत्व)",
       thumb_meaning_en:
         "Long resolute thumb reaching well up the lower phalanx of Jupiter. Signifies commanding authority, tenacity, and unshakeable self-reliance.",
       thumb_meaning_bn:
@@ -90,7 +90,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
             {language === "bn"
               ? "রাহুল শর্মা এবং প্রাচীন সমুদ্রিক শাস্ত্রের সূত্রানুসারে বৃদ্ধাঙ্গুষ্ঠ হলো ব্যক্তির অন্তরের মূল ইঞ্জিন (৮০০ সিসি বনাম ২০০০ সিসি সংকল্প)। এছাড়া তর্জনী-অনামিকার ২ডি:৪ডি অনুপাত ও নখের অর্ধচন্দ্র জাতকের হরমোনাল মেজাজ ও জীবনীশক্তি নিশ্চিত করে।"
               : language === "hi"
-              ? "सामुद्रिक शास्त्र के अनुसार अंगूठा व्यक्ति की आंतरिक शक्ति का मुख्य इंजन है (800cc बनाम 2000cc संकल्प)। इसके अलावा 2D:4D अनुपात और नख का अर्धचंद्र व्यक्ति की मानसिक व शारीरिक ऊर्जा को प्रमाणित करते हैं।"
+              ? "सामुद्रिक शास्त्र के अनुसार अंगूठा व्यक्ति की आंतरिक शक्ति का मुख्य इंजन है (800 सीसी बनाम 2000 सीसी संकल्प)। इसके अलावा 2D:4D अनुपात और नख का अर्धचंद्र व्यक्ति की मानसिक व शारीरिक ऊर्जा को प्रमाणित करते हैं।"
               : "Derived from Rahul Sharma's chiromancy teachings and classical texts: the thumb serves as the person's internal drive engine, complemented by the hormonal 2D:4D digit ratio and lunula metabolic crescent."}
           </p>
         </div>
@@ -106,7 +106,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
               {language === "bn" ? "বৃদ্ধাঙ্গুষ্ঠ লঞ্চপ্যাড ইঞ্জিন" : language === "hi" ? "अंगूठा इंजन क्षमता" : "Thumb Engine Launchpad"}
             </span>
             <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-black text-brand-900">
-              {analysis.thumb_length_ratio.toFixed(2)}x {language === "bn" ? "অনুপাত" : "Ratio"}
+              {analysis.thumb_length_ratio.toFixed(2)}x {language === "bn" ? "অনুপাত" : language === "hi" ? "अनुपात" : "Ratio"}
             </span>
           </div>
 
@@ -194,14 +194,14 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
               {analysis.digit_ratio_2d_4d > 1.0
                 ? language === "bn"
                   ? "উচ্চ সহানুভূতি, যোগাযোগ ও সামাজিক বুদ্ধিমত্তা বিশিষ্ট। সংঘাত পরিহার করে পারস্পরিক সমঝোতায় বিশ্বাসী।"
-                  : "High empathy, verbal agility, and cooperative negotiation style."
+                  : language === "hi" ? "गहरी सहानुभूति, वाणी में कुशलता और मिल-जुलकर समाधान निकालने का स्वभाव।" : "High empathy, verbal agility, and cooperative negotiation style."
                 : analysis.digit_ratio_2d_4d < 0.96
                 ? language === "bn"
                   ? "উচ্চ প্রতিযোগিতা প্রবণতা, তাৎক্ষণিক ঝুঁকি নেওয়ার সাহস এবং খেলাধুলা বা ব্যবসায়ী নেতৃত্বে শ্রেষ্ঠত্ব।"
-                  : "Competitive instinct, rapid spatial awareness, and decisive entrepreneurial leadership."
+                  : language === "hi" ? "प्रतिस्पर्धी स्वभाव, तुरंत जोखिम लेने का साहस और व्यापार या खेल में दृढ़ नेतृत्व।" : "Competitive instinct, rapid spatial awareness, and decisive entrepreneurial leadership."
                 : language === "bn"
                 ? "বাস্তববুদ্ধি ও আবেগের চমৎকার সমন্বয়। পরিস্থিতির সাথে খাপ খাইয়ে নেতৃত্ব দেওয়ার সুষম ক্ষমতা।"
-                : "Harmonious equilibrium between strategic assertion and emotional attunement."}
+                : language === "hi" ? "व्यावहारिक बुद्धि और भावनाओं का सुंदर संतुलन।" : "Harmonious equilibrium between strategic assertion and emotional attunement."}
             </p>
           </div>
         </div>
@@ -270,7 +270,9 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
                 <span className="text-xs font-extrabold text-foreground text-right">
                   {language === "bn"
                     ? analysis.cognitive_pace_bn || analysis.cognitive_pace_en
-                    : analysis.cognitive_pace_en}
+                    : language === "hi"
+                      ? analysis.cognitive_pace_hi || analysis.cognitive_pace_en
+                      : analysis.cognitive_pace_en}
                 </span>
               </div>
             )}
@@ -278,9 +280,9 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
 
           <p className="text-[11px] text-muted-foreground leading-relaxed">
             {language === "bn"
-              ? "নমনীয় বৃদ্ধাঙ্গুষ্ঠ জাতককে বহুমুখী কাজে দক্ষ (Multitasker) এবং নতুন পরিবেশে দ্রুত খাপ খাইয়ে নিতে সাহায্য করে। অন্যদিকে উন্মুক্ত আঙুল স্বাধীন চিন্তাভাবনা নির্দেশ করে।"
+              ? "নমনীয় বৃদ্ধাঙ্গুষ্ঠ জাতককে বহুমুখী কাজে দক্ষ এবং নতুন পরিবেশে দ্রুত খাপ খাইয়ে নিতে সাহায্য করে। অন্যদিকে উন্মুক্ত আঙুল স্বাধীন চিন্তাভাবনা নির্দেশ করে।"
               : language === "hi"
-              ? "लचीला अंगूठा बहुआयामी प्रतिभा (Multitasker) और नए परिवेश में सामंजस्य की क्षमता देता है। खुली उंगलियां स्वतंत्र सोच का प्रमाण हैं।"
+              ? "लचीला अंगूठा बहुआयामी प्रतिभा और नए परिवेश में सामंजस्य की क्षमता देता है। खुली उंगलियां स्वतंत्र सोच का प्रमाण हैं।"
               : "Backward flexibility reflects high cognitive versatility and adaptability, while natural finger spread indicates boldness and uninhibited expression."}
           </p>
         </div>
@@ -293,7 +295,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
               {language === "bn" ? "নখের অর্ধচন্দ্র (লুনুলা) বিচার" : language === "hi" ? "नख अर्धचंद्र (लूनुला) विचार" : "Nail Lunula Crescent"}
             </span>
             <span className="rounded-full bg-rose-100 px-2.5 py-0.5 text-xs font-black text-rose-900">
-              {analysis.lunula_score}% {language === "bn" ? "সূচক" : "Index"}
+              {analysis.lunula_score}% {language === "bn" ? "সূচক" : language === "hi" ? "सूचकांक" : "Index"}
             </span>
           </div>
 
@@ -307,7 +309,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
             </h4>
             <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
               {language === "bn"
-                ? "শাস্ত্রীয় স্বাস্থ্য পামিস্ট্রি অনুসারে নখের গোড়ার শুভ্র অর্ধচন্দ্র (Lunula) রক্তসঞ্চালন, থাইরয়েড ও স্নায়বিক সজীবতা নির্দেশ করে। এটি পরিপুষ্ট থাকলে জীবনীশক্তি অটুট থাকে।"
+                ? "শাস্ত্রীয় স্বাস্থ্য পামিস্ট্রি অনুসারে নখের গোড়ার শুভ্র অর্ধচন্দ্র রক্তসঞ্চালন, থাইরয়েড ও স্নায়বিক সজীবতা নির্দেশ করে। এটি পরিপুষ্ট থাকলে জীবনীশক্তি অটুট থাকে।"
                 : language === "hi"
                 ? "स्वास्थ्य हस्तरेखा के अनुसार नख के मूल में श्वेत अर्धचंद्र (लूनुला) रक्तसंचार, चयापचय व तंत्रिका तंत्र की प्राणवान अवस्था को प्रकट करता है।"
                 : "According to classical Health Palmistry, a distinct milky lunula on the thumb and primary fingers denotes vigorous cellular metabolism, strong thyroid vitality, and balanced cardiac circulation."}

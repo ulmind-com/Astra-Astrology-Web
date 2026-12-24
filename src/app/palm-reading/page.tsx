@@ -81,7 +81,7 @@ import {
   type PalmStatus,
 } from "@/lib/palm-measure";
 import { palmHint } from "@/lib/palm-hints";
-import { localizePalmSections } from "@/lib/palm-localize";
+import { localizePalmScan } from "@/lib/palm-localize";
 import { SteadyHold } from "@/lib/steady-hold";
 import {
   PALM_TRANSLATIONS,
@@ -272,6 +272,7 @@ export default function PalmReadingPage() {
 
   const { language, setLanguage } = useLanguage();
   const t = PALM_TRANSLATIONS[language];
+  const mm = language === "bn" ? "মিমি" : language === "hi" ? "मिमी" : "mm";
 
   const [availability, setAvailability] = React.useState<PalmReadingAvailability | null>(null);
   const [preview, setPreview] = React.useState<string | null>(null);
@@ -279,7 +280,7 @@ export default function PalmReadingPage() {
   /** As the server sent it: the PDF is built from this, in whichever language is picked there. */
   const [scanResult, setResult] = React.useState<PalmScanResponse | null>(null);
   const result = React.useMemo(
-    () => localizePalmSections(scanResult, language as PalmLanguage),
+    () => (scanResult ? localizePalmScan(scanResult, language as PalmLanguage) : null),
     [scanResult, language],
   );
   const [activeTab, setActiveTab] = React.useState<
@@ -637,7 +638,7 @@ export default function PalmReadingPage() {
       if (access.reason === "disabled") {
         toast.error(
           language === "bn"
-            ? "পাম রিডিং ফিচারটি বর্তমানে বন্ধ রাখা হয়েছে।"
+            ? "হস্তরেখা ফিচারটি বর্তমানে বন্ধ রাখা হয়েছে।"
             : language === "hi"
             ? "पाम रीडिंग सुविधा वर्तमान में बंद है।"
             : "Palm reading feature is temporarily unavailable.",
@@ -664,7 +665,7 @@ export default function PalmReadingPage() {
         if (access.requiredCoins > 0) {
           toast.success(
             language === "bn"
-              ? `পাম রিডিং বিশ্লেষণ সম্পন্ন হয়েছে! (${access.requiredCoins} কয়েন খরচ হয়েছে)`
+              ? `হস্তরেখা বিশ্লেষণ সম্পন্ন হয়েছে! (${access.requiredCoins} কয়েন খরচ হয়েছে)`
               : language === "hi"
               ? `हस्तरेखा विश्लेषण संपन्न हुआ! (${access.requiredCoins} सिक्के प्रयुक्त)`
               : `Palm scan completed! (${access.requiredCoins} coins used)`,
@@ -685,7 +686,7 @@ export default function PalmReadingPage() {
           120,
         );
       } else {
-        toast.info(response.message || t.rejectedTitle);
+        toast.info(localizePalmScan(response, language as PalmLanguage).message || t.rejectedTitle);
       }
     } catch (error: any) {
       if (error?.code === "insufficient_coins" || error?.message?.includes("insufficient_coins")) {
@@ -695,7 +696,7 @@ export default function PalmReadingPage() {
         setCoinModalReason("unauthorized");
         setCoinModalOpen(true);
       } else {
-        toast.error(error instanceof Error ? error.message : "The scan could not be completed.");
+        toast.error(language === "en" && error instanceof Error ? error.message : (language === "bn" ? "স্ক্যান সম্পূর্ণ করা যায়নি। আবার চেষ্টা করুন।" : language === "hi" ? "स्कैन पूरा नहीं हो सका। फिर कोशिश करें।" : "The scan could not be completed."));
       }
     } finally {
       setScanning(false);
@@ -863,7 +864,7 @@ export default function PalmReadingPage() {
       if (access.reason === "disabled") {
         toast.error(
           language === "bn"
-            ? "পাম রিডিং ফিচারটি বর্তমানে বন্ধ রাখা হয়েছে।"
+            ? "হস্তরেখা ফিচারটি বর্তমানে বন্ধ রাখা হয়েছে।"
             : language === "hi"
             ? "पाम रीडिंग सुविधा वर्तमान में बंद है।"
             : "Palm reading feature is temporarily unavailable.",
@@ -890,7 +891,7 @@ export default function PalmReadingPage() {
         language === "bn"
           ? "ছবিটির আকার ২৫ মেগাবাইটের বেশি। অনুগ্রহ করে ছোট ছবি ব্যবহার করুন।"
           : language === "hi"
-          ? "फोटो 25 MB से अधिक है। कृपया छोटी फोटो चुनें।"
+          ? "फोटो 25 एमबी से अधिक है। कृपया छोटी फोटो चुनें।"
           : "That photo is larger than 25 MB. Please use a smaller one."
       );
       return;
@@ -914,7 +915,7 @@ export default function PalmReadingPage() {
         if (access.requiredCoins > 0) {
           toast.success(
             language === "bn"
-              ? `পাম রিডিং বিশ্লেষণ সম্পন্ন হয়েছে! (${access.requiredCoins} কয়েন খরচ হয়েছে)`
+              ? `হস্তরেখা বিশ্লেষণ সম্পন্ন হয়েছে! (${access.requiredCoins} কয়েন খরচ হয়েছে)`
               : language === "hi"
               ? `हस्तरेखा विश्लेषण संपन्न हुआ! (${access.requiredCoins} सिक्के प्रयुक्त)`
               : `Palm scan completed! (${access.requiredCoins} coins used)`,
@@ -934,7 +935,7 @@ export default function PalmReadingPage() {
           120,
         );
       } else {
-        toast.info(response.message || t.rejectedTitle);
+        toast.info(localizePalmScan(response, language as PalmLanguage).message || t.rejectedTitle);
       }
     } catch (error: any) {
       if (error?.code === "insufficient_coins" || error?.message?.includes("insufficient_coins")) {
@@ -944,7 +945,7 @@ export default function PalmReadingPage() {
         setCoinModalReason("unauthorized");
         setCoinModalOpen(true);
       } else {
-        toast.error(error instanceof Error ? error.message : "The scan could not be completed.");
+        toast.error(language === "en" && error instanceof Error ? error.message : (language === "bn" ? "স্ক্যান সম্পূর্ণ করা যায়নি। আবার চেষ্টা করুন।" : language === "hi" ? "स्कैन पूरा नहीं हो सका। फिर कोशिश करें।" : "The scan could not be completed."));
       }
     } finally {
       setScanning(false);
@@ -999,7 +1000,7 @@ export default function PalmReadingPage() {
       if (access.reason === "disabled") {
         toast.error(
           language === "bn"
-            ? "পাম রিডিং ফিচারটি বর্তমানে বন্ধ রাখা হয়েছে।"
+            ? "হস্তরেখা ফিচারটি বর্তমানে বন্ধ রাখা হয়েছে।"
             : language === "hi"
             ? "पाम रीडिंग सुविधा वर्तमान में बंद है।"
             : "Palm reading feature is temporarily unavailable.",
@@ -1077,7 +1078,7 @@ export default function PalmReadingPage() {
         throw new Error(
           language === "bn"
             ? "উভয় হাতের ছবি বিশ্লেষণ সম্পন্ন করা যায়নি। অনুগ্রহ করে আলোযুক্ত স্থানে স্পষ্ট ছবি তুলুন।"
-            : "Could not complete dual-hand scan analysis. Please try again with clear photos.",
+            : language === "hi" ? "दोनों हाथों की फ़ोटो का विश्लेषण पूरा नहीं हो सका। कृपया अच्छी रोशनी में साफ़ फ़ोटो लेकर फिर कोशिश करें।" : "Could not complete dual-hand scan analysis. Please try again with clear photos.",
         );
       }
 
@@ -1114,7 +1115,7 @@ export default function PalmReadingPage() {
         setCoinModalOpen(true);
       } else {
         console.error("Dual scan error:", err);
-        toast.error(err instanceof Error ? err.message : "Failed to analyze dual-hand palm images.");
+        toast.error(language === "en" && err instanceof Error ? err.message : (language === "bn" ? "দুই হাতের ছবি বিশ্লেষণ করা যায়নি।" : language === "hi" ? "दोनों हाथों की फ़ोटो का विश्लेषण नहीं हो सका।" : "Failed to analyze dual-hand palm images."));
       }
     } finally {
       setDualScanning(false);
@@ -1171,11 +1172,11 @@ export default function PalmReadingPage() {
       capturingRef.current = true;
       await scanBlob(blob, previewUrl);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to capture photo.");
+      toast.error(language === "en" && error instanceof Error ? error.message : (language === "bn" ? "ছবি তোলা যায়নি।" : language === "hi" ? "फ़ोटो नहीं ली जा सकी।" : "Failed to capture photo."));
     } finally {
       capturingRef.current = false;
     }
-  }, [scanBlob, scanning, stopCamera]);
+  }, [language, scanBlob, scanning, stopCamera]);
 
   React.useEffect(() => {
     captureTriggerRef.current = capturePalm;
@@ -1355,7 +1356,7 @@ export default function PalmReadingPage() {
                   <FeatureDisabledAlert
                     featureName={
                       language === "bn"
-                        ? "পাম রিডিং (হস্তরেখা বিচার)"
+                        ? "হস্তরেখা (হস্তরেখা বিচার)"
                         : language === "hi"
                         ? "पाम रीडिंग (हस्तरेखा विज्ञान)"
                         : "Palm Reading"
@@ -1438,7 +1439,7 @@ export default function PalmReadingPage() {
                           <Lock className="size-3 text-amber-700" />
                           {language === "bn"
                             ? `ফোন স্কেল লক (×${personalScale.scaleFactor.toFixed(2)})`
-                            : `Phone Scale (×${personalScale.scaleFactor.toFixed(2)})`}
+                            : language === "hi" ? `फ़ोन स्केल लॉक (×${personalScale.scaleFactor.toFixed(2)})` : `Phone Scale (×${personalScale.scaleFactor.toFixed(2)})`}
                           <button
                             type="button"
                             onClick={() => {
@@ -1454,9 +1455,9 @@ export default function PalmReadingPage() {
                       )}
                       <span className="hidden sm:inline text-[11px] text-muted-foreground">
                         {language === "bn"
-                          ? "সঠিক উচ্চতা চাইলে তালুর পাশে ATM মাপের যেকোনো কার্ড সমান করে রাখুন, নম্বর ঢেকে"
+                          ? "সঠিক উচ্চতা চাইলে তালুর পাশে এটিএম মাপের যেকোনো কার্ড সমান করে রাখুন, নম্বর ঢেকে"
                           : language === "hi"
-                            ? "सही कद के लिए हथेली के पास ATM आकार का कोई भी कार्ड सीधा रखें, नंबर ढककर"
+                            ? "सही कद के लिए हथेली के पास एटीएम आकार का कोई भी कार्ड सीधा रखें, नंबर ढककर"
                             : "For an exact height, hold any ATM-size card flat beside the palm, number covered"}
                       </span>
                     </div>
@@ -1499,7 +1500,7 @@ export default function PalmReadingPage() {
                       onClick={() => setEditingSeeker(false)}
                       className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[10px] font-bold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
                     >
-                      {language === "bn" ? "✓ সম্পন্ন" : "✓ Done"}
+                      {language === "bn" ? "✓ সম্পন্ন" : language === "hi" ? "✓ हो गया" : "✓ Done"}
                     </button>
                   )}
                 </div>
@@ -1542,9 +1543,9 @@ export default function PalmReadingPage() {
                   <div className="sm:col-span-4">
                     <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
                       {language === "bn"
-                        ? "লিঙ্গ (Gender) *"
+                        ? "লিঙ্গ *"
                         : language === "hi"
-                          ? "लिंग (Gender) *"
+                          ? "लिंग *"
                           : "Gender *"}
                     </span>
                     <div
@@ -2057,10 +2058,10 @@ export default function PalmReadingPage() {
                               {levelTilt.flat
                                 ? language === "bn"
                                   ? "৯০° লেভেল ✓"
-                                  : "90° Flat ✓"
+                                  : language === "hi" ? "90° समतल ✓" : "90° Flat ✓"
                                 : language === "bn"
                                   ? "ফোন সমান ধরুন"
-                                  : "Hold Flat"}
+                                  : language === "hi" ? "फ़ोन सीधा रखें" : "Hold Flat"}
                             </span>
                           )}
                           <button
@@ -2075,11 +2076,11 @@ export default function PalmReadingPage() {
                           >
                             {autoCaptureEnabled
                               ? language === "bn"
-                                ? "অটো-ক্লিক: ON"
-                                : "Auto: ON"
+                                ? "অটো-ক্লিক: চালু"
+                                : language === "hi" ? "ऑटो: चालू" : "Auto: ON"
                               : language === "bn"
-                                ? "অটো-ক্লিক: OFF"
-                                : "Auto: OFF"}
+                                ? "অটো-ক্লিক: বন্ধ"
+                                : language === "hi" ? "ऑटो: बंद" : "Auto: OFF"}
                           </button>
                         </div>
                       </div>
@@ -2089,9 +2090,9 @@ export default function PalmReadingPage() {
                         <div className="absolute right-3 bottom-24 z-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-400/65 bg-emerald-950/35 px-2.5 py-2 text-center backdrop-blur-2xs">
                           <span className="text-[9px] font-black uppercase tracking-wider text-emerald-200">
                             {language === "bn"
-                              ? "ATM মাপের কার্ড"
+                              ? "এটিএম মাপের কার্ড"
                               : language === "hi"
-                                ? "ATM आकार का कार्ड"
+                                ? "एटीएम आकार का कार्ड"
                                 : "ATM-size card"}
                           </span>
                           <span className="text-[8px] text-emerald-100/80">
@@ -2170,10 +2171,10 @@ export default function PalmReadingPage() {
 
                         {/* Top Planetary Labels Banner */}
                         <div className="absolute top-2 inset-x-0 flex justify-between px-3 text-[9px] font-black tracking-wider text-white/80">
-                          <span>♃ JUPITER</span>
-                          <span>♄ SATURN</span>
-                          <span>☉ SUN</span>
-                          <span>☿ MERCURY</span>
+                          <span>♃ {language === "bn" ? "বৃহস্পতি" : language === "hi" ? "गुरु" : "JUPITER"}</span>
+                          <span>♄ {language === "bn" ? "শনি" : language === "hi" ? "शनि" : "SATURN"}</span>
+                          <span>☉ {language === "bn" ? "রবি" : language === "hi" ? "सूर्य" : "SUN"}</span>
+                          <span>☿ {language === "bn" ? "বুধ" : language === "hi" ? "बुध" : "MERCURY"}</span>
                         </div>
                       </div>
 
@@ -2291,15 +2292,15 @@ export default function PalmReadingPage() {
                           </p>
                           <p className="text-[11px] text-emerald-400">
                             {language === "bn"
-                              ? "গ্রহ পর্বত উচ্চতা (Topography mm) পরিমাপ হচ্ছে..."
+                              ? "গ্রহ পর্বত উচ্চতা পরিমাপ হচ্ছে..."
                               : language === "hi"
-                              ? "ग्रह पर्वत ऊंचाई (mm) मापी जा रही है..."
+                              ? "ग्रह पर्वत ऊंचाई मापी जा रही है..."
                               : "Computing Millimeter Mount Topography..."}
                           </p>
                           <p className="text-[10px] text-white/70">
                             {language === "bn"
-                              ? "গাবর ফিল্টারে রেখার খাঁদ ও শুভ যোগ ডিটেকশন সম্পন্ন..."
-                              : "Gabor Valley Creases & Sacred Marks correlating..."}
+                              ? "রেখা ও শুভ চিহ্ন মিলিয়ে দেখা হচ্ছে..."
+                              : language === "hi" ? "रेखाओं और शुभ चिह्नों का मिलान हो रहा है..." : "Gabor Valley Creases & Sacred Marks correlating..."}
                           </p>
                         </div>
                       </div>
@@ -2410,7 +2411,7 @@ export default function PalmReadingPage() {
                     <div>
                       <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-brand-700">
                         <Sparkles className="size-3.5" />
-                        {result.handedness === "Left" ? t.leftHand : t.rightHand} · Verified
+                        {result.handedness === "Left" ? t.leftHand : t.rightHand} · {language === "bn" ? "যাচাই করা" : language === "hi" ? "सत्यापित" : "Verified"}
                       </span>
                       <h2 className="mt-1 text-2xl font-black text-foreground sm:text-3xl">
                         {t.resultsTitle}
@@ -2692,7 +2693,7 @@ export default function PalmReadingPage() {
                             <p className="text-xs text-amber-100/90">
                               {result.sacred_marks
                                 .filter((m) => m.found)
-                                .map((m) => `${m.sanskrit_name} (${m.name})`)
+                                .map((m) => (language === "en" ? `${m.sanskrit_name} (${m.name})` : m.name))
                                 .join(" · ")}
                             </p>
                           </div>
@@ -2713,7 +2714,7 @@ export default function PalmReadingPage() {
                         <div className="space-y-1.5">
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-brand-300">
                             <Sparkles className="size-3" />
-                            {language === "bn" ? "নতুন ত্রিমাত্রিক প্রযুক্তি" : "Precision 3D Biometrics"}
+                            {language === "bn" ? "নতুন ত্রিমাত্রিক প্রযুক্তি" : language === "hi" ? "सटीक त्रि-आयामी माप" : "Precision 3D Biometrics"}
                           </span>
                           <h3 className="text-lg font-black sm:text-xl">
                             {language === "bn"
@@ -2724,9 +2725,9 @@ export default function PalmReadingPage() {
                           </h3>
                           <p className="text-xs text-white/70">
                             {language === "bn"
-                              ? "গ্রহ পর্বতের উচ্চতা (mm), মঙ্গল তলের গভীরতা এবং আঙুলের নমনীয়তার ৩৬০° ত্রিমাত্রিক মডেল দেখুন।"
+                              ? "গ্রহ পর্বতের উচ্চতা, মঙ্গল তলের গভীরতা এবং আঙুলের নমনীয়তার ৩৬০° ত্রিমাত্রিক মডেল দেখুন।"
                               : language === "hi"
-                                ? "ग्रह पर्वतों की ऊंचाई (mm), गहराई और 360° त्रि-आयामी मॉडल देखें।"
+                                ? "ग्रह पर्वतों की ऊंचाई, गहराई और 360° त्रि-आयामी मॉडल देखें।"
                                 : "Explore millimeter mount topography, hollow depth, and 360° interactive 3D skeleton."}
                           </p>
                         </div>
@@ -3027,7 +3028,7 @@ export default function PalmReadingPage() {
                       </div>
                     ) : (
                       <div className="rounded-3xl border border-border bg-white p-6 text-center text-muted-foreground">
-                        {language === "bn" ? "প্রকৃতি বিশ্লেষণ প্রস্তুত হচ্ছে..." : "Evaluating temperament archetype..."}
+                        {language === "bn" ? "প্রকৃতি বিশ্লেষণ প্রস্তুত হচ্ছে..." : language === "hi" ? "स्वभाव का विश्लेषण तैयार हो रहा है..." : "Evaluating temperament archetype..."}
                       </div>
                     )}
                   </div>
@@ -3040,7 +3041,7 @@ export default function PalmReadingPage() {
                       <div className="flex flex-col gap-2">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-rose-300 w-fit">
                           <Heart className="size-3" />
-                          {language === "bn" ? "বৈদিক বিবাহ ও দাম্পত্য রেখা বিচার" : "Vedic Vivaha Rekha & Relationship Cards"}
+                          {language === "bn" ? "বৈদিক বিবাহ ও দাম্পত্য রেখা বিচার" : language === "hi" ? "वैदिक विवाह रेखा और संबंध विचार" : "Vedic Vivaha Rekha & Relationship Cards"}
                         </span>
                         <h3 className="text-xl font-black sm:text-2xl">
                           {language === "bn"
@@ -3052,7 +3053,7 @@ export default function PalmReadingPage() {
                         <p className="text-xs text-white/75 max-w-2xl leading-relaxed">
                           {language === "bn"
                             ? "বুধ পর্বতের নিম্নে বিবাহ রেখা, চন্দ্র থেকে ভাগ্যরেখায় মিলন এবং জীবনরেখা সহায়ক রেখার ১২টি প্রামাণ্য কার্ড বিশ্লেষণ।"
-                            : "Direct analysis of the 12 authentic classical relationship configurations, Moon-to-Fate lines, and Mercury percussion creases."}
+                            : language === "hi" ? "बुध पर्वत के नीचे की विवाह रेखा, चंद्र से भाग्य रेखा का मिलन और जीवन रेखा की सहायक रेखा: 12 शास्त्रीय योगों के आधार पर विश्लेषण।" : "Direct analysis of the 12 authentic classical relationship configurations, Moon-to-Fate lines, and Mercury percussion creases."}
                         </p>
                       </div>
                     </div>
@@ -3066,7 +3067,7 @@ export default function PalmReadingPage() {
                           <div className="flex items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-bold text-rose-700">
                               <Heart className="size-3" />
-                              Card #{pat.card_id} · {pat.category}
+                              {language === "bn" ? "কার্ড" : language === "hi" ? "कार्ड" : "Card"} {pat.card_id} · {pat.category}
                             </span>
                             <span
                               className={cn(
@@ -3195,7 +3196,7 @@ export default function PalmReadingPage() {
                       <div className="flex flex-col gap-2">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-emerald-300 w-fit">
                           <Activity className="size-3" />
-                          {language === "bn" ? "শারীরিক স্বাস্থ্য ও আয়ুর্বেদিক বিচার" : "Medical Chirology & Ayurvedic Constitution"}
+                          {language === "bn" ? "শারীরিক স্বাস্থ্য ও আয়ুর্বেদিক বিচার" : language === "hi" ? "शारीरिक स्वास्थ्य और आयुर्वेदिक विचार" : "Medical Chirology & Ayurvedic Constitution"}
                         </span>
                         <h3 className="text-xl font-black sm:text-2xl">
                           {language === "bn"
@@ -3206,8 +3207,8 @@ export default function PalmReadingPage() {
                         </h3>
                         <p className="text-xs text-white/75 max-w-2xl leading-relaxed">
                           {language === "bn"
-                            ? "Health palmistry.docx ভিত্তিক রক্তসঞ্চালন, যকৃতের অবস্থা, সেরোটোনিন নিঃসরণ ও সংবেদনশীল অঙ্গের বিশ্লেষণ।"
-                            : "Rigorous clinical chirology assessing palm flush pallor (Anemia, Pitta, Hypertension, Oxygenation), Serotonin balance, and Gut-Brain axis."}
+                            ? "স্বাস্থ্য হস্তরেখা ভিত্তিক রক্তসঞ্চালন, যকৃতের অবস্থা, সেরোটোনিন নিঃসরণ ও সংবেদনশীল অঙ্গের বিশ্লেষণ।"
+                            : language === "hi" ? "स्वास्थ्य हस्तरेखा के आधार पर रक्त संचार, यकृत की स्थिति, सेरोटोनिन और संवेदनशील अंगों का विश्लेषण।" : "Rigorous clinical chirology assessing palm flush pallor (Anemia, Pitta, Hypertension, Oxygenation), Serotonin balance, and Gut-Brain axis."}
                         </p>
                       </div>
                     </div>
@@ -3298,12 +3299,13 @@ export default function PalmReadingPage() {
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {result.medical_constitution.organ_sensitivities?.map((org, i) => {
                               const needsCare =
+                                org.needs_attention ??
                                 /caution|attention|sensitive|hypo|hyper|elevated/i.test(org.status || "");
                               return (
                                 <div key={i} className="rounded-2xl border border-border bg-surface-muted/50 p-4">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
                                     <span className="block text-xs font-extrabold text-foreground">
-                                      {language === "bn" ? org.organ_bn || org.organ : org.organ}
+                                      {org.organ}
                                     </span>
                                     <span
                                       className={cn(
@@ -3334,10 +3336,12 @@ export default function PalmReadingPage() {
                               : "Nail & Mineral Diagnostics"}
                           </h4>
                           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                            {Object.entries(result.medical_constitution.nail_mineral_diagnostics || {}).map(([k, v]) => (
+                            {Object.entries(result.medical_constitution.nail_mineral_diagnostics || {})
+                              .filter(([k]) => !/_(en|bn|hi)$/.test(k))
+                              .map(([k, v]) => (
                               <div key={k} className="rounded-xl border border-border bg-surface-muted/40 p-3">
                                 <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                                  {String(k || "").replace(/_/g, " ")}
+                                  {t.nailLabels[k] ?? k.replace(/_/g, " ")}
                                 </span>
                                 <span className="mt-1 block text-xs font-semibold text-foreground">{v}</span>
                               </div>
@@ -3403,7 +3407,7 @@ export default function PalmReadingPage() {
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-base font-extrabold text-foreground">
-                              {pl.graha} ({pl.english_name})
+                              {language === "en" ? `${pl.graha} (${pl.english_name})` : pl.graha}
                             </span>
                             <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
                               {pl.alignment_pct}% {language === "bn" ? "মিল" : language === "hi" ? "संरेखण" : "Match"}
@@ -3412,7 +3416,7 @@ export default function PalmReadingPage() {
 
                           <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground font-medium">
                             <span>{language === "bn" ? "পর্বত:" : language === "hi" ? "पर्वत:" : "Mount:"} {pl.palm_mount}</span>
-                            <span className="font-bold text-foreground">{pl.elevation_mm} mm</span>
+                            <span className="font-bold text-foreground">{pl.elevation_mm} {mm}</span>
                           </div>
 
                           <div className="mt-2">
@@ -3524,12 +3528,12 @@ export default function PalmReadingPage() {
                               className="w-full accent-brand-500 cursor-pointer h-2.5 bg-brand-100 rounded-lg appearance-none"
                             />
                             <div className="flex justify-between text-[10px] font-bold text-muted-foreground">
-                              <span>1 {language === "bn" ? "বছর (শৈশব)" : "yr"}</span>
-                              <span>21 {language === "bn" ? "বছর (যৌবন)" : "yrs"}</span>
-                              <span>35 {language === "bn" ? "বছর (ক্যারিয়ার)" : "yrs"}</span>
-                              <span>50 {language === "bn" ? "বছর (প্রৌঢ়)" : "yrs"}</span>
-                              <span>70+ {language === "bn" ? "বছর (সাধনা)" : "yrs"}</span>
-                              <span>90 {language === "bn" ? "বছর (পরমায়ু)" : "yrs"}</span>
+                              <span>1 {language === "bn" ? "বছর (শৈশব)" : language === "hi" ? "वर्ष (बचपन)" : "yr"}</span>
+                              <span>21 {language === "bn" ? "বছর (যৌবন)" : language === "hi" ? "वर्ष (यौवन)" : "yrs"}</span>
+                              <span>35 {language === "bn" ? "বছর (ক্যারিয়ার)" : language === "hi" ? "वर्ष (करियर)" : "yrs"}</span>
+                              <span>50 {language === "bn" ? "বছর (প্রৌঢ়)" : language === "hi" ? "वर्ष (प्रौढ़)" : "yrs"}</span>
+                              <span>70+ {language === "bn" ? "বছর (সাধনা)" : language === "hi" ? "वर्ष (साधना)" : "yrs"}</span>
+                              <span>90 {language === "bn" ? "বছর (পরমায়ু)" : language === "hi" ? "वर्ष (परमायु)" : "yrs"}</span>
                             </div>
                           </div>
 
@@ -3554,7 +3558,7 @@ export default function PalmReadingPage() {
                                   <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
                                     <Activity className="size-3 text-emerald-600" />
                                     <span>
-                                      {language === "bn" ? "জীবনীশক্তি প্রবাহ:" : "Vitality Index:"} {yDetail.vitality}%
+                                      {language === "bn" ? "জীবনীশক্তি প্রবাহ:" : language === "hi" ? "जीवनशक्ति सूचकांक:" : "Vitality Index:"} {yDetail.vitality}%
                                     </span>
                                   </div>
                                 </div>
@@ -3565,10 +3569,10 @@ export default function PalmReadingPage() {
 
                                 <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1">
                                   <span>
-                                    📐 {language === "bn" ? "জীবনরেখা পরিমাপ:" : "Life Corridor:"} {Math.min(100, Math.round((selectedAge / 85) * 100))}%
+                                    📐 {language === "bn" ? "জীবনরেখা পরিমাপ:" : language === "hi" ? "जीवन रेखा का माप:" : "Life Corridor:"} {Math.min(100, Math.round((selectedAge / 85) * 100))}%
                                   </span>
                                   <span className="text-brand-700 font-bold">
-                                    ★ {language === "bn" ? "১ বছরের রেজোলিউশন পূর্বাভাস" : "1-Year Resolution Prediction"}
+                                    ★ {language === "bn" ? "১ বছরের রেজোলিউশন পূর্বাভাস" : language === "hi" ? "वर्ष-दर-वर्ष पूर्वानुमान" : "1-Year Resolution Prediction"}
                                   </span>
                                 </div>
                               </div>
@@ -3714,7 +3718,7 @@ export default function PalmReadingPage() {
                       <div className="flex flex-col gap-2">
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-amber-100 w-fit">
                           <Gem className="size-3 text-amber-200" />
-                          {language === "bn" ? "পবিত্র সমুদ্রিক লক্ষণ" : "Authentic Vedic Sacred Signs"}
+                          {language === "bn" ? "পবিত্র সমুদ্রিক লক্ষণ" : language === "hi" ? "पवित्र सामुद्रिक चिह्न" : "Authentic Vedic Sacred Signs"}
                         </span>
                         <h3 className="text-xl font-black sm:text-2xl">
                           {language === "bn"
@@ -3726,7 +3730,7 @@ export default function PalmReadingPage() {
                         <p className="text-xs text-amber-100/90 max-w-2xl leading-relaxed">
                           {language === "bn"
                             ? "প্রাচীন সমুদ্রিক শাস্ত্র অনুসারে হাতের তালুতে বিশেষ জ্যামিতিক রেখা সংযোগে গঠিত গুপ্ত চতুষ্কোণ, ত্রিশূল, মৎস্য এবং রক্ষা কবচ জাতকের পূর্বজন্মের পুণ্যফল ও দৈব আশীর্বাদ নির্দেশ করে।"
-                            : "Vedic Chiromancy identifies divine geometric formations—the Mystic Cross, Shiva Trishula, Matsya, and Protective Square—as signatures of spiritual evolution and divine protection."}
+                            : language === "hi" ? "सामुद्रिक शास्त्र के अनुसार हथेली पर रेखाओं से बने गुप्त चतुष्कोण, त्रिशूल, मत्स्य और रक्षा कवच पूर्व जन्म के पुण्य और दैवी रक्षा के संकेत हैं।" : "Vedic Chiromancy identifies divine geometric formations—the Mystic Cross, Shiva Trishula, Matsya, and Protective Square—as signatures of spiritual evolution and divine protection."}
                         </p>
                       </div>
                     </div>
@@ -3922,7 +3926,7 @@ export default function PalmReadingPage() {
                         <div className="flex items-center gap-2 border-b border-amber-200/70 pb-3">
                           <Sparkles className="size-4 text-amber-600" />
                           <h4 className="text-xs font-black uppercase tracking-wider text-amber-900">
-                            {language === "bn" ? "চিহ্নিত অপ্রধান ও বিশেষ রেখাসমূহ" : "Traced Secondary & Auxiliary Creases"}
+                            {language === "bn" ? "চিহ্নিত অপ্রধান ও বিশেষ রেখাসমূহ" : language === "hi" ? "पहचानी गई सहायक और विशेष रेखाएँ" : "Traced Secondary & Auxiliary Creases"}
                           </h4>
                         </div>
                         <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -4049,19 +4053,23 @@ export default function PalmReadingPage() {
                           : "Hand Geometry Ratios"}
                       </h3>
                       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                        {Object.entries(result.measurements || {}).map(([key, val]) => (
+                        {Object.entries(result.measurements || {}).map(([key, val]) => {
+                          const label = result.measurement_labels?.[key];
+                          const lang = language as PalmLanguage;
+                          return (
                           <div
                             key={key}
                             className="rounded-2xl border border-border bg-surface-muted/50 p-3"
                           >
                             <span className="block text-[10px] font-bold text-muted-foreground uppercase">
-                              {String(key || "").replace(/_/g, " ")}
+                              {label?.[lang] ?? key.replace(/_/g, " ")}
                             </span>
                             <span className="text-sm font-black text-foreground">
-                              {typeof val === "number" ? val.toFixed(3) : val}
+                              {typeof val === "number" ? val.toFixed(3) : (label?.[`value_${lang}`] ?? val)}
                             </span>
                           </div>
-                        ))}
+                          );
+                        })}
                       </div>
                     </div>
                   </div>
@@ -4093,8 +4101,8 @@ export default function PalmReadingPage() {
                 )}
 
                 <div className="text-center text-[11px] text-muted-foreground">
-                  {t.scanSpeedFooter}: {Math.round(result.processing_ms || 0)} ms
-                  {Number(result.coins_charged) > 0 && ` · ${result.coins_charged} coins`}
+                  {t.scanSpeedFooter}: {((result.processing_ms || 0) / 1000).toFixed(1)} {language === "bn" ? "সেকেন্ড" : language === "hi" ? "सेकंड" : "s"}
+                  {Number(result.coins_charged) > 0 && ` · ${result.coins_charged} ${language === "bn" ? "কয়েন" : language === "hi" ? "सिक्के" : "coins"}`}
                 </div>
               </div>
             )}
@@ -4108,7 +4116,7 @@ export default function PalmReadingPage() {
         featureName={
           palmFeature?.name ||
           (language === "bn"
-            ? "পাম রিডিং"
+            ? "হস্তরেখা"
             : language === "hi"
             ? "हस्तरेखा विज्ञान"
             : "Palm Reading")

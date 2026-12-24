@@ -57,6 +57,20 @@ const EXTENDED_MESH_EDGES: ReadonlyArray<readonly [number, number]> = [
   [0, 5],
 ];
 
+const PALM_LINE_LEGEND = [
+  { key: "heart", color: "#F43F5E", dashed: false, bn: "হৃদয়রেখা", hi: "हृदय रेखा", en: "Heart Line" },
+  { key: "head", color: "#06B6D4", dashed: false, bn: "মস্তিষ্ক রেখা", hi: "मस्तिष्क रेखा", en: "Head Line" },
+  { key: "life", color: "#10B981", dashed: false, bn: "জীবনরেখা", hi: "जीवन रेखा", en: "Life Line" },
+  { key: "fate", color: "#F59E0B", dashed: false, bn: "ভাগ্যরেখা", hi: "भाग्य रेखा", en: "Fate Line" },
+  { key: "travel", color: "#14B8A6", dashed: true, bn: "বিদেশ যাত্রা", hi: "विदेश यात्रा", en: "Travel Lines" },
+] as const;
+
+const SECONDARY_LINE_LEGEND = [
+  { key: "sun", color: "#EAB308", bn: "সূর্য রেখা", hi: "सूर्य रेखा", en: "Sun Line" },
+  { key: "mercury", color: "#14B8A6", bn: "বুধ রেখা", hi: "बुध रेखा", en: "Mercury Line" },
+  { key: "mars", color: "#F97316", bn: "মঙ্গল রেখা", hi: "मंगल रेखा", en: "Mars Line" },
+] as const;
+
 // Mount metadata with anatomical landmark anchors
 const MOUNT_PINS = [
   { id: "jupiter", sym: "♃", nameBn: "বৃহস্পতি", nameHi: "बृहस्पति", nameEn: "Jupiter", nodeIdx: 5, color: "#f59e0b" },
@@ -436,7 +450,7 @@ export function PalmBiometricMeshViewer({
 
         const sx = toX(smNormX);
         const sy = toY(smNormY);
-        const label = language === "bn" ? sm.sanskrit_name : sm.name;
+        const label = sm.name;
 
         // Skip if outside canvas
         if (sx < 10 || sx > w - 10 || sy < 10 || sy > h - 10) continue;
@@ -550,8 +564,8 @@ export function PalmBiometricMeshViewer({
             </h4>
             <p className="text-[10px] text-white/70">
               {language === "bn"
-                ? "২১-জয়েন্ট ল্যান্ডমার্ক নোড · পর্বত উচ্চতা (mm) · ৩ডি ত্রিমাত্রিক মডেল"
-                : "21-joint 3D nodes · Millimeter mount elevations · Interactive 3D"}
+                ? "২১-জয়েন্ট ল্যান্ডমার্ক নোড · পর্বত উচ্চতা (মিমি) · ৩ডি ত্রিমাত্রিক মডেল"
+                : language === "hi" ? "21 जोड़ बिंदु · पर्वतों की ऊँचाई (मिमी) · त्रि-आयामी मॉडल" : "21-joint 3D nodes · Millimeter mount elevations · Interactive 3D"}
             </p>
           </div>
         </div>
@@ -620,7 +634,7 @@ export function PalmBiometricMeshViewer({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-muted/60 px-4 py-2 text-xs">
           <span className="text-[11px] font-bold text-muted-foreground flex items-center gap-1.5">
             <Layers className="size-3.5 text-brand-600" />
-            {language === "bn" ? "বায়োমেট্রিক লেয়ার ফিল্টার:" : "Biometric Layer Controls:"}
+            {language === "bn" ? "বায়োমেট্রিক লেয়ার ফিল্টার:" : language === "hi" ? "दिखने वाली परतें:" : "Biometric Layer Controls:"}
           </span>
 
           <div className="flex flex-wrap items-center gap-1.5">
@@ -632,7 +646,7 @@ export function PalmBiometricMeshViewer({
                 showNodes ? "bg-brand-500/15 border-brand-500 text-brand-900 font-extrabold" : "bg-surface border-border text-muted-foreground",
               )}
             >
-              ✓ {language === "bn" ? "২১টি জয়েন্ট নোড" : "21 Landmark Nodes"}
+              ✓ {language === "bn" ? "২১টি জয়েন্ট নোড" : language === "hi" ? "21 जोड़ बिंदु" : "21 Landmark Nodes"}
             </button>
 
             <button
@@ -643,7 +657,7 @@ export function PalmBiometricMeshViewer({
                 showWebbing ? "bg-cyan-500/15 border-cyan-500 text-cyan-900 font-extrabold" : "bg-surface border-border text-muted-foreground",
               )}
             >
-              ✓ {language === "bn" ? "পলিগোনাল ওয়েবিং" : "Polygonal Mesh"}
+              ✓ {language === "bn" ? "পলিগোনাল ওয়েবিং" : language === "hi" ? "जाल" : "Polygonal Mesh"}
             </button>
 
             <button
@@ -654,7 +668,7 @@ export function PalmBiometricMeshViewer({
                 showMountBeacons ? "bg-emerald-500/15 border-emerald-500 text-emerald-900 font-extrabold" : "bg-surface border-border text-muted-foreground",
               )}
             >
-              ✓ {language === "bn" ? "গ্রহ পর্বত বিকন" : "Mount Topography"}
+              ✓ {language === "bn" ? "গ্রহ পর্বত বিকন" : language === "hi" ? "ग्रह पर्वत" : "Mount Topography"}
             </button>
 
             <button
@@ -665,7 +679,7 @@ export function PalmBiometricMeshViewer({
                 showSacredMarks ? "bg-amber-500/15 border-amber-500 text-amber-900 font-extrabold" : "bg-surface border-border text-muted-foreground",
               )}
             >
-              ✓ {language === "bn" ? "পবিত্র চিহ্ন ও যোগ" : "Sacred Yogas"}
+              ✓ {language === "bn" ? "পবিত্র চিহ্ন ও যোগ" : language === "hi" ? "पवित्र चिह्न व योग" : "Sacred Yogas"}
             </button>
           </div>
         </div>
@@ -714,7 +728,7 @@ export function PalmBiometricMeshViewer({
                     <p className="text-xs font-bold text-amber-300">
                       {language === "bn"
                         ? "হাতের বায়োমেট্রিক ফ্রেম সম্পূর্ণ স্পষ্ট হয়নি। সঠিক ফলাফলের জন্য করতলটি আলোতে সোজা করে ধরুন।"
-                        : "Palm biometric joints not fully resolved in this wide shot. Frame your open palm closer to the camera."}
+                        : language === "hi" ? "हाथ के जोड़ साफ़ नहीं दिखे। खुली हथेली को कैमरे के पास सीधा रखें।" : "Palm biometric joints not fully resolved in this wide shot. Frame your open palm closer to the camera."}
                     </p>
                     <div className="mt-2.5 flex items-center justify-center gap-2">
                       <button
@@ -722,14 +736,14 @@ export function PalmBiometricMeshViewer({
                         onClick={() => setViewMode("model_3d")}
                         className="rounded-lg bg-brand-500 px-3 py-1.5 text-xs font-bold text-ink-950 shadow hover:bg-brand-400"
                       >
-                        {language === "bn" ? "৩৬০° ৩ডি মডেল দেখুন" : "View 3D Model"}
+                        {language === "bn" ? "৩৬০° ৩ডি মডেল দেখুন" : language === "hi" ? "3D मॉडल देखें" : "View 3D Model"}
                       </button>
                       <button
                         type="button"
                         onClick={() => setViewMode("crease_lines")}
                         className="rounded-lg bg-white/20 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/30"
                       >
-                        {language === "bn" ? "রেখা স্ক্যান দেখুন" : "View Creases"}
+                        {language === "bn" ? "রেখা স্ক্যান দেখুন" : language === "hi" ? "रेखाएँ देखें" : "View Creases"}
                       </button>
                     </div>
                   </div>
@@ -739,45 +753,78 @@ export function PalmBiometricMeshViewer({
               <div className="p-12 text-center text-xs text-white/70">
                 {language === "bn"
                   ? "হাতের কোনো ফটো পাওয়া যায়নি।"
-                  : "No palm image available."}
+                  : language === "hi" ? "हथेली की कोई फ़ोटो नहीं मिली।" : "No palm image available."}
               </div>
             )}
           </div>
         )}
       </div>
 
+      {/* Trilingual Color Legend for Overlaid Palm Lines (when showing traced creases) */}
+      {(viewMode === "crease_lines" || (!previewUrl && Boolean(result.overlay_image))) && Boolean(result.overlay_image) && (
+        <div className="border-t border-white/10 bg-ink-950/95 px-4 py-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
+          {PALM_LINE_LEGEND.map((item) => (
+            <span key={item.key} className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white/90">
+              {item.dashed ? (
+                <span
+                  className="inline-block w-4 border-t-2 border-dashed"
+                  style={{ borderColor: item.color }}
+                />
+              ) : (
+                <span
+                  className="inline-block h-2 w-2 rounded-full ring-2 ring-white/20"
+                  style={{ backgroundColor: item.color }}
+                />
+              )}
+              <span>{item[language] || item.en}</span>
+            </span>
+          ))}
+          {SECONDARY_LINE_LEGEND.filter((s) => result.secondary_lines?.[s.key]?.found).map((item) => (
+            <span key={item.key} className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white/90">
+              <span
+                className="inline-block h-2 w-2 rounded-full ring-2 ring-white/20"
+                style={{ backgroundColor: item.color }}
+              />
+              <span>{item[language] || item.en}</span>
+            </span>
+          ))}
+        </div>
+      )}
+
       {/* Bottom Metrics Ticker */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 border-t border-border bg-surface p-3 text-center">
         <div className="rounded-xl bg-surface-muted p-2">
           <span className="block text-[10px] font-bold text-muted-foreground uppercase">
-            {language === "bn" ? "৩ডি নোড সংখ্যা" : "3D Landmarks"}
+            {language === "bn" ? "৩ডি নোড সংখ্যা" : language === "hi" ? "3D बिंदु" : "3D Landmarks"}
           </span>
           <span className="text-xs font-black text-brand-700">
-            {hasValidLandmarks ? "21 Joint Nodes" : "3D Model Simulated"}
+            {hasValidLandmarks
+              ? language === "bn" ? "২১টি জোড়" : language === "hi" ? "21 जोड़" : "21 joints"
+              : language === "bn" ? "নমুনা মডেল" : language === "hi" ? "नमूना मॉडल" : "Sample model"}
           </span>
         </div>
         <div className="rounded-xl bg-surface-muted p-2">
           <span className="block text-[10px] font-bold text-muted-foreground uppercase">
-            {language === "bn" ? "বৃহস্পতি পর্বত" : "Jupiter Mount"}
+            {language === "bn" ? "বৃহস্পতি পর্বত" : language === "hi" ? "गुरु पर्वत" : "Jupiter Mount"}
           </span>
           <span className="text-xs font-black text-amber-600">
-            +{((result.mount_elevations_3d?.jupiter || 4.8)).toFixed(1)} mm
+            +{((result.mount_elevations_3d?.jupiter || 4.8)).toFixed(1)} {language === "bn" ? "মিমি" : language === "hi" ? "मिमी" : "mm"}
           </span>
         </div>
         <div className="rounded-xl bg-surface-muted p-2">
           <span className="block text-[10px] font-bold text-muted-foreground uppercase">
-            {language === "bn" ? "মঙ্গল গভীরতা" : "Mars Plain Cup"}
+            {language === "bn" ? "মঙ্গল গভীরতা" : language === "hi" ? "मंगल तल की गहराई" : "Mars Plain Cup"}
           </span>
           <span className="text-xs font-black text-cyan-600">
-            -{((result.palm_cup_depth_mm || 4.8)).toFixed(1)} mm
+            -{((result.palm_cup_depth_mm || 4.8)).toFixed(1)} {language === "bn" ? "মিমি" : language === "hi" ? "मिमी" : "mm"}
           </span>
         </div>
         <div className="rounded-xl bg-surface-muted p-2">
           <span className="block text-[10px] font-bold text-muted-foreground uppercase">
-            {language === "bn" ? "পবিত্র শুভ চিহ্ন" : "Sacred Yogas"}
+            {language === "bn" ? "পবিত্র শুভ চিহ্ন" : language === "hi" ? "पवित्र चिह्न व योग" : "Sacred Yogas"}
           </span>
           <span className="text-xs font-black text-emerald-600">
-            {(result.sacred_marks || []).filter((m) => m.found).length} Detected
+            {(result.sacred_marks || []).filter((m) => m.found).length} {language === "bn" ? "টি পাওয়া গেছে" : language === "hi" ? "मिले" : "found"}
           </span>
         </div>
       </div>

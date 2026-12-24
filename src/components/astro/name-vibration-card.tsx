@@ -172,9 +172,9 @@ export function NameVibrationCard({
             <Flame className="size-4 text-amber-400" />
             <span>
               {isBn
-                ? "স্বভাব, তেজ ও মৌলিক মনস্তত্ত্ব (Core Psychological Traits)"
+                ? "স্বভাব, তেজ ও মৌলিক মনস্তত্ত্ব"
                 : isHi
-                ? "स्वभाव, तेज व मूल व्यक्तित्व (Core Traits)"
+                ? "स्वभाव, तेज व मूल व्यक्तित्व"
                 : "Core Personality & Archetype Energy"}
             </span>
           </div>
@@ -268,9 +268,9 @@ export function NameVibrationCard({
                 <Shield className="size-4 text-amber-400" />
                 <span>
                   {isBn
-                    ? "সক্রিয় শাস্ত্রীয় মাস্টার সূত্র (Active Canonical Sutras)"
+                    ? "সক্রিয় শাস্ত্রীয় মাস্টার সূত্র"
                     : isHi
-                    ? "सक्रिय प्रामाणिक सूत्र (Master Sutras)"
+                    ? "सक्रिय प्रामाणिक सूत्र"
                     : "Active Canonical Master Sutras"}
                 </span>
               </div>
@@ -298,9 +298,9 @@ export function NameVibrationCard({
             <Volume2 className="size-4 text-amber-400" />
             <span>
               {isBn
-                ? "নামের অন্তর্গত ধ্বনি তরঙ্গ (Phonetic Sound Vibrations)"
+                ? "নামের অন্তর্গত ধ্বনি তরঙ্গ"
                 : isHi
-                ? "नाम की ध्वनि तरंगें (Sound Vibrations)"
+                ? "नाम की ध्वनि तरंगें"
                 : "Phonetic Sound Vibrations"}
             </span>
           </div>
@@ -311,9 +311,9 @@ export function NameVibrationCard({
                 <span className="text-[11px] font-black uppercase text-emerald-400 flex items-center gap-1.5 mb-2">
                   <Sparkles className="size-3 text-emerald-400" />
                   {isBn
-                    ? "শুভ বিজয় ধ্বনি তরঙ্গ (Victory Sounds):"
+                    ? "শুভ বিজয় ধ্বনি তরঙ্গ:"
                     : isHi
-                    ? "शुभ विजय ध्वनि तरंगें (Victory Sounds):"
+                    ? "शुभ विजय ध्वनि तरंगें:"
                     : "Auspicious Victory Sounds:"}
                 </span>
                 <div className="space-y-2">
