@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { Palm3DViewer } from "@/components/palm-reading/Palm3DViewer";
 import { HAND_CONNECTIONS, type Pt } from "@/lib/palm-measure";
+import { localizeUnits } from "@/lib/palm-localize";
 import { cn } from "@/lib/utils";
 import type { PalmLanguage } from "@/lib/palm-reading-translations";
 import type { PalmScanResponse } from "@/types";
@@ -270,7 +271,10 @@ export function PalmBiometricMeshViewer({
       ctx.stroke();
 
       // Mars Badge
-      const text = `♂ Mars -${cupDepth.toFixed(1)}mm`;
+      const text = localizeUnits(
+        `♂ ${language === "bn" ? "মঙ্গল" : language === "hi" ? "मंगल" : "Mars"} -${cupDepth.toFixed(1)} mm`,
+        language,
+      );
       ctx.font = "bold 9px sans-serif";
       const tw = ctx.measureText(text).width;
       ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
@@ -390,7 +394,7 @@ export function PalmBiometricMeshViewer({
         ctx.fillText(m.sym, x, y - 22);
 
         // Elevation Badge Tag
-        const tagText = `${name} +${elev.toFixed(1)}mm`;
+        const tagText = localizeUnits(`${name} +${elev.toFixed(1)} mm`, language);
         ctx.font = "bold 9px sans-serif";
         const textW = ctx.measureText(tagText).width;
 
