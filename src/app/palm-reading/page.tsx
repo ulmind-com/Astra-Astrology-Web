@@ -311,7 +311,7 @@ export default function PalmReadingPage() {
   const [biometricGender, setBiometricGender] = React.useState<"female" | "male" | "">("");
   const [manualHandLengthCm, setManualHandLengthCm] = React.useState("");
   const [referenceObjectMode, setReferenceObjectMode] = React.useState<
-    "auto" | "iso_card" | "coin_inr_10" | "coin_inr_5" | "none"
+    "auto" | "none"
   >("auto");
   const [profileError, setProfileError] = React.useState<{
     missingName: boolean;
@@ -511,6 +511,9 @@ export default function PalmReadingPage() {
   const rightFileInputRef = React.useRef<HTMLInputElement>(null);
 
   // --- live camera ------------------------------------------------------
+  // A laptop or selfie camera is shown as a mirror; otherwise moving the hand
+  // left moves it right on screen and it is hard to bring into the guide.
+  const [mirrored, setMirrored] = React.useState(false);
   const [cameraOn, setCameraOn] = React.useState(false);
   const [cameraError, setCameraError] = React.useState<string | null>(null);
   const [status, setStatus] = React.useState<PalmStatus | null>(null);
@@ -746,6 +749,13 @@ export default function PalmReadingPage() {
         return;
       }
       streamRef.current = stream;
+      const facing = stream.getVideoTracks()[0]?.getSettings?.().facingMode;
+      // Some browsers do not say. A phone then gave the rear camera we asked for;
+      // a computer only has one that faces the person.
+      const mirror = facing
+        ? facing !== "environment"
+        : !window.matchMedia("(pointer: coarse)").matches;
+      setMirrored(mirror);
       setCameraOn(true);
 
       const video = await waitForVideo();
@@ -803,7 +813,6 @@ export default function PalmReadingPage() {
           const hold = holdRef.current.update(
             isReadyAndSteady,
             now,
-            burstSamplesRef.current.length >= 6,
           );
           if (!hold.active && burstSamplesRef.current.length > 0) {
             burstSamplesRef.current = [];
@@ -820,7 +829,12 @@ export default function PalmReadingPage() {
               canvas.width = element.videoWidth || 1280;
               canvas.height = element.videoHeight || 720;
             }
-            drawHandOverlay(canvas, next.landmarks, isReadyAndSteady);
+            // The points are mirrored, not the canvas, so its labels stay readable.
+            drawHandOverlay(
+              canvas,
+              mirror ? (next.landmarks?.map((pt) => ({ ...pt, x: 1 - pt.x })) ?? null) : next.landmarks,
+              isReadyAndSteady,
+            );
           }
         } catch {
           // Ignore dropped frames
@@ -1440,8 +1454,10 @@ export default function PalmReadingPage() {
                       )}
                       <span className="hidden sm:inline text-[11px] text-muted-foreground">
                         {language === "bn"
-                          ? "ক্যামেরায় ATM কার্ড বা ₹১০ কয়েন দেখলে অটো ±০.২ সেমি লক হবে"
-                          : "Auto Card / ₹10 Coin lock active silently in camera"}
+                          ? "সঠিক উচ্চতা চাইলে তালুর পাশে ATM মাপের যেকোনো কার্ড সমান করে রাখুন, নম্বর ঢেকে"
+                          : language === "hi"
+                            ? "सही कद के लिए हथेली के पास ATM आकार का कोई भी कार्ड सीधा रखें, नंबर ढककर"
+                            : "For an exact height, hold any ATM-size card flat beside the palm, number covered"}
                       </span>
                     </div>
                     <button
@@ -1981,7 +1997,7 @@ export default function PalmReadingPage() {
                       playsInline
                       muted
                       autoPlay
-                      className="size-full object-cover"
+                      className={cn("size-full object-cover", mirrored && "-scale-x-100")}
                     />
 
                     {/* Live 3D Hand Skeleton & Mount Topography Overlay */}
@@ -1993,19 +2009,17 @@ export default function PalmReadingPage() {
                     {/* Biometric Laser Scanline */}
                     <div className="laser-scanline" />
 
-                    {/* Biometric Holographic Hand Silhouette + AR Card/Coin Target Slot */}
+                    {/* Biometric Holographic Hand Silhouette + Card Slot */}
                     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center p-3">
                       {/* Top-of-Camera Interactive Control Pill Strip (Zero Pre-Scan Clutter) */}
                       <div className="pointer-events-auto absolute top-2.5 inset-x-2.5 flex flex-wrap items-center justify-between gap-1.5 z-30">
                         <div className="inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-1 text-[10px] font-bold text-white backdrop-blur-md border border-white/15">
                           <CreditCard className="size-3 text-emerald-300" />
+                          {language === "bn" ? "কার্ড" : language === "hi" ? "कार्ड" : "Card"}
                           {(
                             [
-                              { id: "auto" as const, label: language === "bn" ? "অটো" : "Auto" },
-                              { id: "iso_card" as const, label: "Card" },
-                              { id: "coin_inr_10" as const, label: "₹10" },
-                              { id: "coin_inr_5" as const, label: "₹5" },
-                              { id: "none" as const, label: "Off" },
+                              { id: "auto" as const, label: language === "bn" ? "অন" : language === "hi" ? "ऑन" : "On" },
+                              { id: "none" as const, label: language === "bn" ? "অফ" : language === "hi" ? "ऑफ" : "Off" },
                             ] as const
                           ).map((opt) => (
                             <button
@@ -2070,16 +2084,22 @@ export default function PalmReadingPage() {
                         </div>
                       </div>
 
-                      {/* AR Card / Coin Target Ghost Box (Bottom-Right outside palm silhouette) */}
+                      {/* Where an ATM card may lie, for an exact hand length */}
                       {referenceObjectMode !== "none" && (
                         <div className="absolute right-3 bottom-24 z-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-400/65 bg-emerald-950/35 px-2.5 py-2 text-center backdrop-blur-2xs">
                           <span className="text-[9px] font-black uppercase tracking-wider text-emerald-200">
-                            {referenceObjectMode.startsWith("coin")
-                              ? "₹10 / ₹5 Coin"
-                              : "ATM Card / ₹10"}
+                            {language === "bn"
+                              ? "ATM মাপের কার্ড"
+                              : language === "hi"
+                                ? "ATM आकार का कार्ड"
+                                : "ATM-size card"}
                           </span>
                           <span className="text-[8px] text-emerald-100/80">
-                            {language === "bn" ? "পাশে সমতলে রাখুন" : "Place beside palm"}
+                            {language === "bn"
+                              ? "ঐচ্ছিক, নম্বর ঢেকে"
+                              : language === "hi"
+                                ? "वैकल्पिक, नंबर ढककर"
+                                : "Optional, number covered"}
                           </span>
                         </div>
                       )}
@@ -2162,9 +2182,7 @@ export default function PalmReadingPage() {
                         {status?.aligned && status?.steady && status?.qualityOk ? (
                           <span className="flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-950/80 px-4 py-1.5 text-emerald-200 shadow-[0_0_15px_rgba(52,211,153,0.3)]">
                             <CheckCircle2 className="size-4 text-emerald-400" />
-                            {status.isLengthReliable === false
-                              ? palmHint(status.guidance, language)
-                              : t.alignedReady}
+                            {t.alignedReady}
                           </span>
                         ) : status?.found ? (
                           <span className="flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-950/80 px-4 py-1.5 text-amber-200">

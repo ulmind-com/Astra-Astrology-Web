@@ -7,8 +7,8 @@
  */
 
 export const HOLD_LOCK_MS = 3000;
-/** A flicker shorter than this (one bad frame) does not restart the hold. */
-export const HOLD_GRACE_MS = 380;
+/** A flicker shorter than this (a few bad frames) does not restart the hold. */
+export const HOLD_GRACE_MS = 600;
 /**
  * Longest silence between two good readings that still counts as holding. A
  * tab in the background stops sending frames; without this, coming back would

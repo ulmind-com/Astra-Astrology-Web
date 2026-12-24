@@ -464,6 +464,9 @@ export interface GenderHeightPrediction {
   within_chart_bounds: boolean;
   size_band?: HandSizeBand;
   height_range_ft_in: string;
+  /** Only on camera estimates: the heights the hand could really mean. */
+  likely_range_ft_in?: string;
+  likely_range_cm?: string;
   height_min_ft: number;
   height_min_in: number;
   height_max_ft: number;
@@ -490,6 +493,9 @@ export interface HeightChartRow {
 
 export interface HeightPredictionResult {
   available: boolean;
+  /** The length was judged from the photo alone, with nothing to scale it by. */
+  is_estimate?: boolean;
+  unavailable_reason?: "not_measured" | "hand_cut_off" | "unclear_size";
   measurement_source: HeightMeasurementSource;
   hand_length_cm: number | null;
   snapped_chart_cm: number | null;
