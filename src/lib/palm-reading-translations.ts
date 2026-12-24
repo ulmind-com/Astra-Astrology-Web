@@ -104,6 +104,7 @@ export interface PalmTranslations {
   };
 
   areas: Record<string, string>;
+  nailLabels: Record<string, string>;
   featureLabels: Record<string, string>;
 }
 
@@ -112,7 +113,7 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
     badge: "হস্তরেখা বিচার",
     title: "আপনার হাতের তালু স্ক্যান করুন",
     subtitle:
-      "ক্যামেরার সামনে আপনার উন্মুক্ত হাতটি সোজা করে ধরুন। হাতের ২১টি বিন্দু শনাক্ত করে স্বয়ংক্রিয়ভাবে রেখাগুলো স্ক্যান করা হবে এবং ক্লায়েন্টের বৈদিক হস্তরেখা নিয়মাবলি অনুসারে পুঙ্খানুপুঙ্খ ফলাফল প্রদান করা হবে।",
+      "ক্যামেরার সামনে আপনার উন্মুক্ত হাতটি সোজা করে ধরুন। হাতের ২১টি বিন্দু শনাক্ত করে স্বয়ংক্রিয়ভাবে রেখাগুলো স্ক্যান করা হবে এবং বৈদিক হস্তরেখা নিয়মাবলি অনুসারে পুঙ্খানুপুঙ্খ ফলাফল প্রদান করা হবে।",
     scanWithCamera: "ক্যামেরা দিয়ে সরাসরি স্ক্যান করুন",
     scanCameraSubtitle: "আপনার খোলা হাতের তালু ফ্রেমের মধ্যে সোজা রাখুন এবং প্রস্তুত হলে ক্যাপচার বাটনে চাপ দিন",
     uploadPhoto: "অথবা হাতের স্পষ্ট ছবি আপলোড করুন",
@@ -136,14 +137,14 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
     leftHand: "বাম হাত",
     rightHand: "ডান হাত",
 
-    scanModeSingle: "একক হস্ত স্ক্যান (Single Hand)",
-    scanModeDual: "উভয় হাত কর্ম-বিবর্তন স্ক্যান (Dual-Hand Synastry)",
+    scanModeSingle: "একক হস্ত স্ক্যান",
+    scanModeDual: "উভয় হাত কর্ম-বিবর্তন স্ক্যান",
     dualScanTitle: "দ্বি-হস্ত সামুদ্রিক বিচার: প্রারব্ধ বনাম পুরুষার্থ",
     dualScanSubtitle:
       "বাম হাত নির্দেশ করে আপনার প্রারব্ধ (জন্মগত সংস্কার ও সঞ্চিত কর্ম) এবং ডান হাত নির্দেশ করে পুরুষার্থ (বর্তমান উদ্যোগ ও ক্রিয়মাণ কর্ম)। উভয় হাতের ছবি একসাথে স্ক্যান করে কর্মের রূপান্তর ও ফলাফল বিশ্লেষণ করুন।",
-    leftHandTitle: "বাম হাত — প্রারব্ধ (Inborn Potential)",
+    leftHandTitle: "বাম হাত — প্রারব্ধ",
     leftHandSub: "বংশগত আশীর্বাদ, অন্তর্দৃষ্টি, সহজাত মেধা ও সঞ্চিত কর্ম",
-    rightHandTitle: "ডান হাত — পুরুষার্থ (Active Manifestation)",
+    rightHandTitle: "ডান হাত — পুরুষার্থ",
     rightHandSub: "বর্তমান কর্মপ্রচেষ্টা, স্বোপার্জিত ভাগ্য ও আত্মনিয়ন্ত্রণ",
     primaryHandLabel: "প্রধান সক্রিয় বা কর্মক্ষম হাত কোনটি?",
     dominantRight: "ডান হাত (ডানহাতি ব্যক্তিদের জন্য স্বাভাবিক)",
@@ -161,7 +162,7 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
 
     resultsTitle: "আপনার হস্তরেখা বিশ্লেষণের ফলাফল",
     resultsSubtitle: "নিচের রেখা ও পরিমাপগুলোর ওপর ভিত্তি করে নিখুঁত গণনা প্রস্তুত করা হয়েছে।",
-    handTypeTitle: "হাতের মূল উপাদান ও প্রকৃতি (Hand Element)",
+    handTypeTitle: "হাতের মূল উপাদান ও প্রকৃতি",
     creasesTitle: "প্রধান হস্তরেখা বিশ্লেষণ",
     contrastTooltip: "ত্বকের সাপেক্ষে রেখার গভীরতা ও স্পষ্টতার অনুপাত",
     tracedLabel: "স্পষ্টভাবে স্ক্যান সম্পন্ন",
@@ -193,22 +194,22 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
 
     elements: {
       earth: {
-        title: "পৃথিবী তত্ত্ব (Earth Hand)",
+        title: "পৃথিবী তত্ত্ব",
         subtitle: "বর্গাকার তালু ও দৃঢ় আঙুল",
         desc: "বাস্তবধর্মী, পরিশ্রমী, সৎ, নির্ভরযোগ্য এবং বস্তুনিষ্ঠ কাজে নিবেদিতপ্রাণ। আবেগের চেয়ে যুক্তিতে বিশ্বাসী।",
       },
       air: {
-        title: "বায়ু তত্ত্ব (Air Hand)",
+        title: "বায়ু তত্ত্ব",
         subtitle: "বর্গাকার তালু ও লম্বা আঙুল",
         desc: "উচ্চ চিন্তাশীল, তীক্ষ্ণ বুদ্ধিসম্পন্ন, গবেষক, বাকপটু ও দূরদর্শী। যেকোনো জটিল বিষয় দ্রুত অনুধাবন করতে পারেন।",
       },
       fire: {
-        title: "অগ্নি তত্ত্ব (Fire Hand)",
+        title: "অগ্নি তত্ত্ব",
         subtitle: "লম্বা তালু ও সক্রিয় আঙুল",
         desc: "প্রচণ্ড ইচ্ছাশক্তি, তেজস্বী নেতৃত্ব, উচ্চাকাঙ্ক্ষা ও দ্রুত সিদ্ধান্ত গ্রহণের অধিকারী। কর্মক্ষেত্রে অদম্য উদ্যমী।",
       },
       water: {
-        title: "জল তত্ত্ব (Water Hand)",
+        title: "জল তত্ত্ব",
         subtitle: "লম্বা তালু ও দীর্ঘ কমনীয় আঙুল",
         desc: "প্রবল অন্তর্দৃষ্টিসম্পন্ন, অনুভূতিপ্রবণ, সহানুভূতিশীল ও সৃজনশীল। শিল্প, পরামর্শ ও আধ্যাত্মিকতায় অত্যন্ত পারদর্শী।",
       },
@@ -216,37 +217,37 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
 
     lines: {
       heart: {
-        name: "হৃদয় রেখা (Water Line)",
+        name: "হৃদয় রেখা",
         element: "জল তত্ত্ব",
         desc: "প্রেম, প্রণয়, মানসিক দৃঢ়তা, সহমর্মিতা ও সম্পর্কের স্থায়ীত্ব নির্দেশ করে।",
       },
       head: {
-        name: "মস্তিষ্ক রেখা (Air Line)",
+        name: "মস্তিষ্ক রেখা",
         element: "বায়ু তত্ত্ব",
         desc: "বুদ্ধিমত্তা, যুক্তিবোধ, স্মৃতিশক্তি, কৌশল এবং সিদ্ধান্ত গ্রহণের গভীরতা নির্দেশ করে।",
       },
       life: {
-        name: "জীবন রেখা (Earth Line)",
+        name: "জীবন রেখা",
         element: "পৃথিবী তত্ত্ব",
         desc: "শারীরিক জীবনীশক্তি, রোগ প্রতিরোধ ক্ষমতা, শেকড়, গৃহ এবং ভাগ্যোন্নয়নের বিস্তার।",
       },
       fate: {
-        name: "ভাগ্য রেখা (Fire Line)",
+        name: "ভাগ্য রেখা",
         element: "অগ্নি তত্ত্ব",
         desc: "কর্মজীবন, আত্মপ্রতিষ্ঠা, পেশাগত লক্ষ্য ও সমাজে সাফল্যের গতিপথ নির্দেশ করে।",
       },
       sun: {
-        name: "রবি রেখা (Sun Line / Apollo)",
+        name: "রবি রেখা",
         element: "সূর্য তত্ত্ব",
         desc: "খ্যাতি, সামাজিক মর্যাদা, অর্থনৈতিক সাফল্য, সৃজনশীল প্রতিভা ও রাজকীয় স্বীকৃতি নির্দেশ করে।",
       },
       mercury: {
-        name: "বুধ রেখা (Health / Mercury Line)",
+        name: "বুধ রেখা",
         element: "বুধ তত্ত্ব",
         desc: "শারীরিক পরিপাকতন্ত্র, স্নায়বিক সুস্থতা, ব্যবসায়িক দূরদর্শিতা ও বাগ্মিতা নির্দেশ করে।",
       },
       mars: {
-        name: "মঙ্গল রেখা (Sanjeevani / Sister Life)",
+        name: "মঙ্গল রেখা (সঞ্জীবনী)",
         element: "মঙ্গল তত্ত্ব",
         desc: "দৈব সুরক্ষা কবচ, সংকটে অপ্রত্যাশিত সাহায্য, রোগমুক্তি ও দীর্ঘায়ু নির্দেশ করে।",
       },
@@ -265,6 +266,20 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
       Mounts: "গ্রহ পর্বত ও উচ্চতা",
       Flexibility: "আঙুলের নমনীয়তা ও গতি",
       Fortitude: "অভ্যন্তরীণ স্থায়িত্ব ও মঙ্গল তল",
+      Career: "কর্মজীবন",
+      Constitution: "শারীরিক প্রকৃতি",
+      Destiny: "ভাগ্য",
+      Intellect: "বুদ্ধি",
+      "Planetary Energy": "গ্রহ শক্তি",
+      Spirituality: "আধ্যাত্মিকতা",
+      Travel: "ভ্রমণ",
+      General: "সাধারণ",
+    },
+    nailLabels: {
+      zinc_index: "জিঙ্ক সূচক",
+      calcium_metabolism: "ক্যালসিয়াম বিপাক",
+      nail_moons_lunula: "নখের অর্ধচন্দ্র",
+      leukonychia_risk: "নখে সাদা দাগের ঝুঁকি",
     },
 
     featureLabels: {
@@ -285,11 +300,11 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
       career_forecast: "কর্মজীবন ও আর্থিক পূর্বাভাস",
       relationship_forecast: "দাম্পত্য ও সম্পর্কের পূর্বাভাস",
       health_forecast: "স্বাস্থ্য ও জীবনীশক্তির পূর্বাভাস",
-      mounts_3d: "ত্রিমাত্রিক গ্রহ পর্বত ও উচ্চতা (3D Mounts)",
-      finger_flexibility_3d: "ত্রিমাত্রিক আঙুলের নমনীয়তা ও গতিশীলতা (3D Flexibility)",
-      palm_hollow_3d: "ত্রিমাত্রিক তালুর গভীরতা ও মঙ্গল তল (Plain of Mars)",
-      sun_line: "রবি রেখা (Sun Line / Apollo)",
-      mars_line: "মঙ্গল ও সঞ্জীবনী রেখা (Divine Shield)",
+      mounts_3d: "ত্রিমাত্রিক গ্রহ পর্বত ও উচ্চতা",
+      finger_flexibility_3d: "ত্রিমাত্রিক আঙুলের নমনীয়তা ও গতিশীলতা",
+      palm_hollow_3d: "ত্রিমাত্রিক তালুর গভীরতা ও মঙ্গল তল",
+      sun_line: "রবি রেখা",
+      mars_line: "মঙ্গল ও সঞ্জীবনী রেখা",
       sacred_marks: "পবিত্র বৈদিক শুভ যোগ ও চিহ্ন",
       skin_vitality: "আয়ুর্বেদিক ওজঃ ও কান্তি বিচার",
     },
@@ -323,14 +338,14 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
     leftHand: "बायाँ हाथ",
     rightHand: "दायाँ हाथ",
 
-    scanModeSingle: "एकल हाथ स्कैन (Single Hand)",
-    scanModeDual: "उभय हस्त कर्म-विकास स्कैन (Dual-Hand Synastry)",
+    scanModeSingle: "एकल हाथ स्कैन",
+    scanModeDual: "उभय हस्त कर्म-विकास स्कैन",
     dualScanTitle: "द्वि-हस्त सामुद्रिक विचार: प्रारब्ध बनाम पुरुषार्थ",
     dualScanSubtitle:
       "बायां हाथ आपके प्रारब्ध (जन्मजात संस्कार व संचित कर्म) को दर्शाता है और दायां हाथ पुरुषार्थ (वर्तमान कर्म व इच्छाशक्ति) को। दोनों हाथों को स्कैन कर कर्म द्वारा भाग्य के विकास का सटीक आकलन करें।",
-    leftHandTitle: "बायां हाथ — प्रारब्ध (Inborn Potential)",
+    leftHandTitle: "बायां हाथ — प्रारब्ध",
     leftHandSub: "पैतृक आशीर्वाद, गहरी अंतर्दृष्टि और संचित कर्म का संकलन",
-    rightHandTitle: "दायां हाथ — पुरुषार्थ (Active Manifestation)",
+    rightHandTitle: "दायां हाथ — पुरुषार्थ",
     rightHandSub: "वर्तमान परिश्रम, स्वनिर्मित भाग्योदय एवं इच्छाशक्ति",
     primaryHandLabel: "आपका मुख्य सक्रिय हाथ कौन सा है?",
     dominantRight: "दायां हाथ (अधिकांश दाएं हाथ से कार्य करने वालों के लिए)",
@@ -348,7 +363,7 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
 
     resultsTitle: "आपकी हस्तरेखा का विस्तृत विश्लेषण",
     resultsSubtitle: "आपकी हथेली की रेखाओं और अनुपातों के आधार पर तैयार किया गया व्यक्तिगत परिणाम।",
-    handTypeTitle: "हस्त तत्व एवं प्रकृति (Hand Element)",
+    handTypeTitle: "हस्त तत्व एवं प्रकृति",
     creasesTitle: "प्रमुख हस्तरेखाओं का विवरण",
     contrastTooltip: "त्वचा की तुलना में रेखा की गहराई और स्पष्टता का पैमाना",
     tracedLabel: "सफलतापूर्वक स्कैन हुआ",
@@ -380,22 +395,22 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
 
     elements: {
       earth: {
-        title: "पृथ्वी तत्व (Earth Hand)",
+        title: "पृथ्वी तत्व",
         subtitle: "चौकोर हथेली और मजबूत उंगलियां",
         desc: "व्यावहारिक, मेहनती, ईमानदार, धैर्यवान और ठोस परिणामों में विश्वास रखने वाले।",
       },
       air: {
-        title: "वायु तत्व (Air Hand)",
+        title: "वायु तत्व",
         subtitle: "चौकोर हथेली और लंबी उंगलियां",
         desc: "बुद्धिमान, तार्किक, संवाद में निपुण, जिज्ञासु और गहरी सोच रखने वाले।",
       },
       fire: {
-        title: "अग्नि तत्व (Fire Hand)",
+        title: "अग्नि तत्व",
         subtitle: "लंबी हथेली और छोटी उंगलियां",
         desc: "ऊर्जावान, महत्वाकांक्षी, स्वाभाविक नेतृत्वकर्ता और त्वरित निर्णय लेने वाले।",
       },
       water: {
-        title: "जल तत्व (Water Hand)",
+        title: "जल तत्व",
         subtitle: "लंबी हथेली और लंबी सुकुमार उंगलियां",
         desc: "अति संवेदनशील, सहज ज्ञानी, कलाप्रेमी, सहानुभूतिपूर्ण और रचनात्मक।",
       },
@@ -403,37 +418,37 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
 
     lines: {
       heart: {
-        name: "हृदय रेखा (Water Line)",
+        name: "हृदय रेखा",
         element: "जल तत्व",
         desc: "भावनाओं, प्रेम, पारिवारिक समर्पण और रिश्तों की गहराई को दर्शाती है।",
       },
       head: {
-        name: "मस्तिष्क रेखा (Air Line)",
+        name: "मस्तिष्क रेखा",
         element: "वायु तत्व",
         desc: "सोचने की शैली, तर्क, मानसिक एकाग्रता और विवेक का प्रतीक है।",
       },
       life: {
-        name: "जीवन रेखा (Earth Line)",
+        name: "जीवन रेखा",
         element: "पृथ्वी तत्व",
         desc: "शारीरिक ऊर्जा, जीवन शक्ति, स्वास्थ्य और मूल निवास का विस्तार।",
       },
       fate: {
-        name: "भाग्य रेखा (Fire Line)",
+        name: "भाग्य रेखा",
         element: "अग्नि तत्व",
         desc: "आजीविका, करियर की दिशा, सफलता और जिम्मेदारियों का मार्ग।",
       },
       sun: {
-        name: "सूर्य रेखा (Sun Line / Apollo)",
+        name: "सूर्य रेखा",
         element: "सूर्य तत्व",
         desc: "यश, सामाजिक प्रतिष्ठा, वित्तीय समृद्धि, रचनात्मक प्रतिभा और राजयोग का प्रतीक है।",
       },
       mercury: {
-        name: "बुध रेखा (Health / Mercury Line)",
+        name: "बुध रेखा",
         element: "बुध तत्व",
         desc: "शारीरिक स्वास्थ्य, तंत्रिका तंत्र, व्यापारिक कुशलता और वाकपटुता को दर्शाती है।",
       },
       mars: {
-        name: "मंगल रेखा (संजीवनी / Sister Life Line)",
+        name: "मंगल रेखा (संजीवनी)",
         element: "मंगल तत्व",
         desc: "दैवीय सुरक्षा कवच, जीवन संकटों से रक्षा, रोग मुक्ति और दीर्घायु प्रदान करती है।",
       },
@@ -452,6 +467,20 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
       Mounts: "ग्रह पर्वत एवं उभार",
       Flexibility: "उंगलियों का लचीलापन",
       Fortitude: "आंतरिक सहनशक्ति (मंगल तल)",
+      Career: "करियर",
+      Constitution: "शारीरिक प्रकृति",
+      Destiny: "भाग्य",
+      Intellect: "बुद्धि",
+      "Planetary Energy": "ग्रह ऊर्जा",
+      Spirituality: "आध्यात्मिकता",
+      Travel: "यात्रा",
+      General: "सामान्य",
+    },
+    nailLabels: {
+      zinc_index: "ज़िंक सूचकांक",
+      calcium_metabolism: "कैल्शियम चयापचय",
+      nail_moons_lunula: "नाखून का अर्धचंद्र",
+      leukonychia_risk: "नाखून पर सफ़ेद दाग का जोखिम",
     },
 
     featureLabels: {
@@ -475,8 +504,8 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
       mounts_3d: "3D ग्रह पर्वत और उभार",
       finger_flexibility_3d: "3D उंगलियों का लचीलापन",
       palm_hollow_3d: "3D हथेली का गड्ढा एवं मंगल तल",
-      sun_line: "सूर्य रेखा (Sun Line / Apollo)",
-      mars_line: "मंगल एवं संजीवनी रेखा (Mars Line)",
+      sun_line: "सूर्य रेखा",
+      mars_line: "मंगल एवं संजीवनी रेखा",
       sacred_marks: "पवित्र वैदिक शुभ चिह्न एवं योग",
       skin_vitality: "आयुर्वेदिक ओज एवं कांति विचार",
     },
@@ -540,7 +569,7 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
     contrastTooltip: "Ratio of crease depth and clarity against surrounding skin texture",
     tracedLabel: "Traced & Verified",
     notClearLabel: "Crease not sharp enough in this shot",
-    endsAtMount: "mount termination",
+    endsAtMount: "(where the line ends)",
     measuredLabel: "Measured Metric",
     sourceDocLabel: "Provenance Document",
     notAssessedTitle: "Not assessed from this photo",
@@ -639,6 +668,12 @@ export const PALM_TRANSLATIONS: Record<PalmLanguage, PalmTranslations> = {
       Mounts: "Planetary Mounts",
       Flexibility: "Joint Flexibility",
       Fortitude: "Core Fortitude (Mars)",
+    },
+    nailLabels: {
+      zinc_index: "Zinc index",
+      calcium_metabolism: "Calcium metabolism",
+      nail_moons_lunula: "Nail moons (lunula)",
+      leukonychia_risk: "White spots on nails",
     },
 
     featureLabels: {

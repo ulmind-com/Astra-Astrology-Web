@@ -18,6 +18,13 @@ import { cn } from "@/lib/utils";
 import type { PalmLanguage } from "@/lib/palm-reading-translations";
 import type { PalmScanResponse } from "@/types";
 
+const HAND_ELEMENTS: Record<string, Record<PalmLanguage, string>> = {
+  earth: { en: "Earth", bn: "পৃথিবী", hi: "पृथ्वी" },
+  air: { en: "Air", bn: "বায়ু", hi: "वायु" },
+  fire: { en: "Fire", bn: "অগ্নি", hi: "अग्नि" },
+  water: { en: "Water", bn: "জল", hi: "जल" },
+};
+
 interface AudioGuruPlayerProps {
   result: PalmScanResponse;
   language: PalmLanguage;
@@ -37,13 +44,16 @@ export function AudioGuruPlayer({ result, language, className }: AudioGuruPlayer
 
   // Build spiritual and scientific narration text based on palm findings
   const narrationScript = React.useMemo(() => {
-    const handType = result.hand_type?.type || "Balanced";
+    const element = (result.hand_type?.type || "").toLowerCase();
+    const handType =
+      HAND_ELEMENTS[element]?.[language] ??
+      (language === "bn" ? "সুষম" : language === "hi" ? "संतुलित" : "Balanced");
     const karmaRole = result.karmic_summary?.role || "";
     const vitality = result.skin_vitality?.vitality_score ?? 85;
-    const dosha = result.skin_vitality?.ayurvedic_dosha || "Pitta-Vata";
+    const dosha = result.skin_vitality?.ayurvedic_dosha || (language === "bn" ? "পিত্ত-বাত" : language === "hi" ? "पित्त-वात" : "Pitta-Vata");
     const foundMarks = (result.sacred_marks || [])
       .filter((m) => m.found)
-      .map((m) => (language === "bn" ? m.sanskrit_name : m.name));
+      .map((m) => m.name);
     const thumbClass = result.fingers_thumb_analysis
       ? language === "bn"
         ? result.fingers_thumb_analysis.thumb_class_bn
@@ -109,7 +119,7 @@ export function AudioGuruPlayer({ result, language, className }: AudioGuruPlayer
         script += `Your 2D to 4D digit ratio reveals: ${digitRatioType}. `;
       }
       if (foundMarks.length > 0) {
-        script += `Auspicous sacred marks identified include: ${foundMarks.join(", ")}, imparting divine protection and heightened intuition. `;
+        script += `Auspicious sacred marks identified include: ${foundMarks.join(", ")}, imparting divine protection and heightened intuition. `;
       }
       script += `Harness your conscious purushartha and align your daily actions with wisdom. May destiny favor your highest aspirations.`;
       return script;

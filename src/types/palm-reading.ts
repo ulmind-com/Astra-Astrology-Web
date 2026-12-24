@@ -108,7 +108,9 @@ export interface PalmScanResponse {
     vedic_shape_hi?: string;
     vedic_shape_desc_en?: string;
   };
-  measurements: Record<string, number>;
+  measurements: Record<string, number | string>;
+  /** What each measurement is called, and its value when that is a word. */
+  measurement_labels?: Record<string, Partial<Record<"en" | "bn" | "hi" | "value_en" | "value_bn" | "value_hi", string>>>;
   measurement_details: Record<string, { key: string; value: number; description: string }>;
   creases: PalmCrease[];
   crease_relationships: Record<string, number>;
@@ -256,6 +258,7 @@ export interface MedicalConstitution {
   organ_sensitivities: Array<{
     organ: string;
     organ_bn?: string;
+    needs_attention?: boolean;
     marker: string;
     status: string;
     advice: string;
@@ -384,6 +387,7 @@ export interface FingersThumbAnalysis {
   phalange_shape_hi?: string;
   cognitive_pace_en?: string;
   cognitive_pace_bn?: string;
+  cognitive_pace_hi?: string;
   leukonychia_detected?: boolean;
   tip_dryness_index?: number;
   lunula_score: number;

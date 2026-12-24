@@ -28,10 +28,10 @@ interface PalmScreenDpiRulerModalProps {
 }
 
 const PHONE_SIZE_PRESETS = [
-  { id: "compact_phone", labelEn: `Compact (~6.1")`, labelBn: `কম্প্যাক্ট (~6.1")`, pxPerMm: 6.04 },
-  { id: "standard_phone", labelEn: `Standard (~6.5")`, labelBn: `স্ট্যান্ডার্ড (~6.5")`, pxPerMm: 5.85 },
-  { id: "retina_laptop", labelEn: "MacBook / Tablet", labelBn: "ট্যাব / ল্যাপটপ", pxPerMm: 4.47 },
-  { id: "desktop_monitor", labelEn: "Desktop Monitor", labelBn: "ডেস্কটপ মনিটর", pxPerMm: 3.78 },
+  { id: "compact_phone", labelEn: `Compact (~6.1")`, labelBn: `কম্প্যাক্ট (~6.1")`, labelHi: `कॉम्पैक्ट (~6.1")`, pxPerMm: 6.04 },
+  { id: "standard_phone", labelEn: `Standard (~6.5")`, labelBn: `স্ট্যান্ডার্ড (~6.5")`, labelHi: `स्टैंडर्ड (~6.5")`, pxPerMm: 5.85 },
+  { id: "retina_laptop", labelEn: "MacBook / Tablet", labelBn: "ট্যাব / ল্যাপটপ", labelHi: "टैब / लैपटॉप", pxPerMm: 4.47 },
+  { id: "desktop_monitor", labelEn: "Desktop Monitor", labelBn: "ডেস্কটপ মনিটর", labelHi: "डेस्कटॉप मॉनिटर", pxPerMm: 3.78 },
 ] as const;
 
 function clampPxPerMm(val: number): number {
@@ -57,6 +57,8 @@ export function PalmScreenDpiRulerModal({
   initialHandCm = 18.5,
   onApplyMeasurement,
 }: PalmScreenDpiRulerModalProps) {
+  const cm = language === "bn" ? "সেমি" : language === "hi" ? "सेमी" : "cm";
+  const mm = language === "bn" ? "মিমি" : language === "hi" ? "मिमी" : "mm";
   const [pxPerMm, setPxPerMm] = React.useState<number>(6.0);
   const [hasSavedCalibration, setHasSavedCalibration] = React.useState(false);
   const [step, setStep] = React.useState<"calibrate" | "measure">("calibrate");
@@ -189,9 +191,9 @@ export function PalmScreenDpiRulerModal({
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-800">
               <Smartphone className="size-3 text-amber-600" />
               {language === "bn"
-                ? "True-DPI স্ক্রিন রুলার ক্যালিব্রেটর"
+                ? "স্ক্রিন রুলার ক্যালিব্রেটর"
                 : language === "hi"
-                  ? "True-DPI स्क्रीन रूलर कैलिब्रेटर"
+                  ? "स्क्रीन रूलर कैलिब्रेटर"
                   : "True-DPI Screen Ruler Calibrator"}
             </span>
             <h3 className="text-lg font-black text-foreground">
@@ -202,9 +204,9 @@ export function PalmScreenDpiRulerModal({
                     ? "चरण 1: अपने स्क्रीन को एक बार कार्ड से मिलाएं"
                     : "Step 1: Calibrate Screen PPI Once Using Any Card"
                 : language === "bn"
-                  ? "ধাপ ২: ফোনের স্ক্রিনেই হাতের মাপ নিন (0.1 cm)"
+                  ? "ধাপ ২: ফোনের স্ক্রিনেই হাতের মাপ নিন (০.১ সেমি)"
                   : language === "hi"
-                    ? "चरण 2: स्क्रीन पर ही हथेली मापें (0.1 cm)"
+                    ? "चरण 2: स्क्रीन पर ही हथेली मापें (0.1 सेमी)"
                     : "Step 2: Measure Your Palm Directly on Screen (0.1 cm)"}
             </h3>
           </div>
@@ -259,9 +261,9 @@ export function PalmScreenDpiRulerModal({
           <div className="mt-4 space-y-4">
             <p className="text-xs leading-relaxed text-muted-foreground">
               {language === "bn"
-                ? "যেকোনো একটি স্ট্যান্ডার্ড ATM / ডেবিট / আধার কার্ড (85.6 mm × 54.0 mm) স্ক্রিনের বক্সটির ওপর ধরে স্লাইডার সরান যাতে বক্সটি কার্ডের ঠিক সমান হয়। একবার সেভ করলে আপনার ফোনের স্ক্রিন স্থায়ী স্কেল হয়ে যাবে।"
+                ? "যেকোনো একটি স্ট্যান্ডার্ড এটিএম / ডেবিট / আধার কার্ড (85.6 মিমি × 54.0 মিমি) স্ক্রিনের বক্সটির ওপর ধরে স্লাইডার সরান যাতে বক্সটি কার্ডের ঠিক সমান হয়। একবার সেভ করলে আপনার ফোনের স্ক্রিন স্থায়ী স্কেল হয়ে যাবে।"
                 : language === "hi"
-                  ? "अपना कोई भी ATM / डेबिट / आधार कार्ड (85.6 mm × 54.0 mm) स्क्रीन बॉक्स पर रखें और स्लाइडर से बॉक्स को कार्ड के बिल्कुल बराबर मिलाएं।"
+                  ? "अपना कोई भी एटीएम / डेबिट / आधार कार्ड (85.6 मिमी × 54.0 मिमी) स्क्रीन बॉक्स पर रखें और स्लाइडर से बॉक्स को कार्ड के बिल्कुल बराबर मिलाएं।"
                   : "Hold any standard ATM, Debit, Credit, or ID card (85.6 × 54.0 mm) gently against your screen and slide until this rectangle matches your physical card size."}
             </p>
 
@@ -275,8 +277,8 @@ export function PalmScreenDpiRulerModal({
                 className="relative shrink-0 rounded-xl border-2 border-amber-600 bg-gradient-to-br from-[#2b1708] via-[#41250e] to-[#1d1107] p-3 text-white shadow-lg flex flex-col justify-between transition-all duration-75"
               >
                 <div className="flex items-center justify-between text-[10px] font-black tracking-wider text-amber-200">
-                  <span>ISO ID-1 STANDARD</span>
-                  <span>85.6 × 54.0 mm</span>
+                  <span>{language === "bn" ? "কার্ডের আসল মাপ" : language === "hi" ? "कार्ड का असली माप" : "Standard card size"}</span>
+                  <span>85.6 × 54.0 {mm}</span>
                 </div>
                 <div className="h-6 w-9 rounded-md border border-amber-300/60 bg-amber-400/20" />
                 <div className="text-[10px] font-bold text-white/80">
@@ -362,7 +364,7 @@ export function PalmScreenDpiRulerModal({
                   onClick={() => setStep("calibrate")}
                   className="text-[11px] font-bold text-amber-700 hover:underline cursor-pointer"
                 >
-                  {language === "bn" ? "কার্ড দিয়ে সূক্ষ্ম মেলান →" : "Fine-tune with ATM Card →"}
+                  {language === "bn" ? "কার্ড দিয়ে সূক্ষ্ম মেলান →" : language === "hi" ? "एटीएम कार्ड से सटीक मिलाएँ →" : "Fine-tune with ATM Card →"}
                 </button>
               </div>
               <div className="flex flex-wrap gap-1.5">
@@ -380,7 +382,7 @@ export function PalmScreenDpiRulerModal({
                           : "border-amber-200 bg-amber-50/50 text-amber-950 hover:bg-amber-100/70",
                       )}
                     >
-                      {language === "bn" ? preset.labelBn : preset.labelEn}
+                      {language === "bn" ? preset.labelBn : language === "hi" ? preset.labelHi : preset.labelEn}
                     </button>
                   );
                 })}
@@ -411,7 +413,7 @@ export function PalmScreenDpiRulerModal({
                     rulerMode === "split_10cm" ? "bg-amber-600 text-white" : "text-muted-foreground",
                   )}
                 >
-                  {language === "bn" ? "২-ধাপ (10cm+)" : "2-Step Phone (10cm+)"}
+                  {language === "bn" ? "২-ধাপ (১০ সেমি+)" : language === "hi" ? "2 चरण (10 सेमी+)" : "2-Step Phone (10cm+)"}
                 </button>
                 <button
                   type="button"
@@ -421,7 +423,7 @@ export function PalmScreenDpiRulerModal({
                     rulerMode === "direct" ? "bg-amber-600 text-white" : "text-muted-foreground",
                   )}
                 >
-                  {language === "bn" ? "সম্পূর্ণ রুলার" : "Full Span"}
+                  {language === "bn" ? "সম্পূর্ণ রুলার" : language === "hi" ? "पूरा रूलर" : "Full Span"}
                 </button>
               </div>
             </div>
@@ -459,7 +461,7 @@ export function PalmScreenDpiRulerModal({
                     className="absolute top-0 bottom-0 z-10 w-0.5 bg-sky-400/90"
                   >
                     <span className="absolute -bottom-0.5 -translate-x-1/2 rounded bg-sky-500 px-1.5 py-0.5 text-[9px] font-black text-white whitespace-nowrap">
-                      10.0 cm ref
+                      10.0 {cm}
                     </span>
                   </div>
                 )}
@@ -470,7 +472,7 @@ export function PalmScreenDpiRulerModal({
                   className="absolute left-0 top-9 bottom-6 rounded-r-lg bg-emerald-500/35 border-r-2 border-emerald-400 transition-all duration-75"
                 >
                   <span className="absolute -right-8 -top-5 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-black text-white shadow">
-                    {activeMeasuredCm.toFixed(1)} cm
+                    {activeMeasuredCm.toFixed(1)} {cm}
                   </span>
                 </div>
 
@@ -501,10 +503,10 @@ export function PalmScreenDpiRulerModal({
                   {rulerMode === "split_10cm"
                     ? language === "bn"
                       ? "নোট: ১০ সেমি রেফারেন্স লাইনের ওপর কব্জির +১০ সেমি চিহ্ন বসিয়ে আঙুলের ডগায় ট্যাপ করুন।"
-                      : "Align your 10 cm palm mark at the left edge (0) and tap under your middle fingertip."
+                      : language === "hi" ? "हथेली का 10 सेमी वाला निशान बाएँ किनारे (0) पर रखें और मध्यमा के सिरे के नीचे टैप करें।" : "Align your 10 cm palm mark at the left edge (0) and tap under your middle fingertip."
                     : language === "bn"
                       ? "নোট: বাম প্রান্তের ০ চিহ্নে কব্জির প্রথম ভাঁজ বসিয়ে মধ্যমা আঙুলের ডগায় ট্যাপ করুন।"
-                      : "Place wrist crease at left edge (0) and tap beneath your middle fingertip."}
+                      : language === "hi" ? "कलाई की पहली रेखा बाएँ किनारे (0) पर रखें और मध्यमा के सिरे के नीचे टैप करें।" : "Place wrist crease at left edge (0) and tap beneath your middle fingertip."}
                 </div>
               </div>
             </div>
@@ -516,7 +518,7 @@ export function PalmScreenDpiRulerModal({
                   {language === "bn" ? "মাপা হাতের দৈর্ঘ্য" : language === "hi" ? "मापी गई हथेली लंबाई" : "Measured Span"}
                 </div>
                 <div className="text-2xl font-black text-amber-900 tabular-nums">
-                  {activeMeasuredCm.toFixed(1)} cm
+                  {activeMeasuredCm.toFixed(1)} {cm}
                 </div>
               </div>
 
@@ -567,7 +569,7 @@ export function PalmScreenDpiRulerModal({
                   className="inline-flex items-center gap-1 rounded-xl border border-amber-200 bg-white px-3 py-2 text-xs font-bold text-amber-900 hover:bg-amber-50 cursor-pointer"
                 >
                   <RotateCcw className="size-3.5" />
-                  {language === "bn" ? "কার্ড" : "Card"}
+                  {language === "bn" ? "কার্ড" : language === "hi" ? "कार्ड" : "Card"}
                 </button>
                 <button
                   type="button"
