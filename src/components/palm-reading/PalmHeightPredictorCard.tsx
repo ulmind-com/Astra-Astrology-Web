@@ -467,7 +467,7 @@ export function PalmHeightPredictorCard({
             )}
           >
             <User className="size-3.5" />
-            {language === "bn" ? "নারী (F)" : language === "hi" ? "महिला (F)" : "Female"}
+            {language === "bn" ? "নারী" : language === "hi" ? "महिला" : "Female"}
           </button>
           <button
             type="button"
@@ -480,7 +480,7 @@ export function PalmHeightPredictorCard({
             )}
           >
             <User className="size-3.5" />
-            {language === "bn" ? "পুরুষ (M)" : language === "hi" ? "पुरुष (M)" : "Male"}
+            {language === "bn" ? "পুরুষ" : language === "hi" ? "पुरुष" : "Male"}
           </button>
         </div>
       </div>
@@ -811,8 +811,10 @@ export function PalmHeightPredictorCard({
                   <span className="text-sky-300">● {language === "bn" ? "কব্জির ভাঁজ" : language === "hi" ? "कलाई की रेखा" : "Wrist crease"}</span>
                   {prediction?.reference_object?.detected && (
                     <span className="text-emerald-300">
-                      ■ {prediction.reference_object.type === "iso_card" ? "Card" : "Coin"} (
-                      {prediction.reference_object.px_per_cm} px/{cm})
+                      ■ {prediction.reference_object.type === "iso_card"
+                        ? language === "bn" ? "কার্ড" : language === "hi" ? "कार्ड" : "Card"
+                        : language === "bn" ? "কয়েন" : language === "hi" ? "सिक्का" : "Coin"} (
+                      {prediction.reference_object.px_per_cm} {language === "bn" ? "পিক্সেল" : language === "hi" ? "पिक्सेल" : "px"}/{cm})
                     </span>
                   )}
                   <span className="text-emerald-300">● {language === "bn" ? "আঙুলের ডগা" : language === "hi" ? "उंगली का सिरा" : "Tip"}{noHeight ? "" : ` (${handCm.toFixed(1)} ${cm})`}</span>

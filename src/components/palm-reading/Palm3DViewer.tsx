@@ -18,6 +18,7 @@ import {
   Zap,
 } from "lucide-react";
 import { HAND_CONNECTIONS, type Pt } from "@/lib/palm-measure";
+import { localizeUnits } from "@/lib/palm-localize";
 import { cn } from "@/lib/utils";
 
 interface Palm3DViewerProps {
@@ -495,7 +496,10 @@ export function Palm3DViewer({
       ctx.font = "bold 9px sans-serif";
       ctx.fillStyle = "#38bdf8";
       ctx.textAlign = "center";
-      ctx.fillText(`♂ Mars -${palmCupDepthMm.toFixed(1)}mm`, mx, my + 36);
+      ctx.fillText(localizeUnits(
+          `♂ ${language === "bn" ? "মঙ্গল" : language === "hi" ? "मंगल" : "Mars"} -${palmCupDepthMm.toFixed(1)} mm`,
+          language,
+        ), mx, my + 36);
       ctx.restore();
     }
 
@@ -603,7 +607,7 @@ export function Palm3DViewer({
       ctx.fillText(meta.sym, bx, by);
 
       // Millimeter Height Floating Tag
-      const tagTxt = `${name} +${elev.toFixed(1)}mm`;
+      const tagTxt = localizeUnits(`${name} +${elev.toFixed(1)} mm`, language);
       ctx.font = "bold 9px sans-serif";
       const tw = ctx.measureText(tagTxt).width;
 
@@ -789,7 +793,7 @@ export function Palm3DViewer({
                   {meta.sym}
                 </span>
                 <span>{language === "bn" ? meta.nameBn : language === "hi" ? meta.nameHi : meta.nameEn}</span>
-                <span className="font-mono text-cyan-300">+{elev.toFixed(1)}mm</span>
+                <span className="font-mono text-cyan-300">+{localizeUnits(`${elev.toFixed(1)} mm`, language)}</span>
               </button>
             );
           })}
