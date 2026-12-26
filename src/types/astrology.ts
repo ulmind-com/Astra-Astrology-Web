@@ -1078,6 +1078,8 @@ export interface CurrentRunningDashaInfo {
 export interface DashaSandhiChidraInfo {
   is_in_chidra_dasha: boolean;
   is_in_dasha_sandhi: boolean;
+  /** "fresh" just after a Mahadasha change, "approaching" just before one. */
+  sandhi_phase?: "fresh" | "approaching" | "";
   chidra_message: string;
   sandhi_message: string;
   current_md_lord: string;

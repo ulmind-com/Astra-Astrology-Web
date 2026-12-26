@@ -1881,9 +1881,12 @@ export default function DashaCalculatorPage() {
                               <Clock className="size-4 text-amber-700" />
                               <span>{ui.sandhiAlertTitle}</span>
                             </span>
-                            <span className="rounded-full bg-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-950">
-                              {toLocalizedDigits(sandhiInfo.days_to_transition, language)} {ui.daysLeft}
-                            </span>
+                            {/* After a change the next one is years away, so the message says it all. */}
+                            {sandhiInfo.sandhi_phase !== "fresh" && (
+                              <span className="rounded-full bg-amber-200 px-2 py-0.5 text-[10px] font-bold text-amber-950">
+                                {toLocalizedDigits(sandhiInfo.days_to_transition, language)} {ui.daysLeft}
+                              </span>
+                            )}
                           </div>
                           <p>{sandhiInfo.sandhi_message}</p>
                         </div>
