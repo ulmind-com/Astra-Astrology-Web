@@ -73,7 +73,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/(images|banners|vastu)/:path*",
+        source: "/(images|banners|vastu|planets)/:path*",
         headers: [
           {
             key: "Cache-Control",

@@ -3047,12 +3047,15 @@ export interface AnnualHoroscopeRequest {
   latitude?: number;
   longitude?: number;
   timezone?: number;
+  timezone_name?: string | null;
   city_name?: string;
   client_name?: string;
   target_year?: number;
   language?: "en" | "bn" | "hi";
   primary_focus?: "general" | "career" | "finance" | "health" | "love" | "family" | "debt";
 }
+
+export type AnnualTone = "good" | "mixed" | "hard";
 
 export interface AnnualPillarForecast {
   id: "career" | "finance" | "health" | "love" | "family" | "luck";
@@ -3063,6 +3066,9 @@ export interface AnnualPillarForecast {
   analysis: string;
   precautions: string;
   key_months: string;
+  tone?: AnnualTone;
+  best_months?: number[];
+  planet_ids?: string[];
 }
 
 export interface AnnualQuarterForecast {
@@ -3073,6 +3079,10 @@ export interface AnnualQuarterForecast {
   favorable_dates: string;
   caution_dates: string;
   guidance: string;
+  tone?: AnnualTone;
+  score?: number;
+  lord_id?: string;
+  months?: number[];
 }
 
 export interface VarshphalPlanet {
@@ -3083,10 +3093,107 @@ export interface VarshphalPlanet {
   sign: string;
   sign_num: number;
   degree: number;
+  is_retrograde?: boolean;
   nature: "shubh" | "ashubh" | "mixed";
   title: string;
   precautions: string[];
   remedies: string[];
+}
+
+export interface AnnualPeriod {
+  planet_id: string;
+  planet: string;
+  start: string;
+  end: string;
+  starts_at: string;
+  ends_at: string;
+  house: number;
+  house_theme: string;
+  tone: AnnualTone;
+  tone_label: string;
+  meaning: string;
+  in_calendar_year: boolean;
+}
+
+export interface AnnualTransit {
+  date: string;
+  planet_id: string;
+  planet: string;
+  sign_num: number;
+  sign: string;
+  house_from_moon: number;
+  favourable: boolean;
+  is_retrograde: boolean;
+}
+
+export interface AnnualMonth {
+  month: number;
+  name: string;
+  score: number;
+  tone: AnnualTone;
+  tone_label: string;
+  lord_ids: string[];
+  lords: string[];
+  text: string;
+  good_days: number[];
+  care_days: number[];
+  transits: AnnualTransit[];
+}
+
+export interface AnnualSaham {
+  key: string;
+  label: string;
+  sign: string;
+  house: number;
+  lord_id: string;
+  lord: string;
+  lord_house: number;
+  tone: AnnualTone;
+  tone_label: string;
+}
+
+export interface AnnualYearAhead {
+  timezone_name: string;
+  begins_at: string;
+  ends_at: string;
+  age: number;
+  is_day: boolean;
+  tone: AnnualTone;
+  tone_label: string;
+  year_lord: {
+    planet_id: string;
+    planet: string;
+    house: number;
+    house_theme: string;
+    strength: number;
+    tone: AnnualTone;
+    tone_label: string;
+    meaning: string;
+  };
+  muntha: {
+    sign: string;
+    house: number;
+    house_theme: string;
+    lord_id: string;
+    lord: string;
+    favourable: boolean;
+  };
+  office_bearers: {
+    role: string;
+    planet_id: string;
+    planet: string;
+    house: number;
+    aspects_lagna: boolean;
+    strength: number;
+  }[];
+  score_parts: { key: string; label: string; weight: number; score: number }[];
+  periods: AnnualPeriod[];
+  months: AnnualMonth[];
+  sahams: AnnualSaham[];
+  saturn: { key: string; label: string; start: string; end: string }[];
+  strongest_area: string;
+  weakest_area: string;
+  lucky: { day: string; colour: string; numbers: number[] };
 }
 
 export interface LalKitabRemedyItem {
@@ -3141,6 +3248,7 @@ export interface AnnualHoroscopeResponse {
   };
   overall_score: number;
   annual_summary: string;
+  year_ahead?: AnnualYearAhead | Record<string, never>;
   pillars: AnnualPillarForecast[];
   quarters: AnnualQuarterForecast[];
   shubh_phal: string[];
