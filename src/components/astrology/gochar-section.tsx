@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import {
   Calendar,
   Compass,
@@ -192,6 +192,24 @@ export function GocharSection({
   const t = LABELS[language] || LABELS.en;
   const [transitDate, setTransitDate] = React.useState<string>(getTodayIsoDate);
   const [showAllIngresses, setShowAllIngresses] = React.useState(false);
+  // Everything about the person that changes the reading. Gender decides whether Venus or Mars
+  // stands for the spouse, so it belongs here as much as the birth time does.
+  const person = [
+    natalPayload.day,
+    natalPayload.month,
+    natalPayload.year,
+    natalPayload.hour,
+    natalPayload.minute,
+    natalPayload.second,
+    natalPayload.period,
+    natalPayload.latitude,
+    natalPayload.longitude,
+    natalPayload.timezone,
+    natalPayload.timezone_name,
+    natalPayload.ayanamsa,
+    natalPayload.house_system,
+    natalPayload.gender,
+  ].join("|");
 
   const {
     data,
@@ -202,17 +220,7 @@ export function GocharSection({
   } = useQuery<GocharCalculateResult>({
     queryKey: [
       "gochar",
-      natalPayload.day,
-      natalPayload.month,
-      natalPayload.year,
-      natalPayload.hour,
-      natalPayload.minute,
-      natalPayload.second,
-      natalPayload.period,
-      natalPayload.latitude,
-      natalPayload.longitude,
-      natalPayload.timezone,
-      natalPayload.ayanamsa,
+      person,
       transitDate,
       language,
       Boolean(locked),
@@ -224,7 +232,8 @@ export function GocharSection({
         language,
         ...(locked ? { kundli_preview: true, preview_mode: true } : {}),
       }),
-    placeholderData: keepPreviousData,
+    // Another day may stand in while the next one loads; another person's chart may not.
+    placeholderData: (last, query) => (query?.queryKey[1] === person ? last : undefined),
   });
 
   const error = queryError
@@ -1182,6 +1191,7 @@ function BnnFiveYearTimeline({
   language: "en" | "bn" | "hi";
 }) {
   const [catFilter, setCatFilter] = React.useState<string>("all");
+  const [showAll, setShowAll] = React.useState(false);
   const catNames = BNN_CATEGORY_LABELS[language];
 
   const availableCats = React.useMemo(() => {
@@ -1269,7 +1279,7 @@ function BnnFiveYearTimeline({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {filteredWindows.slice(0, 16).map((w, idx) => (
+            {(showAll ? filteredWindows : filteredWindows.slice(0, 10)).map((w, idx) => (
               <div
                 key={`${w.category}-${w.start_date}-${idx}`}
                 className={`rounded-xl border p-3.5 space-y-1.5 ${
@@ -1287,6 +1297,11 @@ function BnnFiveYearTimeline({
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                  <span
+                    className={`rounded-md border px-2 py-0.5 font-semibold ${WINDOW_STRENGTH[w.strength]?.style ?? "border-stone-200 bg-stone-50 text-stone-700"}`}
+                  >
+                    {WINDOW_STRENGTH[w.strength]?.[language] ?? w.strength}
+                  </span>
                   <span className="rounded-md bg-amber-100/80 px-2 py-0.5 font-semibold text-amber-950">
                     {w.trigger}
                   </span>
@@ -1300,6 +1315,22 @@ function BnnFiveYearTimeline({
               </div>
             ))}
           </div>
+          {filteredWindows.length > 10 && (
+            <button
+              type="button"
+              aria-expanded={showAll}
+              onClick={() => setShowAll((v) => !v)}
+              className="min-h-11 w-full rounded-xl border border-amber-200 bg-amber-50/70 px-4 text-xs font-semibold text-[#4A3222] transition-colors hover:bg-amber-100/70"
+            >
+              {showAll
+                ? language === "bn" ? "কম দেখান" : language === "hi" ? "कम दिखाएं" : "Show less"
+                : language === "bn"
+                  ? `সব ${filteredWindows.length.toLocaleString("bn-BD")}টি সময় দেখুন`
+                  : language === "hi"
+                    ? `सभी ${filteredWindows.length} समय देखें`
+                    : `Show all ${filteredWindows.length} periods`}
+            </button>
+          )}
         </div>
       )}
     </div>
@@ -1316,6 +1347,13 @@ const OVERLAY_PLANET_NAMES: Record<string, { bn: string; hi: string }> = {
   Saturn: { bn: "শনি", hi: "शनि" },
   Rahu: { bn: "রাহু", hi: "राहु" },
   Ketu: { bn: "কেতু", hi: "केतु" },
+  Lagna: { bn: "লগ্ন", hi: "लग्न" },
+};
+
+const WINDOW_STRENGTH: Record<string, { en: string; bn: string; hi: string; style: string }> = {
+  peak: { en: "Very strong", bn: "অতি প্রবল", hi: "अति प्रबल", style: "border-emerald-300 bg-emerald-50 text-emerald-800" },
+  strong: { en: "Strong", bn: "প্রবল", hi: "प्रबल", style: "border-amber-300 bg-amber-50 text-amber-900" },
+  moderate: { en: "Moderate", bn: "মাঝারি", hi: "मध्यम", style: "border-sky-200 bg-sky-50 text-sky-800" },
 };
 
 const STRENGTH_STYLE: Record<string, string> = {
