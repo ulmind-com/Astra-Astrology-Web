@@ -17,7 +17,7 @@ import type { FaceDetails, FaceInsights, FaceReadingSection } from "@/types";
 
 type Lang = "en" | "bn" | "hi";
 const t3 = (lang: Lang, en: string, bn: string, hi: string) => (lang === "bn" ? bn : lang === "hi" ? hi : en);
-const digits = (n: number, lang: Lang) => (lang === "bn" ? n.toLocaleString("bn-BD") : String(n));
+export const digits = (n: number, lang: Lang) => (lang === "bn" ? n.toLocaleString("bn-BD") : String(n));
 
 const CARD = "rounded-2xl border border-ink-900/10 bg-white p-4 sm:p-5 shadow-soft";
 const STATE = {

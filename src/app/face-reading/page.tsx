@@ -79,7 +79,7 @@ import { useLanguage } from "@/providers/language-provider";
 import type { CoupleMatchResult, FaceReading, FaceScanResponse, MoleReading } from "@/types";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
 import { NameVibrationCard } from "@/components/astro/name-vibration-card";
-import { AtAGlance, ElementsInWords, LifeByTopic, PlanetsOnFace } from "@/components/face-reading/face-details";
+import { AtAGlance, digits, ElementsInWords, LifeByTopic, PlanetsOnFace } from "@/components/face-reading/face-details";
 import { MolesView } from "@/components/face-reading/moles-view";
 import {
   AgeRegions,
@@ -1411,7 +1411,7 @@ function Reading({
             )}
           >
             <Sparkles className="size-3.5" />
-            {qualityScorePct}% {ui.scanPrecision}
+            {digits(qualityScorePct, language)}% {ui.scanPrecision}
           </span>
           {resolvedSubjectName && (
             <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold bg-amber-500/15 text-amber-950 border border-amber-400/40">
@@ -1431,12 +1431,12 @@ function Reading({
           {ui.resultsTitle}
         </h2>
         <p className="text-xs sm:text-sm text-muted-foreground">
-          {groupedFeatures.length}{" "}
+          {digits(groupedFeatures.length, language)}
           {isBn
             ? "টি প্রধান অঙ্গের বৈদিক সামুদ্রিক শাস্ত্র ও কুষ্ঠি সমন্বিত বিশ্লেষণ"
             : isHi
-            ? "मुख्य अंगों का सामुद्रिक शास्त्र व कुंडली संरेखित विश्लेषण"
-            : "facial features analyzed with Samudrik Shastra"}
+            ? " मुख्य अंगों का सामुद्रिक शास्त्र व कुंडली संरेखित विश्लेषण"
+            : " facial features analyzed with Samudrik Shastra"}
           {reading.coins_charged > 0 && ` · ${reading.coins_charged} ${ui.coinsDebited}`}
         </p>
 
@@ -2354,7 +2354,7 @@ function Reading({
             <span className="flex items-center gap-1.5">
               <Info className="size-4 text-brand-700" />
               {isBn
-                ? `${measures.length}টি মাপ দেখুন`
+                ? `${digits(measures.length, "bn")}টি মাপ দেখুন`
                 : isHi
                 ? `${measures.length} माप देखें`
                 : `View ${measures.length} measurements`}
