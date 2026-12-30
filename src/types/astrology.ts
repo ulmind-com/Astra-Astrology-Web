@@ -1717,6 +1717,8 @@ export interface KundliYogaItem {
 
 export interface KundliActiveYogaDetail {
   name: string;
+  name_bn?: string;
+  name_hi?: string;
   description: string;
   description_en?: string;
   description_bn?: string;

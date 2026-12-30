@@ -499,57 +499,6 @@ export const KUNDLI_YOGAS_TRANSLATIONS: Record<string, Record<KundliLanguage, Lo
       effects: "यह स्वावलंबन एवं आत्म-चिंतन सिखाता है। भगवान शिव की आराधना एवं दान से इसके दोष दूर होते हैं।",
     },
   },
-  "Sinapha Yoga": {
-    en: {
-      name: "Sunapha Yoga",
-      description: "Benefic planetary disposition in the 2nd house from natal Moon.",
-      effects: "Provides self-earned prosperity, eloquence, sharp intelligence, and financial recovery after initial life struggles.",
-    },
-    bn: {
-      name: "সুনফা যোগ",
-      description: "চন্দ্র হতে দ্বিতীয় ভাবে শুভ গ্রহের অবস্থানের ফলে জাতক স্বোপার্জিত সম্পদে বলীয়ান হন।",
-      effects: "স্বোপার্জিত ধন-সম্পদ, বাকপটুতা, তীক্ষ্ণ বিচারবুদ্ধি এবং আত্মপ্রচেষ্টায় জীবনে ব্যাপক সমৃদ্ধি সূচিত করে।",
-    },
-    hi: {
-      name: "सुनफा योग",
-      description: "चन्द्रमा से दूसरे भाव में शुभ ग्रहों की उपस्थिति।",
-      effects: "स्व-अर्जित धन-धान्य, वाकपटुता, प्रखर बुद्धि एवं जीवन में आत्मनिर्भर प्रगति दिलाता है।",
-    },
-  },
-  "Sinapha Yoga 2": {
-    en: {
-      name: "Sunapha Yoga 2",
-      description: "Favorable disposition of wealth houses and lunar support.",
-      effects: "Provides self-earned prosperity, eloquence, sharp intelligence, and financial recovery after initial life struggles.",
-    },
-    bn: {
-      name: "সুনফা যোগ (২)",
-      description: "চন্দ্রের সাথে ধনভাব ও বাকস্থানের শুভ গ্রহের সংযোগ।",
-      effects: "আর্থিক স্বচ্ছলতা, সুবক্তা হওয়ার গুণ এবং জীবনের প্রারম্ভিক সংগ্রামের পর দীর্ঘমেয়াদী অর্থনৈতিক মুক্তি এনে দেয়।",
-    },
-    hi: {
-      name: "सुनफा योग (२)",
-      description: "धन भाव एवं चन्द्रमा के मध्य शुभ समन्वय।",
-      effects: "आर्थिक स्थिरता, उत्तम वक्तृत्व कला एवं संघर्ष के बाद सुदृढ़ वित्तीय संपन्नता।",
-    },
-  },
-  "Sinapha Yoga 3": {
-    en: {
-      name: "Sunapha Yoga 3",
-      description: "Planetary harmony connecting natal Moon with royal trines.",
-      effects: "Enhances mental peace, family stability, philosophical wisdom, and enduring societal respect.",
-    },
-    bn: {
-      name: "সুনফা যোগ (৩)",
-      description: "চন্দ্রের সাথে শুভ ত্রিকোণ ও রাজগ্রহের সামঞ্জস্য।",
-      effects: "মানসিক স্থৈর্য, পারিবারিক সম্প্রীতি, দার্শনিক দৃষ্টিভঙ্গি এবং সমাজে দীর্ঘস্থায়ী শ্রদ্ধা ও সম্মান বৃদ্ধি করে।",
-    },
-    hi: {
-      name: "सुनफा योग (३)",
-      description: "चन्द्र एवं त्रिकोण ग्रहों का शुभ योग।",
-      effects: "मानसिक शांति, पारिवारिक संतुलन एवं समाज में दीर्घकालिक प्रतिष्ठा प्रदान करता है।",
-    },
-  },
 };
 
 export function translateYogaName(name: string, lang: KundliLanguage): string {

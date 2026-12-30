@@ -3494,7 +3494,7 @@ export default function KundliPage() {
                         className="rounded-2xl border border-amber-200/80 bg-amber-50/30 p-4 space-y-1.5 shadow-2xs"
                       >
                         <h4 className="font-display text-base font-bold text-amber-950">
-                          {localizedAct.name}
+                          {(language === "bn" ? act.name_bn : language === "hi" ? act.name_hi : "") || localizedAct.name}
                         </h4>
                         <p className="text-xs text-foreground-muted leading-relaxed">
                           {localizedAct.effects}
