@@ -109,6 +109,9 @@ export function MeasuredTraits({
             <p className="text-xs font-bold text-brand-800">{own(t, "topic", language)}</p>
             <h4 className="mt-0.5 font-display text-base font-semibold text-ink-950">{own(t, "title", language)}</h4>
             <p className="mt-1.5 text-sm leading-relaxed text-ink-700">{own(t, "text", language)}</p>
+            {own(t, "more", language) ? (
+              <p className="mt-1.5 text-sm leading-relaxed text-ink-700">{own(t, "more", language)}</p>
+            ) : null}
           </article>
         ))}
       </div>
@@ -150,8 +153,17 @@ export function AgeRegions({ insights, language }: { insights: FaceInsights; lan
   );
 }
 
-export function BodyMap({ insights, language }: { insights: FaceInsights | null | undefined; language: Lang }) {
-  const signs = insights?.skin_signs ?? [];
+export function BodyMap({
+  insights,
+  language,
+  hideSigns = false,
+}: {
+  insights: FaceInsights | null | undefined;
+  language: Lang;
+  /** Set when the areas of life already read the same skin more fully. */
+  hideSigns?: boolean;
+}) {
+  const signs = hideSigns ? [] : (insights?.skin_signs ?? []);
   const health = insights?.health;
   const zones = [...(health?.zones ?? [])].sort((a, b) => Number(b.flag) - Number(a.flag));
   const chakras = [...(insights?.chakras ?? [])].sort((a, b) => Number(b.flag) - Number(a.flag));
@@ -196,12 +208,24 @@ export function BodyMap({ insights, language }: { insights: FaceInsights | null 
             ) : null}
             <ul className="grid gap-x-8 sm:grid-cols-2">
               {zones.map((z) => (
-                <li key={z.id} className="flex items-center gap-2.5 border-b border-ink-900/5 py-2 text-sm">
-                  <span className={cn("size-2.5 shrink-0 rounded-full", z.flag ? "bg-orange-700" : "bg-ink-900/15")} />
-                  <span className="flex-1 text-ink-900">{own(z, "area", language)}</span>
-                  <span className={cn("text-right text-xs font-semibold", z.flag ? "text-orange-900" : "text-muted-foreground")}>
-                    {own(z, "organ", language)}
-                  </span>
+                <li key={z.id} className="border-b border-ink-900/10 py-3 text-sm">
+                  <div className="flex items-center gap-2.5">
+                    <span className={cn("size-2.5 shrink-0 rounded-full", z.flag ? "bg-orange-700" : "bg-ink-900/15")} />
+                    <span className="flex-1 font-semibold text-ink-900">{own(z, "area", language)}</span>
+                    <span className={cn("text-right text-xs font-semibold", z.flag ? "text-orange-900" : "text-muted-foreground")}>
+                      {own(z, "organ", language)}
+                    </span>
+                  </div>
+                  {own(z, "sign", language) ? (
+                    <p className="mt-1.5 text-xs leading-relaxed text-ink-700">
+                      <b>{t3(language, "What may show", "কী দেখা যেতে পারে", "क्या दिख सकता है")}:</b> {own(z, "sign", language)}
+                    </p>
+                  ) : null}
+                  {own(z, "care", language) ? (
+                    <p className="mt-0.5 text-xs leading-relaxed text-ink-700">
+                      <b>{t3(language, "What helps", "কী করলে ভালো", "क्या लाभ देता है")}:</b> {own(z, "care", language)}
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -230,7 +254,19 @@ export function BodyMap({ insights, language }: { insights: FaceInsights | null 
                       {t3(language, "Looks dull here: start with this one", "এই জায়গা মলিন দেখাচ্ছে: এটি দিয়ে শুরু করুন", "यह जगह मलिन दिख रही है: इसी से शुरू करें")}
                     </p>
                   ) : null}
-                  <p className="mt-1 text-sm leading-relaxed text-ink-700">{own(c, "care", language)}</p>
+                  {own(c, "balanced", language) ? (
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-700">
+                      <b>{t3(language, "In balance", "ভারসাম্যে", "संतुलन में")}:</b> {own(c, "balanced", language)}
+                    </p>
+                  ) : null}
+                  {own(c, "low", language) ? (
+                    <p className="mt-0.5 text-sm leading-relaxed text-ink-700">
+                      <b>{t3(language, "When low", "কমে গেলে", "कम होने पर")}:</b> {own(c, "low", language)}
+                    </p>
+                  ) : null}
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-700">
+                    <b>{t3(language, "Care", "যত্ন", "देखभाल")}:</b> {own(c, "care", language)}
+                  </p>
                 </div>
               </article>
             ))}

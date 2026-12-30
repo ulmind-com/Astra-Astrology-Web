@@ -79,6 +79,7 @@ import { useLanguage } from "@/providers/language-provider";
 import type { CoupleMatchResult, FaceReading, FaceScanResponse, MoleReading } from "@/types";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
 import { NameVibrationCard } from "@/components/astro/name-vibration-card";
+import { AtAGlance, ElementsInWords, LifeByTopic, PlanetsOnFace } from "@/components/face-reading/face-details";
 import { MolesView } from "@/components/face-reading/moles-view";
 import {
   AgeRegions,
@@ -93,6 +94,8 @@ import {
 type Stage = "intro" | "measuring" | "reading" | "rejected";
 type ReadingTab =
   | "features"
+  | "life"
+  | "planets"
   | "self"
   | "body"
   | "trizone"
@@ -1352,6 +1355,7 @@ function Reading({
   const isAccepted = scanResult?.status !== "RETAKE_RECOMMENDED";
 
   const insights = scanResult?.face_insights || reading.face_insights;
+  const details = reading.face_details;
   // One switch for the whole result: right and left change together.
   const [mirrored, setMirrored] = React.useState(false);
   const toggleMirror = () => setMirrored((m) => !m);
@@ -1375,6 +1379,8 @@ function Reading({
 
   const tabs: Array<{ id: ReadingTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
     { id: "features", label: ui.tabFeatures || (isBn ? "সামুদ্রিক লক্ষণ" : isHi ? "सामुद्रिक लक्षण" : "Features"), icon: ScanFace },
+    { id: "life", label: isBn ? "জীবনের নানা দিক" : isHi ? "जीवन के पक्ष" : "Your life", icon: BookOpen },
+    { id: "planets", label: isBn ? "মুখে গ্রহ" : isHi ? "चेहरे पर ग्रह" : "Planets", icon: Sparkles },
     { id: "self", label: isBn ? "আপনি বলুন" : isHi ? "आप बताएँ" : "About you", icon: UserCheck },
     { id: "body", label: isBn ? "দেহ মানচিত্র" : isHi ? "देह मानचित्र" : "Body map", icon: Activity },
     { id: "trizone", label: ui.tabTriZone || (isBn ? "ত্রিকাল ও আয়ু মণ্ডল" : isHi ? "त्रिकाल व आयु मंडल" : "Tri-Zone"), icon: Calendar },
@@ -1533,6 +1539,8 @@ function Reading({
       {/* ---------------- Tab 1: Samudrika Lakshana (Features) ---------------- */}
       {activeTab === "features" && (
         <div className="space-y-6">
+          <AtAGlance details={details} insights={insights} sections={reading.sections} language={language} />
+
           {/* Name Vibration & Archetype Insight */}
           {(scanResult?.name_vibration_insight || reading?.name_vibration_insight) && (
             <NameVibrationCard
@@ -1695,6 +1703,11 @@ function Reading({
                           <p className="mt-1 leading-relaxed text-sm text-ink-700">
                             {tr.meaning}
                           </p>
+                          {own(item, "tip", language) ? (
+                            <p className="mt-2 rounded-xl bg-brand-50 px-3.5 py-2.5 text-sm leading-relaxed text-ink-900">
+                              <b>{isBn ? "করে দেখুন" : isHi ? "यह करके देखें" : "Try this"}:</b> {own(item, "tip", language)}
+                            </p>
+                          ) : null}
                         </div>
                       );
                     })}
@@ -1706,6 +1719,8 @@ function Reading({
         </div>
       )}
 
+      {activeTab === "life" && <LifeByTopic details={details} language={language} />}
+      {activeTab === "planets" && <PlanetsOnFace details={details} language={language} />}
       {activeTab === "self" && (
         <SelfQuestions
           readingId={reading.id ?? null}
@@ -1715,7 +1730,7 @@ function Reading({
           onChange={setSelfAnswers}
         />
       )}
-      {activeTab === "body" && <BodyMap insights={insights} language={language} />}
+      {activeTab === "body" && <BodyMap insights={insights} language={language} hideSigns={Boolean(details?.palaces?.length)} />}
 
       {/* ---------------- Tab 2: Tri-Zone Timeline ---------------- */}
       {activeTab === "trizone" && (
@@ -1932,6 +1947,7 @@ function Reading({
                   </div>
                 </div>
               </div>
+              <ElementsInWords details={details} language={language} />
             </>
           ) : (
             <div className="p-8 text-center text-muted-foreground bg-cream-50 rounded-2xl border border-ink-900/10">
@@ -2245,7 +2261,11 @@ function Reading({
                   {own(l, "name", language)} ·{" "}
                   {l.clear ? (isBn ? "স্পষ্ট" : isHi ? "स्पष्ट" : "clear") : isBn ? "ভাঙা" : isHi ? "टूटी" : "broken"}
                 </h4>
+                {own(l, "about", language) ? <p className="text-xs text-muted-foreground">{own(l, "about", language)}</p> : null}
                 <p className="mt-1 text-sm leading-relaxed text-ink-700">{own(l, "text", language)}</p>
+                {own(l, "more", language) ? (
+                  <p className="mt-1 text-sm leading-relaxed text-ink-700">{own(l, "more", language)}</p>
+                ) : null}
               </div>
             ))}
             {(insights?.forehead?.combos ?? []).filter((c) => c.id !== "none" || !scanResult?.forehead_lines_shastra).map((c) => (
@@ -2284,6 +2304,13 @@ function Reading({
                   <div key={r.id} className="rounded-xl border border-ink-900/10 bg-white p-4 shadow-2xs">
                     <h4 className="font-display text-sm font-bold text-ink-950">{own(r, "title", language)}</h4>
                     <p className="mt-1 text-sm leading-relaxed text-ink-700">{own(r, "text", language)}</p>
+                    {r.steps?.length ? (
+                      <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-ink-800">
+                        {r.steps.map((s, i) => (
+                          <li key={i}>{own(s, "text", language)}</li>
+                        ))}
+                      </ol>
+                    ) : null}
                   </div>
                 ))}
               </div>

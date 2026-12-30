@@ -783,17 +783,29 @@ type FaceState = "clear" | "normal" | "dull";
 
 /** What the measurements of this one face add to the reading. */
 export type FaceInsights = {
-  traits?: ({ id: string } & Tri<"topic" | "title" | "text"> & Partial<Tri<"mirror_title" | "mirror_text">>)[];
+  traits?: ({ id: string; topic?: string } & Tri<"topic" | "title" | "text"> & Partial<Tri<"more" | "mirror_title" | "mirror_text">>)[];
   forehead?: {
-    lines?: ({ planet: string; clear: boolean } & Tri<"name" | "text">)[];
+    lines?: ({ planet: string; clear: boolean } & Tri<"name" | "text"> & Partial<Tri<"about" | "more">>)[];
     combos?: ({ id: string } & Tri<"title" | "text">)[];
   } | null;
   ages?: ({ id: string; from_age: number | null; to_age: number | null; state: FaceState } & Tri<"name" | "theme" | "text">)[];
   skin_signs?: ({ id: string; state: FaceState } & Tri<"title" | "text">)[];
-  health?: ({ zones: ({ id: string; flag: boolean } & Tri<"area" | "organ">)[] } & Tri<"note" | "hint">) | null;
-  chakras?: ({ id: string; color: string; flag: boolean } & Tri<"name" | "place" | "theme" | "care">)[];
-  remedies?: ({ id: string } & Tri<"title" | "text">)[];
+  health?: ({ zones: ({ id: string; flag: boolean } & Tri<"area" | "organ"> & Partial<Tri<"sign" | "care">>)[] } & Tri<"note" | "hint">) | null;
+  chakras?: ({ id: string; color: string; flag: boolean } & Tri<"name" | "place" | "theme" | "care"> & Partial<Tri<"balanced" | "low">>)[];
+  remedies?: ({ id: string; steps?: Tri<"text">[] } & Tri<"title" | "text">)[];
 };
+
+/** The long form of a reading; a part the photo did not show is empty. */
+export type FaceDetails = {
+  topics?: ({ id: string; items: ({ key: string } & Tri<"feature" | "option" | "text">)[] } & Tri<"title">)[];
+  planets?: ({ id: string; percent: number; level: string; role: "lead" | "second" | "quiet" | "other" } & Tri<
+    "name" | "part" | "nature" | "work" | "care" | "practice"
+  >)[];
+  palaces?: ({ id: string; state: FaceState } & Tri<"name" | "place" | "governs" | "text">)[];
+  symmetry?: ({ level: string; parts: ({ id: string } & Tri<"name" | "text">)[] } & Tri<"title" | "text">) | null;
+  measures?: ({ id: string; percent: number; level: string } & Tri<"name" | "text">)[];
+  elements?: ({ id: string; score: number; level: string } & Tri<"name" | "about" | "text">)[];
+} & Partial<Tri<"planet_note">>;
 
 export type FaceTraitCatalogue = {
   groups: ({ id: string } & Tri<"name">)[];
@@ -804,6 +816,7 @@ export type FaceTraitCatalogue = {
 export type FaceSelfTrait = { id: string } & Tri<"title" | "text"> & Partial<Tri<"question">>;
 
 export type FaceReading = S["FaceReadingOut"] & {
+  face_details?: FaceDetails | null;
   face_insights?: FaceInsights | null;
   tri_zone_analysis?: TriZoneAnalysis | null;
   pancha_mahabhuta?: PanchaMahabhuta | null;
