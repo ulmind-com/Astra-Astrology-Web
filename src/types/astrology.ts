@@ -1796,7 +1796,28 @@ export interface ExtendedYogaItem {
   effects_hi: string;
 }
 
+/** One part of a longer reading, such as where the Badhak planet sits. */
+export interface DoshaDetail {
+  key: string;
+  title: string;
+  title_en?: string;
+  title_bn?: string;
+  title_hi?: string;
+  text: string;
+  text_en?: string;
+  text_bn?: string;
+  text_hi?: string;
+}
+
 export interface DoshaAnalysisItem {
+  /** "badhak" for the Badhak planet, which every chart has; empty for the rest. */
+  key?: string | null;
+  planet?: string | null;
+  status_label?: string | null;
+  status_label_en?: string | null;
+  status_label_bn?: string | null;
+  status_label_hi?: string | null;
+  details?: DoshaDetail[];
   dosha_name: string;
   dosha_name_bn: string;
   dosha_name_hi: string;
@@ -1819,6 +1840,8 @@ export interface DoshaAnalysisItem {
 }
 
 export interface GemstoneItem {
+  /** True when it is the Badhak planet's stone, which must not be worn. */
+  avoid?: boolean;
   category: string;
   category_en?: string;
   category_bn: string;

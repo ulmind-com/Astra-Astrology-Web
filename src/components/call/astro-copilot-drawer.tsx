@@ -804,6 +804,17 @@ export function AstroCoPilotDrawer({
                   </div>
                 )}
 
+                {data.remedy_focus.gemstone_caution && (
+                  <p
+                    className={cn(
+                      "rounded-lg p-1.5 text-[10px] font-semibold",
+                      isDark ? "bg-rose-950/40 text-rose-200" : "border border-rose-200 bg-rose-50 text-rose-900",
+                    )}
+                  >
+                    {data.remedy_focus.gemstone_caution}
+                  </p>
+                )}
+
                 {data.remedy_focus.beej_mantra && (
                   <div
                     className={cn(

@@ -38,6 +38,8 @@ export type CoPilotRemedyFocus = {
   gemstone_metal: string;
   gemstone_finger: string;
   gemstone_day: string;
+  /** Why no stone is given: it belongs to this client's Badhak planet. */
+  gemstone_caution?: string;
 };
 
 export type CoPilotPlanetPosition = {

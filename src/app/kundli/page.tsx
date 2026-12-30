@@ -2465,12 +2465,21 @@ export default function KundliPage() {
                       language,
                     );
 
+                    const isBadhak = d.key === "badhak";
+                    const status = isBadhak
+                      ? pickLocalized(d.status_label_en, d.status_label_bn, d.status_label_hi, d.status_label, language)
+                      : d.is_present
+                        ? `${t.doshaActive} (${severity})`
+                        : t.doshaClean;
+
                     return (
                       <div
                         key={`dosha-${dIdx}`}
-                        className="rounded-2xl border-2 border-amber-200 bg-amber-50/20 p-5 space-y-3 shadow-2xs"
+                        className={`rounded-2xl border-2 border-amber-200 bg-amber-50/20 p-5 space-y-3 shadow-2xs ${
+                          isBadhak ? "md:col-span-2" : ""
+                        }`}
                       >
-                        <div className="flex items-center justify-between pb-2 border-b border-amber-200">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-amber-200">
                           <div className="flex items-center gap-2">
                             <span className="size-7 rounded-xl bg-amber-100 border border-amber-300 flex items-center justify-center text-sm">
                               {d.is_present ? "⚠️" : "✨"}
@@ -2486,16 +2495,35 @@ export default function KundliPage() {
                                 : "bg-emerald-100 text-emerald-900 border-emerald-300"
                             }`}
                           >
-                            {d.is_present
-                              ? `${t.doshaActive} (${severity})`
-                              : t.doshaClean}
+                            {status}
                           </span>
                         </div>
 
                         {specificType && (
                           <div className="text-xs font-bold text-amber-900">
-                            {t.doshaTypeLabel}: {specificType}
+                            {isBadhak ? specificType : `${t.doshaTypeLabel}: ${specificType}`}
                           </div>
+                        )}
+
+                        {isBadhak && (d.details?.length ?? 0) > 0 && (
+                          <dl className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            {d.details?.map((x) => (
+                              <div
+                                key={x.key}
+                                className={`rounded-xl border p-3 text-xs leading-relaxed ${
+                                  x.key === "gem"
+                                    ? "border-rose-200 bg-rose-50 text-rose-950"
+                                    : "border-amber-200 bg-white text-foreground-muted"
+                                } ${x.key === "time" ? "md:order-last md:col-span-2" : ""}`}
+                              >
+                                <dt className={`mb-1 font-bold ${x.key === "gem" ? "text-rose-900" : "text-amber-900"}`}>
+                                  {pickLocalized(x.title_en, x.title_bn, x.title_hi, x.title, language)}
+                                  {x.key === "strength" ? ` (${severity})` : ""}
+                                </dt>
+                                <dd>{pickLocalized(x.text_en, x.text_bn, x.text_hi, x.text, language)}</dd>
+                              </div>
+                            ))}
+                          </dl>
                         )}
 
                         {cancellationReason && (
@@ -3594,12 +3622,20 @@ export default function KundliPage() {
                     return (
                       <div
                         key={`gem-${cIdx}`}
-                        className="rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/50 to-white p-5 space-y-3.5 shadow-2xs flex flex-col justify-between"
+                        className={`rounded-2xl border-2 p-5 space-y-3.5 shadow-2xs flex flex-col justify-between ${
+                          card.data.avoid
+                            ? "border-rose-300 bg-rose-50/60"
+                            : "border-amber-200 bg-gradient-to-br from-amber-50/50 to-white"
+                        }`}
                       >
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-amber-800 uppercase tracking-widest">
-                              {card.badge}
+                            <span
+                              className={`text-[11px] font-bold uppercase tracking-widest ${
+                                card.data.avoid ? "text-rose-800" : "text-amber-800"
+                              }`}
+                            >
+                              {card.data.avoid ? wearingDay : card.badge}
                             </span>
                             <span className="p-1 rounded-lg bg-amber-100 text-amber-900">
                               <Gem className="size-4" />
@@ -3615,26 +3651,28 @@ export default function KundliPage() {
                             </div>
                           </div>
 
-                          <div className="space-y-1.5 text-xs">
-                            <div className="flex items-center justify-between border-b border-amber-100 pb-1">
-                              <span className="text-foreground-muted">{t.metalLabel}:</span>
-                              <span className="font-bold text-foreground">
-                                {metal}
-                              </span>
+                          {!card.data.avoid && (
+                            <div className="space-y-1.5 text-xs">
+                              <div className="flex items-center justify-between border-b border-amber-100 pb-1">
+                                <span className="text-foreground-muted">{t.metalLabel}:</span>
+                                <span className="font-bold text-foreground">
+                                  {metal}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between border-b border-amber-100 pb-1">
+                                <span className="text-foreground-muted">{t.fingerLabel}:</span>
+                                <span className="font-bold text-foreground">
+                                  {finger}
+                                </span>
+                              </div>
+                              <div className="flex items-center justify-between border-b border-amber-100 pb-1">
+                                <span className="text-foreground-muted">{t.wearingDayLabel}:</span>
+                                <span className="font-bold text-foreground">
+                                  {wearingDay}
+                                </span>
+                              </div>
                             </div>
-                            <div className="flex items-center justify-between border-b border-amber-100 pb-1">
-                              <span className="text-foreground-muted">{t.fingerLabel}:</span>
-                              <span className="font-bold text-foreground">
-                                {finger}
-                              </span>
-                            </div>
-                            <div className="flex items-center justify-between border-b border-amber-100 pb-1">
-                              <span className="text-foreground-muted">{t.wearingDayLabel}:</span>
-                              <span className="font-bold text-foreground">
-                                {wearingDay}
-                              </span>
-                            </div>
-                          </div>
+                          )}
 
                           <div className="p-2.5 rounded-xl bg-amber-100/70 border border-amber-200 text-center text-xs font-bold text-amber-950 font-serif">
                             {pickLocalized(
@@ -3647,7 +3685,13 @@ export default function KundliPage() {
                           </div>
                         </div>
 
-                        <p className="text-xs text-foreground-muted leading-relaxed pt-2 border-t border-amber-100">
+                        <p
+                          className={`text-xs leading-relaxed pt-2 border-t ${
+                            card.data.avoid
+                              ? "border-rose-200 font-semibold text-rose-900"
+                              : "border-amber-100 text-foreground-muted"
+                          }`}
+                        >
                           {benefit}
                         </p>
                       </div>
