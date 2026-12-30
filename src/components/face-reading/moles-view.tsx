@@ -27,6 +27,7 @@ import { AlertTriangle, FlipHorizontal2, Info, Plus, ScanSearch, X } from "lucid
 import * as React from "react";
 import { toast } from "sonner";
 
+import { own } from "@/components/face-reading/face-course";
 import { faceReadingApi } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import type { DetectedMole, FaceScanResponse, MoleAnchor, MoleColour, MoleReading } from "@/types";
@@ -37,6 +38,7 @@ type Gender = "male" | "female";
 interface Item {
   key: string;
   zone_id: string;
+  chart_point?: string;
   x_norm: number;
   y_norm: number;
   colour: MoleColour | null;
@@ -113,12 +115,15 @@ const T = {
   added: { en: "added by you", bn: "আপনি যোগ করেছেন", hi: "आपने जोड़ा" },
 } as const;
 
+const NO_MOLES: MoleReading[] = [];
+
 const tr = (s: { en: string; bn: string; hi: string }, lang: Lang) => s[lang] ?? s.en;
 
 function fromDetected(m: DetectedMole, i: number): Item {
   return {
     key: `d${i}`,
     zone_id: m.zone_id,
+    chart_point: m.chart_point ?? undefined,
     x_norm: m.x_norm,
     y_norm: m.y_norm,
     colour: m.colour ?? null,
@@ -135,11 +140,18 @@ export function MolesView({
   language,
   photoUrl,
   photoSource,
+  mirrored,
+  onMirror,
+  onReadings,
 }: {
   scanResult: FaceScanResponse | null;
   language: Lang;
   photoUrl: string | null;
   photoSource: "camera" | "upload" | null;
+  mirrored: boolean;
+  onMirror: () => void;
+  /** The moles the person kept, as read. */
+  onReadings?: (readings: MoleReading[]) => void;
 }) {
   const detected = React.useMemo(() => scanResult?.detected_moles ?? [], [scanResult]);
   const anchors: MoleAnchor[] = React.useMemo(() => scanResult?.mole_anchors ?? [], [scanResult]);
@@ -150,7 +162,6 @@ export function MolesView({
     () => new Set(detected.map((m, i) => (m.preselected ? `d${i}` : "")).filter(Boolean)),
   );
   const [gender, setGender] = React.useState<Gender>(meta.gender_used === "female" ? "female" : "male");
-  const [mirrored, setMirrored] = React.useState(false);
   const [adding, setAdding] = React.useState(false);
   const [natural, setNatural] = React.useState<{ w: number; h: number } | null>(null);
   const addCount = React.useRef(0);
@@ -172,18 +183,25 @@ export function MolesView({
   const keptItems = items.filter((it) => kept.has(it.key));
   const payload = keptItems.map((it) => ({
     zone_id: it.zone_id,
+    chart_point: it.chart_point,
     colour: it.colour,
     twin: it.twin,
     medical_flag: it.medical_flag,
   }));
 
-  const { data: readings, isFetching } = useQuery({
+  const { data: readings, isFetching, isPlaceholderData } = useQuery({
     queryKey: ["face-reading", "moles", gender, mirrored, payload],
     queryFn: () => faceReadingApi.interpretMoles({ moles: payload, gender, mirrored }),
     enabled: payload.length > 0,
     placeholderData: keepPreviousData,
     staleTime: Infinity,
   });
+
+  // Nothing kept is an answer too: the PDF then lists no mole.
+  const settled = payload.length === 0 ? NO_MOLES : readings?.length === payload.length && !isPlaceholderData ? readings : null;
+  React.useEffect(() => {
+    if (settled) onReadings?.(settled);
+  }, [settled, onReadings]);
 
   const readingFor = (key: string): MoleReading | undefined => {
     const idx = keptItems.findIndex((it) => it.key === key);
@@ -296,7 +314,7 @@ export function MolesView({
             </p>
             <button
               type="button"
-              onClick={() => setMirrored((m) => !m)}
+              onClick={onMirror}
               aria-pressed={mirrored}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
@@ -328,7 +346,7 @@ export function MolesView({
                 {photoSource === "camera" && (
                   <button
                     type="button"
-                    onClick={() => setMirrored((m) => !m)}
+                    onClick={onMirror}
                     aria-pressed={mirrored}
                     className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-ink-700 hover:bg-[#f5ece8]"
                   >
@@ -423,6 +441,9 @@ export function MolesView({
                     <p className={cn("mt-2 text-[13px] leading-relaxed text-ink-800", isFetching && "opacity-60")}>
                       {r ? (language === "bn" ? r.interpretation_bn : language === "hi" ? r.interpretation_hi : r.interpretation_en) : "…"}
                     </p>
+                    {r && own(r, "chart", language) ? (
+                      <p className="mt-1.5 text-[13px] leading-relaxed text-ink-800">{own(r, "chart", language)}</p>
+                    ) : null}
                     <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
                       {it.colour && <span>{tr(T.colour[it.colour], language)}</span>}
                       {it.diameter_mm ? <span>~{it.diameter_mm} {tr(T.sizeMm, language)}</span> : null}

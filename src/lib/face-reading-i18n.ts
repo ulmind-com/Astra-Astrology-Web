@@ -50,7 +50,7 @@ export const I18N_UI: Record<FaceReadingLanguage, Record<string, string>> = {
     tip2: "Ensure soft, even lighting without harsh shadows.",
     tip3: "Keep your hair away from your forehead and eyebrows.",
     tip4: "Maintain a neutral facial expression while holding still.",
-    privacyNote: "Zero image storage — 100% processed on your device",
+    privacyNote: "Your photo is used only for this reading and is never saved",
     costLabel: "Cost:",
     balanceLabel: "Balance:",
     coins: "coins",
@@ -120,7 +120,7 @@ export const I18N_UI: Record<FaceReadingLanguage, Record<string, string>> = {
     tip2: "মুখে পর্যাপ্ত ও সমান আলো রাখুন, ছায়া যেন না পড়ে।",
     tip3: "কপাল ও ভ্রুর ওপর থেকে চুল সরিয়ে রাখুন।",
     tip4: "স্ক্যানের সময় মুখের ভাব স্বাভাবিক ও স্থির রাখুন।",
-    privacyNote: "ছবি সার্ভারে পাঠানো হয় না — সম্পূর্ণ বিশ্লেষণ আপনার ব্রাউজারে হয়",
+    privacyNote: "ছবিটি শুধু এই বিশ্লেষণের জন্য ব্যবহার হয়, কোথাও জমা রাখা হয় না",
     costLabel: "খরচ:",
     balanceLabel: "ব্যালেন্স:",
     coins: "কয়েন",
@@ -190,7 +190,7 @@ export const I18N_UI: Record<FaceReadingLanguage, Record<string, string>> = {
     tip2: "चेहरे पर पर्याप्त व एकसमान रोशनी सुनिश्चित करें।",
     tip3: "माथे और भौंहों से बाल हटाकर रखें।",
     tip4: "स्कैन के समय चेहरे के भाव सामान्य और स्थिर रखें।",
-    privacyNote: "कोई फोटो सर्वर पर नहीं भेजी जाती — पूर्ण विश्लेषण आपके डिवाइस पर होता है",
+    privacyNote: "फ़ोटो केवल इस विश्लेषण के लिए उपयोग होती है, कहीं सहेजी नहीं जाती",
     costLabel: "लागत:",
     balanceLabel: "बैलेंस:",
     coins: "सिक्के",
@@ -516,10 +516,16 @@ export function translateReadingSection(
   const key = `${section.feature}:${section.option}`;
   const rule = RULE_TRANSLATIONS[key];
 
-  const featureLabel = FEATURE_NAMES[section.feature]?.[lang] || section.feature_label || section.feature;
-  const label = rule?.label?.[lang] || section.label;
-  const meaning = rule?.meaning?.[lang] || section.meaning;
-  const areaLabel = section.area && AREA_NAMES[section.area]?.[lang] ? AREA_NAMES[section.area][lang] : (section.area || "");
+  // The server's text follows the rule that matched; the table below only
+  // helps a reading from an older server.
+  const own = section as Record<string, unknown>;
+  const served = (field: string) => (own[`${field}_${lang}`] as string | undefined) || "";
+  const isServed = Boolean(own.label_bn);
+
+  const featureLabel = served("feature_label") || FEATURE_NAMES[section.feature]?.[lang] || section.feature_label || section.feature;
+  const label = served("label") || (!isServed && rule?.label?.[lang]) || section.label;
+  const meaning = served("meaning") || (!isServed && rule?.meaning?.[lang]) || section.meaning;
+  const areaLabel = served("area_label") || (section.area && AREA_NAMES[section.area]?.[lang]) || section.area || "";
 
   return {
     featureLabel,

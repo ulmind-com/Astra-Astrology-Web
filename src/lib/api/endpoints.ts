@@ -149,6 +149,8 @@ export const endpoints = {
     coupleMatch: "/face-reading/couple-match",
     coupleMatchPdf: "/face-reading/couple-match/pdf",
     interpretMoles: "/face-reading/moles/interpret",
+    traits: "/face-reading/traits",
+    interpretTraits: "/face-reading/traits/interpret",
     rules: "/admin/face-reading/rules",
     rule: (id: string) => `/admin/face-reading/rules/${id}`,
   },

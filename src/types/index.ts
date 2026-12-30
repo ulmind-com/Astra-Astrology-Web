@@ -778,7 +778,33 @@ export const REVIEW_KIND_LABELS: Record<ReviewKind, string> = {
 };
 
 // ------------------------------------------------------------ face reading
+type Tri<K extends string> = Record<`${K}_${"en" | "bn" | "hi"}`, string>;
+type FaceState = "clear" | "normal" | "dull";
+
+/** What the measurements of this one face add to the reading. */
+export type FaceInsights = {
+  traits?: ({ id: string } & Tri<"topic" | "title" | "text"> & Partial<Tri<"mirror_title" | "mirror_text">>)[];
+  forehead?: {
+    lines?: ({ planet: string; clear: boolean } & Tri<"name" | "text">)[];
+    combos?: ({ id: string } & Tri<"title" | "text">)[];
+  } | null;
+  ages?: ({ id: string; from_age: number | null; to_age: number | null; state: FaceState } & Tri<"name" | "theme" | "text">)[];
+  skin_signs?: ({ id: string; state: FaceState } & Tri<"title" | "text">)[];
+  health?: ({ zones: ({ id: string; flag: boolean } & Tri<"area" | "organ">)[] } & Tri<"note" | "hint">) | null;
+  chakras?: ({ id: string; color: string; flag: boolean } & Tri<"name" | "place" | "theme" | "care">)[];
+  remedies?: ({ id: string } & Tri<"title" | "text">)[];
+};
+
+export type FaceTraitCatalogue = {
+  groups: ({ id: string } & Tri<"name">)[];
+  questions: ({ id: string; group: string; options: ({ id: string } & Tri<"name">)[] } & Tri<"question">)[];
+  body_moles: ({ id: string } & Tri<"name">)[];
+};
+
+export type FaceSelfTrait = { id: string } & Tri<"title" | "text"> & Partial<Tri<"question">>;
+
 export type FaceReading = S["FaceReadingOut"] & {
+  face_insights?: FaceInsights | null;
   tri_zone_analysis?: TriZoneAnalysis | null;
   pancha_mahabhuta?: PanchaMahabhuta | null;
   kundli_sync?: KundliFaceSync | null;
@@ -786,10 +812,12 @@ export type FaceReading = S["FaceReadingOut"] & {
   name_vibration_insight?: Record<string, any>;
   forehead_lines_count?: number;
   forehead_lines_shastra?: {
-    title_bn?: string;
     title_en?: string;
-    meaning_bn?: string;
+    title_bn?: string;
+    title_hi?: string;
     meaning_en?: string;
+    meaning_bn?: string;
+    meaning_hi?: string;
   } | null;
   forehead_lines_data?: Array<{
     y_center: number;
@@ -799,6 +827,8 @@ export type FaceReading = S["FaceReadingOut"] & {
     prominence: number;
     is_continuous: boolean;
     planet_name: string;
+    planet_name_bn?: string;
+    planet_name_hi?: string;
   }>;
 };
 export type FaceReadingSection = S["ReadingSectionOut"];
@@ -828,6 +858,10 @@ export type QualityChecks = {
 
 export type MeasurementDetail = {
   name: string;
+  /** Plain words for the person; empty when the measure has none. */
+  name_en?: string;
+  name_bn?: string;
+  name_hi?: string;
   value: number;
   description: string;
   formula: string;
@@ -838,12 +872,18 @@ export type MeasurementDetail = {
 export type TriZoneEraDetail = {
   era_name: string;
   era_name_bn?: string;
+  era_name_hi?: string;
   age_span: string;
+  age_span_bn?: string;
+  age_span_hi?: string;
   score_pct: number;
   rulers: string;
+  rulers_bn?: string;
+  rulers_hi?: string;
   deity?: string;
   forecast_en: string;
   forecast_bn?: string;
+  forecast_hi?: string;
 };
 
 export type TriZoneAnalysis = {
@@ -855,6 +895,8 @@ export type TriZoneAnalysis = {
   /** "hairline" when the hairline was found in the photo, "estimated" otherwise */
   upper_zone_source?: "hairline" | "estimated";
   title_en: string;
+  title_bn?: string;
+  title_hi?: string;
   desc_en: string;
   desc_bn?: string;
   desc_hi?: string;
@@ -867,6 +909,7 @@ export type PanchaMahabhuta = {
   element_hi?: string;
   mahapurusha: string;
   mahapurusha_bn?: string;
+  mahapurusha_hi?: string;
   traits_en: string;
   traits_bn?: string;
   traits_hi?: string;
@@ -882,6 +925,8 @@ export type HouseZoneCorrelation = {
   face_part_bn?: string;
   face_part_hi?: string;
   planets_occupying?: string;
+  planets_occupying_bn?: string;
+  planets_occupying_hi?: string;
   significance_en: string;
   significance_bn?: string;
   significance_hi?: string;
@@ -897,6 +942,8 @@ export type KundliFaceSync = {
   ascendant_sign_bn?: string;
   ascendant_sign_hi?: string;
   ascendant_lord: string;
+  ascendant_lord_bn?: string;
+  ascendant_lord_hi?: string;
   physiognomy_traits: Record<string, any>;
   first_house_conjunction?: {
     title_en: string;
@@ -909,7 +956,11 @@ export type KundliFaceSync = {
   house_correlations: HouseZoneCorrelation[];
   kalpurush_highlight?: {
     nakshatra: string;
+    nakshatra_bn?: string;
+    nakshatra_hi?: string;
     lord: string;
+    lord_bn?: string;
+    lord_hi?: string;
     body_part_en: string;
     body_part_bn?: string;
     body_part_hi?: string;
@@ -919,6 +970,8 @@ export type KundliFaceSync = {
   } | null;
   til_masaka: Array<{
     planet: string;
+    planet_bn?: string;
+    planet_hi?: string;
     type_en: string;
     type_bn?: string;
     type_hi?: string;
@@ -931,10 +984,14 @@ export type KundliFaceSync = {
   }>;
   remedies: Array<{
     category: string;
+    category_bn?: string;
+    category_hi?: string;
     upaya_en: string;
     upaya_bn?: string;
     upaya_hi?: string;
     gemstone?: string;
+    gemstone_bn?: string;
+    gemstone_hi?: string;
   }>;
 };
 
@@ -960,12 +1017,16 @@ export type FaceScanResponse = {
     prominence: number;
     is_continuous: boolean;
     planet_name: string;
+    planet_name_bn?: string;
+    planet_name_hi?: string;
   }>;
   forehead_lines_shastra?: {
-    title_bn?: string;
     title_en?: string;
-    meaning_bn?: string;
+    title_bn?: string;
+    title_hi?: string;
     meaning_en?: string;
+    meaning_bn?: string;
+    meaning_hi?: string;
   };
   tri_zone_analysis?: TriZoneAnalysis | null;
   pancha_mahabhuta?: PanchaMahabhuta | null;
@@ -973,9 +1034,12 @@ export type FaceScanResponse = {
   name_vibration_insight?: Record<string, any>;
   detected_moles?: DetectedMole[];
   mole_detection?: MoleDetectionMeta;
+  face_insights?: FaceInsights | null;
   mole_anchors?: MoleAnchor[];
   ayurvedic_prakriti?: {
     prakriti_type: string;
+    prakriti_type_bn?: string;
+    prakriti_type_hi?: string;
     dominant_dosha: string;
     secondary_dosha: string;
     vata_percentage: number;
@@ -1003,6 +1067,9 @@ export type FaceScanResponse = {
     epoch_name_bn: string;
     epoch_name_hi: string;
     governor_planet: string;
+    governor_en?: string;
+    governor_bn?: string;
+    governor_hi?: string;
     norm_x: number;
     norm_y: number;
     focus_en: string;
@@ -1053,6 +1120,8 @@ export type CoupleMatchResult = {
   harmonizing_advice_en: string;
   harmonizing_advice_bn: string;
   harmonizing_advice_hi: string;
+  /** How the two face shapes go together; the couple text needs a man and a woman. */
+  element_pair?: ({ relation: "same" | "builds" | "breaks" } & Tri<"a_name" | "b_name" | "text"> & Partial<Tri<"couple">>) | null;
 };
 
 export interface BlacklistedClient {
@@ -1100,6 +1169,11 @@ export interface MoleReading {
   polarity_label: { en: string; bn: string; hi: string };
   is_auspicious: boolean;
   readable: boolean;
+  /** What the mole chart says for the nearest marked point, when there is one. */
+  chart_point?: string | null;
+  chart_en?: string;
+  chart_bn?: string;
+  chart_hi?: string;
   medical_flag: boolean;
   cosmetic_suspect: boolean;
   colour: MoleColour | null;

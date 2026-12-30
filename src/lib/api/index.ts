@@ -15,6 +15,8 @@ import type {
   FaceReadingAvailability,
   FaceReading,
   FaceScanResponse,
+  FaceSelfTrait,
+  FaceTraitCatalogue,
   MoleColour,
   MoleReading,
   GeoSearchResult,
@@ -985,10 +987,21 @@ export const faceReadingApi = {
    * no image is sent, no coins are charged.
    */
   interpretMoles: (body: {
-    moles: { zone_id: string; colour?: MoleColour | null; twin?: boolean; medical_flag?: boolean }[];
+    moles: { zone_id: string; chart_point?: string; colour?: MoleColour | null; twin?: boolean; medical_flag?: boolean }[];
     gender: "male" | "female";
     mirrored: boolean;
   }) => api.post<MoleReading[]>(endpoints.faceReading.interpretMoles, body),
+
+  /** Questions about what a front photo cannot show, with the choices for each. */
+  traits: () => api.get<FaceTraitCatalogue>(endpoints.faceReading.traits),
+
+  /** Reads the chosen answers; with `reading_id` they are kept for its PDF. */
+  interpretTraits: (body: {
+    answers: Record<string, string>;
+    body_moles: string[];
+    gender: "male" | "female" | null;
+    reading_id: string | null;
+  }) => api.post<FaceSelfTrait[]>(endpoints.faceReading.interpretTraits, body),
 
   /** Sends measurements only — legacy fallback. */
   submit: (measurements: Record<string, number>, quality: number) =>
@@ -1012,11 +1025,11 @@ export const faceReadingApi = {
   }) =>
     api.postBlob(endpoints.faceReading.pdf, payload, { timeoutMs: 60000 }),
 
-  /** Classical 100-year timeline forecast for a specific age */
-  timelineAge: (age: number, gender: string = "male") =>
+  /** The phase of life for an age; with `reading_id`, as that saved face shows it. */
+  timelineAge: (age: number, gender: string = "male", readingId?: string | null) =>
     api.get<any>(endpoints.faceReading.timelineAge, {
-      query: { age, gender },
-      auth: false,
+      query: { age, gender, ...(readingId ? { reading_id: readingId } : {}) },
+      auth: Boolean(readingId),
     }),
 
   /** Samudrika couple facial synastry match */
@@ -1027,6 +1040,8 @@ export const faceReadingApi = {
     partner_b_measurements?: Record<string, number>;
     partner_a_name?: string;
     partner_b_name?: string;
+    partner_a_gender?: "male" | "female" | null;
+    partner_b_gender?: "male" | "female" | null;
   }) => api.post<any>(endpoints.faceReading.coupleMatch, payload),
 };
 
