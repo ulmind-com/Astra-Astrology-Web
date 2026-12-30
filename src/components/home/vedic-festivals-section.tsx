@@ -85,7 +85,7 @@ const HOME_FESTIVALS: FestivalItem[] = [
   },
   {
     id: "pohela-boishakh",
-    name: { en: "Pohela Boishakh (New Year)", bn: "পহেলা বৈশাখ (শুভ নববর্ষ ১৪৩৩)", hi: "पोइলা बैसाख" },
+    name: { en: "Pohela Boishakh (New Year)", bn: "পহেলা বৈশাখ (শুভ নববর্ষ ১৪৩৩)", hi: "पोइला बैसाख" },
     date: { en: "April 15, 2026", bn: "১৫ এপ্রিল, ২০২৬", hi: "15 अप्रैल 2026" },
     tithi: { en: "Boishakh 1 (Solar Mesha)", bn: "১ বৈশাখ (সৌর মেষ সংক্রান্তি)", hi: "बैसाख संक्रांति" },
     category: "major",

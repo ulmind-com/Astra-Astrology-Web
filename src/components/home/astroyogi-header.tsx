@@ -561,7 +561,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             icon: Compass,
           },
           {
-            label: "लाइव गोचर (ग्रह पारगमन)",
+            label: "लाइव गोचर (ग्रह स्थिति)",
             href: "/gochar",
             desc: "वर्तमान ग्रह स्थिति, अंश, वेध एवं राशि परिवर्तन",
             icon: Orbit,
@@ -600,7 +600,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
           {
             label: "ओरिजिनल करुंगली संग्रह",
             href: "/shop?category=karungali#products",
-            desc: "शुद्ध काली आबनूस लकड़ी माला व कड़ा सुरक्षा हेतु",
+            desc: "शुद्ध काली आबनूस लकड़ी की माला व रक्षा कड़ा",
             icon: ShieldCheck,
             badge: "शुद्ध काष्ठ",
           },
@@ -914,7 +914,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
   };
 
   const nameOf = user?.full_name || user?.first_name || (language === "bn" ? "ব্যবহারকারী" : language === "hi" ? "यूज़र" : "User");
-  const signInLabel = language === "bn" ? "লগ ইন" : language === "hi" ? "लॉग ইন" : "Sign In";
+  const signInLabel = language === "bn" ? "লগ ইন" : language === "hi" ? "लॉग इन" : "Sign In";
 
   // Warm surface color for the notch body & matching SVG ears
   const notchBgColor = "#fffbf7"; // Warm Sanctuary Ivory/Cream matching site theme
@@ -1095,14 +1095,14 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                 <span>
                   {isExpanded
                     ? language === "bn"
-                      ? "সংক্ষেপ"
+                      ? "বন্ধ করুন"
                       : language === "hi"
-                      ? "संक्षिप्त"
+                      ? "बंद करें"
                       : "Close"
                     : language === "bn"
                     ? "মেনু"
                     : language === "hi"
-                    ? "মেन्यू"
+                    ? "मेनू"
                     : "Explore"}
                 </span>
                 <ChevronDown

@@ -198,7 +198,7 @@ function ProductCard({
               }}
               className="py-2 px-2 rounded-xl border border-stone-200 text-stone-700 font-bold text-[11px] hover:bg-stone-50 transition-colors text-center flex items-center justify-center cursor-pointer"
             >
-              {language === "bn" ? "বিস্তারিত" : language === "hi" ? "विवরণ" : "Details"}
+              {language === "bn" ? "বিস্তারিত" : language === "hi" ? "विवरण" : "Details"}
             </button>
             <button
               type="button"

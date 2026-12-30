@@ -334,7 +334,7 @@ export function TarotCardView({
                   DivinLink
                 </span>
                 <p className="text-[10px] text-[#d4ba94]/90 font-medium mt-0.5">
-                  {language === "bn" ? "স্পর্শ করুন" : language === "hi" ? "স্পর্শ करें" : "Tap to reveal"}
+                  {language === "bn" ? "স্পর্শ করুন" : language === "hi" ? "स्पर्श करें" : "Tap to reveal"}
                 </p>
               </div>
             </div>

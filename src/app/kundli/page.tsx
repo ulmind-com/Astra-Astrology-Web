@@ -1726,7 +1726,7 @@ export default function KundliPage() {
                   { name: "Venus", bn: "শুক্র", hi: "शुक्र", symbol: "♀️", role: "luxury, beauty, desires, relationship, romance, creativity", roleBn: "বিলাসিতা, সৌন্দর্য, প্রণয়, দাম্পত্য ও সৃজনশীলতা", roleHi: "सौंदर्य, सुख-सुविधा, प्रेम, वैवाहिक जीवन और कला" },
                   { name: "Saturn", bn: "শনি", hi: "शनि", symbol: "♄️", role: "karma, delays, patience, responsibility", roleBn: "কর্মফল, ধৈর্য, দায়িত্ববোধ ও ন্যায়পরায়ণতা", roleHi: "कर्म, धैर्य, अनुशासन और उत्तरदायित्व" },
                   { name: "Rahu", bn: "রাহু", hi: "राहु", symbol: "☊️", role: "ambition, obsession, foreign influence, unconventional success", roleBn: "উচ্চাকাঙ্ক্ষা, বৈদেশিক প্রভাব ও অপ্রচলিত সাফল্য", roleHi: "महत्वाकांक्षा, विदेशी प्रभाव और अप्रत्याशित सफलता" },
-                  { name: "Ketu", bn: "কেতু", hi: "केতু", symbol: "☋️", role: "spirituality, detachment, past-life karmas, intuition", roleBn: "মোক্ষ, বৈরাগ্য, পূর্বজন্মের কর্ম ও আধ্যাত্মিক মুক্তি", roleHi: "मोक्ष, वैराग्य, पूर्वजन्म के कर्म और आत्मज्ञान" },
+                  { name: "Ketu", bn: "কেতু", hi: "केतु", symbol: "☋️", role: "spirituality, detachment, past-life karmas, intuition", roleBn: "মোক্ষ, বৈরাগ্য, পূর্বজন্মের কর্ম ও আধ্যাত্মিক মুক্তি", roleHi: "मोक्ष, वैराग्य, पूर्वजन्म के कर्म और आत्मज्ञान" },
                 ].map((planet, idx) => (
                   <div key={idx} className="rounded-2xl border border-stone-200/80 bg-white p-3.5 flex items-start gap-3 shadow-2xs hover:border-amber-300 transition-colors">
                     <span className="text-xl shrink-0 p-1.5 rounded-xl bg-amber-50 border border-amber-100">{planet.symbol}</span>

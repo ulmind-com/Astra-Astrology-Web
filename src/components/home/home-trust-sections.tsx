@@ -114,7 +114,7 @@ export function HomeTrustSections({ language, liveAstrologerCount }: TrustProps)
   return (
     <>
       {/* Live trust stats */}
-      <section className="dl-stats-sec" aria-label={pick(language, "DivinLink in numbers", "সংখ্যায় ডিভিনলিংক", "आंकड़ों में डिवाइनलिंक")}>
+      <section className="dl-stats-sec" aria-label={pick(language, "DivinLink in numbers", "সংখ্যায় ডিভিনলিংক", "आंकड़ों में डिविनलिंक")}>
         <div ref={statsRef} className={`dl-stats${statsIn ? " is-in" : ""}`}>
           {stats.map((stat) => (
             <div key={stat.label} className="dl-stat">

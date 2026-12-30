@@ -690,7 +690,7 @@ export const ALL_27_NAKSHATRAS: NakshatraGuideItem[] = [
     rashi: { bn: "ধনু (২৫৩°২০' - ২৬৬°৪০')", hi: "धनु (253°20' - 266°40')", en: "Sagittarius (13°20' - 26°40')" },
     personality: {
       bn: "অপরাজেয় শক্তির প্রতীক — আত্মবিশ্বাসী, প্রজ্ঞাবান, জনপ্রিয় ও আকর্ষণীয় বাগ্মী।",
-      hi: "अपराजेय शक्ति के प्रतीक—आत्मविश्वासी, प्रभावशाली वक्ता, लोकप्रिय और दार्शनিক।",
+      hi: "अपराजेय शक्ति के प्रतीक—आत्मविश्वासी, प्रभावशाली वक्ता, लोकप्रिय और दार्शनिक।",
       en: "The unconquerable: charismatic, eloquent, influential, proud, and philosophical.",
     },
     career: {
@@ -883,7 +883,7 @@ export const ALL_27_NAKSHATRAS: NakshatraGuideItem[] = [
       en: "The celestial shepherd: compassionate, nurturing, artistic, visionary, and gentle.",
     },
     career: {
-      bn: "পশুকल्याण ও পরিবেশবিদ্যা, শিল্পকলা, আধ্যাত্মিক শিক্ষা, সঙ্গীত ও থেরাপি।",
+      bn: "পশুকল্যাণ ও পরিবেশবিদ্যা, শিল্পকলা, আধ্যাত্মিক শিক্ষা, সঙ্গীত ও থেরাপি।",
       hi: "पशु कल्याण, पर्यावरण, कला, संगीत, बाल विकास और चिकित्सा सेवा।",
       en: "Animal welfare, environmental sciences, arts, music therapy, and spiritual care.",
     },
@@ -1080,7 +1080,7 @@ export const NAKSHATRA_FAQS: NakshatraFaqItem[] = [
     },
     answer: {
       bn: "বৈদিক রাজযোটক বিচারে পাত্র ও পাত্রীর জন্ম নক্ষত্রের উপর ভিত্তি করেই গণ মিলন (৬ পয়েন্ট), যোনি মিলন (৪ পয়েন্ট), নাড়ী মিলন (৮ পয়েন্ট) এবং তারাবল (৩ পয়েন্ট) পরিমাপ করা হয়। মোট ৩৬ গুণের সিংহভাগই নক্ষত্র ও চরণের সুনির্দিষ্ট সামঞ্জস্যের উপর দাঁড়িয়ে থাকে।",
-      hi: "अष्टकूट 36 गुण मिलान में अधिकांश महत्वपूर्ण कूट—जैसे गण (6 अंक), योनि (4 अंक), नाड़ी (8 अंक) और तारा (3 अंक)—दोनों के जन्म नक्षत्रों के आधार पर ही आंके जाते हैं। इससे वैवाहिक जीवन में भावनात्मक, शारीरिक व स्वास्थ्य संबंधी सामंजস্য तय होता है।",
+      hi: "अष्टकूट 36 गुण मिलान में अधिकांश महत्वपूर्ण कूट—जैसे गण (6 अंक), योनि (4 अंक), नाड़ी (8 अंक) और तारा (3 अंक)—दोनों के जन्म नक्षत्रों के आधार पर ही आंके जाते हैं। इससे वैवाहिक जीवन में भावनात्मक, शारीरिक व स्वास्थ्य संबंधी सामंजस्य तय होता है।",
       en: "In Vedic Ashtakoota matchmaking, the majority of the 36 points—including Nadi (8 pts, genetic health), Gana (6 pts, temperament), Yoni (4 pts, sexual/intimate compatibility), and Tara (3 pts, destiny)—are calculated directly from the two partners' Nakshatras.",
     },
   },

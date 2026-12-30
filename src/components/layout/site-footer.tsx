@@ -325,7 +325,7 @@ export function SiteFooter() {
               <Image src="/ulmind.png" alt="ULMiND" width={480} height={162} />
             </a>
           </p>
-          <ul className="dlf-brand__status" aria-label={pick(language, "Why DivinLink", "কেন ডিভিনলিংক", "क्यों डिवाइनलिंक")}>
+          <ul className="dlf-brand__status" aria-label={pick(language, "Why DivinLink", "কেন ডিভিনলিংক", "क्यों डिविनलिंक")}>
             <li>
               <Link href="/support" className="dlf-chip">
                 <span className="dlf-chip__dot" aria-hidden="true" />

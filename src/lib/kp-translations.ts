@@ -752,7 +752,7 @@ export const KP_UI_TRANSLATIONS: Record<"en" | "bn" | "hi", KPUITranslations> = 
     subLordCol: "सब लॉर्ड",
     subSubLordCol: "सब-सब",
 
-    planetsHeading: "ग्रह स्थिति, भाव चलিত एवं सब लॉर्ड सारणी",
+    planetsHeading: "ग्रह स्थिति, भाव चलित एवं सब लॉर्ड सारणी",
     planetCol: "ग्रह",
     motionCol: "गति",
     directText: "मार्गी",
@@ -843,7 +843,7 @@ export const KP_UI_TRANSLATIONS: Record<"en" | "bn" | "hi", KPUITranslations> = 
     sigTheoryTitle: "केपी ४-स्तरीय कारकत्व सिद्धांत (प्रो. के.एस. कृष्णमूर्ति)",
     sigTheoryDesc:
       "ग्रेड A (लेवल A): भाव में स्थित ग्रह के नक्षत्र में स्थित ग्रह (सर्वाधिक बलवान)। ग्रेड B (लेवल B): भाव में स्थित ग्रह। ग्रेड C (लेवल C): भावेश के नक्षत्र में स्थित ग्रह। ग्रेड D (लेवल D): भावेश ग्रह।",
-    allHousesSignified: "सभी भाव कारकত্ব",
+    allHousesSignified: "सभी भाव कारकत्व",
     levelHierarchy: "लेवल A → B → C → D",
     houses1to12: "१ से १२ भाव",
     housePrefix: "भाव",
@@ -2168,7 +2168,7 @@ export function translateKPAspectName(
     Sextile: { bn: "সেক্সটাইল (Sextile - ৬০°)", hi: "लाभ दृष्टि (Sextile - ६०°)", en: "Sextile" },
     Square: { bn: "কেন্দ্র দৃষ্টি (Square - ৯০°)", hi: "केंद्र दृष्टि (Square - ९०°)", en: "Square" },
     Trine: { bn: "ত্রিকোণ দৃষ্টি (Trine - ১২০°)", hi: "त्रिकोण दृष्टि (Trine - १२०°)", en: "Trine" },
-    Opposition: { bn: "সমসপ্তক দৃষ্টি (Opposition - ১৮০°)", hi: "प्रतियुति (Opposition - १८০°)", en: "Opposition" },
+    Opposition: { bn: "সমসপ্তক দৃষ্টি (Opposition - ১৮০°)", hi: "प्रतियुति (Opposition - १८०°)", en: "Opposition" },
   };
   return map[clean]?.[lang] || clean;
 }

@@ -349,7 +349,7 @@ export const ALL_12_MOON_SIGNS: MoonSignGuideItem[] = [
     },
     relationship: {
       bn: "স্বপ্নিল রোমান্টিক ও নিঃস্বার্থ আত্মিক সমর্পণকারী প্রেমী।",
-      hi: "आत्मिक समर्पण और निःस्वार्थ प्रेम करने वाले आदर्श जीवनसाथী।",
+      hi: "आत्मिक समर्पण और निःस्वार्थ प्रेम करने वाले आदर्श जीवनसाथी।",
       en: "Devoted soulmate, brings gentle magic, unconditional love, and spiritual depth.",
     },
     bestMatches: ["Cancer", "Scorpio", "Taurus", "Capricorn"],
@@ -513,7 +513,7 @@ export const RASHI_RELATED_TOOLS = [
     icon: "Heart",
   },
   {
-    title: { bn: "জন্ম নক্ষত্র ক্যালকুলেটর", hi: "जन्म नक्षत्र ক্যালকুলেটর", en: "Nakshatra Calculator" },
+    title: { bn: "জন্ম নক্ষত্র ক্যালকুলেটর", hi: "जन्म नक्षत्र कैलकुलेटर", en: "Nakshatra Calculator" },
     desc: {
       bn: "আপনার জন্ম নক্ষত্র, ৪ চরণ, অবকহড়া চক্র এবং শুভ নামাক্রম বর্ণ জানুন।",
       hi: "अपना जन्म नक्षत्र, 4 चरण, अवकहड़ा चक्र एवं शुभ नामाक्षर जानें।",

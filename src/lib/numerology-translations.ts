@@ -731,7 +731,7 @@ export const BUSINESS_NUMEROLOGY_I18N = {
     founderBhagyank: "ভাগ্যাঙ্ক:",
     brandNameLabel: "কোম্পানি বা ব্র্যান্ডের নাম",
     industryLabel: "শিল্প খাত (Industry Sector)",
-    evaluating: "मूल্যায়ন হচ্ছে...",
+    evaluating: "মূল্যায়ন হচ্ছে...",
     auditBtn: "ব্র্যান্ড অডিট করুন",
     chaldeanCompound: "ক্যালডিয়ান কম্পাউন্ড",
     rootSingle: (d: number) => `(একক মূল: ${d})`,

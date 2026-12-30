@@ -36,13 +36,13 @@ export const HERO_SLIDES: HeroSlide[] = [
     layout: "one",
     title: {
       en: ["WELCOME TO DIVINLINK"],
-      bn: ["ডিভাইনলিংকে স্বাগতম"],
-      hi: ["डिवाइनलिंक में स्वागत"],
+      bn: ["ডিভিনলিংকে স্বাগতম"],
+      hi: ["डिविनलिंक में स्वागत"],
     },
     heading: {
       en: "Discover DivinLink",
-      bn: "ডিভাইনলিংক আবিষ্কার করুন",
-      hi: "डिवाइनलिंक को जानें",
+      bn: "ডিভিনলিংক আবিষ্কার করুন",
+      hi: "डिविनलिंक को जानें",
     },
     description: {
       en: "Verified Vedic astrologers, free kundli and daily guidance for you and your family",
@@ -105,6 +105,12 @@ function parseSingleLineTitle(text?: string): string[] {
   return cleaned ? [cleaned] : [];
 }
 
+function fixHeroBrandText(text: string | undefined, lang: "bn" | "hi"): string | undefined {
+  if (!text) return text;
+  if (lang === "bn") return text.replace(/ডিভাইনলিংক/g, "ডিভিনলিংক");
+  return text.replace(/ডিवाइनलिंक|डिवाइनलिंक/g, "डिविनलिंक");
+}
+
 export function mapCmsToHeroSlides(
   cmsSlides?: import("@/lib/api").CinematicHeroSlideCMS[],
 ): HeroSlide[] {
@@ -114,8 +120,8 @@ export function mapCmsToHeroSlides(
   return cmsSlides.map((s, idx) => {
     const fallback = HERO_SLIDES[idx] ?? HERO_SLIDES[0];
     const titleEn = parseSingleLineTitle(s.title_en || fallback.title.en.join(" "));
-    const titleBn = parseSingleLineTitle(s.title_bn || fallback.title.bn.join(" "));
-    const titleHi = parseSingleLineTitle(s.title_hi || fallback.title.hi.join(" "));
+    const titleBn = parseSingleLineTitle(fixHeroBrandText(s.title_bn, "bn") || fallback.title.bn.join(" "));
+    const titleHi = parseSingleLineTitle(fixHeroBrandText(s.title_hi, "hi") || fallback.title.hi.join(" "));
 
     return {
       id: s.id || `slide-${idx + 1}`,
@@ -130,13 +136,13 @@ export function mapCmsToHeroSlides(
       },
       heading: {
         en: s.heading_en || fallback.heading.en,
-        bn: s.heading_bn || fallback.heading.bn,
-        hi: s.heading_hi || fallback.heading.hi,
+        bn: fixHeroBrandText(s.heading_bn, "bn") || fallback.heading.bn,
+        hi: fixHeroBrandText(s.heading_hi, "hi") || fallback.heading.hi,
       },
       description: {
         en: s.description_en || fallback.description.en,
-        bn: s.description_bn || fallback.description.bn,
-        hi: s.description_hi || fallback.description.hi,
+        bn: fixHeroBrandText(s.description_bn, "bn") || fallback.description.bn,
+        hi: fixHeroBrandText(s.description_hi, "hi") || fallback.description.hi,
       },
     };
   });
@@ -351,7 +357,7 @@ export const COPY = {
 
   home: { en: "Home", bn: "হোম", hi: "होम" },
   guidedBy: { en: "Guided by", bn: "পরামর্শ দেবেন", hi: "मार्गदर्शन" },
-  verifiedAstrologers: { en: "DivinLink verified astrologers", bn: "ডিভিনলিংক যাচাই করা জ্যোতিষী", hi: "डिवाइनलिंक सत्यापित ज्योतिषी" },
+  verifiedAstrologers: { en: "DivinLink verified astrologers", bn: "ডিভিনলিংক যাচাই করা জ্যোতিষী", hi: "डिविनलिंक सत्यापित ज्योतिषी" },
   about: { en: "About", bn: "বিস্তারিত:", hi: "विवरण:" },
   bookNow: { en: "Book Now", bn: "এখনই বুক করুন", hi: "अभी बुक करें" },
   consultVia: { en: "Consult via", bn: "মাধ্যম", hi: "माध्यम" },
