@@ -1466,6 +1466,13 @@ export default function NakshatraCalculatorPage() {
                       </div>
                     </div>
 
+                    {result.gemstone_caution?.[language] ? (
+                      <p className="order-last col-span-full flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 p-4 text-xs font-medium leading-relaxed text-red-900">
+                        <Gem className="mt-0.5 size-3.5 shrink-0 text-red-600" />
+                        <span>{result.gemstone_caution[language]}</span>
+                      </p>
+                    ) : null}
+
                     <div className="rounded-2xl border border-border/80 bg-surface-elevated p-4 shadow-sm col-span-2">
                       <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">
                         <Flame className="size-3.5 text-amber-500" />

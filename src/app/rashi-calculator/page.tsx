@@ -629,6 +629,7 @@ export default function RashiCalculatorPage() {
       minute: finalMin,
       second: finalSec,
       period: finalPeriod,
+      unknown_time: hour.trim() === "",
       place: (selectedPlace?.place || place).trim(),
       latitude: lat,
       longitude: lon,
@@ -1875,6 +1876,13 @@ export default function RashiCalculatorPage() {
                       </p>
                       <p className="mt-1.5 font-extrabold text-ink-950 break-words leading-snug">{activeTraits.lucky_gemstone}</p>
                     </div>
+
+                    {result.gemstone_caution?.[language] ? (
+                      <p className="order-last col-span-full flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs font-medium leading-relaxed text-red-900">
+                        <Gem className="mt-0.5 size-3.5 shrink-0 text-red-600" />
+                        <span>{result.gemstone_caution[language]}</span>
+                      </p>
+                    ) : null}
 
                     <div className="rounded-xl bg-surface-muted/60 p-3 border border-border/60 flex flex-col justify-start">
                       <p className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">

@@ -38,6 +38,8 @@ export interface RashiCalculatePayload {
   house_system: HouseSystemType;
   chart_style: ChartStyleType;
   language?: AstrologyLanguage;
+  /** No birth time was given and noon was used, so the Lagna is not reliable. */
+  unknown_time?: boolean;
 }
 
 export interface PlanetPosition {
@@ -138,6 +140,8 @@ export interface RashiCalculateResult {
   ascendant_degree_formatted: string;
 
   traits: RashiTraits;
+  /** Set when the lucky stone belongs to the Badhak planet of this Lagna. */
+  gemstone_caution?: Record<"en" | "bn" | "hi", string> | null;
   planets: PlanetPosition[];
   house_system: string;
   chart_style: ChartStyleType;
@@ -493,6 +497,8 @@ export interface NakshatraCalculateResult {
   padas: NakshatraPadaDetail[];
   tarabala: TarabalaItem[];
   traits: NakshatraTraits;
+  /** Set when the lucky stone belongs to the Badhak planet of this Lagna. */
+  gemstone_caution?: Record<"en" | "bn" | "hi", string> | null;
 
   selected_language: AstrologyLanguage;
   translations: Record<string, any>;
