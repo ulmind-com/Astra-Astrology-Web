@@ -64,7 +64,9 @@ function computeReverseExpectedCm(
 ): number {
   const totalIn = Math.max(48, Math.min(88, heightFt * 12 + heightIn));
   const baseline = gender === "female" ? 17.0 : 18.0;
-  return Math.round((baseline + (totalIn - 60) / 4.0) * 100) / 100;
+  // A chart row covers two inches: 5'4" and 5'5" are the same row. A quarter
+  // centimetre in between would round up to the taller row.
+  return baseline + Math.floor((totalIn - 60) / 2) / 2;
 }
 
 function snapHalfCmLocal(cm: number): number {
@@ -939,7 +941,7 @@ export function PalmHeightPredictorCard({
                   {language === "bn" ? "প্রত্যাশিত হাতের দৈর্ঘ্য:" : language === "hi" ? "हाथ की अपेक्षित लंबाई:" : "Expected Samudrika Palm Length:"}{" "}
                 </span>
                 <strong className="text-amber-900 tabular-nums">
-                  {reverseExpectedCm.toFixed(2)} {cm}
+                  {reverseExpectedCm.toFixed(1)} {cm}
                 </strong>
                 <span
                   className={cn(
