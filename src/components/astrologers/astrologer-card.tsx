@@ -18,7 +18,7 @@ import { motion } from "framer-motion";
 import { toast } from "sonner";
 
 import { Avatar, StatusDot } from "@/components/ui";
-import { pick, skillName } from "@/lib/pick-language";
+import { pick, skillName, spokenLanguageName } from "@/lib/pick-language";
 import { useLanguage } from "@/providers/language-provider";
 import { useLiveAstrologer } from "@/providers/realtime-provider";
 import { isPresent } from "@/lib/realtime";
@@ -97,7 +97,10 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
 
   const primarySkill = astrologer.skills[0];
   const remainingSkillsCount = Math.max(0, astrologer.skills.length - 1);
-  const languagesList = astrologer.languages?.slice(0, 3).join(", ");
+  const languagesList = astrologer.languages
+    ?.slice(0, 3)
+    .map((l) => spokenLanguageName(l, language))
+    .join(", ");
 
   return (
     <motion.div
@@ -172,7 +175,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
 
               <button
                 type="button"
-                aria-label={bookmarked ? "Remove bookmark" : "Bookmark astrologer"}
+                aria-label={bookmarked ? pick(language, "Remove bookmark", "সংরক্ষণ থেকে সরান", "सहेजे से हटाएं") : pick(language, "Bookmark astrologer", "জ্যোতিষীকে সংরক্ষণ করুন", "ज्योतिषी को सहेजें")}
                 onClick={handleBookmark}
                 className={cn(
                   "size-9 rounded-full border flex items-center justify-center transition-all duration-200 shadow-2xs shrink-0 active:scale-95",
@@ -197,7 +200,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
               <h3 className="font-display font-black text-lg sm:text-xl leading-snug text-stone-900 tracking-tight transition-colors duration-200 group-hover:text-amber-700 line-clamp-2">
                 {astrologer.display_name}
               </h3>
-              <span title="Verified Vedic Astrologer" className="shrink-0 text-amber-600">
+              <span title={pick(language, "Verified Vedic Astrologer", "যাচাইকৃত বৈদিক জ্যোতিষী", "सत्यापित वैदिक ज्योतिषी")} className="shrink-0 text-amber-600">
                 <CheckCircle2 className="size-4 fill-amber-500 text-white" />
               </span>
             </div>

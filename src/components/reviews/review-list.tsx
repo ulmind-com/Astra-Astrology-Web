@@ -7,21 +7,21 @@ import * as React from "react";
 import { Stars } from "@/components/reviews/stars";
 import { Avatar, Button, EmptyState, LoadingBlock } from "@/components/ui";
 import { reviewApi } from "@/lib/api";
-import { REVIEW_KIND_LABELS } from "@/types";
+import { istDate, usePick } from "@/lib/pick-language";
+import type { ReviewKind } from "@/types";
 
 const PAGE = 10;
-
-function when(iso: string): string {
-  return new Date(iso).toLocaleDateString([], {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
 
 /** Public. Anyone can read these, signed in or not. */
 export function ReviewList({ astrologerId }: { astrologerId: string }) {
   const [limit, setLimit] = React.useState(PAGE);
+  const { t, language } = usePick();
+  const kindLabels: Record<ReviewKind, string> = {
+    chat: t("Chat", "চ্যাট", "चैट"),
+    call: t("Voice call", "ভয়েস কল", "वॉइस कॉल"),
+    video: t("Video call", "ভিডিও কল", "वीडियो कॉल"),
+    appointment: t("Appointment", "অ্যাপয়েন্টমেন্ট", "अपॉइंटमेंट"),
+  };
 
   const { data, isLoading } = useQuery({
     queryKey: ["reviews", astrologerId, limit],
@@ -29,7 +29,7 @@ export function ReviewList({ astrologerId }: { astrologerId: string }) {
     placeholderData: (previous) => previous,
   });
 
-  if (isLoading && !data) return <LoadingBlock label="Loading reviews…" />;
+  if (isLoading && !data) return <LoadingBlock label={t("Loading reviews…", "রিভিউ আনা হচ্ছে…", "रिव्यू लोड हो रहे हैं…")} />;
 
   const summary = data?.summary;
   const items = data?.items ?? [];
@@ -38,8 +38,8 @@ export function ReviewList({ astrologerId }: { astrologerId: string }) {
     return (
       <EmptyState
         icon={MessageSquareQuote}
-        title="No reviews yet"
-        description="Reviews appear here after someone has had a consultation."
+        title={t("No reviews yet", "এখনো কোনো রিভিউ নেই", "अभी कोई रिव्यू नहीं")}
+        description={t("Reviews appear here after someone has had a consultation.", "কেউ পরামর্শ নেওয়ার পর রিভিউ এখানে দেখা যাবে।", "परामर्श के बाद रिव्यू यहां दिखेंगे।")}
       />
     );
   }
@@ -56,7 +56,11 @@ export function ReviewList({ astrologerId }: { astrologerId: string }) {
           </p>
           <Stars value={summary.average} className="mt-2" />
           <p className="mt-1.5 text-xs text-muted-foreground">
-            {summary.count} review{summary.count === 1 ? "" : "s"}
+            {t(
+              `${summary.count} review${summary.count === 1 ? "" : "s"}`,
+              `${summary.count}টি রিভিউ`,
+              `${summary.count} रिव्यू`,
+            )}
           </p>
         </div>
 
@@ -89,7 +93,7 @@ export function ReviewList({ astrologerId }: { astrologerId: string }) {
             <div className="flex items-start gap-3">
               <Avatar
                 src={review.author_avatar || review.author_avatar_url}
-                name={review.author_name ?? "Client"}
+                name={review.author_name ?? t("Client", "ক্লায়েন্ট", "क्लाइंट")}
                 size="sm"
                 className="size-8 sm:size-9 shrink-0 mt-0.5"
               />
@@ -97,10 +101,15 @@ export function ReviewList({ astrologerId }: { astrologerId: string }) {
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                   <Stars value={review.stars} size="sm" />
                   <span className="text-sm font-semibold">
-                    {review.author_name ?? "Someone"}
+                    {review.author_name ?? t("Someone", "একজন", "एक व्यक्ति")}
                   </span>
                   <span className="text-xs text-muted-foreground">
-                    {REVIEW_KIND_LABELS[review.kind]} · {when(review.created_at)}
+                    {kindLabels[review.kind]} ·{" "}
+                    {istDate(review.created_at, language, {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    })}
                   </span>
                 </div>
                 {review.text && (
@@ -116,7 +125,7 @@ export function ReviewList({ astrologerId }: { astrologerId: string }) {
 
       {items.length < (data?.total ?? 0) && (
         <Button variant="secondary" onClick={() => setLimit((n) => n + PAGE)}>
-          Show more reviews
+          {t("Show more reviews", "আরও রিভিউ দেখুন", "और रिव्यू देखें")}
         </Button>
       )}
     </div>

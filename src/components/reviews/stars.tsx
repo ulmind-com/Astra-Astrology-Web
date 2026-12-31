@@ -3,6 +3,7 @@
 import { Star } from "lucide-react";
 import * as React from "react";
 
+import { usePick } from "@/lib/pick-language";
 import { cn } from "@/lib/utils";
 
 const SIZES = { sm: "size-3.5", md: "size-5", lg: "size-9" } as const;
@@ -26,6 +27,7 @@ export function Stars({
   size?: keyof typeof SIZES;
   className?: string;
 }) {
+  const { t } = usePick();
   const [hovered, setHovered] = React.useState<number | null>(null);
   const interactive = Boolean(onChange);
   const shown = hovered ?? value;
@@ -35,7 +37,7 @@ export function Stars({
       <span
         className={cn("inline-flex items-center gap-0.5", className)}
         role="img"
-        aria-label={`${value} out of 5 stars`}
+        aria-label={t(`${value} out of 5 stars`, `৫-এর মধ্যে ${value} তারা`, `5 में से ${value} स्टार`)}
       >
         {[1, 2, 3, 4, 5].map((star) => (
           <Star
@@ -56,7 +58,7 @@ export function Stars({
   return (
     <div
       role="radiogroup"
-      aria-label="Your rating"
+      aria-label={t("Your rating", "আপনার রেটিং", "आपकी रेटिंग")}
       className={cn("inline-flex items-center gap-1", className)}
       onMouseLeave={() => setHovered(null)}
     >
@@ -66,7 +68,7 @@ export function Stars({
           type="button"
           role="radio"
           aria-checked={value === star}
-          aria-label={`${star} star${star === 1 ? "" : "s"}`}
+          aria-label={t(`${star} star${star === 1 ? "" : "s"}`, `${star} তারা`, `${star} स्टार`)}
           onMouseEnter={() => setHovered(star)}
           onFocus={() => setHovered(star)}
           onBlur={() => setHovered(null)}
@@ -99,9 +101,10 @@ export function RatingSummaryLine({
   size?: keyof typeof SIZES;
   className?: string;
 }) {
+  const { t } = usePick();
   if (!count) {
     return (
-      <span className={cn("text-xs text-muted-foreground", className)}>No reviews yet</span>
+      <span className={cn("text-xs text-muted-foreground", className)}>{t("No reviews yet", "এখনো রিভিউ নেই", "अभी रिव्यू नहीं")}</span>
     );
   }
   return (
@@ -109,7 +112,7 @@ export function RatingSummaryLine({
       <Stars value={average} size={size} />
       <span className="text-sm font-semibold tabular-nums">{average.toFixed(1)}</span>
       <span className="text-xs text-muted-foreground">
-        ({count} review{count === 1 ? "" : "s"})
+        ({t(`${count} review${count === 1 ? "" : "s"}`, `${count}টি রিভিউ`, `${count} रिव्यू`)})
       </span>
     </span>
   );

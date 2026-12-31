@@ -5,6 +5,7 @@ import * as React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { Badge, Button, Input, Select } from "@/components/ui";
+import { pick, skillName, spokenLanguageName } from "@/lib/pick-language";
 import { useLanguage } from "@/providers/language-provider";
 import { ASTROLOGERS_I18N } from "@/lib/astrologers-translations";
 import { cn } from "@/lib/utils";
@@ -13,7 +14,6 @@ import {
   MODES,
   MODE_LABELS,
   SKILLS,
-  SKILL_LABELS,
   type ConsultationMode,
   type Skill,
 } from "@/types";
@@ -39,6 +39,14 @@ export const EMPTY_FILTERS: Filters = {
   min_experience: "",
   max_rate: "",
 };
+
+function modeName(mode: ConsultationMode, language: ReturnType<typeof useLanguage>["language"]): string {
+  const en = MODE_LABELS[mode];
+  if (mode === "chat") return pick(language, en, "চ্যাট", "चैट");
+  if (mode === "call") return pick(language, en, "কল", "कॉल");
+  if (mode === "video") return pick(language, en, "ভিডিও", "वीडियो");
+  return en;
+}
 
 export function countActive(filters: Filters): number {
   return Object.entries(filters).filter(
@@ -79,14 +87,14 @@ export function DirectoryFilters({
               onChange={(e) => set("search", e.target.value)}
               placeholder={t.searchPlaceholder}
               className="pl-10 pr-8 bg-white/95 border-amber-500/25 focus:border-amber-500 focus:ring-amber-500/20 rounded-full text-xs sm:text-sm shadow-xs transition-all"
-              aria-label="Search astrologers"
+              aria-label={pick(language, "Search astrologers", "জ্যোতিষী খুঁজুন", "ज्योतिषी खोजें")}
             />
             {filters.search && (
               <button
                 type="button"
                 onClick={() => set("search", "")}
                 className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1 text-stone-400 hover:text-stone-800 transition-colors"
-                aria-label="Clear search"
+                aria-label={pick(language, "Clear search", "লেখা মুছুন", "खोज साफ़ करें")}
               >
                 <X className="size-3.5" />
               </button>
@@ -182,7 +190,7 @@ export function DirectoryFilters({
                   <option value="">{t.anySpeciality}</option>
                   {SKILLS.map((skill) => (
                     <option key={skill} value={skill}>
-                      {SKILL_LABELS[skill]}
+                      {skillName(skill, language)}
                     </option>
                   ))}
                 </Select>
@@ -196,9 +204,9 @@ export function DirectoryFilters({
                   className="rounded-2xl border-amber-500/20 text-xs sm:text-sm bg-white"
                 >
                   <option value="">{t.anyLanguage}</option>
-                  {COMMON_LANGUAGES.map((language) => (
-                    <option key={language} value={language}>
-                      {language}
+                  {COMMON_LANGUAGES.map((spoken) => (
+                    <option key={spoken} value={spoken}>
+                      {spokenLanguageName(spoken, language)}
                     </option>
                   ))}
                 </Select>
@@ -214,7 +222,7 @@ export function DirectoryFilters({
                   <option value="">{t.anyMode}</option>
                   {MODES.map((mode) => (
                     <option key={mode} value={mode}>
-                      {MODE_LABELS[mode]}
+                      {modeName(mode, language)}
                     </option>
                   ))}
                 </Select>
@@ -240,7 +248,7 @@ export function DirectoryFilters({
                     min={0}
                     value={filters.max_rate}
                     onChange={(e) => set("max_rate", e.target.value)}
-                    placeholder="Any"
+                    placeholder={pick(language, "Any", "যেকোনো", "कोई भी")}
                     className="rounded-2xl border-amber-500/20 text-xs sm:text-sm bg-white"
                   />
                 </label>
@@ -275,13 +283,14 @@ export function ActiveFilterChips({
   filters: Filters;
   onChange: (next: Filters) => void;
 }) {
+  const { language } = useLanguage();
   const chips: { key: keyof Filters; label: string }[] = [];
-  if (filters.skill) chips.push({ key: "skill", label: SKILL_LABELS[filters.skill] });
-  if (filters.language) chips.push({ key: "language", label: filters.language });
-  if (filters.mode) chips.push({ key: "mode", label: MODE_LABELS[filters.mode] });
+  if (filters.skill) chips.push({ key: "skill", label: skillName(filters.skill, language) });
+  if (filters.language) chips.push({ key: "language", label: spokenLanguageName(filters.language, language) });
+  if (filters.mode) chips.push({ key: "mode", label: modeName(filters.mode, language) });
   if (filters.min_experience)
-    chips.push({ key: "min_experience", label: `${filters.min_experience}+ yrs` });
-  if (filters.max_rate) chips.push({ key: "max_rate", label: `≤ ${filters.max_rate} coins/min` });
+    chips.push({ key: "min_experience", label: pick(language, `${filters.min_experience}+ yrs`, `${filters.min_experience}+ বছর`, `${filters.min_experience}+ साल`) });
+  if (filters.max_rate) chips.push({ key: "max_rate", label: pick(language, `≤ ${filters.max_rate} coins/min`, `≤ ${filters.max_rate} কয়েন/মিনিট`, `≤ ${filters.max_rate} कॉइन/मिनट`) });
 
   if (chips.length === 0) return null;
 
@@ -297,7 +306,7 @@ export function ActiveFilterChips({
             type="button"
             onClick={() => onChange({ ...filters, [chip.key]: "" })}
             className="rounded-full p-0.5 hover:bg-amber-300/40 transition-colors"
-            aria-label={`Remove ${chip.label} filter`}
+            aria-label={pick(language, `Remove ${chip.label} filter`, `${chip.label} ফিল্টার সরান`, `${chip.label} फ़िल्टर हटाएं`)}
           >
             <X className="size-3" />
           </button>

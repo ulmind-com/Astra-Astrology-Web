@@ -42,14 +42,13 @@ import { ApiError } from "@/lib/api/client";
 import { cn, coinsPerMinute, formatNumber } from "@/lib/utils";
 import { DurationPicker } from "@/components/consult/duration-picker";
 import { ReviewList } from "@/components/reviews/review-list";
-import { pick, skillName } from "@/lib/pick-language";
+import { pick, skillName, spokenLanguageName } from "@/lib/pick-language";
 import { useLanguage } from "@/providers/language-provider";
 import { useLiveAstrologer } from "@/providers/realtime-provider";
 import { isPresent } from "@/lib/realtime";
 import { ASTROLOGERS_I18N } from "@/lib/astrologers-translations";
 import { useAuth } from "@/providers/auth-provider";
 import {
-  MODE_LABELS,
   coinWord,
   formatCoins,
   type AstrologerPublic,
@@ -246,7 +245,7 @@ export default function AstrologerDetailPage() {
                             ? "bg-rose-50 text-rose-600 border border-rose-300 hover:bg-rose-100"
                             : "bg-surface text-muted-foreground border border-border/80 hover:border-rose-300 hover:text-rose-500 hover:bg-rose-50/50"
                         )}
-                        title={isFav ? "Saved in favorites" : "Add to favorites"}
+                        title={isFav ? pick(language, "Saved in favorites", "পছন্দের তালিকায় আছে", "पसंदीदा में है") : pick(language, "Add to favorites", "পছন্দের তালিকায় রাখুন", "पसंदीदा में जोड़ें")}
                       >
                         <Heart
                           className={cn(
@@ -254,7 +253,7 @@ export default function AstrologerDetailPage() {
                             isFav ? "fill-rose-500 text-rose-500 scale-110" : "text-muted-foreground"
                           )}
                         />
-                        <span>{isFav ? "Favorited" : "Add to Favorites"}</span>
+                        <span>{isFav ? pick(language, "Favorited", "পছন্দের", "पसंदीदा") : pick(language, "Add to Favorites", "পছন্দ করুন", "पसंद करें")}</span>
                         <span className="font-bold">({favCount})</span>
                       </button>
                     </div>
@@ -287,14 +286,14 @@ export default function AstrologerDetailPage() {
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 sm:px-3 border border-rose-200/80 text-rose-800">
                         <Heart className="size-3.5 fill-rose-500 text-rose-500" />
                         <span className="font-semibold text-rose-900">{formatNumber(favCount)}</span>
-                        <span className="text-rose-700/80 text-2xs sm:text-xs">favorites</span>
+                        <span className="text-rose-700/80 text-2xs sm:text-xs">{pick(language, "favorites", "জনের পছন্দ", "लोगों की पसंद")}</span>
                       </span>
                     </div>
 
                     {astrologer.languages.length > 0 && (
                       <p className="mt-3 flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
                         <Languages className="size-3.5 shrink-0 text-brand-700" />
-                        <span>{astrologer.languages.join(" · ")}</span>
+                        <span>{astrologer.languages.map((l) => spokenLanguageName(l, language)).join(" · ")}</span>
                       </p>
                     )}
 
@@ -483,14 +482,14 @@ export default function AstrologerDetailPage() {
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between">
                     <div>
-                      <CardTitle>{t.galleryTitle || "Portfolio & Gallery"}</CardTitle>
+                      <CardTitle>{t.galleryTitle || pick(language, "Portfolio & Gallery", "ছবির গ্যালারি", "तस्वीर गैलरी")}</CardTitle>
                       <CardDescription>
-                        Puja ceremonies, certifications, and consultation sanctuary.
+                        {pick(language, "Puja ceremonies, certifications, and consultation sanctuary.", "পূজা, শংসাপত্র ও পরামর্শ কক্ষের ছবি।", "पूजा, प्रमाणपत्र और परामर्श कक्ष की तस्वीरें।")}
                       </CardDescription>
                     </div>
                     <span className="rounded-full bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-xs font-bold text-amber-700">
                       {astrologer.gallery.length}{" "}
-                      {astrologer.gallery.length === 1 ? "Photo" : "Photos"}
+                      {astrologer.gallery.length === 1 ? pick(language, "Photo", "ছবি", "तस्वीर") : pick(language, "Photos", "ছবি", "तस्वीरें")}
                     </span>
                   </CardHeader>
                   <CardBody className="grid grid-cols-2 gap-3.5 pt-0 sm:grid-cols-3">
@@ -502,7 +501,7 @@ export default function AstrologerDetailPage() {
                       >
                         <Image
                           src={image.url}
-                          alt={`Astrologer Gallery Photo ${idx + 1}`}
+                          alt={`${pick(language, "Gallery photo", "গ্যালারির ছবি", "गैलरी की तस्वीर")} ${idx + 1}`}
                           fill
                           sizes="(max-width: 640px) 50vw, 200px"
                           className="object-cover group-hover:scale-105 transition-transform duration-300"
@@ -530,14 +529,14 @@ export default function AstrologerDetailPage() {
       <Modal
         open={Boolean(selectedPhotoUrl)}
         onClose={() => setSelectedPhotoUrl(null)}
-        title="Portfolio Photo Preview"
+        title={pick(language, "Portfolio Photo Preview", "ছবি", "तस्वीर")}
         size="lg"
       >
         {selectedPhotoUrl && (
           <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black my-2">
             <Image
               src={selectedPhotoUrl}
-              alt="Astrologer photo"
+              alt={pick(language, "Astrologer photo", "জ্যোতিষীর ছবি", "ज्योतिषी की तस्वीर")}
               fill
               className="object-contain"
               unoptimized
@@ -677,7 +676,11 @@ function ConsultationOptions({
               </span>
               <span>
                 <span className={cn("font-semibold", disabled ? "text-muted-foreground" : "text-foreground")}>
-                  {MODE_LABELS[mode]}
+                  {mode === "chat"
+                    ? pick(language, "Chat", "চ্যাট", "चैट")
+                    : mode === "call"
+                      ? pick(language, "Call", "কল", "कॉल")
+                      : pick(language, "Video", "ভিডিও", "वीडियो")}
                 </span>
                 {paused && (
                   <span className="block text-xs font-normal text-muted-foreground mt-0.5">
@@ -691,7 +694,7 @@ function ConsultationOptions({
               <span className={cn("text-base font-bold", disabled ? "text-muted-foreground" : "text-foreground")}>
                 {formatCoins(rate)}
               </span>
-              <span className="block text-xs text-muted-foreground">{coinWord(rate)}{t.perMinute}</span>
+              <span className="block text-xs text-muted-foreground">{pick(language, coinWord(rate), "কয়েন", "कॉइन")}{t.perMinute}</span>
             </span>
           </button>
         );

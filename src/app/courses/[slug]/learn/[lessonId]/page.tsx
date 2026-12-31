@@ -44,14 +44,44 @@ import { Alert, Avatar, Badge, Button, EmptyState, LoadingBlock, Modal } from "@
 import { fireCelestialConfetti } from "@/components/ui/confetti";
 import { courseApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
+import { errorText, istDate, usePick, type ErrorTexts } from "@/lib/pick-language";
 import { useAuth } from "@/providers/auth-provider";
 import type { CourseDetail, CourseLesson, CourseQuestion, CourseQuestionAnswer, CourseSection, LessonStreamData } from "@/types";
+
+const LESSON_ERRORS: ErrorTexts = {
+  sign_in_required: [
+    "Please sign in to continue.",
+    "এগোতে সাইন ইন করুন।",
+    "आगे बढ़ने के लिए साइन इन करें।",
+  ],
+  enrollment_expired: [
+    "Your access to this course has expired.",
+    "এই কোর্সে আপনার মেয়াদ শেষ হয়ে গেছে।",
+    "इस कोर्स में आपकी पहुंच की अवधि समाप्त हो गई है।",
+  ],
+  not_enrolled: [
+    "You are not enrolled in this course.",
+    "আপনি এই কোর্সে ভর্তি নন।",
+    "आप इस कोर्स में नामांकित नहीं हैं।",
+  ],
+  course_not_found: ["Course not found.", "কোর্সটি পাওয়া যায়নি।", "कोर्स नहीं मिला।"],
+};
+
+/** Shown to the student as written, unlike an unexpected failure. */
+class FormError extends Error {}
 
 export default function LessonClassroomPage() {
   const params = useParams();
   const router = useRouter();
   const queryClient = useQueryClient();
   const { user, isSignedIn } = useAuth();
+  const { t, language } = usePick();
+
+  const failureText = React.useCallback(
+    (err: unknown, fallback: string) =>
+      err instanceof FormError ? err.message : errorText(err, language, LESSON_ERRORS, fallback),
+    [language],
+  );
 
   const slug = String(params.slug);
   const lessonId = String(params.lessonId);
@@ -176,7 +206,7 @@ export default function LessonClassroomPage() {
     setPersonalNotes(content);
     if (typeof window !== "undefined" && course?.id && lessonId) {
       localStorage.setItem(personalStorageKey, content);
-      setNotesSavedStatus("Auto-saved ✓");
+      setNotesSavedStatus(t("Auto-saved ✓", "সেভ হয়েছে ✓", "सेव हो गया ✓"));
       setTimeout(() => setNotesSavedStatus(""), 2000);
     }
   };
@@ -189,13 +219,13 @@ export default function LessonClassroomPage() {
     const tag = `\n[⏱️ ${m}:${s}] - `;
     const updated = personalNotes ? `${personalNotes}${tag}` : tag;
     handleSavePersonalNotes(updated);
-    toast.success(`নোটের ভেতর [${m}:${s}] টাইমস্ট্যাম্প যুক্ত হয়েছে!`);
+    toast.success(t(`Time tag [${m}:${s}] added to your notes!`, `নোটে [${m}:${s}] সময় যুক্ত হয়েছে!`, `नोट में [${m}:${s}] समय जुड़ गया!`));
   };
 
   // Download personal notes as a study text file
   const handleDownloadNotes = () => {
     if (!personalNotes.trim()) {
-      toast.error("আপনার নোটবুক ফাঁকা রয়েছে!");
+      toast.error(t("Your notebook is empty!", "আপনার নোটবুক ফাঁকা!", "आपकी नोटबुक ख़ाली है!"));
       return;
     }
     const header = `DIVINLINK GURUKUL — SACRED STUDY NOTEBOOK\nMasterclass: ${course?.title || ""}\nLesson ID: ${lessonId}\nDate: ${new Date().toLocaleDateString("en-IN")}\n\n----------------------------------------\n\n`;
@@ -206,7 +236,7 @@ export default function LessonClassroomPage() {
     a.download = `DivinLink_Notes_${lessonId.slice(-6)}.txt`;
     a.click();
     URL.revokeObjectURL(url);
-    toast.success("নোটবুক ডাউনলোড সম্পন্ন হয়েছে!");
+    toast.success(t("Notebook downloaded!", "নোটবুক ডাউনলোড হয়েছে!", "नोटबुक डाउनलोड हो गई!"));
   };
 
   // Interactive Video Seek to specified seconds (Player.js API & Bunny postMessage)
@@ -232,7 +262,7 @@ export default function LessonClassroomPage() {
         formattedTime ||
         `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
 
-      toast.info(`ভিডিও ${displayTime}-এ জাম্প করা হয়েছে ⏱️`, {
+      toast.info(t(`Video moved to ${displayTime} ⏱️`, `ভিডিও ${displayTime}-এ গেছে ⏱️`, `वीडियो ${displayTime} पर आ गया ⏱️`), {
         id: "seek-toast",
         duration: 2500,
       });
@@ -261,10 +291,10 @@ export default function LessonClassroomPage() {
     mutationFn: async () => {
       if (!course?.id) throw new Error("Course not loaded");
       if (!course.is_enrolled) {
-        throw new Error("Please enroll in this course to participate in Gurukul Jigyasa Q&A.");
+        throw new FormError(t("Please enroll in this course to participate in Gurukul Jigyasa Q&A.", "প্রশ্ন করতে আগে এই কোর্সে ভর্তি হোন।", "सवाल पूछने के लिए पहले इस कोर्स में नामांकन करें।"));
       }
-      if (!qTitle.trim()) throw new Error("Please enter a question title");
-      if (!qContent.trim()) throw new Error("Please describe your question");
+      if (!qTitle.trim()) throw new FormError(t("Please enter a question title", "প্রশ্নের শিরোনাম লিখুন", "सवाल का शीर्षक लिखें"));
+      if (!qContent.trim()) throw new FormError(t("Please describe your question", "প্রশ্নটি বিস্তারিত লিখুন", "अपना सवाल विस्तार से लिखें"));
 
       const totalSecs = qUseTimestamp ? Math.max(0, qMinutes * 60 + qSeconds) : 0;
       return courseApi.askQuestion(course.id, lessonId, {
@@ -274,14 +304,14 @@ export default function LessonClassroomPage() {
       });
     },
     onSuccess: () => {
-      toast.success("Question posted to Gurukul Jigyasa!");
+      toast.success(t("Question posted to Gurukul Jigyasa!", "আপনার প্রশ্ন জমা হয়েছে!", "आपका सवाल जमा हो गया!"));
       setQTitle("");
       setQContent("");
       setIsAskingQuestion(false);
       queryClient.invalidateQueries({ queryKey: ["lesson-questions", course?.id, lessonId] });
     },
     onError: (err: any) => {
-      toast.error(err instanceof ApiError ? err.message : "Failed to post question.");
+      toast.error(failureText(err, t("Failed to post question.", "প্রশ্ন জমা দেওয়া যায়নি।", "सवाल जमा नहीं हो सका।")));
     },
   });
 
@@ -291,23 +321,23 @@ export default function LessonClassroomPage() {
       queryClient.invalidateQueries({ queryKey: ["lesson-questions", course?.id, lessonId] });
     },
     onError: (err: any) => {
-      toast.error(err instanceof ApiError ? err.message : "Failed to upvote.");
+      toast.error(failureText(err, t("Failed to upvote.", "ভোট দেওয়া যায়নি।", "वोट नहीं दिया जा सका।")));
     },
   });
 
   const answerMutation = useMutation({
     mutationFn: async (questionId: string) => {
-      if (!replyContent.trim()) throw new Error("Please write a reply before posting");
+      if (!replyContent.trim()) throw new FormError(t("Please write a reply before posting", "আগে উত্তর লিখুন", "पहले जवाब लिखें"));
       return courseApi.answerQuestion(questionId, replyContent.trim());
     },
     onSuccess: () => {
-      toast.success("Reply submitted to discussion thread!");
+      toast.success(t("Reply submitted to discussion thread!", "আপনার উত্তর জমা হয়েছে!", "आपका जवाब जमा हो गया!"));
       setReplyContent("");
       setReplyingToQId(null);
       queryClient.invalidateQueries({ queryKey: ["lesson-questions", course?.id, lessonId] });
     },
     onError: (err: any) => {
-      toast.error(err instanceof ApiError ? err.message : "Failed to post reply.");
+      toast.error(failureText(err, t("Failed to post reply.", "উত্তর জমা দেওয়া যায়নি।", "जवाब जमा नहीं हो सका।")));
     },
   });
 
@@ -361,8 +391,8 @@ export default function LessonClassroomPage() {
       // regardless would show a tick the next refresh takes away again.
       if (!res.is_lesson_completed) {
         toast.info(
-          res.message ||
-            "Please watch a little more of this lesson before marking it complete.",
+          (language === "en" && res.message) ||
+            t("Please watch a little more of this lesson before marking it complete.", "সম্পন্ন করার আগে লেসনটি আরও একটু দেখুন।", "पूरा करने से पहले इस पाठ को थोड़ा और देखें।"),
         );
         return;
       }
@@ -382,7 +412,7 @@ export default function LessonClassroomPage() {
         };
       });
 
-      toast.success("Lesson completed!");
+      toast.success(t("Lesson completed!", "লেসন সম্পন্ন হয়েছে!", "पाठ पूरा हुआ!"));
       await queryClient.invalidateQueries({ queryKey: ["course-detail", slug] });
 
       if (res.certificate_issued) {
@@ -398,12 +428,12 @@ export default function LessonClassroomPage() {
         router.push(`/courses/${slug}/learn/${nextLesson.id}`);
       }
     } catch (err) {
-      toast.error(err instanceof ApiError ? err.message : "Failed to save lesson progress.");
+      toast.error(failureText(err, t("Failed to save lesson progress.", "লেসনের অগ্রগতি সেভ করা যায়নি।", "पाठ की प्रगति सेव नहीं हो सकी।")));
     } finally {
       progressLockRef.current = false;
       setIsUpdatingProgress(false);
     }
-  }, [course, isUpdatingProgress, lessonId, nextLesson, queryClient, router, slug]);
+  }, [course, failureText, isUpdatingProgress, language, lessonId, nextLesson, queryClient, router, slug, t]);
 
   React.useEffect(() => {
     lessonDurationRef.current = (currentLesson?.duration_minutes || 0) * 60;
@@ -531,17 +561,17 @@ export default function LessonClassroomPage() {
       hasNotifiedResume.current = true;
       const m = Math.floor(streamData.last_watched_seconds / 60);
       const s = streamData.last_watched_seconds % 60;
-      toast.info(`পূর্ববর্তী সময় (${m}m ${s}s) থেকে ভিডিও রিজিউম হয়েছে ⏱️`, {
+      toast.info(t(`Resumed from where you stopped (${m}m ${s}s) ⏱️`, `যেখানে থেমেছিলেন (${m} মি. ${s} সে.) সেখান থেকে শুরু ⏱️`, `जहां रुके थे (${m} मि. ${s} से.) वहीं से शुरू ⏱️`), {
         duration: 3500,
         id: "resume-toast",
       });
     }
-  }, [streamData]);
+  }, [streamData, t]);
 
   if (isCourseLoading) {
     return (
       <div className="flex h-screen items-center justify-center bg-background">
-        <LoadingBlock label="Entering DivinLink Gurukul classroom…" />
+        <LoadingBlock label={t("Entering DivinLink Gurukul classroom…", "ক্লাসরুম খোলা হচ্ছে…", "क्लासरूम खुल रहा है…")} />
       </div>
     );
   }
@@ -551,11 +581,11 @@ export default function LessonClassroomPage() {
       <div className="flex h-screen flex-col items-center justify-center p-6 text-center">
         <EmptyState
           icon={GraduationCap}
-          title="Masterclass Not Found"
-          description="Unable to load this course room."
+          title={t("Masterclass Not Found", "কোর্সটি পাওয়া যায়নি", "कोर्स नहीं मिला")}
+          description={t("Unable to load this course room.", "ক্লাসরুমটি খোলা যায়নি।", "क्लासरूम नहीं खुल सका।")}
           action={
             <Link href="/courses">
-              <Button>Back to Courses</Button>
+              <Button>{t("Back to Courses", "কোর্সের তালিকায় ফিরুন", "कोर्स सूची पर जाएं")}</Button>
             </Link>
           }
         />
@@ -574,21 +604,25 @@ export default function LessonClassroomPage() {
           </div>
 
           <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-0.5 text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-            <span>Enrolled Students Only</span>
+            <span>{t("Enrolled Students Only", "শুধু ভর্তি হওয়া শিক্ষার্থীদের জন্য", "केवल नामांकित छात्रों के लिए")}</span>
           </div>
 
           <h2 className="mt-3 font-serif text-2xl font-bold tracking-tight text-foreground">
-            Enrollment Required
+            {t("Enrollment Required", "ভর্তি হতে হবে", "नामांकन ज़रूरी है")}
           </h2>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-            This masterclass session in <strong className="text-foreground">{course.title}</strong> is exclusive to enrolled scholars. Enroll now to unlock all video lessons, sacred notes, Q&amp;A mentorship, and your official certification.
+            {t(
+              <>This course, <strong className="text-foreground">{course.title}</strong>, is for enrolled students. Enroll now to unlock all video lessons, notes, question support and your certificate.</>,
+              <><strong className="text-foreground">{course.title}</strong> কোর্সটি শুধু ভর্তি হওয়া শিক্ষার্থীদের জন্য। এখনই ভর্তি হলে সব ভিডিও, নোট, প্রশ্নোত্তর ও সার্টিফিকেট পাবেন।</>,
+              <><strong className="text-foreground">{course.title}</strong> कोर्स केवल नामांकित छात्रों के लिए है। अभी नामांकन करें और सभी वीडियो, नोट, सवाल-जवाब और प्रमाणपत्र पाएं।</>,
+            )}
           </p>
 
           <div className="mt-6 rounded-xl border border-border/80 bg-surface-muted/50 p-4">
             <div className="flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Masterclass Investment</span>
+              <span className="text-muted-foreground">{t("Masterclass Investment", "কোর্সের ফি", "कोर्स की फ़ीस")}</span>
               <span className="text-lg font-bold text-foreground">
-                {course.price === 0 ? "Free Access" : `₹${course.price.toLocaleString("en-IN")}`}
+                {course.price === 0 ? t("Free Access", "বিনামূল্যে", "मुफ़्त") : `₹${course.price.toLocaleString("en-IN")}`}
               </span>
             </div>
           </div>
@@ -599,13 +633,13 @@ export default function LessonClassroomPage() {
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 py-3 text-sm font-bold text-white shadow-soft transition-all hover:bg-brand-700"
             >
               <Sparkles className="size-4" />
-              <span>Enroll Now to Unlock Masterclass</span>
+              <span>{t("Enroll Now to Unlock Masterclass", "এখনই ভর্তি হোন", "अभी नामांकन करें")}</span>
             </Link>
             <Link
               href="/courses"
               className="inline-flex w-full items-center justify-center rounded-xl border border-border bg-surface py-2.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-surface-muted hover:text-foreground"
             >
-              <span>Explore Gurukul Catalog</span>
+              <span>{t("Explore Gurukul Catalog", "সব কোর্স দেখুন", "सभी कोर्स देखें")}</span>
             </Link>
           </div>
         </div>
@@ -632,14 +666,18 @@ export default function LessonClassroomPage() {
           <div className="flex items-center gap-2 text-amber-800 dark:text-amber-300">
             <Sparkles className="size-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <span>
-              You are viewing a <strong>Free Preview Lesson</strong>. Enroll now to unlock all {totalLessonsCount} masterclass lessons, notes &amp; official certificate.
+              {t(
+                <>You are viewing a <strong>free preview lesson</strong>. Enroll now to unlock all {totalLessonsCount} lessons, notes and the certificate.</>,
+                <>এটি একটি <strong>ফ্রি প্রিভিউ লেসন</strong>। এখনই ভর্তি হলে {totalLessonsCount}টি লেসন, নোট ও সার্টিফিকেট পাবেন।</>,
+                <>यह एक <strong>मुफ़्त प्रीव्यू पाठ</strong> है। अभी नामांकन करें और सभी {totalLessonsCount} पाठ, नोट और प्रमाणपत्र पाएं।</>,
+              )}
             </span>
           </div>
           <Link
             href={`/courses/${slug}`}
             className="shrink-0 rounded-lg bg-brand-600 px-3 py-1 font-bold text-white shadow-2xs transition-colors hover:bg-brand-700"
           >
-            Enroll in Course
+            {t("Enroll in Course", "ভর্তি হোন", "नामांकन करें")}
           </Link>
         </div>
       )}
@@ -652,7 +690,7 @@ export default function LessonClassroomPage() {
             className="flex items-center gap-1.5 rounded-lg border border-border px-2.5 py-1 text-xs font-semibold text-muted-foreground hover:bg-surface-muted hover:text-foreground"
           >
             <ArrowLeft className="size-3.5" />
-            <span className="hidden sm:inline">Course Overview</span>
+            <span className="hidden sm:inline">{t("Course Overview", "কোর্সের পাতা", "कोर्स का पेज")}</span>
           </Link>
           <div className="h-4 w-px bg-border/60" />
           <h1 className="truncate font-serif text-sm font-bold text-foreground">
@@ -663,7 +701,7 @@ export default function LessonClassroomPage() {
         <div className="flex items-center gap-4">
           {/* Progress Indicator */}
           <div className="hidden items-center gap-2 md:flex">
-            <span className="text-xs text-muted-foreground font-medium">Progress</span>
+            <span className="text-xs text-muted-foreground font-medium">{t("Progress", "অগ্রগতি", "प्रगति")}</span>
             <div className="h-2 w-24 overflow-hidden rounded-full bg-surface-muted">
               <div
                 className="h-full bg-brand-600 transition-all duration-300"
@@ -682,7 +720,7 @@ export default function LessonClassroomPage() {
             className="flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground hover:bg-surface-muted"
           >
             <ListVideo className="size-4 text-brand-600" />
-            <span className="hidden sm:inline">{sidebarOpen ? "Hide Syllabus" : "View Syllabus"}</span>
+            <span className="hidden sm:inline">{sidebarOpen ? t("Hide Syllabus", "পাঠ্যক্রম লুকান", "पाठ्यक्रम छिपाएं") : t("View Syllabus", "পাঠ্যক্রম দেখুন", "पाठ्यक्रम देखें")}</span>
           </button>
         </div>
       </header>
@@ -695,7 +733,7 @@ export default function LessonClassroomPage() {
           <div ref={playerContainerRef} className="relative aspect-video w-full max-h-[68vh] bg-black">
             {isStreamLoading ? (
               <div className="flex h-full w-full items-center justify-center">
-                <LoadingBlock label="Preparing secure video stream…" />
+                <LoadingBlock label={t("Preparing secure video stream…", "ভিডিও প্রস্তুত হচ্ছে…", "वीडियो तैयार हो रहा है…")} />
               </div>
             ) : isStreamError || !streamData ? (
               (() => {
@@ -727,38 +765,38 @@ export default function LessonClassroomPage() {
                     <Lock className="size-12 text-brand-400 opacity-60 mb-2" />
                     <p className="text-base font-semibold">
                       {needsSignIn
-                        ? "Please sign in"
+                        ? t("Please sign in", "সাইন ইন করুন", "कृपया साइन इन करें")
                         : isExpired
-                          ? "Course Enrollment Expired"
-                          : "Protected Lesson"}
+                          ? t("Course Enrollment Expired", "কোর্সের মেয়াদ শেষ", "कोर्स की अवधि समाप्त")
+                          : t("Protected Lesson", "সুরক্ষিত লেসন", "सुरक्षित पाठ")}
                     </p>
                     <p className="text-xs text-white/70 max-w-sm mt-1">
                       {needsSignIn
-                        ? "Your session has ended. Sign in again to carry on watching — your enrollment is safe."
+                        ? t("Your session has ended. Sign in again to carry on watching — your enrollment is safe.", "আপনার সেশন শেষ হয়ে গেছে। দেখা চালিয়ে যেতে আবার সাইন ইন করুন, আপনার ভর্তি ঠিক আছে।", "आपका सत्र समाप्त हो गया है। देखना जारी रखने के लिए फिर साइन इन करें, आपका नामांकन सुरक्षित है।")
                         : isExpired
-                          ? "Your access to this course has expired. Renew your enrollment to continue learning."
+                          ? t("Your access to this course has expired. Renew your enrollment to continue learning.", "এই কোর্সে আপনার মেয়াদ শেষ। শেখা চালিয়ে যেতে আবার ভর্তি হোন।", "इस कोर्स में आपकी अवधि समाप्त हो गई है। सीखना जारी रखने के लिए नवीनीकरण करें।")
                           : notEnrolled || !hasAccess
-                            ? "You need to enroll in this course to access this lesson."
-                            : "Unable to load this video right now. Please try again in a moment."}
+                            ? t("You need to enroll in this course to access this lesson.", "এই লেসন দেখতে কোর্সে ভর্তি হতে হবে।", "यह पाठ देखने के लिए कोर्स में नामांकन करें।")
+                            : t("Unable to load this video right now. Please try again in a moment.", "ভিডিওটি এখন চালানো যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।", "वीडियो अभी नहीं चल पा रहा है। थोड़ी देर बाद फिर कोशिश करें।")}
                     </p>
                     {needsSignIn ? (
                       <Link
                         href={`/login?next=/courses/${slug}/learn/${lessonId}`}
                         className="mt-4"
                       >
-                        <Button size="sm">Sign in again</Button>
+                        <Button size="sm">{t("Sign in again", "আবার সাইন ইন করুন", "फिर साइन इन करें")}</Button>
                       </Link>
                     ) : isExpired ? (
                       <Link href={`/courses/${slug}`} className="mt-4">
-                        <Button size="sm">Renew Access</Button>
+                        <Button size="sm">{t("Renew Access", "আবার ভর্তি হোন", "नवीनीकरण करें")}</Button>
                       </Link>
                     ) : notEnrolled || !hasAccess ? (
                       <Link href={`/courses/${slug}`} className="mt-4">
-                        <Button size="sm">Enroll Now to Unlock</Button>
+                        <Button size="sm">{t("Enroll Now to Unlock", "এখনই ভর্তি হোন", "अभी नामांकन करें")}</Button>
                       </Link>
                     ) : (
                       <Button size="sm" className="mt-4" onClick={() => refetchStream()}>
-                        Try again
+                        {t("Try again", "আবার চেষ্টা করুন", "फिर कोशिश करें")}
                       </Button>
                     )}
                   </div>
@@ -798,10 +836,10 @@ export default function LessonClassroomPage() {
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border/70 bg-surface px-6 py-3.5">
             <div>
               <p className="text-xs text-muted-foreground uppercase tracking-wider font-semibold">
-                {currentLesson?.sectionTitle || "Module Lesson"}
+                {currentLesson?.sectionTitle || t("Module Lesson", "কোর্সের লেসন", "कोर्स का पाठ")}
               </p>
               <h2 className="font-serif text-lg font-bold text-foreground">
-                {currentLesson?.title || "Lesson"}
+                {currentLesson?.title || t("Lesson", "লেসন", "पाठ")}
               </h2>
             </div>
 
@@ -812,7 +850,7 @@ export default function LessonClassroomPage() {
                   className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-muted"
                 >
                   <ChevronLeft className="size-4" />
-                  <span>Previous</span>
+                  <span>{t("Previous", "আগের", "पिछला")}</span>
                 </Link>
               )}
 
@@ -823,7 +861,7 @@ export default function LessonClassroomPage() {
                 disabled={isUpdatingProgress}
               >
                 <CheckCircle2 className="size-4" />
-                <span>{currentLesson?.is_completed ? "Completed (Next)" : "Mark Complete & Next"}</span>
+                <span>{currentLesson?.is_completed ? t("Completed (Next)", "সম্পন্ন (পরের লেসন)", "पूरा (अगला)") : t("Mark Complete & Next", "সম্পন্ন করে পরেরটিতে যান", "पूरा करें और आगे बढ़ें")}</span>
               </Button>
 
               {nextLesson && (
@@ -831,7 +869,7 @@ export default function LessonClassroomPage() {
                   href={`/courses/${slug}/learn/${nextLesson.id}`}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-border px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-surface-muted"
                 >
-                  <span>Next</span>
+                  <span>{t("Next", "পরের", "अगला")}</span>
                   <ChevronRight className="size-4" />
                 </Link>
               )}
@@ -851,7 +889,7 @@ export default function LessonClassroomPage() {
                 }`}
               >
                 <BookOpen className="size-4" />
-                <span>Overview</span>
+                <span>{t("Overview", "সারসংক্ষেপ", "सारांश")}</span>
               </button>
 
               <button
@@ -864,7 +902,7 @@ export default function LessonClassroomPage() {
                 }`}
               >
                 <ListVideo className="size-4" />
-                <span>Curriculum</span>
+                <span>{t("Curriculum", "পাঠ্যক্রম", "पाठ्यक्रम")}</span>
                 {course?.total_lessons ? (
                   <span className="rounded-full bg-brand-500/10 px-1.5 py-0.2 text-3xs font-semibold text-brand-600">
                     {course.total_lessons}
@@ -882,7 +920,7 @@ export default function LessonClassroomPage() {
                 }`}
               >
                 <MessageSquareQuote className="size-4" />
-                <span>Q&A Forum ({questions.length})</span>
+                <span>{t("Q&A", "প্রশ্নোত্তর", "सवाल-जवाब")} ({questions.length})</span>
               </button>
 
               <button
@@ -895,7 +933,7 @@ export default function LessonClassroomPage() {
                 }`}
               >
                 <FileText className="size-4" />
-                <span>Notes & Study</span>
+                <span>{t("Notes & Study", "নোট", "नोट")}</span>
                 {personalNotes.trim() && (
                   <span className="size-1.5 rounded-full bg-amber-500 animate-pulse" />
                 )}
@@ -912,12 +950,12 @@ export default function LessonClassroomPage() {
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 text-xs text-brand-600 font-semibold">
                           <span className="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-2.5 py-0.5 text-2xs">
-                            {currentLesson?.sectionTitle || "Module"}
+                            {currentLesson?.sectionTitle || t("Module", "অধ্যায়", "अध्याय")}
                           </span>
                           {currentLesson?.duration_minutes ? (
                             <span className="inline-flex items-center gap-1 text-muted-foreground">
                               <Clock className="size-3" />
-                              {currentLesson.duration_minutes} মিনিট লেকচার
+                              {t(`${currentLesson.duration_minutes} min lecture`, `${currentLesson.duration_minutes} মিনিটের লেকচার`, `${currentLesson.duration_minutes} मिनट का लेक्चर`)}
                             </span>
                           ) : null}
                         </div>
@@ -930,18 +968,18 @@ export default function LessonClassroomPage() {
                         {currentLesson?.is_completed ? (
                           <Badge tone="green" className="gap-1 text-xs">
                             <CheckCircle2 className="size-3.5" />
-                            <span>সম্পন্ন (Completed)</span>
+                            <span>{t("Completed", "সম্পন্ন", "पूरा")}</span>
                           </Badge>
                         ) : (
                           <Badge tone="gold" className="gap-1 text-xs">
                             <Clock className="size-3.5" />
-                            <span>চলমান (In Progress)</span>
+                            <span>{t("In progress", "চলছে", "जारी")}</span>
                           </Badge>
                         )}
 
                         {isFreePreview && (
                           <Badge tone="brand" className="text-2xs">
-                            Free Preview
+                            {t("Free Preview", "ফ্রি প্রিভিউ", "मुफ़्त प्रीव्यू")}
                           </Badge>
                         )}
                       </div>
@@ -958,7 +996,7 @@ export default function LessonClassroomPage() {
                       </p>
                     ) : (
                       <p className="text-xs text-muted-foreground italic">
-                        এই লেসনের জন্য কোনো অতিরিক্ত ভূমিকা দেওয়া হয়নি। ভিডিও লেকচারটি মনোযোগ দিয়ে দেখুন।
+                        {t("There is no written introduction for this lesson. Please watch the video.", "এই লেসনের কোনো লিখিত ভূমিকা নেই। ভিডিওটি মন দিয়ে দেখুন।", "इस पाठ का कोई लिखित परिचय नहीं है। वीडियो ध्यान से देखें।")}
                       </p>
                     )}
 
@@ -968,7 +1006,7 @@ export default function LessonClassroomPage() {
                         <div className="flex items-center justify-between text-xs font-bold text-foreground">
                           <span className="flex items-center gap-1.5">
                             <Download className="size-3.5 text-brand-600" />
-                            <span>এই লেসনের স্টাডি রিসোর্স ও ওয়ার্কশিট ({streamData.resources.length})</span>
+                            <span>{t("Study resources", "এই লেসনের পড়ার উপকরণ", "इस पाठ की अध्ययन सामग्री")} ({streamData.resources.length})</span>
                           </span>
                         </div>
                         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -1002,7 +1040,7 @@ export default function LessonClassroomPage() {
                     <div className="rounded-2xl border border-border/80 bg-surface p-5 shadow-2xs space-y-3">
                       <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
                         <Sparkles className="size-4 text-brand-600" />
-                        <span>কোর্সের মূল শিখনীয় বিষয়সমূহ (Key Learnings)</span>
+                        <span>{t("What you will learn", "কোর্সে যা শিখবেন", "कोर्स में क्या सीखेंगे")}</span>
                       </h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {course.what_you_will_learn.map((item, i) => (
@@ -1021,10 +1059,10 @@ export default function LessonClassroomPage() {
                       <div className="flex items-center justify-between">
                         <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
                           <GraduationCap className="size-4 text-brand-600" />
-                          <span>প্রশিক্ষক পরিচিতি (Instructor Profile)</span>
+                          <span>{t("About the instructor", "প্রশিক্ষকের পরিচয়", "प्रशिक्षक का परिचय")}</span>
                         </h4>
                         <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-3xs font-bold text-brand-600">
-                          বৈদিক গুরুকুল ফ্যাকাল্টি
+                          {t("Gurukul faculty", "গুরুকুলের শিক্ষক", "गुरुकुल के शिक्षक")}
                         </span>
                       </div>
 
@@ -1038,7 +1076,7 @@ export default function LessonClassroomPage() {
                           <h5 className="text-sm font-bold text-foreground">{course.instructor_name}</h5>
                           <p className="text-xs text-brand-600 font-medium">{course.instructor_title}</p>
                           <p className="text-2xs text-muted-foreground mt-0.5">
-                            অভিজ্ঞ জ্যোতিষাচার্য ও শাস্ত্রীয় গবেষক • Astra Gurukul
+                            {t("Astrology teacher • DivinLink Gurukul", "জ্যোতিষ শিক্ষক • DivinLink গুরুকুল", "ज्योतिष शिक्षक • DivinLink गुरुकुल")}
                           </p>
                         </div>
                       </div>
@@ -1050,11 +1088,11 @@ export default function LessonClassroomPage() {
                     <div className="rounded-2xl border border-brand-500/30 bg-brand-500/5 p-4 flex flex-wrap items-center justify-between gap-3">
                       <div className="space-y-0.5">
                         <span className="text-3xs uppercase font-bold text-brand-600 tracking-wider">
-                          পরবর্তী লেকচার (Up Next)
+                          {t("Up next", "পরের লেকচার", "अगला लेक्चर")}
                         </span>
                         <p className="text-xs font-bold text-foreground">{nextLesson.title}</p>
                         <span className="text-2xs text-muted-foreground">
-                          {nextLesson.duration_minutes} মিনিট • {nextLesson.sectionTitle}
+                          {nextLesson.duration_minutes} {t("min", "মিনিট", "मिनट")} • {nextLesson.sectionTitle}
                         </span>
                       </div>
 
@@ -1062,7 +1100,7 @@ export default function LessonClassroomPage() {
                         href={`/courses/${slug}/learn/${nextLesson.id}`}
                         className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-soft hover:bg-brand-700 transition-colors"
                       >
-                        <span>পরের লেসনে যান</span>
+                        <span>{t("Go to next lesson", "পরের লেসনে যান", "अगले पाठ पर जाएं")}</span>
                         <ChevronRight className="size-4" />
                       </Link>
                     </div>
@@ -1078,10 +1116,10 @@ export default function LessonClassroomPage() {
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-bold text-foreground flex items-center gap-2">
                         <ListVideo className="size-4 text-brand-600" />
-                        <span>কোর্স পাঠ্যক্রম (Full Curriculum Syllabus)</span>
+                        <span>{t("Full curriculum", "কোর্সের পাঠ্যক্রম", "कोर्स का पाठ्यक्रम")}</span>
                       </span>
                       <span className="font-mono font-semibold text-brand-600">
-                        {flattenedLessons.filter((l) => l.is_completed).length} / {flattenedLessons.length} সম্পন্ন ({course?.user_progress_percent || 0}%)
+                        {flattenedLessons.filter((l) => l.is_completed).length} / {flattenedLessons.length} {t("completed", "সম্পন্ন", "पूरे")} ({course?.user_progress_percent || 0}%)
                       </span>
                     </div>
                     <div className="h-2 w-full overflow-hidden rounded-full bg-surface-muted">
@@ -1115,12 +1153,12 @@ export default function LessonClassroomPage() {
                                 }`}
                               />
                               <span className="truncate text-xs font-bold text-foreground">
-                                অধ্যায় {sIdx + 1}: {section.title}
+                                {t("Section", "অধ্যায়", "अध्याय")} {sIdx + 1}: {section.title}
                               </span>
                             </div>
                             <div className="flex items-center gap-2 shrink-0 text-xs">
                               <span className="text-2xs text-muted-foreground font-mono">
-                                {completedInSection}/{section.lessons.length} সম্পন্ন
+                                {completedInSection}/{section.lessons.length} {t("completed", "সম্পন্ন", "पूरे")}
                               </span>
                             </div>
                           </button>
@@ -1155,10 +1193,10 @@ export default function LessonClassroomPage() {
                                         </p>
                                         <div className="flex items-center gap-2 text-3xs text-muted-foreground mt-0.5">
                                           {lesson.duration_minutes > 0 && (
-                                            <span>{lesson.duration_minutes} মিনিট</span>
+                                            <span>{lesson.duration_minutes} {t("min", "মিনিট", "मिनट")}</span>
                                           )}
                                           {lesson.is_free_preview && (
-                                            <span className="text-amber-600 font-medium">Free Preview</span>
+                                            <span className="text-amber-600 font-medium">{t("Free Preview", "ফ্রি প্রিভিউ", "मुफ़्त प्रीव्यू")}</span>
                                           )}
                                         </div>
                                       </div>
@@ -1167,7 +1205,7 @@ export default function LessonClassroomPage() {
                                     <div className="flex items-center gap-2 shrink-0">
                                       {isCurrent ? (
                                         <span className="rounded-full bg-brand-600 px-2 py-0.5 text-3xs font-bold text-white shadow-2xs">
-                                          চলমান
+                                          {t("Current", "চলছে", "जारी")}
                                         </span>
                                       ) : (
                                         <ChevronRight className="size-3.5 text-muted-foreground/60" />
@@ -1193,10 +1231,10 @@ export default function LessonClassroomPage() {
                     <div>
                       <h3 className="font-serif text-base font-bold text-foreground flex items-center gap-2">
                         <MessageSquareQuote className="size-5 text-amber-600" />
-                        গুরুকুল জিজ্ঞাসা (Lesson Q&A Forum)
+                        {t("Lesson questions", "গুরুকুল জিজ্ঞাসা", "गुरुकुल जिज्ञासा")}
                       </h3>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        ভিডিওর নির্দিষ্ট মিনিট/সেকেন্ডে বুঝতে অসুবিধা হলে প্রশ্ন করুন, আচার্য ও জ্যোতিষীরা সরাসরি উত্তর দেবেন।
+                        {t("If any moment of the video is unclear, ask here. Teachers and astrologers answer.", "ভিডিওর কোনো অংশ বুঝতে অসুবিধা হলে প্রশ্ন করুন, আচার্য ও জ্যোতিষীরা উত্তর দেবেন।", "वीडियो का कोई हिस्सा समझ न आए तो यहां पूछें, आचार्य और ज्योतिषी जवाब देंगे।")}
                       </p>
                     </div>
 
@@ -1207,9 +1245,9 @@ export default function LessonClassroomPage() {
                         onChange={(e) => setQaSort(e.target.value as any)}
                         className="rounded-xl border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-foreground outline-none focus:border-brand-500"
                       >
-                        <option value="newest">সর্বশেষ প্রশ্ন (Newest)</option>
-                        <option value="timestamp">ভিডিও টাইমস্ট্যাম্প অনুযায়ী (By Video Time)</option>
-                        <option value="upvotes">জনপ্রিয় প্রশ্ন (Most Upvoted)</option>
+                        <option value="newest">{t("Newest", "নতুন প্রশ্ন আগে", "नए सवाल पहले")}</option>
+                        <option value="timestamp">{t("By video time", "ভিডিওর সময় অনুযায়ী", "वीडियो के समय अनुसार")}</option>
+                        <option value="upvotes">{t("Most upvoted", "জনপ্রিয় প্রশ্ন", "लोकप्रिय सवाल")}</option>
                       </select>
 
                       <Button
@@ -1218,7 +1256,7 @@ export default function LessonClassroomPage() {
                         className="gap-1.5 text-xs shadow-soft"
                       >
                         <HelpCircle className="size-3.5" />
-                        <span>{isAskingQuestion ? "বাতিল করুন" : "প্রশ্ন করুন"}</span>
+                        <span>{isAskingQuestion ? t("Cancel", "বাতিল করুন", "रद्द करें") : t("Ask a question", "প্রশ্ন করুন", "सवाल पूछें")}</span>
                       </Button>
                     </div>
                   </div>
@@ -1229,23 +1267,23 @@ export default function LessonClassroomPage() {
                       <div className="flex items-center justify-between">
                         <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
                           <HelpCircle className="size-4 text-brand-600" />
-                          আপনার জিজ্ঞাসা ও সংশয় লিখুন
+                          {t("Write your question", "আপনার প্রশ্ন লিখুন", "अपना सवाल लिखें")}
                         </h4>
                         <span className="text-2xs text-muted-foreground font-medium">
-                          সহপাঠী ও গুরুকুল আচার্যরা আলোচনা করবেন
+                          {t("Classmates and teachers can reply", "সহপাঠী ও আচার্যরা উত্তর দিতে পারবেন", "सहपाठी और आचार्य जवाब दे सकते हैं")}
                         </span>
                       </div>
 
                       {/* Question Title */}
                       <div>
                         <label className="block text-xs font-bold text-foreground mb-1">
-                          প্রশ্নের মূল বিষয় / শিরোনাম *
+                          {t("Question title *", "প্রশ্নের শিরোনাম *", "सवाल का शीर्षक *")}
                         </label>
                         <input
                           type="text"
                           value={qTitle}
                           onChange={(e) => setQTitle(e.target.value)}
-                          placeholder="e.g. ৭ম ভাবে রাহু ও বৃহস্পতির দৃষ্টি থাকলে বৈবাহিক জীবনে কী প্রভাব পড়বে?"
+                          placeholder={t("e.g. What does Rahu in the 7th house with Jupiter's aspect mean for married life?", "যেমন: ৭ম ভাবে রাহু ও বৃহস্পতির দৃষ্টি থাকলে বৈবাহিক জীবনে কী প্রভাব পড়বে?", "जैसे: सातवें भाव में राहु और गुरु की दृष्टि हो तो वैवाहिक जीवन पर क्या असर होगा?")}
                           className="w-full rounded-xl border border-border bg-surface px-3.5 py-2 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-brand-500"
                         />
                       </div>
@@ -1253,13 +1291,13 @@ export default function LessonClassroomPage() {
                       {/* Question Description */}
                       <div>
                         <label className="block text-xs font-bold text-foreground mb-1">
-                          বিস্তারিত ব্যাখ্যা / আপনার জিজ্ঞাসা *
+                          {t("Details *", "বিস্তারিত *", "विस्तार से *")}
                         </label>
                         <textarea
                           rows={3}
                           value={qContent}
                           onChange={(e) => setQContent(e.target.value)}
-                          placeholder="ভিডিওর কোন বিষয়টি আপনার বুঝতে অস্পষ্ট লেগেছে তা সংক্ষেপে বিস্তারিত লিখুন..."
+                          placeholder={t("Describe which part of the video was unclear...", "ভিডিওর কোন অংশটি বুঝতে অসুবিধা হয়েছে লিখুন...", "वीडियो का कौन सा हिस्सा समझ नहीं आया, लिखें...")}
                           className="w-full rounded-xl border border-border bg-surface px-3.5 py-2 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-brand-500 resize-y"
                         />
                       </div>
@@ -1274,7 +1312,7 @@ export default function LessonClassroomPage() {
                               onChange={(e) => setQUseTimestamp(e.target.checked)}
                               className="rounded border-border text-brand-600 focus:ring-brand-500"
                             />
-                            <span>ভিডিওর নির্দিষ্ট মিনিট/সেকেন্ডের সাথে যুক্ত করুন (Timestamped)</span>
+                            <span>{t("Link to a moment in the video", "ভিডিওর নির্দিষ্ট সময়ের সঙ্গে যুক্ত করুন", "वीडियो के किसी पल से जोड़ें")}</span>
                           </label>
                         </div>
 
@@ -1290,7 +1328,7 @@ export default function LessonClassroomPage() {
                                   onChange={(e) => setQMinutes(Math.max(0, parseInt(e.target.value) || 0))}
                                   className="w-16 rounded-lg border border-border bg-surface px-2 py-1 text-xs text-center font-mono font-bold"
                                 />
-                                <span className="text-muted-foreground font-medium">মিনিট</span>
+                                <span className="text-muted-foreground font-medium">{t("min", "মিনিট", "मिनट")}</span>
                               </div>
                               <span className="font-bold text-muted-foreground">:</span>
                               <div className="flex items-center gap-1.5">
@@ -1302,7 +1340,7 @@ export default function LessonClassroomPage() {
                                   onChange={(e) => setQSeconds(Math.min(59, Math.max(0, parseInt(e.target.value) || 0)))}
                                   className="w-16 rounded-lg border border-border bg-surface px-2 py-1 text-xs text-center font-mono font-bold"
                                 />
-                                <span className="text-muted-foreground font-medium">সেকেন্ড</span>
+                                <span className="text-muted-foreground font-medium">{t("sec", "সেকেন্ড", "सेकंड")}</span>
                               </div>
                             </div>
 
@@ -1312,12 +1350,12 @@ export default function LessonClassroomPage() {
                                 const cur = currentPlayheadRef.current || 0;
                                 setQMinutes(Math.floor(cur / 60));
                                 setQSeconds(cur % 60);
-                                toast.success("বর্তমান ভিডিও সময় যুক্ত করা হয়েছে ⏱️");
+                                toast.success(t("Current video time added ⏱️", "ভিডিওর এখনকার সময় যুক্ত হয়েছে ⏱️", "वीडियो का मौजूदा समय जुड़ गया ⏱️"));
                               }}
                               className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-2xs font-semibold text-amber-600 hover:bg-amber-500/20 transition-colors"
                             >
                               <Clock className="size-3" />
-                              <span>বর্তমান সময় নিন</span>
+                              <span>{t("Use current time", "এখনকার সময় নিন", "मौजूदा समय लें")}</span>
                             </button>
                           </div>
                         )}
@@ -1331,7 +1369,7 @@ export default function LessonClassroomPage() {
                           onClick={() => setIsAskingQuestion(false)}
                           disabled={askQuestionMutation.isPending}
                         >
-                          বাতিল
+                          {t("Cancel", "বাতিল", "रद्द करें")}
                         </Button>
                         <Button
                           size="sm"
@@ -1340,7 +1378,7 @@ export default function LessonClassroomPage() {
                           className="bg-brand-600 hover:bg-brand-700 text-white gap-1.5"
                         >
                           <Send className="size-3.5" />
-                          <span>{askQuestionMutation.isPending ? "জমা হচ্ছে..." : "প্রশ্ন জমা দিন"}</span>
+                          <span>{askQuestionMutation.isPending ? t("Posting...", "জমা হচ্ছে...", "जमा हो रहा है...") : t("Post question", "প্রশ্ন জমা দিন", "सवाल जमा करें")}</span>
                         </Button>
                       </div>
                     </div>
@@ -1348,13 +1386,13 @@ export default function LessonClassroomPage() {
 
                   {/* Question Feed */}
                   {isQuestionsLoading ? (
-                    <LoadingBlock label="লোড হচ্ছে গুরুকুল জিজ্ঞাসা..." />
+                    <LoadingBlock label={t("Loading questions...", "প্রশ্নগুলো আনা হচ্ছে...", "सवाल लोड हो रहे हैं...")} />
                   ) : questions.length === 0 ? (
                     <div className="rounded-2xl border border-dashed border-border/80 p-8 text-center bg-surface/40">
                       <MessageSquareQuote className="size-10 text-muted-foreground/40 mx-auto mb-2" />
-                      <h4 className="text-sm font-bold text-foreground">এই ভিডিও লেসনে এখনো কোনো প্রশ্ন করা হয়নি</h4>
+                      <h4 className="text-sm font-bold text-foreground">{t("No questions on this lesson yet", "এই লেসনে এখনো কোনো প্রশ্ন নেই", "इस पाठ पर अभी कोई सवाल नहीं है")}</h4>
                       <p className="text-xs text-muted-foreground max-w-md mx-auto mt-1">
-                        ভিডিওর কোনো গণনা বা শ্লোক বুঝতে অসুবিধা হলে উপরের "প্রশ্ন করুন" বোতামে ক্লিক করে প্রথম প্রশ্নটি আপনিই জিজ্ঞাসা করুন।
+                        {t("If a calculation or verse was hard to follow, be the first to ask.", "কোনো গণনা বা শ্লোক বুঝতে অসুবিধা হলে প্রথম প্রশ্নটি আপনিই করুন।", "कोई गणना या श्लोक समझ न आया हो तो पहला सवाल आप पूछें।")}
                       </p>
                       <Button
                         size="sm"
@@ -1363,7 +1401,7 @@ export default function LessonClassroomPage() {
                         className="mt-4 gap-1.5 text-xs text-brand-600"
                       >
                         <HelpCircle className="size-3.5" />
-                        <span>প্রথম প্রশ্ন জিজ্ঞাসা করুন</span>
+                        <span>{t("Ask the first question", "প্রথম প্রশ্ন করুন", "पहला सवाल पूछें")}</span>
                       </Button>
                     </div>
                   ) : (
@@ -1381,30 +1419,30 @@ export default function LessonClassroomPage() {
                                   type="button"
                                   onClick={() => handleSeekTo(q.timestamp_seconds, q.timestamp_formatted)}
                                   className="group inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 px-2.5 py-0.5 text-2xs font-mono font-bold text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-all hover:scale-105 active:scale-95 shadow-2xs"
-                                  title="ভিডিওর এই মুহূর্তে প্লে করতে ক্লিক করুন"
+                                  title={t("Play the video from this moment", "ভিডিওর এই মুহূর্ত থেকে চালান", "वीडियो इसी पल से चलाएं")}
                                 >
                                   <PlayCircle className="size-3 text-amber-600 group-hover:scale-110 transition-transform" />
                                   <span>{q.timestamp_formatted}</span>
                                   <span className="text-4xs font-sans font-medium opacity-80 underline decoration-amber-500/40">
-                                    (প্লে করুন)
+                                    {t("(play)", "(চালান)", "(चलाएं)")}
                                   </span>
                                 </button>
                               ) : (
                                 <span className="inline-flex items-center gap-1 rounded-full bg-muted/60 px-2 py-0.5 text-3xs font-medium text-muted-foreground">
-                                  সাধারণ জিজ্ঞাসা
+                                  {t("General question", "সাধারণ প্রশ্ন", "सामान्य सवाल")}
                                 </span>
                               )}
 
                               {q.has_official_answer && (
                                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-2xs font-bold text-emerald-600 border border-emerald-500/20">
                                   <ShieldCheck className="size-3.5 text-emerald-600" />
-                                  <span>আচার্য উত্তর প্রদান করেছেন</span>
+                                  <span>{t("Answered by a teacher", "আচার্য উত্তর দিয়েছেন", "आचार्य ने जवाब दिया")}</span>
                                 </span>
                               )}
 
                               {q.is_resolved && (
                                 <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-3xs font-bold text-blue-600">
-                                  ✓ সমাধান হয়েছে
+                                  {t("✓ Solved", "✓ সমাধান হয়েছে", "✓ हल हो गया")}
                                 </span>
                               )}
                             </div>
@@ -1419,7 +1457,7 @@ export default function LessonClassroomPage() {
                               <span className="font-semibold text-foreground">{q.user_name}</span>
                               <span>•</span>
                               <span className="text-2xs">
-                                {new Date(q.created_at).toLocaleDateString("bn-IN", {
+                                {istDate(q.created_at, language, {
                                   month: "short",
                                   day: "numeric",
                                 })}
@@ -1463,7 +1501,7 @@ export default function LessonClassroomPage() {
                                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-brand-600 transition-colors"
                               >
                                 <MessageSquare className="size-3.5" />
-                                <span>উত্তর দিন ({q.answers?.length || 0})</span>
+                                <span>{t("Reply", "উত্তর দিন", "जवाब दें")} ({q.answers?.length || 0})</span>
                               </button>
                             </div>
                           </div>
@@ -1493,16 +1531,16 @@ export default function LessonClassroomPage() {
                                       {ans.is_official ? (
                                         <span className="inline-flex items-center gap-1 rounded bg-emerald-600 px-1.5 py-0.5 text-4xs font-bold uppercase text-white tracking-wider">
                                           <ShieldCheck className="size-2.5" />
-                                          আচার্য গুরু উত্তর
+                                          {t("Teacher's answer", "আচার্যের উত্তর", "आचार्य का जवाब")}
                                         </span>
                                       ) : (
                                         <span className="rounded bg-muted px-1.5 py-0.2 text-4xs font-medium text-muted-foreground">
-                                          সহপাঠী
+                                          {t("Classmate", "সহপাঠী", "सहपाठी")}
                                         </span>
                                       )}
                                     </div>
                                     <span className="text-3xs text-muted-foreground">
-                                      {new Date(ans.created_at).toLocaleDateString("bn-IN", {
+                                      {istDate(ans.created_at, language, {
                                         month: "short",
                                         day: "numeric",
                                       })}
@@ -1523,7 +1561,7 @@ export default function LessonClassroomPage() {
                                 rows={2}
                                 value={replyContent}
                                 onChange={(e) => setReplyContent(e.target.value)}
-                                placeholder="এই প্রশ্নের আপনার উত্তর বা মতামত লিখুন..."
+                                placeholder={t("Write your answer or thoughts...", "আপনার উত্তর বা মতামত লিখুন...", "अपना जवाब या विचार लिखें...")}
                                 className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-brand-500 resize-y"
                               />
                               <div className="flex justify-end gap-2">
@@ -1536,7 +1574,7 @@ export default function LessonClassroomPage() {
                                   }}
                                   className="text-xs"
                                 >
-                                  বাতিল
+                                  {t("Cancel", "বাতিল", "रद्द करें")}
                                 </Button>
                                 <Button
                                   size="sm"
@@ -1545,7 +1583,7 @@ export default function LessonClassroomPage() {
                                   className="bg-brand-600 hover:bg-brand-700 text-white text-xs gap-1"
                                 >
                                   <Send className="size-3" />
-                                  <span>{answerMutation.isPending ? "পোস্ট হচ্ছে..." : "উত্তর জমা দিন"}</span>
+                                  <span>{answerMutation.isPending ? t("Posting...", "জমা হচ্ছে...", "जमा हो रहा है...") : t("Post reply", "উত্তর জমা দিন", "जवाब जमा करें")}</span>
                                 </Button>
                               </div>
                             </div>
@@ -1573,7 +1611,7 @@ export default function LessonClassroomPage() {
                         }`}
                       >
                         <BookOpen className="size-3.5" />
-                        <span>আচার্যের পাঠ নোট (Lecture Notes)</span>
+                        <span>{t("Lecture notes", "আচার্যের পাঠ নোট", "आचार्य के नोट")}</span>
                       </button>
 
                       <button
@@ -1586,7 +1624,7 @@ export default function LessonClassroomPage() {
                         }`}
                       >
                         <Edit3 className="size-3.5" />
-                        <span>আমার ব্যক্তিগত খাতা (My Notebook)</span>
+                        <span>{t("My notebook", "আমার খাতা", "मेरी नोटबुक")}</span>
                         {personalNotes.trim() && (
                           <span className="size-1.5 rounded-full bg-amber-500 animate-pulse" />
                         )}
@@ -1605,20 +1643,20 @@ export default function LessonClassroomPage() {
                           variant="outline"
                           onClick={handleInsertTimestampToNotes}
                           className="gap-1 text-2xs h-8 px-2.5 text-amber-600 border-amber-500/30 hover:bg-amber-500/10"
-                          title="ভিডিওর বর্তমান মিনিট ও সেকেন্ড নোটে যুক্ত করুন"
+                          title={t("Add the current video time to your notes", "ভিডিওর এখনকার সময় নোটে যুক্ত করুন", "वीडियो का मौजूदा समय नोट में जोड़ें")}
                         >
                           <Clock className="size-3" />
-                          <span>+ টাইম ট্যাগ</span>
+                          <span>{t("+ Time tag", "+ সময় যোগ", "+ समय जोड़ें")}</span>
                         </Button>
                         <Button
                           size="sm"
                           variant="outline"
                           onClick={handleDownloadNotes}
                           className="gap-1 text-2xs h-8 px-2.5"
-                          title="নোটবুক ডাউনলোড করুন"
+                          title={t("Download notebook", "নোটবুক ডাউনলোড করুন", "नोटबुक डाउनलोड करें")}
                         >
                           <Download className="size-3" />
-                          <span>ডাউনলোড</span>
+                          <span>{t("Download", "ডাউনলোড", "डाउनलोड")}</span>
                         </Button>
                       </div>
                     )}
@@ -1634,7 +1672,7 @@ export default function LessonClassroomPage() {
                         <div className="rounded-2xl border border-dashed border-border/80 p-8 text-center bg-surface/40">
                           <BookOpen className="size-10 text-muted-foreground/30 mx-auto mb-2" />
                           <p className="text-xs text-muted-foreground italic">
-                            এই লেসনে আচার্য কর্তৃক কোনো অফিশিয়াল পাঠ নোট যুক্ত করা হয়নি। ভিডিও লেকচারটি মনোযোগ দিয়ে দেখুন।
+                            {t("The teacher has not added notes for this lesson. Please watch the video.", "এই লেসনে আচার্যের কোনো নোট নেই। ভিডিওটি মন দিয়ে দেখুন।", "इस पाठ में आचार्य के नोट नहीं हैं। वीडियो ध्यान से देखें।")}
                           </p>
                         </div>
                       )}
@@ -1646,10 +1684,10 @@ export default function LessonClassroomPage() {
                         <div className="flex items-center justify-between text-xs text-muted-foreground">
                           <span className="font-semibold text-foreground flex items-center gap-1.5">
                             <Sparkles className="size-3.5 text-amber-500" />
-                            ব্যক্তিগত স্টাডি ভল্ট (Private Notebook)
+                            {t("Private notebook", "ব্যক্তিগত নোটবুক", "निजी नोटबुक")}
                           </span>
                           <span className="text-2xs font-mono">
-                            {personalNotes.length} অক্ষর • অটো-সেভড
+                            {t(`${personalNotes.length} characters • saved automatically`, `${personalNotes.length} অক্ষর • নিজে থেকেই সেভ হয়`, `${personalNotes.length} अक्षर • अपने आप सेव होता है`)}
                           </span>
                         </div>
 
@@ -1657,26 +1695,26 @@ export default function LessonClassroomPage() {
                           rows={8}
                           value={personalNotes}
                           onChange={(e) => handleSavePersonalNotes(e.target.value)}
-                          placeholder="এই লেসনের গুরুত্বপূর্ণ জ্যোতিষ সূত্র, শ্লোক বা আপনার নিজস্ব উপলব্ধি এখানে লিখে রাখুন... (যেমন: [⏱️ 02:15] ৭ম ভাবে শনি থাকলে যা যা খেয়াল রাখতে হবে...)"
+                          placeholder={t("Write the key rules, verses or your own thoughts from this lesson... (e.g. [⏱️ 02:15] what to check when Saturn is in the 7th house...)", "এই লেসনের মূল সূত্র, শ্লোক বা নিজের ভাবনা লিখে রাখুন... (যেমন: [⏱️ 02:15] ৭ম ভাবে শনি থাকলে যা খেয়াল রাখতে হবে...)", "इस पाठ के मुख्य सूत्र, श्लोक या अपने विचार लिखें... (जैसे: [⏱️ 02:15] सातवें भाव में शनि हो तो क्या देखना है...)")}
                           className="w-full rounded-xl border border-border bg-background/60 p-3.5 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/10 resize-y leading-relaxed font-sans"
                         />
 
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-2xs text-muted-foreground border-t border-border/40">
                           <span className="italic">
-                            💡 টিপ: ভিডিও চলাকালীন "+ টাইম ট্যাগ" বাটনে ক্লিক করলে বর্তমান সেকেন্ড সরাসরি নোটে বসে যাবে।
+                            {t("💡 Tip: tap \"+ Time tag\" while the video plays to add the current time to your notes.", "💡 টিপ: ভিডিও চলার সময় \"+ সময় যোগ\" চাপলে এখনকার সময় নোটে বসে যাবে।", "💡 सुझाव: वीडियो चलते समय \"+ समय जोड़ें\" दबाने पर मौजूदा समय नोट में जुड़ जाएगा।")}
                           </span>
                           {personalNotes && (
                             <button
                               type="button"
                               onClick={() => {
-                                if (confirm("আপনি কি নিশ্চিতভাবে এই লেসনের ব্যক্তিগত নোট মুছে ফেলতে চান?")) {
+                                if (confirm(t("Delete your personal notes for this lesson?", "এই লেসনের ব্যক্তিগত নোট মুছে ফেলবেন?", "क्या इस पाठ के निजी नोट हटाने हैं?"))) {
                                   handleSavePersonalNotes("");
                                 }
                               }}
                               className="text-red-500 hover:underline flex items-center gap-1 text-2xs"
                             >
                               <Trash2 className="size-3" />
-                              <span>নোট মুছুন</span>
+                              <span>{t("Delete notes", "নোট মুছুন", "नोट हटाएं")}</span>
                             </button>
                           )}
                         </div>
@@ -1694,10 +1732,10 @@ export default function LessonClassroomPage() {
           <aside className="w-80 shrink-0 border-l border-border/70 bg-surface/50 overflow-y-auto flex flex-col">
             <div className="flex items-center justify-between border-b border-border/70 px-4 py-3 bg-surface">
               <h3 className="font-serif text-sm font-bold text-foreground">
-                Course Curriculum
+                {t("Course Curriculum", "কোর্সের পাঠ্যক্রম", "कोर्स का पाठ्यक्रम")}
               </h3>
               <span className="text-xs text-muted-foreground">
-                {course.total_lessons} lessons
+                {t(`${course.total_lessons} lessons`, `${course.total_lessons} টি লেসন`, `${course.total_lessons} पाठ`)}
               </span>
             </div>
 
@@ -1753,7 +1791,7 @@ export default function LessonClassroomPage() {
                                 <p className="line-clamp-2 leading-snug">{lesson.title}</p>
                                 {lesson.duration_minutes > 0 && (
                                   <span className="text-3xs text-muted-foreground mt-0.5 block">
-                                    {lesson.duration_minutes} min
+                                    {t(`${lesson.duration_minutes} min`, `${lesson.duration_minutes} মিনিট`, `${lesson.duration_minutes} मिनट`)}
                                   </span>
                                 )}
                               </div>
@@ -1775,7 +1813,7 @@ export default function LessonClassroomPage() {
         <Modal
           open={showCertificateModal}
           onClose={() => setShowCertificateModal(false)}
-          title="Congratulations, Vedic Scholar!"
+          title={t("Congratulations, Vedic Scholar!", "অভিনন্দন!", "बधाई हो!")}
         >
           <div className="space-y-4 py-3 text-center">
             <div className="mx-auto flex size-20 items-center justify-center rounded-full bg-gradient-to-tr from-amber-500/20 via-yellow-500/30 to-amber-600/20 text-amber-600 ring-8 ring-amber-500/10 shadow-lg">
@@ -1784,23 +1822,25 @@ export default function LessonClassroomPage() {
 
             <div className="space-y-1">
               <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
-                DivinLink Gurukul Consecrated Award
+                {t("DivinLink Gurukul Consecrated Award", "DivinLink গুরুকুলের সম্মাননা", "DivinLink गुरुकुल सम्मान")}
               </span>
               <h3 className="font-serif text-2xl font-bold text-foreground">
-                You Have Mastered the Entire Course!
+                {t("You Have Mastered the Entire Course!", "আপনি পুরো কোর্স শেষ করেছেন!", "आपने पूरा कोर्स पूरा कर लिया!")}
               </h3>
             </div>
 
             <p className="text-xs text-muted-foreground leading-relaxed max-w-md mx-auto">
-              You have completed 100% of the lessons in{" "}
-              <strong className="text-foreground">{course.title}</strong>. Your official
-              degree certificate has been consecrated and issued with verified cryptographic seal.
+              {t(
+                <>You have completed all the lessons in <strong className="text-foreground">{course.title}</strong>. Your certificate has been issued with a verification link.</>,
+                <>আপনি <strong className="text-foreground">{course.title}</strong> কোর্সের সব লেসন শেষ করেছেন। যাচাইযোগ্য লিংক-সহ আপনার সার্টিফিকেট তৈরি হয়েছে।</>,
+                <>आपने <strong className="text-foreground">{course.title}</strong> के सभी पाठ पूरे कर लिए हैं। जांच लिंक के साथ आपका प्रमाणपत्र जारी हो गया है।</>,
+              )}
             </p>
 
             <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2 justify-center">
               <span className="text-base">✉️</span>
               <span>
-                আপনার রেজিস্টার্ড ইমেলে শংসাপত্র ও ভেরিফিকেশন লিঙ্ক পাঠিয়ে দেওয়া হয়েছে।
+                {t("The certificate and its verification link have been sent to your registered email.", "আপনার ইমেইলে সার্টিফিকেট ও যাচাইয়ের লিংক পাঠানো হয়েছে।", "आपके ईमेल पर प्रमाणपत्र और जांच का लिंक भेज दिया गया है।")}
               </span>
             </div>
 
@@ -1812,12 +1852,12 @@ export default function LessonClassroomPage() {
               >
                 <Button className="w-full sm:w-auto gap-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-md">
                   <Award className="size-4" />
-                  <span>View & Print Certificate</span>
+                  <span>{t("View & Print Certificate", "সার্টিফিকেট দেখুন ও প্রিন্ট করুন", "प्रमाणपत्र देखें और प्रिंट करें")}</span>
                 </Button>
               </Link>
               <Link href="/account/courses">
                 <Button variant="outline" className="w-full sm:w-auto gap-2">
-                  <span>My Enrolled Courses</span>
+                  <span>{t("My Enrolled Courses", "আমার কোর্সগুলো", "मेरे कोर्स")}</span>
                 </Button>
               </Link>
             </div>

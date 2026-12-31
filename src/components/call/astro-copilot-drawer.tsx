@@ -38,6 +38,7 @@ import { toast } from "sonner";
 
 import { COPILOT_KEY, useCoPilot } from "@/hooks/use-copilot";
 import { callApi } from "@/lib/api";
+import { usePick } from "@/lib/pick-language";
 import { cn } from "@/lib/utils";
 import { BTRLifeEventsModal } from "@/components/appointments/BTRLifeEventsModal";
 import { RequestBTRModal } from "@/components/appointments/RequestBTRModal";
@@ -82,6 +83,7 @@ function DashaRow({
   period: CoPilotDashaPeriod;
   isDark: boolean;
 }) {
+  const { t } = usePick();
   const pct = Math.max(0, Math.min(100, period.percent_complete));
   return (
     <div
@@ -102,7 +104,7 @@ function DashaRow({
           {label}
         </p>
         <p className={cn("shrink-0 text-3xs", isDark ? "text-white/60" : "text-slate-600")}>
-          {period.days_remaining} দিন বাকি ({period.days_remaining}d left)
+          {t(`${period.days_remaining} days left`, `${period.days_remaining} দিন বাকি`, `${period.days_remaining} दिन बाकी`)}
         </p>
       </div>
       <div className="mt-0.5 flex items-baseline justify-between">
@@ -115,7 +117,7 @@ function DashaRow({
           {period.lord_label}
         </p>
         <span className={cn("text-3xs font-medium", isDark ? "text-white/60" : "text-slate-600")}>
-          {pct.toFixed(0)}% সমাপ্ত
+          {t(`${pct.toFixed(0)}% complete`, `${pct.toFixed(0)}% সমাপ্ত`, `${pct.toFixed(0)}% पूरी`)}
         </span>
       </div>
       <p className={cn("text-3xs", isDark ? "text-white/60" : "text-slate-500")}>
@@ -143,6 +145,7 @@ function GrahaGrid({
   planets: CoPilotPlanetPosition[];
   isDark: boolean;
 }) {
+  const { t } = usePick();
   if (!planets || planets.length === 0) return null;
 
   return (
@@ -154,10 +157,10 @@ function GrahaGrid({
             isDark ? "text-amber-300/80" : "text-amber-900/80",
           )}
         >
-          PLANETARY POSITIONS (গ্রহাবস্থান)
+          {t("PLANETARY POSITIONS", "গ্রহের অবস্থান", "ग्रहों की स्थिति")}
         </p>
         <span className={cn("text-4xs", isDark ? "text-white/40" : "text-slate-500")}>
-          Vedic Bhava (ভাব)
+          {t("House", "ভাব", "भाव")}
         </span>
       </div>
       <div className="grid grid-cols-3 gap-1.5">
@@ -182,7 +185,7 @@ function GrahaGrid({
               </span>
               {p.is_retrograde && (
                 <span className="rounded bg-rose-500/20 px-1 py-0.2 text-5xs font-bold text-rose-500">
-                  বক্রী [R]
+                  {t("Retro", "বক্রী", "वक्री")}
                 </span>
               )}
             </div>
@@ -224,6 +227,7 @@ function BirthEntryForm({
   onSuccess: () => void;
   onCancel?: () => void;
 }) {
+  const { t } = usePick();
   const [dateOfBirth, setDateOfBirth] = React.useState(initialDate);
   const [timeOfBirth, setTimeOfBirth] = React.useState(initialTime);
   const [isTimeUnknown, setIsTimeUnknown] = React.useState(!initialTime);
@@ -234,11 +238,11 @@ function BirthEntryForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!dateOfBirth) {
-      toast.error("অনুগ্রহ করে ক্লায়েন্টের জন্মতারিখ প্রদান করুন");
+      toast.error(t("Please enter the client's date of birth", "ক্লায়েন্টের জন্মতারিখ দিন", "कृपया क्लाइंट की जन्म तारीख़ डालें"));
       return;
     }
     if (!place.trim()) {
-      toast.error("অনুগ্রহ করে ক্লায়েন্টের জন্মস্থান প্রদান করুন");
+      toast.error(t("Please enter the client's birthplace", "ক্লায়েন্টের জন্মস্থান দিন", "कृपया क्लाइंट का जन्म स्थान डालें"));
       return;
     }
 
@@ -253,10 +257,10 @@ function BirthEntryForm({
 
       await callApi.updateCopilotBirthDetails(callId, payload);
       await queryClient.invalidateQueries({ queryKey: [...COPILOT_KEY, callId] });
-      toast.success("জন্ম বিবরণ আপডেট ও চার্ট সফলভাবে রিক্যালকুলেট হয়েছে! ✨");
+      toast.success(t("Birth details updated and the chart recalculated! ✨", "জন্ম বিবরণ আপডেট হয়েছে ও কুণ্ডলী আবার গণনা করা হয়েছে! ✨", "जन्म विवरण अपडेट हुआ और कुंडली की गणना फिर से हो गई! ✨"));
       onSuccess();
     } catch (err: any) {
-      toast.error(err?.message || "জন্ম বিবরণ আপডেট করা যায়নি");
+      toast.error(err?.message || t("Birth details could not be updated", "জন্ম বিবরণ আপডেট করা যায়নি", "जन्म विवरण अपडेट नहीं हो सका"));
     } finally {
       setIsSubmitting(false);
     }
@@ -280,7 +284,7 @@ function BirthEntryForm({
           )}
         >
           <Calendar className="size-3.5 text-amber-500" />
-          <span>জন্ম বিবরণ সম্পাদনা (Edit Birth Details)</span>
+          <span>{t("Edit birth details", "জন্ম বিবরণ সম্পাদনা", "जन्म विवरण बदलें")}</span>
         </p>
         {onCancel && (
           <button
@@ -291,7 +295,7 @@ function BirthEntryForm({
               isDark ? "text-white/50 hover:text-white" : "text-slate-500 hover:text-slate-800",
             )}
           >
-            বাতিল (Cancel)
+            {t("Cancel", "বাতিল", "रद्द करें")}
           </button>
         )}
       </div>
@@ -303,7 +307,7 @@ function BirthEntryForm({
             isDark ? "text-white/70" : "text-slate-700",
           )}
         >
-          DATE OF BIRTH (জন্মতারিখ) *
+          {t("Date of birth *", "জন্মতারিখ *", "जन्म तारीख़ *")}
         </label>
         <div className="mt-1">
           <KundliDateInput
@@ -322,7 +326,7 @@ function BirthEntryForm({
               isDark ? "text-white/70" : "text-slate-700",
             )}
           >
-            TIME OF BIRTH (সময়)
+            {t("Time of birth", "জন্মসময়", "जन्म समय")}
           </label>
           <label
             className={cn(
@@ -339,7 +343,7 @@ function BirthEntryForm({
               }}
               className="size-3 rounded border-amber-300 text-amber-500 focus:ring-0"
             />
-            অজানা / আনুমানিক
+            {t("Unknown / approximate", "অজানা / আনুমানিক", "अज्ञात / अनुमानित")}
           </label>
         </div>
         {!isTimeUnknown && (
@@ -361,14 +365,14 @@ function BirthEntryForm({
             isDark ? "text-white/70" : "text-slate-700",
           )}
         >
-          BIRTHPLACE / CITY (জন্মস্থান) *
+          {t("Birthplace / city *", "জন্মস্থান *", "जन्म स्थान *")}
         </label>
         <div className="relative mt-1">
           <input
             type="text"
             value={place}
             onChange={(e) => setPlace(e.target.value)}
-            placeholder="e.g. Kolkata, West Bengal"
+            placeholder={t("e.g. Kolkata, West Bengal", "যেমন: কলকাতা, পশ্চিমবঙ্গ", "जैसे: कोलकाता, पश्चिम बंगाल")}
             required
             className={cn(
               "w-full rounded-lg border px-2.5 py-1.5 text-xs focus:outline-none",
@@ -407,12 +411,12 @@ function BirthEntryForm({
         {isSubmitting ? (
           <>
             <Loader2 className="size-3.5 animate-spin" />
-            <span>কুন্ডলী চার্ট গণনা করা হচ্ছে...</span>
+            <span>{t("Calculating the chart...", "কুণ্ডলী গণনা করা হচ্ছে...", "कुंडली की गणना हो रही है...")}</span>
           </>
         ) : (
           <>
             <Sparkles className="size-3.5" />
-            <span>চার্ট রি-ক্যালকুলেট করুন (Calculate Chart)</span>
+            <span>{t("Calculate chart", "কুণ্ডলী আবার গণনা করুন", "कुंडली की गणना करें")}</span>
           </>
         )}
       </button>
@@ -435,6 +439,7 @@ export function AstroCoPilotDrawer({
   appointmentId?: string | null;
   userRole?: string;
 }) {
+  const { t } = usePick();
   const isDark = theme === "dark";
   const { data, isLoading, isError, refetch } = useCoPilot(callId, isOpen);
   const [isEditing, setIsEditing] = React.useState(false);
@@ -470,10 +475,10 @@ export function AstroCoPilotDrawer({
                 isDark ? "text-amber-200" : "text-amber-950",
               )}
             >
-              Astro Co-Pilot
+              {t("Astro Co-Pilot", "অ্যাস্ট্রো কো-পাইলট", "एस्ट्रो को-पायलट")}
             </h3>
             <p className={cn("truncate text-3xs mt-0.5", isDark ? "text-white/60" : "text-slate-500")}>
-              {data?.client_name ? `ক্লায়েন্ট: ${data.client_name}` : "লাইভ চেম্বার অ্যাসিস্ট্যান্ট"}
+              {data?.client_name ? t(`Client: ${data.client_name}`, `ক্লায়েন্ট: ${data.client_name}`, `क्लाइंट: ${data.client_name}`) : t("Live chamber assistant", "লাইভ চেম্বার সহায়ক", "लाइव चैंबर सहायक")}
             </p>
           </div>
         </div>
@@ -483,7 +488,7 @@ export function AstroCoPilotDrawer({
             <button
               type="button"
               onClick={() => setIsEditing(!isEditing)}
-              title="Edit / Rectify client birth details"
+              title={t("Edit / Rectify client birth details", "ক্লায়েন্টের জন্ম বিবরণ ঠিক করুন", "क्लाइंट का जन्म विवरण ठीक करें")}
               className={cn(
                 "flex items-center gap-1 rounded-lg px-2 py-1 text-2xs font-semibold transition-colors border",
                 isEditing
@@ -494,14 +499,14 @@ export function AstroCoPilotDrawer({
               )}
             >
               <Edit3 className="size-3" />
-              <span className="hidden sm:inline">জন্ম বিবরণ</span>
+              <span className="hidden sm:inline">{t("Birth details", "জন্ম বিবরণ", "जन्म विवरण")}</span>
             </button>
           )}
 
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close Co-Pilot Drawer"
+            aria-label={t("Close Co-Pilot Drawer", "কো-পাইলট বন্ধ করুন", "को-पायलट बंद करें")}
             className={cn(
               "rounded-lg p-1.5 transition-colors",
               isDark
@@ -520,10 +525,10 @@ export function AstroCoPilotDrawer({
           <div className="flex flex-col items-center justify-center gap-3 py-16 text-center">
             <Sparkles className="size-8 animate-spin text-amber-500" />
             <p className={cn("text-xs font-semibold", isDark ? "text-white/80" : "text-slate-700")}>
-              লাইভ কুন্ডলী ও গোচর দশা রিড করা হচ্ছে...
+              {t("Reading the chart, transits and dasha...", "কুণ্ডলী, গোচর ও দশা দেখা হচ্ছে...", "कुंडली, गोचर और दशा देखी जा रही है...")}
             </p>
             <span className={cn("text-2xs", isDark ? "text-white/50" : "text-slate-500")}>
-              Reading Vedic chart & transit...
+              {t("This takes a few seconds.", "কয়েক সেকেন্ড লাগবে।", "कुछ सेकंड लगेंगे।")}
             </span>
           </div>
         ) : isError || !data ? (
@@ -534,10 +539,10 @@ export function AstroCoPilotDrawer({
             )}
           >
             <p className={cn("text-xs font-bold", isDark ? "text-white/80" : "text-slate-800")}>
-              Co-Pilot ডাটা লোড করা যায়নি
+              {t("Co-Pilot data could not load", "কো-পাইলটের তথ্য লোড করা যায়নি", "को-पायलट की जानकारी लोड नहीं हो सकी")}
             </p>
             <p className={cn("text-2xs", isDark ? "text-white/60" : "text-slate-600")}>
-              Could not load client astrological summary.
+              {t("Could not load client astrological summary.", "ক্লায়েন্টের কুণ্ডলীর সারাংশ আনা যায়নি।", "क्लाइंट की कुंडली का सारांश नहीं मिला।")}
             </p>
             <div className="flex items-center justify-center gap-3 pt-2">
               <button
@@ -545,7 +550,7 @@ export function AstroCoPilotDrawer({
                 onClick={() => void refetch()}
                 className="rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400"
               >
-                আবার চেষ্টা করুন
+                {t("Try again", "আবার চেষ্টা করুন", "फिर कोशिश करें")}
               </button>
               <button
                 type="button"
@@ -555,7 +560,7 @@ export function AstroCoPilotDrawer({
                   isDark ? "text-white/60" : "text-slate-600",
                 )}
               >
-                বন্ধ করুন
+                {t("Close", "বন্ধ করুন", "बंद करें")}
               </button>
             </div>
           </div>
@@ -621,7 +626,7 @@ export function AstroCoPilotDrawer({
                 <div className="flex items-center gap-1.5">
                   <Compass className="size-3.5 text-amber-500" />
                   <span className={cn("font-semibold", isDark ? "text-white/70" : "text-slate-600")}>
-                    লগ্ন (Lagna):
+                    {t("Lagna:", "লগ্ন:", "लग्न:")}
                   </span>
                   <span
                     className={cn(
@@ -629,7 +634,7 @@ export function AstroCoPilotDrawer({
                       isDark ? "text-amber-300" : "text-amber-900",
                     )}
                   >
-                    {data.ascendant || "Aries"}
+                    {data.ascendant || "—"}
                     {data.ascendant_degree ? ` (${data.ascendant_degree})` : ""}
                   </span>
                 </div>
@@ -638,7 +643,7 @@ export function AstroCoPilotDrawer({
               <div className="flex items-center justify-between text-2xs border-t pt-1.5 border-dashed border-amber-300/40">
                 <div>
                   <span className={cn(isDark ? "text-white/50" : "text-slate-500")}>
-                    চন্দ্র রাশি:&nbsp;
+                    {t("Moon sign:", "চন্দ্র রাশি:", "चंद्र राशि:")}&nbsp;
                   </span>
                   <span
                     className={cn(
@@ -651,7 +656,7 @@ export function AstroCoPilotDrawer({
                 </div>
                 <div>
                   <span className={cn(isDark ? "text-white/50" : "text-slate-500")}>
-                    নক্ষত্র:&nbsp;
+                    {t("Nakshatra:", "নক্ষত্র:", "नक्षत्र:")}&nbsp;
                   </span>
                   <span
                     className={cn(
@@ -703,14 +708,14 @@ export function AstroCoPilotDrawer({
             <div className="space-y-2">
               {data.mahadasha && (
                 <DashaRow
-                  label="চলতি মহাদশা (CURRENT MAHADASHA)"
+                  label={t("Current Mahadasha", "চলতি মহাদশা", "चालू महादशा")}
                   period={data.mahadasha}
                   isDark={isDark}
                 />
               )}
               {data.antardasha && (
                 <DashaRow
-                  label="চলতি অন্তর্দশা (CURRENT ANTARDASHA)"
+                  label={t("Current Antardasha", "চলতি অন্তর্দশা", "चालू अंतर्दशा")}
                   period={data.antardasha}
                   isDark={isDark}
                 />
@@ -729,17 +734,21 @@ export function AstroCoPilotDrawer({
               >
                 <div className="flex items-center justify-between">
                   <p className="text-3xs font-bold tracking-wider opacity-70">
-                    শনি গোচর (SATURN TRANSIT)
+                    {t("Saturn transit", "শনির গোচর", "शनि का गोचर")}
                   </p>
                   <span className="rounded bg-black/20 px-1.5 py-0.5 text-4xs font-bold capitalize">
-                    {data.sade_sati.impact_level} প্রভাব
+                    {data.sade_sati.impact_level === "high"
+                      ? t("High impact", "বেশি প্রভাব", "अधिक प्रभाव")
+                      : data.sade_sati.impact_level === "medium"
+                        ? t("Medium impact", "মাঝারি প্রভাব", "मध्यम प्रभाव")
+                        : t("Favourable", "অনুকূল", "अनुकूल")}
                   </span>
                 </div>
                 <p className="mt-0.5 text-2xs font-bold leading-snug">
                   {data.sade_sati.phase_title}
                 </p>
                 <p className="mt-0.5 text-3xs opacity-75">
-                  শনি {data.sade_sati.saturn_sign}-এ · চন্দ্র থেকে {data.sade_sati.saturn_house_from_moon}ম ভাবে অবস্থান
+                  {t(`Saturn in ${data.sade_sati.saturn_sign} · house ${data.sade_sati.saturn_house_from_moon} from the Moon`, `শনি ${data.sade_sati.saturn_sign}-এ · চন্দ্র থেকে ${data.sade_sati.saturn_house_from_moon} নম্বর ভাবে`, `शनि ${data.sade_sati.saturn_sign} में · चंद्र से भाव ${data.sade_sati.saturn_house_from_moon}`)}
                 </p>
                 <p className="mt-1 text-3xs leading-snug opacity-90">
                   {data.sade_sati.description}
@@ -769,7 +778,7 @@ export function AstroCoPilotDrawer({
                       isDark ? "text-amber-300" : "text-amber-800",
                     )}
                   >
-                    REMEDY FOCUS (প্রধান প্রতিকার)
+                    {t("Main remedy", "প্রধান প্রতিকার", "मुख्य उपाय")}
                   </p>
                   <span className="text-xs font-bold text-amber-500">
                     {data.remedy_focus.planet_label}
@@ -793,11 +802,11 @@ export function AstroCoPilotDrawer({
                   >
                     <Gem className="size-3.5 shrink-0 text-amber-500 mt-0.5" />
                     <div>
-                      <span className="font-semibold text-amber-600">রত্ন (Gemstone):&nbsp;</span>
+                      <span className="font-semibold text-amber-600">{t("Gemstone:", "রত্ন:", "रत्न:")}&nbsp;</span>
                       <span className={cn(isDark ? "text-white/90" : "text-slate-800")}>
                         {data.remedy_focus.gemstone}
                         {data.remedy_focus.gemstone_metal
-                          ? ` (${data.remedy_focus.gemstone_metal} ধাতু · ${data.remedy_focus.gemstone_finger} আঙুল · ${data.remedy_focus.gemstone_day})`
+                          ? t(` (metal: ${data.remedy_focus.gemstone_metal} · finger: ${data.remedy_focus.gemstone_finger} · ${data.remedy_focus.gemstone_day})`, ` (ধাতু: ${data.remedy_focus.gemstone_metal} · আঙুল: ${data.remedy_focus.gemstone_finger} · ${data.remedy_focus.gemstone_day})`, ` (धातु: ${data.remedy_focus.gemstone_metal} · उंगली: ${data.remedy_focus.gemstone_finger} · ${data.remedy_focus.gemstone_day})`)
                           : ""}
                       </span>
                     </div>
@@ -824,7 +833,7 @@ export function AstroCoPilotDrawer({
                   >
                     <Flame className="size-3.5 shrink-0 text-amber-500 mt-0.5" />
                     <div>
-                      <span className="font-bold text-amber-600">বীজ মন্ত্র:&nbsp;</span>
+                      <span className="font-bold text-amber-600">{t("Beej mantra:", "বীজ মন্ত্র:", "बीज मंत्र:")}&nbsp;</span>
                       <span className="font-medium">{data.remedy_focus.beej_mantra}</span>
                     </div>
                   </div>
@@ -861,7 +870,7 @@ export function AstroCoPilotDrawer({
                 )}
               >
                 <Edit3 className="size-3.5 text-amber-500" />
-                <span>সঠিক জন্ম বিবরণ সম্পাদনা (Edit Birth Time / Details)</span>
+                <span>{t("Edit birth time / details", "জন্মসময় ও বিবরণ ঠিক করুন", "जन्म समय और विवरण ठीक करें")}</span>
               </button>
 
               {appointmentId && (
@@ -877,7 +886,7 @@ export function AstroCoPilotDrawer({
                     )}
                   >
                     <Sparkles className="size-3.5 text-amber-500" />
-                    <span>ঐতিহাসিক জীবন ঘটনাবলী ও BTR (Life Events Form)</span>
+                    <span>{t("Life events form (birth time check)", "জীবনের ঘটনার ফর্ম (জন্মসময় যাচাই)", "जीवन की घटनाओं का फ़ॉर्म (जन्म समय जांच)")}</span>
                   </button>
 
                   {(userRole === "astrologer" || userRole === "admin") && (
@@ -892,7 +901,7 @@ export function AstroCoPilotDrawer({
                       )}
                     >
                       <Clock className="size-3.5 text-indigo-500" />
-                      <span>ক্লায়েন্টকে BTR অনুরোধ পাঠান (Request BTR)</span>
+                      <span>{t("Ask the client for birth time details", "ক্লায়েন্টের কাছে জন্মসময়ের তথ্য চান", "क्लाइंट से जन्म समय की जानकारी मांगें")}</span>
                     </button>
                   )}
                 </>

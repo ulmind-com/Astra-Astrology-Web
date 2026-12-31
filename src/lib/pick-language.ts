@@ -111,7 +111,7 @@ export function spokenLanguageList(
 // ------------------------------------------------------------------ dates (always Indian time)
 const IST = "Asia/Kolkata";
 
-function dateLocale(language: AstrologyLanguage): string {
+export function dateLocale(language: AstrologyLanguage): string {
   // Latin digits everywhere, to match the calendar strip and the prices.
   return pick(language, "en-US", "bn-IN-u-nu-latn", "hi-IN-u-nu-latn");
 }

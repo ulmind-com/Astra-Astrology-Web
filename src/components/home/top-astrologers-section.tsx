@@ -8,6 +8,7 @@ import React from "react";
 import { AstrologerCard, AstrologerCardSkeleton } from "@/components/astrologers/astrologer-card";
 import { astrologerApi } from "@/lib/api";
 import { cn, formatNumber } from "@/lib/utils";
+import { pick } from "@/lib/pick-language";
 import { useLanguage } from "@/providers/language-provider";
 import type { PaginatedAstrologers } from "@/types";
 
@@ -283,7 +284,7 @@ export function TopAstrologersSection({
           </div>
         ) : cards.length === 0 ? (
           <div className="mt-8 rounded-2xl border border-dashed border-stone-200 bg-white p-8 text-center">
-            <p className="text-sm font-semibold text-[#1d1a1c]">No astrologers available right now.</p>
+            <p className="text-sm font-semibold text-[#1d1a1c]">{pick(language, "No astrologers available right now.", "এই মুহূর্তে কোনো জ্যোতিষী নেই।", "अभी कोई ज्योतिषी उपलब्ध नहीं है।")}</p>
           </div>
         ) : (
           <div className={cn("mt-8 grid gap-5 sm:grid-cols-2", cards.length >= 3 ? "lg:grid-cols-4" : "max-w-3xl")}>

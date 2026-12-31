@@ -16,6 +16,7 @@ import {
   Compass,
 } from "lucide-react";
 
+import { pick } from "@/lib/pick-language";
 import "./astrologers-sanctuary.css";
 import type { AstrologyLanguage } from "@/types";
 
@@ -170,19 +171,19 @@ export function AstrologersCinematicHero({
         {/* Sun Glyphs */}
         <div className="absolute top-8 right-16 sm:right-28 flex items-center gap-1.5 rounded-full bg-white/80 backdrop-blur-md px-3 py-1 text-xs font-black text-amber-950 shadow-md border border-amber-400/40 animate-float-1">
           <span className="text-amber-500 font-bold text-sm">☉</span>
-          <span>Surya · Sun</span>
+          <span>{pick(language, "Surya · Sun", "সূর্য", "सूर्य")}</span>
         </div>
 
         {/* Jupiter Glyph */}
         <div className="absolute bottom-28 right-12 sm:right-36 flex items-center gap-1.5 rounded-full bg-white/80 backdrop-blur-md px-3 py-1 text-xs font-black text-amber-950 shadow-md border border-amber-400/40 animate-float-2">
           <span className="text-amber-500 font-bold text-sm">♃</span>
-          <span>Brihaspati · Jupiter</span>
+          <span>{pick(language, "Brihaspati · Jupiter", "বৃহস্পতি", "बृहस्पति")}</span>
         </div>
 
         {/* Venus Glyph */}
         <div className="absolute top-28 right-4 sm:right-10 hidden md:flex items-center gap-1.5 rounded-full bg-white/80 backdrop-blur-md px-2.5 py-1 text-2xs font-black text-amber-950 shadow-md border border-amber-400/40 animate-float-3">
           <span className="text-rose-500 font-bold text-xs">♀</span>
-          <span>Shukra · Venus</span>
+          <span>{pick(language, "Shukra · Venus", "শুক্র", "शुक्र")}</span>
         </div>
       </div>
 
@@ -233,14 +234,14 @@ export function AstrologersCinematicHero({
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder={t.searchPlaceholder}
               className="w-full bg-transparent px-3 py-2 text-xs sm:text-sm font-semibold text-stone-900 placeholder:text-stone-400 placeholder:font-normal focus:outline-none"
-              aria-label="Search astrologers"
+              aria-label={pick(language, "Search astrologers", "জ্যোতিষী খুঁজুন", "ज्योतिषी खोजें")}
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => onSearchChange("")}
                 className="mr-1.5 rounded-full p-1.5 text-stone-400 hover:text-stone-800 hover:bg-stone-100 transition-colors"
-                aria-label="Clear search"
+                aria-label={pick(language, "Clear search", "লেখা মুছুন", "खोज साफ़ करें")}
               >
                 <X className="size-4" />
               </button>

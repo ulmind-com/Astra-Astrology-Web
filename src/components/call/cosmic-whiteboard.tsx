@@ -25,6 +25,8 @@ import { toast } from "sonner";
 
 import { Alert, Button, Modal } from "@/components/ui";
 import { whiteboardApi } from "@/lib/api";
+import { dateLocale, pick, usePick } from "@/lib/pick-language";
+import { translatePlanetName } from "@/lib/kundli-translations";
 import { cn } from "@/lib/utils";
 import { useRealtime, useWhiteboardEvents } from "@/providers/realtime-provider";
 import type {
@@ -42,126 +44,153 @@ export const HOUSE_INFO: Record<
   {
     name_en: string;
     name_bn: string;
+    name_hi: string;
     sanskrit: string;
     significations_en: string;
     significations_bn: string;
-    karaka: string;
+    significations_hi: string;
+    /** Planet keys, named in the reader's language on screen. */
+    karaka: string[];
   }
 > = {
   1: {
     name_en: "1st House (Lagna / Ascendant)",
+    name_hi: "पहला भाव (लग्न)",
     name_bn: "১ম ঘর (লগ্ন ভাব)",
     sanskrit: "Tanu Bhava",
     significations_en: "Self, physical body, vitality, personality, life path",
+    significations_hi: "स्वयं, शरीर, ऊर्जा, व्यक्तित्व और जीवन की दिशा",
     significations_bn: "আত্মা, শরীর, স্বাস্থ্য, ব্যক্তিত্ব, জীবনীশক্তি ও জীবনের গতি",
-    karaka: "Sun (সূর্য)",
+    karaka: ["Sun"],
   },
   2: {
     name_en: "2nd House (Dhana / Wealth)",
+    name_hi: "दूसरा भाव (धन और परिवार)",
     name_bn: "২য় ঘর (ধন ও পরিবার)",
     sanskrit: "Dhana Bhava",
     significations_en: "Accumulated wealth, savings, speech, family, nutrition, eye sight",
+    significations_hi: "संचित धन, बचत, वाणी, परिवार, खान-पान, आंखें",
     significations_bn: "সঞ্চিত ধন, পারিবারিক সম্পর্ক, বাকপটুতা, খাদ্য, চোখ",
-    karaka: "Jupiter (বৃহস্পতি)",
+    karaka: ["Jupiter"],
   },
   3: {
     name_en: "3rd House (Sahaja / Courage)",
+    name_hi: "तीसरा भाव (पराक्रम)",
     name_bn: "৩য় ঘর (সহজ / পরাক্রম)",
     sanskrit: "Sahaja Bhava",
     significations_en: "Courage, initiative, younger siblings, short journeys, communication",
+    significations_hi: "साहस, पहल, छोटे भाई-बहन, छोटी यात्राएं, संवाद",
     significations_bn: "সাহস, উদ্যম, কনিষ্ঠ ভাইবোন, স্বল্প ভ্রমণ, হস্তশিল্প ও যোগাযোগ",
-    karaka: "Mars (মঙ্গল)",
+    karaka: ["Mars"],
   },
   4: {
     name_en: "4th House (Sukha / Home)",
+    name_hi: "चौथा भाव (सुख और माता)",
     name_bn: "৪র্থ ঘর (সুখ ও মাতৃ ভাব)",
     sanskrit: "Sukha Bhava",
     significations_en: "Mother, mental peace, home, real estate, vehicles, education",
+    significations_hi: "माता, मन की शांति, घर, ज़मीन-मकान, वाहन, शिक्षा",
     significations_bn: "মাতা, মানসিক শান্তি, গৃহ, জমি-বাড়ি, যানবাহন, প্রাথমিক শিক্ষা",
-    karaka: "Moon (চন্দ্র) & Venus (শুক্র)",
+    karaka: ["Moon", "Venus"],
   },
   5: {
     name_en: "5th House (Putra / Intellect)",
+    name_hi: "पांचवां भाव (संतान और पूर्वपुण्य)",
     name_bn: "৫ম ঘর (পুত্র ও পূর্বপুণ্য)",
     sanskrit: "Putra Bhava",
     significations_en: "Children, creativity, intellect, romance, past karma, speculation",
+    significations_hi: "संतान, रचनात्मकता, बुद्धि, प्रेम, पूर्व जन्म के कर्म",
     significations_bn: "সন্তানসন্ততি, উচ্চশিক্ষা, পূর্বজন্মের পুণ্য, সৃজনশীলতা, প্রেম",
-    karaka: "Jupiter (বৃহস্পতি)",
+    karaka: ["Jupiter"],
   },
   6: {
     name_en: "6th House (Ari / Enemies & Health)",
+    name_hi: "छठा भाव (शत्रु, ऋण और रोग)",
     name_bn: "৬ষ্ঠ ঘর (শত্রু, ঋণ ও রোগ)",
     sanskrit: "Ari Bhava",
     significations_en: "Obstacles, enemies, debts, diseases, daily service, litigation",
+    significations_hi: "बाधाएं, शत्रु, ऋण, रोग, दैनिक सेवा, मुक़दमे",
     significations_bn: "রোগ, শত্রু, ঋণ, প্রতিযোগিতা, মামলা-মোকদ্দমা, কর্মক্ষেত্রের শ্রম",
-    karaka: "Mars (মঙ্গল) & Saturn (শনি)",
+    karaka: ["Mars", "Saturn"],
   },
   7: {
     name_en: "7th House (Yuvati / Marriage)",
+    name_hi: "सातवां भाव (विवाह और साझेदारी)",
     name_bn: "৭ম ঘর (জায়া / দাম্পত্য ও অংশীদারি)",
     sanskrit: "Yuvati Bhava",
     significations_en: "Spouse, marriage, business partnerships, public relations",
+    significations_hi: "जीवनसाथी, विवाह, व्यापारिक साझेदारी, जनसंपर्क",
     significations_bn: "জীবনসঙ্গী, বিবাহিত জীবন, ব্যবসায়িক পার্টনার, জনসম্পর্ক",
-    karaka: "Venus (শুক্র) & Jupiter (বৃহস্পতি)",
+    karaka: ["Venus", "Jupiter"],
   },
   8: {
     name_en: "8th House (Randhra / Longevity)",
+    name_hi: "आठवां भाव (आयु और परिवर्तन)",
     name_bn: "৮ম ঘর (আয়ু ও রূপান্তর)",
     sanskrit: "Randhra Bhava",
     significations_en: "Longevity, sudden transformations, occult, inheritance, research",
+    significations_hi: "आयु, अचानक बदलाव, गूढ़ विद्या, विरासत, शोध",
     significations_bn: "আয়ু, আকস্মিক পরিবর্তন, গুহ্যবিদ্যা, উত্তরাধিকার, রূপান্তর",
-    karaka: "Saturn (শনি)",
+    karaka: ["Saturn"],
   },
   9: {
     name_en: "9th House (Bhagya / Fortune)",
+    name_hi: "नौवां भाव (भाग्य और धर्म)",
     name_bn: "৯ম ঘর (ভাগ্য ও ধর্ম ভাব)",
     sanskrit: "Dharma / Bhagya Bhava",
     significations_en: "Fortune, higher wisdom, Guru, father, spirituality, long journeys",
+    significations_hi: "भाग्य, उच्च ज्ञान, गुरु, पिता, अध्यात्म, लंबी यात्राएं",
     significations_bn: "ভাগ্য, ধর্ম, গুরুকৃপা, পিতা, আধ্যাত্মিকতা, দূর ভ্রমণ ও তীর্থযাত্রা",
-    karaka: "Jupiter (বৃহস্পতি) & Sun (সূর্য)",
+    karaka: ["Jupiter", "Sun"],
   },
   10: {
     name_en: "10th House (Karma / Career)",
+    name_hi: "दसवां भाव (कर्म और यश)",
     name_bn: "১০ম ঘর (কর্ম ও যশ ভাব)",
     sanskrit: "Karma Bhava",
     significations_en: "Career, profession, social standing, authority, fame, governance",
+    significations_hi: "करियर, पेशा, सामाजिक प्रतिष्ठा, अधिकार, यश",
     significations_bn: "কর্মজীবন, পদমর্যাদা, সম্মান, রাজযোগ, প্রশাসনিক কর্তৃত্ব, প্রতিষ্ঠা",
-    karaka: "Sun, Mercury, Jupiter, Saturn",
+    karaka: ["Sun", "Mercury", "Jupiter", "Saturn"],
   },
   11: {
     name_en: "11th House (Labha / Gains)",
+    name_hi: "ग्यारहवां भाव (लाभ)",
     name_bn: "১১শ ঘর (লাভ ও সিদ্ধি ভাব)",
     sanskrit: "Labha Bhava",
     significations_en: "Gains, regular cashflow, elder siblings, wishes fulfillment, networks",
+    significations_hi: "आय, नियमित लाभ, बड़े भाई-बहन, इच्छापूर्ति, मित्र मंडल",
     significations_bn: "উপার্জন, সমৃদ্ধি, জ্যেষ্ঠ ভাইবোন, মনোবাঞ্ছা পূরণ, বন্ধু ও নেটওয়ার্ক",
-    karaka: "Jupiter (বৃহস্পতি)",
+    karaka: ["Jupiter"],
   },
   12: {
     name_en: "12th House (Vyaya / Expenses)",
-    name_bn: " ১২শ ঘর (ব্যয় ও মোক্ষ ভাব)",
+    name_hi: "बारहवां भाव (व्यय और मोक्ष)",
+    name_bn: "১২শ ঘর (ব্যয় ও মোক্ষ ভাব)",
     sanskrit: "Vyaya Bhava",
     significations_en: "Expenses, foreign residence, subconscious, spirituality, liberation",
+    significations_hi: "ख़र्च, विदेश निवास, अवचेतन मन, अध्यात्म, मोक्ष",
     significations_bn: "ব্যয়, দূরদেশ ভ্রমণ, হাসপাতাল/বিচ্ছিন্নতা, শয়নসুখ, মোক্ষলাভ",
-    karaka: "Saturn (শনি) & Ketu (কেতু)",
+    karaka: ["Saturn", "Ketu"],
   },
 };
 
 export const RASHI_NAMES: Record<
   number,
-  { en: string; bn: string; lord: string; symbol: string }
+  { en: string; bn: string; hi: string; lord: string; symbol: string }
 > = {
-  1: { en: "Aries", bn: "মেষ", lord: "Mars", symbol: "♈" },
-  2: { en: "Taurus", bn: "বৃষ", lord: "Venus", symbol: "♉" },
-  3: { en: "Gemini", bn: "মিথুন", lord: "Mercury", symbol: "♊" },
-  4: { en: "Cancer", bn: "কর্কট", lord: "Moon", symbol: "♋" },
-  5: { en: "Leo", bn: "সিংহ", lord: "Sun", symbol: "♌" },
-  6: { en: "Virgo", bn: "কন্যা", lord: "Mercury", symbol: "♍" },
-  7: { en: "Libra", bn: "তুলা", lord: "Venus", symbol: "♎" },
-  8: { en: "Scorpio", bn: "বৃশ্চিক", lord: "Mars", symbol: "♏" },
-  9: { en: "Sagittarius", bn: "ধনু", lord: "Jupiter", symbol: "♐" },
-  10: { en: "Capricorn", bn: "মকর", lord: "Saturn", symbol: "♑" },
-  11: { en: "Aquarius", bn: "কুম্ভ", lord: "Saturn", symbol: "♒" },
-  12: { en: "Pisces", bn: "মীন", lord: "Jupiter", symbol: "♓" },
+  1: { en: "Aries", bn: "মেষ", hi: "मेष", lord: "Mars", symbol: "♈" },
+  2: { en: "Taurus", bn: "বৃষ", hi: "वृषभ", lord: "Venus", symbol: "♉" },
+  3: { en: "Gemini", bn: "মিথুন", hi: "मिथुन", lord: "Mercury", symbol: "♊" },
+  4: { en: "Cancer", bn: "কর্কট", hi: "कर्क", lord: "Moon", symbol: "♋" },
+  5: { en: "Leo", bn: "সিংহ", hi: "सिंह", lord: "Sun", symbol: "♌" },
+  6: { en: "Virgo", bn: "কন্যা", hi: "कन्या", lord: "Mercury", symbol: "♍" },
+  7: { en: "Libra", bn: "তুলা", hi: "तुला", lord: "Venus", symbol: "♎" },
+  8: { en: "Scorpio", bn: "বৃশ্চিক", hi: "वृश्चिक", lord: "Mars", symbol: "♏" },
+  9: { en: "Sagittarius", bn: "ধনু", hi: "धनु", lord: "Jupiter", symbol: "♐" },
+  10: { en: "Capricorn", bn: "মকর", hi: "मकर", lord: "Saturn", symbol: "♑" },
+  11: { en: "Aquarius", bn: "কুম্ভ", hi: "कुंभ", lord: "Saturn", symbol: "♒" },
+  12: { en: "Pisces", bn: "মীন", hi: "मीन", lord: "Jupiter", symbol: "♓" },
 };
 
 export const NORTH_INDIAN_CENTERS: Record<number, { x: number; y: number }> = {
@@ -233,6 +262,12 @@ export function CosmicWhiteboard({
   theme: propTheme,
   onToggleTheme,
 }: CosmicWhiteboardProps) {
+  const { t, language } = usePick();
+  const signName = (n: number) => {
+    const s = RASHI_NAMES[n];
+    return s ? pick(language, s.en, s.bn, s.hi) : "";
+  };
+
   // Theme State (Supports Ultra Pro Light & Dark)
   const [internalTheme, setInternalTheme] = React.useState<"light" | "dark">(() => {
     if (typeof window !== "undefined") {
@@ -280,11 +315,11 @@ export function CosmicWhiteboard({
       setChartStyle((wb.chart_style as any) === "south" ? "south" : "north");
       if (wb.drishti) setActiveDrishti(wb.drishti);
     } catch (err: any) {
-      toast.error(err?.message || "Failed to load cosmic whiteboard");
+      toast.error(err?.message || t("Failed to load cosmic whiteboard", "হোয়াইটবোর্ড খোলা যায়নি", "व्हाइटबोर्ड नहीं खुल सका"));
     } finally {
       setLoading(false);
     }
-  }, [callId]);
+  }, [callId, t]);
 
   React.useEffect(() => {
     if (isOpen) {
@@ -485,7 +520,7 @@ export function CosmicWhiteboard({
       const svg = document.getElementById(`cosmic-chart-svg-${callId}`);
       const canvas = canvasRef.current;
       if (!svg || !canvas) {
-        toast.error("Could not capture chart");
+        toast.error(t("Could not capture chart", "কুণ্ডলীর ছবি নেওয়া যায়নি", "कुंडली की तस्वीर नहीं ली जा सकी"));
         return;
       }
 
@@ -495,13 +530,13 @@ export function CosmicWhiteboard({
       const ctx = exportCanvas.getContext("2d");
       if (!ctx) return;
 
-      const clientName = data?.client_name || "Seeker";
-      const dateStr = new Date().toLocaleDateString("en-IN", {
+      const clientName = data?.client_name || t("Seeker", "ক্লায়েন্ট", "क्लाइंट");
+      const dateStr = new Date().toLocaleDateString(dateLocale(language), {
         day: "numeric",
         month: "short",
         year: "numeric",
       });
-      const ascSign = data?.asc_sign_num ? RASHI_NAMES[data.asc_sign_num] : null;
+      const ascSign = signName(data?.asc_sign_num || 1);
 
       if (isDark) {
         // Dark Cosmic Starry Background
@@ -529,7 +564,7 @@ export function CosmicWhiteboard({
         ctx.fillStyle = "#E2E8F0";
         ctx.font = "16px sans-serif";
         ctx.fillText(
-          `Consultation with ${clientName}  |  Date: ${dateStr}  |  Lagna: ${ascSign?.en || "Aries"} (${ascSign?.bn || "মেষ"})`,
+          t(`Consultation with ${clientName}  |  Date: ${dateStr}  |  Lagna: ${ascSign}`, `${clientName}-এর পরামর্শ  |  তারিখ: ${dateStr}  |  লগ্ন: ${ascSign}`, `${clientName} का परामर्श  |  तारीख़: ${dateStr}  |  लग्न: ${ascSign}`),
           500,
           75,
         );
@@ -560,7 +595,7 @@ export function CosmicWhiteboard({
         ctx.fillStyle = "#78350f";
         ctx.font = "bold 16px sans-serif";
         ctx.fillText(
-          `Consultation with ${clientName}  |  Date: ${dateStr}  |  Lagna: ${ascSign?.en || "Aries"} (${ascSign?.bn || "মেষ"})`,
+          t(`Consultation with ${clientName}  |  Date: ${dateStr}  |  Lagna: ${ascSign}`, `${clientName}-এর পরামর্শ  |  তারিখ: ${dateStr}  |  লগ্ন: ${ascSign}`, `${clientName} का परामर्श  |  तारीख़: ${dateStr}  |  लग्न: ${ascSign}`),
           500,
           78,
         );
@@ -600,9 +635,9 @@ export function CosmicWhiteboard({
       a.href = pngUrl;
       a.download = `Astra-Cosmic-Chart-${(data?.client_name || "Seeker").replace(/\s+/g, "_")}-${Date.now()}.png`;
       a.click();
-      toast.success("Cosmic chart keepsake downloaded!");
+      toast.success(t("Cosmic chart keepsake downloaded!", "কুণ্ডলীর ছবি ডাউনলোড হয়েছে!", "कुंडली की तस्वीर डाउनलोड हो गई!"));
     } catch (err: any) {
-      toast.error(err?.message || "Failed to download chart");
+      toast.error(err?.message || t("Failed to download chart", "ডাউনলোড করা যায়নি", "डाउनलोड नहीं हो सका"));
     }
   };
 
@@ -657,7 +692,7 @@ export function CosmicWhiteboard({
                 isDark ? "text-amber-300" : "text-[#78350f] font-black",
               )}
             >
-              Astrologer&apos;s Whiteboard (কসমিক হোয়াইটবোর্ড)
+              {t("Astrologer's Whiteboard", "জ্যোতিষীর হোয়াইটবোর্ড", "ज्योतिषी का व्हाइटबोर्ड")}
               <span
                 className={cn(
                   "rounded-full px-1.5 py-0.5 text-4xs font-bold",
@@ -666,11 +701,11 @@ export function CosmicWhiteboard({
                     : "bg-emerald-100 text-emerald-800 border border-emerald-300/80 shadow-2xs",
                 )}
               >
-                Live Sync
+                {t("Live Sync", "লাইভ", "लाइव")}
               </span>
             </h3>
             <p className={cn("text-3xs", isDark ? "text-white/60" : "text-[#8c6d32] font-medium")}>
-              Lagna: {RASHI_NAMES[ascSignNum]?.bn} ({RASHI_NAMES[ascSignNum]?.en} {ascSignNum})
+              {t("Lagna", "লগ্ন", "लग्न")}: {signName(ascSignNum)} ({ascSignNum})
             </p>
           </div>
         </div>
@@ -686,17 +721,17 @@ export function CosmicWhiteboard({
                 ? "border-amber-400/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20"
                 : "border-[#f5c484] bg-white text-[#78350f] hover:bg-[#fdf0e7] shadow-2xs",
             )}
-            title={isDark ? "Switch to Sacred Light Mode" : "Switch to Celestial Dark Mode"}
+            title={isDark ? t("Switch to Sacred Light Mode", "লাইট মোড", "लाइट मोड") : t("Switch to Celestial Dark Mode", "ডার্ক মোড", "डार्क मोड")}
           >
             {isDark ? (
               <>
                 <Sun className="size-3.5 text-amber-400" />
-                <span className="hidden sm:inline">Light</span>
+                <span className="hidden sm:inline">{t("Light", "লাইট", "लाइट")}</span>
               </>
             ) : (
               <>
                 <Moon className="size-3.5 text-indigo-600" />
-                <span className="hidden sm:inline">Dark</span>
+                <span className="hidden sm:inline">{t("Dark", "ডার্ক", "डार्क")}</span>
               </>
             )}
           </button>
@@ -711,10 +746,10 @@ export function CosmicWhiteboard({
                 ? "border-white/10 text-white hover:bg-white/10"
                 : "border-[#f5c484] text-[#5c4a22] hover:bg-[#faeed1] hover:text-[#1d1a1c] bg-white/90 shadow-2xs font-bold",
             )}
-            title="Download high-resolution marked cosmic chart keepsake"
+            title={t("Download high-resolution marked cosmic chart keepsake", "চিহ্ন দেওয়া কুণ্ডলীর ছবি ডাউনলোড করুন", "निशान लगी कुंडली की तस्वीर डाउनलोड करें")}
           >
             <Download className="size-3 mr-1 text-amber-500" />
-            Download
+            {t("Download", "ডাউনলোড", "डाउनलोड")}
           </Button>
 
           <button
@@ -725,7 +760,7 @@ export function CosmicWhiteboard({
                 ? "text-white/70 hover:bg-white/10 hover:text-white"
                 : "text-[#5c5156] hover:bg-[#faeed1] hover:text-[#1d1a1c]",
             )}
-            title={fullscreen ? "Exit Fullscreen" : "Fullscreen"}
+            title={fullscreen ? t("Exit Fullscreen", "ফুলস্ক্রিন থেকে বেরোন", "फ़ुलस्क्रीन बंद करें") : t("Fullscreen", "ফুলস্ক্রিন", "फ़ुलस्क्रीन")}
           >
             {fullscreen ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
           </button>
@@ -738,7 +773,7 @@ export function CosmicWhiteboard({
                 ? "text-white/70 hover:bg-rose-500/20 hover:text-rose-300"
                 : "text-[#5c5156] hover:bg-rose-100 hover:text-rose-700",
             )}
-            title="Close Whiteboard"
+            title={t("Close Whiteboard", "হোয়াইটবোর্ড বন্ধ করুন", "व्हाइटबोर्ड बंद करें")}
           >
             <X className="size-4" />
           </button>
@@ -764,17 +799,17 @@ export function CosmicWhiteboard({
         >
           {(
             [
-              { id: "d1", label: "D1 Lagna (জন্ম)" },
-              { id: "d9", label: "D9 Navamsha (নবাংশ)" },
-              { id: "freehand", label: "Freehand (ক্যানভাস)" },
+              { id: "d1", label: t("D1 Lagna", "D1 লগ্ন", "D1 लग्न") },
+              { id: "d9", label: t("D9 Navamsha", "D9 নবাংশ", "D9 नवांश") },
+              { id: "freehand", label: t("Freehand", "খোলা ক্যানভাস", "खुला कैनवास") },
             ] as const
-          ).map((t) => (
+          ).map((tab) => (
             <button
-              key={t.id}
-              onClick={() => setActiveTab(t.id)}
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
               className={cn(
                 "rounded-lg px-2.5 py-1 text-2xs font-medium transition-colors",
-                activeTab === t.id
+                activeTab === tab.id
                   ? isDark
                     ? "bg-amber-500 text-slate-950 font-black shadow-sm"
                     : "bg-gradient-to-r from-[#d97706] to-[#b45309] text-white font-extrabold shadow-sm"
@@ -783,7 +818,7 @@ export function CosmicWhiteboard({
                     : "text-[#5c5156] hover:text-[#1d1a1c] font-bold",
               )}
             >
-              {t.label}
+              {tab.label}
             </button>
           ))}
         </div>
@@ -801,10 +836,10 @@ export function CosmicWhiteboard({
                   ? "border-white/10 bg-white/5 text-white/60 hover:text-white"
                   : "border-[#f5c484] bg-white/90 text-[#5c5156] hover:text-[#1d1a1c] font-semibold",
             )}
-            title="Toggle current real-time planetary transits (গোচর)"
+            title={t("Show or hide current transits", "এখনকার গোচর দেখান বা লুকান", "अभी का गोचर दिखाएं या छिपाएं")}
           >
             <Eye className="size-3" />
-            Gochar (গোচর)
+            {t("Gochar", "গোচর", "गोचर")}
           </button>
 
           <button
@@ -815,10 +850,10 @@ export function CosmicWhiteboard({
                 ? "border-white/10 bg-white/5 text-white/70 hover:bg-white/10"
                 : "border-[#f5c484] bg-white/90 text-[#5c5156] hover:bg-[#fdf0e8] font-semibold shadow-2xs",
             )}
-            title="Toggle North Diamond vs South Grid chart style"
+            title={t("Toggle North Diamond vs South Grid chart style", "কুণ্ডলীর ধরন বদলান", "कुंडली की शैली बदलें")}
           >
             <Compass className="size-3 text-amber-500" />
-            {chartStyle === "north" ? "North (ডায়মন্ড)" : "South (গ্রিড)"}
+            {chartStyle === "north" ? t("North", "উত্তর ভারতীয়", "उत्तर भारतीय") : t("South", "দক্ষিণ ভারতীয়", "दक्षिण भारतीय")}
           </button>
         </div>
       </div>
@@ -844,12 +879,19 @@ export function CosmicWhiteboard({
           <div className="flex items-center gap-1.5">
             <Sparkles className="size-3.5 shrink-0" />
             <span>
-              {activeDrishti.label_bn} — House {activeDrishti.from_house} → Aspects:{" "}
-              {activeDrishti.aspects_houses.map((h) => `${h}th`).join(", ")}
+              {t(
+                `${activeDrishti.planet}'s aspect: house ${activeDrishti.from_house} → ${activeDrishti.aspects_houses.join(", ")}`,
+                `${translatePlanetName(activeDrishti.planet, "bn")}-এর দৃষ্টি: ভাব ${activeDrishti.from_house} → ${activeDrishti.aspects_houses.join(", ")}`,
+                `${translatePlanetName(activeDrishti.planet, "hi")} की दृष्टि: भाव ${activeDrishti.from_house} → ${activeDrishti.aspects_houses.join(", ")}`,
+              )}
             </span>
           </div>
           <span className="text-3xs opacity-80 font-mono font-bold">
-            {activeDrishti.nature.toUpperCase()}
+            {activeDrishti.nature === "auspicious"
+              ? t("AUSPICIOUS", "শুভ", "शुभ")
+              : activeDrishti.nature === "challenging"
+                ? t("CHALLENGING", "সতর্কতা", "चुनौतीपूर्ण")
+                : t("NEUTRAL", "মাঝারি", "सामान्य")}
           </span>
         </div>
       )}
@@ -871,7 +913,7 @@ export function CosmicWhiteboard({
             )}
           >
             <Sparkles className="size-6 animate-spin-slow" />
-            Connecting to Astrologer&apos;s Cosmic Whiteboard...
+            {t("Connecting to the astrologer's whiteboard...", "হোয়াইটবোর্ড খোলা হচ্ছে...", "व्हाइटबोर्ड खुल रहा है...")}
           </div>
         ) : (
           <div className="relative aspect-square w-full max-w-[500px]">
@@ -1032,7 +1074,7 @@ export function CosmicWhiteboard({
                         textAnchor="middle"
                         className="select-none font-semibold"
                       >
-                        {HOUSE_INFO[houseNum]?.name_bn?.split(" ")[0]} ({houseNum})
+                        {t("H", "ভাব ", "भाव ")}{houseNum}
                       </text>
 
                       <g transform={`translate(${center.x}, ${center.y + 10})`}>
@@ -1198,7 +1240,7 @@ export function CosmicWhiteboard({
                         fontSize="10"
                         fontWeight="bold"
                       >
-                        {RASHI_NAMES[signNum]?.bn} ({signNum})
+                        {signName(signNum)} ({signNum})
                       </text>
                       {isLagna && (
                         <text
@@ -1209,7 +1251,7 @@ export function CosmicWhiteboard({
                           fontWeight="bold"
                           textAnchor="end"
                         >
-                          [LAGNA]
+                          {t("[LAGNA]", "[লগ্ন]", "[लग्न]")}
                         </text>
                       )}
                       <g transform={`translate(${x + 62}, ${y + 40})`}>
@@ -1256,7 +1298,7 @@ export function CosmicWhiteboard({
                   fontWeight="medium"
                   textAnchor="middle"
                 >
-                  South Indian Grid View
+                  {t("South Indian Grid View", "দক্ষিণ ভারতীয় ছক", "दक्षिण भारतीय कुंडली")}
                 </text>
               </svg>
             )}
@@ -1308,7 +1350,7 @@ export function CosmicWhiteboard({
                   )}
                 >
                   <span>
-                    {info.name_bn} ({info.name_en}) • Sign: {RASHI_NAMES[sign]?.bn} ({RASHI_NAMES[sign]?.en})
+                    {pick(language, info.name_en, info.name_bn, info.name_hi)} • {t("Sign", "রাশি", "राशि")}: {signName(sign)}
                   </span>
                   <span
                     className={cn(
@@ -1316,7 +1358,8 @@ export function CosmicWhiteboard({
                       isDark ? "text-white/60" : "text-[#78350f]/80 font-bold",
                     )}
                   >
-                    Karaka: {info.karaka}
+                    {t("Karaka", "কারক", "कारक")}:{" "}
+                    {info.karaka.map((p) => translatePlanetName(p, language)).join(", ")}
                   </span>
                 </div>
                 <p
@@ -1325,7 +1368,7 @@ export function CosmicWhiteboard({
                     isDark ? "text-white/80" : "text-[#57482f] font-medium",
                   )}
                 >
-                  {info.significations_bn}
+                  {pick(language, info.significations_en, info.significations_bn, info.significations_hi)}
                 </p>
                 {inHouse.length > 0 && (
                   <p
@@ -1334,9 +1377,9 @@ export function CosmicWhiteboard({
                       isDark ? "text-emerald-300" : "text-[#065f46] font-bold",
                     )}
                   >
-                    Planets in House:{" "}
+                    {t("Planets in this house:", "এই ভাবে গ্রহ:", "इस भाव में ग्रह:")}{" "}
                     {inHouse
-                      .map((p) => `${p.name}${p.is_retrograde ? " (R)" : ""} ${p.degree ? `${Math.round(p.degree)}°` : ""}`)
+                      .map((p) => `${translatePlanetName(p.name, language)}${p.is_retrograde ? " (R)" : ""} ${p.degree ? `${Math.round(p.degree)}°` : ""}`)
                       .join(", ")}
                   </p>
                 )}

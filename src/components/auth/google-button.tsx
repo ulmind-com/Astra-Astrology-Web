@@ -16,6 +16,8 @@ import { toast } from "sonner";
 import { authApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
 import { GoogleSignInError, isGoogleConfigured, signInWithGoogle } from "@/lib/google-auth";
+import { errorText, usePick } from "@/lib/pick-language";
+import { AUTH_ERRORS } from "@/lib/auth-i18n";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 
@@ -44,7 +46,7 @@ function GoogleMark({ className }: { className?: string }) {
 }
 
 export function GoogleButton({
-  label = "Continue with Google",
+  label,
   onSignedIn,
   className,
 }: {
@@ -54,6 +56,7 @@ export function GoogleButton({
   className?: string;
 }) {
   const { signIn } = useAuth();
+  const { t, language } = usePick();
   const [busy, setBusy] = React.useState(false);
 
   // No keys in this build means no button, rather than a button that always
@@ -69,18 +72,27 @@ export function GoogleButton({
       signIn(result);
       toast.success(
         result.is_new_user
-          ? `Welcome to DivinLink, ${result.user.first_name}!`
-          : `Welcome back, ${result.user.first_name}!`,
+          ? t(
+              `Welcome to DivinLink, ${result.user.first_name}!`,
+              `DivinLink-এ স্বাগতম, ${result.user.first_name}!`,
+              `DivinLink में स्वागत है, ${result.user.first_name}!`,
+            )
+          : t(
+              `Welcome back, ${result.user.first_name}!`,
+              `আবার স্বাগতম, ${result.user.first_name}!`,
+              `फिर से स्वागत है, ${result.user.first_name}!`,
+            ),
       );
       onSignedIn?.();
     } catch (error) {
+      const failed = t("Could not sign in with Google. Please try again.", "Google দিয়ে সাইন ইন করা যায়নি। আবার চেষ্টা করুন।", "Google से साइन इन नहीं हो सका। कृपया फिर कोशिश करें।");
       if (error instanceof GoogleSignInError) {
         // Closing the chooser is deliberate; do not scold them for it.
-        if (!error.cancelled) toast.error(error.message);
+        if (!error.cancelled) toast.error(language === "en" ? error.message : failed);
       } else if (error instanceof ApiError) {
-        toast.error(error.message);
+        toast.error(errorText(error, language, AUTH_ERRORS, failed));
       } else {
-        toast.error("Could not sign in with Google. Please try again.");
+        toast.error(failed);
       }
     } finally {
       setBusy(false);
@@ -104,7 +116,9 @@ export function GoogleButton({
       ) : (
         <GoogleMark className="size-[18px]" />
       )}
-      {busy ? "Opening Google…" : label}
+      {busy
+        ? t("Opening Google…", "Google খোলা হচ্ছে…", "Google खुल रहा है…")
+        : (label ?? t("Continue with Google", "Google দিয়ে চালিয়ে যান", "Google से जारी रखें"))}
     </button>
   );
 }
