@@ -30,7 +30,7 @@ export function ZodiacSign({
   return (
     <span
       className={cn(
-        "inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[26%] border border-amber-200/90 bg-white shadow-xs",
+        "inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-[26%] border border-[#e6dcc8] bg-white shadow-xs",
         className,
       )}
     >
@@ -64,7 +64,7 @@ export function ZodiacSignSvg({ sign, x, y, size }: { sign: SignRef; x: number; 
         height={size}
         rx={size * 0.26}
         fill="#fff"
-        stroke="#f2d9a6"
+        stroke="#e6dcc8"
         strokeWidth={1}
       />
       <image href={art.icon} x={x - inner / 2} y={y - inner / 2} width={inner} height={inner} />
