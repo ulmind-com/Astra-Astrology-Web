@@ -21,6 +21,7 @@ import {
   Zap,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { Button } from "@/components/ui";
 import { numerologyApi } from "@/lib/api";
 import { KundliDateInput } from "@/components/astrology/birth-datetime-inputs";
@@ -195,7 +196,7 @@ export function NumerologyDashaDeepPanel({
                 SD
               </span>
               <span className="font-bold text-foreground">
-                {insight.sd.planet} (#{insight.sd.number})
+                <PlanetText>{insight.sd.planet}</PlanetText> (#{insight.sd.number})
               </span>
               <span className="text-muted-foreground">• {insight.sd.duration_hours}h</span>
             </div>
@@ -262,7 +263,7 @@ export function NumerologyDashaDeepPanel({
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-foreground">
-                        #{slot.number} {slot.planet}
+                        #{slot.number} <PlanetText>{slot.planet}</PlanetText>
                       </span>
                       <span className="text-3xs px-1.5 py-0.5 rounded bg-surface border border-border/70">
                         {slot.relation} · {slot.duration_hours}h

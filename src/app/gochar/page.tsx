@@ -18,6 +18,7 @@ import {
   User,
   XCircle,
 } from "lucide-react";
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
@@ -1010,7 +1011,7 @@ export default function LiveGocharPage() {
                         key={d.planet}
                         className="rounded-xl border border-amber-100 bg-amber-50/40 px-3.5 py-2.5 flex items-center justify-between text-xs"
                       >
-                        <span className="font-semibold text-[#2D1A10]">{d.planet}</span>
+                        <span className="font-semibold text-[#2D1A10]"><PlanetText>{d.planet}</PlanetText></span>
                         <span className="font-mono text-amber-900">{d.span}</span>
                       </div>
                     ))}
@@ -1045,7 +1046,7 @@ export default function LiveGocharPage() {
                       <tr key={p.name} className="hover:bg-amber-50/30 transition-colors">
                         <td className="py-3 px-4 font-semibold text-[#2D1A10] whitespace-nowrap">
                           <div>
-                            {pickLang(p.name, p.name_bn, p.name_hi)}
+                            <PlanetText>{pickLang(p.name, p.name_bn, p.name_hi)}</PlanetText>
                             {p.is_retrograde && (
                               <span className="ml-1.5 rounded bg-rose-100 px-1.5 py-0.5 text-3xs font-bold text-rose-700">
                                 R
@@ -1069,7 +1070,7 @@ export default function LiveGocharPage() {
                           {p.kakshya_lord && (
                             <div className="text-3xs text-[#6E5345] mt-0.5">
                               {lang === "bn" ? "কক্ষ্যা" : lang === "hi" ? "कक्ष्या" : "Kakshya"}:{" "}
-                              {pickLang(p.kakshya_lord, p.kakshya_lord_bn || "", p.kakshya_lord_hi || "")}
+                              <PlanetText>{pickLang(p.kakshya_lord, p.kakshya_lord_bn || "", p.kakshya_lord_hi || "")}</PlanetText>
                             </div>
                           )}
                         </td>
@@ -1087,7 +1088,7 @@ export default function LiveGocharPage() {
                           </div>
                           <div className="text-3xs text-[#6E5345]">
                             {lang === "bn" ? "স্বামী:" : lang === "hi" ? "स्वामी:" : "Lord:"}{" "}
-                            {pickLang(p.nakshatra_lord, p.nakshatra_lord_bn || p.nakshatra_lord, p.nakshatra_lord_hi || p.nakshatra_lord)}
+                            <PlanetText>{pickLang(p.nakshatra_lord, p.nakshatra_lord_bn || p.nakshatra_lord, p.nakshatra_lord_hi || p.nakshatra_lord)}</PlanetText>
                           </div>
                         </td>
                         <td className="py-3 px-4 whitespace-nowrap font-mono text-xs text-[#6E5345]">
@@ -1137,7 +1138,7 @@ export default function LiveGocharPage() {
                     <ZodiacSign sign={ing.to_sign_name} className="size-11" />
                     <div className="min-w-0 flex-1">
                       <div className="text-xs font-bold text-[#2D1A10]">
-                        {pickLang(ing.planet, ing.planet_bn, ing.planet_hi)} →{" "}
+                        <PlanetText>{pickLang(ing.planet, ing.planet_bn, ing.planet_hi)}</PlanetText> →{" "}
                         {pickLang(ing.to_sign_name, ing.to_sign_bn, ing.to_sign_hi)}
                         {ing.is_retrograde ? " (R)" : ""}
                       </div>
@@ -1188,7 +1189,7 @@ export default function LiveGocharPage() {
                       }`}
                     >
                       <div className="font-bold text-[#2D1A10]">
-                        {pickLang(st.planet, st.planet_bn, st.planet_hi)} · {st.motion_label}
+                        <PlanetText>{pickLang(st.planet, st.planet_bn, st.planet_hi)}</PlanetText> · {st.motion_label}
                       </div>
                       <div className="text-2xs font-mono text-[#6E5345] mt-0.5">
                         {st.local_date} · {pickLang(st.sign_name, st.sign_bn, st.sign_hi)} {st.degree_in_sign.toFixed(1)}°
@@ -1215,7 +1216,7 @@ export default function LiveGocharPage() {
                     <div key={`lni-${ni.planet}-${ni.at}-${idx}`} className="rounded-xl border border-amber-200/70 bg-amber-50/20 p-3 flex items-center justify-between gap-2 text-xs">
                       <div>
                         <div className="font-bold text-[#2D1A10]">
-                          {pickLang(ni.planet, ni.planet_bn, ni.planet_hi)} → {pickLang(ni.nakshatra, ni.nakshatra_bn, ni.nakshatra_hi)} (P{ni.pada})
+                          <PlanetText>{pickLang(ni.planet, ni.planet_bn, ni.planet_hi)}</PlanetText> → {pickLang(ni.nakshatra, ni.nakshatra_bn, ni.nakshatra_hi)} (P{ni.pada})
                         </div>
                         <div className="text-2xs font-mono text-[#6E5345] mt-0.5">
                           {ni.local_date} {ni.local_time} · {ni.sign_local}

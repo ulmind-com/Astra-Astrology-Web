@@ -22,6 +22,7 @@ import {
   Palette,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { Button } from "@/components/ui";
 import type { TarotDrawResponse, DrawnCardDetail } from "@/types/tarot";
 import type { AstrologyLanguage } from "@/types";
@@ -186,7 +187,7 @@ export function TarotReadingDetail({
                   key={graha}
                   className="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-300 px-2.5 py-0.5 rounded-full"
                 >
-                  {graha}
+                  <PlanetText>{graha}</PlanetText>
                 </span>
               ))}
             </div>
@@ -463,7 +464,7 @@ export function TarotReadingDetail({
                     </span>
                     <span className="text-xs text-slate-500 font-medium">
                       ({cardDetail.card.astrology} • Graha:{" "}
-                      {cardDetail.card.vedic_graha})
+                      <PlanetText>{cardDetail.card.vedic_graha}</PlanetText>)
                     </span>
                     {cardDetail.numerology && (
                       <span className="text-xs font-semibold text-purple-900 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full">

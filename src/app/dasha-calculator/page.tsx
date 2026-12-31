@@ -31,6 +31,7 @@ import {
   Check,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { astrologyApi } from "@/lib/api";
@@ -1062,7 +1063,7 @@ export default function DashaCalculatorPage() {
                       {ui.activePathTitle}
                     </span>
                     <p className="font-display text-lg sm:text-2xl font-extrabold text-amber-950 mt-1">
-                      {translateActivePath(runningSnapshot.active_path, language)}
+                      <PlanetText>{translateActivePath(runningSnapshot.active_path, language)}</PlanetText>
                     </p>
                   </div>
 
@@ -1075,7 +1076,7 @@ export default function DashaCalculatorPage() {
                           {ui.levelMahadasha}
                         </span>
                         <h4 className="font-display text-xl font-bold text-slate-900 mt-1">
-                          {translatePlanetName(runningSnapshot.mahadasha, language)}
+                          <PlanetText>{translatePlanetName(runningSnapshot.mahadasha, language)}</PlanetText>
                         </h4>
                       </div>
                       <div className="mt-3 pt-2 border-t border-blue-200/60 text-2xs text-slate-600 space-y-0.5">
@@ -1092,7 +1093,7 @@ export default function DashaCalculatorPage() {
                           {ui.levelAntardasha}
                         </span>
                         <h4 className="font-display text-xl font-bold text-slate-900 mt-1">
-                          {translatePlanetName(runningSnapshot.antardasha, language)}
+                          <PlanetText>{translatePlanetName(runningSnapshot.antardasha, language)}</PlanetText>
                         </h4>
                       </div>
                       <div className="mt-3 pt-2 border-t border-emerald-200/60 text-2xs text-slate-600 space-y-0.5">
@@ -1109,7 +1110,7 @@ export default function DashaCalculatorPage() {
                           {ui.levelPratyantardasha}
                         </span>
                         <h4 className="font-display text-xl font-bold text-slate-900 mt-1">
-                          {translatePlanetName(runningSnapshot.pratyantardasha, language)}
+                          <PlanetText>{translatePlanetName(runningSnapshot.pratyantardasha, language)}</PlanetText>
                         </h4>
                       </div>
                       <div className="mt-3 pt-2 border-t border-amber-200/60 text-2xs text-slate-600 space-y-0.5">
@@ -1125,7 +1126,7 @@ export default function DashaCalculatorPage() {
                           {ui.levelSookshma}
                         </span>
                         <h4 className="font-display text-xl font-bold text-slate-900 mt-1">
-                          {translatePlanetName(runningSnapshot.sookshma_dasha || "Sun", language)}
+                          <PlanetText>{translatePlanetName(runningSnapshot.sookshma_dasha || "Sun", language)}</PlanetText>
                         </h4>
                       </div>
                       <div className="mt-3 pt-2 border-t border-purple-200/60 text-2xs text-slate-600 space-y-0.5">
@@ -1141,7 +1142,7 @@ export default function DashaCalculatorPage() {
                           {ui.levelPran}
                         </span>
                         <h4 className="font-display text-xl font-bold text-slate-900 mt-1">
-                          {translatePlanetName(runningSnapshot.pran_dasha || "Sun", language)}
+                          <PlanetText>{translatePlanetName(runningSnapshot.pran_dasha || "Sun", language)}</PlanetText>
                         </h4>
                       </div>
                       <div className="mt-3 pt-2 border-t border-rose-200/60 text-2xs text-slate-600 space-y-0.5">
@@ -1156,7 +1157,7 @@ export default function DashaCalculatorPage() {
                     <div className="p-4 rounded-xl border border-slate-200 bg-slate-50">
                       <div className="flex justify-between text-xs font-bold mb-1.5">
                         <span>
-                          {ui.antardashaProgress} ({translatePlanetName(runningSnapshot.antardasha, language)})
+                          {ui.antardashaProgress} (<PlanetText>{translatePlanetName(runningSnapshot.antardasha, language)}</PlanetText>)
                         </span>
                         <span className="text-emerald-700">
                           {toLocalizedDigits(runningSnapshot.percentage_completed_ad, language)}%
@@ -1173,7 +1174,7 @@ export default function DashaCalculatorPage() {
                     <div className="p-4 rounded-xl border border-slate-200 bg-slate-50">
                       <div className="flex justify-between text-xs font-bold mb-1.5">
                         <span>
-                          {ui.mahadashaProgress} ({translatePlanetName(runningSnapshot.mahadasha, language)})
+                          {ui.mahadashaProgress} (<PlanetText>{translatePlanetName(runningSnapshot.mahadasha, language)}</PlanetText>)
                         </span>
                         <span className="text-blue-700">
                           {toLocalizedDigits(runningSnapshot.percentage_completed_md, language)}%
@@ -1198,7 +1199,7 @@ export default function DashaCalculatorPage() {
                         <span>{ui.sookshmaTitle}</span>
                       </h4>
                       <span className="text-xs text-slate-500 font-semibold">
-                        {ui.underPratyantar} {translatePlanetName(runningSnapshot.pratyantardasha, language)}
+                        {ui.underPratyantar} <PlanetText>{translatePlanetName(runningSnapshot.pratyantardasha, language)}</PlanetText>
                       </span>
                     </div>
 
@@ -1237,7 +1238,7 @@ export default function DashaCalculatorPage() {
                                       }`}
                                     />
                                   )}
-                                  <span>{translatePlanetName(sd.lord, language)}</span>
+                                  <span><PlanetText>{translatePlanetName(sd.lord, language)}</PlanetText></span>
                                 </td>
                                 <td className="py-2.5 px-3 text-center text-slate-600">
                                   {toLocalizedDigits(sd.start_date, language)} {toLocalizedDigits(sd.start_time, language)}
@@ -1276,7 +1277,7 @@ export default function DashaCalculatorPage() {
                         <div className="pt-4 border-t border-slate-100 space-y-2.5">
                           <div className="flex items-center justify-between text-xs">
                             <span className="font-bold text-slate-900">
-                              {ui.levelPran} ({translatePlanetName(chosenSd.lord, language)})
+                              {ui.levelPran} (<PlanetText>{translatePlanetName(chosenSd.lord, language)}</PlanetText>)
                             </span>
                             <span className="text-2xs text-slate-500">
                               {language === "bn"
@@ -1296,7 +1297,7 @@ export default function DashaCalculatorPage() {
                                     : "bg-slate-50/70 border-slate-200 text-slate-700"
                                 }`}
                               >
-                                <span>{translatePlanetName(pr.lord, language)}</span>
+                                <span><PlanetText>{translatePlanetName(pr.lord, language)}</PlanetText></span>
                                 <span className="tabular-nums text-3xs">
                                   {toLocalizedDigits(pr.start_date, language)} {toLocalizedDigits(pr.start_time, language)} →{" "}
                                   {toLocalizedDigits(pr.end_date, language)} {toLocalizedDigits(pr.end_time, language)}
@@ -1388,7 +1389,7 @@ export default function DashaCalculatorPage() {
                           onClick={() => setActiveTreeStep(2)}
                           className="cursor-pointer hover:underline text-amber-800 font-bold"
                         >
-                          {translatePlanetName(selectedMD.lord, language)}
+                          <PlanetText>{translatePlanetName(selectedMD.lord, language)}</PlanetText>
                         </span>
                       </>
                     )}
@@ -1396,7 +1397,7 @@ export default function DashaCalculatorPage() {
                       <>
                         <span>➔</span>
                         <span className="text-slate-900 font-bold">
-                          {translatePlanetName(selectedAD.lord, language)}
+                          <PlanetText>{translatePlanetName(selectedAD.lord, language)}</PlanetText>
                         </span>
                       </>
                     )}
@@ -1431,7 +1432,7 @@ export default function DashaCalculatorPage() {
                           >
                             <td className="py-3.5 px-4 font-bold text-slate-900 flex items-center gap-2">
                               <span>➔</span>
-                              <span>{translatePlanetName(md.lord, language)}</span>
+                              <span><PlanetText>{translatePlanetName(md.lord, language)}</PlanetText></span>
                             </td>
                             <td className="py-3.5 px-4 text-center text-slate-600 tabular-nums">
                               {toLocalizedDigits(formatDateDisplay(md.start_date), language)}
@@ -1468,7 +1469,7 @@ export default function DashaCalculatorPage() {
                           >
                             <td className="py-3.5 px-4 font-bold text-slate-900 flex items-center gap-2">
                               <span>➔</span>
-                              <span>{translatePlanetName(ad.lord, language)}</span>
+                              <span><PlanetText>{translatePlanetName(ad.lord, language)}</PlanetText></span>
                             </td>
                             <td className="py-3.5 px-4 text-center text-slate-600 tabular-nums">
                               {toLocalizedDigits(formatDateDisplay(ad.start_date), language)}
@@ -1499,7 +1500,7 @@ export default function DashaCalculatorPage() {
                           >
                             <td className="py-3.5 px-4 font-bold text-slate-900 flex items-center gap-2">
                               <span>•</span>
-                              <span>{translatePlanetName(pad.lord, language)}</span>
+                              <span><PlanetText>{translatePlanetName(pad.lord, language)}</PlanetText></span>
                             </td>
                             <td className="py-3.5 px-4 text-center text-slate-600 tabular-nums">
                               {toLocalizedDigits(formatDateDisplay(pad.start_date), language)}
@@ -1622,7 +1623,7 @@ export default function DashaCalculatorPage() {
                               <span>{yp.name}</span>
                             </td>
                             <td className="py-3 px-3 text-slate-700 font-semibold">
-                              {translatePlanetName(yp.ruler_planet, language)}
+                              <PlanetText>{translatePlanetName(yp.ruler_planet, language)}</PlanetText>
                             </td>
                             <td className="py-3 px-3 text-center text-slate-600">
                               {toLocalizedDigits(yp.duration_years, language)} {ui.yearsSuffix}
@@ -1680,7 +1681,7 @@ export default function DashaCalculatorPage() {
                             <div className="flex justify-between items-center mb-1">
                               <span className="font-bold text-slate-900">{sub.name}</span>
                               <span className="text-3xs text-slate-500 font-semibold">
-                                ({translatePlanetName(sub.ruler_planet, language)})
+                                (<PlanetText>{translatePlanetName(sub.ruler_planet, language)}</PlanetText>)
                               </span>
                             </div>
                             <p className="text-2xs text-slate-600">
@@ -1750,7 +1751,7 @@ export default function DashaCalculatorPage() {
                             {translateRashiName(selectedPhalaItem.lagna, language)} {ui.lagnaAnalysisSuffix}
                           </span>
                           <h4 className="font-display text-2xl font-bold text-slate-900 mt-0.5">
-                            {translatePlanetName(selectedPhalaItem.planet, language)} –{" "}
+                            <PlanetText>{translatePlanetName(selectedPhalaItem.planet, language)}</PlanetText> –{" "}
                             {translateFunctionalNature(selectedPhalaItem.functional_nature, language)}
                           </h4>
                           <p className="text-xs text-slate-500 mt-1">
@@ -1919,7 +1920,7 @@ export default function DashaCalculatorPage() {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                         <div className="p-3.5 rounded-lg bg-white border border-slate-200">
                           <span className="font-bold text-slate-800">
-                            {ui.levelMahadasha.split(" ")[0]} ({translatePlanetName(transitSynergy.md_lord, language)}):
+                            {ui.levelMahadasha.split(" ")[0]} (<PlanetText>{translatePlanetName(transitSynergy.md_lord, language)}</PlanetText>):
                           </span>
                           <p className="text-slate-600 mt-1">
                             {ui.transitingIn} {translateRashiName(transitSynergy.md_transit_sign, language)} (
@@ -1935,7 +1936,7 @@ export default function DashaCalculatorPage() {
 
                         <div className="p-3.5 rounded-lg bg-white border border-slate-200">
                           <span className="font-bold text-slate-800">
-                            {ui.levelAntardasha.split(" ")[0]} ({translatePlanetName(transitSynergy.ad_lord, language)}):
+                            {ui.levelAntardasha.split(" ")[0]} (<PlanetText>{translatePlanetName(transitSynergy.ad_lord, language)}</PlanetText>):
                           </span>
                           <p className="text-slate-600 mt-1">
                             {ui.transitingIn} {translateRashiName(transitSynergy.ad_transit_sign, language)} (
@@ -2044,7 +2045,7 @@ export default function DashaCalculatorPage() {
                         >
                           <div className="flex justify-between items-center">
                             <span className="font-bold text-sm text-slate-900">
-                              {translatePlanetName(seg.lord, language)} {ui.levelMahadasha.split(" ")[0]}
+                              <PlanetText>{translatePlanetName(seg.lord, language)}</PlanetText> {ui.levelMahadasha.split(" ")[0]}
                             </span>
                             <span className="text-3xs font-bold text-slate-500">
                               {ui.ageLabel} {toLocalizedDigits(seg.age_start, language)}–{toLocalizedDigits(seg.age_end, language)} {ui.yearsLabel}
@@ -2070,11 +2071,11 @@ export default function DashaCalculatorPage() {
                       <div className="p-4 rounded-xl border border-amber-300 bg-amber-50/60 space-y-2">
                         <span className="font-bold text-amber-900 uppercase tracking-wider text-2xs">
                           {ui.beejMantra} (
-                          {result.dasha_extensions?.dynamic_remedies?.md_planet ||
-                            translatePlanetName(runningSnapshot?.mahadasha || "Jupiter", language)}{" "}
+                          <PlanetText>{result.dasha_extensions?.dynamic_remedies?.md_planet ||
+                            translatePlanetName(runningSnapshot?.mahadasha || "Jupiter", language)}</PlanetText>{" "}
                           /{" "}
-                          {result.dasha_extensions?.dynamic_remedies?.ad_planet ||
-                            translatePlanetName(runningSnapshot?.antardasha || "Mercury", language)}
+                          <PlanetText>{result.dasha_extensions?.dynamic_remedies?.ad_planet ||
+                            translatePlanetName(runningSnapshot?.antardasha || "Mercury", language)}</PlanetText>
                           )
                         </span>
                         <p className="font-serif text-sm font-extrabold text-slate-900">

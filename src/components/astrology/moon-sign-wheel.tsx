@@ -4,6 +4,7 @@ import * as React from "react";
 import { Sparkles } from "lucide-react";
 import type { AstrologyLanguage } from "@/types";
 import { translatePlanetName, translateRashiName } from "@/lib/kundli-translations";
+import { PlanetText } from "@/components/astro/planet-text";
 import { ZodiacSign, ZodiacSignSvg } from "@/components/astro/zodiac-sign";
 
 interface MoonSignWheelProps {
@@ -327,11 +328,11 @@ export function MoonSignWheel({
             <span className="text-muted-foreground text-2xs">
               · {language === "bn" ? "অধিপতি:" : language === "hi" ? "स्वामी:" : "Lord:"}{" "}
               <strong className="text-foreground">
-                {language === "bn"
+                <PlanetText>{language === "bn"
                   ? translatePlanetName(currentSign.lord, "bn")
                   : language === "hi"
                   ? translatePlanetName(currentSign.lord, "hi")
-                  : currentSign.lord}
+                  : currentSign.lord}</PlanetText>
               </strong>
             </span>
           </div>

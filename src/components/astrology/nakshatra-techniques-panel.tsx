@@ -26,6 +26,7 @@ import {
   Info,
   Sparkles,
 } from "lucide-react";
+import { PlanetText } from "@/components/astro/planet-text";
 import type { AstrologyLanguage, ClientNakshatraRules, NakshatraTechnique } from "@/types";
 
 const COPY = {
@@ -133,7 +134,7 @@ function TechniqueCard({
               : technique.because
             ).map((reason, index) => (
               <li key={index} className="text-2xs leading-relaxed text-brand-950">
-                {reason}
+                <PlanetText>{reason}</PlanetText>
               </li>
             ))}
           </ul>
@@ -250,7 +251,7 @@ export function NakshatraTechniquesPanel({
             key={reason}
             className="rounded-md bg-white/70 px-1.5 py-0.5 text-3xs font-semibold text-amber-900"
           >
-            {reason}
+            <PlanetText>{reason}</PlanetText>
           </span>
         ))}
       </div>
@@ -271,7 +272,7 @@ export function NakshatraTechniquesPanel({
             ).map(([label, value]) => (
               <div key={label}>
                 <dt className="text-3xs font-semibold text-muted-foreground">{label}</dt>
-                <dd className="text-xs font-bold text-foreground">{value}</dd>
+                <dd className="text-xs font-bold text-foreground"><PlanetText>{value}</PlanetText></dd>
               </div>
             ))}
           </dl>

@@ -13,6 +13,7 @@ import {
 import { toast } from "sonner";
 import type { NAME_CORRECTION_I18N } from "@/lib/numerology-translations";
 import { cn } from "@/lib/utils";
+import { PlanetText } from "@/components/astro/planet-text";
 import type {
   LetterSoundProfile,
   NameAudit,
@@ -88,7 +89,7 @@ function LetterTiles({ letters, t }: { letters: NameLetterTile[]; t: Texts }) {
                 <div className="text-sm font-bold text-foreground">
                   {x.letter} <span className="text-brand-600">{x.value}</span>
                 </div>
-                <div className="text-2xs leading-tight text-muted-foreground">{x.planet}</div>
+                <div className="text-2xs leading-tight text-muted-foreground"><PlanetText>{x.planet}</PlanetText></div>
                 <div className="text-2xs leading-tight text-muted-foreground">{x.element}</div>
               </div>
             ))}
@@ -117,7 +118,7 @@ function Parts({ parts, t }: { parts: NamePartCheck[]; t: Texts }) {
               {p.compound} / {p.root}
             </Pill>
           </div>
-          <div className="text-muted-foreground">{p.planet}</div>
+          <div className="text-muted-foreground"><PlanetText>{p.planet}</PlanetText></div>
           <div className="text-muted-foreground">
             {t.withMulank}: <span className="text-foreground">{p.relation_mulank}</span>
           </div>
@@ -148,7 +149,7 @@ function AuditCard({ audit, t }: { audit: NameAudit; t: Texts }) {
             <div className="text-xs text-muted-foreground">{t.nameNumber}</div>
             <div className="text-2xl font-bold text-brand-600">{audit.compound}</div>
             <div className="text-xs text-muted-foreground">
-              {t.root} {audit.root} · {audit.planet}
+              {t.root} {audit.root} · <PlanetText>{audit.planet}</PlanetText>
             </div>
           </div>
         </div>
@@ -233,7 +234,7 @@ function Missing({ items, t }: { items: NameMissingNumber[]; t: Texts }) {
             <div key={m.digit} className="rounded-xl border border-border/80 p-3 text-xs space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-sm font-bold text-foreground">
-                  {m.digit} · {m.planet}
+                  {m.digit} · <PlanetText>{m.planet}</PlanetText>
                 </span>
                 <Pill tone={m.supplied ? GOOD : MID}>
                   {m.supplied ? t.supplied : t.stillMissing}

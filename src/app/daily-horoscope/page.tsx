@@ -32,6 +32,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui";
@@ -1274,7 +1275,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       </span>
                     </div>
                     <p className="text-xs text-[#594c65] mt-0.5">
-                      {t.lord}: <strong className="text-[#5c5156]">{localizePlanet(horoscopeData.personalized_profile.birth_nakshatra_lord, language)}</strong> • {t.deity}: <strong className="text-[#5c5156]">{horoscopeData.personalized_profile.birth_nakshatra_deity}</strong> • {t.tree}: <strong className="text-[#5c5156]">{horoscopeData.personalized_profile.sacred_tree}</strong>
+                      {t.lord}: <strong className="text-[#5c5156]"><PlanetText>{localizePlanet(horoscopeData.personalized_profile.birth_nakshatra_lord, language)}</PlanetText></strong> • {t.deity}: <strong className="text-[#5c5156]">{horoscopeData.personalized_profile.birth_nakshatra_deity}</strong> • {t.tree}: <strong className="text-[#5c5156]">{horoscopeData.personalized_profile.sacred_tree}</strong>
                     </p>
                   </div>
                 </div>
@@ -1344,7 +1345,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <span className="font-bold text-[#8c4f34] block">
                         {language === "bn" ? `বৃহস্পতি ১২-বর্ষীয় চক্র #${c.round}` : language === "hi" ? `गुरु 12-वर्षीय चक्र #${c.round}` : `BNN Jupiter 12y Cycle #${c.round}`} ({c.age_range} · {c.progressed_sign})
                       </span>
-                      <p className="text-[#5c5156] mt-0.5">{c.theme} ({c.activated_planets_local})</p>
+                      <p className="text-[#5c5156] mt-0.5">{c.theme} (<PlanetText>{c.activated_planets_local}</PlanetText>)</p>
                     </div>
                   ))}
                   {horoscopeData.personalized_profile.bnn_age_cycle.saturn_30y_cycles?.filter((c) => c.is_current).map((c) => (
@@ -1382,7 +1383,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       {t.panchangTitle} • {horoscopeData.date} ({horoscopeData.day_of_week})
                     </h2>
                     <p className="text-xs text-[#8a7f83] flex flex-wrap items-center gap-x-2">
-                      <span>{t.rulingLord}: <span className="font-semibold text-[#5c5156]">{localizePlanet(horoscopeData.vara_lord, language)}</span></span>
+                      <span>{t.rulingLord}: <span className="font-semibold text-[#5c5156]"><PlanetText>{localizePlanet(horoscopeData.vara_lord, language)}</PlanetText></span></span>
                       <span>•</span>
                       <span>
                         {t.moonPosition}: <span className="font-semibold text-[#b06d4e]">{horoscopeData.moon_sign} ({horoscopeData.moon_degree})</span>
@@ -1674,14 +1675,14 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <div className="flex items-center justify-between text-sm font-bold text-[#b06d4e] mb-1">
                         <span>
                           #{hora.hora_number}{" "}
-                          {language === "bn"
+                          <PlanetText>{language === "bn"
                             ? hora.planet_bn
                             : language === "hi"
                             ? hora.planet_hi || hora.planet
-                            : hora.planet}{" "}
+                            : hora.planet}</PlanetText>{" "}
                           {t.horaSuffix}
                         </span>
-                        <span className="text-xs font-normal text-[#8a7f83]">{hora.planet_sa}</span>
+                        <span className="text-xs font-normal text-[#8a7f83]"><PlanetText>{hora.planet_sa}</PlanetText></span>
                       </div>
 
                       <p className="text-2xs font-medium text-[#5c5156] mb-1">
@@ -1765,7 +1766,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         <span>
                           {language === "bn" ? chog.name_bn : language === "hi" ? chog.name_hi || chog.name : chog.name}
                         </span>
-                        <span className="text-2xs font-normal text-[#8a7f83]">{localizePlanet(chog.ruler_planet, language)}</span>
+                        <span className="text-2xs font-normal text-[#8a7f83]"><PlanetText>{localizePlanet(chog.ruler_planet, language)}</PlanetText></span>
                       </div>
 
                       <p className="text-2xs leading-relaxed text-[#5c5156] mt-1">
@@ -1823,7 +1824,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       {language === "bn" ? bio.status_bn : language === "hi" ? bio.status_hi || bio.status : bio.status}
                     </span>
                     <span className="text-4xs text-[#8a7f83] block">
-                      {localizePlanet(bio.dominant_graha, language)}
+                      <PlanetText>{localizePlanet(bio.dominant_graha, language)}</PlanetText>
                     </span>
                   </div>
                 ))}
@@ -1873,7 +1874,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         <h3 className="text-base font-bold leading-tight text-[#1d1a1c] group-hover:text-[#b06d4e] transition-colors">
                           {name}
                         </h3>
-                        <p className="text-xs text-[#8a7f83]">{sign.sa} • {localizePlanet(sign.ruler, language)}</p>
+                        <p className="text-xs text-[#8a7f83]">{sign.sa} • <PlanetText>{localizePlanet(sign.ruler, language)}</PlanetText></p>
                       </div>
                       {typeof score === "number" && (
                         <span
@@ -2011,7 +2012,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       </div>
 
                       <p className="mt-1 text-xs sm:text-sm text-[#736780]">
-                        <strong>{activeSignData.transit_house_name}</strong> • {t.rulingLord}: <strong className="text-[#5c5156]">{localizePlanet(currentMeta.ruler, language)}</strong> • {t.element}: <strong className="text-[#5c5156]">{localizeElement(currentMeta.element, language)}</strong>
+                        <strong>{activeSignData.transit_house_name}</strong> • {t.rulingLord}: <strong className="text-[#5c5156]"><PlanetText>{localizePlanet(currentMeta.ruler, language)}</PlanetText></strong> • {t.element}: <strong className="text-[#5c5156]">{localizeElement(currentMeta.element, language)}</strong>
                       </p>
 
                       {/* Saturn Sade Sati & Jupiter Status Badges */}
@@ -2201,7 +2202,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     </div>
                     <div className="rounded-xl bg-[#fff] border border-[#f0dfd2] p-2.5 text-center">
                       <span className="text-[#8a7f83] block">{t.ruler}</span>
-                      <strong className="text-sm text-[#5c5156]">{localizePlanet(horoscopeData.numerology_synergy.ruling_planet, language)}</strong>
+                      <strong className="text-sm text-[#5c5156]"><PlanetText>{localizePlanet(horoscopeData.numerology_synergy.ruling_planet, language)}</PlanetText></strong>
                     </div>
                     <div className="rounded-xl bg-[#fff] border border-[#f0dfd2] p-2.5 text-center">
                       <span className="text-[#8a7f83] block">{t.dayHarmony}</span>
@@ -2259,10 +2260,10 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     <div className="rounded-xl bg-[#fff8f3] border border-[#edd7c4] p-3 text-center">
                       <span className="text-[#8a7f83] block">{t.kpSubLord}</span>
                       <strong className="text-sm text-[#5c5156] block mt-1">
-                        {localizePlanet(activeSignData.nakshatra_pada_shift?.kp_sub_lord, language) || "—"}
+                        <PlanetText>{localizePlanet(activeSignData.nakshatra_pada_shift?.kp_sub_lord, language) || "—"}</PlanetText>
                       </strong>
                       <span className="text-3xs text-[#8a7f83] block">
-                        {t.lord}: {localizePlanet(activeSignData.nakshatra_pada_shift?.nakshatra_lord, language) || "—"}
+                        {t.lord}: <PlanetText>{localizePlanet(activeSignData.nakshatra_pada_shift?.nakshatra_lord, language) || "—"}</PlanetText>
                       </span>
                     </div>
                   </div>
@@ -2281,7 +2282,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <div key={mp.planet} className="rounded-xl bg-[#fff8f3] border border-[#eedecf] p-3">
                         <div className="flex items-center justify-between gap-2 mb-1">
                           <span className="font-bold text-[#5c5156]">
-                            {mp.planet_local}
+                            <PlanetText>{mp.planet_local}</PlanetText>
                             {mp.is_retrograde ? " (R)" : ""}
                             {mp.is_combust ? (language === "bn" ? " (অস্ত)" : language === "hi" ? " (अस्त)" : " (C)") : ""} · {mp.sign_local}
                           </span>
@@ -2319,7 +2320,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                               : language === "hi"
                               ? d.yoga_name_hi || d.yoga_name
                               : d.yoga_name}{" "}
-                            ({localizePlanet(d.aspecting_planet, language)})
+                            (<PlanetText>{localizePlanet(d.aspecting_planet, language)}</PlanetText>)
                           </span>
                           <span className={`text-3xs font-bold px-2 py-0.5 rounded-full ${
                             d.is_positive ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"

@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "@/providers/language-provider";
+import { PlanetText } from "@/components/astro/planet-text";
 import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 interface SacredSpecificationsGridProps {
@@ -858,7 +859,8 @@ export function SacredSpecificationsGrid({
                   {isBn ? `${selectedRashi.nameBn} রাশির জন্য কেন এটি সর্বশ্রেষ্ঠ?` : `Why it's best for ${selectedRashi.nameEn}?`}
                 </h5>
                 <p className="text-2xs text-stone-500">
-                  {isBn ? `অধিপতি গ্রহ: ${selectedRashi.lordBn} • তত্ত্ব: ${selectedRashi.elementBn}` : `Lord: ${selectedRashi.lordEn} • Element: ${selectedRashi.elementEn}`}
+                  {isBn ? "অধিপতি গ্রহ" : "Lord"}: <PlanetText>{isBn ? selectedRashi.lordBn : selectedRashi.lordEn}</PlanetText> •{" "}
+                  {isBn ? `তত্ত্ব: ${selectedRashi.elementBn}` : `Element: ${selectedRashi.elementEn}`}
                 </p>
               </div>
             </div>

@@ -37,6 +37,7 @@ import {
 } from "lucide-react";
 
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { Button } from "@/components/ui";
 import type { AstrologyLanguage } from "@/types";
 import {
@@ -1626,7 +1627,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-left">
                   <div className="p-2 rounded-xl bg-muted/40 border border-border/60">
                     <div className="text-4xs font-bold uppercase text-muted-foreground">Planet</div>
-                    <div className="text-xs font-extrabold text-foreground">{pada.planet}</div>
+                    <div className="text-xs font-extrabold text-foreground"><PlanetText>{pada.planet}</PlanetText></div>
                   </div>
                   <div className="p-2 rounded-xl bg-muted/40 border border-border/60">
                     <div className="text-4xs font-bold uppercase text-muted-foreground">Day</div>

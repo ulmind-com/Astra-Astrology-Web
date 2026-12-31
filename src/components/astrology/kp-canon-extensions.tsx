@@ -16,6 +16,7 @@ import {
   Sun,
 } from "lucide-react";
 import type { AstrologyLanguage, KPExtensionsData } from "@/types";
+import { PlanetText } from "@/components/astro/planet-text";
 import { toLocalizedDigits } from "@/lib/kundli-translations";
 
 interface Props {
@@ -282,7 +283,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                   <tr key={idx} className={ps.is_untenanted ? "bg-amber-50/40" : "hover:bg-slate-50"}>
                     <td className="py-2.5 px-3 font-bold text-slate-900">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span>{ps.planet} ({L.housePrefix}{toLocalizedDigits(ps.bhav_house, language)})</span>
+                        <span><PlanetText>{ps.planet}</PlanetText> ({L.housePrefix}{toLocalizedDigits(ps.bhav_house, language)})</span>
                         {ps.is_untenanted && (
                           <span className="rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-3xs font-extrabold">
                             {L.untenanted}
@@ -296,17 +297,17 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                       </div>
                       {ps.node_agents.length > 0 && (
                         <div className="text-3xs text-indigo-700 font-medium mt-0.5">
-                          {L.agentsLabel}: {ps.node_agents.join(", ")}
+                          {L.agentsLabel}: <PlanetText>{ps.node_agents.join(", ")}</PlanetText>
                         </div>
                       )}
                     </td>
                     <td className="py-2.5 px-3 text-slate-700">
-                      <strong>{ps.star_lord}</strong> [
+                      <strong><PlanetText>{ps.star_lord}</PlanetText></strong> [
                       {ps.star_houses.map((h) => toLocalizedDigits(h, language)).join(", ") || "—"}]
                     </td>
                     <td className="py-2.5 px-3">
                       <div className="font-semibold text-slate-800">
-                        {ps.sub_lord} [{ps.sub_houses.map((h) => toLocalizedDigits(h, language)).join(", ") || "—"}]
+                        <PlanetText>{ps.sub_lord}</PlanetText> [{ps.sub_houses.map((h) => toLocalizedDigits(h, language)).join(", ") || "—"}]
                       </div>
                       <span
                         className={`inline-block mt-0.5 rounded px-1.5 py-0.5 text-3xs font-bold ${
@@ -410,7 +411,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                     </span>
                   </div>
                   <div className="text-2xs text-slate-600">
-                    {L.cuspLabel} {toLocalizedDigits(q.primary_cusp, language)}: <strong>{q.csl}</strong> → {q.csl_star} → {q.csl_sub}
+                    {L.cuspLabel} {toLocalizedDigits(q.primary_cusp, language)}: <strong><PlanetText>{q.csl}</PlanetText></strong> → <PlanetText>{q.csl_star}</PlanetText> → <PlanetText>{q.csl_sub}</PlanetText>
                   </div>
                   <div className="text-2xs text-slate-700 flex flex-wrap gap-2">
                     <span>+{q.fav_hits.map((h) => toLocalizedDigits(h, language)).join(",") || "—"}</span>
@@ -421,7 +422,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                     )}
                     {q.karaka_linked && (
                       <span className="rounded bg-emerald-100 text-emerald-800 px-1.5 py-0.5 text-3xs font-bold">
-                        {L.karakaOk} ({q.karaka})
+                        {L.karakaOk} (<PlanetText>{q.karaka}</PlanetText>)
                       </span>
                     )}
                     {q.untenanted_csl && (
@@ -453,7 +454,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
             {extensions.deep_life_insights.career_selector && (
               <div className="p-4 rounded-xl border border-amber-200 bg-amber-50/30 space-y-2">
                 <p className="font-bold text-amber-950">
-                  {L.goldenRule}: {extensions.deep_life_insights.career_selector.tenth_csl} → {extensions.deep_life_insights.career_selector.star_lord}
+                  {L.goldenRule}: <PlanetText>{extensions.deep_life_insights.career_selector.tenth_csl}</PlanetText> → <PlanetText>{extensions.deep_life_insights.career_selector.star_lord}</PlanetText>
                   {extensions.deep_life_insights.career_selector.golden_house
                     ? ` (${L.housePrefix}${toLocalizedDigits(extensions.deep_life_insights.career_selector.golden_house, language)})`
                     : ""}
@@ -471,7 +472,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
             {extensions.deep_life_insights.property_loan && (
               <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/30 space-y-2">
                 <p className="font-bold text-emerald-950">
-                  {L.fourthCsl}: {extensions.deep_life_insights.property_loan.fourth_csl} · {L.sixthCsl}: {extensions.deep_life_insights.property_loan.sixth_csl}
+                  {L.fourthCsl}: <PlanetText>{extensions.deep_life_insights.property_loan.fourth_csl}</PlanetText> · {L.sixthCsl}: <PlanetText>{extensions.deep_life_insights.property_loan.sixth_csl}</PlanetText>
                 </p>
                 <p className="text-slate-700 leading-relaxed">{extensions.deep_life_insights.property_loan.property_profile}</p>
                 <p className="text-2xs text-slate-600">{extensions.deep_life_insights.property_loan.ambience_note}</p>
@@ -488,7 +489,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
               <div className="p-4 rounded-xl border border-indigo-200 bg-indigo-50/30 space-y-2">
                 <p className="font-bold text-indigo-950 flex items-center gap-1.5">
                   <HeartHandshake className="w-4 h-4 text-indigo-600" />
-                  <span>{L.seventhCsl}: {extensions.deep_life_insights.relationship_profile.seventh_csl}</span>
+                  <span>{L.seventhCsl}: <PlanetText>{extensions.deep_life_insights.relationship_profile.seventh_csl}</PlanetText></span>
                 </p>
                 <p className="text-slate-700 leading-relaxed">{extensions.deep_life_insights.relationship_profile.age_difference_note}</p>
                 <p className="text-2xs font-semibold text-indigo-900">
@@ -518,7 +519,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
             {extensions.clinical_profile.longevity && (
               <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1.5">
                 <p className="font-bold text-slate-900">
-                  {L.firstCsl} ({extensions.clinical_profile.longevity.csl} → {extensions.clinical_profile.longevity.star})
+                  {L.firstCsl} (<PlanetText>{extensions.clinical_profile.longevity.csl}</PlanetText> → <PlanetText>{extensions.clinical_profile.longevity.star}</PlanetText>)
                 </p>
                 <p className="font-extrabold text-amber-900">{extensions.clinical_profile.longevity.label}</p>
                 <p className="text-2xs text-slate-600">
@@ -529,7 +530,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
             {extensions.clinical_profile.recommended_pathy && (
               <div className="p-4 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-1.5">
                 <p className="font-bold text-emerald-950">
-                  {L.fifthPathy} ({extensions.clinical_profile.recommended_pathy.guiding_planet})
+                  {L.fifthPathy} (<PlanetText>{extensions.clinical_profile.recommended_pathy.guiding_planet}</PlanetText>)
                 </p>
                 <p className="font-semibold text-emerald-900">{extensions.clinical_profile.recommended_pathy.pathy}</p>
               </div>
@@ -537,11 +538,11 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
             {extensions.clinical_profile.disease_profile && (
               <div className="p-4 rounded-xl border border-rose-200 bg-rose-50/30 space-y-1.5">
                 <p className="font-bold text-rose-950">
-                  {L.sixthOrgans} ({extensions.clinical_profile.disease_profile.sixth_csl})
+                  {L.sixthOrgans} (<PlanetText>{extensions.clinical_profile.disease_profile.sixth_csl}</PlanetText>)
                 </p>
                 <ul className="list-disc pl-4 space-y-0.5 text-2xs text-slate-700">
                   {extensions.clinical_profile.disease_profile.vulnerabilities.map((v, i) => (
-                    <li key={i}>{v}</li>
+                    <li key={i}><PlanetText>{v}</PlanetText></li>
                   ))}
                 </ul>
                 {extensions.clinical_profile.disease_profile.horary_doctor_note && (
@@ -583,7 +584,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                 <span className="text-slate-700">
                   #{toLocalizedDigits(r.rank, language)} {r.role}
                 </span>
-                <strong className="text-slate-900">{r.planet}</strong>
+                <strong className="text-slate-900"><PlanetText>{r.planet}</PlanetText></strong>
               </div>
             ))}
           </div>
@@ -601,7 +602,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                   blk.rows!.map((w, idx) => (
                     <div key={idx} className="p-2 rounded bg-white border border-slate-200/70 flex justify-between gap-2">
                       <span className="font-semibold text-slate-900">
-                        {w.sign} ({w.sign_lord} / {w.star_lord})
+                        {w.sign} (<PlanetText>{w.sign_lord}</PlanetText> / <PlanetText>{w.star_lord}</PlanetText>)
                       </span>
                       <span className={`tabular-nums font-bold shrink-0 ${blk.badge}`}>
                         {toLocalizedDigits(w.start_date, language)} – {toLocalizedDigits(w.end_date, language)}
@@ -643,14 +644,14 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold text-slate-900">
-                    {dp.md_lord} / {dp.ad_lord}
+                    <PlanetText>{dp.md_lord}</PlanetText> / <PlanetText>{dp.ad_lord}</PlanetText>
                   </span>
                   <span className="text-2xs text-slate-600 tabular-nums">
                     {toLocalizedDigits(dp.start_date, language)} → {toLocalizedDigits(dp.end_date, language)}
                   </span>
                 </div>
                 <p className="text-2xs font-semibold text-indigo-900">
-                  {dp.pravesh_sign} ({dp.pravesh_sign_lord} / {dp.pravesh_star_lord})
+                  {dp.pravesh_sign} (<PlanetText>{dp.pravesh_sign_lord}</PlanetText> / <PlanetText>{dp.pravesh_star_lord}</PlanetText>)
                 </p>
                 <p className="text-2xs text-slate-700 leading-relaxed">{dp.verdict}</p>
               </div>
@@ -691,7 +692,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                     <div className="font-bold text-amber-800">
                       {toLocalizedDigits(r.relative_house, language)} → {L.housePrefix}{toLocalizedDigits(r.natal_house, language)}
                     </div>
-                    <div className="text-slate-800 font-semibold line-clamp-2">{r.csl}</div>
+                    <div className="text-slate-800 font-semibold line-clamp-2"><PlanetText>{r.csl}</PlanetText></div>
                   </div>
                 ))}
               </div>
@@ -724,7 +725,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
                 {extensions.special_remedies_and_gayatri.planetary_43day_remedies!.map((pr) => (
                   <div key={pr.planet_key} className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1">
-                    <p className="font-bold text-slate-900">{pr.planet}</p>
+                    <p className="font-bold text-slate-900"><PlanetText>{pr.planet}</PlanetText></p>
                     <p className="text-3xs text-rose-800 font-medium">{pr.diseases}</p>
                     <p className="text-2xs text-slate-700 leading-relaxed">{pr.remedy}</p>
                   </div>
@@ -740,7 +741,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
             <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs">
               {(extensions.special_remedies_and_gayatri.gayatri_9 || []).map((g, idx) => (
                 <div key={idx} className="p-3 rounded-xl border border-indigo-200 bg-indigo-50/30 space-y-1">
-                  <p className="font-bold text-indigo-950">{g.planet}</p>
+                  <p className="font-bold text-indigo-950"><PlanetText>{g.planet}</PlanetText></p>
                   <p className="font-serif text-2xs text-slate-800 leading-relaxed">{g.mantra}</p>
                 </div>
               ))}

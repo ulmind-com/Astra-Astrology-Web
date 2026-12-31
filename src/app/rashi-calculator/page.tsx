@@ -38,6 +38,7 @@ import {
   Check,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui";
@@ -312,7 +313,7 @@ export default function RashiCalculatorPage() {
 
         if (b.timezone_offset != null) {
           setTimezone(String(b.timezone_offset));
-        } else if (b.timezone) {
+        } else if (typeof b.timezone === "string") {
           if (b.timezone.includes("Kolkata") || b.timezone.includes("Calcutta")) {
             setTimezone("5.5");
           } else if (b.timezone.includes("Dhaka")) {
@@ -1157,7 +1158,7 @@ export default function RashiCalculatorPage() {
               <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs font-bold">
                 <span className="rounded-xl bg-white px-3.5 py-1.5 text-ink-950 border border-border/80 shadow-2xs">
                   {t.rulingLord}{" "}
-                  <strong className="text-amber-700">{translatePlanetName(result.rashi_lord, language)}</strong>
+                  <strong className="text-amber-700"><PlanetText>{translatePlanetName(result.rashi_lord, language)}</PlanetText></strong>
                 </span>
                 <span className="rounded-xl bg-white px-3.5 py-1.5 text-ink-950 border border-border/80 shadow-2xs">
                   {t.moonPosition}{" "}
@@ -1197,7 +1198,7 @@ export default function RashiCalculatorPage() {
                   {t.starLordKP}
                 </p>
                 <p className="mt-1 font-display text-base sm:text-lg font-black text-ink-950">
-                  {translatePlanetName(result.nakshatra_lord, language)}
+                  <PlanetText>{translatePlanetName(result.nakshatra_lord, language)}</PlanetText>
                 </p>
                 <span className="text-3xs font-semibold text-muted-foreground">
                   {t.governsResult}
@@ -1209,7 +1210,7 @@ export default function RashiCalculatorPage() {
                   {t.kpSubLord}
                 </p>
                 <p className="mt-1 font-display text-base sm:text-lg font-black text-amber-700">
-                  {translatePlanetName(result.kp_sub_lord, language)}
+                  <PlanetText>{translatePlanetName(result.kp_sub_lord, language)}</PlanetText>
                 </p>
                 <span className="text-3xs font-semibold text-muted-foreground">
                   {t.qualifiesOutcome}
@@ -1568,9 +1569,9 @@ export default function RashiCalculatorPage() {
                             <span>{t.exaltedPlanets}</span>
                           </span>
                           <span className="font-extrabold text-ink-950">
-                            {result.planetary_dignity.exalted_planets?.length
+                            <PlanetText>{result.planetary_dignity.exalted_planets?.length
                               ? translatePlanetList(result.planetary_dignity.exalted_planets, language)
-                              : t.noneText}
+                              : t.noneText}</PlanetText>
                           </span>
                         </div>
 
@@ -1580,9 +1581,9 @@ export default function RashiCalculatorPage() {
                             <span>{t.debilitatedPlanets}</span>
                           </span>
                           <span className="font-extrabold text-ink-950">
-                            {result.planetary_dignity.debilitated_planets?.length
+                            <PlanetText>{result.planetary_dignity.debilitated_planets?.length
                               ? translatePlanetList(result.planetary_dignity.debilitated_planets, language)
-                              : t.noneText}
+                              : t.noneText}</PlanetText>
                           </span>
                         </div>
 
@@ -1592,10 +1593,10 @@ export default function RashiCalculatorPage() {
                             <span>{t.moolatrikonaOwn}</span>
                           </span>
                           <span className="font-extrabold text-ink-950">
-                            {translatePlanetName(
+                            <PlanetText>{translatePlanetName(
                               result.planetary_dignity.moolatrikona || result.planetary_dignity.own_lord,
                               language
-                            )}
+                            )}</PlanetText>
                           </span>
                         </div>
                       </div>
@@ -1613,9 +1614,9 @@ export default function RashiCalculatorPage() {
                             {t.friends}
                           </span>
                           <span className="text-ink-950 font-medium">
-                            {result.planetary_dignity.ruler_friends?.length
+                            <PlanetText>{result.planetary_dignity.ruler_friends?.length
                               ? translatePlanetList(result.planetary_dignity.ruler_friends, language)
-                              : "—"}
+                              : "—"}</PlanetText>
                           </span>
                         </div>
 
@@ -1624,9 +1625,9 @@ export default function RashiCalculatorPage() {
                             {t.enemies}
                           </span>
                           <span className="text-ink-950 font-medium">
-                            {result.planetary_dignity.ruler_enemies?.length
+                            <PlanetText>{result.planetary_dignity.ruler_enemies?.length
                               ? translatePlanetList(result.planetary_dignity.ruler_enemies, language)
-                              : t.noEnemies}
+                              : t.noEnemies}</PlanetText>
                           </span>
                         </div>
 
@@ -1635,9 +1636,9 @@ export default function RashiCalculatorPage() {
                             {t.neutrals}
                           </span>
                           <span className="text-ink-950 font-medium">
-                            {result.planetary_dignity.ruler_neutrals?.length
+                            <PlanetText>{result.planetary_dignity.ruler_neutrals?.length
                               ? translatePlanetList(result.planetary_dignity.ruler_neutrals, language)
-                              : "—"}
+                              : "—"}</PlanetText>
                           </span>
                         </div>
                       </div>
@@ -2112,7 +2113,7 @@ export default function RashiCalculatorPage() {
                     </p>
                   </div>
                   <div className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-2xs font-bold text-amber-900">
-                    <span>{item.ruler[language]}</span>
+                    <span><PlanetText>{item.ruler[language]}</PlanetText></span>
                   </div>
                 </div>
 

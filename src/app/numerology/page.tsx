@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { PlanetText } from "@/components/astro/planet-text";
 import { KundliDateInput } from "@/components/astrology/birth-datetime-inputs";
 import { useRouter } from "next/navigation";
 import {
@@ -573,7 +574,7 @@ export default function NumerologyPage() {
               <div className="text-3xl sm:text-4xl font-serif font-black text-brand-600 mt-1.5">
                 {data.mulank.number}
               </div>
-              <div className="text-xs font-medium text-foreground mt-1">{data.mulank.planet}</div>
+              <div className="text-xs font-medium text-foreground mt-1"><PlanetText>{data.mulank.planet}</PlanetText></div>
             </div>
 
             <div className="rounded-2xl border border-border/80 bg-surface p-4 sm:p-5 shadow-xs relative overflow-hidden">
@@ -583,7 +584,7 @@ export default function NumerologyPage() {
               <div className="text-3xl sm:text-4xl font-serif font-black text-amber-500 mt-1.5">
                 {data.bhagyank.number}
               </div>
-              <div className="text-xs font-medium text-foreground mt-1">{data.bhagyank.planet}</div>
+              <div className="text-xs font-medium text-foreground mt-1"><PlanetText>{data.bhagyank.planet}</PlanetText></div>
             </div>
 
             <div className="rounded-2xl border border-border/80 bg-surface p-4 sm:p-5 shadow-xs relative overflow-hidden">
@@ -895,7 +896,7 @@ export default function NumerologyPage() {
                               )}
                             </div>
                             <div className="space-y-0.5">
-                              <div className="text-2xs font-bold text-foreground line-clamp-2">{cell.digit} • {planet}</div>
+                              <div className="text-2xs font-bold text-foreground line-clamp-2">{cell.digit} • <PlanetText>{planet}</PlanetText></div>
                               <div className="text-3xs text-muted-foreground line-clamp-2">{dir}</div>
                             </div>
                           </div>
@@ -912,7 +913,7 @@ export default function NumerologyPage() {
                           {data.vedic_numerology.missing_numbers.map((m) => (
                             <div key={`vm-${m.digit}`} className="rounded-xl border border-border/70 bg-surface-muted/40 p-2.5 text-xs">
                               <span className="font-bold text-amber-700 dark:text-amber-400">
-                                {m.digit} ({language === "bn" ? m.planet_bn : language === "hi" ? m.planet_hi : m.planet_en}):
+                                {m.digit} (<PlanetText>{language === "bn" ? m.planet_bn : language === "hi" ? m.planet_hi : m.planet_en}</PlanetText>):
                               </span>{" "}
                               <span className="text-muted-foreground">
                                 {language === "bn" ? m.remedy_bn : language === "hi" ? m.remedy_hi : m.remedy_en}
@@ -1145,7 +1146,7 @@ export default function NumerologyPage() {
                             {period.level}
                           </span>
                           <h4 className="text-sm sm:text-base font-bold text-foreground">
-                            {period.planet} ({t.numberLabel(period.number)})
+                            <PlanetText>{period.planet}</PlanetText> ({t.numberLabel(period.number)})
                           </h4>
                           <span className={`text-3xs px-2 py-0.5 rounded font-bold ${
                             period.friendship_score === "Favorable"
@@ -1195,7 +1196,7 @@ export default function NumerologyPage() {
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-bold text-foreground">
-                              {md.number} • {language === "bn" ? md.planet_bn : language === "hi" ? md.planet_hi : md.planet_en} ({md.duration_years}y)
+                              {md.number} • <PlanetText>{language === "bn" ? md.planet_bn : language === "hi" ? md.planet_hi : md.planet_en}</PlanetText> ({md.duration_years}y)
                             </span>
                             {md.is_current && (
                               <span className="px-2 py-0.5 rounded text-3xs font-bold bg-amber-500 text-ink-950">
@@ -1210,7 +1211,7 @@ export default function NumerologyPage() {
                             <div className="pt-2 mt-2 border-t border-amber-500/30 space-y-1">
                               {md.antardashas.map((ad) => (
                                 <div key={`vad-${ad.number}`} className={`flex items-center justify-between text-3xs ${ad.is_current ? "font-bold text-amber-800 dark:text-amber-300" : "text-muted-foreground"}`}>
-                                  <span>{ad.number} ({language === "bn" ? ad.planet_bn : language === "hi" ? ad.planet_hi : ad.planet_en})</span>
+                                  <span>{ad.number} (<PlanetText>{language === "bn" ? ad.planet_bn : language === "hi" ? ad.planet_hi : ad.planet_en}</PlanetText>)</span>
                                   <span>{ad.start_date.slice(0, 7)} → {ad.end_date.slice(0, 7)}</span>
                                 </div>
                               ))}
@@ -1429,7 +1430,7 @@ export default function NumerologyPage() {
                             {language === "bn" ? `আদ্যক্ষর '${data.name_analysis.first_letter_profile.letter}' এর রূপ ও বাস্তু নির্দেশ` : `Initial '${data.name_analysis.first_letter_profile.letter}' Profile & Vastu Rules`}
                           </h4>
                           <p className="text-2xs text-brand-700 dark:text-brand-400 font-semibold">
-                            {data.name_analysis.first_letter_profile.archetype_title} • {data.name_analysis.first_letter_profile.ruling_graha}
+                            {data.name_analysis.first_letter_profile.archetype_title} • <PlanetText>{data.name_analysis.first_letter_profile.ruling_graha}</PlanetText>
                           </p>
                         </div>
                       </div>
@@ -1500,7 +1501,7 @@ export default function NumerologyPage() {
                       <div key={idx} className="p-3 bg-surface-muted/40 border border-border/70 rounded-xl text-center space-y-1">
                         <div className="text-xl font-serif font-black text-brand-600">{ltr.letter}</div>
                         <div className="text-xs font-semibold text-foreground">{t.valueLabel} {ltr.value}</div>
-                        <div className="text-3xs text-muted-foreground line-clamp-2">{ltr.sound_element} • {ltr.ruling_graha || ""}</div>
+                        <div className="text-3xs text-muted-foreground line-clamp-2">{ltr.sound_element} • <PlanetText>{ltr.ruling_graha || ""}</PlanetText></div>
                       </div>
                     ))}
                   </div>
@@ -1683,7 +1684,7 @@ export default function NumerologyPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
                   <div className="p-3.5 bg-surface-muted/40 rounded-xl border border-border/70 space-y-1">
                     <span className="text-muted-foreground font-semibold">{t.rulingPlanetDeity}</span>
-                    <p className="font-bold text-foreground text-sm">{language === "hi" && data.mulank.planet_hi ? data.mulank.planet_hi : data.mulank.planet} • {data.mulank.deity}</p>
+                    <p className="font-bold text-foreground text-sm"><PlanetText>{language === "hi" && data.mulank.planet_hi ? data.mulank.planet_hi : data.mulank.planet}</PlanetText> • {data.mulank.deity}</p>
                   </div>
                   <div className="p-3.5 bg-surface-muted/40 rounded-xl border border-border/70 space-y-1">
                     <span className="text-muted-foreground font-semibold">{t.metalGemstone}</span>

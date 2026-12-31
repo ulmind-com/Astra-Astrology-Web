@@ -24,6 +24,7 @@ import type {
   TajikaAnnualPlanet,
   TajikaOfficeBearer,
 } from "@/types/astrology";
+import { PlanetText } from "@/components/astro/planet-text";
 import { UnifiedEventTimingCard } from "@/components/astrology/unified-event-timing-card";
 
 interface Props {
@@ -281,7 +282,7 @@ export function KundliEnrichmentSections({
                 {pick(language, "Mulank (Psychic)", "মূলাঙ্ক", "मूलांक")}
               </div>
               <div className="text-base font-bold text-[#2D1A10] mt-0.5">
-                {nsync.mulank} {nsync.mulank_planet ? `(${nsync.mulank_planet})` : ""}
+                {nsync.mulank} {nsync.mulank_planet ? <>(<PlanetText>{nsync.mulank_planet}</PlanetText>)</> : null}
               </div>
             </div>
             <div className="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-3.5">
@@ -289,7 +290,7 @@ export function KundliEnrichmentSections({
                 {pick(language, "Bhagyank (Destiny)", "ভাগ্যাঙ্ক", "भाग्यांक")}
               </div>
               <div className="text-base font-bold text-[#2D1A10] mt-0.5">
-                {nsync.bhagyank} {nsync.bhagyank_planet ? `(${nsync.bhagyank_planet})` : ""}
+                {nsync.bhagyank} {nsync.bhagyank_planet ? <>(<PlanetText>{nsync.bhagyank_planet}</PlanetText>)</> : null}
               </div>
             </div>
             <div className="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-3.5">
@@ -437,7 +438,7 @@ export function KundliEnrichmentSections({
                           {abbr} · {info.karaka_name || ""}
                         </div>
                         <div className="font-semibold text-[#2D1A10]">
-                          {info.planet_local || info.planet}
+                          <PlanetText>{info.planet_local || info.planet}</PlanetText>
                         </div>
                         <div className="text-3xs text-[#6B4E3D]">
                           {info.sign_local || info.sign}
@@ -540,7 +541,7 @@ export function KundliEnrichmentSections({
                       className="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-3.5 space-y-1"
                     >
                       <div className="font-bold text-[#2D1A10]">
-                        {label}: {signName} ({prof?.lord_local || prof?.lord})
+                        {label}: {signName} (<PlanetText>{prof?.lord_local || prof?.lord}</PlanetText>)
                       </div>
                       {traits && <p className="text-[#574133]">{traits}</p>}
                     </div>
@@ -683,7 +684,7 @@ export function KundliEnrichmentSections({
                 {pick(language, "Varshesha (Year Lord)", "বর্ষেশ (বর্ষ অধিপতি)", "वर्षेश (वर्ष स्वामी)")}
               </div>
               <div className="text-base font-bold text-[#2D1A10]">
-                {tajika.year_lord_local || tajika.year_lord}
+                <PlanetText>{tajika.year_lord_local || tajika.year_lord}</PlanetText>
               </div>
               {tajika.year_lord_reason_local && (
                 <div className="text-2xs text-[#574133]">{tajika.year_lord_reason_local}</div>
@@ -725,7 +726,7 @@ export function KundliEnrichmentSections({
                         {ob.role_local || ob.role}
                       </td>
                       <td className="py-2 px-3 font-bold text-amber-900">
-                        {ob.planet_local || ob.planet}
+                        <PlanetText>{ob.planet_local || ob.planet}</PlanetText>
                       </td>
                       <td className="py-2 px-3">H{ob.house}</td>
                       <td className="py-2 px-3">{ob.aspect_local || ob.aspect}</td>
@@ -746,7 +747,7 @@ export function KundliEnrichmentSections({
                   key={pl.planet}
                   className="rounded-xl border border-amber-200/70 bg-amber-50/30 p-2 text-center"
                 >
-                  <div className="font-bold text-[#2D1A10]">{pl.planet_local || pl.planet}</div>
+                  <div className="font-bold text-[#2D1A10]"><PlanetText>{pl.planet_local || pl.planet}</PlanetText></div>
                   <div className="text-2xs font-semibold text-amber-900">H{pl.house}</div>
                   <div className="text-3xs text-[#6B4E3D] line-clamp-2">{pl.position_local || pl.position}</div>
                 </div>
@@ -781,7 +782,7 @@ export function KundliEnrichmentSections({
             </div>
             <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-950">
               {pick(language, "Karaka:", "বিবাহ কারক:", "विवाह कारक:")}{" "}
-              {bnnNatal.marriage_karaka_local || bnnNatal.marriage_karaka}
+              <PlanetText>{bnnNatal.marriage_karaka_local || bnnNatal.marriage_karaka}</PlanetText>
             </span>
           </div>
 

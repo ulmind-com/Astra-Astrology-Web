@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birth-place-field";
@@ -222,7 +223,7 @@ function TopRemediesCard({ items, title, ui }: { items: LalKitabTopRemedy[]; tit
           <div key={`${item.rank}-${item.planet}`} className="flex flex-col justify-between rounded-2xl border border-amber-200 bg-amber-50/40 p-4 text-sm">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-black text-amber-950">#{item.rank} {item.name}</span>
+                <span className="font-black text-amber-950">#{item.rank} <PlanetText>{item.name}</PlanetText></span>
                 <Chip tone="amber">{ui.house} {item.house} · {ui.score} {item.score}</Chip>
               </div>
               <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-stone-600">
@@ -262,7 +263,7 @@ function Chip({ tone = "stone", children }: { tone?: "stone" | "amber" | "rose" 
   } as const;
   return (
     <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-2xs font-semibold ${tones[tone]}`}>
-      {children}
+      <span>{children}</span>
     </span>
   );
 }
@@ -282,7 +283,7 @@ function PlanetRows({ planets, ui, annual }: { planets: LalKitabPlanetRow[]; ui:
               aria-expanded={isOpen}
             >
               <div className="flex flex-wrap items-center gap-2">
-                <span className="min-w-20 font-bold text-stone-900">{p.name}</span>
+                <span className="min-w-20 font-bold text-stone-900"><PlanetText>{p.name}</PlanetText></span>
                 <Chip tone="amber">
                   {annual && p.natal_house ? `${ui.natalHouse} ${p.natal_house} → ` : ""}
                   {annual ? ui.annualHouse : ui.house} {p.house}
@@ -367,7 +368,7 @@ function LinkList({ title, items }: { title: string; items: LalKitabHouseLink[] 
       <ul className="space-y-1 text-sm text-stone-700">
         {items.map((x) => (
           <li key={`${x.from_house}-${x.to_house}`}>
-            <span className="tabular-nums font-semibold">{x.from_house} → {x.to_house}</span>: {x.from_names.join(", ")} → {x.to_names.join(", ")}
+            <span className="tabular-nums font-semibold">{x.from_house} → {x.to_house}</span>: <PlanetText>{x.from_names.join(", ")}</PlanetText> → <PlanetText>{x.to_names.join(", ")}</PlanetText>
           </li>
         ))}
       </ul>
@@ -384,10 +385,10 @@ function AnalysisDetails({ data, ui }: { data: LalKitabAnalysis; ui: Ui }) {
           {data.houses.map((h) => (
             <div key={h.house} className={`rounded-2xl border p-3 text-xs ${h.sleeping ? "border-sky-200 bg-sky-50/60" : "border-amber-100 bg-amber-50/30"}`}>
               <p className="font-bold text-stone-900 tabular-nums">{ui.house} {h.house}</p>
-              <p className="mt-0.5 text-stone-700">{h.blank ? ui.blank : h.planet_names.join(", ")}</p>
+              <p className="mt-0.5 text-stone-700"><PlanetText>{h.blank ? ui.blank : h.planet_names.join(", ")}</PlanetText></p>
               {h.sleeping ? (
                 <p className="mt-1 text-sky-800">
-                  {ui.sleepingHouse} · {ui.wokenBy.replace("{p}", h.awakened_by_name)}
+                  {ui.sleepingHouse} · <PlanetText>{ui.wokenBy.replace("{p}", h.awakened_by_name)}</PlanetText>
                 </p>
               ) : null}
             </div>
@@ -413,7 +414,7 @@ function AnalysisDetails({ data, ui }: { data: LalKitabAnalysis; ui: Ui }) {
               ) : (
                 <span>
                   {" · "}
-                  {a.pairs.map((p) => `${p.from_name} → ${p.to_name} (${p.relation_name})`).join("; ")}
+                  <PlanetText>{a.pairs.map((p) => `${p.from_name} → ${p.to_name} (${p.relation_name})`).join("; ")}</PlanetText>
                 </span>
               )}
             </li>
@@ -435,7 +436,7 @@ function AnalysisDetails({ data, ui }: { data: LalKitabAnalysis; ui: Ui }) {
                 {data.conjunctions.map((c) => (
                   <li key={`${c.house}-${c.planets.join("-")}`} className="flex flex-wrap items-center gap-2">
                     <span>
-                      <span className="font-semibold tabular-nums">{ui.house} {c.house}</span>: {c.names.join(" + ")}
+                      <span className="font-semibold tabular-nums">{ui.house} {c.house}</span>: <PlanetText>{c.names.join(" + ")}</PlanetText>
                     </span>
                     {c.blind_combination ? <Chip tone="rose">{ui.blindCombo}</Chip> : null}
                     {c.eclipse ? <Chip tone="sky">{ui.eclipse}</Chip> : null}
@@ -456,7 +457,7 @@ function AnalysisDetails({ data, ui }: { data: LalKitabAnalysis; ui: Ui }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <Chip tone="amber">{ui.house} {ap.house}</Chip>
                   <span className="font-bold text-stone-900">
-                    {ap.names.join(" + ")} → {ui.actsAs} {ap.acts_as_name}
+                    <PlanetText>{ap.names.join(" + ")}</PlanetText> → {ui.actsAs} <PlanetText>{ap.acts_as_name}</PlanetText>
                     {ap.variant_name ? ` (${ap.variant_name})` : ""}
                   </span>
                   {ap.note ? <Chip tone="sky">{ap.note}</Chip> : null}
@@ -940,9 +941,9 @@ export default function LalKitabPage() {
                 <Chip tone={showAlternate && alt ? "rose" : "amber"}>
                   {ui.asc}: {activeAscSign} {!showAlternate ? `${report.ascendant_degree.toFixed(2)}°` : ""}
                 </Chip>
-                <Chip tone="amber">{ui.birthdayPlanet}: {report.birthday_planet.name}</Chip>
+                <Chip tone="amber">{ui.birthdayPlanet}: <PlanetText>{report.birthday_planet.name}</PlanetText></Chip>
                 <Chip tone="amber">
-                  {ui.cycleNow}: {report.natal.planets.find((p) => p.planet === report.cycle_35_now.planet)?.name}
+                  {ui.cycleNow}: <PlanetText>{report.natal.planets.find((p) => p.planet === report.cycle_35_now.planet)?.name}</PlanetText>
                   {" "}({ui.age} {report.cycle_35_now.from_age}-{report.cycle_35_now.to_age})
                 </Chip>
                 <Chip>{report.ayanamsa} {report.ayanamsa_value.toFixed(4)}°</Chip>
@@ -1081,7 +1082,7 @@ export default function LalKitabPage() {
                     <li key={d.id} className="rounded-2xl border border-rose-100 bg-rose-50/40 p-4 text-sm">
                       <p className="font-bold text-stone-900">{d.name}</p>
                       <p className="mt-1 text-stone-700">
-                        {ui.triggered}: {d.triggered_by.map((t) => `${t.name} (${ui.house} ${t.house})`).join(", ")}
+                        {ui.triggered}: <PlanetText>{d.triggered_by.map((t) => `${t.name} (${ui.house} ${t.house})`).join(", ")}</PlanetText>
                       </p>
                       <p className="mt-2 text-stone-800">
                         <span className="font-semibold">{ui.remedies}: </span>
@@ -1118,7 +1119,7 @@ export default function LalKitabPage() {
                             <ul className="space-y-1 text-xs">
                               {v.today.analysis.artificial_planets.map((ap, i) => (
                                 <li key={`${ap.house}-${ap.acts_as}-${i}`}>
-                                  {ui.house} {ap.house}: {ap.names.join(" + ")} → {ap.acts_as_name}
+                                  {ui.house} {ap.house}: <PlanetText>{ap.names.join(" + ")}</PlanetText> → <PlanetText>{ap.acts_as_name}</PlanetText>
                                   {ap.variant_name ? ` (${ap.variant_name})` : ""}
                                 </li>
                               ))}
@@ -1163,10 +1164,10 @@ export default function LalKitabPage() {
                 <Card title={`${ui.annualPlanets} · ${ui.yearOfLife} ${v.year}`} icon={<Scroll className="size-5 text-amber-700" />}>
                   <div className="flex flex-wrap gap-2 text-sm">
                     {v.deceit_planets.length > 0 ? (
-                      <Chip tone="rose">{ui.deceit}: {v.planets.filter((p) => v.deceit_planets.includes(p.planet)).map((p) => p.name).join(", ")}</Chip>
+                      <Chip tone="rose">{ui.deceit}: <PlanetText>{v.planets.filter((p) => v.deceit_planets.includes(p.planet)).map((p) => p.name).join(", ")}</PlanetText></Chip>
                     ) : null}
                     {v.luck_planets.length > 0 ? (
-                      <Chip tone="emerald">{ui.luck}: {v.planets.filter((p) => v.luck_planets.includes(p.planet)).map((p) => p.name).join(", ")}</Chip>
+                      <Chip tone="emerald">{ui.luck}: <PlanetText>{v.planets.filter((p) => v.luck_planets.includes(p.planet)).map((p) => p.name).join(", ")}</PlanetText></Chip>
                     ) : null}
                   </div>
                   <PlanetRows planets={v.planets} ui={ui} annual />
@@ -1176,7 +1177,7 @@ export default function LalKitabPage() {
                       <ul className="space-y-1 text-sm text-stone-700">
                         {v.natal_blank_filled.map((f) => (
                           <li key={f.house}>
-                            {ui.house} {f.house}: {f.names.join(", ")} · {ui.month.replace("{n}", String(f.month))}
+                            {ui.house} {f.house}: <PlanetText>{f.names.join(", ")}</PlanetText> · {ui.month.replace("{n}", String(f.month))}
                           </li>
                         ))}
                       </ul>
@@ -1196,7 +1197,7 @@ export default function LalKitabPage() {
                 <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                   {report.planet_attributes.map((pa) => (
                     <div key={pa.planet} className="rounded-xl border border-amber-100 bg-amber-50/30 p-3 text-xs">
-                      <p className="font-bold text-stone-900">{pa.name}</p>
+                      <p className="font-bold text-stone-900"><PlanetText>{pa.name}</PlanetText></p>
                       <p className="mt-1 text-stone-700">{ui.colour}: {pa.colour}</p>
                       <p className="text-stone-600">{ui.kind}: {pa.kind} · {ui.timeOfEffect}: {pa.time_of_effect}</p>
                       {pa.acts_on ? <p className="text-sky-800">{ui.actsOn}: {pa.acts_on}</p> : null}

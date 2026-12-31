@@ -11,6 +11,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
+import { PlanetText } from "@/components/astro/planet-text";
 import type { AstrologyLanguage, KundliCalculateResult, KundliChartPlanet } from "@/types/astrology";
 
 const pick = (lang: AstrologyLanguage, en: string, bn: string, hi: string) =>
@@ -254,7 +255,7 @@ export function KundliHorosoftSections({
                     if (!row) return null;
                     return (
                       <tr key={pl} className="hover:bg-amber-50/40">
-                        <td className="py-2 px-3 font-bold text-[#2D1A10]">{String(row.planet_local ?? pl)}</td>
+                        <td className="py-2 px-3 font-bold text-[#2D1A10]"><PlanetText>{String(row.planet_local ?? pl)}</PlanetText></td>
                         <td className="py-2 px-2 text-center">{String(row.sthana)}</td>
                         <td className="py-2 px-2 text-center">{String(row.dig)}</td>
                         <td className="py-2 px-2 text-center">{String(row.kaala)}</td>
@@ -296,7 +297,7 @@ export function KundliHorosoftSections({
                 <tbody className="divide-y divide-amber-100">
                   {vimsopaka.map((vr, i) => (
                     <tr key={`vim-${i}`} className="hover:bg-amber-50/40">
-                      <td className="py-2 px-3 font-bold text-[#2D1A10]">{String(vr.planet_local ?? vr.planet)}</td>
+                      <td className="py-2 px-3 font-bold text-[#2D1A10]"><PlanetText>{String(vr.planet_local ?? vr.planet)}</PlanetText></td>
                       <td className="py-2 px-2 text-center">{String(vr.shadvarga)} / 20</td>
                       <td className="py-2 px-2 text-center">{String(vr.saptavarga)} / 20</td>
                       <td className="py-2 px-2 text-center">{String(vr.dashavarga)} / 20</td>
@@ -324,7 +325,7 @@ export function KundliHorosoftSections({
                 <tbody className="divide-y divide-amber-100">
                   {maitri.rows.map((row) => (
                     <tr key={row.planet}>
-                      <td className="py-1.5 px-3 font-bold text-[#2D1A10]">{row.planet_local ?? row.planet}</td>
+                      <td className="py-1.5 px-3 font-bold text-[#2D1A10]"><PlanetText>{row.planet_local ?? row.planet}</PlanetText></td>
                       {(maitri.planets ?? ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn"]).map((p2) => (
                         <td key={p2} className="py-1.5 px-2 text-center">{row.relations?.[p2] ?? "—"}</td>
                       ))}
@@ -421,7 +422,7 @@ export function KundliHorosoftSections({
                 <tbody className="divide-y divide-amber-100">
                   {prastara.pinda.map((pr, idx) => (
                     <tr key={`pinda-${idx}`}>
-                      <td className="py-2 px-3 font-bold text-[#2D1A10]">{String(pr.planet_local ?? pr.planet)}</td>
+                      <td className="py-2 px-3 font-bold text-[#2D1A10]"><PlanetText>{String(pr.planet_local ?? pr.planet)}</PlanetText></td>
                       <td className="py-2 px-2 text-center">{String(pr.total_bindus)}</td>
                       <td className="py-2 px-2 text-center">{String(pr.rashi_pinda)}</td>
                       <td className="py-2 px-2 text-center">{String(pr.graha_pinda)}</td>
@@ -490,7 +491,7 @@ export function KundliHorosoftSections({
                     return (
                       <tr key={`yog-${idx}`} className={y.is_current ? "bg-amber-50/80 font-bold" : ""}>
                         <td className="py-2 px-3">{String(yogName ?? "")}</td>
-                        <td className="py-2 px-2 text-center">{String(y.lord_local ?? y.lord ?? "")}</td>
+                        <td className="py-2 px-2 text-center"><PlanetText>{String(y.lord_local ?? y.lord ?? "")}</PlanetText></td>
                         <td className="py-2 px-2 text-center">{String(y.years ?? "")}</td>
                         <td className="py-2 px-3 text-center">{sDt}</td>
                         <td className="py-2 px-3 text-center">{eDt}</td>
@@ -588,7 +589,7 @@ export function KundliHorosoftSections({
                 <tbody className="divide-y divide-amber-100">
                   {(ash.mahadashas ?? []).map((am, idx) => (
                     <tr key={`ash-${idx}`} className={am.is_current ? "bg-amber-50/90 font-bold" : ""}>
-                      <td className="py-2 px-3">{String(am.lord_local ?? am.lord)}</td>
+                      <td className="py-2 px-3"><PlanetText>{String(am.lord_local ?? am.lord)}</PlanetText></td>
                       <td className="py-2 px-2 text-center">{String(am.years)}</td>
                       <td className="py-2 px-3 text-center">{String(am.start)}</td>
                       <td className="py-2 px-3 text-center">{String(am.end)}</td>
@@ -715,7 +716,7 @@ export function KundliHorosoftSections({
               {nakPred.map((np, i) => (
                 <div key={`np-${i}`} className="rounded-xl border border-amber-200/70 bg-amber-50/30 p-3 space-y-1">
                   <div className="font-bold text-[#2D1A10]">
-                    {np.planet}: {np.nakshatra} (P{np.pada} · {np.rule_title})
+                    <PlanetText>{np.planet}</PlanetText>: {np.nakshatra} (P{np.pada} · {np.rule_title})
                   </div>
                   <p className="text-[#4A3326]">{np.prediction}</p>
                 </div>
@@ -782,10 +783,10 @@ export function KundliHorosoftSections({
                   {bnn.degree_sequence.map((dr, idx) => (
                     <tr key={`deg-${idx}`}>
                       <td className="py-2 px-3 font-bold text-[#2D1A10]">
-                        {String(dr.planet_local ?? dr.planet)} ({String(dr.degree_in_sign)}° {String(dr.sign_local)})
+                        <PlanetText>{String(dr.planet_local ?? dr.planet)}</PlanetText> ({String(dr.degree_in_sign)}° {String(dr.sign_local)})
                       </td>
-                      <td className="py-2 px-2 text-center">{String(dr.behind_planet_local ?? "—")}</td>
-                      <td className="py-2 px-2 text-center">{String(dr.forward_planet_local ?? "—")}</td>
+                      <td className="py-2 px-2 text-center"><PlanetText>{String(dr.behind_planet_local ?? "—")}</PlanetText></td>
+                      <td className="py-2 px-2 text-center"><PlanetText>{String(dr.forward_planet_local ?? "—")}</PlanetText></td>
                       <td className="py-2 px-3 text-[#4A3326]">{String(dr.direction_note ?? "")}</td>
                     </tr>
                   ))}
@@ -808,7 +809,7 @@ export function KundliHorosoftSections({
                     <span className="text-2xs">{String(ag.age_range)}</span>
                   </div>
                   <div className="font-semibold text-[#2D1A10]">
-                    {String(ag.progressed_sign)} · {String(ag.activated_planets_local)}
+                    {String(ag.progressed_sign)} · <PlanetText>{String(ag.activated_planets_local)}</PlanetText>
                   </div>
                   <p className="text-[#574133]">{String(ag.theme)}</p>
                 </div>
@@ -837,7 +838,7 @@ export function KundliHorosoftSections({
                     <div key={`sh-${i}`} className="rounded-xl bg-white border border-amber-200/70 p-2.5">
                       <div className="font-bold text-[#2D1A10]">{String(sh.name)}</div>
                       <div className="text-amber-900 font-semibold">
-                        {String(sh.position_local ?? sh.position)} ({String(sh.lord_local ?? sh.lord)})
+                        {String(sh.position_local ?? sh.position)} (<PlanetText>{String(sh.lord_local ?? sh.lord)}</PlanetText>)
                       </div>
                       <div className="text-2xs text-[#6B4E3D]">{String(sh.significance)}</div>
                     </div>

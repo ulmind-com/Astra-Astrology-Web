@@ -39,6 +39,7 @@ import {
   Sparkles,
   Sunrise,
 } from "lucide-react";
+import { PlanetText } from "@/components/astro/planet-text";
 import {
   KundliDiamondChart,
   type ChartStyleType,
@@ -274,7 +275,7 @@ export function AnnualOverviewSection({
               right={<ToneBadge tone={year.year_lord.tone}>{year.year_lord.tone_label}</ToneBadge>}
             >
               <PlanetScene planet={yearLordId} minHeight={148}>
-                <p className="font-cinzel text-xl sm:text-2xl font-bold text-white">{year.year_lord.planet}</p>
+                <p className="font-cinzel text-xl sm:text-2xl font-bold text-white"><PlanetText>{year.year_lord.planet}</PlanetText></p>
                 <p className="mt-1 text-xs sm:text-sm text-white/80">
                   {t.inHouse(houseLabel(year.year_lord.house, lang), year.year_lord.house_theme)}
                 </p>
@@ -614,7 +615,7 @@ export function AnnualMonthsSection({
               <PlanetScene planet={asPlanetId(selectedMonth.lord_ids[0]) ?? "moon"} minHeight={132}>
                 <h4 className="font-cinzel text-xl font-bold text-white">{selectedMonth.name}</h4>
                 <p className="text-xs sm:text-sm text-white/80 mt-0.5">
-                  {selectedMonth.lords.join(", ")} · {n(selectedMonth.score)}%
+                  <PlanetText>{selectedMonth.lords.join(", ")}</PlanetText> · {n(selectedMonth.score)}%
                 </p>
                 <div className="mt-2.5 inline-block rounded-full bg-white">
                   <ToneBadge tone={selectedMonth.tone}>{selectedMonth.tone_label}</ToneBadge>
@@ -641,7 +642,7 @@ export function AnnualMonthsSection({
                           {pid && <PlanetPort planet={pid} size={40} />}
                           <div className="min-w-0 flex-1">
                             <p className="text-xs font-bold text-stone-900 flex items-center gap-1 flex-wrap">
-                              <span>{tr.planet}</span>
+                              <span><PlanetText>{tr.planet}</PlanetText></span>
                               <ArrowRight className="size-3 text-stone-400" />
                               <span>
                                 {tr.sign}
@@ -700,7 +701,7 @@ export function AnnualMonthsSection({
                     >
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="text-sm font-bold text-stone-900">{p.planet}</span>
+                          <span className="text-sm font-bold text-stone-900"><PlanetText>{p.planet}</PlanetText></span>
                           {isNow && (
                             <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-3xs font-bold text-amber-900">
                               <NowDot size={6} />
@@ -974,7 +975,7 @@ export function AnnualPlanetsSection({
                   <div className="min-w-0 flex-1 space-y-1">
                     <p className="text-2xs font-medium text-stone-500">{b.role}</p>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-sm font-bold text-stone-900">{b.planet}</span>
+                      <span className="text-sm font-bold text-stone-900"><PlanetText>{b.planet}</PlanetText></span>
                       {won && <ToneBadge tone="good">{t.chosen}</ToneBadge>}
                     </div>
                     <AnimatedBar value={b.strength} max={20} color={won ? "#f39419" : "#f8c76b"} height={5} />
@@ -1082,7 +1083,7 @@ export function AnnualRemediesSection({
                   >
                     {pid && <PlanetPort planet={pid} size={50} />}
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-bold text-stone-900">{rem.planet_name}</p>
+                      <p className="text-sm font-bold text-stone-900"><PlanetText>{rem.planet_name}</PlanetText></p>
                       <p className="text-xs text-stone-500">{houseLabel(rem.house, lang)}</p>
                     </div>
                     <ChevronDown

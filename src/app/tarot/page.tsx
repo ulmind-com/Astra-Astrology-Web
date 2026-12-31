@@ -31,6 +31,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui";
@@ -1432,7 +1433,7 @@ export default function TarotPage() {
                     {CARD_NAMES_LOCALIZED[language]?.[selectedExplorerCard.id] || selectedExplorerCard.name}
                   </h3>
                   <p className="text-xs text-stone-600 font-medium">
-                    Astrology: <strong>{selectedExplorerCard.astrology}</strong> | Vedic Graha: <strong>{selectedExplorerCard.vedic_graha}</strong>
+                    Astrology: <strong>{selectedExplorerCard.astrology}</strong> | Vedic Graha: <strong><PlanetText>{selectedExplorerCard.vedic_graha}</PlanetText></strong>
                     {selectedExplorerCard.numerology ? <> | Num: <strong>{selectedExplorerCard.numerology}</strong></> : null}
                   </p>
 

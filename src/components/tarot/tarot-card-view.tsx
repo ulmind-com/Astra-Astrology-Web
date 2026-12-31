@@ -15,6 +15,7 @@ import type { AstrologyLanguage } from "@/types";
 import { CARD_NAMES_LOCALIZED, ELEMENTS_LOCALIZED } from "@/lib/tarot-translations";
 
 import { TarotIllustration } from "./tarot-illustrations";
+import { PlanetText } from "@/components/astro/planet-text";
 import "./tarot-card-3d.css";
 
 interface TarotCardViewProps {
@@ -368,7 +369,7 @@ export function TarotCardView({
           {cardData.vedic_graha && (
             <span className="text-3xs font-bold text-amber-950 bg-amber-100/90 border border-amber-300 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-2xs whitespace-nowrap">
               <Sparkles className="w-2.5 h-2.5 text-amber-600 fill-amber-600 shrink-0" />
-              <span>{cardData.vedic_graha}</span>
+              <span><PlanetText>{cardData.vedic_graha}</PlanetText></span>
             </span>
           )}
 

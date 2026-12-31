@@ -14,6 +14,7 @@ import {
   Volume2,
 } from "lucide-react";
 import type { AstrologyLanguage, NakshatraCalculateResult } from "@/types";
+import { PlanetText } from "@/components/astro/planet-text";
 import { toLocalizedDigits } from "@/lib/kundli-translations";
 
 function pickLang(en?: string | null, bn?: string | null, hi?: string | null, lang: AstrologyLanguage = "en"): string {
@@ -217,7 +218,7 @@ export function AbhijitKalachakraCard({
             {language === "bn" ? "অষ্টোত্তরী (১০৮ বছর)" : language === "hi" ? "अष्टोत्तरी (१०८ वर्ष)" : "Ashtottari Active"}
           </div>
           <div className="text-sm font-extrabold text-indigo-950 mt-1">
-            {abhijitStatus.ashtottari_active_lord || abhijitStatus.ashtottari_balance_planet} ({abhijitStatus.ashtottari_balance_text})
+            <PlanetText>{abhijitStatus.ashtottari_active_lord || abhijitStatus.ashtottari_balance_planet}</PlanetText> ({abhijitStatus.ashtottari_balance_text})
           </div>
         </div>
       </div>
@@ -285,7 +286,7 @@ export function AbhijitKalachakraCard({
                         }`}
                       >
                         <span className="text-stone-900">
-                          {m.lord_local} ({toLocalizedDigits(m.years, language)}y)
+                          <PlanetText>{m.lord_local}</PlanetText> ({toLocalizedDigits(m.years, language)}y)
                         </span>
                         <span className="text-2xs text-stone-600">{m.start} – {m.end}</span>
                       </div>
@@ -377,7 +378,7 @@ export function KalapurushaBodyNamaksharSection({
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 font-bold">
-                    <span className="text-stone-900">{al.role_local}: {al.planet_local}</span>
+                    <span className="text-stone-900">{al.role_local}: <PlanetText>{al.planet_local}</PlanetText></span>
                     <span className="text-3xs text-rose-800">
                       {pickLang(al.reason_en, al.reason_bn, al.reason_hi, language)}
                     </span>
@@ -414,7 +415,7 @@ export function KalapurushaBodyNamaksharSection({
 
           <div className="flex flex-wrap gap-2 text-2xs font-bold">
             <span className="rounded-lg bg-white px-2.5 py-1 border border-amber-200 text-stone-800">
-              {pickLang(namaksharSound.ruling_graha_en, namaksharSound.ruling_graha_bn, namaksharSound.ruling_graha_hi, language)}
+              <PlanetText>{pickLang(namaksharSound.ruling_graha_en, namaksharSound.ruling_graha_bn, namaksharSound.ruling_graha_hi, language)}</PlanetText>
             </span>
             <span className="rounded-lg bg-white px-2.5 py-1 border border-amber-200 text-stone-800">
               {pickLang(namaksharSound.sound_element_en, namaksharSound.sound_element_bn, namaksharSound.sound_element_hi, language)}
@@ -466,7 +467,7 @@ export function KalapurushaBodyNamaksharSection({
                 {namaksharSound.all_padas_resonance.map((pr) => (
                   <div key={pr.pada} className="rounded-lg bg-white/80 px-2.5 py-1.5 border border-amber-200/70">
                     <span className="font-bold text-stone-900">P{pr.pada}: &ldquo;{pr.syllable_local}&rdquo;</span>
-                    <span className="text-3xs text-stone-600 line-clamp-2">{pr.ruling_graha_local}</span>
+                    <span className="text-3xs text-stone-600 line-clamp-2"><PlanetText>{pr.ruling_graha_local}</PlanetText></span>
                   </div>
                 ))}
               </div>
@@ -742,7 +743,7 @@ export function OtherPlanetNakshatrasCard({
                       key={idx}
                       className="rounded-md bg-indigo-50 px-2 py-0.5 text-3xs font-bold text-indigo-800 border border-indigo-200"
                     >
-                      {occ}
+                      <PlanetText>{occ}</PlanetText>
                     </span>
                   ))}
                 </div>
@@ -760,7 +761,13 @@ export function OtherPlanetNakshatrasCard({
                     <p className="text-stone-800 leading-relaxed font-medium">{t.rule}</p>
                     {(t.because_local?.length ? t.because_local : t.because)?.[0] && (
                       <p className="text-2xs text-indigo-700 font-semibold">
-                        ↳ {(t.because_local?.length ? t.because_local : t.because).join(" · ")}
+                        ↳{" "}
+                        {(t.because_local?.length ? t.because_local : t.because).map((reason, i) => (
+                          <React.Fragment key={i}>
+                            {i > 0 && " · "}
+                            <PlanetText>{reason}</PlanetText>
+                          </React.Fragment>
+                        ))}
                       </p>
                     )}
                   </div>
@@ -868,7 +875,7 @@ export function KPNakshatraProfileCard({
                   {language === "bn" ? "স্টার লর্ড" : language === "hi" ? "स्टार लॉर्ड" : "Star Lord"}
                 </span>
                 <span className="text-xs font-extrabold text-stone-900">
-                  {pickLang(data.star_lord_en, data.star_lord_bn, data.star_lord_hi, language)}
+                  <PlanetText>{pickLang(data.star_lord_en, data.star_lord_bn, data.star_lord_hi, language)}</PlanetText>
                 </span>
                 <span className="block text-3xs font-semibold text-cyan-700 mt-0.5">
                   {fmtHouses(data.star_lord_houses)}
@@ -879,7 +886,7 @@ export function KPNakshatraProfileCard({
                   {language === "bn" ? "সাব-লর্ড" : language === "hi" ? "सब-लॉर्ड" : "Sub-Lord"}
                 </span>
                 <span className="text-xs font-extrabold text-cyan-950">
-                  {pickLang(data.sub_lord_en, data.sub_lord_bn, data.sub_lord_hi, language)}
+                  <PlanetText>{pickLang(data.sub_lord_en, data.sub_lord_bn, data.sub_lord_hi, language)}</PlanetText>
                 </span>
                 <span className="block text-3xs font-semibold text-cyan-800 mt-0.5">
                   {fmtHouses(data.sub_lord_houses)}
@@ -890,7 +897,7 @@ export function KPNakshatraProfileCard({
                   {language === "bn" ? "সাব-সাব" : language === "hi" ? "सब-सब" : "Sub-Sub"}
                 </span>
                 <span className="text-xs font-extrabold text-amber-950">
-                  {pickLang(data.sub_sub_lord_en, data.sub_sub_lord_bn, data.sub_sub_lord_hi, language)}
+                  <PlanetText>{pickLang(data.sub_sub_lord_en, data.sub_sub_lord_bn, data.sub_sub_lord_hi, language)}</PlanetText>
                 </span>
               </div>
             </div>
@@ -921,7 +928,7 @@ export function KPNakshatraProfileCard({
               {profile.planets_table.map((row) => (
                 <tr key={row.planet} className="hover:bg-cyan-50/30">
                   <td className="py-2.5 px-3 font-extrabold text-stone-900 whitespace-nowrap">
-                    {pickLang(row.planet_en, row.planet_bn, row.planet_hi, language)}
+                    <PlanetText>{pickLang(row.planet_en, row.planet_bn, row.planet_hi, language)}</PlanetText>
                     {row.is_retrograde ? <span className="ml-1 text-3xs text-rose-600">(R)</span> : null}
                   </td>
                   <td className="py-2.5 px-3 text-stone-700 whitespace-nowrap">
@@ -932,13 +939,13 @@ export function KPNakshatraProfileCard({
                     {pickLang(row.nakshatra_en, row.nakshatra_bn, row.nakshatra_hi, language)} · P{toLocalizedDigits(row.pada, language)}
                   </td>
                   <td className="py-2.5 px-3 font-bold text-indigo-800 whitespace-nowrap">
-                    {pickLang(row.star_lord_en, row.star_lord_bn, row.star_lord_hi, language)}
+                    <PlanetText>{pickLang(row.star_lord_en, row.star_lord_bn, row.star_lord_hi, language)}</PlanetText>
                   </td>
                   <td className="py-2.5 px-3 font-extrabold text-cyan-900 whitespace-nowrap">
-                    {pickLang(row.sub_lord_en, row.sub_lord_bn, row.sub_lord_hi, language)}
+                    <PlanetText>{pickLang(row.sub_lord_en, row.sub_lord_bn, row.sub_lord_hi, language)}</PlanetText>
                   </td>
                   <td className="py-2.5 px-3 font-bold text-amber-800 whitespace-nowrap">
-                    {pickLang(row.sub_sub_lord_en, row.sub_sub_lord_bn, row.sub_sub_lord_hi, language)}
+                    <PlanetText>{pickLang(row.sub_sub_lord_en, row.sub_sub_lord_bn, row.sub_sub_lord_hi, language)}</PlanetText>
                   </td>
                   <td className="py-2.5 px-3 text-2xs text-stone-600 min-w-[240px]">
                     {pickLang(row.script_en, row.script_bn, row.script_hi, language)}

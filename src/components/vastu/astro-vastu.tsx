@@ -15,6 +15,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { Button } from "@/components/ui";
 import { vastuApi } from "@/lib/api";
 import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
@@ -330,16 +331,16 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
           <div className="space-y-4 pt-2">
             <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 space-y-1.5 text-xs sm:text-sm">
               <div className="flex flex-wrap items-center gap-2 font-bold text-indigo-800 dark:text-indigo-300">
-                <span>Mahadasha: {chartResult.mahadasha_lord}</span>
-                {chartResult.antardasha_lord && <span>• Antardasha: {chartResult.antardasha_lord}</span>}
+                <span>Mahadasha: <PlanetText>{chartResult.mahadasha_lord}</PlanetText></span>
+                {chartResult.antardasha_lord && <span>• Antardasha: <PlanetText>{chartResult.antardasha_lord}</PlanetText></span>}
                 {chartResult.lagna_lord && (
                   <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-2xs">
-                    Lagna Lord: {chartResult.lagna_lord}
+                    Lagna Lord: <PlanetText>{chartResult.lagna_lord}</PlanetText>
                   </span>
                 )}
                 {chartResult.bhagya_lord && (
                   <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-2xs">
-                    9th Bhagyesh: {chartResult.bhagya_lord}
+                    9th Bhagyesh: <PlanetText>{chartResult.bhagya_lord}</PlanetText>
                   </span>
                 )}
               </div>
@@ -397,7 +398,7 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
                   : "bg-surface border-border/80 text-muted-foreground hover:text-foreground hover:bg-surface-muted"
               }`}
             >
-              <span>{rule.planet_name_bn}</span>
+              <span><PlanetText>{rule.planet_name_bn}</PlanetText></span>
               <span className="text-3xs opacity-75 font-normal">({rule.governing_direction.split(" ")[0]})</span>
             </button>
           );
@@ -414,7 +415,7 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
                 {t.activePlanetZone}
               </span>
               <h4 className="text-xl sm:text-2xl font-extrabold text-foreground">
-                {selectedRule.planet_name_bn}
+                <PlanetText>{selectedRule.planet_name_bn}</PlanetText>
               </h4>
             </div>
 

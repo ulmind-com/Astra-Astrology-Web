@@ -21,6 +21,7 @@ import {
   MapPinned,
   Sparkles,
 } from "lucide-react";
+import { PlanetText } from "@/components/astro/planet-text";
 import type { AstrologyLanguage, ClientSignProfile, KpReference } from "@/types";
 
 interface ClientRulesPanelProps {
@@ -257,7 +258,7 @@ export function ClientRulesPanel({
       <p className="mt-4 text-sm font-bold text-foreground">
         {localName}
         <span className="ml-2 text-xs font-semibold text-muted-foreground">
-          {active.name_sa} · {active.lord}
+          {active.name_sa} · <PlanetText>{active.lord}</PlanetText>
         </span>
       </p>
 

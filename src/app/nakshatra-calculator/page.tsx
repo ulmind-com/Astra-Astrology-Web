@@ -44,6 +44,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { Button } from "@/components/ui";
@@ -1297,7 +1298,7 @@ export default function NakshatraCalculatorPage() {
                     <div>
                       <div className="text-3xs text-slate-400 uppercase font-semibold">{ui.starLordLabel}</div>
                       <div className="text-sm font-bold text-amber-300">
-                        {translatePlanetName(result.star_lord, language)}
+                        <PlanetText>{translatePlanetName(result.star_lord, language)}</PlanetText>
                       </div>
                     </div>
                   </div>
@@ -1307,7 +1308,7 @@ export default function NakshatraCalculatorPage() {
                     <div>
                       <div className="text-3xs text-slate-400 uppercase font-semibold">{ui.kpSubLordLabel}</div>
                       <div className="text-sm font-bold text-indigo-200">
-                        {translatePlanetName(result.kp_sub_lord, language)}
+                        <PlanetText>{translatePlanetName(result.kp_sub_lord, language)}</PlanetText>
                       </div>
                     </div>
                   </div>
@@ -1920,11 +1921,11 @@ export default function NakshatraCalculatorPage() {
                         {language === "bn" ? "মহাদশা অধিপতি ও অবশিষ্ট কাল" : language === "hi" ? "महादशा स्वामी एवं शेष काल" : "Mahadasha Lord & Balance"}
                       </div>
                       <div className="text-xl sm:text-2xl font-black text-indigo-950">
-                        {language === "bn"
+                        <PlanetText>{language === "bn"
                           ? result.dasha_balance.balance_formatted_bn
                           : language === "hi"
                           ? result.dasha_balance.balance_formatted_hi
-                          : result.dasha_balance.balance_formatted_en}
+                          : result.dasha_balance.balance_formatted_en}</PlanetText>
                       </div>
                       <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
                         <span>
@@ -2572,7 +2573,7 @@ export default function NakshatraCalculatorPage() {
                     </p>
                   </div>
                   <div className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-2xs font-bold text-amber-900">
-                    <span>{n.lord[language]}</span>
+                    <span><PlanetText>{n.lord[language]}</PlanetText></span>
                   </div>
                 </div>
 

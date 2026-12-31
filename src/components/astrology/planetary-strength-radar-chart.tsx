@@ -11,6 +11,7 @@ import {
   Tooltip,
 } from "recharts";
 import type { PlanetaryDignityItem } from "@/types";
+import { PlanetText } from "@/components/astro/planet-text";
 import { toLocalizedDigits, translateRashiName } from "@/lib/kundli-translations";
 
 interface PlanetaryStrengthRadarChartProps {
@@ -124,7 +125,7 @@ export function PlanetaryStrengthRadarChart({
                   return (
                     <div className="rounded-xl border border-amber-300 bg-white/95 p-2.5 shadow-lg backdrop-blur-xs text-xs space-y-1">
                       <p className="font-bold text-amber-950 border-b border-amber-200 pb-1">
-                        {data.planet}
+                        <PlanetText>{data.planet}</PlanetText>
                       </p>
                       <p className="text-stone-700">
                         <span className="font-semibold text-amber-900">

@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { PlanetText } from "@/components/astro/planet-text";
 import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 interface ZodiacSign {
@@ -306,7 +307,7 @@ export function ZodiacSideScroll() {
                 <div className="mt-4 pt-3.5 border-t border-[#fde9dc] text-xs">
                   <div className="flex items-center justify-between text-[#5c5156]">
                     <span className="text-muted-foreground font-medium">Ruler:</span>
-                    <span className="font-semibold text-[#1d1a1c]">{sign.ruler}</span>
+                    <span className="font-semibold text-[#1d1a1c]"><PlanetText>{sign.ruler}</PlanetText></span>
                   </div>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {sign.traits.map((trait) => (

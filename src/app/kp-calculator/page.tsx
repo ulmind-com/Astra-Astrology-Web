@@ -41,6 +41,7 @@ import {
   Target,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { astrologyApi } from "@/lib/api";
@@ -1027,7 +1028,7 @@ export default function KPCalculatorPage() {
                           key={`untenanted-badge-${p}`}
                           className="px-2.5 py-0.5 rounded-md text-2xs font-extrabold bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-2xs"
                         >
-                          {translateKPPlanet(p, language)} ★
+                          <PlanetText>{translateKPPlanet(p, language)}</PlanetText> ★
                         </span>
                       ))}
                     </div>
@@ -1057,7 +1058,7 @@ export default function KPCalculatorPage() {
                     </div>
                     <h3 className="text-base font-extrabold text-slate-900">{fq.title}</h3>
                     <p className="text-xs text-slate-700">
-                      {language === "bn" ? "কাস্প" : language === "hi" ? "कस्प" : "Cusp"} {toLocalizedDigits(fq.primary_cusp, language)}: <strong>{fq.csl}</strong> → {fq.csl_star} → {fq.csl_sub}
+                      {language === "bn" ? "কাস্প" : language === "hi" ? "कस्प" : "Cusp"} {toLocalizedDigits(fq.primary_cusp, language)}: <strong><PlanetText>{fq.csl}</PlanetText></strong> → <PlanetText>{fq.csl_star}</PlanetText> → <PlanetText>{fq.csl_sub}</PlanetText>
                       {fq.book_note ? ` · ${fq.book_note}` : ""}
                     </p>
                   </div>
@@ -1223,25 +1224,25 @@ export default function KPCalculatorPage() {
                       <div className="bg-white p-3 rounded-xl border border-amber-200">
                         <span className="text-slate-500 font-medium">{ui.ascendantSignLabel}</span>
                         <div className="text-sm font-extrabold text-slate-800">
-                          {translateKPSign(result.horary_details.sign, language)} ({translateKPPlanet(result.horary_details.sign_lord, language)})
+                          {translateKPSign(result.horary_details.sign, language)} (<PlanetText>{translateKPPlanet(result.horary_details.sign_lord, language)}</PlanetText>)
                         </div>
                       </div>
                       <div className="bg-white p-3 rounded-xl border border-amber-200">
                         <span className="text-slate-500 font-medium">{ui.lagnaStarLord}:</span>
                         <div className="text-sm font-extrabold text-amber-800">
-                          {translateKPPlanet(result.horary_details.star_lord, language)}
+                          <PlanetText>{translateKPPlanet(result.horary_details.star_lord, language)}</PlanetText>
                         </div>
                       </div>
                       <div className="bg-white p-3 rounded-xl border border-amber-200">
                         <span className="text-slate-500 font-medium">{ui.lagnaSubLord}:</span>
                         <div className="text-sm font-extrabold text-amber-900">
-                          {translateKPPlanet(result.horary_details.sub_lord, language)}
+                          <PlanetText>{translateKPPlanet(result.horary_details.sub_lord, language)}</PlanetText>
                         </div>
                       </div>
                       <div className="bg-white p-3 rounded-xl border border-amber-200">
                         <span className="text-slate-500 font-medium">{ui.subSubLordCol} (SSL):</span>
                         <div className="text-sm font-extrabold text-slate-900">
-                          {translateKPPlanet(result.horary_details.sub_sub_lord, language) || "-"}
+                          <PlanetText>{translateKPPlanet(result.horary_details.sub_sub_lord, language) || "-"}</PlanetText>
                         </div>
                       </div>
                     </div>
@@ -1305,7 +1306,7 @@ export default function KPCalculatorPage() {
                         {result.planet_significators?.map((ps) => (
                           <tr key={`planet-sig-${ps.planet}`} className="hover:bg-amber-50/50 transition-colors">
                             <td className="py-3 px-4 font-extrabold text-slate-900">
-                              {translateKPPlanet(ps.planet, language)}
+                              <PlanetText>{translateKPPlanet(ps.planet, language)}</PlanetText>
                             </td>
                             <td className="py-3 px-4 font-mono font-bold text-amber-800">
                               {ps.level_a.length > 0 ? ps.level_a.map((h) => toLocalizedDigits(h, language)).join(", ") : "-"}
@@ -1362,16 +1363,16 @@ export default function KPCalculatorPage() {
                               {ui.housePrefix} {toLocalizedDigits(hs.house, language)}
                             </td>
                             <td className="py-3 px-4 font-bold text-amber-800">
-                              {hs.level_a.length > 0 ? hs.level_a.map((p) => translateKPPlanet(p, language)).join(", ") : "-"}
+                              <PlanetText>{hs.level_a.length > 0 ? hs.level_a.map((p) => translateKPPlanet(p, language)).join(", ") : "-"}</PlanetText>
                             </td>
                             <td className="py-3 px-4 font-bold text-slate-700">
-                              {hs.level_b.length > 0 ? hs.level_b.map((p) => translateKPPlanet(p, language)).join(", ") : "-"}
+                              <PlanetText>{hs.level_b.length > 0 ? hs.level_b.map((p) => translateKPPlanet(p, language)).join(", ") : "-"}</PlanetText>
                             </td>
                             <td className="py-3 px-4 font-bold text-slate-600">
-                              {hs.level_c.length > 0 ? hs.level_c.map((p) => translateKPPlanet(p, language)).join(", ") : "-"}
+                              <PlanetText>{hs.level_c.length > 0 ? hs.level_c.map((p) => translateKPPlanet(p, language)).join(", ") : "-"}</PlanetText>
                             </td>
                             <td className="py-3 px-4 font-bold text-slate-500">
-                              {hs.level_d.length > 0 ? hs.level_d.map((p) => translateKPPlanet(p, language)).join(", ") : "-"}
+                              <PlanetText>{hs.level_d.length > 0 ? hs.level_d.map((p) => translateKPPlanet(p, language)).join(", ") : "-"}</PlanetText>
                             </td>
                           </tr>
                         ))}
@@ -1426,8 +1427,8 @@ export default function KPCalculatorPage() {
                                 </h3>
                                 <div className="text-2xs text-slate-500">
                                   {ui.primaryCusp} {toLocalizedDigits(ev.primary_cusp, language)} • {ui.cslLabel}{" "}
-                                  <strong className="text-slate-800">{translateKPPlanet(ev.cuspal_sub_lord, language)}</strong>{" "}
-                                  ({ui.starLabel} {translateKPPlanet(ev.csl_star_lord, language) || "-"})
+                                  <strong className="text-slate-800"><PlanetText>{translateKPPlanet(ev.cuspal_sub_lord, language)}</PlanetText></strong>{" "}
+                                  ({ui.starLabel} <PlanetText>{translateKPPlanet(ev.csl_star_lord, language) || "-"}</PlanetText>)
                                 </div>
                               </div>
                             </div>
@@ -1547,13 +1548,13 @@ export default function KPCalculatorPage() {
                             <td className="py-3 px-4 font-semibold text-slate-800">
                               {translateKPSign(c.sign, language)}
                             </td>
-                            <td className="py-3 px-4 font-bold text-slate-700">{translateKPPlanet(c.sign_lord, language)}</td>
-                            <td className="py-3 px-4 font-bold text-amber-700">{translateKPPlanet(c.star_lord, language)}</td>
+                            <td className="py-3 px-4 font-bold text-slate-700"><PlanetText>{translateKPPlanet(c.sign_lord, language)}</PlanetText></td>
+                            <td className="py-3 px-4 font-bold text-amber-700"><PlanetText>{translateKPPlanet(c.star_lord, language)}</PlanetText></td>
                             <td className="py-3 px-4 font-extrabold text-amber-900 bg-amber-50/80">
-                              {translateKPPlanet(c.sub_lord, language)}
+                              <PlanetText>{translateKPPlanet(c.sub_lord, language)}</PlanetText>
                             </td>
                             <td className="py-3 px-4 font-extrabold text-indigo-900 bg-indigo-50/50">
-                              {translateKPPlanet(c.sub_sub_lord, language) || "-"}
+                              <PlanetText>{translateKPPlanet(c.sub_sub_lord, language) || "-"}</PlanetText>
                             </td>
                           </tr>
                         ))}
@@ -1591,7 +1592,7 @@ export default function KPCalculatorPage() {
                         {result.planets.map((p) => (
                           <tr key={`planet-pos-${p.name}`} className="hover:bg-amber-50/50 transition-colors">
                             <td className="py-3 px-4 font-bold text-slate-900 flex items-center gap-1.5">
-                              <span>{translateKPPlanet(p.name, language)}</span>
+                              <span><PlanetText>{translateKPPlanet(p.name, language)}</PlanetText></span>
                               <span className="text-3xs text-slate-400">({p.code})</span>
                             </td>
                             <td className="py-3 px-4">
@@ -1611,13 +1612,13 @@ export default function KPCalculatorPage() {
                             <td className="py-3 px-4 font-semibold text-slate-800">
                               {translateKPSign(p.sign, language)}
                             </td>
-                            <td className="py-3 px-4 font-bold text-slate-700">{translateKPPlanet(p.sign_lord, language)}</td>
-                            <td className="py-3 px-4 font-bold text-amber-700">{translateKPPlanet(p.star_lord, language)}</td>
+                            <td className="py-3 px-4 font-bold text-slate-700"><PlanetText>{translateKPPlanet(p.sign_lord, language)}</PlanetText></td>
+                            <td className="py-3 px-4 font-bold text-amber-700"><PlanetText>{translateKPPlanet(p.star_lord, language)}</PlanetText></td>
                             <td className="py-3 px-4 font-extrabold text-amber-900 bg-amber-50/80">
-                              {translateKPPlanet(p.sub_lord, language)}
+                              <PlanetText>{translateKPPlanet(p.sub_lord, language)}</PlanetText>
                             </td>
                             <td className="py-3 px-4 font-extrabold text-indigo-900 bg-indigo-50/50">
-                              {translateKPPlanet(p.sub_sub_lord, language) || "-"}
+                              <PlanetText>{translateKPPlanet(p.sub_sub_lord, language) || "-"}</PlanetText>
                             </td>
                             <td className="py-3 px-4">
                               {p.is_untenanted ? (
@@ -1657,7 +1658,7 @@ export default function KPCalculatorPage() {
                     <div className="flex flex-wrap gap-1.5 pt-2">
                       {result.ruling_planets_dob.fruitful_planets?.map((fp) => (
                         <span key={`fp-${fp}`} className="px-3 py-1 rounded-lg text-xs font-black bg-emerald-600 text-white shadow-2xs">
-                          {translateKPPlanet(fp, language)} ✓
+                          <PlanetText>{translateKPPlanet(fp, language)}</PlanetText> ✓
                         </span>
                       ))}
                       {(!result.ruling_planets_dob.fruitful_planets || result.ruling_planets_dob.fruitful_planets.length === 0) && (
@@ -1677,7 +1678,7 @@ export default function KPCalculatorPage() {
                     <div className="flex flex-wrap gap-1.5 pt-2">
                       {result.ruling_planets_dob.discarded_planets?.map((dp) => (
                         <span key={`dp-${dp}`} className="px-3 py-1 rounded-lg text-xs font-black bg-rose-600 text-white shadow-2xs">
-                          {translateKPPlanet(dp, language)} ✕
+                          <PlanetText>{translateKPPlanet(dp, language)}</PlanetText> ✕
                         </span>
                       ))}
                       {(!result.ruling_planets_dob.discarded_planets || result.ruling_planets_dob.discarded_planets.length === 0) && (
@@ -1704,43 +1705,43 @@ export default function KPCalculatorPage() {
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.lagnaSignLord}</span>
                           <span className="font-extrabold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-                            {translateKPPlanet(result.ruling_planets_dob.lagna_rashi_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_dob.lagna_rashi_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.lagnaStarLord}</span>
                           <span className="font-extrabold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-                            {translateKPPlanet(result.ruling_planets_dob.lagna_nakshatra_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_dob.lagna_nakshatra_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.lagnaSubLord}</span>
                           <span className="font-extrabold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-                            {translateKPPlanet(result.ruling_planets_dob.lagna_sub_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_dob.lagna_sub_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.moonSignLord}</span>
                           <span className="font-extrabold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-                            {translateKPPlanet(result.ruling_planets_dob.moon_rashi_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_dob.moon_rashi_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.moonStarLord}</span>
                           <span className="font-extrabold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-                            {translateKPPlanet(result.ruling_planets_dob.moon_nakshatra_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_dob.moon_nakshatra_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.moonSubLord}</span>
                           <span className="font-extrabold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-                            {translateKPPlanet(result.ruling_planets_dob.moon_sub_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_dob.moon_sub_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.dayLordLabel}</span>
                           <span className="font-extrabold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md border border-amber-200">
-                            {translateKPPlanet(result.ruling_planets_dob.day_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_dob.day_lord, language)}</PlanetText>
                           </span>
                         </div>
                       </div>
@@ -1755,43 +1756,43 @@ export default function KPCalculatorPage() {
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.lagnaSignLord}</span>
                           <span className="font-extrabold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">
-                            {translateKPPlanet(result.ruling_planets_casting.lagna_rashi_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_casting.lagna_rashi_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.lagnaStarLord}</span>
                           <span className="font-extrabold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">
-                            {translateKPPlanet(result.ruling_planets_casting.lagna_nakshatra_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_casting.lagna_nakshatra_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.lagnaSubLord}</span>
                           <span className="font-extrabold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">
-                            {translateKPPlanet(result.ruling_planets_casting.lagna_sub_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_casting.lagna_sub_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.moonSignLord}</span>
                           <span className="font-extrabold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">
-                            {translateKPPlanet(result.ruling_planets_casting.moon_rashi_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_casting.moon_rashi_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.moonStarLord}</span>
                           <span className="font-extrabold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">
-                            {translateKPPlanet(result.ruling_planets_casting.moon_nakshatra_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_casting.moon_nakshatra_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.moonSubLord}</span>
                           <span className="font-extrabold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">
-                            {translateKPPlanet(result.ruling_planets_casting.moon_sub_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_casting.moon_sub_lord, language)}</PlanetText>
                           </span>
                         </div>
                         <div className="py-2.5 flex justify-between items-center">
                           <span className="font-semibold text-slate-600">{ui.dayLordLabel}</span>
                           <span className="font-extrabold text-slate-800 bg-slate-100 px-2.5 py-1 rounded-md border border-slate-200">
-                            {translateKPPlanet(result.ruling_planets_casting.day_lord, language)}
+                            <PlanetText>{translateKPPlanet(result.ruling_planets_casting.day_lord, language)}</PlanetText>
                           </span>
                         </div>
                       </div>
@@ -1824,13 +1825,13 @@ export default function KPCalculatorPage() {
                           {ui.badhakaHouseLabel}: {toLocalizedDigits(result.badhaka_maraka.badhaka_house, language)} ({translateKPSign(result.badhaka_maraka.badhaka_sign, language)})
                         </div>
                         <div className="text-xs text-slate-700">
-                          <strong>{ui.badhakaLordLabel}:</strong> {translateKPPlanet(result.badhaka_maraka.badhaka_lord, language)}
+                          <strong>{ui.badhakaLordLabel}:</strong> <PlanetText>{translateKPPlanet(result.badhaka_maraka.badhaka_lord, language)}</PlanetText>
                         </div>
                         <div className="text-xs text-slate-700">
                           <strong>{ui.badhakaConnectedLabel}:</strong>{" "}
-                          {result.badhaka_maraka.badhaka_planets.length > 0
+                          <PlanetText>{result.badhaka_maraka.badhaka_planets.length > 0
                             ? result.badhaka_maraka.badhaka_planets.map(p => translateKPPlanet(p, language)).join(", ")
-                            : ui.noneText}
+                            : ui.noneText}</PlanetText>
                         </div>
                       </div>
 
@@ -1840,13 +1841,13 @@ export default function KPCalculatorPage() {
                           {ui.marakaHousesHeading}
                         </div>
                         <div className="text-xs text-slate-700">
-                          <strong>{ui.marakaLordsLabel}:</strong> {result.badhaka_maraka.maraka_lords.map(p => translateKPPlanet(p, language)).join(", ")}
+                          <strong>{ui.marakaLordsLabel}:</strong> <PlanetText>{result.badhaka_maraka.maraka_lords.map(p => translateKPPlanet(p, language)).join(", ")}</PlanetText>
                         </div>
                         <div className="text-xs text-slate-700">
                           <strong>{ui.marakaConnectedLabel}:</strong>{" "}
-                          {result.badhaka_maraka.maraka_planets.length > 0
+                          <PlanetText>{result.badhaka_maraka.maraka_planets.length > 0
                             ? result.badhaka_maraka.maraka_planets.map(p => translateKPPlanet(p, language)).join(", ")
-                            : ui.noneText}
+                            : ui.noneText}</PlanetText>
                         </div>
                       </div>
                     </div>
@@ -1884,7 +1885,7 @@ export default function KPCalculatorPage() {
                         {result.aspects?.map((asp, idx) => (
                           <tr key={`aspect-${asp.planet_1}-${asp.planet_2}-${idx}`} className="hover:bg-amber-50/50 transition-colors">
                             <td className="py-3 px-4 font-extrabold text-slate-900 whitespace-nowrap">
-                              {translateKPPlanet(asp.planet_1, language)} ↔ {translateKPPlanet(asp.planet_2, language)}
+                              <PlanetText>{translateKPPlanet(asp.planet_1, language)}</PlanetText> ↔ <PlanetText>{translateKPPlanet(asp.planet_2, language)}</PlanetText>
                             </td>
                             <td className="py-3 px-4 font-bold text-amber-800 whitespace-nowrap">
                               <span className="mr-1 text-sm font-black">{asp.aspect_symbol}</span>
@@ -1939,7 +1940,7 @@ export default function KPCalculatorPage() {
                           <div className="flex items-center gap-2">
                             <Flame className="w-5 h-5 text-amber-500" />
                             <h3 className="text-sm font-black text-slate-900">
-                              {translateKPPlanet(rem.planet, language)} {ui.remedySuffix}
+                              <PlanetText>{translateKPPlanet(rem.planet, language)}</PlanetText> {ui.remedySuffix}
                             </h3>
                           </div>
                           <span className="px-2.5 py-0.5 rounded-full text-3xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
@@ -2009,7 +2010,7 @@ export default function KPCalculatorPage() {
                               <div>
                                 <div className="flex items-center gap-2">
                                   <span className="text-sm sm:text-base font-extrabold text-slate-900">
-                                    {translateKPPlanet(md.lord, language)} {ui.mahadashaTitle}
+                                    <PlanetText>{translateKPPlanet(md.lord, language)}</PlanetText> {ui.mahadashaTitle}
                                   </span>
                                   <span className="text-xs font-semibold text-slate-500">
                                     ({translateKPDuration(md.duration, language)})
@@ -2122,7 +2123,7 @@ export default function KPCalculatorPage() {
                                           <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                                         )}
                                         <span className="font-bold text-slate-800">
-                                          {translateKPPlanet(ad.lord, language)} {ui.antardashaTitle}
+                                          <PlanetText>{translateKPPlanet(ad.lord, language)}</PlanetText> {ui.antardashaTitle}
                                         </span>
                                         {ad.is_current && (
                                           <span className="px-2 py-0.5 rounded-full text-4xs font-black bg-amber-500 text-white">
@@ -2149,7 +2150,7 @@ export default function KPCalculatorPage() {
                                               }`}
                                             >
                                               <span className="flex items-center gap-1 font-semibold text-slate-800">
-                                                <span>{translateKPPlanet(pd.lord, language)}</span>
+                                                <span><PlanetText>{translateKPPlanet(pd.lord, language)}</PlanetText></span>
                                                 {pd.is_current && (
                                                   <span className="text-4xs font-black text-amber-700">
                                                     {ui.activeDot}

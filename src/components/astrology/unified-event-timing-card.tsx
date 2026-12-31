@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Calendar, CheckCircle2, Sparkles, Target, AlertTriangle } from "lucide-react";
+import { PlanetText } from "@/components/astro/planet-text";
 import type { UnifiedEventTimingItem } from "@/types";
 
 interface Props {
@@ -93,7 +94,7 @@ export function UnifiedEventTimingCard({ items, language }: Props) {
 
               <div className="flex flex-wrap gap-1.5 text-2xs">
                 <span className="rounded-lg bg-white border border-amber-200/80 px-2 py-0.5 font-semibold text-[#2D1A10]">
-                  CSL H{item.primary_cusp}: {item.cuspal_sub_lord_local || item.cuspal_sub_lord}
+                  CSL H{item.primary_cusp}: <PlanetText>{item.cuspal_sub_lord_local || item.cuspal_sub_lord}</PlanetText>
                 </span>
                 {item.sav_strength && (
                   <span className="rounded-lg bg-white border border-amber-200/80 px-2 py-0.5 font-semibold text-[#574133]">
@@ -123,8 +124,13 @@ export function UnifiedEventTimingCard({ items, language }: Props) {
                         className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/90 border border-amber-200/70 px-2.5 py-1.5 text-2xs"
                       >
                         <span className="font-bold text-[#2D1A10]">
-                          {w.md_lord_local || w.md_lord} / {w.ad_lord_local || w.ad_lord}
-                          {w.pd_lord ? ` / ${w.pd_lord_local || w.pd_lord}` : ""}
+                          <PlanetText>{w.md_lord_local || w.md_lord}</PlanetText> / <PlanetText>{w.ad_lord_local || w.ad_lord}</PlanetText>
+                          {w.pd_lord ? (
+                            <>
+                              {" "}
+                              / <PlanetText>{w.pd_lord_local || w.pd_lord}</PlanetText>
+                            </>
+                          ) : null}
                         </span>
                         <span className="font-mono text-[#574133]">
                           {w.start_date} → {w.end_date}

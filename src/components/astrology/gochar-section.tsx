@@ -16,6 +16,7 @@ import {
   Orbit,
 } from "lucide-react";
 import { astrologyApi } from "@/lib/api";
+import { PlanetText } from "@/components/astro/planet-text";
 import { KundliDateInput } from "@/components/astrology/birth-datetime-inputs";
 import { KundliDiamondChart } from "@/components/astrology/kundli-diamond-chart";
 import { LockedHeadingSection } from "@/components/astrology/preview-lock-gate";
@@ -265,10 +266,10 @@ export function GocharSection({
           {p.vedha_by.length > 0 && (
             <span className="text-2xs text-amber-700">
               {t.vedhaPrefix}{" "}
-              {(p.vedha_by_local && p.vedha_by_local.length > 0
+              <PlanetText>{(p.vedha_by_local && p.vedha_by_local.length > 0
                 ? p.vedha_by_local
                 : p.vedha_by.map((q) => overlayPlanetName(q, language))
-              ).join(", ")}
+              ).join(", ")}</PlanetText>
             </span>
           )}
         </div>
@@ -468,10 +469,13 @@ export function GocharSection({
                       ? "दशा × गोचर समन्वय निर्णय"
                       : "Dasha × Gochar Synergy Verdict"}{" "}
                   <span className="text-xs font-sans font-semibold text-amber-800 ml-1">
-                    ({data.dasha_gochar_synergy.mahadasha_lord_local}
-                    {data.dasha_gochar_synergy.antardasha_lord_local
-                      ? `–${data.dasha_gochar_synergy.antardasha_lord_local}`
-                      : ""})
+                    (<PlanetText>{data.dasha_gochar_synergy.mahadasha_lord_local}</PlanetText>
+                    {data.dasha_gochar_synergy.antardasha_lord_local ? (
+                      <>
+                        –<PlanetText>{data.dasha_gochar_synergy.antardasha_lord_local}</PlanetText>
+                      </>
+                    ) : null}
+                    )
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 text-2xs font-mono">
@@ -619,7 +623,7 @@ export function GocharSection({
                     <tr key={p.name} className="hover:bg-amber-50/30 transition-colors">
                       <td className="py-3 px-4 font-semibold text-[#2D1A10] whitespace-nowrap">
                         <div>
-                          {pickLang(p.name, p.name_bn, p.name_hi)}
+                          <PlanetText>{pickLang(p.name, p.name_bn, p.name_hi)}</PlanetText>
                           {p.is_retrograde && (
                             <span className="ml-1.5 rounded bg-rose-100 px-1.5 py-0.5 text-3xs font-bold text-rose-700">
                               R
@@ -655,7 +659,7 @@ export function GocharSection({
                           {p.kakshya_lord ? (
                             <span className="ml-1.5 font-medium">
                               · {language === "bn" ? "কক্ষ্যা" : language === "hi" ? "कक्ष्या" : "Kakshya"}:{" "}
-                              {pickLang(p.kakshya_lord, p.kakshya_lord_bn || "", p.kakshya_lord_hi || "")}
+                              <PlanetText>{pickLang(p.kakshya_lord, p.kakshya_lord_bn || "", p.kakshya_lord_hi || "")}</PlanetText>
                               {p.kakshya_has_bindu === true ? " ✓" : p.kakshya_has_bindu === false ? " ·0" : ""}
                             </span>
                           ) : null}
@@ -771,7 +775,7 @@ export function GocharSection({
                     <tbody className="divide-y divide-amber-100">
                       {data.bav_table.map((row) => (
                         <tr key={row.planet}>
-                          <td className="py-1.5 px-2 text-left font-semibold text-[#2D1A10]">{row.planet_local}</td>
+                          <td className="py-1.5 px-2 text-left font-semibold text-[#2D1A10]"><PlanetText>{row.planet_local}</PlanetText></td>
                           {row.bindus.map((b, i) => (
                             <td key={i} className={`py-1.5 px-1.5 font-mono ${b >= 5 ? "font-bold text-emerald-700" : b <= 2 ? "text-rose-700" : "text-[#3B2314]"}`}>
                               {b}
@@ -832,10 +836,10 @@ export function GocharSection({
                     <div key={`ks-${ks.planet}`} className="rounded-xl border border-amber-200/70 bg-amber-50/20 p-3 space-y-2 text-xs">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-[#2D1A10]">
-                          {ks.planet_local} · {ks.sign_local} ({ks.degree_in_sign.toFixed(1)}°)
+                          <PlanetText>{ks.planet_local}</PlanetText> · {ks.sign_local} ({ks.degree_in_sign.toFixed(1)}°)
                         </span>
                         <span className="text-2xs font-semibold text-amber-900">
-                          {ks.current_kakshya_lord}{" "}
+                          <PlanetText>{ks.current_kakshya_lord}</PlanetText>{" "}
                           {ks.current_has_bindu
                             ? language === "bn" ? "✓ বিন্দু" : language === "hi" ? "✓ बिंदु" : "✓ Bindu"
                             : ks.current_has_bindu === false
@@ -847,7 +851,7 @@ export function GocharSection({
                         {ks.slots.map((sl) => (
                           <div
                             key={`${ks.planet}-sl-${sl.kakshya_idx}`}
-                            className={`rounded-lg px-1.5 py-1 text-center border text-3xs ${
+                            className={`rounded-lg px-0.5 py-1 text-center border text-3xs ${
                               sl.is_current
                                 ? "border-amber-600 bg-amber-100 font-bold text-[#2D1A10]"
                                 : sl.has_bindu
@@ -855,7 +859,7 @@ export function GocharSection({
                                   : "border-amber-100 bg-white/70 text-[#6E5345]"
                             }`}
                           >
-                            <div className="line-clamp-2">{sl.lord_local}</div>
+                            <div className="truncate"><PlanetText stacked>{sl.lord_local}</PlanetText></div>
                             <div className="font-mono text-4xs">{sl.has_bindu ? "✓" : "·"}</div>
                           </div>
                         ))}
@@ -896,7 +900,7 @@ export function GocharSection({
                   >
                     <div>
                       <div className="text-xs font-bold text-[#2D1A10]">
-                        {pickLang(ing.planet, ing.planet_bn, ing.planet_hi)} →{" "}
+                        <PlanetText>{pickLang(ing.planet, ing.planet_bn, ing.planet_hi)}</PlanetText> →{" "}
                         {pickLang(ing.to_sign_name, ing.to_sign_bn, ing.to_sign_hi)}
                         {ing.is_retrograde ? " (R)" : ""}
                       </div>
@@ -946,7 +950,7 @@ export function GocharSection({
                   >
                     <div>
                       <div className="font-bold text-[#2D1A10]">
-                        {pickLang(st.planet, st.planet_bn, st.planet_hi)} · {st.motion_label}
+                        <PlanetText>{pickLang(st.planet, st.planet_bn, st.planet_hi)}</PlanetText> · {st.motion_label}
                       </div>
                       <div className="text-2xs font-mono text-[#6E5345] mt-0.5">
                         {st.local_date} · {pickLang(st.sign_name, st.sign_bn, st.sign_hi)} {st.degree_in_sign.toFixed(1)}°
@@ -977,7 +981,7 @@ export function GocharSection({
                   >
                     <div>
                       <div className="font-bold text-[#2D1A10]">
-                        {pickLang(ni.planet, ni.planet_bn, ni.planet_hi)} →{" "}
+                        <PlanetText>{pickLang(ni.planet, ni.planet_bn, ni.planet_hi)}</PlanetText> →{" "}
                         {pickLang(ni.nakshatra, ni.nakshatra_bn, ni.nakshatra_hi)} (P{ni.pada})
                       </div>
                       <div className="text-2xs font-mono text-[#6E5345] mt-0.5">
@@ -1048,7 +1052,7 @@ export function GocharSection({
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-bold text-emerald-800">{ev.event}</span>
                         <span className="rounded-full bg-emerald-50 border border-emerald-200 px-2 py-0.5 text-3xs font-mono text-emerald-700">
-                          {ev.trigger}
+                          <PlanetText>{ev.trigger}</PlanetText>
                         </span>
                       </div>
                       <p className="text-xs text-[#574133] leading-relaxed">{ev.description}</p>
@@ -1080,7 +1084,7 @@ export function GocharSection({
                   <div key={`mw-${idx}`} className="rounded-xl border border-rose-200 bg-rose-50/40 p-3.5 space-y-1 text-xs">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-rose-900">{mw.title}</span>
-                      <span className="rounded-full bg-white px-2 py-0.5 text-3xs font-mono text-rose-700 border border-rose-200">{mw.trigger}</span>
+                      <span className="rounded-full bg-white px-2 py-0.5 text-3xs font-mono text-rose-700 border border-rose-200"><PlanetText>{mw.trigger}</PlanetText></span>
                     </div>
                     <p className="text-[#4A3222] leading-relaxed">{mw.guidance}</p>
                   </div>
@@ -1089,7 +1093,7 @@ export function GocharSection({
                   <div key={`rm-${idx}`} className="rounded-xl border border-amber-200 bg-white/90 p-3.5 space-y-1.5 text-xs">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-[#2D1A10]">{rm.title}</span>
-                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-3xs font-mono text-amber-900 border border-amber-200">{rm.trigger}</span>
+                      <span className="rounded-full bg-amber-50 px-2 py-0.5 text-3xs font-mono text-amber-900 border border-amber-200"><PlanetText>{rm.trigger}</PlanetText></span>
                     </div>
                     <p className="text-[#4A3222] leading-relaxed">{rm.remedy}</p>
                     {rm.vastu_tip && (
@@ -1303,7 +1307,7 @@ function BnnFiveYearTimeline({
                     {WINDOW_STRENGTH[w.strength]?.[language] ?? w.strength}
                   </span>
                   <span className="rounded-md bg-amber-100/80 px-2 py-0.5 font-semibold text-amber-950">
-                    {w.trigger}
+                    <PlanetText>{w.trigger}</PlanetText>
                   </span>
                   {w.dasha_context && (
                     <span className="rounded-md bg-slate-100 px-2 py-0.5 font-semibold text-slate-700">
@@ -1374,8 +1378,8 @@ function BnnOverlayCard({ ov, language }: { ov: GocharLagnaOverlayItem; language
     <div className="rounded-xl border border-amber-200/70 bg-white/90 p-3 text-xs space-y-1.5">
       <div className="flex flex-wrap items-center gap-1.5 font-bold text-[#2D1A10]">
         <span>
-          {overlayPlanetName(ov.transit_planet, language)} → {natalWord}{" "}
-          {overlayPlanetName(ov.natal_planet, language)}
+          <PlanetText>{overlayPlanetName(ov.transit_planet, language)}</PlanetText> → {natalWord}{" "}
+          <PlanetText>{overlayPlanetName(ov.natal_planet, language)}</PlanetText>
         </span>
         <span className="font-mono text-3xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
           {ov.relation_label || ov.relation}

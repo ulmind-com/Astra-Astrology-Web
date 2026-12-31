@@ -5,6 +5,7 @@ import { FaFacebookF, FaGooglePlay, FaInstagram, FaLinkedinIn, FaYoutube } from 
 import Image from "next/image";
 import "./site-footer.css";
 import Link from "next/link";
+import { PLANET_CREDIT } from "@/components/annual/planet-art";
 import { Year } from "@/components/ui";
 import { AppWaitlistModal, PLAY_STORE_URL } from "@/components/home/app-waitlist-modal";
 import { useLanguage } from "@/providers/language-provider";
@@ -309,7 +310,8 @@ export function SiteFooter() {
             {storeButton()}
           </div>
           <p className="dlf-brand__copy">
-            © <Year /> DivinLink. {pick(language, "All rights reserved.", "সর্বস্বত্ব সংরক্ষিত।", "सर्वाधिकार सुरक्षित।")}
+            © <Year /> DivinLink. {pick(language, "All rights reserved.", "সর্বস্বত্ব সংরক্ষিত।", "सर्वाधिकार सुरक्षित।")}{" "}
+            {pick(language, "Planet pictures", "গ্রহের ছবি", "ग्रहों के चित्र")}: {PLANET_CREDIT}
           </p>
           <p className="dlf-brand__note">
             {pick(

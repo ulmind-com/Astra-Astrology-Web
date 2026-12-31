@@ -23,6 +23,7 @@ import {
   Star,
 } from "lucide-react";
 
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { LoadingBlock } from "@/components/ui";
@@ -420,7 +421,7 @@ export default function PanchangPage() {
                     <span>
                       {pick(lang, "Vara Lord: ", "বারাধিপতি: ", "वार स्वामी: ")}
                       <strong className="text-emerald-100 font-bold">
-                        {localizeGraha(horoscopeData.vara_lord, lang)}
+                        <PlanetText>{localizeGraha(horoscopeData.vara_lord, lang)}</PlanetText>
                       </strong>
                     </span>
                   </div>
@@ -1504,7 +1505,7 @@ export default function PanchangPage() {
                             {pick(lang, "5. VARA · PLANETARY RULER", "৫. বার · বারাধিপতি গ্রহ", "५. वार · दिन के स्वामी")}
                           </span>
                           <span className="rounded-full bg-amber-500/15 text-amber-950 font-bold text-3xs px-2.5 py-0.5 border border-amber-500/25">
-                            {localizeGraha(horoscopeData.vara_lord, lang)}
+                            <PlanetText>{localizeGraha(horoscopeData.vara_lord, lang)}</PlanetText>
                           </span>
                         </div>
                         <h3 className="font-display text-xl font-bold text-slate-900">
@@ -1807,7 +1808,7 @@ export default function PanchangPage() {
                                 {lag.sign_name}
                               </span>
                               <span className="text-2xs text-slate-500">
-                                {pick(lang, "Lord:", "অধিপতি:", "स्वामी:")} {lag.lord}
+                                {pick(lang, "Lord:", "অধিপতি:", "स्वामी:")} <PlanetText>{lag.lord}</PlanetText>
                               </span>
                             </div>
                             <div className="text-right">
@@ -1931,9 +1932,9 @@ export default function PanchangPage() {
 
                           <div className="space-y-0.5">
                             <p className="font-bold text-sm text-slate-900">
-                              {isBn ? hora.planet_bn : isHi ? hora.planet_hi : hora.planet}
+                              <PlanetText>{isBn ? hora.planet_bn : isHi ? hora.planet_hi : hora.planet}</PlanetText>
                               <span className="text-2xs font-normal text-slate-500 ml-1">
-                                ({hora.planet_sa || hora.planet})
+                                (<PlanetText>{hora.planet_sa || hora.planet}</PlanetText>)
                               </span>
                             </p>
                             <p className="text-2xs font-mono text-slate-500">
@@ -2032,7 +2033,7 @@ export default function PanchangPage() {
                                 </span>
                                 {chog.ruler_planet && (
                                   <span className="text-3xs font-semibold text-slate-500">
-                                    {localizeGraha(chog.ruler_planet, lang)}
+                                    <PlanetText>{localizeGraha(chog.ruler_planet, lang)}</PlanetText>
                                   </span>
                                 )}
                               </div>

@@ -11,6 +11,7 @@
  */
 
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { PlanetText } from "@/components/astro/planet-text";
 import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import {
   Activity,
@@ -1817,7 +1818,7 @@ function Reading({
                     </p>
                     {era.rulers && (
                       <div className="text-3xs text-muted-foreground pt-1 border-t border-ink-900/5">
-                        {isBn ? `অধিপতি: ${era.rulers_bn || era.rulers}` : isHi ? `स्वामी: ${era.rulers_hi || era.rulers}` : `Rulers: ${era.rulers}`}
+                        {isBn ? "অধিপতি" : isHi ? "स्वामी" : "Rulers"}: <PlanetText>{(isBn ? era.rulers_bn : isHi ? era.rulers_hi : "") || era.rulers}</PlanetText>
                       </div>
                     )}
                   </div>
@@ -1983,7 +1984,7 @@ function Reading({
                         {isBn ? "মুখ ও কুণ্ডলীর মিল" : isHi ? "मुख और कुंडली का मेल" : "Face and Kundli together"}
                       </div>
                       <h3 className="font-display text-lg font-bold text-ink-950">
-                        {isBn ? kundliSync.ascendant_sign_bn : isHi ? kundliSync.ascendant_sign_hi : kundliSync.ascendant_sign} ({isBn ? `লগ্নেশ: ${kundliSync.ascendant_lord_bn || kundliSync.ascendant_lord}` : isHi ? `लग्नेश: ${kundliSync.ascendant_lord_hi || kundliSync.ascendant_lord}` : `Lagna Lord: ${kundliSync.ascendant_lord}`})
+                        {isBn ? kundliSync.ascendant_sign_bn : isHi ? kundliSync.ascendant_sign_hi : kundliSync.ascendant_sign} ({isBn ? "লগ্নেশ" : isHi ? "लग्नेश" : "Lagna Lord"}: <PlanetText>{(isBn ? kundliSync.ascendant_lord_bn : isHi ? kundliSync.ascendant_lord_hi : "") || kundliSync.ascendant_lord}</PlanetText>)
                       </h3>
                     </div>
                   </div>
@@ -2054,7 +2055,7 @@ function Reading({
                         {isBn ? "কালপুরুষের মুখস্থ ১০ নক্ষত্র চক্র" : isHi ? "कालपुरुष का मुखस्थ 10 नक्षत्र चक्र" : "Kalpurush 10 Nakshatras on Face"}
                       </span>
                       <span className="text-2xs font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded">
-                        {(isBn ? kundliSync.kalpurush_highlight.nakshatra_bn : isHi ? kundliSync.kalpurush_highlight.nakshatra_hi : "") || kundliSync.kalpurush_highlight.nakshatra} ({isBn ? "অধিপতি:" : isHi ? "स्वामी:" : "Lord:"} {(isBn ? kundliSync.kalpurush_highlight.lord_bn : isHi ? kundliSync.kalpurush_highlight.lord_hi : "") || kundliSync.kalpurush_highlight.lord})
+                        {(isBn ? kundliSync.kalpurush_highlight.nakshatra_bn : isHi ? kundliSync.kalpurush_highlight.nakshatra_hi : "") || kundliSync.kalpurush_highlight.nakshatra} ({isBn ? "অধিপতি:" : isHi ? "स्वामी:" : "Lord:"} <PlanetText>{(isBn ? kundliSync.kalpurush_highlight.lord_bn : isHi ? kundliSync.kalpurush_highlight.lord_hi : "") || kundliSync.kalpurush_highlight.lord}</PlanetText>)
                       </span>
                     </div>
                     <p className="text-xs text-ink-800 leading-relaxed">
@@ -2096,7 +2097,7 @@ function Reading({
                           </div>
                           {h.planets_occupying && (
                             <div className="text-3xs text-amber-800 font-semibold mt-0.5">
-                              {isBn ? `অবস্থিত গ্রহ: ${h.planets_occupying_bn || h.planets_occupying}` : isHi ? `स्थित ग्रह: ${h.planets_occupying_hi || h.planets_occupying}` : `Occupying: ${h.planets_occupying}`}
+                              {isBn ? "অবস্থিত গ্রহ" : isHi ? "स्थित ग्रह" : "Occupying"}: <PlanetText>{(isBn ? h.planets_occupying_bn : isHi ? h.planets_occupying_hi : "") || h.planets_occupying}</PlanetText>
                             </div>
                           )}
                         </div>
@@ -2132,7 +2133,7 @@ function Reading({
                             {isBn ? til.zone_bn : isHi ? (til.zone_hi || til.zone_en) : til.zone_en}
                           </span>
                           <span className="text-3xs font-bold text-brand-800 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">
-                            {(isBn ? til.planet_bn : isHi ? til.planet_hi : "") || til.planet}
+                            <PlanetText>{(isBn ? til.planet_bn : isHi ? til.planet_hi : "") || til.planet}</PlanetText>
                           </span>
                         </div>
                         <div className="text-2xs text-brand-950 font-medium">
@@ -2237,7 +2238,7 @@ function Reading({
                           {i + 1}
                         </span>
                         <div>
-                          <div className="font-bold text-ink-900">{(isBn ? lineTrack.planet_name_bn : isHi ? lineTrack.planet_name_hi : "") || lineTrack.planet_name}</div>
+                          <div className="font-bold text-ink-900"><PlanetText>{(isBn ? lineTrack.planet_name_bn : isHi ? lineTrack.planet_name_hi : "") || lineTrack.planet_name}</PlanetText></div>
                           <div className="text-3xs text-muted-foreground">
                             {lineTrack.is_continuous
                                   ? isBn ? "অখণ্ড" : isHi ? "अखंड" : "Unbroken"
@@ -2673,7 +2674,7 @@ function Timeline100View({
             </div>
             {activeInfo?.governor_planet && (
               <span className="text-2xs font-bold text-brand-900 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-200">
-                {isBn ? "অধিপতি গ্রহ" : isHi ? "स्वामी ग्रह" : "Ruled by"}: {own(activeInfo, "governor", language) || activeInfo.governor_planet}
+                {isBn ? "অধিপতি গ্রহ" : isHi ? "स्वामी ग्रह" : "Ruled by"}: <PlanetText>{own(activeInfo, "governor", language) || activeInfo.governor_planet}</PlanetText>
               </span>
             )}
           </div>

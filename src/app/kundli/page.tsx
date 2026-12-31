@@ -39,6 +39,8 @@ import {
 } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "sonner";
+import type { PlanetId } from "@/components/annual/planet-art";
+import { PlanetMark, PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { astrologyApi, astrologerApi } from "@/lib/api";
@@ -1704,18 +1706,18 @@ export default function KundliPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-1">
                 {[
-                  { name: "Sun", bn: "সূর্য", hi: "सूर्य", symbol: "☀️", role: "authority, confidence, father figures, leadership", roleBn: "কর্তৃত্ব, আত্মবিশ্বাস, পিতা ও নেতৃত্ব", roleHi: "अधिकार, आत्मविश्वास, पिता और नेतृत्व" },
-                  { name: "Moon", bn: "চন্দ্র", hi: "चन्द्र", symbol: "🌙", role: "emotions, mental peace, feminine energy, intuition", roleBn: "আবেগ, মানসিক শান্তি, অন্তর্দৃষ্টি ও মাতৃস্নেহ", roleHi: "भावनाएं, मानसिक शांति, अंतर्ज्ञान और मातृशक्ति" },
-                  { name: "Mars", bn: "মঙ্গল", hi: "मंगल", symbol: "♂️", role: "aggression, courage, discipline, action", roleBn: "সাহস, পরাক্রম, নিয়মানুবর্তিতা ও কর্মোদ্যম", roleHi: "साहस, पराक्रम, अनुशासन और क्रियाशीलता" },
-                  { name: "Mercury", bn: "বুধ", hi: "बुध", symbol: "☿️", role: "communication, intelligence, logic, business", roleBn: "যোগাযোগ, বুদ্ধিমত্তা, যুক্তি ও ব্যবসা-বাণিজ্য", roleHi: "संचार, बुद्धि, तर्क और व्यापार" },
-                  { name: "Jupiter", bn: "বৃহস্পতি", hi: "बृहस्पति", symbol: "♃️", role: "wisdom, spirituality, wealth, teacher, expansion", roleBn: "জ্ঞান, আধ্যাত্মিকতা, ধনসম্পদ ও বিস্তার", roleHi: "ज्ञान, आध्यात्मिकता, धन-समृद्धि और विस्तार" },
-                  { name: "Venus", bn: "শুক্র", hi: "शुक्र", symbol: "♀️", role: "luxury, beauty, desires, relationship, romance, creativity", roleBn: "বিলাসিতা, সৌন্দর্য, প্রণয়, দাম্পত্য ও সৃজনশীলতা", roleHi: "सौंदर्य, सुख-सुविधा, प्रेम, वैवाहिक जीवन और कला" },
-                  { name: "Saturn", bn: "শনি", hi: "शनि", symbol: "♄️", role: "karma, delays, patience, responsibility", roleBn: "কর্মফল, ধৈর্য, দায়িত্ববোধ ও ন্যায়পরায়ণতা", roleHi: "कर्म, धैर्य, अनुशासन और उत्तरदायित्व" },
-                  { name: "Rahu", bn: "রাহু", hi: "राहु", symbol: "☊️", role: "ambition, obsession, foreign influence, unconventional success", roleBn: "উচ্চাকাঙ্ক্ষা, বৈদেশিক প্রভাব ও অপ্রচলিত সাফল্য", roleHi: "महत्वाकांक्षा, विदेशी प्रभाव और अप्रत्याशित सफलता" },
-                  { name: "Ketu", bn: "কেতু", hi: "केतु", symbol: "☋️", role: "spirituality, detachment, past-life karmas, intuition", roleBn: "মোক্ষ, বৈরাগ্য, পূর্বজন্মের কর্ম ও আধ্যাত্মিক মুক্তি", roleHi: "मोक्ष, वैराग्य, पूर्वजन्म के कर्म और आत्मज्ञान" },
+                  { name: "Sun", bn: "সূর্য", hi: "सूर्य", role: "authority, confidence, father figures, leadership", roleBn: "কর্তৃত্ব, আত্মবিশ্বাস, পিতা ও নেতৃত্ব", roleHi: "अधिकार, आत्मविश्वास, पिता और नेतृत्व" },
+                  { name: "Moon", bn: "চন্দ্র", hi: "चन्द्र", role: "emotions, mental peace, feminine energy, intuition", roleBn: "আবেগ, মানসিক শান্তি, অন্তর্দৃষ্টি ও মাতৃস্নেহ", roleHi: "भावनाएं, मानसिक शांति, अंतर्ज्ञान और मातृशक्ति" },
+                  { name: "Mars", bn: "মঙ্গল", hi: "मंगल", role: "aggression, courage, discipline, action", roleBn: "সাহস, পরাক্রম, নিয়মানুবর্তিতা ও কর্মোদ্যম", roleHi: "साहस, पराक्रम, अनुशासन और क्रियाशीलता" },
+                  { name: "Mercury", bn: "বুধ", hi: "बुध", role: "communication, intelligence, logic, business", roleBn: "যোগাযোগ, বুদ্ধিমত্তা, যুক্তি ও ব্যবসা-বাণিজ্য", roleHi: "संचार, बुद्धि, तर्क और व्यापार" },
+                  { name: "Jupiter", bn: "বৃহস্পতি", hi: "बृहस्पति", role: "wisdom, spirituality, wealth, teacher, expansion", roleBn: "জ্ঞান, আধ্যাত্মিকতা, ধনসম্পদ ও বিস্তার", roleHi: "ज्ञान, आध्यात्मिकता, धन-समृद्धि और विस्तार" },
+                  { name: "Venus", bn: "শুক্র", hi: "शुक्र", role: "luxury, beauty, desires, relationship, romance, creativity", roleBn: "বিলাসিতা, সৌন্দর্য, প্রণয়, দাম্পত্য ও সৃজনশীলতা", roleHi: "सौंदर्य, सुख-सुविधा, प्रेम, वैवाहिक जीवन और कला" },
+                  { name: "Saturn", bn: "শনি", hi: "शनि", role: "karma, delays, patience, responsibility", roleBn: "কর্মফল, ধৈর্য, দায়িত্ববোধ ও ন্যায়পরায়ণতা", roleHi: "कर्म, धैर्य, अनुशासन और उत्तरदायित्व" },
+                  { name: "Rahu", bn: "রাহু", hi: "राहु", role: "ambition, obsession, foreign influence, unconventional success", roleBn: "উচ্চাকাঙ্ক্ষা, বৈদেশিক প্রভাব ও অপ্রচলিত সাফল্য", roleHi: "महत्वाकांक्षा, विदेशी प्रभाव और अप्रत्याशित सफलता" },
+                  { name: "Ketu", bn: "কেতু", hi: "केतु", role: "spirituality, detachment, past-life karmas, intuition", roleBn: "মোক্ষ, বৈরাগ্য, পূর্বজন্মের কর্ম ও আধ্যাত্মিক মুক্তি", roleHi: "मोक्ष, वैराग्य, पूर्वजन्म के कर्म और आत्मज्ञान" },
                 ].map((planet, idx) => (
                   <div key={idx} className="rounded-2xl border border-stone-200/80 bg-white p-3.5 flex items-start gap-3 shadow-2xs hover:border-amber-300 transition-colors">
-                    <span className="text-xl shrink-0 p-1.5 rounded-xl bg-amber-50 border border-amber-100">{planet.symbol}</span>
+                    <PlanetMark planet={planet.name.toLowerCase() as PlanetId} className="size-10" />
                     <div className="space-y-0.5 min-w-0">
                       <span className="text-xs sm:text-sm font-bold text-stone-900">
                         {language === "bn" ? planet.bn : language === "hi" ? planet.hi : planet.name}:
@@ -2118,7 +2120,7 @@ export default function KundliPage() {
                       <span className="text-amber-600 text-3xs">➔</span> {t.lblAscLord}
                     </span>
                     <span className="font-bold text-foreground">
-                      {translatePlanetName(result.astro_positions.asc_lord, language)}
+                      <PlanetText>{translatePlanetName(result.astro_positions.asc_lord, language)}</PlanetText>
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
@@ -2191,7 +2193,7 @@ export default function KundliPage() {
                       <span className="text-amber-600 text-3xs">➔</span> {t.thNakshatraLord}
                     </span>
                     <span className="font-bold text-foreground">
-                      {translatePlanetName(result.planetary_info.nakshatra_lord, language)}
+                      <PlanetText>{translatePlanetName(result.planetary_info.nakshatra_lord, language)}</PlanetText>
                     </span>
                   </div>
                   <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
@@ -2207,7 +2209,7 @@ export default function KundliPage() {
                       <span className="text-amber-600 text-3xs">➔</span> {t.lblRasiLord}
                     </span>
                     <span className="font-bold text-foreground">
-                      {translatePlanetName(result.planetary_info.rasi_lord, language)}
+                      <PlanetText>{translatePlanetName(result.planetary_info.rasi_lord, language)}</PlanetText>
                     </span>
                   </div>
                   <div className="flex items-center justify-between">
@@ -2310,7 +2312,7 @@ export default function KundliPage() {
                         className="hover:bg-amber-50/60 transition-colors"
                       >
                         <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-foreground">
-                          {translatePlanetName(row.name, language)}
+                          <PlanetText>{translatePlanetName(row.name, language)}</PlanetText>
                         </td>
                         <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-foreground tabular-nums">
                           {translateDmsStyled(row.longitude_formatted, language)}
@@ -2319,13 +2321,13 @@ export default function KundliPage() {
                           {translateNakshatraName(row.nakshatra, language)}
                         </td>
                         <td className="whitespace-nowrap py-3 px-4 text-center text-foreground-muted">
-                          {translatePlanetName(row.nakshatra_lord, language)}
+                          <PlanetText>{translatePlanetName(row.nakshatra_lord, language)}</PlanetText>
                         </td>
                         <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-amber-800 tabular-nums">
                           {toLocalizedDigits(row.pada, language)}
                         </td>
                         <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-foreground">
-                          {translatePlanetName(row.sub_lord, language)}
+                          <PlanetText>{translatePlanetName(row.sub_lord, language)}</PlanetText>
                         </td>
                         <td className="whitespace-nowrap py-3 px-4 text-center text-foreground-muted tabular-nums">
                           {toLocalizedDigits(row.full_degree_formatted, language)}
@@ -2358,7 +2360,7 @@ export default function KundliPage() {
                     >
                       <div>
                         <h4 className="font-display text-center text-xs font-bold uppercase tracking-wider text-amber-950 pb-2 border-b border-amber-200">
-                          {translateDashaCardTitle(card.title, language)}
+                          <PlanetText>{translateDashaCardTitle(card.title, language)}</PlanetText>
                         </h4>
 
                         <div className="mt-3 overflow-x-auto">
@@ -2374,7 +2376,7 @@ export default function KundliPage() {
                               {card.antardashas.map((ant, aIdx) => (
                                 <tr key={`ant-${cIdx}-${aIdx}`} className="hover:bg-amber-50/60">
                                   <td className="py-1.5 px-2 font-bold text-foreground flex items-center gap-1">
-                                    <span>{translatePlanetName(ant.lord, language)}</span>
+                                    <span><PlanetText>{translatePlanetName(ant.lord, language)}</PlanetText></span>
                                     {ant.duration !== "-" && (
                                       <span className="text-amber-600 text-4xs">➔</span>
                                     )}
@@ -2800,7 +2802,7 @@ export default function KundliPage() {
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-sm font-bold text-emerald-950">{rem.title}</span>
                           <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-3xs font-bold text-emerald-800">
-                            {rem.planet}
+                            <PlanetText>{rem.planet}</PlanetText>
                           </span>
                         </div>
                         <p className="text-xs text-[#3B2314] leading-relaxed">{rem.description}</p>
@@ -2869,13 +2871,13 @@ export default function KundliPage() {
                           {translateNakshatraName(row.nakshatra, language)}
                         </td>
                         <td className="whitespace-nowrap py-3 px-4 text-center text-foreground-muted">
-                          {translatePlanetName(row.nakshatra_lord, language)}
+                          <PlanetText>{translatePlanetName(row.nakshatra_lord, language)}</PlanetText>
                         </td>
                         <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-amber-800 tabular-nums">
                           {toLocalizedDigits(row.pada, language)}
                         </td>
                         <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-foreground">
-                          {translatePlanetName(row.sub_lord, language)}
+                          <PlanetText>{translatePlanetName(row.sub_lord, language)}</PlanetText>
                         </td>
                         <td className="whitespace-nowrap py-3 px-4 text-center text-foreground-muted tabular-nums">
                           {toLocalizedDigits(row.full_degree_formatted, language)}
@@ -2923,7 +2925,7 @@ export default function KundliPage() {
                       {result.planetary_dignities.map((item, idx) => (
                         <tr key={`dig-${idx}`} className="hover:bg-amber-50/60 transition-colors">
                           <td className="py-3 px-4 text-center font-bold text-foreground">
-                            {translatePlanetName(item.planet, language)}
+                            <PlanetText>{translatePlanetName(item.planet, language)}</PlanetText>
                             {item.is_retrograde && (
                               <span className="ml-1 text-2xs text-amber-700 font-bold">
                                 ({t.retroTag})
@@ -3090,7 +3092,7 @@ export default function KundliPage() {
                             {t.signLabel} {translateRashiName(sel.sign, language)}
                           </span>
                           <span className="px-3 py-1 rounded-xl bg-amber-100 border border-amber-300 font-bold text-amber-950">
-                            {t.lordLabel} {translatePlanetName(sel.sign_lord, language)} ({lordPlacementText})
+                            {t.lordLabel} <PlanetText>{translatePlanetName(sel.sign_lord, language)}</PlanetText> ({lordPlacementText})
                           </span>
                         </div>
                       </div>
@@ -3107,7 +3109,7 @@ export default function KundliPage() {
                                 key={`occ-${oIdx}`}
                                 className="px-2.5 py-0.5 rounded-lg bg-amber-500 text-white font-bold text-2xs"
                               >
-                                {translatePlanetName(occ, language)}
+                                <PlanetText>{translatePlanetName(occ, language)}</PlanetText>
                               </span>
                             ))}
                           </div>
@@ -3629,7 +3631,7 @@ export default function KundliPage() {
                               {stoneName}
                             </h4>
                             <div className="text-xs font-semibold text-amber-900">
-                              {card.data.sanskrit_name} ({planetName})
+                              {card.data.sanskrit_name} (<PlanetText>{planetName}</PlanetText>)
                             </div>
                           </div>
 

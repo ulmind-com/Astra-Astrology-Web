@@ -4,6 +4,7 @@ import * as React from "react";
 import type { KPPlanetDetail, KPCuspDetail } from "@/types";
 import { Download, Eye, Sparkles } from "lucide-react";
 import { translateKPPlanet, toLocalizedDigits } from "@/lib/kp-translations";
+import { PlanetText } from "@/components/astro/planet-text";
 import { ZodiacSignSvg } from "@/components/astro/zodiac-sign";
 import { EastChartLines, HouseLabels, NorthChartLines, SignNumber, type HouseLabel } from "./chart-house-labels";
 import {
@@ -544,7 +545,7 @@ export function KPChartViewer({
                 }`}
               >
                 <span style={{ color: isSelected ? "#ffffff" : color }}>
-                  {translateKPPlanet(p.name, language)}
+                  <PlanetText>{translateKPPlanet(p.name, language)}</PlanetText>
                 </span>
                 <span className="ml-1 text-3xs opacity-75">
                   {toLocalizedDigits(Math.floor(p.degree_in_sign), language)}°

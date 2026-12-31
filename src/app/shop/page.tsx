@@ -27,6 +27,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { shopApi, type ShopProduct, type ShopProductCategory, type ShopBannerSettings } from "@/lib/api";
@@ -749,7 +750,7 @@ function ShopInner() {
                 {selectedPlanet && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 font-bold border border-indigo-300">
                     <span>
-                      {language === "bn" ? "গ্রহ:" : "Planet:"} {selectedPlanet}
+                      {language === "bn" ? "গ্রহ:" : "Planet:"} <PlanetText>{selectedPlanet}</PlanetText>
                     </span>
                     <button
                       type="button"

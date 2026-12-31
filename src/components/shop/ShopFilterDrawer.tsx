@@ -4,6 +4,7 @@ import * as React from "react";
 import { Drawer } from "vaul";
 import { Filter, X, Check, Sparkles, RotateCcw } from "lucide-react";
 
+import { PlanetText } from "@/components/astro/planet-text";
 import type { ShopProductCategory } from "@/lib/api";
 
 interface ShopFilterDrawerProps {
@@ -169,7 +170,7 @@ export function ShopFilterDrawer({
                           : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
                       }`}
                     >
-                      {language === "bn" ? planet.bn : planet.en}
+                      <PlanetText>{language === "bn" ? planet.bn : planet.en}</PlanetText>
                     </button>
                   );
                 })}

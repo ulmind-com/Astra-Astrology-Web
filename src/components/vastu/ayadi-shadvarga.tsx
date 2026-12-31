@@ -25,6 +25,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { Button } from "@/components/ui";
 import { vastuApi } from "@/lib/api";
 import type { AyadiCalculationResponse, GramarambhaResponse, VastuPlotGuideItem } from "@/types/vastu";
@@ -1388,7 +1389,7 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
                 >
                   <p className="font-bold text-foreground">{gramResult.overall_verdict}</p>
                   <p className="text-2xs text-muted-foreground">
-                    {gramResult.person_name}: {gramResult.person_varga} ({gramResult.person_lord}) · {gramResult.city_name}: {gramResult.city_varga} ({gramResult.city_lord})
+                    {gramResult.person_name}: {gramResult.person_varga} (<PlanetText>{gramResult.person_lord}</PlanetText>) · {gramResult.city_name}: {gramResult.city_varga} (<PlanetText>{gramResult.city_lord}</PlanetText>)
                   </p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

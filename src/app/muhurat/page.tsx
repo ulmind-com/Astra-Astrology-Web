@@ -21,6 +21,7 @@ import {
   Sunset,
   Zap,
 } from "lucide-react";
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
@@ -858,7 +859,7 @@ export default function MuhuratPage() {
                     )}
 
                     <span className="text-3xs font-bold text-stone-500 uppercase tracking-wider block">
-                      Slot #{slot.slot_index} · {slot.ruling_planet}
+                      Slot #{slot.slot_index} · <PlanetText>{slot.ruling_planet}</PlanetText>
                     </span>
 
                     <h4 className="font-cinzel font-black text-lg text-stone-900 mt-1">
@@ -902,7 +903,7 @@ export default function MuhuratPage() {
                     {h.start_time} – {h.end_time}
                   </span>
                   <span className="font-cinzel font-black text-base text-amber-950 mt-1 block">
-                    {h.lord}
+                    <PlanetText>{h.lord}</PlanetText>
                   </span>
                   <span className="text-4xs font-bold text-amber-800 line-clamp-2">
                     {h.nature}

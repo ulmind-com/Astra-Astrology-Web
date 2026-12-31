@@ -1,5 +1,6 @@
 "use client";
 
+import { PlanetText } from "@/components/astro/planet-text";
 import * as React from "react";
 
 type AnyRec = Record<string, unknown>;
@@ -76,9 +77,9 @@ export function ReportJsonViewer({
             <div className="rounded-xl bg-amber-50/70 p-3">
               <div className="text-2xs font-semibold text-stone-500">Active Mahadasha</div>
               <div className="font-bold text-amber-950">
-                {cd && (mahadashaLord || antardashaLord)
+                <PlanetText>{cd && (mahadashaLord || antardashaLord)
                   ? `${mahadashaLord || "—"} / ${antardashaLord || "—"}`
-                  : "—"}
+                  : "—"}</PlanetText>
               </div>
             </div>
           </div>
@@ -122,7 +123,7 @@ export function ReportJsonViewer({
                         : undefined);
                     return (
                       <tr key={idx}>
-                        <td className="py-1.5 pr-3 font-semibold text-amber-950">{str(pl.name)}</td>
+                        <td className="py-1.5 pr-3 font-semibold text-amber-950"><PlanetText>{str(pl.name)}</PlanetText></td>
                         <td className="py-1.5 pr-3">{str(pl.sign || pl.rasi)}</td>
                         <td className="py-1.5 pr-3 tabular-nums">{str(pl.full_degree_formatted || pl.degree)}</td>
                         <td className="py-1.5 pr-3">{str(pl.nakshatra)}</td>
@@ -159,7 +160,7 @@ export function ReportJsonViewer({
             <ul className="space-y-2 text-xs text-stone-700">
               {remedies.slice(0, 8).map((rm, idx) => (
                 <li key={idx} className="rounded-lg bg-stone-50 p-2.5">
-                  <b className="text-amber-950">{str(rm.title || rm.planet)}:</b> {str(rm.description)}
+                  <b className="text-amber-950"><PlanetText>{str(rm.title || rm.planet)}</PlanetText>:</b> {str(rm.description)}
                 </li>
               ))}
             </ul>
@@ -217,7 +218,7 @@ export function ReportJsonViewer({
               {planets.map((pl, idx) => (
                 <div key={idx} className="rounded-xl border border-stone-200 p-3">
                   <div className="font-bold text-amber-950">
-                    {str(pl.name)} — H{str(pl.house)} ({str(pl.dignity_name)})
+                    <PlanetText>{str(pl.name)}</PlanetText> — H{str(pl.house)} ({str(pl.dignity_name)})
                   </div>
                   <p className="mt-1 text-stone-600">{str(pl.title || pl.nature)}</p>
                 </div>
@@ -298,7 +299,7 @@ export function ReportJsonViewer({
             </div>
             <div className="rounded-xl bg-amber-50/70 p-3">
               <div className="text-stone-500">Year Lord</div>
-              <div className="font-bold text-amber-950">{str(latestChart.year_lord)}</div>
+              <div className="font-bold text-amber-950"><PlanetText>{str(latestChart.year_lord)}</PlanetText></div>
             </div>
             <div className="rounded-xl bg-amber-50/70 p-3">
               <div className="text-stone-500">Muntha</div>
@@ -322,7 +323,7 @@ export function ReportJsonViewer({
                   </span>
                 </div>
                 <p className="mt-1 text-2xs text-stone-600">
-                  Mudda Lords: {asArr(m.lords).map((l) => String(l)).join(", ") || "—"}
+                  Mudda Lords: <PlanetText>{asArr(m.lords).map((l) => String(l)).join(", ") || "—"}</PlanetText>
                 </p>
               </div>
             ))}
@@ -449,7 +450,7 @@ function NumerologyView({ data }: { data: Record<string, unknown> }) {
               >
                 <div className="text-lg font-black text-amber-950">{Number(c.count) > 0 ? str(c.repeated) : "—"}</div>
                 <div className="text-3xs text-stone-600">
-                  {str(c.digit)} · {pick(c, "planet")}
+                  {str(c.digit)} · <PlanetText>{pick(c, "planet")}</PlanetText>
                 </div>
               </div>
             ))}
@@ -473,12 +474,12 @@ function NumerologyView({ data }: { data: Record<string, unknown> }) {
       {current && (
         <SectionCard title={L.dasha}>
           <p className="text-sm text-stone-700">
-            <b className="text-amber-950">{pick(current, "planet")}</b> ({str(current.number)}) ·{" "}
+            <b className="text-amber-950"><PlanetText>{pick(current, "planet")}</PlanetText></b> ({str(current.number)}) ·{" "}
             {str(current.start_date)} {L.to} {str(current.end_date)}
           </p>
           {currentAd && (
             <p className="text-xs text-stone-600">
-              {pick(currentAd, "planet")} ({str(currentAd.number)}) · {str(currentAd.start_date)} {L.to}{" "}
+              <PlanetText>{pick(currentAd, "planet")}</PlanetText> ({str(currentAd.number)}) · {str(currentAd.start_date)} {L.to}{" "}
               {str(currentAd.end_date)} · {pick(currentAd, "synergy")}
             </p>
           )}

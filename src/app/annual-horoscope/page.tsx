@@ -23,6 +23,7 @@ import {
   User,
 } from "lucide-react";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { DivinLinkQrCard } from "@/components/ui/divinlink-qr-card";
@@ -858,7 +859,7 @@ export default function AnnualHoroscopePage() {
                     className="font-cinzel text-3xl sm:text-5xl font-black text-white"
                     style={{ textShadow: `0 0 24px ${PLANET_ART[activeStar.id].tint}` }}
                   >
-                    {planetTitle(activeStar.id, lang)}
+                    <PlanetText>{planetTitle(activeStar.id, lang)}</PlanetText>
                   </h2>
                   <p className="mt-1 text-xs sm:text-sm font-semibold text-[#f8c76b]">{activeStar.line}</p>
                   {activeStar.meaning && (

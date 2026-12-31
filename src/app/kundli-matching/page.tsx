@@ -45,6 +45,7 @@ import { usePlatform } from "@/providers/realtime-provider";
 import { coinsPerMinute } from "@/lib/utils";
 import { SKILL_LABELS } from "@/types";
 import { toast } from "sonner";
+import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { astrologyApi, astrologerApi } from "@/lib/api";
@@ -1872,7 +1873,7 @@ export default function KundliMatchingPage() {
                   <div className="px-5 py-2.5 flex justify-between">
                     <span className="text-slate-500">{t.rashiLord}</span>
                     <span className="font-medium text-slate-800">
-                      {translatePlanetName(result.groom.rasi_lord, language)}
+                      <PlanetText>{translatePlanetName(result.groom.rasi_lord, language)}</PlanetText>
                     </span>
                   </div>
                   <div className="px-5 py-2.5 flex justify-between">
@@ -1884,7 +1885,7 @@ export default function KundliMatchingPage() {
                   <div className="px-5 py-2.5 flex justify-between">
                     <span className="text-slate-500">{t.nakshatraLord}</span>
                     <span className="font-medium text-slate-800">
-                      {translatePlanetName(result.groom.nakshatra_lord, language)}
+                      <PlanetText>{translatePlanetName(result.groom.nakshatra_lord, language)}</PlanetText>
                     </span>
                   </div>
                   <div className="px-5 py-2.5 flex justify-between">
@@ -1934,7 +1935,7 @@ export default function KundliMatchingPage() {
                   <div className="px-5 py-2.5 flex justify-between">
                     <span className="text-slate-500">{t.rashiLord}</span>
                     <span className="font-medium text-slate-800">
-                      {translatePlanetName(result.bride.rasi_lord, language)}
+                      <PlanetText>{translatePlanetName(result.bride.rasi_lord, language)}</PlanetText>
                     </span>
                   </div>
                   <div className="px-5 py-2.5 flex justify-between">
@@ -1946,7 +1947,7 @@ export default function KundliMatchingPage() {
                   <div className="px-5 py-2.5 flex justify-between">
                     <span className="text-slate-500">{t.nakshatraLord}</span>
                     <span className="font-medium text-slate-800">
-                      {translatePlanetName(result.bride.nakshatra_lord, language)}
+                      <PlanetText>{translatePlanetName(result.bride.nakshatra_lord, language)}</PlanetText>
                     </span>
                   </div>
                   <div className="px-5 py-2.5 flex justify-between">
@@ -2377,10 +2378,10 @@ export default function KundliMatchingPage() {
                                   {attrName}
                                 </td>
                                 <td className="py-3 px-4 text-slate-700 font-medium">
-                                  {translateKootaValue(k.attribute, k.male, language)}
+                                  <PlanetText>{translateKootaValue(k.attribute, k.male, language)}</PlanetText>
                                 </td>
                                 <td className="py-3 px-4 text-slate-700 font-medium">
-                                  {translateKootaValue(k.attribute, k.female, language)}
+                                  <PlanetText>{translateKootaValue(k.attribute, k.female, language)}</PlanetText>
                                 </td>
                                 <td className="py-3 px-4 text-center font-bold text-slate-600">
                                   {toLocalizedDigits(k.out_of, language)}
@@ -2525,8 +2526,8 @@ export default function KundliMatchingPage() {
                               className={idx % 2 === 0 ? "bg-white" : "bg-slate-50/30"}
                             >
                               <td className="py-3 px-4 font-bold text-slate-900">{translateKootaAttribute(item.attribute, language)}</td>
-                              <td className="py-3 px-4 text-slate-700">{translateKootaValue(item.attribute, item.male, language)}</td>
-                              <td className="py-3 px-4 text-slate-700">{translateKootaValue(item.attribute, item.female, language)}</td>
+                              <td className="py-3 px-4 text-slate-700"><PlanetText>{translateKootaValue(item.attribute, item.male, language)}</PlanetText></td>
+                              <td className="py-3 px-4 text-slate-700"><PlanetText>{translateKootaValue(item.attribute, item.female, language)}</PlanetText></td>
                               <td className="py-3 px-4 text-center font-bold text-slate-600">
                                 {toLocalizedDigits(item.out_of, language)}
                               </td>
@@ -2750,13 +2751,13 @@ export default function KundliMatchingPage() {
                           </div>
                           <div className="bg-white p-2 rounded border border-slate-200">
                             <span className="text-slate-500 text-3xs block">
-                              {t.fromMoon}
+                              <PlanetText>{t.fromMoon}</PlanetText>
                             </span>
                             <strong className="text-slate-800">{toLocalizedDigits(result.papasamya.groom_score.moon_points, language)}</strong>
                           </div>
                           <div className="bg-white p-2 rounded border border-slate-200">
                             <span className="text-slate-500 text-3xs block">
-                              {t.fromVenus}
+                              <PlanetText>{t.fromVenus}</PlanetText>
                             </span>
                             <strong className="text-slate-800">{toLocalizedDigits(result.papasamya.groom_score.venus_points, language)}</strong>
                           </div>
@@ -2779,13 +2780,13 @@ export default function KundliMatchingPage() {
                           </div>
                           <div className="bg-white p-2 rounded border border-slate-200">
                             <span className="text-slate-500 text-3xs block">
-                              {t.fromMoon}
+                              <PlanetText>{t.fromMoon}</PlanetText>
                             </span>
                             <strong className="text-slate-800">{toLocalizedDigits(result.papasamya.bride_score.moon_points, language)}</strong>
                           </div>
                           <div className="bg-white p-2 rounded border border-slate-200">
                             <span className="text-slate-500 text-3xs block">
-                              {t.fromVenus}
+                              <PlanetText>{t.fromVenus}</PlanetText>
                             </span>
                             <strong className="text-slate-800">{toLocalizedDigits(result.papasamya.bride_score.venus_points, language)}</strong>
                           </div>
@@ -2831,8 +2832,8 @@ export default function KundliMatchingPage() {
                               className={idx % 2 === 0 ? "bg-white" : "bg-slate-50/30"}
                             >
                               <td className="py-2.5 px-4 font-bold text-slate-900">{translateAvakahadaAttr(item.attribute, language)}</td>
-                              <td className="py-2.5 px-4 text-center text-slate-800 font-medium">{translateAvakahadaValue(item.attribute, item.male, language)}</td>
-                              <td className="py-2.5 px-4 text-center text-slate-800 font-medium">{translateAvakahadaValue(item.attribute, item.female, language)}</td>
+                              <td className="py-2.5 px-4 text-center text-slate-800 font-medium"><PlanetText>{translateAvakahadaValue(item.attribute, item.male, language)}</PlanetText></td>
+                              <td className="py-2.5 px-4 text-center text-slate-800 font-medium"><PlanetText>{translateAvakahadaValue(item.attribute, item.female, language)}</PlanetText></td>
                               <td className="py-2.5 px-4 text-slate-500 text-xs">{item.description}</td>
                             </tr>
                           ))}
@@ -3150,7 +3151,7 @@ export default function KundliMatchingPage() {
                               {t.mahadashaLabel}
                             </span>
                             <span className="text-base font-bold text-slate-900">
-                              {translatePlanetName(result.dasha_comparison.groom_dasha.current_mahadasha, language)}
+                              <PlanetText>{translatePlanetName(result.dasha_comparison.groom_dasha.current_mahadasha, language)}</PlanetText>
                             </span>
                           </div>
                           <div className="flex items-baseline gap-2">
@@ -3158,7 +3159,7 @@ export default function KundliMatchingPage() {
                               {t.antardashaLabel}
                             </span>
                             <span className="text-xs font-bold text-slate-800">
-                              {translatePlanetName(result.dasha_comparison.groom_dasha.current_antardasha, language)}
+                              <PlanetText>{translatePlanetName(result.dasha_comparison.groom_dasha.current_antardasha, language)}</PlanetText>
                             </span>
                           </div>
                           {result.dasha_comparison.groom_dasha.dasha_sequence && (
@@ -3168,7 +3169,7 @@ export default function KundliMatchingPage() {
                                   key={idx}
                                   className="text-2xs px-2 py-0.5 rounded-md font-medium border bg-white text-slate-600 border-slate-200"
                                 >
-                                  {translatePlanetName(p.planet, language)}: {toLocalizedDigits(p.start_date.split("-")[0], language)} - {toLocalizedDigits(p.end_date.split("-")[0], language)}
+                                  <PlanetText>{translatePlanetName(p.planet, language)}</PlanetText>: {toLocalizedDigits(p.start_date.split("-")[0], language)} - {toLocalizedDigits(p.end_date.split("-")[0], language)}
                                 </span>
                               ))}
                             </div>
@@ -3185,7 +3186,7 @@ export default function KundliMatchingPage() {
                               {t.mahadashaLabel}
                             </span>
                             <span className="text-base font-bold text-slate-900">
-                              {translatePlanetName(result.dasha_comparison.bride_dasha.current_mahadasha, language)}
+                              <PlanetText>{translatePlanetName(result.dasha_comparison.bride_dasha.current_mahadasha, language)}</PlanetText>
                             </span>
                           </div>
                           <div className="flex items-baseline gap-2">
@@ -3193,7 +3194,7 @@ export default function KundliMatchingPage() {
                               {t.antardashaLabel}
                             </span>
                             <span className="text-xs font-bold text-slate-800">
-                              {translatePlanetName(result.dasha_comparison.bride_dasha.current_antardasha, language)}
+                              <PlanetText>{translatePlanetName(result.dasha_comparison.bride_dasha.current_antardasha, language)}</PlanetText>
                             </span>
                           </div>
                           {result.dasha_comparison.bride_dasha.dasha_sequence && (
@@ -3203,7 +3204,7 @@ export default function KundliMatchingPage() {
                                   key={idx}
                                   className="text-2xs px-2 py-0.5 rounded-md font-medium border bg-white text-slate-600 border-slate-200"
                                 >
-                                  {translatePlanetName(p.planet, language)}: {toLocalizedDigits(p.start_date.split("-")[0], language)} - {toLocalizedDigits(p.end_date.split("-")[0], language)}
+                                  <PlanetText>{translatePlanetName(p.planet, language)}</PlanetText>: {toLocalizedDigits(p.start_date.split("-")[0], language)} - {toLocalizedDigits(p.end_date.split("-")[0], language)}
                                 </span>
                               ))}
                             </div>
@@ -3301,7 +3302,7 @@ export default function KundliMatchingPage() {
                                 }`}
                               >
                                 <td className="py-3 px-4 font-semibold text-slate-900">
-                                  {translatePlanetName(gp.name, language)}
+                                  <PlanetText>{translatePlanetName(gp.name, language)}</PlanetText>
                                 </td>
                                 <td className="py-3 px-4 text-slate-700 font-medium">
                                   {translateRashiName(gp.sign, language)}{" "}
@@ -3637,8 +3638,8 @@ export default function KundliMatchingPage() {
                                 : "Active (MD › AD › PD › Sookshma):"}
                             </span>
                             <span className="text-amber-700">
-                              {side.dasha.current_mahadasha} › {side.dasha.current_antardasha} ›{" "}
-                              {side.dasha.current_pratyantardasha}
+                              <PlanetText>{side.dasha.current_mahadasha}</PlanetText> › <PlanetText>{side.dasha.current_antardasha}</PlanetText> ›{" "}
+                              <PlanetText>{side.dasha.current_pratyantardasha}</PlanetText>
                               {side.sookshma ? ` › ${side.sookshma}` : ""}
                             </span>
                           </div>
@@ -3671,7 +3672,7 @@ export default function KundliMatchingPage() {
                                     key={`${side.role}-${rIdx}`}
                                     className={isActive ? "bg-amber-50 font-bold text-amber-950" : "text-slate-700"}
                                   >
-                                    <td className="py-1.5 pr-3">{row.planet}</td>
+                                    <td className="py-1.5 pr-3"><PlanetText>{row.planet}</PlanetText></td>
                                     <td className="py-1.5 pr-3 tabular-nums">
                                       {toLocalizedDigits(row.start_date, language)}
                                     </td>
@@ -3736,7 +3737,7 @@ export default function KundliMatchingPage() {
                                               : "text-slate-600"
                                           }
                                         >
-                                          <td className="py-1 pr-2">{sr.planet}</td>
+                                          <td className="py-1 pr-2"><PlanetText>{sr.planet}</PlanetText></td>
                                           <td className="py-1 pr-2 tabular-nums">
                                             {toLocalizedDigits(sr.start_date, language)}
                                           </td>
@@ -3888,7 +3889,7 @@ export default function KundliMatchingPage() {
                               <ul className="space-y-1.5 text-xs text-slate-700">
                                 {blk.items.map((it, idx) => (
                                   <li key={idx}>
-                                    <span className="font-semibold text-slate-900">{it.headline}: </span>
+                                    <span className="font-semibold text-slate-900"><PlanetText>{it.headline}</PlanetText>: </span>
                                     <span>{it.detail}</span>
                                   </li>
                                 ))}
@@ -3943,7 +3944,7 @@ export default function KundliMatchingPage() {
                               <ul className="space-y-1.5 text-xs text-slate-700">
                                 {sec.items.slice(0, 6).map((it, idx) => (
                                   <li key={idx}>
-                                    <span className="font-semibold text-slate-900">{it.headline}: </span>
+                                    <span className="font-semibold text-slate-900"><PlanetText>{it.headline}</PlanetText>: </span>
                                     <span>{it.detail}</span>
                                   </li>
                                 ))}
@@ -3979,7 +3980,7 @@ export default function KundliMatchingPage() {
                                   <div className="flex flex-wrap items-center justify-between gap-2">
                                     <span className="font-bold text-slate-900">{p.name}</span>
                                     <span className="px-2 py-0.5 rounded-full bg-white border border-amber-200 font-bold text-amber-900">
-                                      7th CSL: {p.d.cusp7_sub_lord}
+                                      7th CSL: <PlanetText>{p.d.cusp7_sub_lord}</PlanetText>
                                     </span>
                                   </div>
                                   <div className="text-slate-600">
@@ -4033,7 +4034,7 @@ export default function KundliMatchingPage() {
                               {result.groom.name} — {language === "bn" ? "দারকারক" : language === "hi" ? "दारकारक" : "Darakaraka"}
                             </span>
                             <strong className="text-slate-900">
-                              {result.advanced_synastry.d9_jaimini.groom_darakaraka}
+                              <PlanetText>{result.advanced_synastry.d9_jaimini.groom_darakaraka}</PlanetText>
                             </strong>
                           </div>
                           <div className="rounded-xl bg-amber-50/50 border border-amber-100 p-3">
@@ -4041,7 +4042,7 @@ export default function KundliMatchingPage() {
                               {result.bride.name} — {language === "bn" ? "দারকারক" : language === "hi" ? "दारकारक" : "Darakaraka"}
                             </span>
                             <strong className="text-slate-900">
-                              {result.advanced_synastry.d9_jaimini.bride_darakaraka}
+                              <PlanetText>{result.advanced_synastry.d9_jaimini.bride_darakaraka}</PlanetText>
                             </strong>
                           </div>
                           <div className="rounded-xl bg-amber-50/50 border border-amber-100 p-3">
@@ -4066,7 +4067,7 @@ export default function KundliMatchingPage() {
                                 {result.groom.name} — D9 7th Lord
                               </span>
                               <strong className="text-slate-900">
-                                {result.advanced_synastry.d9_jaimini.groom_d9_7th_lord}
+                                <PlanetText>{result.advanced_synastry.d9_jaimini.groom_d9_7th_lord}</PlanetText>
                               </strong>
                             </div>
                           )}
@@ -4076,7 +4077,7 @@ export default function KundliMatchingPage() {
                                 {result.bride.name} — D9 7th Lord
                               </span>
                               <strong className="text-slate-900">
-                                {result.advanced_synastry.d9_jaimini.bride_d9_7th_lord}
+                                <PlanetText>{result.advanced_synastry.d9_jaimini.bride_d9_7th_lord}</PlanetText>
                               </strong>
                             </div>
                           )}

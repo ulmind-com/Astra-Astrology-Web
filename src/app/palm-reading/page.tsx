@@ -10,6 +10,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { PlanetText } from "@/components/astro/planet-text";
 import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import {
   Activity,
@@ -3407,7 +3408,7 @@ export default function PalmReadingPage() {
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-base font-extrabold text-foreground">
-                              {language === "en" ? `${pl.graha} (${pl.english_name})` : pl.graha}
+                              <PlanetText>{language === "en" ? `${pl.graha} (${pl.english_name})` : pl.graha}</PlanetText>
                             </span>
                             <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-3xs font-bold text-amber-800">
                               {pl.alignment_pct}% {language === "bn" ? "মিল" : language === "hi" ? "संरेखण" : "Match"}
