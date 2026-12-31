@@ -26,7 +26,7 @@ import { appointmentApi, astrologerApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
-import { useLanguage } from "@/providers/language-provider";
+import { usePick } from "@/lib/pick-language";
 import type { AuspiciousTransitInfo, AuspiciousTransitSurgeResult } from "@/types";
 
 function getTodayString(): string {
@@ -38,10 +38,63 @@ function getTodayString(): string {
   return `${year}-${month}-${day}`;
 }
 
+/** The server names these days in English and Bengali; this is the Hindi, by its event key. */
+const DAY_HI: Record<string, { name: string; remedy: string; reason: string }> = {
+  surya_grahan: {
+    name: "सूर्य ग्रहण",
+    remedy: "ग्रहण दोष शांति, रक्षा कवच और मंत्र साधना",
+    reason: "सूर्य ग्रहण के दिन ग्रह शांति और रक्षा कवच से जुड़े परामर्श की मांग सामान्य दिनों से बहुत ज़्यादा रहती है।",
+  },
+  chandra_grahan: {
+    name: "चंद्र ग्रहण",
+    remedy: "चंद्र दोष शांति, मन की शांति और आध्यात्मिक साधना",
+    reason: "चंद्र ग्रहण के समय मन की शांति और चंद्र उपायों से जुड़े परामर्श की मांग बढ़ जाती है।",
+  },
+  amavasya: {
+    name: "अमावस्या",
+    remedy: "कालसर्प दोष, पितृ तर्पण और राहु-केतु शांति",
+    reason: "अमावस्या पर कालसर्प और पितृ दोष के उपायों की मांग सामान्य दिनों से ज़्यादा रहती है।",
+  },
+  purnima: {
+    name: "पूर्णिमा",
+    remedy: "सत्यनारायण पूजा, चंद्र शांति और पारिवारिक समृद्धि",
+    reason: "पूर्णिमा पर समृद्धि, रिश्तों और मन की शांति से जुड़े परामर्श की मांग बढ़ती है।",
+  },
+  shani_pradosh: {
+    name: "शनि प्रदोष",
+    remedy: "शनि साढ़े साती और ढैया शांति, महामृत्युंजय जप और शिव कृपा",
+    reason: "शनिवार को त्रयोदशी पड़ने से शनि प्रदोष बनता है। इस दिन शनि से जुड़े उपायों की मांग बहुत रहती है।",
+  },
+  ekadashi: {
+    name: "एकादशी व्रत",
+    remedy: "श्री विष्णु पूजा, व्रत संकल्प और आत्मिक कल्याण",
+    reason: "एकादशी पर व्रत और गुरु-विष्णु से जुड़े उपायों की मांग बढ़ती है।",
+  },
+  guru_pushya: {
+    name: "गुरु पुष्य योग",
+    remedy: "रत्न धारण, सोने की ख़रीद और धन संकल्प",
+    reason: "गुरुवार को पुष्य नक्षत्र होने से बना यह योग रत्न धारण और धन के उपायों के लिए बहुत शुभ माना जाता है।",
+  },
+  ravi_pushya: {
+    name: "रवि पुष्य योग",
+    remedy: "सूर्य उपाय, माणिक धारण और सम्मान प्राप्ति",
+    reason: "रविवार को पुष्य नक्षत्र होने से बना यह योग सूर्य के उपायों के लिए बहुत शुभ माना जाता है।",
+  },
+  pradosh: {
+    name: "प्रदोष व्रत",
+    remedy: "भगवान शिव की पूजा और मन-शरीर की शांति",
+    reason: "त्रयोदशी के प्रदोष काल में शिव पूजा और ग्रह शांति से जुड़े परामर्श की मांग बढ़ती है।",
+  },
+  shivratri: {
+    name: "मासिक शिवरात्रि",
+    remedy: "रुद्राभिषेक, शनि-राहु शांति और रक्षा कवच",
+    reason: "मासिक शिवरात्रि पर रुद्राभिषेक और ग्रह शांति से जुड़े परामर्श की मांग बढ़ती है।",
+  },
+};
+
 export function AuspiciousDaySurgeCard() {
   const { user } = useAuth();
-  const { language } = useLanguage();
-  const isBn = language === "bn";
+  const { t } = usePick();
   const queryClient = useQueryClient();
 
   const [selectedDate, setSelectedDate] = React.useState<string>(getTodayString);
@@ -134,16 +187,14 @@ export function AuspiciousDaySurgeCard() {
     onSuccess: (res: AuspiciousTransitSurgeResult) => {
       toast.success(
         res.message ||
-          (isBn
-            ? `তৎকাল সার্জ (${multiplier}x) সফলভাবে সক্রিয় করা হয়েছে!`
-            : `Surge Pricing (${multiplier}x) activated successfully!`)
+          (t(`Surge Pricing (${multiplier}x) activated successfully!`, `তৎকাল সার্জ (${multiplier}x) সফলভাবে সক্রিয় করা হয়েছে!`, `तत्काल दर (${multiplier}x) चालू हो गई!`))
       );
       void queryClient.invalidateQueries({ queryKey: ["appointments"] });
       void queryClient.invalidateQueries({ queryKey: ["astrologer", "me"] });
       void queryClient.invalidateQueries({ queryKey: ["auspicious-transit", selectedDate] });
     },
     onError: (err: any) => {
-      const msg = err?.message || (isBn ? "সার্জ সক্রিয় করতে ব্যর্থ হয়েছে।" : "Failed to activate surge pricing.");
+      const msg = err?.message || (t("Failed to activate surge pricing.", "সার্জ সক্রিয় করতে ব্যর্থ হয়েছে।", "तत्काल दर चालू नहीं हो सकी।"));
       toast.error(msg);
     },
   });
@@ -154,16 +205,14 @@ export function AuspiciousDaySurgeCard() {
     onSuccess: (res) => {
       toast.success(
         res.message ||
-          (isBn
-            ? "তৎকাল সার্জ নিষ্ক্রিয় করা হয়েছে ও স্বাভাবিক রেট পুনঃস্থাপিত হয়েছে।"
-            : "Surge pricing deactivated. Standard rates restored.")
+          (t("Surge pricing deactivated. Standard rates restored.", "তৎকাল সার্জ নিষ্ক্রিয় করা হয়েছে ও স্বাভাবিক রেট পুনঃস্থাপিত হয়েছে।", "तत्काल दर बंद कर दी गई। सामान्य फ़ीस फिर लागू है।"))
       );
       void queryClient.invalidateQueries({ queryKey: ["appointments"] });
       void queryClient.invalidateQueries({ queryKey: ["astrologer", "me"] });
       void queryClient.invalidateQueries({ queryKey: ["auspicious-transit", selectedDate] });
     },
     onError: (err: any) => {
-      const msg = err?.message || (isBn ? "সার্জ নিষ্ক্রিয় করতে ব্যর্থ হয়েছে।" : "Failed to deactivate surge pricing.");
+      const msg = err?.message || (t("Failed to deactivate surge pricing.", "সার্জ নিষ্ক্রিয় করতে ব্যর্থ হয়েছে।", "तत्काल दर बंद नहीं हो सकी।"));
       toast.error(msg);
     },
   });
@@ -173,6 +222,7 @@ export function AuspiciousDaySurgeCard() {
   }
 
   const isAuspicious = Boolean(transit?.is_auspicious_transit_day);
+  const dayHi = transit?.event_key ? DAY_HI[transit.event_key] : undefined;
   const isPending = activateMutation.isPending || deactivateMutation.isPending;
 
   return (
@@ -214,23 +264,21 @@ export function AuspiciousDaySurgeCard() {
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-display font-bold text-base sm:text-lg text-foreground">
-                {isBn ? "শুভ তিথিতে তৎকাল সার্জ প্রাইসিং" : "Auspicious Transit Tatkal Surge"}
+                {t("Auspicious Transit Tatkal Surge", "শুভ তিথিতে তৎকাল সার্জ প্রাইসিং", "शुभ तिथि पर तत्काल दर")}
               </h3>
               {isAuspicious ? (
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300 ring-1 ring-amber-500/30">
                   <Sparkles className="size-3" />
-                  {transit?.demand_factor} {isBn ? "প্রতিকার চাহিদা সার্জ" : "Demand Surge"}
+                  {transit?.demand_factor} {t("Demand Surge", "প্রতিকার চাহিদা সার্জ", "ज़्यादा मांग")}
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1 rounded-full bg-surface-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
-                  {isBn ? "স্বাভাবিক তিথি" : "Regular Transit"}
+                  {t("Regular Transit", "স্বাভাবিক তিথি", "सामान्य तिथि")}
                 </span>
               )}
             </div>
             <p className="text-xs text-muted-foreground mt-0.5">
-              {isBn
-                ? "অমাবস্যা, পূর্ণিমা, শনি প্রদোষ বা গ্রহণ লগ্নে ১-ক্লিকে ২৫% বা ৫০% প্রিমিয়াম রেট নির্ধারণ করুন"
-                : "1-Click activate +25% or +50% sacred Tatkal consultation rates during peak spiritual demand"}
+              {t("1-Click activate +25% or +50% sacred Tatkal consultation rates during peak spiritual demand", "অমাবস্যা, পূর্ণিমা, শনি প্রদোষ বা গ্রহণ লগ্নে ১-ক্লিকে ২৫% বা ৫০% প্রিমিয়াম রেট নির্ধারণ করুন", "अमावस्या, पूर्णिमा या ग्रहण जैसे दिनों में एक क्लिक से 25% या 50% अधिक फ़ीस लागू करें")}
             </p>
           </div>
         </div>
@@ -247,7 +295,7 @@ export function AuspiciousDaySurgeCard() {
             onClick={() => refetchTransit()}
             disabled={isTransitLoading}
             className="rounded-lg border border-border bg-background p-1.5 text-muted-foreground hover:text-foreground transition-colors"
-            title="Refresh Transit Calculation"
+            title={t("Refresh Transit Calculation", "তিথি আবার গণনা করুন", "तिथि की गणना फिर से करें")}
           >
             <RefreshCw className={cn("size-3.5", isTransitLoading && "animate-spin")} />
           </button>
@@ -259,7 +307,7 @@ export function AuspiciousDaySurgeCard() {
         {isTransitLoading ? (
           <div className="flex items-center gap-2 py-3 text-xs text-muted-foreground">
             <Loader2 className="size-4 animate-spin text-amber-500" />
-            <span>{isBn ? "বৈদিক ট্রানজিট ও তিথি গণনা করা হচ্ছে..." : "Calculating Vedic planetary transit..."}</span>
+            <span>{t("Calculating Vedic planetary transit...", "বৈদিক ট্রানজিট ও তিথি গণনা করা হচ্ছে...", "तिथि और गोचर की गणना हो रही है...")}</span>
           </div>
         ) : transit ? (
           <div
@@ -274,15 +322,15 @@ export function AuspiciousDaySurgeCard() {
               <div className="flex items-center gap-2 font-semibold">
                 <span className="size-2 rounded-full bg-amber-500 animate-ping" />
                 <span className="text-sm">
-                  {isBn ? transit.event_name_bn || "শুভ লগ্ন" : transit.event_name_en || "Sacred Transit"}
+                  {t(transit.event_name_en || "Sacred Transit", transit.event_name_bn || "শুভ লগ্ন", dayHi?.name || transit.event_name_en || "शुभ दिन")}
                 </span>
                 <span className="text-muted-foreground font-normal">
-                  ({transit.paksha_bn || transit.paksha_en} • তিথি {transit.tithi_num})
+                  ({t(transit.paksha_en, transit.paksha_bn || transit.paksha_en, transit.paksha_en === "Shukla Paksha" ? "शुक्ल पक्ष" : transit.paksha_en === "Krishna Paksha" ? "कृष्ण पक्ष" : transit.paksha_en)} • {t("Tithi", "তিথি", "तिथि")} {transit.tithi_num})
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-2xs text-muted-foreground">
-                  {isBn ? "সুপারিশকৃত রেট:" : "Recommended Surge:"}
+                  {t("Recommended Surge:", "সুপারিশকৃত রেট:", "सुझाई गई दर:")}
                 </span>
                 <Badge tone="gold" className="font-bold">
                   {transit.recommended_multiplier}x
@@ -292,18 +340,18 @@ export function AuspiciousDaySurgeCard() {
 
             {transit.spiritual_reason_bn && (
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                <strong className="text-foreground">{isBn ? "আধ্যাত্মিক তাৎপর্য: " : "Spiritual Significance: "}</strong>
-                {isBn ? transit.spiritual_reason_bn : transit.spiritual_reason_en}
+                <strong className="text-foreground">{t("Spiritual Significance: ", "আধ্যাত্মিক তাৎপর্য: ", "आध्यात्मिक महत्व: ")}</strong>
+                {t(transit.spiritual_reason_en, transit.spiritual_reason_bn, dayHi?.reason || transit.spiritual_reason_en)}
               </p>
             )}
 
             {transit.remedy_focus_bn && (
               <div className="mt-2 flex flex-wrap items-center gap-1.5 pt-1">
                 <span className="text-2xs font-medium text-foreground">
-                  {isBn ? "উচ্চ চাহিদাসম্পন্ন প্রতিকারসমূহ:" : "High-Demand Remedies:"}
+                  {t("High-Demand Remedies:", "উচ্চ চাহিদাসম্পন্ন প্রতিকারসমূহ:", "ज़्यादा मांग वाले उपाय:")}
                 </span>
                 <span className="inline-block rounded-md bg-amber-500/15 px-2 py-0.5 text-2xs font-semibold text-amber-800 dark:text-amber-200">
-                  {transit.remedy_focus_bn}
+                  {t(transit.remedy_focus_en || transit.remedy_focus_bn, transit.remedy_focus_bn, dayHi?.remedy || transit.remedy_focus_en)}
                 </span>
               </div>
             )}
@@ -317,13 +365,13 @@ export function AuspiciousDaySurgeCard() {
         <div className="md:col-span-7 space-y-2">
           <label className="text-xs font-semibold text-foreground flex items-center gap-1.5">
             <TrendingUp className="size-3.5 text-amber-600 dark:text-amber-400" />
-            <span>{isBn ? "তৎকাল প্রিমিয়াম রেট সিলেক্ট করুন:" : "Select Tatkal Surge Multiplier:"}</span>
+            <span>{t("Select Tatkal Surge Multiplier:", "তৎকাল প্রিমিয়াম রেট সিলেক্ট করুন:", "तत्काल दर चुनें:")}</span>
           </label>
           <div className="flex flex-wrap gap-2">
             {[
-              { val: 1.25, label: "+25% (1.25x)", noteBn: "হালকা বৃদ্ধি" },
-              { val: 1.5, label: "+50% (1.50x)", noteBn: "শাস্ত্রীয় মান (Recommended)" },
-              { val: 2.0, label: "+100% (2.00x)", noteBn: "মহাযোগ প্রিমিয়াম" },
+              { val: 1.25, label: "+25% (1.25x)", noteBn: "হালকা বৃদ্ধি", noteHi: "हल्की बढ़ोतरी" },
+              { val: 1.5, label: "+50% (1.50x)", noteBn: "প্রস্তাবিত", noteHi: "सुझाया गया" },
+              { val: 2.0, label: "+100% (2.00x)", noteBn: "মহাযোগ প্রিমিয়াম", noteHi: "महायोग प्रीमियम" },
             ].map((opt) => {
               const isSelected = multiplier === opt.val;
               return (
@@ -339,7 +387,7 @@ export function AuspiciousDaySurgeCard() {
                   )}
                 >
                   <span className="text-xs font-bold text-foreground">{opt.label}</span>
-                  <span className="text-3xs text-muted-foreground">{isBn ? opt.noteBn : `${opt.val}x standard rate`}</span>
+                  <span className="text-3xs text-muted-foreground">{t(`${opt.val}x standard rate`, opt.noteBn, opt.noteHi)}</span>
                 </button>
               );
             })}
@@ -355,9 +403,7 @@ export function AuspiciousDaySurgeCard() {
                 className="size-3.5 rounded border-border text-amber-500 focus:ring-amber-500"
               />
               <span>
-                {isBn
-                  ? "স্লট না থাকলে তাৎক্ষণিক ইমার্জেন্সি উইন্ডো খুলুন (10:00 - 22:00 IST)"
-                  : "Auto-open Tatkal availability window if none exists today"}
+                {t("Auto-open Tatkal availability window if none exists today", "স্লট না থাকলে তাৎক্ষণিক ইমার্জেন্সি উইন্ডো খুলুন (10:00 - 22:00 IST)", "आज कोई स्लॉट न हो तो तुरंत समय खोलें (10:00 - 22:00 IST)")}
               </span>
             </label>
           </div>
@@ -366,15 +412,15 @@ export function AuspiciousDaySurgeCard() {
         {/* Right Column: 1-Click Action Buttons & Current Status */}
         <div className="md:col-span-5 flex flex-col justify-end gap-2.5 sm:border-l sm:border-border/40 sm:pl-4">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-muted-foreground">{isBn ? "সার্জ স্ট্যাটাস:" : "Surge Status:"}</span>
+            <span className="text-muted-foreground">{t("Surge Status:", "সার্জ স্ট্যাটাস:", "दर की स्थिति:")}</span>
             {isSurgeCurrentlyActive ? (
               <span className="inline-flex items-center gap-1 font-bold text-amber-600 dark:text-amber-400">
                 <Zap className="size-3.5 fill-amber-500 text-amber-500" />
-                {isBn ? `সক্রিয় (${activeMultiplier}x রেট)` : `Active (${activeMultiplier}x Rate)`}
+                {t(`Active (${activeMultiplier}x Rate)`, `সক্রিয় (${activeMultiplier}x রেট)`, `चालू (${activeMultiplier}x दर)`)}
               </span>
             ) : (
               <span className="text-muted-foreground font-medium">
-                {isBn ? "স্বাভাবিক মূল্যমান (1.0x)" : "Standard Rate (1.0x)"}
+                {t("Standard Rate (1.0x)", "স্বাভাবিক মূল্যমান (1.0x)", "सामान्य दर (1.0x)")}
               </span>
             )}
           </div>
@@ -397,9 +443,7 @@ export function AuspiciousDaySurgeCard() {
                 <Zap className="size-4 fill-current" />
               )}
               <span>
-                {isBn
-                  ? `১-ক্লিকে ${multiplier}x সার্জ চালু করুন`
-                  : `1-Click Activate ${multiplier}x Surge`}
+                {t(`1-Click Activate ${multiplier}x Surge`, `১-ক্লিকে ${multiplier}x সার্জ চালু করুন`, `${multiplier}x दर चालू करें`)}
               </span>
             </Button>
 
@@ -410,14 +454,14 @@ export function AuspiciousDaySurgeCard() {
                 disabled={isPending}
                 onClick={() => deactivateMutation.mutate()}
                 className="items-center justify-center gap-1 border-border hover:bg-surface-muted text-muted-foreground hover:text-foreground text-xs"
-                title="Deactivate Surge and revert to 1.0x standard card rate"
+                title={t("Deactivate Surge and revert to 1.0x standard card rate", "তৎকাল রেট বন্ধ করে স্বাভাবিক রেটে ফিরুন", "तत्काल दर बंद करके सामान्य फ़ीस पर लौटें")}
               >
                 {deactivateMutation.isPending ? (
                   <Loader2 className="size-3.5 animate-spin" />
                 ) : (
                   <Power className="size-3.5 text-rose-500" />
                 )}
-                <span>{isBn ? "স্বাভাবিক রেটে ফেরান" : "Revert Standard"}</span>
+                <span>{t("Revert Standard", "স্বাভাবিক রেটে ফেরান", "सामान्य दर पर लौटें")}</span>
               </Button>
             )}
           </div>

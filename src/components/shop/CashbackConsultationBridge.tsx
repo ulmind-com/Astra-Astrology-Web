@@ -26,7 +26,7 @@ import {
 import { Avatar } from "@/components/ui/avatar";
 import { astrologerApi } from "@/lib/api";
 import type { AstrologerPublic } from "@/types";
-import { useLanguage } from "@/providers/language-provider";
+import { usePick } from "@/lib/pick-language";
 
 interface CashbackConsultationBridgeProps {
   productTitle: string;
@@ -53,8 +53,7 @@ export function CashbackConsultationBridge({
   freeGiftBadge,
   categorySlug,
 }: CashbackConsultationBridgeProps) {
-  const { language } = useLanguage();
-  const isBn = language === "bn";
+  const { t } = usePick();
 
   // If cashback is explicitly disabled (0%) by admin and no free gift, do not show
   const effectiveCashback = cashbackPercent ?? 100;
@@ -128,15 +127,13 @@ export function CashbackConsultationBridge({
             <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-xs font-bold text-emerald-300 shadow-xs">
               <Coins className="size-3.5 text-amber-300 animate-pulse" />
               <span>
-                {isBn
-                  ? `${effectiveCashback}% ওয়ালেট ক্যাশব্যাক ও ফ্রি জ্যোতিষ পরামর্শ ব্রিজ`
-                  : `${effectiveCashback}% Wallet Cashback to Astrologer Bridge`}
+                {t(`${effectiveCashback}% Wallet Cashback to Astrologer Bridge`, `${effectiveCashback}% ওয়ালেট ক্যাশব্যাক ও ফ্রি জ্যোতিষ পরামর্শ ব্রিজ`, `${effectiveCashback}% वॉलेट कैशबैक और ज्योतिष परामर्श`)}
               </span>
             </div>
             <h3 className="font-cinzel text-lg sm:text-xl font-bold text-amber-100 flex items-center gap-2 flex-wrap">
-              <span>{isBn ? "প্রতিকার কিনুন, সম্পূর্ণ টাকা ফেরত পান!" : "Order Remedy, Get 100% Money Back!"}</span>
+              <span>{t("Order Remedy, Get 100% Money Back!", "প্রতিকার কিনুন, সম্পূর্ণ টাকা ফেরত পান!", "उपाय ख़रीदें, पूरे पैसे कॉइन में वापस पाएं!")}</span>
               <span className="text-xs font-sans font-bold bg-amber-400 text-stone-950 px-2 py-0.5 rounded-full">
-                {isBn ? `${formatINR(cashbackCoins)} কয়েন বোনাস` : `${cashbackCoins} Coins Bonus`}
+                {t(`${cashbackCoins} Coins Bonus`, `${formatINR(cashbackCoins)} কয়েন বোনাস`, `${cashbackCoins} कॉइन बोनस`)}
               </span>
             </h3>
           </div>
@@ -148,7 +145,7 @@ export function CashbackConsultationBridge({
             className="inline-flex items-center gap-1.5 text-xs text-emerald-300 hover:text-emerald-100 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-xl border border-emerald-400/20 transition-colors self-start sm:self-center"
           >
             <HelpCircle className="size-3.5 text-amber-300" />
-            <span>{isBn ? "ক্যাশব্যাক কীভাবে কাজ করে?" : "How does cashback work?"}</span>
+            <span>{t("How does cashback work?", "ক্যাশব্যাক কীভাবে কাজ করে?", "कैशबैक कैसे काम करता है?")}</span>
             {showHowItWorks ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
           </button>
         </div>
@@ -158,49 +155,41 @@ export function CashbackConsultationBridge({
           <div className="rounded-2xl bg-black/40 border border-emerald-500/30 p-4 space-y-3 text-xs animate-in fade-in slide-in-from-top-2 duration-200">
             <h4 className="font-bold text-amber-200 flex items-center gap-2">
               <Sparkles className="size-3.5 text-amber-400" />
-              {isBn ? "সহজ ৩টি ধাপে ক্যাশব্যাক ব্যবহার করুন:" : "Use your cashback in 3 easy steps:"}
+              {t("Use your cashback in 3 easy steps:", "সহজ ৩টি ধাপে ক্যাশব্যাক ব্যবহার করুন:", "3 आसान चरणों में कैशबैक इस्तेमाल करें:")}
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="rounded-xl bg-white/5 p-3 border border-white/10 space-y-1">
                 <span className="size-5 rounded-full bg-amber-400 text-stone-950 font-black text-2xs flex items-center justify-center">
-                  ১
+                  {t("1", "১", "1")}
                 </span>
-                <p className="font-bold text-white">{isBn ? "১. প্রতিকার সামগ্রী অর্ডার করুন" : "1. Order Remedy"}</p>
+                <p className="font-bold text-white">{t("1. Order Remedy", "১. প্রতিকার সামগ্রী অর্ডার করুন", "1. उपाय ऑर्डर करें")}</p>
                 <p className="text-2xs text-emerald-200/80">
-                  {isBn
-                    ? "অনলাইনে প্রিপেইড পেমেন্ট সম্পূর্ণ করে নিশ্চিত করুন।"
-                    : "Complete your prepaid order securely via UPI or Card."}
+                  {t("Complete your prepaid order securely via UPI or Card.", "অনলাইনে প্রিপেইড পেমেন্ট সম্পূর্ণ করে নিশ্চিত করুন।", "UPI या कार्ड से सुरक्षित भुगतान करके ऑर्डर पूरा करें।")}
                 </p>
               </div>
               <div className="rounded-xl bg-white/5 p-3 border border-white/10 space-y-1">
                 <span className="size-5 rounded-full bg-amber-400 text-stone-950 font-black text-2xs flex items-center justify-center">
-                  ২
+                  {t("2", "২", "2")}
                 </span>
-                <p className="font-bold text-white">{isBn ? "২. ওয়ালেটে কয়েন ক্রেডিট" : "2. Instant Coin Credit"}</p>
+                <p className="font-bold text-white">{t("2. Instant Coin Credit", "২. ওয়ালেটে কয়েন ক্রেডিট", "2. वॉलेट में कॉइन जमा")}</p>
                 <p className="text-2xs text-emerald-200/80">
-                  {isBn
-                    ? `অর্ডার কনফার্ম হলেই ${cashbackCoins} কয়েন আপনার Astra Wallet-এ সরাসরি জমা হবে।`
-                    : `${cashbackCoins} coins instantly credited to your consultation wallet.`}
+                  {t(`${cashbackCoins} coins instantly credited to your consultation wallet.`, `অর্ডার কনফার্ম হলেই ${cashbackCoins} কয়েন আপনার Astra Wallet-এ সরাসরি জমা হবে।`, `${cashbackCoins} कॉइन आपके वॉलेट में जमा होंगे।`)}
                 </p>
               </div>
               <div className="rounded-xl bg-white/5 p-3 border border-white/10 space-y-1">
                 <span className="size-5 rounded-full bg-amber-400 text-stone-950 font-black text-2xs flex items-center justify-center">
-                  ৩
+                  {t("3", "৩", "3")}
                 </span>
-                <p className="font-bold text-white">{isBn ? "৩. লাইভ পরামর্শ শুরু করুন" : "3. Consult Astrologers"}</p>
+                <p className="font-bold text-white">{t("3. Consult Astrologers", "৩. লাইভ পরামর্শ শুরু করুন", "3. ज्योतिषी से परामर्श लें")}</p>
                 <p className="text-2xs text-emerald-200/80">
-                  {isBn
-                    ? "পছন্দের বৈদিক বিশেষজ্ঞের সাথে কল বা চ্যাটে আপনার রুদ্রাক্ষ ধারণ বিধি বা কুন্ডলী আলোচনা করুন।"
-                    : "Talk to expert astrologers about wear rituals, dosha remedies, or kundli."}
+                  {t("Talk to expert astrologers about wear rituals, dosha remedies, or kundli.", "পছন্দের বৈদিক বিশেষজ্ঞের সাথে কল বা চ্যাটে আপনার রুদ্রাক্ষ ধারণ বিধি বা কুন্ডলী আলোচনা করুন।", "धारण विधि, दोष के उपाय या कुंडली के बारे में विशेषज्ञ ज्योतिषी से बात करें।")}
                 </p>
               </div>
             </div>
             <div className="flex items-center gap-2 text-2xs text-amber-300/90 pt-1 border-t border-white/10">
               <ShieldCheck className="size-4 text-emerald-400 shrink-0" />
               <span>
-                {isBn
-                  ? "১০০% গ্যারান্টি: কোনো লুকানো শর্ত নেই এবং এই কয়েনের কোনো মেয়াদ শেষ (Expiry) নেই।"
-                  : "100% Guaranteed: No hidden terms, no coin expiry date."}
+                {t("100% Guaranteed: No hidden terms, no coin expiry date.", "১০০% গ্যারান্টি: কোনো লুকানো শর্ত নেই এবং এই কয়েনের কোনো মেয়াদ শেষ (Expiry) নেই।", "गारंटी: कोई छिपी शर्त नहीं, कॉइन की कोई समय-सीमा नहीं।")}
               </span>
             </div>
           </div>
@@ -211,9 +200,7 @@ export function CashbackConsultationBridge({
           <div className="flex items-center gap-2 min-w-0">
             <Coins className="size-4 text-amber-300 shrink-0 animate-pulse" />
             <span className="text-emerald-100 font-medium truncate text-2xs sm:text-xs">
-              {isBn
-                ? `${cashbackCoins} কয়েন ফেরত (~${freeCallMinutes} মিনিট শীর্ষ জ্যোতিষীদের সাথে ফ্রি পরামর্শ)`
-                : `${cashbackCoins} coins bonus (~${freeCallMinutes} mins free live consultation)`}
+              {t(`${cashbackCoins} coins bonus (~${freeCallMinutes} mins free live consultation)`, `${cashbackCoins} কয়েন ফেরত (~${freeCallMinutes} মিনিট শীর্ষ জ্যোতিষীদের সাথে ফ্রি পরামর্শ)`, `${cashbackCoins} कॉइन बोनस (~${freeCallMinutes} मिनट मुफ़्त लाइव परामर्श)`)}
             </span>
           </div>
           <button
@@ -222,12 +209,8 @@ export function CashbackConsultationBridge({
             className="text-3xs font-bold text-amber-300 hover:text-white bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded-md border border-amber-300/30 transition-colors shrink-0 ml-2 cursor-pointer"
           >
             {showDetails
-              ? isBn
-                ? "সংক্ষেপ করুন ▲"
-                : "Collapse ▲"
-              : isBn
-              ? "ক্যাশব্যাক ও জ্যোতিষী তালিকা ▼"
-              : "View Astrologers & Details ▼"}
+              ? t("Collapse ▲", "সংক্ষেপ করুন ▲", "छोटा करें ▲")
+              : t("View Astrologers & Details ▼", "ক্যাশব্যাক ও জ্যোতিষী তালিকা ▼", "ज्योतिषी और विवरण देखें ▼")}
           </button>
         </div>
 
@@ -240,12 +223,10 @@ export function CashbackConsultationBridge({
           <div className="flex items-center justify-between flex-wrap gap-2">
             <span className="text-xs font-bold text-emerald-200 uppercase tracking-wider flex items-center gap-1.5">
               <Zap className="size-3.5 text-amber-400" />
-              {isBn
-                ? `এই ${formatINR(salePrice)}-এ আপনি বাস্তবে যা যা পাচ্ছেন:`
-                : `What you actually receive for ${formatINR(salePrice)}:`}
+              {t(`What you actually receive for ${formatINR(salePrice)}:`, `এই ${formatINR(salePrice)}-এ আপনি বাস্তবে যা যা পাচ্ছেন:`, `${formatINR(salePrice)} में आपको क्या मिलता है:`)}
             </span>
             <span className="text-2xs text-amber-300 font-semibold bg-amber-950/60 border border-amber-500/30 px-2 py-0.5 rounded-md">
-              {isBn ? "বাস্তব ভ্যালু ক্যালকুলেটর" : "Tangible Value Calculator"}
+              {t("Tangible Value Calculator", "বাস্তব ভ্যালু ক্যালকুলেটর", "मूल्य का हिसाब")}
             </span>
           </div>
 
@@ -263,14 +244,12 @@ export function CashbackConsultationBridge({
               <div>
                 <p className="font-bold text-xs text-white line-clamp-1">{productTitle}</p>
                 <p className="text-2xs text-emerald-200/70 mt-0.5">
-                  {isBn
-                    ? "১০০% খাঁটি, কাশীর পণ্ডিতদের দ্বারা প্রাণ-প্রতিষ্ঠিত।"
-                    : "100% Authentic & Consecrated by Kashi Pandits."}
+                  {t("100% Authentic & Consecrated by Kashi Pandits.", "১০০% খাঁটি, কাশীর পণ্ডিতদের দ্বারা প্রাণ-প্রতিষ্ঠিত।", "100% असली, काशी के पंडितों द्वारा प्राण-प्रतिष्ठित।")}
                 </p>
               </div>
               <div className="inline-flex items-center gap-1 text-3xs text-emerald-400 font-medium">
                 <CheckCircle2 className="size-3" />
-                <span>{isBn ? "ল্যাব সার্টিফায়েড প্রতিকার" : "Lab Certified Specimen"}</span>
+                <span>{t("Lab Certified Specimen", "ল্যাব সার্টিফায়েড প্রতিকার", "लैब प्रमाणित उपाय")}</span>
               </div>
             </div>
 
@@ -288,21 +267,19 @@ export function CashbackConsultationBridge({
                       </span>
                     )}
                     <span className="text-xs font-bold text-emerald-400 bg-emerald-950/80 px-1.5 py-0.5 rounded border border-emerald-500/40">
-                      {isBn ? "ফ্রি / ₹০" : "FREE"}
+                      {t("FREE", "ফ্রি", "मुफ़्त")}
                     </span>
                   </div>
                 </div>
                 <div>
                   <p className="font-bold text-xs text-white line-clamp-1">{giftTitle}</p>
                   <p className="text-2xs text-emerald-200/70 mt-0.5">
-                    {isBn
-                      ? "প্রতিকারের শক্তি আজীবন রিচার্জ ও জাগ্রত রাখার জন্য।"
-                      : "Maintains & recharges sacred crystallographic energy."}
+                    {t("Maintains & recharges sacred crystallographic energy.", "প্রতিকারের শক্তি আজীবন রিচার্জ ও জাগ্রত রাখার জন্য।", "उपाय की ऊर्जा बनाए रखने के लिए।")}
                   </p>
                 </div>
                 <div className="inline-flex items-center gap-1 text-3xs text-amber-300 font-medium">
                   <Gift className="size-3" />
-                  <span>{freeGiftBadge || (isBn ? `মূল্য ${formatINR(giftVal)} (উপহার)` : `Worth ${formatINR(giftVal)}`)}</span>
+                  <span>{freeGiftBadge || (t(`Worth ${formatINR(giftVal)}`, `মূল্য ${formatINR(giftVal)} (উপহার)`, `${formatINR(giftVal)} का उपहार`))}</span>
                 </div>
               </div>
             )}
@@ -319,23 +296,21 @@ export function CashbackConsultationBridge({
                     {formatINR(cashbackCoins)}
                   </span>
                   <span className="text-xs font-bold text-amber-300 bg-amber-950/80 px-1.5 py-0.5 rounded border border-amber-500/40">
-                    {isBn ? "ফ্রি / ₹০" : "FREE"}
+                    {t("FREE", "ফ্রি", "मुफ़्त")}
                   </span>
                 </div>
               </div>
               <div>
                 <p className="font-bold text-xs text-white">
-                  {cashbackCoins} {isBn ? "কয়েন ওয়ালেট ক্যাশব্যাক" : "Coins Cashback"}
+                  {cashbackCoins} {t("Coins Cashback", "কয়েন ওয়ালেট ক্যাশব্যাক", "कॉइन कैशबैक")}
                 </p>
                 <p className="text-2xs text-amber-200/80 mt-0.5">
-                  {isBn
-                    ? `শীর্ষ বৈদিক জ্যোতিষীর সাথে ~${freeCallMinutes} মিনিটের ফ্রি লাইভ কনসালটেশন!`
-                    : `~${freeCallMinutes} mins of free live consultation with top astrologers!`}
+                  {t(`~${freeCallMinutes} mins of free live consultation with top astrologers!`, `শীর্ষ বৈদিক জ্যোতিষীর সাথে ~${freeCallMinutes} মিনিটের ফ্রি লাইভ কনসালটেশন!`, `शीर्ष ज्योतिषियों से ~${freeCallMinutes} मिनट मुफ़्त लाइव परामर्श!`)}
                 </p>
               </div>
               <div className="inline-flex items-center gap-1 text-3xs text-emerald-300 font-medium">
                 <Coins className="size-3 text-amber-400" />
-                <span>{isBn ? "১০০% তাৎক্ষণিক ওয়ালেট ব্যালেন্স" : "100% Instant Consultation Balance"}</span>
+                <span>{t("100% Instant Consultation Balance", "১০০% তাৎক্ষণিক ওয়ালেট ব্যালেন্স", "परामर्श के लिए 100% बैलेंस")}</span>
               </div>
             </div>
           </div>
@@ -344,7 +319,7 @@ export function CashbackConsultationBridge({
           <div className="rounded-2xl bg-black/30 border border-emerald-500/20 p-3 space-y-2">
             <div className="flex items-center justify-between flex-wrap gap-2 text-xs">
               <span className="text-stone-300 font-medium">
-                {isBn ? "এই কয়েন দিয়ে আপনি কীভাবে কথা বলতে পারবেন?" : "How you can use your cashback coins:"}
+                {t("How you can use your cashback coins:", "এই কয়েন দিয়ে আপনি কীভাবে কথা বলতে পারবেন?", "कैशबैक कॉइन कैसे इस्तेमाल करें:")}
               </span>
               <div className="flex items-center gap-1 bg-white/10 p-0.5 rounded-xl border border-white/10">
                 <button
@@ -357,7 +332,7 @@ export function CashbackConsultationBridge({
                   }`}
                 >
                   <PhoneCall className="size-3" />
-                  <span>{isBn ? "অডিও কল" : "Call"}</span>
+                  <span>{t("Call", "অডিও কল", "कॉल")}</span>
                 </button>
                 <button
                   type="button"
@@ -369,7 +344,7 @@ export function CashbackConsultationBridge({
                   }`}
                 >
                   <MessageSquare className="size-3" />
-                  <span>{isBn ? "চ্যাট" : "Chat"}</span>
+                  <span>{t("Chat", "চ্যাট", "चैट")}</span>
                 </button>
                 <button
                   type="button"
@@ -381,7 +356,7 @@ export function CashbackConsultationBridge({
                   }`}
                 >
                   <Video className="size-3" />
-                  <span>{isBn ? "ভিডিও" : "Video"}</span>
+                  <span>{t("Video", "ভিডিও", "वीडियो")}</span>
                 </button>
               </div>
             </div>
@@ -391,15 +366,15 @@ export function CashbackConsultationBridge({
               <span className="text-emerald-200 flex items-center gap-1.5">
                 <Clock className="size-3.5 text-amber-300" />
                 <span>
-                  {activeMode === "call" && (isBn ? "লাইভ অডিও কলে কথা বলার সময়:" : "Live Audio Consultation time:")}
-                  {activeMode === "chat" && (isBn ? "ইনস্ট্যান্ট চ্যাট কনসালটেশনের সময়:" : "Instant Chat Consultation time:")}
-                  {activeMode === "video" && (isBn ? "ভিডিও কলে সরাসরি দেখার সময়:" : "Face-to-Face Video Consultation time:")}
+                  {activeMode === "call" && (t("Live Audio Consultation time:", "লাইভ অডিও কলে কথা বলার সময়:", "लाइव कॉल का समय:"))}
+                  {activeMode === "chat" && (t("Instant Chat Consultation time:", "ইনস্ট্যান্ট চ্যাট কনসালটেশনের সময়:", "चैट परामर्श का समय:"))}
+                  {activeMode === "video" && (t("Face-to-Face Video Consultation time:", "ভিডিও কলে সরাসরি দেখার সময়:", "वीडियो परामर्श का समय:"))}
                 </span>
               </span>
               <span className="font-extrabold text-amber-300 font-mono text-sm">
-                {activeMode === "call" && `~${freeCallMinutes} ${isBn ? "মিনিট সম্পূর্ণ ফ্রি" : "Mins 100% Free"}`}
-                {activeMode === "chat" && `~${freeChatMinutes} ${isBn ? "মিনিট সম্পূর্ণ ফ্রি" : "Mins 100% Free"}`}
-                {activeMode === "video" && `~${freeVideoMinutes} ${isBn ? "মিনিট সম্পূর্ণ ফ্রি" : "Mins 100% Free"}`}
+                {activeMode === "call" && `~${freeCallMinutes} ${t("Mins 100% Free", "মিনিট সম্পূর্ণ ফ্রি", "मिनट मुफ़्त")}`}
+                {activeMode === "chat" && `~${freeChatMinutes} ${t("Mins 100% Free", "মিনিট সম্পূর্ণ ফ্রি", "मिनट मुफ़्त")}`}
+                {activeMode === "video" && `~${freeVideoMinutes} ${t("Mins 100% Free", "মিনিট সম্পূর্ণ ফ্রি", "मिनट मुफ़्त")}`}
               </span>
             </div>
           </div>
@@ -409,11 +384,11 @@ export function CashbackConsultationBridge({
             <div className="flex items-center justify-between flex-wrap gap-2 text-xs sm:text-sm">
               <div className="space-y-0.5">
                 <p className="text-stone-300">
-                  {isBn ? "মোট প্যাকেজের বাস্তব মূল্য:" : "Total Package Real Value:"}{" "}
+                  {t("Total Package Real Value:", "মোট প্যাকেজের বাস্তব মূল্য:", "पूरे पैकेज का मूल्य:")}{" "}
                   <span className="line-through text-stone-400 font-mono">{formatINR(totalBundleValue)}</span>
                 </p>
                 <p className="font-cinzel text-base sm:text-lg font-extrabold text-white">
-                  {isBn ? "আপনাকে দিতে হবে মাত্র:" : "You Pay Only:"}{" "}
+                  {t("You Pay Only:", "আপনাকে দিতে হবে মাত্র:", "आपको देना है सिर्फ़:")}{" "}
                   <span className="text-amber-300 font-mono">{formatINR(salePrice)}</span>
                 </p>
               </div>
@@ -421,12 +396,10 @@ export function CashbackConsultationBridge({
               <div className="text-right">
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 px-3 py-1 text-xs font-black text-emerald-300">
                   <Sparkles className="size-3.5 text-amber-300" />
-                  {isBn
-                    ? `মোট সাশ্রয় ${formatINR(netBundleSavings)} (${totalSavingsPercent}%)`
-                    : `Total Benefit ${formatINR(netBundleSavings)} (${totalSavingsPercent}%)`}
+                  {t(`Total Benefit ${formatINR(netBundleSavings)} (${totalSavingsPercent}%)`, `মোট সাশ্রয় ${formatINR(netBundleSavings)} (${totalSavingsPercent}%)`, `कुल लाभ ${formatINR(netBundleSavings)} (${totalSavingsPercent}%)`)}
                 </span>
                 <p className="text-3xs text-stone-400 mt-1">
-                  {isBn ? "*রুদ্রাক্ষ ও উপহার সহ ১০০% ক্যাশব্যাক" : "*Remedy + Gift + 100% Coins Cashback"}
+                  {t("*Remedy + Gift + 100% Coins Cashback", "*প্রতিকার + উপহার + ১০০% কয়েন ক্যাশব্যাক", "*उपाय + उपहार + 100% कॉइन कैशबैक")}
                 </p>
               </div>
             </div>
@@ -442,15 +415,11 @@ export function CashbackConsultationBridge({
               <h4 className="text-xs sm:text-sm font-bold text-amber-200 flex items-center gap-1.5">
                 <Award className="size-4 text-amber-400" />
                 <span>
-                  {isBn
-                    ? "অর্ডারের পর এই জ্যোতিষীদের সাথে কয়েন দিয়ে কথা বলতে পারবেন:"
-                    : "Astrologers you can consult using your cashback coins:"}
+                  {t("Astrologers you can consult using your cashback coins:", "অর্ডারের পর এই জ্যোতিষীদের সাথে কয়েন দিয়ে কথা বলতে পারবেন:", "कैशबैक कॉइन से इन ज्योतिषियों से परामर्श ले सकते हैं:")}
                 </span>
               </h4>
               <p className="text-2xs text-emerald-200/70">
-                {isBn
-                  ? "রুদ্রাক্ষ ধারণ বিধি, গ্রহদোষ ও জন্মকুণ্ডলী পর্যালোচনার জন্য শীর্ষ ভেরিফায়েড বিশেষজ্ঞ"
-                  : "Verified experts in Rudraksha rituals, planetary doshas & Vedic Kundli"}
+                {t("Verified experts in Rudraksha rituals, planetary doshas & Vedic Kundli", "রুদ্রাক্ষ ধারণ বিধি, গ্রহদোষ ও জন্মকুণ্ডলী পর্যালোচনার জন্য শীর্ষ ভেরিফায়েড বিশেষজ্ঞ", "रुद्राक्ष विधि, ग्रह दोष और वैदिक कुंडली के सत्यापित विशेषज्ञ")}
               </p>
             </div>
 
@@ -458,7 +427,7 @@ export function CashbackConsultationBridge({
               href="/astrologers"
               className="text-2xs font-bold text-amber-300 hover:text-amber-100 flex items-center gap-1 transition-colors"
             >
-              <span>{isBn ? "সকল জ্যোতিষী দেখুন" : "View all astrologers"}</span>
+              <span>{t("View all astrologers", "সকল জ্যোতিষী দেখুন", "सभी ज्योतिषी देखें")}</span>
               <ArrowRight className="size-3" />
             </Link>
           </div>
@@ -498,17 +467,17 @@ export function CashbackConsultationBridge({
                       <p className="text-3xs text-stone-300 truncate">
                         {astrologer.specialisations?.[0] ||
                           astrologer.tagline ||
-                          (isBn ? "রুদ্রাক্ষ ও বৈদিক বিশেষজ্ঞ" : "Vedic & Gemology Expert")}
+                          (t("Vedic & Gemology Expert", "রুদ্রাক্ষ ও বৈদিক বিশেষজ্ঞ", "वैदिक और रत्न विशेषज्ञ"))}
                       </p>
                       <div className="flex items-center gap-2 text-3xs text-stone-400">
                         <span className="text-amber-300 font-bold">
                           ★ {astrologer.rating?.average?.toFixed(1) || "4.9"}
                         </span>
                         <span>•</span>
-                        <span>{astrologer.experience_years}+ {isBn ? "বছর" : "yrs"}</span>
+                        <span>{astrologer.experience_years}+ {t("yrs", "বছর", "साल")}</span>
                         <span>•</span>
                         <span className="text-emerald-300 font-medium">
-                          {callCost} {isBn ? "কয়েন/মি." : "c/min"}
+                          {callCost} {t("c/min", "কয়েন/মি.", "कॉइन/मिनट")}
                         </span>
                       </div>
                     </div>
@@ -517,7 +486,7 @@ export function CashbackConsultationBridge({
                       href={astrologerHref}
                       className="shrink-0 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-stone-950 border border-amber-400/40 px-2.5 py-1.5 text-2xs font-bold transition-all text-center"
                     >
-                      {isBn ? "পরামর্শ" : "Consult"}
+                      {t("Consult", "পরামর্শ", "परामर्श")}
                     </Link>
                   </div>
                 );
@@ -525,15 +494,13 @@ export function CashbackConsultationBridge({
             ) : (
               <div className="col-span-full rounded-2xl bg-white/5 border border-emerald-500/30 p-4 text-center space-y-2">
                 <p className="text-xs text-stone-200">
-                  {isBn
-                    ? "আমাদের প্যানেলের সকল যাচাইকৃত জ্যোতিষীদের সাথে সরাসরি কথা বলুন বা চ্যাট করুন।"
-                    : "Connect directly with our panel of certified Vedic Acharyas & Jyotish experts."}
+                  {t("Connect directly with our panel of certified Vedic Acharyas & Jyotish experts.", "আমাদের প্যানেলের সকল যাচাইকৃত জ্যোতিষীদের সাথে সরাসরি কথা বলুন বা চ্যাট করুন।", "हमारे सत्यापित ज्योतिषियों से सीधे बात करें।")}
                 </p>
                 <Link
                   href="/astrologers"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-stone-950 font-bold px-4 py-2 text-xs shadow-md transition-all"
                 >
-                  <span>{isBn ? "সকল জ্যোতিষী দেখুন" : "View All Astrologers"}</span>
+                  <span>{t("View All Astrologers", "সকল জ্যোতিষী দেখুন", "सभी ज्योतिषी देखें")}</span>
                   <ArrowRight className="size-3.5" />
                 </Link>
               </div>
@@ -545,13 +512,11 @@ export function CashbackConsultationBridge({
               <span className="flex items-center gap-1.5 text-emerald-300">
                 <CheckCircle2 className="size-3.5 text-emerald-400" />
                 <span>
-                  {isBn
-                    ? "প্রিপেইড ডেলিভারির সাথে সাথেই কয়েন ওয়ালেটে যুক্ত হবে"
-                    : "Coins automatically available immediately on prepaid delivery"}
+                  {t("Coins automatically available immediately on prepaid delivery", "প্রিপেইড ডেলিভারির সাথে সাথেই কয়েন ওয়ালেটে যুক্ত হবে", "प्रीपेड ऑर्डर की डिलीवरी होते ही कॉइन वॉलेट में जुड़ जाते हैं")}
                 </span>
               </span>
               <span className="text-stone-400">
-                {isBn ? "যেকোনো সাহায্য: সাপোর্ট টিমের সাথে কথা বলুন" : "24/7 Vedic Customer Support"}
+                {t("24/7 Vedic Customer Support", "যেকোনো সাহায্য: সাপোর্ট টিমের সাথে কথা বলুন", "सहायता: सपोर्ट टीम से बात करें")}
               </span>
             </div>
           </div>

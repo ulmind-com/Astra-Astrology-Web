@@ -44,7 +44,8 @@ import {
 } from "@/lib/api";
 import { useCartStore, type CartItem } from "@/lib/stores/use-cart-store";
 import { useAuth } from "@/providers/auth-provider";
-import { useLanguage } from "@/providers/language-provider";
+import { errorText, usePick } from "@/lib/pick-language";
+import { SHOP_ERRORS, stateName } from "@/lib/shop-i18n";
 
 // ---------------------------------------------------------------------------
 // Razorpay Script Loader
@@ -123,8 +124,7 @@ function formatINR(n: number) {
 export default function CheckoutPage() {
   const router = useRouter();
   const { user, isSignedIn, loading: authLoading } = useAuth();
-  const { language } = useLanguage();
-  const isBn = language === "bn";
+  const { t, language } = usePick();
   const {
     items,
     getSubtotal,
@@ -139,13 +139,11 @@ export default function CheckoutPage() {
   React.useEffect(() => {
     if (!authLoading && !isSignedIn) {
       toast.info(
-        isBn
-          ? "চেকআউট করতে দয়া করে প্রথমে সাইন ইন করুন।"
-          : "Please sign in to proceed to checkout.",
+        t("Please sign in to proceed to checkout.", "চেকআউট করতে দয়া করে প্রথমে সাইন ইন করুন।", "चेकआउट के लिए कृपया पहले लॉगिन करें।"),
       );
       router.push("/login?next=/shop/checkout");
     }
-  }, [authLoading, isSignedIn, router, isBn]);
+  }, [authLoading, isSignedIn, router, t]);
 
   // ---- State
   const [shipping, setShipping] = React.useState<ShippingFormData>({
@@ -222,9 +220,7 @@ export default function CheckoutPage() {
         setPincodeResult(res);
         if (!res.is_serviceable) {
           setPincodeError(
-            isBn
-              ? "দুঃখিত, এই পিনকোডে ডেলিভারি এই মুহূর্তে উপলব্ধ নয়।"
-              : "Sorry, delivery is not available to this pincode.",
+            t("Sorry, delivery is not available to this pincode.", "দুঃখিত, এই পিনকোডে ডেলিভারি এই মুহূর্তে উপলব্ধ নয়।", "क्षमा करें, इस पिनकोड पर अभी डिलीवरी उपलब्ध नहीं है।"),
           );
         } else {
           // Auto-fill city/state from pincode
@@ -239,13 +235,13 @@ export default function CheckoutPage() {
         }
       } catch {
         setPincodeError(
-          isBn ? "পিনকোড যাচাই করা যায়নি।" : "Could not verify pincode.",
+          t("Could not verify pincode.", "পিনকোড যাচাই করা যায়নি।", "पिनकोड की जांच नहीं हो सकी।"),
         );
       } finally {
         setPincodeLoading(false);
       }
     },
-    [isBn, paymentMethod, shipping.phone_number],
+    [t, paymentMethod, shipping.phone_number],
   );
 
   const handlePincodeChange = React.useCallback(
@@ -270,30 +266,30 @@ export default function CheckoutPage() {
   const validate = (): boolean => {
     const errors: Record<string, string> = {};
     const req = (k: keyof ShippingFormData, label: string) => {
-      if (!shipping[k]?.trim()) errors[k] = `${label} is required`;
+      if (!shipping[k]?.trim()) errors[k] = t(`${label} is required`, `${label} দিন`, `${label} लिखें`);
     };
 
-    req("recipient_name", isBn ? "নাম" : "Name");
-    req("phone_number", isBn ? "ফোন নম্বর" : "Phone number");
-    req("address_line1", isBn ? "ঠিকানা" : "Address");
-    req("city", isBn ? "শহর" : "City");
-    req("state", isBn ? "রাজ্য" : "State");
-    req("pincode", isBn ? "পিনকোড" : "Pincode");
+    req("recipient_name", t("Name", "নাম", "नाम"));
+    req("phone_number", t("Phone number", "ফোন নম্বর", "फ़ोन नंबर"));
+    req("address_line1", t("Address", "ঠিকানা", "पता"));
+    req("city", t("City", "শহর", "शहर"));
+    req("state", t("State", "রাজ্য", "राज्य"));
+    req("pincode", t("Pincode", "পিনকোড", "पिनकोड"));
 
     if (shipping.phone_number && !/^[6-9]\d{9}$/.test(shipping.phone_number)) {
-      errors.phone_number = isBn ? "সঠিক ১০ সংখ্যার ভারতীয় নম্বর দিন" : "Enter a valid 10-digit Indian number";
+      errors.phone_number = t("Enter a valid 10-digit Indian number", "সঠিক ১০ সংখ্যার ভারতীয় নম্বর দিন", "10 अंकों का सही भारतीय नंबर लिखें");
     }
 
     if (shipping.pincode && shipping.pincode.length !== 6) {
-      errors.pincode = isBn ? "৬ সংখ্যার পিনকোড দিন" : "Enter a 6-digit pincode";
+      errors.pincode = t("Enter a 6-digit pincode", "৬ সংখ্যার পিনকোড দিন", "6 अंकों का पिनकोड लिखें");
     }
 
     if (pincodeResult && !pincodeResult.is_serviceable) {
-      errors.pincode = isBn ? "এই পিনকোডে ডেলিভারি নেই" : "Delivery unavailable at this pincode";
+      errors.pincode = t("Delivery unavailable at this pincode", "এই পিনকোডে ডেলিভারি নেই", "इस पिनकोड पर डिलीवरी नहीं है");
     }
 
     if (paymentMethod === "cod" && pincodeResult && !pincodeResult.cod_available) {
-      errors.pincode = isBn ? "COD এই পিনকোডে উপলব্ধ নয়" : "COD not available at this pincode";
+      errors.pincode = t("COD not available at this pincode", "এই পিনকোডে COD উপলব্ধ নয়", "इस पिनकोड पर COD उपलब्ध नहीं है");
     }
 
     setFieldErrors(errors);
@@ -305,15 +301,13 @@ export default function CheckoutPage() {
     if (submitLockRef.current || isSubmitting) return;
     if (!validate()) {
       toast.error(
-        isBn
-          ? "দয়া করে সব প্রয়োজনীয় তথ্য পূরণ করুন।"
-          : "Please fill in all required fields.",
+        t("Please fill in all required fields.", "দয়া করে সব প্রয়োজনীয় তথ্য পূরণ করুন।", "कृपया सभी ज़रूरी जानकारी भरें।"),
       );
       return;
     }
 
     if (items.length === 0) {
-      toast.error(isBn ? "আপনার কার্ট খালি।" : "Your cart is empty.");
+      toast.error(t("Your cart is empty.", "আপনার কার্ট খালি।", "आपका कार्ट खाली है।"));
       return;
     }
 
@@ -366,9 +360,7 @@ export default function CheckoutPage() {
         setIsSubmitting(false);
         confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
         toast.success(
-          isBn
-            ? "✅ অর্ডার সফলভাবে গৃহীত হয়েছে!"
-            : "✅ Order placed successfully!",
+          t("✅ Order placed successfully!", "✅ অর্ডার সফলভাবে গৃহীত হয়েছে!", "✅ ऑर्डर सफलतापूर्वक हो गया!"),
         );
         return;
       }
@@ -376,9 +368,7 @@ export default function CheckoutPage() {
       // ---- Razorpay online payment
       if (!result.razorpay_order_id || !result.razorpay_key_id) {
         toast.error(
-          isBn
-            ? "পেমেন্ট গেটওয়ে থেকে অর্ডার আইডি পাওয়া যায়নি।"
-            : "Could not get payment gateway order ID.",
+          t("The payment could not be started. Please try again.", "পেমেন্ট শুরু করা যায়নি। আবার চেষ্টা করুন।", "भुगतान शुरू नहीं हो सका। कृपया दोबारा कोशिश करें।"),
         );
         submitLockRef.current = false;
         setIsSubmitting(false);
@@ -389,9 +379,7 @@ export default function CheckoutPage() {
       const scriptLoaded = await loadRazorpay();
       if (!scriptLoaded || !(window as any).Razorpay) {
         toast.error(
-          isBn
-            ? "পেমেন্ট গেটওয়ে লোড হয়নি। ইন্টারনেট চেক করুন।"
-            : "Failed to load payment gateway. Check your connection.",
+          t("Failed to load payment gateway. Check your connection.", "পেমেন্ট পেজ খোলেনি। ইন্টারনেট দেখে নিন।", "भुगतान पेज नहीं खुला। कृपया इंटरनेट जांचें।"),
         );
         submitLockRef.current = false;
         setIsSubmitting(false);
@@ -421,7 +409,7 @@ export default function CheckoutPage() {
           paymentStartedRef.current = true;
           try {
             toast.loading(
-              isBn ? "পেমেন্ট যাচাই হচ্ছে..." : "Verifying payment...",
+              t("Verifying payment...", "পেমেন্ট যাচাই হচ্ছে...", "भुगतान की जांच हो रही है..."),
               { id: "rzp-verify" },
             );
             const rzpOrderId =
@@ -440,9 +428,7 @@ export default function CheckoutPage() {
             setIsSubmitting(false);
             confetti({ particleCount: 150, spread: 90, origin: { y: 0.5 } });
             toast.success(
-              isBn
-                ? "✅ পেমেন্ট সফল! ১০০% ক্যাশব্যাক কয়েন আপনার ওয়ালেটে জমা হবে।"
-                : "✅ Payment confirmed! 100% cashback coins will be credited.",
+              t("✅ Payment confirmed! 100% cashback coins will be credited.", "✅ পেমেন্ট সফল! ১০০% ক্যাশব্যাক কয়েন আপনার ওয়ালেটে জমা হবে।", "✅ भुगतान सफल! 100% कैशबैक कॉइन आपके वॉलेट में जमा होंगे।"),
               { id: "rzp-verify" },
             );
           } catch (err: any) {
@@ -462,9 +448,7 @@ export default function CheckoutPage() {
                 submitLockRef.current = false;
                 setIsSubmitting(false);
                 toast.success(
-                  isBn
-                    ? "✅ পেমেন্ট নিশ্চিত হয়েছে! অর্ডার প্রক্রিয়াধীন।"
-                    : "✅ Payment confirmed! Your order is being processed.",
+                  t("✅ Payment confirmed! Your order is being processed.", "✅ পেমেন্ট নিশ্চিত হয়েছে! অর্ডার প্রক্রিয়াধীন।", "✅ भुगतान की पुष्टि हो गई! आपका ऑर्डर तैयार किया जा रहा है।"),
                   { id: "rzp-verify" },
                 );
                 return;
@@ -474,10 +458,7 @@ export default function CheckoutPage() {
             }
 
             const errMsg =
-              err?.message ||
-              (isBn
-                ? "পেমেন্ট যাচাই ব্যর্থ। সাপোর্টে যোগাযোগ করুন।"
-                : "Payment verification failed. Please contact support.");
+              errorText(err, language, SHOP_ERRORS, t("Payment verification failed. Please contact support.", "পেমেন্ট যাচাই ব্যর্থ। সাপোর্টে যোগাযোগ করুন।", "भुगतान की पुष्टि नहीं हो सकी। कृपया सपोर्ट से संपर्क करें।"));
             toast.error(errMsg, { id: "rzp-verify", duration: 6000 });
             paymentStartedRef.current = false;
             submitLockRef.current = false;
@@ -498,9 +479,7 @@ export default function CheckoutPage() {
               });
             }
             toast.info(
-              isBn
-                ? "পেমেন্ট বাতিল হয়েছে। আপনার কার্টের সামগ্রী সংরক্ষিত আছে, আপনি পুনরায় চেষ্টা করতে পারেন বা COD বেছে নিতে পারেন।"
-                : "Payment was not completed. Your cart items are preserved, you can retry or choose Cash on Delivery.",
+              t("Payment was not completed. Your cart items are preserved, you can retry or choose Cash on Delivery.", "পেমেন্ট বাতিল হয়েছে। আপনার কার্টের সামগ্রী সংরক্ষিত আছে, আপনি পুনরায় চেষ্টা করতে পারেন বা COD বেছে নিতে পারেন।", "भुगतान पूरा नहीं हुआ। आपका कार्ट सुरक्षित है, आप दोबारा कोशिश कर सकते हैं या कैश ऑन डिलीवरी चुन सकते हैं।"),
             );
             submitLockRef.current = false;
             setIsSubmitting(false);
@@ -512,8 +491,7 @@ export default function CheckoutPage() {
       rzp.open();
     } catch (err: any) {
       const msg =
-        err?.message ||
-        (isBn ? "অর্ডার প্লেস করা যায়নি।" : "Could not place order.");
+        errorText(err, language, SHOP_ERRORS, t("Could not place order.", "অর্ডার করা যায়নি।", "ऑर्डर नहीं हो सका।"));
       toast.error(msg);
       submitLockRef.current = false;
       setIsSubmitting(false);
@@ -586,39 +564,37 @@ export default function CheckoutPage() {
 
             <div className="space-y-1">
               <h1 className="font-cinzel text-2xl sm:text-3xl font-bold text-stone-900">
-                {isBn ? "🎉 অর্ডার সফল!" : "🎉 Order Placed!"}
+                {t("🎉 Order Placed!", "🎉 অর্ডার সফল!", "🎉 ऑर्डर हो गया!")}
               </h1>
               <p className="text-sm text-stone-600">
-                {isBn
-                  ? "আপনার পবিত্র প্রতিকার সামগ্রী শীঘ্রই প্রেরণ করা হবে।"
-                  : "Your consecrated remedies will be dispatched soon."}
+                {t("Your consecrated remedies will be dispatched soon.", "আপনার পবিত্র প্রতিকার সামগ্রী শীঘ্রই প্রেরণ করা হবে।", "आपकी पूजित उपाय सामग्री जल्द भेजी जाएगी।")}
               </p>
             </div>
 
             {/* Order details */}
             <div className="rounded-2xl border border-stone-200 bg-white p-5 text-left space-y-3">
               <div className="flex justify-between text-sm">
-                <span className="text-stone-500">{isBn ? "অর্ডার নম্বর" : "Order Number"}</span>
+                <span className="text-stone-500">{t("Order Number", "অর্ডার নম্বর", "ऑर्डर नंबर")}</span>
                 <span className="font-bold text-stone-900">{orderSuccess.order_number}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-stone-500">{isBn ? "মোট" : "Grand Total"}</span>
+                <span className="text-stone-500">{t("Grand Total", "মোট", "कुल राशि")}</span>
                 <span className="font-bold text-stone-900">{formatINR(orderSuccess.grand_total)}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-stone-500">{isBn ? "পেমেন্ট পদ্ধতি" : "Payment Method"}</span>
+                <span className="text-stone-500">{t("Payment Method", "পেমেন্ট পদ্ধতি", "भुगतान का तरीका")}</span>
                 <span className="font-semibold text-stone-800 uppercase">
-                  {orderSuccess.payment_method === "razorpay" ? "Online (Razorpay)" : "Cash on Delivery"}
+                  {orderSuccess.payment_method === "razorpay" ? t("Online (Razorpay)", "অনলাইন (Razorpay)", "ऑनलाइन (Razorpay)") : t("Cash on Delivery", "ক্যাশ অন ডেলিভারি", "कैश ऑन डिलीवरी")}
                 </span>
               </div>
               {orderSuccess.cashback_coins_eligible > 0 && (
                 <div className="flex justify-between text-sm">
                   <span className="text-stone-500 flex items-center gap-1">
                     <Coins className="size-3.5 text-amber-500" />
-                    {isBn ? "ক্যাশব্যাক কয়েন" : "Cashback Coins"}
+                    {t("Cashback Coins", "ক্যাশব্যাক কয়েন", "कैशबैक कॉइन")}
                   </span>
                   <span className="font-bold text-emerald-700">
-                    +{orderSuccess.cashback_coins_eligible} Coins
+                    +{orderSuccess.cashback_coins_eligible} {t("Coins", "কয়েন", "कॉइन")}
                   </span>
                 </div>
               )}
@@ -629,13 +605,11 @@ export default function CheckoutPage() {
               <span className="text-xl shrink-0">🧾</span>
               <div className="space-y-0.5">
                 <p className="font-bold text-stone-900 flex items-center gap-1.5">
-                  <span>{isBn ? "ট্যাক্স ইনভয়েস আপনার ইমেলে পাঠানো হয়েছে" : "Official Tax Invoice Emailed"}</span>
+                  <span>{t("Official Tax Invoice Emailed", "ট্যাক্স ইনভয়েস আপনার ইমেলে পাঠানো হয়েছে", "टैक्स इनवॉइस आपके ईमेल पर भेजा गया है")}</span>
                   <span className="inline-block size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 </p>
                 <p className="text-stone-600 text-2xs leading-relaxed">
-                  {isBn
-                    ? "পবিত্র প্রতিকার সামগ্রীর জিএসটি/চালান বিল আপনার ইমেলে পৌঁছে গেছে। নিচের বাটনে ক্লিক করে সরাসরি দেখতে ও প্রিন্ট করতে পারেন।"
-                    : "A computer-generated tax bill & packing receipt has been dispatched to your email. You can also view and print it below."}
+                  {t("A computer-generated tax bill & packing receipt has been dispatched to your email. You can also view and print it below.", "আপনার অর্ডারের বিল ইমেলে পাঠানো হয়েছে। নিচের বাটন থেকে দেখতে ও প্রিন্ট করতেও পারেন।", "आपके ऑर्डर का बिल आपके ईमेल पर भेज दिया गया है। नीचे के बटन से इसे देख और प्रिंट भी कर सकते हैं।")}
                 </p>
               </div>
             </div>
@@ -648,14 +622,14 @@ export default function CheckoutPage() {
                 className="flex-1 inline-flex items-center justify-center gap-2 rounded-full border-2 border-amber-500/40 bg-amber-500/10 px-6 py-3 text-sm font-bold text-amber-900 hover:bg-amber-500/20 transition-all shadow-2xs"
               >
                 <FileText className="size-4 text-amber-600" />
-                {isBn ? "ইনভয়েস দেখুন ও প্রিন্ট করুন" : "View & Print Invoice"}
+                {t("View & Print Invoice", "ইনভয়েস দেখুন ও প্রিন্ট করুন", "इनवॉइस देखें और प्रिंट करें")}
               </button>
               <Link
                 href="/account/orders"
                 className="flex-1 inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-6 py-3 text-sm font-bold text-stone-800 hover:bg-stone-50 transition-colors"
               >
                 <Package className="size-4" />
-                {isBn ? "আমার অর্ডার দেখুন" : "Track My Orders"}
+                {t("Track My Orders", "আমার অর্ডার দেখুন", "मेरे ऑर्डर देखें")}
               </Link>
             </div>
 
@@ -665,7 +639,7 @@ export default function CheckoutPage() {
                 className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-amber-700 hover:underline"
               >
                 <ShoppingBag className="size-3.5" />
-                {isBn ? "আরও পবিত্র প্রতিকার সামগ্রী কিনুন" : "Continue Shopping for Sacred Remedies"}
+                {t("Continue Shopping for Sacred Remedies", "আরও পবিত্র প্রতিকার সামগ্রী কিনুন", "और उपाय सामग्री देखें")}
               </Link>
             </div>
           </div>
@@ -694,19 +668,17 @@ export default function CheckoutPage() {
         <main className="max-w-xl mx-auto px-4 py-16 text-center space-y-5">
           <ShoppingBag className="size-16 text-stone-300 mx-auto" />
           <h1 className="font-cinzel text-xl font-bold text-stone-800">
-            {isBn ? "আপনার কার্ট খালি" : "Your Cart is Empty"}
+            {t("Your Cart is Empty", "আপনার কার্ট খালি", "आपका कार्ट खाली है")}
           </h1>
           <p className="text-sm text-stone-500">
-            {isBn
-              ? "প্রথমে শপ থেকে পবিত্র প্রতিকার সামগ্রী যোগ করুন।"
-              : "Add consecrated remedies from the shop first."}
+            {t("Add consecrated remedies from the shop first.", "প্রথমে শপ থেকে পবিত্র প্রতিকার সামগ্রী যোগ করুন।", "पहले शॉप से उपाय सामग्री जोड़ें।")}
           </p>
           <Link
             href="/shop"
             className="inline-flex items-center gap-2 rounded-full bg-amber-600 px-6 py-3 text-sm font-bold text-white hover:bg-amber-700 transition-colors"
           >
             <ArrowLeft className="size-4" />
-            {isBn ? "শপে ফিরে যান" : "Back to Shop"}
+            {t("Back to Shop", "শপে ফিরে যান", "शॉप पर वापस जाएं")}
           </Link>
         </main>
         <SiteFooter />
@@ -726,17 +698,17 @@ export default function CheckoutPage() {
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 text-xs text-stone-500 mb-6">
           <Link href="/shop" className="hover:text-amber-700 transition-colors">
-            {isBn ? "শপ" : "Shop"}
+            {t("Shop", "শপ", "शॉप")}
           </Link>
           <span>/</span>
           <span className="text-stone-800 font-semibold">
-            {isBn ? "চেকআউট" : "Checkout"}
+            {t("Checkout", "চেকআউট", "चेकआउट")}
           </span>
         </nav>
 
         <h1 className="font-cinzel text-xl sm:text-2xl font-bold text-stone-900 mb-6 flex items-center gap-2">
           <Lock className="size-5 text-amber-700" />
-          {isBn ? "নিরাপদ চেকআউট" : "Secure Checkout"}
+          {t("Secure Checkout", "নিরাপদ চেকআউট", "सुरक्षित चेकआउट")}
         </h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -746,14 +718,14 @@ export default function CheckoutPage() {
             <section className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 space-y-4 shadow-xs">
               <h2 className="font-bold text-base text-stone-900 flex items-center gap-2">
                 <MapPin className="size-4 text-amber-700" />
-                {isBn ? "ডেলিভারি ঠিকানা" : "Delivery Address"}
+                {t("Delivery Address", "ডেলিভারি ঠিকানা", "डिलीवरी का पता")}
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Recipient Name */}
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-stone-700">
-                    {isBn ? "প্রাপকের নাম *" : "Recipient Name *"}
+                    {t("Recipient Name *", "প্রাপকের নাম *", "प्राप्तकर्ता का नाम *")}
                   </label>
                   <div className="relative">
                     <User className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-stone-400" />
@@ -761,7 +733,7 @@ export default function CheckoutPage() {
                       name="recipient_name"
                       value={shipping.recipient_name}
                       onChange={handleShippingChange}
-                      placeholder={isBn ? "পূর্ণ নাম" : "Full name"}
+                      placeholder={t("Full name", "পূর্ণ নাম", "पूरा नाम")}
                       className={`w-full rounded-xl border ${fieldErrors.recipient_name ? "border-rose-400 bg-rose-50" : "border-stone-300 bg-stone-50"} pl-10 pr-3 py-2.5 text-sm focus:border-amber-600 focus:bg-white focus:outline-none transition-colors`}
                     />
                   </div>
@@ -773,7 +745,7 @@ export default function CheckoutPage() {
                 {/* Phone */}
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-stone-700">
-                    {isBn ? "ফোন নম্বর *" : "Phone Number *"}
+                    {t("Phone Number *", "ফোন নম্বর *", "फ़ोन नंबर *")}
                   </label>
                   <div className="relative">
                     <Phone className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-stone-400" />
@@ -795,13 +767,13 @@ export default function CheckoutPage() {
                 {/* Alternate Phone */}
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-stone-700">
-                    {isBn ? "বিকল্প ফোন (ঐচ্ছিক)" : "Alternate Phone (Optional)"}
+                    {t("Alternate Phone (Optional)", "বিকল্প ফোন (ঐচ্ছিক)", "दूसरा फ़ोन (वैकल्पिक)")}
                   </label>
                   <input
                     name="alternate_phone"
                     value={shipping.alternate_phone}
                     onChange={handleShippingChange}
-                    placeholder="Optional"
+                    placeholder={t("Optional", "ঐচ্ছিক", "वैकल्पिक")}
                     inputMode="numeric"
                     maxLength={10}
                     className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 text-sm focus:border-amber-600 focus:bg-white focus:outline-none transition-colors"
@@ -811,21 +783,21 @@ export default function CheckoutPage() {
                 {/* Address Type */}
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-stone-700">
-                    {isBn ? "ঠিকানার ধরন" : "Address Type"}
+                    {t("Address Type", "ঠিকানার ধরন", "पते का प्रकार")}
                   </label>
                   <div className="flex gap-3">
-                    {(["home", "office"] as const).map((t) => (
+                    {(["home", "office"] as const).map((kind) => (
                       <button
-                        key={t}
+                        key={kind}
                         type="button"
-                        onClick={() => setShipping((p) => ({ ...p, address_type: t }))}
+                        onClick={() => setShipping((p) => ({ ...p, address_type: kind }))}
                         className={`flex-1 rounded-xl border py-2.5 text-sm font-semibold transition-colors ${
-                          shipping.address_type === t
+                          shipping.address_type === kind
                             ? "border-amber-500 bg-amber-50 text-amber-800"
                             : "border-stone-300 bg-stone-50 text-stone-600 hover:bg-stone-100"
                         }`}
                       >
-                        {t === "home" ? (isBn ? "🏠 বাড়ি" : "🏠 Home") : (isBn ? "🏢 অফিস" : "🏢 Office")}
+                        {kind === "home" ? (t("🏠 Home", "🏠 বাড়ি", "🏠 घर")) : (t("🏢 Office", "🏢 অফিস", "🏢 ऑफ़िस"))}
                       </button>
                     ))}
                   </div>
@@ -835,13 +807,13 @@ export default function CheckoutPage() {
               {/* Address Line 1 */}
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-stone-700">
-                  {isBn ? "ঠিকানা (রাস্তা, বাড়ি নং) *" : "Address (Street, House No.) *"}
+                  {t("Address (Street, House No.) *", "ঠিকানা (রাস্তা, বাড়ি নং) *", "पता (सड़क, मकान नं.) *")}
                 </label>
                 <input
                   name="address_line1"
                   value={shipping.address_line1}
                   onChange={handleShippingChange}
-                  placeholder={isBn ? "বাড়ি নং, রাস্তার নাম, পাড়া" : "House no., Street, Area"}
+                  placeholder={t("House no., Street, Area", "বাড়ি নং, রাস্তার নাম, পাড়া", "मकान नं., सड़क, इलाका")}
                   className={`w-full rounded-xl border ${fieldErrors.address_line1 ? "border-rose-400 bg-rose-50" : "border-stone-300 bg-stone-50"} px-3 py-2.5 text-sm focus:border-amber-600 focus:bg-white focus:outline-none transition-colors`}
                 />
                 {fieldErrors.address_line1 && (
@@ -853,25 +825,25 @@ export default function CheckoutPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-stone-700">
-                    {isBn ? "ঠিকানা লাইন ২ (ঐচ্ছিক)" : "Address Line 2 (Optional)"}
+                    {t("Address Line 2 (Optional)", "ঠিকানা লাইন ২ (ঐচ্ছিক)", "पता लाइन 2 (वैकल्पिक)")}
                   </label>
                   <input
                     name="address_line2"
                     value={shipping.address_line2}
                     onChange={handleShippingChange}
-                    placeholder={isBn ? "তলা, ফ্ল্যাট নং ইত্যাদি" : "Floor, Flat no., etc."}
+                    placeholder={t("Floor, Flat no., etc.", "তলা, ফ্ল্যাট নং ইত্যাদি", "मंज़िल, फ़्लैट नं. आदि")}
                     className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 text-sm focus:border-amber-600 focus:bg-white focus:outline-none transition-colors"
                   />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-stone-700">
-                    {isBn ? "ল্যান্ডমার্ক (ঐচ্ছিক)" : "Landmark (Optional)"}
+                    {t("Landmark (Optional)", "ল্যান্ডমার্ক (ঐচ্ছিক)", "लैंडमार्क (वैकल्पिक)")}
                   </label>
                   <input
                     name="landmark"
                     value={shipping.landmark}
                     onChange={handleShippingChange}
-                    placeholder={isBn ? "কাছের মসজিদ / স্কুল / বাজার" : "Near mosque / school / market"}
+                    placeholder={t("Near temple / school / market", "কাছের মন্দির / স্কুল / বাজার", "पास का मंदिर / स्कूल / बाज़ार")}
                     className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 text-sm focus:border-amber-600 focus:bg-white focus:outline-none transition-colors"
                   />
                 </div>
@@ -882,7 +854,7 @@ export default function CheckoutPage() {
                 {/* Pincode */}
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-stone-700">
-                    {isBn ? "পিনকোড *" : "Pincode *"}
+                    {t("Pincode *", "পিনকোড *", "पिनकोड *")}
                   </label>
                   <div className="relative">
                     <input
@@ -906,9 +878,7 @@ export default function CheckoutPage() {
                     <div className="flex items-center gap-1 text-2xs text-emerald-700 font-medium">
                       <Truck className="size-3" />
                       <span>
-                        {isBn
-                          ? `${pincodeResult.estimated_delivery_days} দিনে ডেলিভারি (${pincodeResult.estimated_delivery_date})`
-                          : `Delivery in ${pincodeResult.estimated_delivery_days} days (by ${pincodeResult.estimated_delivery_date})`}
+                        {t(`Delivery in ${pincodeResult.estimated_delivery_days} days (by ${pincodeResult.estimated_delivery_date})`, `${pincodeResult.estimated_delivery_days} দিনে ডেলিভারি (${pincodeResult.estimated_delivery_date})`, `${pincodeResult.estimated_delivery_days} दिन में डिलीवरी (${pincodeResult.estimated_delivery_date} तक)`)}
                       </span>
                     </div>
                   )}
@@ -917,13 +887,13 @@ export default function CheckoutPage() {
                 {/* City */}
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-stone-700">
-                    {isBn ? "শহর *" : "City *"}
+                    {t("City *", "শহর *", "शहर *")}
                   </label>
                   <input
                     name="city"
                     value={shipping.city}
                     onChange={handleShippingChange}
-                    placeholder={isBn ? "কলকাতা" : "Kolkata"}
+                    placeholder={t("Kolkata", "কলকাতা", "कोलकाता")}
                     className={`w-full rounded-xl border ${fieldErrors.city ? "border-rose-400 bg-rose-50" : "border-stone-300 bg-stone-50"} px-3 py-2.5 text-sm focus:border-amber-600 focus:bg-white focus:outline-none transition-colors`}
                   />
                   {fieldErrors.city && (
@@ -934,7 +904,7 @@ export default function CheckoutPage() {
                 {/* State */}
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-stone-700">
-                    {isBn ? "রাজ্য *" : "State *"}
+                    {t("State *", "রাজ্য *", "राज्य *")}
                   </label>
                   <select
                     name="state"
@@ -942,10 +912,10 @@ export default function CheckoutPage() {
                     onChange={handleShippingChange}
                     className={`w-full rounded-xl border ${fieldErrors.state ? "border-rose-400 bg-rose-50" : "border-stone-300 bg-stone-50"} px-3 py-2.5 text-sm focus:border-amber-600 focus:bg-white focus:outline-none transition-colors appearance-none`}
                   >
-                    <option value="">{isBn ? "রাজ্য নির্বাচন করুন" : "Select state"}</option>
+                    <option value="">{t("Select state", "রাজ্য নির্বাচন করুন", "राज्य चुनें")}</option>
                     {indianStates.map((s) => (
                       <option key={s} value={s}>
-                        {s}
+                        {stateName(s, language)}
                       </option>
                     ))}
                   </select>
@@ -966,7 +936,7 @@ export default function CheckoutPage() {
                 <div className="flex items-center gap-2">
                   <Sparkles className="size-4 text-amber-700" />
                   <span className="font-bold text-sm text-stone-900">
-                    {isBn ? "বৈদিক সংকল্প তথ্য (ঐচ্ছিক)" : "Vedic Sankalpa Details (Optional)"}
+                    {t("Vedic Sankalpa Details (Optional)", "বৈদিক সংকল্প তথ্য (ঐচ্ছিক)", "वैदिक संकल्प की जानकारी (वैकल्पिक)")}
                   </span>
                 </div>
                 {showSankalpa ? (
@@ -978,38 +948,36 @@ export default function CheckoutPage() {
               {showSankalpa && (
                 <div className="px-5 pb-5 space-y-4 border-t border-amber-200/50">
                   <p className="text-xs text-stone-500 pt-3">
-                    {isBn
-                      ? "প্রতিটি সামগ্রী আপনার নামে প্রাণ-প্রতিষ্ঠা করে পাঠানো হয়। সংকল্প তথ্য পূরণ করলে গুরুজী আপনার নামে বিশেষ প্রার্থনা করবেন।"
-                      : "Each remedy is consecrated in your name. Provide Sankalpa details for personalized Vedic prayers."}
+                    {t("Each remedy is consecrated in your name. Provide Sankalpa details for personalized Vedic prayers.", "প্রতিটি সামগ্রী আপনার নামে প্রাণ-প্রতিষ্ঠা করে পাঠানো হয়। সংকল্প তথ্য পূরণ করলে গুরুজী আপনার নামে বিশেষ প্রার্থনা করবেন।", "हर सामग्री आपके नाम से पूजित की जाती है। संकल्प की जानकारी देने पर प्रार्थना आपके नाम से की जाएगी।")}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1">
                       <label className="text-xs font-semibold text-stone-700">
-                        {isBn ? "ভক্তের নাম" : "Devotee Name"}
+                        {t("Devotee Name", "ভক্তের নাম", "भक्त का नाम")}
                       </label>
                       <input
                         name="devotee_name"
                         value={sankalpa.devotee_name}
                         onChange={handleSankalpaChange}
-                        placeholder={isBn ? "যার নামে সংকল্প হবে" : "Name for the Sankalpa"}
+                        placeholder={t("Name for the Sankalpa", "যার নামে সংকল্প হবে", "जिनके नाम से संकल्प होगा")}
                         className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm focus:border-amber-600 focus:outline-none transition-colors"
                       />
                     </div>
                     <div className="space-y-1">
                       <label className="text-xs font-semibold text-stone-700">
-                        {isBn ? "গোত্র" : "Gotra"}
+                        {t("Gotra", "গোত্র", "गोत्र")}
                       </label>
                       <input
                         name="gotra"
                         value={sankalpa.gotra}
                         onChange={handleSankalpaChange}
-                        placeholder={isBn ? "যেমন: কাশ্যপ" : "e.g., Kashyap"}
+                        placeholder={t("e.g., Kashyap", "যেমন: কাশ্যপ", "जैसे: कश्यप")}
                         className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm focus:border-amber-600 focus:outline-none transition-colors"
                       />
                     </div>
                     <div className="space-y-1.5">
                       <label className="text-xs font-semibold text-stone-700 block">
-                        {isBn ? "জন্ম তারিখ" : "Date of Birth"}
+                        {t("Date of Birth", "জন্ম তারিখ", "जन्म तिथि")}
                       </label>
                       <KundliDateInput
                         value={sankalpa.date_of_birth}
@@ -1018,7 +986,7 @@ export default function CheckoutPage() {
                     </div>
                     <div className="space-y-1.5">
                       <label className="text-xs font-semibold text-stone-700 block">
-                        {isBn ? "জন্ম সময়" : "Birth Time"}
+                        {t("Birth Time", "জন্ম সময়", "जन्म समय")}
                       </label>
                       <KundliTimeInput
                         showSeconds={false}
@@ -1028,26 +996,26 @@ export default function CheckoutPage() {
                     </div>
                     <div className="space-y-1">
                       <label className="text-xs font-semibold text-stone-700">
-                        {isBn ? "জন্মস্থান" : "Birth Place"}
+                        {t("Birth Place", "জন্মস্থান", "जन्म स्थान")}
                       </label>
                       <input
                         name="birth_place"
                         value={sankalpa.birth_place}
                         onChange={handleSankalpaChange}
-                        placeholder={isBn ? "যেমন: কলকাতা, পশ্চিমবঙ্গ" : "e.g., Kolkata, West Bengal"}
+                        placeholder={t("e.g., Kolkata, West Bengal", "যেমন: কলকাতা, পশ্চিমবঙ্গ", "जैसे: कोलकाता, पश्चिम बंगाल")}
                         className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm focus:border-amber-600 focus:outline-none transition-colors"
                       />
                     </div>
                     <div className="space-y-1 sm:col-span-2">
                       <label className="text-xs font-semibold text-stone-700">
-                        {isBn ? "বিশেষ প্রার্থনা / ইচ্ছা" : "Special Prayer Wish"}
+                        {t("Special Prayer Wish", "বিশেষ প্রার্থনা / ইচ্ছা", "विशेष प्रार्थना / मनोकामना")}
                       </label>
                       <textarea
                         name="special_prayer_wish"
                         value={sankalpa.special_prayer_wish}
                         onChange={handleSankalpaChange}
                         rows={2}
-                        placeholder={isBn ? "আপনার বিশেষ প্রার্থনা বা মনোকামনা লিখুন..." : "Write your special prayer or wish..."}
+                        placeholder={t("Write your special prayer or wish...", "আপনার বিশেষ প্রার্থনা বা মনোকামনা লিখুন...", "अपनी विशेष प्रार्थना या मनोकामना लिखें...")}
                         className="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm focus:border-amber-600 focus:outline-none transition-colors resize-none"
                       />
                     </div>
@@ -1060,7 +1028,7 @@ export default function CheckoutPage() {
             <section className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6 space-y-4 shadow-xs">
               <h2 className="font-bold text-base text-stone-900 flex items-center gap-2">
                 <CreditCard className="size-4 text-amber-700" />
-                {isBn ? "পেমেন্ট পদ্ধতি নির্বাচন করুন" : "Select Payment Method"}
+                {t("Select Payment Method", "পেমেন্ট পদ্ধতি নির্বাচন করুন", "भुगतान का तरीका चुनें")}
               </h2>
 
               <div className="space-y-3">
@@ -1083,17 +1051,15 @@ export default function CheckoutPage() {
                   <div className="flex-1 space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-bold text-sm text-stone-900">
-                        {isBn ? "অনলাইন পেমেন্ট (Razorpay)" : "Online Payment (Razorpay)"}
+                        {t("Online Payment (Razorpay)", "অনলাইন পেমেন্ট (Razorpay)", "ऑनलाइन भुगतान (Razorpay)")}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-3xs font-black text-emerald-800">
                         <Coins className="size-2.5" />
-                        {isBn ? "১০০% ক্যাশব্যাক" : "100% CASHBACK"}
+                        {t("100% CASHBACK", "১০০% ক্যাশব্যাক", "100% कैशबैक")}
                       </span>
                     </div>
                     <p className="text-xs text-stone-500">
-                      {isBn
-                        ? "UPI, ক্রেডিট/ডেবিট কার্ড, নেটব্যাংকিং — সম্পূর্ণ কয়েন ক্যাশব্যাক ওয়ালেটে জমা হবে।"
-                        : "UPI, Card, Netbanking — full coin cashback credited to your wallet."}
+                      {t("UPI, Card, Netbanking — full coin cashback credited to your wallet.", "UPI, ক্রেডিট/ডেবিট কার্ড, নেটব্যাংকিং — সম্পূর্ণ কয়েন ক্যাশব্যাক ওয়ালেটে জমা হবে।", "UPI, कार्ड, नेटबैंकिंग — पूरा कॉइन कैशबैक आपके वॉलेट में।")}
                     </p>
                   </div>
                 </label>
@@ -1120,16 +1086,12 @@ export default function CheckoutPage() {
                   />
                   <div className="flex-1 space-y-1">
                     <span className="font-bold text-sm text-stone-900">
-                      {isBn ? "ক্যাশ অন ডেলিভারি (COD)" : "Cash on Delivery (COD)"}
+                      {t("Cash on Delivery (COD)", "ক্যাশ অন ডেলিভারি (COD)", "कैश ऑन डिलीवरी (COD)")}
                     </span>
                     <p className="text-xs text-stone-500">
                       {pincodeResult && !pincodeResult.cod_available
-                        ? pincodeResult.cod_disabled_reason || (isBn
-                            ? "এই পিনকোডে COD উপলব্ধ নয়।"
-                            : "COD is not available at this pincode.")
-                        : isBn
-                        ? "ডেলিভারির সময় নগদ পেমেন্ট করুন। ক্যাশব্যাক প্রযোজ্য নয়।"
-                        : "Pay cash on delivery. Cashback not applicable."}
+                        ? pincodeResult.cod_disabled_reason || (t("COD is not available at this pincode.", "এই পিনকোডে COD উপলব্ধ নয়।", "इस पिनकोड पर COD उपलब्ध नहीं है।"))
+                        : t("Pay cash on delivery. Cashback not applicable.", "ডেলিভারির সময় নগদ পেমেন্ট করুন। ক্যাশব্যাক প্রযোজ্য নয়।", "डिलीवरी के समय नकद भुगतान करें। कैशबैक लागू नहीं है।")}
                     </p>
                     {pincodeResult && !pincodeResult.cod_available && pincodeResult.cod_disabled_reason && (
                       <div className="mt-2 p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-xs text-rose-800 leading-relaxed font-medium">
@@ -1149,9 +1111,9 @@ export default function CheckoutPage() {
               <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs space-y-4">
                 <h2 className="font-bold text-base text-stone-900 flex items-center gap-2">
                   <ShoppingBag className="size-4 text-amber-700" />
-                  {isBn ? "অর্ডার সারাংশ" : "Order Summary"}
+                  {t("Order Summary", "অর্ডার সারাংশ", "ऑर्डर सारांश")}
                   <span className="text-xs text-stone-500 font-normal">
-                    ({items.length} {isBn ? "আইটেম" : items.length === 1 ? "item" : "items"})
+                    ({items.length} {t(items.length === 1 ? "item" : "items", "আইটেম", "आइटम")})
                   </span>
                 </h2>
 
@@ -1180,7 +1142,7 @@ export default function CheckoutPage() {
                           {item.title}
                         </p>
                         <p className="text-2xs text-stone-500">
-                          Qty: {item.quantity}
+                          {t("Qty:", "পরিমাণ:", "मात्रा:")} {item.quantity}
                         </p>
                         <div className="flex items-baseline gap-1">
                           <span className="text-sm font-bold text-stone-900">
@@ -1206,7 +1168,7 @@ export default function CheckoutPage() {
                     onApplyCoupon={(code, disc) => setCoupon(code, disc)}
                     onRemoveCoupon={() => {
                       setCoupon(null, 0);
-                      toast.info(isBn ? "কুপন সরানো হয়েছে" : "Coupon removed");
+                      toast.info(t("Coupon removed", "কুপন সরানো হয়েছে", "कूपन हटाया गया"));
                     }}
                     compact={false}
                   />
@@ -1215,13 +1177,13 @@ export default function CheckoutPage() {
                 {/* Price breakdown */}
                 <div className="space-y-2 pt-2 border-t border-stone-100">
                   <div className="flex justify-between text-sm">
-                    <span className="text-stone-500">{isBn ? "সাবটোটাল" : "Subtotal"}</span>
+                    <span className="text-stone-500">{t("Subtotal", "সাবটোটাল", "उप-योग")}</span>
                     <span className="font-semibold text-stone-800">{formatINR(subtotal)}</span>
                   </div>
                   {discountAmount > 0 && (
                     <div className="flex justify-between text-sm">
                       <span className="text-emerald-700">
-                        {isBn ? "কুপন ছাড়" : "Coupon Discount"}
+                        {t("Coupon Discount", "কুপন ছাড়", "कूपन छूट")}
                         {couponCode && <span className="text-3xs ml-1 text-stone-400">({couponCode})</span>}
                       </span>
                       <span className="font-semibold text-emerald-700">
@@ -1230,16 +1192,16 @@ export default function CheckoutPage() {
                     </div>
                   )}
                   <div className="flex justify-between text-sm">
-                    <span className="text-stone-500">{isBn ? "ডেলিভারি" : "Shipping"}</span>
+                    <span className="text-stone-500">{t("Shipping", "ডেলিভারি", "डिलीवरी")}</span>
                     <span className={`font-semibold ${shippingFee === 0 ? "text-emerald-700" : "text-stone-800"}`}>
-                      {shippingFee === 0 ? "FREE" : formatINR(shippingFee)}
+                      {shippingFee === 0 ? t("FREE", "ফ্রি", "मुफ़्त") : formatINR(shippingFee)}
                     </span>
                   </div>
 
                   <div className="h-px bg-stone-200" />
 
                   <div className="flex justify-between text-base">
-                    <span className="font-bold text-stone-900">{isBn ? "সর্বমোট" : "Grand Total"}</span>
+                    <span className="font-bold text-stone-900">{t("Grand Total", "সর্বমোট", "कुल राशि")}</span>
                     <span className="font-extrabold text-stone-900">{formatINR(grandTotal)}</span>
                   </div>
 
@@ -1248,9 +1210,7 @@ export default function CheckoutPage() {
                     <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 p-2.5">
                       <Wallet className="size-4 text-emerald-600 shrink-0" />
                       <p className="text-xs text-emerald-800 font-medium">
-                        {isBn
-                          ? `অনলাইন পেমেন্টে ${cashbackCoins} কয়েন (₹${cashbackCoins}) ওয়ালেটে ক্যাশব্যাক!`
-                          : `Earn ${cashbackCoins} coins (₹${cashbackCoins}) wallet cashback with online payment!`}
+                        {t(`Earn ${cashbackCoins} coins (₹${cashbackCoins}) wallet cashback with online payment!`, `অনলাইন পেমেন্টে ${cashbackCoins} কয়েন (₹${cashbackCoins}) ওয়ালেটে ক্যাশব্যাক!`, `ऑनलाइन भुगतान पर ${cashbackCoins} कॉइन (₹${cashbackCoins}) वॉलेट कैशबैक!`)}
                       </p>
                     </div>
                   )}
@@ -1267,18 +1227,14 @@ export default function CheckoutPage() {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="size-4 animate-spin" />
-                    {isBn ? "প্রক্রিয়াকরণ হচ্ছে..." : "Processing..."}
+                    {t("Processing...", "প্রক্রিয়াকরণ হচ্ছে...", "प्रक्रिया जारी है...")}
                   </>
                 ) : (
                   <>
                     <Lock className="size-4" />
                     {paymentMethod === "razorpay"
-                      ? isBn
-                        ? `${formatINR(grandTotal)} পে করুন`
-                        : `Pay ${formatINR(grandTotal)}`
-                      : isBn
-                      ? "অর্ডার প্লেস করুন (COD)"
-                      : "Place Order (COD)"}
+                      ? t(`Pay ${formatINR(grandTotal)}`, `${formatINR(grandTotal)} পেমেন্ট করুন`, `${formatINR(grandTotal)} भुगतान करें`)
+                      : t("Place Order (COD)", "অর্ডার করুন (COD)", "ऑर्डर करें (COD)")}
                   </>
                 )}
               </button>
@@ -1287,15 +1243,15 @@ export default function CheckoutPage() {
               <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-3xs text-stone-500">
                 <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="size-3 text-emerald-600" />
-                  100% Authentic
+                  {t("100% Authentic", "১০০% খাঁটি", "100% असली")}
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Sparkles className="size-3 text-amber-600" />
-                  Vedic Energized
+                  {t("Vedic Energized", "বৈদিক পূজিত", "वैदिक पूजित")}
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Shield className="size-3 text-blue-600" />
-                  Secure Checkout
+                  {t("Secure Checkout", "নিরাপদ চেকআউট", "सुरक्षित चेकआउट")}
                 </span>
               </div>
             </div>

@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useLanguage } from "@/providers/language-provider";
+import { usePick } from "@/lib/pick-language";
 
 export interface BannerItem {
   id: string;
@@ -23,25 +23,25 @@ interface Props {
 }
 
 export function ShopHeroSlider({ banners }: Props) {
-  const { language } = useLanguage();
+  const { t } = usePick();
 
   const defaultBanners: BannerItem[] = [
     {
       id: "banner-1",
-      badge_text: "100% AUTHENTIC & LAB CERTIFIED",
-      title: "Sacred Certified Nepali Rudraksha",
-      subtitle: "Consecrated with Vedic Pran-Pratishtha by Vedic Pandits for spiritual protection & prosperity.",
-      cta_text: "Explore Rudraksha",
+      badge_text: t("100% AUTHENTIC & LAB CERTIFIED", "১০০% খাঁটি ও ল্যাব প্রমাণিত", "100% असली और लैब प्रमाणित"),
+      title: t("Sacred Certified Nepali Rudraksha", "প্রমাণিত নেপালি রুদ্রাক্ষ", "प्रमाणित नेपाली रुद्राक्ष"),
+      subtitle: t("Consecrated with Vedic Pran-Pratishtha by Vedic Pandits for spiritual protection & prosperity.", "সুরক্ষা ও সমৃদ্ধির জন্য বৈদিক পণ্ডিতদের দ্বারা প্রাণ-প্রতিষ্ঠিত।", "सुरक्षा और समृद्धि के लिए वैदिक पंडितों द्वारा प्राण-प्रतिष्ठित।"),
+      cta_text: t("Explore Rudraksha", "রুদ্রাক্ষ দেখুন", "रुद्राक्ष देखें"),
       cta_link: "/shop?category=rudraksha",
       image_url: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=1200&q=80",
       is_active: true,
     },
     {
       id: "banner-2",
-      badge_text: "925 STERLING SILVER & CERTIFIED",
-      title: "Sacred Zodiac Collection",
-      subtitle: "Handcrafted 925 sterling silver zodiac rings & planetary talisman jewelry.",
-      cta_text: "Explore Zodiac",
+      badge_text: t("925 STERLING SILVER & CERTIFIED", "৯২৫ স্টার্লিং সিলভার, প্রমাণিত", "925 स्टर्लिंग सिल्वर, प्रमाणित"),
+      title: t("Sacred Zodiac Collection", "রাশি কালেকশন", "राशि कलेक्शन"),
+      subtitle: t("Handcrafted 925 sterling silver zodiac rings & planetary talisman jewelry.", "হাতে তৈরি ৯২৫ রূপার রাশি আংটি ও গ্রহ কবচের গয়না।", "हाथ से बनी 925 चांदी की राशि अंगूठियां और ग्रह कवच के गहने।"),
+      cta_text: t("Explore Zodiac", "রাশি কালেকশন দেখুন", "राशि कलेक्शन देखें"),
       cta_link: "/shop?category=zodiac",
       image_url: "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=1200&q=80",
       is_active: true,
@@ -97,7 +97,7 @@ export function ShopHeroSlider({ banners }: Props) {
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
         aria-roledescription="carousel"
-        aria-label="Shop featured collections"
+        aria-label={t("Shop featured collections", "বিশেষ সংগ্রহ", "खास संग्रह")}
       >
         {/* Aspect Ratio Frame */}
         <div className="relative aspect-[16/10] sm:aspect-[21/9] lg:aspect-[2.35/1] w-full min-h-[380px] sm:min-h-[440px] lg:min-h-[480px] overflow-hidden">
@@ -175,7 +175,7 @@ export function ShopHeroSlider({ banners }: Props) {
                             href={slide.cta_link || "/shop"}
                             className="inline-flex items-center justify-center px-7 sm:px-8 py-2.5 sm:py-3.5 rounded-xl bg-white text-stone-950 hover:bg-stone-50 font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-300 active:scale-98 cursor-pointer select-none"
                           >
-                            <span>{slide.cta_text || "Shop Now"}</span>
+                            <span>{slide.cta_text || t("Shop Now", "এখনই কিনুন", "अभी ख़रीदें")}</span>
                           </Link>
                         </div>
                       </div>
@@ -194,7 +194,7 @@ export function ShopHeroSlider({ banners }: Props) {
                   key={idx}
                   type="button"
                   onClick={() => setCurrent(idx)}
-                  aria-label={`Go to slide ${idx + 1}`}
+                  aria-label={t(`Go to slide ${idx + 1}`, `স্লাইড ${idx + 1}`, `स्लाइड ${idx + 1}`)}
                   className={`transition-all duration-300 cursor-pointer ${
                     current === idx
                       ? "w-7 sm:w-8 h-2 rounded-full bg-stone-900 shadow-sm border border-black/10"
@@ -211,7 +211,7 @@ export function ShopHeroSlider({ banners }: Props) {
               <button
                 type="button"
                 onClick={prev}
-                aria-label="Previous slide"
+                aria-label={t("Previous slide", "আগের স্লাইড", "पिछली स्लाइड")}
                 className="size-9 sm:size-10 rounded-full bg-black/25 hover:bg-black/50 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-md"
               >
                 <ChevronLeft className="size-4 sm:size-5 stroke-[2]" />
@@ -219,7 +219,7 @@ export function ShopHeroSlider({ banners }: Props) {
               <button
                 type="button"
                 onClick={next}
-                aria-label="Next slide"
+                aria-label={t("Next slide", "পরের স্লাইড", "अगली स्लाइड")}
                 className="size-9 sm:size-10 rounded-full bg-black/25 hover:bg-black/50 border border-white/20 text-white flex items-center justify-center backdrop-blur-md transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-md"
               >
                 <ChevronRight className="size-4 sm:size-5 stroke-[2]" />

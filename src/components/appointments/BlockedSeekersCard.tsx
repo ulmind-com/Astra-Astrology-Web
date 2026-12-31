@@ -23,18 +23,17 @@ import { toast } from "sonner";
 import { Button, Input, Modal } from "@/components/ui";
 import { appointmentApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
+import { istDate, usePick } from "@/lib/pick-language";
+import { redFlagReason } from "@/lib/red-flag-i18n";
 import { cn } from "@/lib/utils";
 import { LoadMore } from "@/components/ui/load-more";
 import { useCursorList } from "@/hooks/use-cursor-list";
 import type { BlacklistedClient } from "@/types";
 
-interface BlockedSeekersCardProps {
-  language?: "bn" | "hi" | "en";
-}
-
 const BLACKLIST_KEY = ["appointments", "blacklist"];
 
-export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps) {
+export function BlockedSeekersCard() {
+  const { t, language } = usePick();
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = React.useState("");
   const [unblockingClient, setUnblockingClient] = React.useState<BlacklistedClient | null>(null);
@@ -58,16 +57,14 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
     mutationFn: (clientUserId: string) => appointmentApi.unblockClient(clientUserId),
     onSuccess: (_, clientUserId) => {
       void queryClient.invalidateQueries({ queryKey: BLACKLIST_KEY });
-      const unblocked = unblockingClient?.name || "Client";
+      const unblocked = unblockingClient?.name || t("Client", "ক্লায়েন্ট", "क्लाइंट");
       setUnblockingClient(null);
       toast.success(
-        language === "bn"
-          ? `${unblocked}-কে সফলভাবে আনব্লক করা হয়েছে। তারা এখন আপনার অ্যাপয়েন্টমেন্ট বুক করতে পারবেন।`
-          : `${unblocked} has been unblocked. They can now book appointments with you again.`
+        t(`${unblocked} has been unblocked. They can now book appointments with you again.`, `${unblocked}-কে সফলভাবে আনব্লক করা হয়েছে। তারা এখন আপনার অ্যাপয়েন্টমেন্ট বুক করতে পারবেন।`, `${unblocked} को अनब्लॉक कर दिया गया है। अब वे फिर से आपके साथ बुकिंग कर सकते हैं।`)
       );
     },
     onError: (err: ApiError) => {
-      toast.error(err.message || "Failed to unblock client.");
+      toast.error(err.message || t("Failed to unblock client.", "আনব্লক করা যায়নি।", "अनब्लॉक नहीं हो सका।"));
     },
   });
 
@@ -96,20 +93,14 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="font-display text-base font-bold text-foreground">
-                  {language === "bn"
-                    ? "ব্লক করা ক্লায়েন্টদের তালিকা (Blocked Seekers)"
-                    : language === "hi"
-                    ? "ब्लॉक किए गए क्लाइंट्स (Blocked Seekers)"
-                    : "Blocked Seekers & Red-Flag Audit"}
+                  {t("Blocked Seekers & Red-Flag Audit", "ব্লক করা ক্লায়েন্টদের তালিকা", "ब्लॉक किए गए क्लाइंट")}
                 </h3>
                 <span className="rounded-full bg-red-500/20 text-red-700 dark:text-red-300 border border-red-500/40 px-2 py-0.5 text-3xs font-bold">
-                  {clients.length}{moreClients ? "+" : ""} {language === "bn" ? "জন অবরুদ্ধ" : "Blocked"}
+                  {clients.length}{moreClients ? "+" : ""} {t("Blocked", "জন অবরুদ্ধ", "ब्लॉक")}
                 </span>
               </div>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                {language === "bn"
-                  ? "যেসব ক্লায়েন্টকে আপনি অশালীন আচরণ বা নীতি লঙ্ঘনের জন্য রেড-ফ্ল্যাগ বা ব্লক করেছেন।"
-                  : "Clients restricted from booking consultations with you due to misconduct or red-flag reports."}
+                {t("Clients restricted from booking consultations with you due to misconduct or red-flag reports.", "যেসব ক্লায়েন্টকে আপনি অশালীন আচরণ বা নীতি লঙ্ঘনের জন্য রেড-ফ্ল্যাগ বা ব্লক করেছেন।", "वे क्लाइंट जिन्हें आपने अनुचित व्यवहार या नियम तोड़ने के कारण ब्लॉक किया है।")}
               </p>
             </div>
           </div>
@@ -123,7 +114,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
               className="text-xs font-semibold"
             >
               <RefreshCw className={cn("size-3.5 mr-1.5", isRefetching && "animate-spin")} />
-              {language === "bn" ? "রিফ্রেশ" : "Refresh"}
+              {t("Refresh", "রিফ্রেশ", "रिफ़्रेश")}
             </Button>
           </div>
         </div>
@@ -137,9 +128,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder={
-                language === "bn"
-                  ? "ক্লায়েন্টের নাম, কারণ বা যোগাযোগ দিয়ে খুঁজুন..."
-                  : "Search blocked clients by name, incident reason, or contact..."
+                t("Search blocked clients by name, incident reason, or contact...", "ক্লায়েন্টের নাম, কারণ বা যোগাযোগ দিয়ে খুঁজুন...", "नाम, कारण या संपर्क से खोजें...")
               }
               className="w-full rounded-xl border border-border/80 bg-background/80 pl-9 pr-4 py-2 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-red-500/40"
             />
@@ -152,15 +141,13 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
         <div className="rounded-2xl border border-border/60 bg-card p-12 text-center">
           <Loader2 className="mx-auto size-8 animate-spin text-red-500" />
           <p className="mt-3 font-serif text-sm font-semibold text-muted-foreground">
-            {language === "bn"
-              ? "অবরুদ্ধ ক্লায়েন্টদের তালিকা লোড হচ্ছে..."
-              : "Loading blacklist records..."}
+            {t("Loading blacklist records...", "অবরুদ্ধ ক্লায়েন্টদের তালিকা লোড হচ্ছে...", "ब्लॉक की सूची लोड हो रही है...")}
           </p>
         </div>
       ) : error ? (
         <div className="rounded-2xl border border-red-500/30 bg-red-500/5 p-6 text-center text-xs text-red-700 dark:text-red-300">
           <AlertTriangle className="mx-auto size-6 text-red-500 mb-2" />
-          <p>{(error as ApiError).message || "Failed to load blacklist."}</p>
+          <p>{(error as ApiError).message || t("Failed to load blacklist.", "তালিকা লোড করা যায়নি।", "सूची लोड नहीं हो सकी।")}</p>
         </div>
       ) : filteredClients.length === 0 ? (
         <div className="rounded-2xl border border-emerald-500/20 bg-gradient-to-b from-emerald-500/5 to-transparent p-12 text-center">
@@ -169,19 +156,13 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
           </div>
           <h4 className="mt-4 font-serif text-base font-bold text-foreground">
             {searchTerm
-              ? (language === "bn" ? "কোনো মিল খুঁজে পাওয়া যায়নি" : "No matching seekers found")
-              : (language === "bn"
-                  ? "কোনো অবরুদ্ধ ক্লায়েন্ট নেই"
-                  : "Your Consultation Sanctuary is Clear")}
+              ? (t("No matching seekers found", "কোনো মিল খুঁজে পাওয়া যায়নি", "कोई मेल नहीं मिला"))
+              : (t("Your Consultation Sanctuary is Clear", "কোনো অবরুদ্ধ ক্লায়েন্ট নেই", "कोई ब्लॉक क्लाइंट नहीं है"))}
           </h4>
           <p className="mx-auto mt-1 max-w-md text-xs text-muted-foreground">
             {searchTerm
-              ? (language === "bn"
-                  ? `"${searchTerm}" এর সাথে কোনো অবরুদ্ধ ক্লায়েন্ট মেলেনি।`
-                  : `No blocked clients matched your query "${searchTerm}".`)
-              : (language === "bn"
-                  ? "আপনার চেম্বারে কোনো ক্লায়েন্ট ব্লক করা নেই। অসদাচরণের শিকার হলে চেম্বার থেকে সরাসরি ক্লায়েন্টকে রেড-ফ্ল্যাগ করতে পারেন।"
-                  : "You have not blocked any seekers. If you ever experience misconduct or policy violations during a consultation, tap 'Report Abuse' inside the chamber.")}
+              ? (t(`No blocked clients matched your query "${searchTerm}".`, `"${searchTerm}" এর সাথে কোনো অবরুদ্ধ ক্লায়েন্ট মেলেনি।`, `"${searchTerm}" से कोई ब्लॉक क्लाइंट नहीं मिला।`))
+              : (t("You have not blocked any seekers. If you ever experience misconduct or policy violations during a consultation, tap 'Report Abuse' inside the chamber.", "আপনার চেম্বারে কোনো ক্লায়েন্ট ব্লক করা নেই। অসদাচরণের শিকার হলে চেম্বার থেকে সরাসরি ক্লায়েন্টকে রেড-ফ্ল্যাগ করতে পারেন।", "आपने किसी क्लाइंट को ब्लॉक नहीं किया है। परामर्श के दौरान कोई अनुचित व्यवहार हो तो कॉल स्क्रीन पर 'शिकायत करें' दबाएं।"))}
           </p>
         </div>
       ) : (
@@ -218,7 +199,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
                   </div>
 
                   <span className="rounded-full bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/30 px-2.5 py-0.5 text-3xs font-bold uppercase tracking-wider shrink-0">
-                    BLOCKED
+                    {t("BLOCKED", "ব্লক করা", "ब्लॉक")}
                   </span>
                 </div>
 
@@ -226,7 +207,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
                 <div className="mt-3.5 rounded-xl border border-border/80 bg-neutral-50 dark:bg-neutral-900/60 p-3 text-xs space-y-1.5">
                   <div className="flex items-center gap-1.5 text-red-700 dark:text-red-400 font-semibold text-2xs">
                     <AlertTriangle className="size-3.5 shrink-0" />
-                    <span>{c.last_reason || "Policy Misconduct / Inappropriate Behavior"}</span>
+                    <span>{redFlagReason(c.last_reason, t) || t("Policy Misconduct / Inappropriate Behavior", "অসদাচরণ বা নীতি লঙ্ঘন", "अनुचित व्यवहार या नियम का उल्लंघन")}</span>
                   </div>
 
                   {c.notes && (
@@ -239,17 +220,13 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
                     <span className="flex items-center gap-1">
                       <Calendar className="size-3" />
                       {c.blacklisted_at
-                        ? new Date(c.blacklisted_at).toLocaleDateString(undefined, {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
-                          })
-                        : "Prior Session"}
+                        ? istDate(c.blacklisted_at, language)
+                        : t("Prior Session", "আগের সেশন", "पिछला सत्र")}
                     </span>
                     <span>
                       {c.total_reports > 1
-                        ? `${c.total_reports} Incident Reports`
-                        : "1 Incident Report"}
+                        ? t(`${c.total_reports} Incident Reports`, `${c.total_reports}টি অভিযোগ`, `${c.total_reports} शिकायतें`)
+                        : t("1 Incident Report", "১টি অভিযোগ", "1 शिकायत")}
                     </span>
                   </div>
                 </div>
@@ -258,7 +235,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
               {/* Bottom Card Action */}
               <div className="mt-3.5 pt-2 border-t border-border/60 flex items-center justify-between">
                 <span className="text-3xs text-muted-foreground">
-                  Restricted from booking calendar
+                  {t("Restricted from booking calendar", "বুকিং করতে পারবেন না", "बुकिंग नहीं कर सकते")}
                 </span>
                 <Button
                   size="sm"
@@ -267,7 +244,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
                   className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 hover:border-emerald-500 hover:bg-emerald-500/10"
                 >
                   <Unlock className="size-3.5 mr-1" />
-                  {language === "bn" ? "আনব্লক করুন" : "Unblock Seeker"}
+                  {t("Unblock Seeker", "আনব্লক করুন", "अनब्लॉक करें")}
                 </Button>
               </div>
             </div>
@@ -286,7 +263,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
       <Modal
         open={Boolean(unblockingClient)}
         onClose={() => setUnblockingClient(null)}
-        title={language === "bn" ? "ক্লায়েন্টকে আনব্লক করতে চান?" : "Unblock Seeker?"}
+        title={t("Unblock Seeker?", "ক্লায়েন্টকে আনব্লক করতে চান?", "क्लाइंट को अनब्लॉक करें?")}
       >
         {unblockingClient && (
           <div className="max-w-md w-full rounded-2xl bg-card p-6 shadow-2xl border border-border text-foreground">
@@ -296,18 +273,16 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
               </div>
               <div>
                 <h3 className="font-serif text-lg font-bold">
-                  {language === "bn" ? "ক্লায়েন্টকে আনব্লক করতে চান?" : "Unblock Seeker?"}
+                  {t("Unblock Seeker?", "ক্লায়েন্টকে আনব্লক করতে চান?", "क्लाइंट को अनब्लॉक करें?")}
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  {unblockingClient.name} ({unblockingClient.email_masked || unblockingClient.phone_masked || "Seeker"})
+                  {unblockingClient.name} ({unblockingClient.email_masked || unblockingClient.phone_masked || t("Seeker", "ক্লায়েন্ট", "क्लाइंट")})
                 </p>
               </div>
             </div>
 
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground bg-muted/40 p-3 rounded-xl border border-border/60">
-              {language === "bn"
-                ? `আপনি কি নিশ্চিত যে ${unblockingClient.name}-কে আপনার ব্ল্যাকলিস্ট থেকে সরাতে চান? আনব্লক করার পর তারা আবার আপনার উপলব্ধ স্লটগুলো দেখতে এবং পরামর্শের জন্য বুক করতে পারবেন।`
-                : `Are you sure you want to unblock ${unblockingClient.name}? They will regain permission to browse your open calendar and schedule appointments with you.`}
+              {t(`Are you sure you want to unblock ${unblockingClient.name}? They will regain permission to browse your open calendar and schedule appointments with you.`, `আপনি কি নিশ্চিত যে ${unblockingClient.name}-কে আপনার ব্ল্যাকলিস্ট থেকে সরাতে চান? আনব্লক করার পর তারা আবার আপনার উপলব্ধ স্লটগুলো দেখতে এবং পরামর্শের জন্য বুক করতে পারবেন।`, `क्या आप ${unblockingClient.name} को अनब्लॉक करना चाहते हैं? इसके बाद वे फिर से आपके खाली समय देख सकेंगे और बुकिंग कर सकेंगे।`)}
             </p>
 
             <div className="mt-5 flex items-center justify-end gap-3">
@@ -318,7 +293,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
                 disabled={unblockMutation.isPending}
                 className="text-xs"
               >
-                {language === "bn" ? "বাতিল" : "Cancel"}
+                {t("Cancel", "বাতিল", "रद्द करें")}
               </Button>
               <Button
                 size="sm"
@@ -329,12 +304,12 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
                 {unblockMutation.isPending ? (
                   <>
                     <Loader2 className="size-3.5 mr-1.5 animate-spin" />
-                    Unblocking…
+                    {t("Unblocking…", "আনব্লক হচ্ছে…", "अनब्लॉक हो रहा है…")}
                   </>
                 ) : (
                   <>
                     <CheckCircle2 className="size-3.5 mr-1.5" />
-                    {language === "bn" ? "হ্যাঁ, আনব্লক করুন" : "Confirm Unblock"}
+                    {t("Confirm Unblock", "হ্যাঁ, আনব্লক করুন", "हां, अनब्लॉक करें")}
                   </>
                 )}
               </Button>

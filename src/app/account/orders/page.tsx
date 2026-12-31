@@ -41,7 +41,8 @@ import { toast } from "sonner";
 
 import { shopApi, type ShopOrder } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
-import { useLanguage } from "@/providers/language-provider";
+import { errorText, istDateTime, usePick } from "@/lib/pick-language";
+import { SHOP_ERRORS } from "@/lib/shop-i18n";
 import { useRequireAuth } from "@/providers/auth-provider";
 import { LoadingBlock } from "@/components/ui";
 import { PrintableInvoiceModal } from "@/components/shop/PrintableInvoiceModal";
@@ -54,71 +55,82 @@ type FilterTab = "all" | "active" | "delivered" | "cancelled";
 
 const STATUS_CONFIG: Record<
   string,
-  { label_bn: string; label_en: string; badgeClass: string; stepIndex: number }
+  { label_bn: string; label_en: string; label_hi: string; badgeClass: string; stepIndex: number }
 > = {
   placed: {
     label_bn: "অর্ডার গৃহীত",
     label_en: "Order Placed",
+    label_hi: "ऑर्डर मिला",
     badgeClass: "bg-stone-100 text-stone-800 border-stone-300",
     stepIndex: 1,
   },
   confirmed: {
-    label_bn: "নিশ্চিত ও সংরক্ষিত",
+    label_bn: "অর্ডার নিশ্চিত",
     label_en: "Order Confirmed",
+    label_hi: "ऑर्डर की पुष्टि",
     badgeClass: "bg-blue-100 text-blue-900 border-blue-300",
     stepIndex: 1,
   },
   sanctifying: {
-    label_bn: "কাশীতে প্রাণ-প্রতিষ্ঠা চলছে",
+    label_bn: "কাশীতে পূজা চলছে",
     label_en: "Consecration in Kashi",
+    label_hi: "काशी में पूजा जारी",
     badgeClass: "bg-amber-100 text-amber-900 border-amber-300",
     stepIndex: 2,
   },
   packed: {
-    label_bn: "পবিত্র মোম সিলমোহরকৃত",
+    label_bn: "সিল ও প্যাক করা হয়েছে",
     label_en: "Wax Sealed & Packed",
+    label_hi: "सील और पैक किया गया",
     badgeClass: "bg-indigo-100 text-indigo-900 border-indigo-300",
     stepIndex: 2,
   },
   shipped: {
-    label_bn: "এয়ার এক্সপ্রেস কার্গোতে ডিসপ্যাচ",
+    label_bn: "এয়ার কার্গোতে পাঠানো হয়েছে",
     label_en: "Dispatched via Air Cargo",
+    label_hi: "एयर कार्गो से भेजा गया",
     badgeClass: "bg-purple-100 text-purple-900 border-purple-300",
     stepIndex: 3,
   },
   out_for_delivery: {
     label_bn: "ডেলিভারির পথে",
     label_en: "Out for Delivery",
+    label_hi: "डिलीवरी के रास्ते में",
     badgeClass: "bg-teal-100 text-teal-900 border-teal-300",
     stepIndex: 4,
   },
   delivered: {
-    label_bn: "সফলভাবে দরজায় অর্পিত",
+    label_bn: "ডেলিভারি হয়েছে",
     label_en: "Delivered",
+    label_hi: "डिलीवर हो गया",
     badgeClass: "bg-emerald-100 text-emerald-900 border-emerald-300",
     stepIndex: 5,
   },
   cancelled: {
     label_bn: "অর্ডার বাতিল",
     label_en: "Cancelled",
+    label_hi: "ऑर्डर रद्द",
     badgeClass: "bg-rose-100 text-rose-900 border-rose-300",
     stepIndex: 0,
   },
   rto: {
-    label_bn: "পার্সেল ফেরত পাঠানো হয়েছে (RTO)",
+    label_bn: "পার্সেল ফেরত গেছে (RTO)",
     label_en: "Returned to Origin (RTO)",
+    label_hi: "पार्सल वापस गया (RTO)",
     badgeClass: "bg-rose-100 text-rose-900 border-rose-300",
     stepIndex: 0,
   },
   returned: {
-    label_bn: "রিটার্ন সম্পন্ন",
+    label_bn: "ফেরত সম্পন্ন",
     label_en: "Returned",
+    label_hi: "वापसी पूरी",
     badgeClass: "bg-stone-200 text-stone-700 border-stone-400",
     stepIndex: 0,
   },
   expired: {
-    label_bn: "পেমেন্টের সময়সীমা শেষ",
+    label_bn: "পেমেন্টের সময় শেষ",
     label_en: "Payment Expired",
+    label_hi: "भुगतान का समय समाप्त",
     badgeClass: "bg-amber-100 text-amber-900 border-amber-300",
     stepIndex: 0,
   },
@@ -126,8 +138,7 @@ const STATUS_CONFIG: Record<
 
 export default function MyOrdersPage() {
   const { ready, user } = useRequireAuth();
-  const { language } = useLanguage();
-  const isBn = language === "bn";
+  const { t, language } = usePick();
   const queryClient = useQueryClient();
 
   // Filters & State
@@ -245,7 +256,7 @@ export default function MyOrdersPage() {
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) {
-      toast.error(isBn ? "ফাইলের আকার ৫MB এর কম হতে হবে।" : "File size must be under 5MB.");
+      toast.error(t("File size must be under 5MB.", "ফাইলের আকার 5MB-এর কম হতে হবে।", "फ़ाइल 5MB से छोटी होनी चाहिए।"));
       return;
     }
     setRefundQrFile(file);
@@ -296,9 +307,7 @@ export default function MyOrdersPage() {
     onSuccess: (updated) => {
       if (!updated) return;
       toast.success(
-        isBn
-          ? `অর্ডার #${updated.order_number} সফলভাবে বাতিল করা হয়েছে। রিফান্ড প্রক্রিয়া শুরু হয়েছে।`
-          : `Order #${updated.order_number} cancelled. Refund processing initiated.`
+        t(`Order #${updated.order_number} cancelled. Refund processing initiated.`, `অর্ডার #${updated.order_number} সফলভাবে বাতিল করা হয়েছে। রিফান্ড প্রক্রিয়া শুরু হয়েছে।`, `ऑर्डर #${updated.order_number} रद्द हो गया। रिफ़ंड की प्रक्रिया शुरू हो गई है।`)
       );
       setCancelModalOpen(false);
       setCancellingOrder(null);
@@ -309,18 +318,14 @@ export default function MyOrdersPage() {
     },
     onError: (err) => {
       const msg =
-        err instanceof ApiError
-          ? err.message
-          : isBn
-          ? "অর্ডার বাতিল করা সম্ভব হয়নি।"
-          : "Failed to cancel order.";
+        errorText(err, language, SHOP_ERRORS, t("Failed to cancel order.", "অর্ডার বাতিল করা সম্ভব হয়নি।", "ऑर्डर रद्द नहीं हो सका।"));
       toast.error(msg, { duration: 6000 });
     },
   });
 
   const handleCopy = (text: string) => {
     navigator.clipboard.writeText(text);
-    toast.success(isBn ? "কপি করা হয়েছে!" : "Copied to clipboard!");
+    toast.success(t("Copied to clipboard!", "কপি করা হয়েছে!", "कॉपी हो गया!"));
   };
 
   const toggleSankalpa = (id: string) => {
@@ -357,7 +362,7 @@ export default function MyOrdersPage() {
 
         {/* Skeleton Tabs */}
         <div className="flex items-center gap-2 border-b border-stone-200 pb-2">
-          {["সব অর্ডার", "চলমান", "ডেলিভার্ড", "বাতিল"].map((tab, idx) => (
+          {[0, 1, 2, 3].map((idx) => (
             <div
               key={idx}
               className={`h-7 rounded-lg ${idx === 0 ? "w-20 bg-amber-200" : "w-16 bg-stone-200"}`}
@@ -398,12 +403,10 @@ export default function MyOrdersPage() {
         </div>
         <div className="space-y-1">
           <h2 className="font-cinzel text-lg font-bold text-stone-900">
-            {isBn ? "অর্ডার লোড করতে সমস্যা হয়েছে" : "Could not load orders"}
+            {t("Could not load orders", "অর্ডার লোড করতে সমস্যা হয়েছে", "ऑर्डर नहीं खुल सके")}
           </h2>
           <p className="text-xs text-stone-600 max-w-md mx-auto">
-            {isBn
-              ? "সার্ভারের সাথে সংযোগ স্থাপন করতে কিছুটা সময় লাগছে। দয়া করে পুনরায় চেষ্টা করুন।"
-              : "Connecting to the server took longer than expected. Please try again."}
+            {t("Connecting to the server took longer than expected. Please try again.", "সার্ভারের সাথে সংযোগ স্থাপন করতে কিছুটা সময় লাগছে। দয়া করে পুনরায় চেষ্টা করুন।", "सर्वर से जुड़ने में ज़्यादा समय लग रहा है। कृपया दोबारा कोशिश करें।")}
           </p>
         </div>
         <button
@@ -412,7 +415,7 @@ export default function MyOrdersPage() {
           className="inline-flex items-center gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 px-5 py-2.5 text-xs font-bold text-white transition-all shadow-xs cursor-pointer"
         >
           <RotateCcw className="size-3.5" />
-          {isBn ? "পুনরায় চেষ্টা করুন" : "Retry"}
+          {t("Retry", "পুনরায় চেষ্টা করুন", "दोबारा कोशिश करें")}
         </button>
       </div>
     );
@@ -441,12 +444,10 @@ export default function MyOrdersPage() {
             </div>
             <div>
               <h1 className="font-cinzel text-lg sm:text-xl font-bold text-stone-900">
-                {isBn ? "আমার প্রতিকার অর্ডারসমূহ" : "My Sacred Remedy Orders"}
+                {t("My Sacred Remedy Orders", "আমার অর্ডার", "मेरे ऑर्डर")}
               </h1>
               <p className="text-xs text-stone-500">
-                {isBn
-                  ? "কাশীর বিশ্বনাথ ঘাটে সংকল্প, এয়ার এক্সপ্রেস কার্গো ও লাইভ ডেলিভারি ট্র্যাকিং"
-                  : "Vedic Consecration, Priority Air Cargo & Real-time Doorstep Tracking"}
+                {t("Vedic Consecration, Priority Air Cargo & Real-time Doorstep Tracking", "পূজা, প্যাকিং ও ডেলিভারির সব খবর", "पूजन, पैकिंग और डिलीवरी की पूरी जानकारी")}
               </p>
             </div>
           </div>
@@ -457,7 +458,7 @@ export default function MyOrdersPage() {
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition-all shadow-xs shrink-0"
         >
           <ShoppingBag className="size-3.5 text-amber-300" />
-          <span>{isBn ? "স্টোর ব্রাউজ করুন" : "Browse AstroStore"}</span>
+          <span>{t("Browse AstroStore", "স্টোর ব্রাউজ করুন", "स्टोर देखें")}</span>
         </Link>
       </div>
 
@@ -471,7 +472,7 @@ export default function MyOrdersPage() {
           </div>
           <div>
             <span className="text-2xs text-stone-500 font-medium">
-              {isBn ? "মোট অর্ডার" : "Total Orders"}
+              {t("Total Orders", "মোট অর্ডার", "कुल ऑर्डर")}
             </span>
             <div className="text-base font-bold text-stone-900">{totalOrdersCount}</div>
           </div>
@@ -483,7 +484,7 @@ export default function MyOrdersPage() {
           </div>
           <div>
             <span className="text-2xs text-amber-900 font-medium">
-              {isBn ? "প্রক্রিয়াধীন / ট্রানজিট" : "Active / In-Transit"}
+              {t("Active / In-Transit", "চলমান / পথে", "चालू / रास्ते में")}
             </span>
             <div className="text-base font-bold text-amber-900">{activeOrdersCount}</div>
           </div>
@@ -495,10 +496,10 @@ export default function MyOrdersPage() {
           </div>
           <div>
             <span className="text-2xs text-emerald-900 font-medium">
-              {isBn ? "প্রাপ্ত ক্যাশব্যাক কয়েন" : "Cashback Coins Earned"}
+              {t("Cashback Coins Earned", "প্রাপ্ত ক্যাশব্যাক কয়েন", "मिले कैशबैक कॉइन")}
             </span>
             <div className="text-base font-bold text-emerald-900">
-              +{totalCashbackCredited} Coins
+              +{totalCashbackCredited} {t("Coins", "কয়েন", "कॉइन")}
             </div>
           </div>
         </div>
@@ -517,7 +518,7 @@ export default function MyOrdersPage() {
               : "text-stone-600 hover:bg-stone-100"
           }`}
         >
-          {isBn ? `সব অর্ডার (${orders.length})` : `All Orders (${orders.length})`}
+          {t(`All Orders (${orders.length})`, `সব অর্ডার (${orders.length})`, `सभी ऑर्डर (${orders.length})`)}
         </button>
         <button
           type="button"
@@ -528,7 +529,7 @@ export default function MyOrdersPage() {
               : "text-stone-600 hover:bg-stone-100"
           }`}
         >
-          {isBn ? `সক্রিয় / কাশীতে সংকল্প (${activeOrdersCount})` : `Active (${activeOrdersCount})`}
+          {t(`Active (${activeOrdersCount})`, `চলমান (${activeOrdersCount})`, `चालू (${activeOrdersCount})`)}
         </button>
         <button
           type="button"
@@ -539,7 +540,7 @@ export default function MyOrdersPage() {
               : "text-stone-600 hover:bg-stone-100"
           }`}
         >
-          {isBn ? "ডেলিভারড" : "Delivered"}
+          {t("Delivered", "ডেলিভারি হয়েছে", "डिलीवर हुए")}
         </button>
         <button
           type="button"
@@ -550,7 +551,7 @@ export default function MyOrdersPage() {
               : "text-stone-600 hover:bg-stone-100"
           }`}
         >
-          {isBn ? "বাতিলকৃত" : "Cancelled"}
+          {t("Cancelled", "বাতিল", "रद्द")}
         </button>
       </div>
 
@@ -564,12 +565,10 @@ export default function MyOrdersPage() {
           </div>
           <div className="space-y-1">
             <h3 className="font-cinzel text-base font-bold text-stone-900">
-              {isBn ? "কোনো অর্ডার পাওয়া যায়নি" : "No Orders Found"}
+              {t("No Orders Found", "কোনো অর্ডার পাওয়া যায়নি", "कोई ऑर्डर नहीं मिला")}
             </h3>
             <p className="text-xs text-stone-500 max-w-sm mx-auto">
-              {isBn
-                ? "আপনি এখনও কোনো পবিত্র প্রতিকার সামগ্রী অর্ডার করেননি। আপনার রাশি ও গ্রহদোষ অনুযায়ী খাঁটি সামগ্রী অর্ডার করুন।"
-                : "You have not placed any remedy orders yet. Explore our energised collection tailored for your Kundli."}
+              {t("You have not placed any remedy orders yet. Explore our energised collection tailored for your Kundli.", "আপনি এখনও কোনো অর্ডার করেননি। আপনার রাশি ও গ্রহ অনুযায়ী প্রতিকার সামগ্রী দেখুন।", "आपने अभी तक कोई ऑर्डर नहीं किया है। अपनी राशि और ग्रहों के अनुसार उपाय सामग्री देखें।")}
             </p>
           </div>
           <Link
@@ -577,14 +576,14 @@ export default function MyOrdersPage() {
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-all shadow-xs"
           >
             <ShoppingBag className="size-4" />
-            <span>{isBn ? "প্রতিকার স্টোর দেখুন" : "Explore Remedies"}</span>
+            <span>{t("Explore Remedies", "প্রতিকার সামগ্রী দেখুন", "उपाय सामग्री देखें")}</span>
           </Link>
         </div>
       ) : (
         <div className="space-y-5">
           {filteredOrders.map((order) => {
             const statusCfg = STATUS_CONFIG[order.order_status] || {
-              label_bn: order.order_status,
+              label_bn: order.order_status, label_hi: order.order_status,
               label_en: order.order_status,
               badgeClass: "bg-stone-100 text-stone-800",
               stepIndex: 1,
@@ -617,7 +616,7 @@ export default function MyOrdersPage() {
                           type="button"
                           onClick={() => handleCopy(order.order_number)}
                           className="text-stone-400 hover:text-stone-700 p-0.5 cursor-pointer"
-                          title="Copy Order ID"
+                          title={t("Copy Order ID", "অর্ডার নম্বর কপি করুন", "ऑर्डर नंबर कॉपी करें")}
                         >
                           <Copy className="size-3" />
                         </button>
@@ -627,30 +626,20 @@ export default function MyOrdersPage() {
                       <span
                         className={`text-3xs font-extrabold px-2.5 py-0.5 rounded-full border ${statusCfg.badgeClass}`}
                       >
-                        {isBn ? statusCfg.label_bn : statusCfg.label_en}
+                        {t(statusCfg.label_en, statusCfg.label_bn, statusCfg.label_hi)}
                       </span>
 
                       {/* Payment Method Badge */}
                       <span className="text-3xs font-semibold text-stone-600 bg-stone-100 px-2 py-0.5 rounded-md">
                         {order.payment_method === "razorpay"
-                          ? isBn
-                            ? "অনলাইন পেইড"
-                            : "Online Paid"
-                          : isBn
-                          ? "ক্যাশ অন ডেলিভারি (COD)"
-                          : "Cash on Delivery"}
+                          ? t("Online Paid", "অনলাইনে পেমেন্ট হয়েছে", "ऑनलाइन भुगतान")
+                          : t("Cash on Delivery", "ক্যাশ অন ডেলিভারি (COD)", "कैश ऑन डिलीवरी (COD)")}
                       </span>
                     </div>
 
                     <div className="text-2xs text-stone-500">
-                      {isBn ? "অর্ডার তারিখ:" : "Placed on:"}{" "}
-                      {new Date(order.created_at).toLocaleDateString("en-IN", {
-                        day: "numeric",
-                        month: "short",
-                        year: "numeric",
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
+                      {t("Placed on:", "অর্ডার তারিখ:", "ऑर्डर की तारीख:")}{" "}
+                      {istDateTime(order.created_at, language)}
                     </div>
                   </div>
 
@@ -659,7 +648,7 @@ export default function MyOrdersPage() {
                       {formatINR(order.grand_total)}
                     </div>
                     <div className="text-3xs text-stone-500">
-                      {order.items?.length || 0} {isBn ? "আইটেম" : "items"}
+                      {order.items?.length || 0} {t("items", "আইটেম", "आइटम")}
                     </div>
                   </div>
                 </div>
@@ -672,11 +661,11 @@ export default function MyOrdersPage() {
                     <div className="flex items-center justify-between text-xs font-bold text-stone-800">
                       <span className="flex items-center gap-1.5 text-amber-900">
                         <Flame className="size-4 text-orange-600 animate-pulse" />
-                        {isBn ? "লাইভ বৈদিক ডিসপ্যাচ ও ট্র্যাকিং অগ্রগতি" : "Live Consecration & Cargo Progress"}
+                        {t("Live Consecration & Cargo Progress", "অর্ডার কতদূর এগোল", "ऑर्डर कहां तक पहुंचा")}
                       </span>
                       {order.estimated_delivery_date && (
                         <span className="text-2xs text-emerald-800 font-semibold bg-emerald-100/70 px-2 py-0.5 rounded-md">
-                          {isBn ? "আনুমানিক ডেলিভারি:" : "Est. Delivery:"}{" "}
+                          {t("Est. Delivery:", "আনুমানিক ডেলিভারি:", "अनुमानित डिलीवरी:")}{" "}
                           {order.estimated_delivery_date}
                         </span>
                       )}
@@ -697,7 +686,7 @@ export default function MyOrdersPage() {
                             <Check className="size-3.5" />
                           </div>
                           <span className="block text-4xs sm:text-3xs font-bold text-stone-800 leading-tight">
-                            {isBn ? "অর্ডার নিশ্চিত" : "Confirmed"}
+                            {t("Confirmed", "নিশ্চিত", "पुष्टि हुई")}
                           </span>
                         </div>
 
@@ -713,7 +702,7 @@ export default function MyOrdersPage() {
                             <Flame className="size-3.5" />
                           </div>
                           <span className="block text-4xs sm:text-3xs font-bold text-stone-800 leading-tight">
-                            {isBn ? "কাশীতে সংকল্প" : "Kashi Pooja"}
+                            {t("Kashi Pooja", "কাশীতে সংকল্প", "काशी में पूजा")}
                           </span>
                         </div>
 
@@ -729,7 +718,7 @@ export default function MyOrdersPage() {
                             <Plane className="size-3.5" />
                           </div>
                           <span className="block text-4xs sm:text-3xs font-bold text-stone-800 leading-tight">
-                            {isBn ? "এয়ার কার্গো" : "Air Cargo"}
+                            {t("Air Cargo", "এয়ার কার্গো", "एयर कार्गो")}
                           </span>
                         </div>
 
@@ -745,7 +734,7 @@ export default function MyOrdersPage() {
                             <Truck className="size-3.5" />
                           </div>
                           <span className="block text-4xs sm:text-3xs font-bold text-stone-800 leading-tight">
-                            {isBn ? "ডেলিভারির পথে" : "Out for Handover"}
+                            {t("Out for Handover", "ডেলিভারির পথে", "डिलीवरी के रास्ते में")}
                           </span>
                         </div>
 
@@ -761,7 +750,7 @@ export default function MyOrdersPage() {
                             <ShieldCheck className="size-3.5" />
                           </div>
                           <span className="block text-4xs sm:text-3xs font-bold text-stone-800 leading-tight">
-                            {isBn ? "দরজায় অর্পণ" : "Delivered"}
+                            {t("Delivered", "ডেলিভারি হয়েছে", "डिलीवर हुए")}
                           </span>
                         </div>
                       </div>
@@ -785,16 +774,10 @@ export default function MyOrdersPage() {
                         )}
                         <span>
                           {order.refund_status === "completed"
-                            ? isBn
-                              ? "রিফান্ড সফলভাবে সম্পন্ন হয়েছে"
-                              : "Refund Completed Successfully"
+                            ? t("Refund Completed Successfully", "রিফান্ড সম্পন্ন হয়েছে", "रिफ़ंड पूरा हो गया")
                             : order.payment_method === "razorpay" || order.refund_status === "pending"
-                            ? isBn
-                              ? "টাকা রিফান্ড প্রক্রিয়াধীন (ইন-প্রোগ্রেস)"
-                              : "Refund Processing in Progress"
-                            : isBn
-                            ? "অর্ডার বাতিল সম্পন্ন"
-                            : "Order Cancelled"}
+                            ? t("Refund Processing in Progress", "রিফান্ড প্রক্রিয়াধীন", "रिफ़ंड की प्रक्रिया जारी है")
+                            : t("Order Cancelled", "অর্ডার বাতিল হয়েছে", "ऑर्डर रद्द हुआ")}
                         </span>
                       </span>
 
@@ -807,12 +790,8 @@ export default function MyOrdersPage() {
                           }`}
                         >
                           {order.refund_status === "completed"
-                            ? isBn
-                              ? "রিফান্ড ক্রেডিট সম্পন্ন"
-                              : "Refund Credited"
-                            : isBn
-                            ? `প্রক্রিয়াধীন (${order.refund_sla_days || refundSlaDays} কার্যদিবস)`
-                            : `Processing (within ${order.refund_sla_days || refundSlaDays} days)`}
+                            ? t("Refund Credited", "রিফান্ড জমা হয়েছে", "रिफ़ंड जमा हुआ")
+                            : t(`Processing (within ${order.refund_sla_days || refundSlaDays} days)`, `প্রক্রিয়াধীন (${order.refund_sla_days || refundSlaDays} কর্মদিবসের মধ্যে)`, `जारी है (${order.refund_sla_days || refundSlaDays} कार्य दिवस में)`)}
                         </span>
                       )}
                     </div>
@@ -828,7 +807,7 @@ export default function MyOrdersPage() {
                                 <Check className="size-3.5" />
                               </div>
                               <span className="block text-4xs sm:text-3xs font-bold text-stone-800 leading-tight">
-                                {isBn ? "অর্ডার বাতিল" : "Cancelled"}
+                                {t("Cancelled", "বাতিল", "रद्द")}
                               </span>
                             </div>
 
@@ -848,7 +827,7 @@ export default function MyOrdersPage() {
                                 )}
                               </div>
                               <span className="block text-4xs sm:text-3xs font-bold text-stone-800 leading-tight">
-                                {isBn ? "UPI যাচাই ও প্রক্রিয়াধীন" : "UPI Verified & Queued"}
+                                {t("UPI Verified & Queued", "UPI পাওয়া গেছে, রিফান্ড প্রক্রিয়াধীন", "UPI मिल गई, रिफ़ंड कतार में है")}
                               </span>
                             </div>
 
@@ -868,7 +847,7 @@ export default function MyOrdersPage() {
                                 )}
                               </div>
                               <span className="block text-4xs sm:text-3xs font-bold text-stone-800 leading-tight">
-                                {isBn ? "টাকা ক্রেডিট সম্পন্ন" : "Refund Credited"}
+                                {t("Refund Credited", "রিফান্ড জমা হয়েছে", "रिफ़ंड जमा हुआ")}
                               </span>
                             </div>
                           </div>
@@ -884,7 +863,7 @@ export default function MyOrdersPage() {
                         >
                           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
                             <span className="font-semibold">
-                              {isBn ? "রিফান্ড যোগ্য মূল্য:" : "Refund Amount:"}{" "}
+                              {t("Refund Amount:", "রিফান্ডের পরিমাণ:", "रिफ़ंड राशि:")}{" "}
                               <b className="font-mono text-sm text-stone-900">
                                 {formatINR(order.refund_amount || order.grand_total)}
                               </b>
@@ -899,9 +878,7 @@ export default function MyOrdersPage() {
                           {order.refund_status === "completed" ? (
                             <div className="space-y-1 pt-1 text-2xs text-emerald-800">
                               <p>
-                                {isBn
-                                  ? `আপনার ব্যাংক অ্যাকাউন্টে সম্পূর্ণ টাকা রিফান্ড পাঠানো সম্পন্ন হয়েছে।`
-                                  : `Full refund has been credited to your destination bank account.`}
+                                {t(`Full refund has been credited to your destination bank account.`, `আপনার ব্যাংক অ্যাকাউন্টে সম্পূর্ণ টাকা রিফান্ড পাঠানো সম্পন্ন হয়েছে।`, `पूरी राशि आपके बैंक खाते में भेज दी गई है।`)}
                               </p>
                               {order.refund_transaction_id && (
                                 <div className="flex items-center gap-1.5 font-mono">
@@ -910,7 +887,7 @@ export default function MyOrdersPage() {
                                     type="button"
                                     onClick={() => handleCopy(order.refund_transaction_id!)}
                                     className="text-emerald-700 hover:text-emerald-900 cursor-pointer p-0.5"
-                                    title="Copy UTR"
+                                    title={t("Copy UTR", "UTR কপি করুন", "UTR कॉपी करें")}
                                   >
                                     <Copy className="size-3" />
                                   </button>
@@ -919,9 +896,7 @@ export default function MyOrdersPage() {
                             </div>
                           ) : (
                             <p className="text-2xs text-amber-900 leading-relaxed">
-                              {isBn
-                                ? `আপনার প্রদত্ত UPI আইডি / QR কোডে আগামী ${order.refund_sla_days || refundSlaDays} কার্যদিবসের মধ্যে টাকা রিফান্ড পৌঁছে যাবে। রিফান্ড সম্পূর্ণ হলে আপনার ইমেইলে কনফার্মেশন পাঠানো হবে।`
-                                : `The refund will be credited to your provided UPI within ${order.refund_sla_days || refundSlaDays} business days. You will receive an email confirmation once finalized.`}
+                              {t(`The refund will be credited to your provided UPI within ${order.refund_sla_days || refundSlaDays} business days. You will receive an email confirmation once finalized.`, `আপনার দেওয়া UPI-তে ${order.refund_sla_days || refundSlaDays} কর্মদিবসের মধ্যে টাকা ফেরত যাবে। হয়ে গেলে ইমেলে জানানো হবে।`, `रिफ़ंड ${order.refund_sla_days || refundSlaDays} कार्य दिवस में आपकी दी हुई UPI पर आ जाएगा। पूरा होने पर ईमेल से सूचना मिलेगी।`)}
                             </p>
                           )}
                         </div>
@@ -929,12 +904,10 @@ export default function MyOrdersPage() {
                     ) : (
                       <div className="p-3 rounded-xl bg-white border border-stone-200 text-xs text-stone-600">
                         <p className="font-semibold text-stone-800">
-                          {isBn ? "অর্ডারটি সফলভাবে বাতিল করা হয়েছে।" : "Order Cancelled"}
+                          {t("Order Cancelled", "অর্ডার বাতিল হয়েছে", "ऑर्डर रद्द हुआ")}
                         </p>
                         <p className="text-2xs text-stone-500">
-                          {isBn
-                            ? "এটি ক্যাশ অন ডেলিভারি (COD) অর্ডার হওয়ায় কোনো অগ্রিম টাকা প্রদান করা হয়নি, তাই কোনো রিফান্ডের প্রয়োজন নেই।"
-                            : "Since this was a Cash on Delivery order, no payment was taken and no refund is required."}
+                          {t("Since this was a Cash on Delivery order, no payment was taken and no refund is required.", "এটি ক্যাশ অন ডেলিভারি (COD) অর্ডার হওয়ায় কোনো অগ্রিম টাকা প্রদান করা হয়নি, তাই কোনো রিফান্ডের প্রয়োজন নেই।", "यह कैश ऑन डिलीवरी ऑर्डर था, इसलिए कोई पैसा नहीं लिया गया और रिफ़ंड की ज़रूरत नहीं है।")}
                         </p>
                       </div>
                     )}
@@ -946,7 +919,7 @@ export default function MyOrdersPage() {
                 {/* ------------------------------------------------------------- */}
                 <div className="space-y-2">
                   <span className="text-2xs font-bold uppercase tracking-wider text-stone-500">
-                    {isBn ? "অর্ডারকৃত প্রতিকার সামগ্রী:" : "Consecrated Items:"}
+                    {t("Consecrated Items:", "অর্ডারের সামগ্রী:", "ऑर्डर की सामग्री:")}
                   </span>
                   <div className="space-y-2">
                     {order.items?.map((it: any, idx: number) => (
@@ -972,7 +945,7 @@ export default function MyOrdersPage() {
                           <div>
                             <div className="font-bold text-xs text-stone-900">{it.title}</div>
                             <div className="text-3xs text-stone-500">
-                              {isBn ? "পরিমাণ:" : "Qty:"} {it.quantity} • {formatINR(it.unit_sale_price || 0)}
+                              {t("Qty:", "পরিমাণ:", "मात्रा:")} {it.quantity} • {formatINR(it.unit_sale_price || 0)}
                             </div>
                           </div>
                         </div>
@@ -986,7 +959,7 @@ export default function MyOrdersPage() {
                               className="inline-flex items-center gap-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 px-2 py-0.5 text-3xs font-bold text-amber-900 transition-colors"
                             >
                               <Star className="size-2.5 fill-amber-500 text-amber-500" />
-                              <span>{isBn ? "রিভিউ লিখুন" : "Write Review"}</span>
+                              <span>{t("Write Review", "রিভিউ লিখুন", "रिव्यू लिखें")}</span>
                             </Link>
                           )}
                         </div>
@@ -1003,24 +976,24 @@ export default function MyOrdersPage() {
                     <div className="rounded-xl border border-emerald-200 bg-emerald-50/60 p-2.5 space-y-1">
                       <span className="text-3xs font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1">
                         <Coins className="size-3.5 text-emerald-600" />
-                        {isBn ? "১০০% ওয়ালেট ক্যাশব্যাক কয়েন:" : "100% Wallet Cashback:"}
+                        {t("100% Wallet Cashback:", "১০০% ওয়ালেট ক্যাশব্যাক:", "100% वॉलेट कैशबैक:")}
                       </span>
                       {order.cashback_coins_credited > 0 ? (
                         <div className="flex items-center justify-between">
                           <p className="text-xs font-bold text-emerald-950">
-                            ✅ +{order.cashback_coins_credited} কয়েন ওয়ালেটে যোগ হয়েছে!
+                            ✅ +{order.cashback_coins_credited} {t("coins added to your wallet!", "কয়েন ওয়ালেটে যোগ হয়েছে!", "कॉइन वॉलेट में जुड़ गए!")}
                           </p>
                           <Link
                             href="/astrologers"
                             className="text-3xs text-emerald-800 underline font-bold flex items-center gap-0.5"
                           >
-                            <span>পরামর্শ নিন</span>
+                            <span>{t("Consult now", "পরামর্শ নিন", "परामर्श लें")}</span>
                             <ArrowRight className="size-2.5" />
                           </Link>
                         </div>
                       ) : (
                         <p className="text-2xs text-emerald-900 font-medium">
-                          ⏳ +{order.cashback_coins_eligible} কয়েন সংরক্ষিত (সফল ডেলিভারির পর আনলক হবে)
+                          ⏳ +{order.cashback_coins_eligible} {t("coins reserved (unlocked after delivery)", "কয়েন সংরক্ষিত (ডেলিভারির পর পাবেন)", "कॉइन सुरक्षित (डिलीवरी के बाद मिलेंगे)")}
                         </p>
                       )}
                     </div>
@@ -1039,7 +1012,7 @@ export default function MyOrdersPage() {
                     >
                       <span className="flex items-center gap-1.5 text-amber-800">
                         <Sparkles className="size-3.5 text-amber-600" />
-                        {isBn ? "কাশীর পূজার সংকল্প বিবরণ (নাম ও গোত্র)" : "Vedic Devotee Sankalpa Details"}
+                        {t("Vedic Devotee Sankalpa Details", "সংকল্পের বিবরণ (নাম ও গোত্র)", "संकल्प का विवरण (नाम और गोत्र)")}
                       </span>
                       {expandedSankalpa[order.id] ? (
                         <ChevronUp className="size-4 text-stone-500" />
@@ -1052,7 +1025,7 @@ export default function MyOrdersPage() {
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-stone-200/80 animate-in fade-in">
                         <div>
                           <span className="text-3xs text-stone-500 block">
-                            {isBn ? "ভক্তের নাম:" : "Devotee Name:"}
+                            {t("Devotee Name:", "ভক্তের নাম:", "भक्त का नाम:")}
                           </span>
                           <span className="font-bold text-stone-800">
                             {order.sankalpa.devotee_name}
@@ -1061,7 +1034,7 @@ export default function MyOrdersPage() {
                         {order.sankalpa.gotra && (
                           <div>
                             <span className="text-3xs text-stone-500 block">
-                              {isBn ? "গোত্র:" : "Gotra:"}
+                              {t("Gotra:", "গোত্র:", "गोत्र:")}
                             </span>
                             <span className="font-bold text-stone-800">
                               {order.sankalpa.gotra}
@@ -1071,7 +1044,7 @@ export default function MyOrdersPage() {
                         {order.sankalpa.birth_nakshatra && (
                           <div>
                             <span className="text-3xs text-stone-500 block">
-                              {isBn ? "জন্ম নক্ষত্র:" : "Nakshatra:"}
+                              {t("Nakshatra:", "জন্ম নক্ষত্র:", "जन्म नक्षत्र:")}
                             </span>
                             <span className="font-bold text-stone-800">
                               {order.sankalpa.birth_nakshatra}
@@ -1081,7 +1054,7 @@ export default function MyOrdersPage() {
                         {order.sankalpa.specific_wish && (
                           <div className="col-span-2">
                             <span className="text-3xs text-stone-500 block">
-                              {isBn ? "বিশেষ সংকল্প প্রার্থনা:" : "Prayer Intention:"}
+                              {t("Prayer Intention:", "মনোকামনা:", "मनोकामना:")}
                             </span>
                             <span className="font-medium text-stone-700 italic">
                               "{order.sankalpa.specific_wish}"
@@ -1133,7 +1106,7 @@ export default function MyOrdersPage() {
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-stone-300 hover:bg-stone-50 text-stone-700 text-xs font-semibold transition-all"
                     >
                       <MessageSquare className="size-3.5 text-emerald-600" />
-                      <span>{isBn ? "সহায়তা" : "Support"}</span>
+                      <span>{t("Support", "সহায়তা", "सहायता")}</span>
                     </a>
 
                     {/* Official Tax/Retail Invoice Button */}
@@ -1141,10 +1114,10 @@ export default function MyOrdersPage() {
                       type="button"
                       onClick={() => setInvoiceModalOrder(order)}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50/80 hover:bg-amber-100 text-amber-900 text-xs font-semibold transition-all shadow-2xs cursor-pointer"
-                      title={isBn ? "জিএসটি চালান / প্রিন্টযোগ্য ইনভয়েস দেখুন" : "View & Print Official Invoice"}
+                      title={t("View & Print Official Invoice", "ইনভয়েস দেখুন ও প্রিন্ট করুন", "इनवॉइस देखें और प्रिंट करें")}
                     >
                       <FileText className="size-3.5 text-amber-600" />
-                      <span>{isBn ? "চালান / Invoice" : "Invoice"}</span>
+                      <span>{t("Invoice", "ইনভয়েস", "इनवॉइस")}</span>
                     </button>
 
                     {/* Cancel Order Button or Expired Window */}
@@ -1155,20 +1128,18 @@ export default function MyOrdersPage() {
                         className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold transition-all cursor-pointer"
                       >
                         <XCircle className="size-3.5" />
-                        <span>{isBn ? "অর্ডার বাতিল ও রিফান্ড" : "Cancel & Refund"}</span>
+                        <span>{t("Cancel & Refund", "বাতিল ও রিফান্ড", "रद्द करें और रिफ़ंड लें")}</span>
                       </button>
                     )}
                     {isCancellationExpired && (
                       <span
                         className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 text-stone-500 text-2xs font-medium"
                         title={
-                          isBn
-                            ? `অর্ডার করার ${cancellationGraceHours} ঘণ্টার মধ্যে বাতিলের সময়সীমা উত্তীর্ণ হয়েছে। সহায়তার জন্য সাপোর্টে যোগাযোগ করুন।`
-                            : `Cancellation window of ${cancellationGraceHours}h has elapsed.`
+                          t(`The ${cancellationGraceHours}-hour cancellation time is over. Please contact support for help.`, `অর্ডার বাতিলের ${cancellationGraceHours} ঘণ্টার সময় পেরিয়ে গেছে। সাহায্যের জন্য সাপোর্টে যোগাযোগ করুন।`, `ऑर्डर रद्द करने का ${cancellationGraceHours} घंटे का समय बीत चुका है। मदद के लिए सपोर्ट से संपर्क करें।`)
                         }
                       >
                         <Clock className="size-3 text-stone-400" />
-                        <span>{isBn ? "বাতিলের সময় শেষ" : "Cancellation Expired"}</span>
+                        <span>{t("Cancellation Expired", "বাতিলের সময় শেষ", "रद्द करने का समय समाप्त")}</span>
                       </span>
                     )}
                   </div>
@@ -1192,7 +1163,7 @@ export default function MyOrdersPage() {
                 </div>
                 <div>
                   <h3 className="font-cinzel text-base font-bold text-stone-900">
-                    {isBn ? "অর্ডার বাতিল ও রিফান্ড আবেদন" : "Cancel Order & Refund Request"}
+                    {t("Cancel Order & Refund Request", "অর্ডার বাতিল ও রিফান্ডের আবেদন", "ऑर्डर रद्द करें और रिफ़ंड लें")}
                   </h3>
                   <p className="text-xs text-stone-500">
                     #{cancellingOrder.order_number} • {formatINR(cancellingOrder.grand_total)}
@@ -1217,21 +1188,15 @@ export default function MyOrdersPage() {
               <p className="font-semibold flex items-center gap-1.5 text-amber-950">
                 <Sparkles className="size-3.5 text-orange-600" />
                 <span>
-                  {isBn
-                    ? `অর্ডার বাতিলের সময়সীমা ও রিফান্ড নীতি (${cancellationGraceHours} ঘণ্টা):`
-                    : `Cancellation Window & Refund SLA (${cancellationGraceHours} Hours):`}
+                  {t(`Cancellation and refund rule (${cancellationGraceHours} hours):`, `বাতিল ও রিফান্ডের নিয়ম (${cancellationGraceHours} ঘণ্টা):`, `रद्द करने और रिफ़ंड का नियम (${cancellationGraceHours} घंटे):`)}
                 </span>
               </p>
               <ul className="list-disc pl-4 space-y-0.5 text-2xs text-amber-900">
                 <li>
-                  {isBn
-                    ? `অর্ডার করার ${cancellationGraceHours} ঘণ্টার মধ্যে বাতিল করলে সম্পূর্ণ অর্থ ${refundSlaDays} কার্যদিবসের মধ্যে আপনার UPI তে ফেরত পাবেন।`
-                    : `Cancelling within ${cancellationGraceHours} hours guarantees full refund to your UPI within ${refundSlaDays} business days.`}
+                  {t(`Cancelling within ${cancellationGraceHours} hours guarantees full refund to your UPI within ${refundSlaDays} business days.`, `${cancellationGraceHours} ঘণ্টার মধ্যে বাতিল করলে পুরো টাকা ${refundSlaDays} কর্মদিবসের মধ্যে আপনার UPI-তে ফেরত যাবে।`, `${cancellationGraceHours} घंटे के अंदर रद्द करने पर पूरी राशि ${refundSlaDays} कार्य दिवस में आपकी UPI पर वापस आएगी।`)}
                 </li>
                 <li>
-                  {isBn
-                    ? "এই অর্ডারের জন্য সংরক্ষিত ক্যাশব্যাক কয়েন স্বয়ংক্রিয়ভাবে রিভার্স হবে।"
-                    : "Reserved cashback coins for this order will be automatically reversed."}
+                  {t("Reserved cashback coins for this order will be automatically reversed.", "এই অর্ডারের ক্যাশব্যাক কয়েন নিজে থেকেই ফেরত নেওয়া হবে।", "इस ऑर्डर के कैशबैक कॉइन अपने आप वापस ले लिए जाएंगे।")}
                 </li>
               </ul>
             </div>
@@ -1243,22 +1208,20 @@ export default function MyOrdersPage() {
                   <div className="flex items-center gap-2">
                     <CreditCard className="size-4 text-stone-700" />
                     <span className="font-bold text-xs text-stone-900">
-                      {isBn
-                        ? "যে অ্যাকাউন্টে রিফান্ড পেতে চান (UPI ID বা QR কোড)"
-                        : "Where should we refund your money? (UPI ID or QR)"}
+                      {t("Where should we refund your money? (UPI ID or QR)", "রিফান্ড কোথায় পাঠাব? (UPI ID বা QR)", "रिफ़ंड कहां भेजें? (UPI ID या QR)")}
                     </span>
                   </div>
 
                   {/* UPI ID Input */}
                   <div className="space-y-1">
                     <label className="text-2xs font-semibold text-stone-700 block">
-                      {isBn ? "আপনার UPI আইডি লিখুন:" : "Your UPI ID:"}
+                      {t("Your UPI ID:", "আপনার UPI ID:", "आपकी UPI ID:")}
                     </label>
                     <input
                       type="text"
                       value={refundUpiId}
                       onChange={(e) => setRefundUpiId(e.target.value)}
-                      placeholder={isBn ? "যেমন: 9876543210@paytm বা name@okhdfcbank" : "e.g. 9876543210@paytm or yourname@okhdfcbank"}
+                      placeholder={t("e.g. 9876543210@paytm or yourname@okhdfcbank", "যেমন: 9876543210@paytm বা name@okhdfcbank", "जैसे: 9876543210@paytm या name@okhdfcbank")}
                       className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono"
                     />
                   </div>
@@ -1266,7 +1229,7 @@ export default function MyOrdersPage() {
                   <div className="flex items-center gap-2">
                     <div className="h-px bg-stone-200 flex-1" />
                     <span className="text-3xs text-stone-400 uppercase font-bold">
-                      {isBn ? "অথবা" : "OR"}
+                      {t("OR", "অথবা", "या")}
                     </span>
                     <div className="h-px bg-stone-200 flex-1" />
                   </div>
@@ -1274,9 +1237,7 @@ export default function MyOrdersPage() {
                   {/* QR Code Upload */}
                   <div className="space-y-1.5">
                     <label className="text-2xs font-semibold text-stone-700 block">
-                      {isBn
-                        ? "আপনার UPI অ্যাপের পেমেন্ট QR কোডের স্ক্রিনশট আপলোড করুন:"
-                        : "Upload UPI Payment QR Code Screenshot:"}
+                      {t("Upload UPI Payment QR Code Screenshot:", "আপনার UPI অ্যাপের QR কোডের স্ক্রিনশট আপলোড করুন:", "अपने UPI ऐप के QR कोड का स्क्रीनशॉट अपलोड करें:")}
                     </label>
 
                     {refundQrPreview ? (
@@ -1284,7 +1245,7 @@ export default function MyOrdersPage() {
                         <div className="relative size-16 rounded-md overflow-hidden border border-stone-200 bg-white shrink-0">
                           <Image
                             src={refundQrPreview}
-                            alt="QR Preview"
+                            alt={t("QR preview", "QR প্রিভিউ", "QR प्रीव्यू")}
                             fill
                             className="object-contain"
                             unoptimized
@@ -1296,14 +1257,14 @@ export default function MyOrdersPage() {
                           </p>
                           <p className="text-3xs text-stone-500">
                             {(refundQrFile?.size ? (refundQrFile.size / 1024).toFixed(0) : 0)} KB •{" "}
-                            {isBn ? "আপলোডের জন্য প্রস্তুত" : "Ready to upload"}
+                            {t("Ready to upload", "আপলোডের জন্য প্রস্তুত", "अपलोड के लिए तैयार")}
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={handleRemoveQrFile}
                           className="p-1.5 text-stone-400 hover:text-rose-600 rounded-md"
-                          title="Remove image"
+                          title={t("Remove image", "ছবি সরান", "तस्वीर हटाएं")}
                         >
                           <Trash2 className="size-4" />
                         </button>
@@ -1315,10 +1276,10 @@ export default function MyOrdersPage() {
                       >
                         <QrCode className="size-6 text-stone-400 mx-auto" />
                         <span className="text-xs font-semibold text-stone-700 block">
-                          {isBn ? "QR কোড ছবি নির্বাচন করুন" : "Click to select QR Code screenshot"}
+                          {t("Click to select QR Code screenshot", "QR কোডের ছবি বাছুন", "QR कोड की तस्वीर चुनें")}
                         </span>
                         <span className="text-3xs text-stone-400 block">
-                          PNG, JPG, WebP (Max 5MB)
+                          {t("PNG, JPG, WebP (max 5MB)", "PNG, JPG, WebP (সর্বোচ্চ 5MB)", "PNG, JPG, WebP (अधिकतम 5MB)")}
                         </span>
                         <input
                           ref={fileInputRef}
@@ -1335,16 +1296,14 @@ export default function MyOrdersPage() {
                 {/* Reason */}
                 <div className="space-y-1">
                   <label className="text-2xs font-semibold text-stone-700 block">
-                    {isBn ? "বাতিলের কারণ (ঐচ্ছিক):" : "Cancellation Reason (Optional):"}
+                    {t("Cancellation Reason (Optional):", "বাতিলের কারণ (ঐচ্ছিক):", "रद्द करने का कारण (वैकल्पिक):")}
                   </label>
                   <input
                     type="text"
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}
                     placeholder={
-                      isBn
-                        ? "যেমন: ভুলবশত অর্ডার করেছি / অন্য সামগ্রী নেব"
-                        : "e.g. Placed by mistake / Want another item"
+                      t("e.g. Placed by mistake / Want another item", "যেমন: ভুলবশত অর্ডার করেছি / অন্য সামগ্রী নেব", "जैसे: गलती से ऑर्डर हो गया / दूसरी चीज़ चाहिए")
                     }
                     className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
@@ -1354,19 +1313,17 @@ export default function MyOrdersPage() {
               /* COD cancellation simple confirmation */
               <div className="p-3.5 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-700 space-y-2">
                 <p>
-                  {isBn
-                    ? "এটি একটি ক্যাশ অন ডেলিভারি (COD) অর্ডার। অর্ডারটি বাতিল করলে কোনো অর্থ রিফান্ডের প্রয়োজন নেই।"
-                    : "This is a Cash on Delivery (COD) order. Cancelling will not require a monetary refund."}
+                  {t("This is a Cash on Delivery (COD) order. Cancelling will not require a monetary refund.", "এটি ক্যাশ অন ডেলিভারি (COD) অর্ডার। বাতিল করলে রিফান্ডের দরকার নেই।", "यह कैश ऑन डिलीवरी (COD) ऑर्डर है। रद्द करने पर रिफ़ंड की ज़रूरत नहीं है।")}
                 </p>
                 <div className="space-y-1">
                   <label className="text-2xs font-semibold text-stone-700 block">
-                    {isBn ? "বাতিলের কারণ (ঐচ্ছিক):" : "Cancellation Reason (Optional):"}
+                    {t("Cancellation Reason (Optional):", "বাতিলের কারণ (ঐচ্ছিক):", "रद्द करने का कारण (वैकल्पिक):")}
                   </label>
                   <input
                     type="text"
                     value={cancelReason}
                     onChange={(e) => setCancelReason(e.target.value)}
-                    placeholder={isBn ? "যেমন: ঠিকানা পরিবর্তন হবে" : "e.g. Address changed"}
+                    placeholder={t("e.g. Address changed", "যেমন: ঠিকানা বদলে গেছে", "जैसे: पता बदल गया है")}
                     className="w-full px-3 py-2 text-xs rounded-lg border border-stone-300 focus:outline-none focus:ring-2 focus:ring-amber-500"
                   />
                 </div>
@@ -1385,7 +1342,7 @@ export default function MyOrdersPage() {
                 disabled={cancelMutation.isPending || isUploadingQr}
                 className="flex-1 py-2.5 rounded-xl border border-stone-300 font-bold text-xs text-stone-700 hover:bg-stone-50 cursor-pointer"
               >
-                {isBn ? "না, অর্ডার বজায় রাখুন" : "Keep Order"}
+                {t("Keep Order", "অর্ডার থাকুক", "ऑर्डर रहने दें")}
               </button>
 
               <button
@@ -1396,9 +1353,7 @@ export default function MyOrdersPage() {
                     cancellingOrder.payment_status === "paid";
                   if (isPrepaid && !refundUpiId.trim() && !refundQrFile) {
                     toast.error(
-                      isBn
-                        ? "অনুগ্রহ করে আপনার UPI ID লিখুন অথবা QR কোড আপলোড করুন যাতে আমরা টাকা রিফান্ড করতে পারি।"
-                        : "Please enter your UPI ID or upload your QR code screenshot for the refund."
+                      t("Please enter your UPI ID or upload your QR code screenshot for the refund.", "রিফান্ডের জন্য UPI ID লিখুন বা QR কোডের স্ক্রিনশট আপলোড করুন।", "रिफ़ंड के लिए कृपया UPI ID लिखें या QR कोड का स्क्रीनशॉट अपलोड करें।")
                     );
                     return;
                   }
@@ -1412,19 +1367,13 @@ export default function MyOrdersPage() {
                     <Clock className="size-3.5 animate-spin" />
                     <span>
                       {isUploadingQr
-                        ? isBn
-                          ? "QR আপলোড হচ্ছে..."
-                          : "Uploading QR..."
-                        : isBn
-                        ? "বাতিল হচ্ছে..."
-                        : "Cancelling..."}
+                        ? t("Uploading QR...", "QR আপলোড হচ্ছে...", "QR अपलोड हो रहा है...")
+                        : t("Cancelling...", "বাতিল হচ্ছে...", "रद्द हो रहा है...")}
                     </span>
                   </>
                 ) : (
                   <span>
-                    {isBn
-                      ? "হ্যাঁ, বাতিল ও রিফান্ড আবেদন"
-                      : "Confirm Cancel & Refund"}
+                    {t("Confirm Cancel & Refund", "হ্যাঁ, বাতিল ও রিফান্ড", "हां, रद्द करें और रिफ़ंड लें")}
                   </span>
                 )}
               </button>

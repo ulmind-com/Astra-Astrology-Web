@@ -33,7 +33,7 @@ import {
 } from "@/components/astrologers/astrologer-card";
 import { AstrologersCinematicHero } from "@/components/astrologers/astrologers-cinematic-hero";
 import { Avatar } from "@/components/ui";
-import { SKILL_LABELS, formatCoins, type AstrologerPublic } from "@/types";
+import { formatCoins, type AstrologerPublic } from "@/types";
 import { cn, coinsPerMinute } from "@/lib/utils";
 import { SKILLS } from "@/types";
 import {
@@ -49,6 +49,7 @@ import { astrologerApi, type DirectoryFilters as ApiFilters } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
 import { INITIAL_TOP_ASTROLOGERS } from "@/components/home/top-astrologers-section";
 import type { ConsultationMode, Skill } from "@/types";
+import { skillName } from "@/lib/pick-language";
 import { useLanguage } from "@/providers/language-provider";
 import { ASTROLOGERS_I18N } from "@/lib/astrologers-translations";
 
@@ -161,7 +162,7 @@ function TrendingSidebar({
               a.rates,
               a.modes_enabled.includes("chat") ? "chat" : (a.modes_enabled[0] ?? "chat"),
             );
-            const skills = a.skills.slice(0, 2).map((s) => SKILL_LABELS[s]).join(" · ");
+            const skills = a.skills.slice(0, 2).map((s) => skillName(s, language)).join(" · ");
             const rating = a.rating?.average ? a.rating.average.toFixed(1) : "5.0";
             const isOnline = a.availability?.is_online;
             const rank = idx + 1;
@@ -287,7 +288,7 @@ function QuickCategories({
       {options.map((opt) => {
         const isActive = active === opt;
         const Icon = opt === "" ? LayoutGrid : CATEGORY_ICONS[opt];
-        const label = opt === "" ? allLabel : SKILL_LABELS[opt];
+        const label = opt === "" ? allLabel : skillName(opt, language);
 
         return (
           <motion.button

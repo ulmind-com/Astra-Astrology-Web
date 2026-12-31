@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { shopApi, type ShopCouponRecommendation } from "@/lib/api";
-import { useLanguage } from "@/providers/language-provider";
+import { usePick } from "@/lib/pick-language";
 
 function formatINR(n: number) {
   return `₹${n.toLocaleString("en-IN")}`;
@@ -41,8 +41,7 @@ export function CouponOfferSelector({
   onRemoveCoupon,
   compact = false,
 }: CouponOfferSelectorProps) {
-  const { language } = useLanguage();
-  const isBn = language === "bn";
+  const { t } = usePick();
 
   const [inputCode, setInputCode] = React.useState("");
   const [isValidating, setIsValidating] = React.useState(false);
@@ -72,7 +71,7 @@ export function CouponOfferSelector({
     if (e) e.preventDefault();
     const code = inputCode.trim().toUpperCase();
     if (!code) {
-      toast.error(isBn ? "অনুগ্রহ করে একটি কুপন কোড লিখুন" : "Please enter a coupon code");
+      toast.error(t("Please enter a coupon code", "অনুগ্রহ করে একটি কুপন কোড লিখুন", "कृपया कूपन कोड लिखें"));
       return;
     }
 
@@ -83,16 +82,14 @@ export function CouponOfferSelector({
         onApplyCoupon(res.code, res.discount_amount, res.message);
         toast.success(
           res.message ||
-            (isBn
-              ? `কুপন '${res.code}' সফলভাবে প্রয়োগ হয়েছে! ₹${res.discount_amount} ছাড় পেয়েছেন।`
-              : `Coupon '${res.code}' applied! ₹${res.discount_amount} saved.`)
+            (t(`Coupon '${res.code}' applied! ₹${res.discount_amount} saved.`, `কুপন '${res.code}' সফলভাবে প্রয়োগ হয়েছে! ₹${res.discount_amount} ছাড় পেয়েছেন।`, `कूपन '${res.code}' लग गया! ₹${res.discount_amount} की बचत।`))
         );
         setInputCode("");
       } else {
-        toast.error(res.message || (isBn ? "কুপনটি সঠিক নয়।" : "Invalid coupon code."));
+        toast.error(res.message || (t("Invalid coupon code.", "কুপনটি সঠিক নয়।", "कूपन कोड सही नहीं है।")));
       }
     } catch (err: any) {
-      const msg = err?.message || (isBn ? "কুপন যাচাই করা সম্ভব হয়নি।" : "Failed to validate coupon.");
+      const msg = err?.message || (t("Failed to validate coupon.", "কুপন যাচাই করা সম্ভব হয়নি।", "कूपन की जांच नहीं हो सकी।"));
       toast.error(msg);
     } finally {
       setIsValidating(false);
@@ -110,20 +107,16 @@ export function CouponOfferSelector({
     onApplyCoupon(
       coupon.code,
       coupon.discount_amount,
-      isBn
-        ? `কুপন '${coupon.code}' সফলভাবে প্রয়োগ হয়েছে! ₹${coupon.discount_amount} ছাড় পেয়েছেন।`
-        : `Coupon '${coupon.code}' applied! You saved ₹${coupon.discount_amount}.`
+      t(`Coupon '${coupon.code}' applied! You saved ₹${coupon.discount_amount}.`, `কুপন '${coupon.code}' সফলভাবে প্রয়োগ হয়েছে! ₹${coupon.discount_amount} ছাড় পেয়েছেন।`, `कूपन '${coupon.code}' लग गया! आपने ₹${coupon.discount_amount} बचाए।`)
     );
     toast.success(
-      isBn
-        ? `কুপন '${coupon.code}' প্রয়োগ করা হয়েছে! (সাশ্রয়: ₹${coupon.discount_amount})`
-        : `Applied '${coupon.code}'! Saved ₹${coupon.discount_amount}`
+      t(`Applied '${coupon.code}'! Saved ₹${coupon.discount_amount}`, `কুপন '${coupon.code}' প্রয়োগ করা হয়েছে! (সাশ্রয়: ₹${coupon.discount_amount})`, `कूपन '${coupon.code}' लग गया! ₹${coupon.discount_amount} की बचत`)
     );
   };
 
   const handleCopy = (code: string) => {
     navigator.clipboard.writeText(code);
-    toast.success(isBn ? "কোড কপি করা হয়েছে!" : "Code copied!");
+    toast.success(t("Code copied!", "কোড কপি করা হয়েছে!", "कोड कॉपी हो गया!"));
   };
 
   return (
@@ -141,13 +134,11 @@ export function CouponOfferSelector({
                   {appliedCouponCode}
                 </span>
                 <span className="text-3xs font-bold px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900">
-                  {isBn ? "প্রযুক্ত" : "APPLIED"}
+                  {t("APPLIED", "প্রযুক্ত", "लागू")}
                 </span>
               </div>
               <p className="text-2xs text-emerald-800 font-medium">
-                {isBn
-                  ? `আপনি এই অর্ডারে ${formatINR(appliedDiscount)} ছাড় পেয়েছেন!`
-                  : `You are saving ${formatINR(appliedDiscount)} on this order!`}
+                {t(`You are saving ${formatINR(appliedDiscount)} on this order!`, `আপনি এই অর্ডারে ${formatINR(appliedDiscount)} ছাড় পেয়েছেন!`, `इस ऑर्डर पर आप ${formatINR(appliedDiscount)} बचा रहे हैं!`)}
               </p>
             </div>
           </div>
@@ -157,7 +148,7 @@ export function CouponOfferSelector({
             onClick={onRemoveCoupon}
             className="text-xs text-rose-600 hover:text-rose-800 font-bold px-2 py-1 rounded-md hover:bg-rose-50 transition-colors shrink-0 cursor-pointer"
           >
-            {isBn ? "বাতিল করুন" : "Remove"}
+            {t("Remove", "বাতিল করুন", "हटाएं")}
           </button>
         </div>
       ) : (
@@ -169,7 +160,7 @@ export function CouponOfferSelector({
               type="text"
               value={inputCode}
               onChange={(e) => setInputCode(e.target.value.toUpperCase())}
-              placeholder={isBn ? "কুপন বা প্রোমো কোড লিখুন..." : "Enter promo or coupon code..."}
+              placeholder={t("Enter promo or coupon code...", "কুপন বা প্রোমো কোড লিখুন...", "कूपन या प्रोमो कोड लिखें...")}
               className="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-stone-200 focus:outline-none focus:ring-2 focus:ring-amber-500 font-mono uppercase bg-white"
             />
           </div>
@@ -181,10 +172,10 @@ export function CouponOfferSelector({
             {isValidating ? (
               <>
                 <Loader2 className="size-3 animate-spin" />
-                <span>{isBn ? "যাচাই হচ্ছে..." : "Applying..."}</span>
+                <span>{t("Applying...", "যাচাই হচ্ছে...", "जांच हो रही है...")}</span>
               </>
             ) : (
-              <span>{isBn ? "প্রয়োগ করুন" : "Apply"}</span>
+              <span>{t("Apply", "প্রয়োগ করুন", "लगाएं")}</span>
             )}
           </button>
         </form>
@@ -196,7 +187,7 @@ export function CouponOfferSelector({
           <div className="flex items-center justify-between">
             <span className="text-2xs font-bold text-stone-700 flex items-center gap-1">
               <Sparkles className="size-3.5 text-amber-600" />
-              <span>{isBn ? "সেরা উপলব্ধ অফারসমূহ:" : "Available Offers for Your Cart:"}</span>
+              <span>{t("Available Offers for Your Cart:", "সেরা উপলব্ধ অফারসমূহ:", "आपके कार्ट के लिए ऑफ़र:")}</span>
             </span>
 
             {recommendations.length > 2 && (
@@ -207,12 +198,8 @@ export function CouponOfferSelector({
               >
                 <span>
                   {showAllOffers
-                    ? isBn
-                      ? "কম দেখুন"
-                      : "Show less"
-                    : isBn
-                    ? `আরও দেখুন (${recommendations.length})`
-                    : `View all (${recommendations.length})`}
+                    ? t("Show less", "কম দেখুন", "कम देखें")
+                    : t(`View all (${recommendations.length})`, `আরও দেখুন (${recommendations.length})`, `सभी देखें (${recommendations.length})`)}
                 </span>
                 {showAllOffers ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
               </button>
@@ -247,13 +234,13 @@ export function CouponOfferSelector({
 
                         {isBest && (
                           <span className="text-4xs font-extrabold px-2 py-0.5 rounded-full bg-linear-to-r from-amber-500 to-orange-500 text-white shadow-2xs">
-                            🌟 {isBn ? "সর্বোচ্চ সাশ্রয়" : "Best Value"}
+                            🌟 {t("Best Value", "সর্বোচ্চ সাশ্রয়", "सबसे ज़्यादा बचत")}
                           </span>
                         )}
 
                         {coupon.is_first_order_deal && (
                           <span className="text-4xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 border border-purple-200">
-                            🎁 {isBn ? "প্রথম অর্ডার অফার" : "1st Order Only"}
+                            🎁 {t("1st Order Only", "প্রথম অর্ডার অফার", "सिर्फ़ पहले ऑर्डर पर")}
                           </span>
                         )}
                       </div>
@@ -271,15 +258,11 @@ export function CouponOfferSelector({
                       {/* Applicable savings vs Locked condition */}
                       {coupon.is_applicable && coupon.discount_amount > 0 ? (
                         <p className="text-2xs font-bold text-emerald-700">
-                          {isBn
-                            ? `এই কুপনে আপনার ${formatINR(coupon.discount_amount)} সাশ্রয় হবে!`
-                            : `Save ${formatINR(coupon.discount_amount)} on this order!`}
+                          {t(`Save ${formatINR(coupon.discount_amount)} on this order!`, `এই কুপনে আপনার ${formatINR(coupon.discount_amount)} সাশ্রয় হবে!`, `इस ऑर्डर पर ${formatINR(coupon.discount_amount)} बचाएं!`)}
                         </p>
                       ) : remainingToUnlock > 0 ? (
                         <p className="text-3xs text-amber-800 font-medium">
-                          {isBn
-                            ? `আর মাত্র ${formatINR(remainingToUnlock)} এর সামগ্রী যোগ করলেই এই অফারটি আনলক হবে!`
-                            : `Add ${formatINR(remainingToUnlock)} more to unlock this deal!`}
+                          {t(`Add ${formatINR(remainingToUnlock)} more to unlock this deal!`, `আর মাত্র ${formatINR(remainingToUnlock)} এর সামগ্রী যোগ করলেই এই অফারটি আনলক হবে!`, `यह ऑफ़र पाने के लिए ${formatINR(remainingToUnlock)} की सामग्री और जोड़ें!`)}
                         </p>
                       ) : (
                         coupon.reason_if_inapplicable && (
@@ -295,7 +278,7 @@ export function CouponOfferSelector({
                       {isApplied ? (
                         <span className="text-3xs font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-md flex items-center gap-1">
                           <CheckCircle2 className="size-3" />
-                          <span>{isBn ? "প্রযুক্ত" : "Applied"}</span>
+                          <span>{t("Applied", "প্রযুক্ত", "लागू")}</span>
                         </span>
                       ) : coupon.is_applicable ? (
                         <button
@@ -303,7 +286,7 @@ export function CouponOfferSelector({
                           onClick={() => handleSelectRecommendation(coupon)}
                           className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-2xs transition-all shadow-2xs cursor-pointer flex items-center gap-1"
                         >
-                          <span>{isBn ? "প্রয়োগ করুন" : "Apply"}</span>
+                          <span>{t("Apply", "প্রয়োগ করুন", "लगाएं")}</span>
                           <ArrowRight className="size-3" />
                         </button>
                       ) : (
@@ -311,10 +294,10 @@ export function CouponOfferSelector({
                           type="button"
                           onClick={() => handleCopy(coupon.code)}
                           className="px-2.5 py-1 rounded-lg border border-stone-200 text-stone-500 hover:text-stone-800 text-3xs font-semibold cursor-pointer flex items-center gap-1"
-                          title="Copy Code"
+                          title={t("Copy Code", "কোড কপি করুন", "कोड कॉपी करें")}
                         >
                           <Copy className="size-2.5" />
-                          <span>{isBn ? "কপি" : "Copy"}</span>
+                          <span>{t("Copy", "কপি", "कॉपी")}</span>
                         </button>
                       )}
                     </div>

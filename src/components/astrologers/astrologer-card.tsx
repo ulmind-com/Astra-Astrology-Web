@@ -18,13 +18,13 @@ import { motion } from "framer-motion";
 import { toast } from "sonner";
 
 import { Avatar, StatusDot } from "@/components/ui";
+import { pick, skillName } from "@/lib/pick-language";
 import { useLanguage } from "@/providers/language-provider";
 import { useLiveAstrologer } from "@/providers/realtime-provider";
 import { isPresent } from "@/lib/realtime";
 import { ASTROLOGERS_I18N } from "@/lib/astrologers-translations";
 import { cn, coinsPerMinute, formatNumber } from "@/lib/utils";
 import {
-  SKILL_LABELS,
   type AstrologerPublic,
   formatCoins,
 } from "@/types";
@@ -153,16 +153,10 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
                 <StatusDot online={isOnline} busy={isBusy} />
                 <span className="text-3xs font-black text-stone-800">
                   {isBusy
-                    ? language === "bn"
-                      ? "ব্যস্ত"
-                      : "Busy"
+                    ? pick(language, "Busy", "ব্যস্ত", "व्यस्त")
                     : isOnline
-                    ? language === "bn"
-                      ? "লাইভ"
-                      : "Live"
-                    : language === "bn"
-                    ? "অফলাইন"
-                    : "Away"}
+                    ? pick(language, "Live", "লাইভ", "लाइव")
+                    : pick(language, "Away", "অফলাইন", "ऑफ़लाइन")}
                 </span>
               </div>
             </div>
@@ -212,7 +206,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
               {astrologer.tagline ||
                 (astrologer.specialisations?.length
                   ? astrologer.specialisations.join(" · ")
-                  : "Vedic Astrologer & Kundli Specialist")}
+                  : pick(language, "Vedic Astrologer & Kundli Specialist", "বৈদিক জ্যোতিষী ও কুণ্ডলী বিশেষজ্ঞ", "वैदिक ज्योतिषी और कुंडली विशेषज्ञ"))}
             </p>
           </div>
 
@@ -220,12 +214,12 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
             <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-300/70 px-2.5 py-0.5 text-2xs font-black text-amber-950">
               <span className="text-amber-500 text-3xs">✦</span>
-              <span>{primarySkill ? SKILL_LABELS[primarySkill] : "Vedic Astrology"}</span>
+              <span>{primarySkill ? skillName(primarySkill, language) : pick(language, "Vedic Astrology", "বৈদিক জ্যোতিষ", "वैदिक ज्योतिष")}</span>
             </span>
 
             {remainingSkillsCount > 0 && (
               <span className="inline-flex items-center rounded-full bg-stone-100 border border-stone-200 px-2 py-0.5 text-3xs font-bold text-stone-600">
-                +{remainingSkillsCount} {language === "bn" ? "অন্যান্য" : "more"}
+                +{remainingSkillsCount} {pick(language, "more", "অন্যান্য", "अन्य")}
               </span>
             )}
 
@@ -249,7 +243,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
                 <span>{rating.count > 0 ? rating.average.toFixed(1) : "5.0"}</span>
               </div>
               <span className="mt-0.5 text-3xs text-stone-500 font-bold">
-                {rating.count > 0 ? `${rating.count} reviews` : "Verified"}
+                {rating.count > 0 ? pick(language, `${rating.count} reviews`, `${rating.count} রিভিউ`, `${rating.count} समीक्षाएं`) : pick(language, "Verified", "যাচাইকৃত", "सत्यापित")}
               </span>
             </div>
 
@@ -261,7 +255,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
                   ? `${astrologer.experience_years}${t.yearsSuffix}`
                   : astrologer.total_consultations > 0
                   ? `${formatNumber(astrologer.total_consultations)}+`
-                  : "10+ Yrs"}
+                  : pick(language, "10+ Yrs", "১০+ বছর", "10+ वर्ष")}
               </span>
               <span className="mt-0.5 text-3xs text-stone-500 font-bold">
                 {astrologer.experience_years > 0 ? t.expLabel : t.consultsLabel}

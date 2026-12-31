@@ -20,7 +20,8 @@ import {
   Ban,
 } from "lucide-react";
 import { shopApi, type PincodeResult } from "@/lib/api";
-import { useLanguage } from "@/providers/language-provider";
+import { usePick } from "@/lib/pick-language";
+import { stateName } from "@/lib/shop-i18n";
 
 interface ProductPincodeEstimatorProps {
   salePrice: number;
@@ -30,43 +31,42 @@ interface ProductPincodeEstimatorProps {
 }
 
 const POPULAR_PINCODES = [
-  { code: "700001", city_bn: "কলকাতা", city_en: "Kolkata" },
-  { code: "221001", city_bn: "বারাণসী", city_en: "Varanasi" },
-  { code: "110001", city_bn: "দিল্লি", city_en: "Delhi" },
-  { code: "400001", city_bn: "মুম্বাই", city_en: "Mumbai" },
-  { code: "560001", city_bn: "বেঙ্গালুরু", city_en: "Bengaluru" },
+  { code: "700001", city_bn: "কলকাতা", city_en: "Kolkata", city_hi: "कोलकाता" },
+  { code: "221001", city_bn: "বারাণসী", city_en: "Varanasi", city_hi: "वाराणसी" },
+  { code: "110001", city_bn: "দিল্লি", city_en: "Delhi", city_hi: "दिल्ली" },
+  { code: "400001", city_bn: "মুম্বাই", city_en: "Mumbai", city_hi: "मुंबई" },
+  { code: "560001", city_bn: "বেঙ্গালুরু", city_en: "Bengaluru", city_hi: "बेंगलुरु" },
 ];
 
-const FALLBACK_STATE_MAP: Record<string, { city_bn: string; city_en: string; state_bn: string; state_en: string }> = {
-  "11": { city_bn: "নতুন দিল্লি", city_en: "New Delhi", state_bn: "দিল্লি", state_en: "Delhi" },
-  "12": { city_bn: "গুরুগ্রাম", city_en: "Gurugram", state_bn: "হরিয়ানা", state_en: "Haryana" },
-  "20": { city_bn: "আলিগড়", city_en: "Aligarh", state_bn: "উত্তর প্রদেশ", state_en: "Uttar Pradesh" },
-  "21": { city_bn: "বারাণসী", city_en: "Varanasi", state_bn: "উত্তর প্রদেশ", state_en: "Uttar Pradesh" },
-  "22": { city_bn: "লখনউ", city_en: "Lucknow", state_bn: "উত্তর প্রদেশ", state_en: "Uttar Pradesh" },
-  "30": { city_bn: "জয়পুর", city_en: "Jaipur", state_bn: "রাজস্থান", state_en: "Rajasthan" },
-  "38": { city_bn: "আহমেদাবাদ", city_en: "Ahmedabad", state_bn: "গুজরাট", state_en: "Gujarat" },
-  "40": { city_bn: "মুম্বাই", city_en: "Mumbai", state_bn: "মহারাষ্ট্র", state_en: "Maharashtra" },
-  "56": { city_bn: "বেঙ্গালুরু", city_en: "Bengaluru", state_bn: "কর্ণাটক", state_en: "Karnataka" },
-  "60": { city_bn: "চেন্নাই", city_en: "Chennai", state_bn: "তামিলনাড়ু", state_en: "Tamil Nadu" },
-  "70": { city_bn: "কলকাতা", city_en: "Kolkata", state_bn: "পশ্চিমবঙ্গ", state_en: "West Bengal" },
-  "71": { city_bn: "হাওড়া", city_en: "Howrah", state_bn: "পশ্চিমবঙ্গ", state_en: "West Bengal" },
-  "72": { city_bn: "মেদিনীপুর", city_en: "Midnapore", state_bn: "পশ্চিমবঙ্গ", state_en: "West Bengal" },
-  "73": { city_bn: "শিলিগুড়ি", city_en: "Siliguri", state_bn: "পশ্চিমবঙ্গ", state_en: "West Bengal" },
-  "74": { city_bn: "নদিয়া", city_en: "Nadia", state_bn: "পশ্চিমবঙ্গ", state_en: "West Bengal" },
-  "75": { city_bn: "ভুবনেশ্বর", city_en: "Bhubaneswar", state_bn: "ওড়িশা", state_en: "Odisha" },
-  "78": { city_bn: "গুয়াহাটি", city_en: "Guwahati", state_bn: "আসাম", state_en: "Assam" },
-  "80": { city_bn: "পাটনা", city_en: "Patna", state_bn: "বিহার", state_en: "Bihar" },
-  "83": { city_bn: "রাঁচি", city_en: "Ranchi", state_bn: "ঝাড়খণ্ড", state_en: "Jharkhand" },
+const FALLBACK_STATE_MAP: Record<string, { city_bn: string; city_en: string; city_hi: string; state_bn: string; state_en: string }> = {
+  "11": { city_bn: "নতুন দিল্লি", city_en: "New Delhi", city_hi: "नई दिल्ली", state_bn: "দিল্লি", state_en: "Delhi" },
+  "12": { city_bn: "গুরুগ্রাম", city_en: "Gurugram", city_hi: "गुरुग्राम", state_bn: "হরিয়ানা", state_en: "Haryana" },
+  "20": { city_bn: "আলিগড়", city_en: "Aligarh", city_hi: "अलीगढ़", state_bn: "উত্তর প্রদেশ", state_en: "Uttar Pradesh" },
+  "21": { city_bn: "বারাণসী", city_en: "Varanasi", city_hi: "वाराणसी", state_bn: "উত্তর প্রদেশ", state_en: "Uttar Pradesh" },
+  "22": { city_bn: "লখনউ", city_en: "Lucknow", city_hi: "लखनऊ", state_bn: "উত্তর প্রদেশ", state_en: "Uttar Pradesh" },
+  "30": { city_bn: "জয়পুর", city_en: "Jaipur", city_hi: "जयपुर", state_bn: "রাজস্থান", state_en: "Rajasthan" },
+  "38": { city_bn: "আহমেদাবাদ", city_en: "Ahmedabad", city_hi: "अहमदाबाद", state_bn: "গুজরাট", state_en: "Gujarat" },
+  "40": { city_bn: "মুম্বাই", city_en: "Mumbai", city_hi: "मुंबई", state_bn: "মহারাষ্ট্র", state_en: "Maharashtra" },
+  "56": { city_bn: "বেঙ্গালুরু", city_en: "Bengaluru", city_hi: "बेंगलुरु", state_bn: "কর্ণাটক", state_en: "Karnataka" },
+  "60": { city_bn: "চেন্নাই", city_en: "Chennai", city_hi: "चेन्नई", state_bn: "তামিলনাড়ু", state_en: "Tamil Nadu" },
+  "70": { city_bn: "কলকাতা", city_en: "Kolkata", city_hi: "कोलकाता", state_bn: "পশ্চিমবঙ্গ", state_en: "West Bengal" },
+  "71": { city_bn: "হাওড়া", city_en: "Howrah", city_hi: "हावड़ा", state_bn: "পশ্চিমবঙ্গ", state_en: "West Bengal" },
+  "72": { city_bn: "মেদিনীপুর", city_en: "Midnapore", city_hi: "मेदिनीपुर", state_bn: "পশ্চিমবঙ্গ", state_en: "West Bengal" },
+  "73": { city_bn: "শিলিগুড়ি", city_en: "Siliguri", city_hi: "सिलीगुड़ी", state_bn: "পশ্চিমবঙ্গ", state_en: "West Bengal" },
+  "74": { city_bn: "নদিয়া", city_en: "Nadia", city_hi: "नदिया", state_bn: "পশ্চিমবঙ্গ", state_en: "West Bengal" },
+  "75": { city_bn: "ভুবনেশ্বর", city_en: "Bhubaneswar", city_hi: "भुवनेश्वर", state_bn: "ওড়িশা", state_en: "Odisha" },
+  "78": { city_bn: "গুয়াহাটি", city_en: "Guwahati", city_hi: "गुवाहाटी", state_bn: "আসাম", state_en: "Assam" },
+  "80": { city_bn: "পাটনা", city_en: "Patna", city_hi: "पटना", state_bn: "বিহার", state_en: "Bihar" },
+  "83": { city_bn: "রাঁচি", city_en: "Ranchi", city_hi: "रांची", state_bn: "ঝাড়খণ্ড", state_en: "Jharkhand" },
 };
 
 export function ProductPincodeEstimator({
   salePrice,
   cashbackPercent = 100,
-  freeGiftTitle = "খাঁটি সেলিনাইট ক্রিস্টাল প্লেট",
+  freeGiftTitle,
   freeGiftValue = 729,
 }: ProductPincodeEstimatorProps) {
-  const { language } = useLanguage();
-  const isBn = language === "bn";
+  const { t, language } = usePick();
 
   const [pincode, setPincode] = React.useState<string>("");
   const [loading, setLoading] = React.useState<boolean>(false);
@@ -88,7 +88,7 @@ export function ProductPincodeEstimator({
     const clean = pin.replace(/\D/g, "").slice(0, 6);
     if (clean.length !== 6) {
       if (notifyError) {
-        setError(isBn ? "অনুগ্রহ করে ৬ ডিজিটের সঠিক পিনকোড দিন।" : "Please enter a valid 6-digit PIN code.");
+        setError(t("Please enter a valid 6-digit PIN code.", "অনুগ্রহ করে ৬ ডিজিটের সঠিক পিনকোড দিন।", "कृपया सही 6 अंकों का पिनकोड लिखें।"));
       }
       return;
     }
@@ -105,9 +105,7 @@ export function ProductPincodeEstimator({
       }
       if (!res.is_serviceable) {
         setError(
-          isBn
-            ? "দুঃখিত, এই পিনকোডে আপাতত ডেলিভারি সক্রিয় নেই।"
-            : "Sorry, delivery is currently not serviceable to this PIN code."
+          t("Sorry, delivery is currently not serviceable to this PIN code.", "দুঃখিত, এই পিনকোডে আপাতত ডেলিভারি সক্রিয় নেই।", "माफ़ करें, इस पिनकोड पर अभी डिलीवरी नहीं होती।")
         );
       }
     } catch {
@@ -116,6 +114,7 @@ export function ProductPincodeEstimator({
       const fallback = FALLBACK_STATE_MAP[prefix] || {
         city_bn: "আপনার এলাকা",
         city_en: "Your City",
+        city_hi: "आपका शहर",
         state_bn: "ভারত",
         state_en: "India",
       };
@@ -125,8 +124,8 @@ export function ProductPincodeEstimator({
 
       const fallbackResult: PincodeResult = {
         pincode: clean,
-        city: isBn ? fallback.city_bn : fallback.city_en,
-        state: isBn ? fallback.state_bn : fallback.state_en,
+        city: t(fallback.city_en, fallback.city_bn, fallback.city_hi),
+        state: t(fallback.state_en, fallback.state_bn, stateName(fallback.state_en, language)),
         is_serviceable: true,
         cod_available: true,
         estimated_delivery_days: estDays,
@@ -155,11 +154,13 @@ export function ProductPincodeEstimator({
     if (!result?.estimated_delivery_date) {
       const d = new Date();
       d.setDate(d.getDate() + 3);
-      return d.toLocaleDateString(isBn ? "bn-BD" : "en-IN", { weekday: "long", day: "numeric", month: "short" });
+      return d.toLocaleDateString(t("en-IN", "bn-IN", "hi-IN"), { weekday: "long", day: "numeric", month: "short" });
     }
     return result.estimated_delivery_date;
-  }, [result, isBn]);
+  }, [result, t]);
 
+  const giftTitle =
+    freeGiftTitle || t("Selenite Crystal Plate", "খাঁটি সেলিনাইট ক্রিস্টাল প্লেট", "सेलेनाइट क्रिस्टल प्लेट");
   const cashbackCoins = Math.round(salePrice * ((cashbackPercent ?? 100) / 100));
 
   return (
@@ -173,9 +174,7 @@ export function ProductPincodeEstimator({
           <div>
             <span className="text-xs font-bold text-stone-900 flex items-center gap-1.5">
               <span>
-                {isBn
-                  ? "ডেলিভারি তারিখ ও COD যাচাই করতে পিনকোড দিন"
-                  : "Enter Pincode to check delivery date & COD availability"}
+                {t("Enter Pincode to check delivery date & COD availability", "ডেলিভারি তারিখ ও COD যাচাই করতে পিনকোড দিন", "डिलीवरी की तारीख और COD जानने के लिए पिनकोड लिखें")}
               </span>
             </span>
           </div>
@@ -187,7 +186,7 @@ export function ProductPincodeEstimator({
             onClick={() => setIsEditing(true)}
             className="text-2xs font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer shrink-0"
           >
-            {isBn ? "পরিবর্তন করুন" : "Change"}
+            {t("Change", "পরিবর্তন করুন", "बदलें")}
           </button>
         )}
       </div>
@@ -212,7 +211,7 @@ export function ProductPincodeEstimator({
                 onKeyDown={(e) => {
                   if (e.key === "Enter") performCheck(pincode, true);
                 }}
-                placeholder={isBn ? "৬ ডিজিটের পিনকোড (যেমন: 700001)" : "Enter 6-digit Pincode (e.g. 700001)"}
+                placeholder={t("Enter 6-digit Pincode (e.g. 700001)", "৬ ডিজিটের পিনকোড (যেমন: 700001)", "6 अंकों का पिनकोड (जैसे 700001)")}
                 maxLength={6}
                 inputMode="numeric"
                 className="w-full rounded-xl border border-stone-300 bg-white pl-9 pr-8 py-2 text-xs font-medium text-stone-900 focus:border-amber-600 focus:ring-1 focus:ring-amber-500 focus:outline-none transition-all placeholder:text-stone-400 shadow-xs"
@@ -240,12 +239,12 @@ export function ProductPincodeEstimator({
               {loading ? (
                 <>
                   <RefreshCw className="size-3.5 animate-spin" />
-                  <span>{isBn ? "যাচাই..." : "Checking..."}</span>
+                  <span>{t("Checking...", "যাচাই...", "जांच हो रही है...")}</span>
                 </>
               ) : (
                 <>
                   <Sparkles className="size-3.5 text-amber-300" />
-                  <span>{isBn ? "চেক করুন" : "Check"}</span>
+                  <span>{t("Check", "চেক করুন", "जांचें")}</span>
                 </>
               )}
             </button>
@@ -254,7 +253,7 @@ export function ProductPincodeEstimator({
           {/* Quick city tags */}
           <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
             <span className="text-3xs text-stone-500 font-medium">
-              {isBn ? "জনপ্রিয়:" : "Quick:"}
+              {t("Quick:", "জনপ্রিয়:", "जल्दी चुनें:")}
             </span>
             {POPULAR_PINCODES.map((item) => (
               <button
@@ -263,7 +262,7 @@ export function ProductPincodeEstimator({
                 onClick={() => handleQuickSelect(item.code)}
                 className="text-3xs px-2 py-0.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-amber-50 hover:border-amber-300 text-stone-600 hover:text-amber-900 transition-all cursor-pointer"
               >
-                {isBn ? item.city_bn : item.city_en}
+                {t(item.city_en, item.city_bn, item.city_hi)}
               </button>
             ))}
           </div>
@@ -286,18 +285,7 @@ export function ProductPincodeEstimator({
               <CheckCircle2 className="size-4 text-emerald-600 shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <div className="text-xs font-extrabold text-stone-900 leading-snug">
-                  {isBn ? (
-                    <>
-                      <span className="text-emerald-800">{result.city}</span>-তে ডেলিভারি{" "}
-                      <span className="text-amber-900 font-black">{deliveryDayString}</span>-এর মধ্যে,{" "}
-                      <span className="text-emerald-700 font-bold">ফ্রি ডেলিভারি</span>{" "}
-                      {result.cod_available ? (
-                        <span className="text-stone-800">& ক্যাশ অন ডেলিভারি (COD) উপলব্ধ</span>
-                      ) : (
-                        <span className="text-rose-700 font-medium">(প্রিপেইড অর্ডার উপলব্ধ)</span>
-                      )}
-                    </>
-                  ) : (
+                  {t(
                     <>
                       Delivering to <span className="text-emerald-800 font-bold">{result.city}</span> by{" "}
                       <span className="text-amber-900 font-black">{deliveryDayString}</span>,{" "}
@@ -307,7 +295,27 @@ export function ProductPincodeEstimator({
                       ) : (
                         <span className="text-rose-700 font-medium">(COD Not Available • Prepaid Only)</span>
                       )}
-                    </>
+                    </>,
+                    <>
+                      <span className="text-emerald-800">{result.city}</span>-তে ডেলিভারি{" "}
+                      <span className="text-amber-900 font-black">{deliveryDayString}</span>-এর মধ্যে,{" "}
+                      <span className="text-emerald-700 font-bold">ফ্রি ডেলিভারি</span>{" "}
+                      {result.cod_available ? (
+                        <span className="text-stone-800">& ক্যাশ অন ডেলিভারি (COD) উপলব্ধ</span>
+                      ) : (
+                        <span className="text-rose-700 font-medium">(প্রিপেইড অর্ডার উপলব্ধ)</span>
+                      )}
+                    </>,
+                    <>
+                      <span className="text-emerald-800 font-bold">{result.city}</span> में डिलीवरी{" "}
+                      <span className="text-amber-900 font-black">{deliveryDayString}</span> तक,{" "}
+                      <span className="text-emerald-700 font-bold">मुफ़्त डिलीवरी</span>{" "}
+                      {result.cod_available ? (
+                        <span className="text-stone-800">और कैश ऑन डिलीवरी (COD) उपलब्ध</span>
+                      ) : (
+                        <span className="text-rose-700 font-medium">(सिर्फ़ प्रीपेड, COD नहीं)</span>
+                      )}
+                    </>,
                   )}
                 </div>
 
@@ -317,7 +325,7 @@ export function ProductPincodeEstimator({
                   <span>{result.state}</span>
                   <span>•</span>
                   <span className="text-emerald-700 font-bold">
-                    {isBn ? `আনুমানিক ${result.estimated_delivery_days || 3} কর্মদিবস` : `Est. ${result.estimated_delivery_days || 3} business days`}
+                    {t(`Est. ${result.estimated_delivery_days || 3} business days`, `আনুমানিক ${result.estimated_delivery_days || 3} কর্মদিবস`, `लगभग ${result.estimated_delivery_days || 3} कार्य दिवस`)}
                   </span>
                 </div>
               </div>
@@ -330,7 +338,7 @@ export function ProductPincodeEstimator({
             <div className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white p-2">
               <Check className="size-3.5 text-emerald-600 shrink-0" />
               <span className="font-semibold text-stone-800">
-                {isBn ? "ফ্রি ডেলিভারি (₹৭০ ছাড়)" : "Free Delivery (Save ₹70)"}
+                {t("Free Delivery (Save ₹70)", "ফ্রি ডেলিভারি (₹৭০ ছাড়)", "मुफ़्त डिलीवरी (₹70 की बचत)")}
               </span>
             </div>
 
@@ -346,14 +354,14 @@ export function ProductPincodeEstimator({
                 <>
                   <Check className="size-3.5 text-emerald-600 shrink-0" />
                   <span className="font-semibold text-stone-800">
-                    {isBn ? "ক্যাশ অন ডেলিভারি চালু" : "Cash on Delivery Available"}
+                    {t("Cash on Delivery Available", "ক্যাশ অন ডেলিভারি চালু", "कैश ऑन डिलीवरी उपलब्ध")}
                   </span>
                 </>
               ) : (
                 <>
                   <Ban className="size-3.5 text-amber-600 shrink-0" />
                   <span className="font-semibold text-amber-800" title={result.cod_disabled_reason || ""}>
-                    {isBn ? "COD সাময়িক বন্ধ (Prepaid Only)" : "Prepaid Only (COD Off)"}
+                    {t("Prepaid Only (COD Off)", "শুধু প্রিপেইড (COD বন্ধ)", "सिर्फ़ प्रीपेड (COD बंद)")}
                   </span>
                 </>
               )}
@@ -363,7 +371,7 @@ export function ProductPincodeEstimator({
             <div className="col-span-2 sm:col-span-1 flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white p-2">
               <Flame className="size-3.5 text-orange-600 shrink-0" />
               <span className="font-semibold text-stone-800">
-                {isBn ? "কাশী থেকে ২৪ ঘণ্টায় ডিসপ্যাচ" : "Dispatched in 24h"}
+                {t("Dispatched in 24h", "কাশী থেকে ২৪ ঘণ্টায় ডিসপ্যাচ", "24 घंटे में रवाना")}
               </span>
             </div>
           </div>
@@ -376,7 +384,7 @@ export function ProductPincodeEstimator({
           >
             <span className="flex items-center gap-1.5">
               <Sparkles className="size-3 text-amber-600" />
-              {isBn ? "কাশীর প্রাণ-প্রতিষ্ঠা ও এক্সপ্রেস পরিবহন বিবরণ দেখুন" : "View Sacred Consecration & Express Timeline"}
+              {t("View Sacred Consecration & Express Timeline", "কাশীর প্রাণ-প্রতিষ্ঠা ও এক্সপ্রেস পরিবহন বিবরণ দেখুন", "प्राण-प्रतिष्ठा और डिलीवरी का विवरण देखें")}
             </span>
             {showDetails ? <ChevronUp className="size-3.5" /> : <ChevronDown className="size-3.5" />}
           </button>
@@ -387,12 +395,10 @@ export function ProductPincodeEstimator({
                 <Flame className="size-3.5 text-orange-600 shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold text-stone-900">
-                    {isBn ? "ধাপ ১: কাশীর ঘাটে বৈদিক অভিষেক (আজ)" : "Step 1: Kashi Consecration (Today)"}
+                    {t("Step 1: Kashi Consecration (Today)", "ধাপ ১: কাশীর ঘাটে বৈদিক অভিষেক (আজ)", "चरण 1: काशी में प्राण-प्रतिष्ठा (आज)")}
                   </span>
                   <p className="text-2xs text-stone-600">
-                    {isBn
-                      ? "পবিত্র গঙ্গাজল ও পঞ্চামৃতে আপনার নাম-গোত্রে সংকল্প পাঠ এবং প্রামাণ্য ল্যাব সিলমোহর।"
-                      : "Consecrated with Holy Ganga Jal & personalized Sankalpa in your name & Gotra."}
+                    {t("Consecrated with Holy Ganga Jal & personalized Sankalpa in your name & Gotra.", "পবিত্র গঙ্গাজল ও পঞ্চামৃতে আপনার নাম-গোত্রে সংকল্প পাঠ এবং প্রামাণ্য ল্যাব সিলমোহর।", "पवित्र गंगाजल से, आपके नाम और गोत्र के संकल्प के साथ प्राण-प्रतिष्ठा।")}
                   </p>
                 </div>
               </div>
@@ -401,12 +407,10 @@ export function ProductPincodeEstimator({
                 <Plane className="size-3.5 text-amber-600 shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold text-stone-900">
-                    {isBn ? "ধাপ ২: এয়ার এক্সপ্রেস পরিবহন (আগামীকাল)" : "Step 2: Express Air Cargo (Tomorrow)"}
+                    {t("Step 2: Express Air Cargo (Tomorrow)", "ধাপ ২: এয়ার এক্সপ্রেস পরিবহন (আগামীকাল)", "चरण 2: एयर एक्सप्रेस से रवाना (कल)")}
                   </span>
                   <p className="text-2xs text-stone-600">
-                    {isBn
-                      ? "বারাণসী বিমানবন্দর হয়ে প্রিমিয়াম সুরক্ষিত প্যাকেটে দ্রুত প্রেরণ।"
-                      : "Tamper-proof insured air cargo packaging from Varanasi hub."}
+                    {t("Tamper-proof insured air cargo packaging from Varanasi hub.", "বারাণসী বিমানবন্দর হয়ে প্রিমিয়াম সুরক্ষিত প্যাকেটে দ্রুত প্রেরণ।", "वाराणसी से सुरक्षित और बीमित पैकिंग में भेजा जाता है।")}
                   </p>
                 </div>
               </div>
@@ -415,12 +419,10 @@ export function ProductPincodeEstimator({
                 <Gift className="size-3.5 text-emerald-600 shrink-0 mt-0.5" />
                 <div>
                   <span className="font-bold text-stone-900">
-                    {isBn ? "ধাপ ৩: দোরগোড়ায় ডেলিভারি ও উপহার" : "Step 3: Doorstep Delivery & Free Gift"}
+                    {t("Step 3: Doorstep Delivery & Free Gift", "ধাপ ৩: দোরগোড়ায় ডেলিভারি ও উপহার", "चरण 3: घर पर डिलीवरी और मुफ़्त उपहार")}
                   </span>
                   <p className="text-2xs text-stone-600">
-                    {isBn
-                      ? `বিনামূল্যে ${freeGiftTitle} (মূল্য ₹${freeGiftValue}) এবং ₹${cashbackCoins} ক্যাশব্যাক পয়েন্ট।`
-                      : `Includes complimentary ${freeGiftTitle} (Value ₹${freeGiftValue}) + ₹${cashbackCoins} Divine Coins.`}
+                    {t(`Includes complimentary ${giftTitle} (Value ₹${freeGiftValue}) + ₹${cashbackCoins} Divine Coins.`, `বিনামূল্যে ${giftTitle} (মূল্য ₹${freeGiftValue}) এবং ₹${cashbackCoins} ক্যাশব্যাক পয়েন্ট।`, `साथ में मुफ़्त ${giftTitle} (क़ीमत ₹${freeGiftValue}) और ₹${cashbackCoins} कैशबैक कॉइन।`)}
                   </p>
                 </div>
               </div>

@@ -6,6 +6,7 @@ import { Filter, X, Check, Sparkles, RotateCcw } from "lucide-react";
 
 import { PlanetText } from "@/components/astro/planet-text";
 import type { ShopProductCategory } from "@/lib/api";
+import { usePick } from "@/lib/pick-language";
 
 interface ShopFilterDrawerProps {
   categories?: ShopProductCategory[];
@@ -17,37 +18,36 @@ interface ShopFilterDrawerProps {
   onSelectPurpose: (val: string) => void;
   onResetFilters: () => void;
   activeCount: number;
-  language?: "bn" | "hi" | "en";
 }
 
 const PLANETS = [
-  { id: "Sun", bn: "সূর্য (রবি)", en: "Sun" },
-  { id: "Moon", bn: "চন্দ্র", en: "Moon" },
-  { id: "Mars", bn: "মঙ্গল", en: "Mars" },
-  { id: "Mercury", bn: "বুধ", en: "Mercury" },
-  { id: "Jupiter", bn: "বৃহস্পতি (গুরু)", en: "Jupiter" },
-  { id: "Venus", bn: "শুক্র", en: "Venus" },
-  { id: "Saturn", bn: "শনি দেব", en: "Saturn" },
-  { id: "Rahu", bn: "রাহু", en: "Rahu" },
-  { id: "Ketu", bn: "কেতু", en: "Ketu" },
+  { id: "Sun", bn: "সূর্য (রবি)", en: "Sun", hi: "सूर्य" },
+  { id: "Moon", bn: "চন্দ্র", en: "Moon", hi: "चंद्र" },
+  { id: "Mars", bn: "মঙ্গল", en: "Mars", hi: "मंगल" },
+  { id: "Mercury", bn: "বুধ", en: "Mercury", hi: "बुध" },
+  { id: "Jupiter", bn: "বৃহস্পতি (গুরু)", en: "Jupiter", hi: "बृहस्पति (गुरु)" },
+  { id: "Venus", bn: "শুক্র", en: "Venus", hi: "शुक्र" },
+  { id: "Saturn", bn: "শনি দেব", en: "Saturn", hi: "शनि" },
+  { id: "Rahu", bn: "রাহু", en: "Rahu", hi: "राहु" },
+  { id: "Ketu", bn: "কেতু", en: "Ketu", hi: "केतु" },
 ];
 
 const PURPOSES = [
-  { id: "wealth", bn: "ধন ও অর্থ আকর্ষণ", en: "Wealth & Prosperity" },
-  { id: "career", bn: "চাকরি ও পদোন্নতি", en: "Career & Promotion" },
-  { id: "protection", bn: "নজর দোষ ও সুরক্ষা", en: "Evil Eye & Protection" },
-  { id: "dosha", bn: "শনি সাড়েসাতি ও মাঙ্গলিক", en: "Dosha Nivaran" },
-  { id: "love", bn: "প্রেম ও দাম্পত্য সুখ", en: "Love & Harmony" },
-  { id: "health", bn: "স্বাস্থ্য ও মানসিক শান্তি", en: "Health & Peace" },
+  { id: "wealth", bn: "ধন ও অর্থ আকর্ষণ", en: "Wealth & Prosperity", hi: "धन और समृद्धि" },
+  { id: "career", bn: "চাকরি ও পদোন্নতি", en: "Career & Promotion", hi: "करियर और पदोन्नति" },
+  { id: "protection", bn: "নজর দোষ ও সুরক্ষা", en: "Evil Eye & Protection", hi: "नज़र दोष और सुरक्षा" },
+  { id: "dosha", bn: "শনি সাড়েসাতি ও মাঙ্গলিক", en: "Dosha Nivaran", hi: "दोष निवारण" },
+  { id: "love", bn: "প্রেম ও দাম্পত্য সুখ", en: "Love & Harmony", hi: "प्रेम और सामंजस्य" },
+  { id: "health", bn: "স্বাস্থ্য ও মানসিক শান্তি", en: "Health & Peace", hi: "स्वास्थ्य और शांति" },
 ];
 
 const DEFAULT_CATEGORIES = [
-  { id: "rudraksh", bn: "রুদ্রাক্ষ", en: "Rudraksh" },
-  { id: "zodiac", bn: "রাশি কালেকশন", en: "Zodiac Collection" },
-  { id: "bracelets", bn: "ব্রেসলেট ও আংটি", en: "Bracelets & Rings" },
-  { id: "rudraksha", bn: "নেপালি রুদ্রাক্ষ", en: "Nepali Rudraksha" },
-  { id: "karungali", bn: "আসল করুঙ্গালি", en: "Original Karungali" },
-  { id: "vastu-home", bn: "বাস্তু ও গৃহ সামগ্রী", en: "Vastu & Home" },
+  { id: "rudraksh", bn: "রুদ্রাক্ষ", en: "Rudraksh", hi: "रुद्राक्ष" },
+  { id: "zodiac", bn: "রাশি কালেকশন", en: "Zodiac Collection", hi: "राशि कलेक्शन" },
+  { id: "bracelets", bn: "ব্রেসলেট ও আংটি", en: "Bracelets & Rings", hi: "ब्रेसलेट और अंगूठी" },
+  { id: "rudraksha", bn: "নেপালি রুদ্রাক্ষ", en: "Nepali Rudraksha", hi: "नेपाली रुद्राक्ष" },
+  { id: "karungali", bn: "আসল করুঙ্গালি", en: "Original Karungali", hi: "असली करुंगली" },
+  { id: "vastu-home", bn: "বাস্তু ও গৃহ সামগ্রী", en: "Vastu & Home", hi: "वास्तु और गृह" },
 ];
 
 export function ShopFilterDrawer({
@@ -60,8 +60,8 @@ export function ShopFilterDrawer({
   onSelectPurpose,
   onResetFilters,
   activeCount,
-  language = "bn",
 }: ShopFilterDrawerProps) {
+  const { t } = usePick();
   const [open, setOpen] = React.useState(false);
 
   const activeCategories = React.useMemo(() => {
@@ -70,6 +70,7 @@ export function ShopFilterDrawer({
         id: c.slug,
         bn: c.name,
         en: c.name,
+        hi: c.name,
       }));
     }
     return DEFAULT_CATEGORIES;
@@ -83,7 +84,7 @@ export function ShopFilterDrawer({
           className="relative inline-flex items-center gap-2 rounded-2xl border border-amber-300 bg-amber-500/10 px-3.5 py-2 text-xs font-bold text-amber-900 shadow-xs hover:bg-amber-500/20 active:scale-95 transition-all md:hidden cursor-pointer"
         >
           <Filter className="size-3.5 text-amber-700" />
-          <span>{language === "bn" ? "ফিল্টার ও বাছাই" : "Filter Remedies"}</span>
+          <span>{t("Filter Remedies", "ফিল্টার ও বাছাই", "फ़िल्टर करें")}</span>
           {activeCount > 0 && (
             <span className="flex size-5 items-center justify-center rounded-full bg-amber-600 text-3xs font-black text-white">
               {activeCount}
@@ -102,12 +103,10 @@ export function ShopFilterDrawer({
             <div>
               <Drawer.Title className="font-cinzel text-base font-bold text-stone-900 flex items-center gap-1.5">
                 <Sparkles className="size-4 text-amber-600" />
-                <span>{language === "bn" ? "প্রতিকার বাছাই ফিল্টার" : "Filter Sacred Remedies"}</span>
+                <span>{t("Filter Sacred Remedies", "প্রতিকার বাছাই ফিল্টার", "उपाय फ़िल्टर करें")}</span>
               </Drawer.Title>
               <Drawer.Description className="text-2xs text-stone-500">
-                {language === "bn"
-                  ? "গ্রহ, উদ্দেশ্য ও সামগ্রী অনুযায়ী তাৎক্ষণিক খুঁজুন"
-                  : "Filter by ruling planet, purpose, and remedy category"}
+                {t("Filter by ruling planet, purpose, and remedy category", "গ্রহ, উদ্দেশ্য ও সামগ্রী অনুযায়ী তাৎক্ষণিক খুঁজুন", "ग्रह, उद्देश्य और श्रेणी के अनुसार खोजें")}
               </Drawer.Description>
             </div>
             {activeCount > 0 && (
@@ -117,7 +116,7 @@ export function ShopFilterDrawer({
                 className="inline-flex items-center gap-1 text-xs font-bold text-rose-700 hover:underline bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200"
               >
                 <RotateCcw className="size-3" />
-                <span>{language === "bn" ? "রিসেট" : "Reset"}</span>
+                <span>{t("Reset", "রিসেট", "रीसेट")}</span>
               </button>
             )}
           </div>
@@ -127,7 +126,7 @@ export function ShopFilterDrawer({
             {/* Category Filter */}
             <div className="space-y-2.5">
               <h5 className="font-bold text-stone-900 uppercase tracking-wider text-2xs">
-                {language === "bn" ? "ক্যাটাগরি (Category)" : "Category"}
+                {t("Category", "ক্যাটাগরি", "श्रेणी")}
               </h5>
               <div className="flex flex-wrap gap-2">
                 {activeCategories.map((cat) => {
@@ -144,7 +143,7 @@ export function ShopFilterDrawer({
                       }`}
                     >
                       {isSelected && <Check className="size-3 text-white" />}
-                      <span>{language === "bn" ? cat.bn : cat.en}</span>
+                      <span>{t(cat.en, cat.bn, cat.hi)}</span>
                     </button>
                   );
                 })}
@@ -154,7 +153,7 @@ export function ShopFilterDrawer({
             {/* Ruling Planet */}
             <div className="space-y-2.5">
               <h5 className="font-bold text-stone-900 uppercase tracking-wider text-2xs">
-                {language === "bn" ? "গ্রহ ও গ্রহদোষ (Ruling Planet)" : "Ruling Planet"}
+                {t("Ruling Planet", "অধিপতি গ্রহ", "स्वामी ग्रह")}
               </h5>
               <div className="grid grid-cols-3 gap-2">
                 {PLANETS.map((planet) => {
@@ -170,7 +169,7 @@ export function ShopFilterDrawer({
                           : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
                       }`}
                     >
-                      <PlanetText>{language === "bn" ? planet.bn : planet.en}</PlanetText>
+                      <PlanetText>{t(planet.en, planet.bn, planet.hi)}</PlanetText>
                     </button>
                   );
                 })}
@@ -180,7 +179,7 @@ export function ShopFilterDrawer({
             {/* Purpose */}
             <div className="space-y-2.5">
               <h5 className="font-bold text-stone-900 uppercase tracking-wider text-2xs">
-                {language === "bn" ? "উদ্দেশ্য (Life Goal / Need)" : "Purpose"}
+                {t("Purpose", "উদ্দেশ্য", "उद्देश्य")}
               </h5>
               <div className="flex flex-wrap gap-2">
                 {PURPOSES.map((pur) => {
@@ -197,7 +196,7 @@ export function ShopFilterDrawer({
                       }`}
                     >
                       {isSelected && <Check className="size-3 text-emerald-700" />}
-                      <span>{language === "bn" ? pur.bn : pur.en}</span>
+                      <span>{t(pur.en, pur.bn, pur.hi)}</span>
                     </button>
                   );
                 })}
@@ -212,7 +211,7 @@ export function ShopFilterDrawer({
               onClick={() => setOpen(false)}
               className="flex-1 rounded-2xl bg-amber-700 py-3 text-center text-xs font-bold text-white shadow-md active:scale-98 transition-all hover:bg-amber-800"
             >
-              {language === "bn" ? "প্রতিকার দেখুন (Apply)" : "Show Remedies"}
+              {t("Show Remedies", "প্রতিকার দেখুন", "उपाय देखें")}
             </button>
           </div>
         </Drawer.Content>

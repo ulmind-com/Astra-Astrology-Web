@@ -31,7 +31,7 @@ import { PlanetText } from "@/components/astro/planet-text";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { shopApi, type ShopProduct, type ShopProductCategory, type ShopBannerSettings } from "@/lib/api";
-import { useLanguage } from "@/providers/language-provider";
+import { usePick } from "@/lib/pick-language";
 import { useCartStore } from "@/lib/stores/use-cart-store";
 import { CartDrawer } from "@/components/shop/CartDrawer";
 import { ShopHeroSlider } from "@/components/shop/ShopHeroSlider";
@@ -62,19 +62,19 @@ function getCategoryIcon(slug: string) {
 function getCategoryLocalizedName(cat: ShopProductCategory, language: string) {
   const slug = (cat.slug || "").toLowerCase();
   if (language === "bn") {
-    if (slug === "rudraksh") return "রুদ্রাক্ষ (Rudraksh)";
-    if (slug === "zodiac") return "রাশি কালেকশন (Zodiac Collection)";
-    if (slug === "bracelets") return "ব্রেসলেট ও আংটি (Bracelets & Rings)";
-    if (slug === "rudraksha") return "সিদ্ধ নেপালি রুদ্রাক্ষ (Nepali Rudraksha)";
-    if (slug === "karungali") return "আসল করুঙ্গলি (Original Karungali)";
-    if (slug === "vastu-home") return "বাস্তু ও গৃহ শান্তি (Vastu & Home)";
+    if (slug === "rudraksh") return "রুদ্রাক্ষ";
+    if (slug === "zodiac") return "রাশি কালেকশন";
+    if (slug === "bracelets") return "ব্রেসলেট ও আংটি";
+    if (slug === "rudraksha") return "সিদ্ধ নেপালি রুদ্রাক্ষ";
+    if (slug === "karungali") return "আসল করুঙ্গলি";
+    if (slug === "vastu-home") return "বাস্তু ও গৃহ শান্তি";
   } else if (language === "hi") {
-    if (slug === "rudraksh") return "रुद्राक्ष (Rudraksh)";
-    if (slug === "zodiac") return "राशि कलेक्शन (Zodiac Collection)";
-    if (slug === "bracelets") return "कंगन और अंगूठियां (Bracelets & Rings)";
-    if (slug === "rudraksha") return "सिद्ध नेपाली रुद्राक्ष (Nepali Rudraksha)";
-    if (slug === "karungali") return "ओरिजिनल करुंगली (Original Karungali)";
-    if (slug === "vastu-home") return "वास्तु एवं गृह शांति (Vastu & Home)";
+    if (slug === "rudraksh") return "रुद्राक्ष";
+    if (slug === "zodiac") return "राशि कलेक्शन";
+    if (slug === "bracelets") return "कंगन और अंगूठियां";
+    if (slug === "rudraksha") return "सिद्ध नेपाली रुद्राक्ष";
+    if (slug === "karungali") return "ओरिजिनल करुंगली";
+    if (slug === "vastu-home") return "वास्तु एवं गृह शांति";
   }
   return cat.name;
 }
@@ -88,9 +88,10 @@ function ProductCard({
   language: string;
   onOpenProduct?: (product: ShopProduct, el: HTMLElement) => void;
 }) {
+  const { t } = usePick();
   const router = useRouter();
   const discount = p.discount_percent || Math.round(((p.mrp - p.sale_price) / p.mrp) * 100);
-  const freeGiftBadge = p.free_gift_badge || "FREE Raw Selenite Plate worth ₹729";
+  const freeGiftBadge = p.free_gift_badge || t("FREE Raw Selenite Plate worth ₹729", "₹৭২৯ মূল্যের সেলিনাইট প্লেট ফ্রি", "₹729 की सेलेनाइट प्लेट मुफ़्त");
   const productSlugOrId = p.slug || p.id;
   const productHref = `/shop/products/${encodeURIComponent(productSlugOrId)}`;
 
@@ -142,7 +143,7 @@ function ProductCard({
               )}
               <span className="inline-flex items-center gap-1 bg-emerald-700 text-emerald-100 text-4xs font-black px-2 py-0.5 rounded shadow-xs">
                 <Coins className="size-2.5 text-amber-300" />
-                <span>100% Cashback</span>
+                <span>{t("100% Cashback", "১০০% ক্যাশব্যাক", "100% कैशबैक")}</span>
               </span>
             </div>
           </div>
@@ -181,7 +182,7 @@ function ProductCard({
               )}
             </div>
             <span className="text-4xs text-emerald-700 font-extrabold uppercase tracking-wider bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-              In Stock
+              {t("In Stock", "স্টকে আছে", "स्टॉक में")}
             </span>
           </div>
 
@@ -206,7 +207,7 @@ function ProductCard({
               onClick={(e) => {
                 e.stopPropagation();
                 useCartStore.getState().addItem(p, 1);
-                toast.success(`${p.title} added to cart! Free gift included.`);
+                toast.success(t(`${p.title} added to cart! Free gift included.`, `${p.title} কার্টে যোগ হয়েছে! সাথে ফ্রি উপহার।`, `${p.title} कार्ट में जोड़ा गया! साथ में मुफ़्त उपहार।`));
               }}
               className="py-2 px-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-2xs flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-xs active:scale-98"
             >
@@ -221,7 +222,7 @@ function ProductCard({
 }
 
 function ShopInner() {
-  const { language } = useLanguage();
+  const { t, language } = usePick();
   const searchParams = useSearchParams();
   const initialPlanet = searchParams.get("planet") || "";
   const initialCategory = searchParams.get("category") || "";
@@ -374,30 +375,8 @@ function ShopInner() {
         return null;
       }
     },
-    initialData: {
-      hero_banners: [
-        {
-          id: "banner-1",
-          badge_text: "100% Authentic & Lab Certified",
-          title: "Sacred Certified Nepali Rudraksha",
-          subtitle: "Consecrated with Vedic Pran-Pratishtha by Vedic Pandits for spiritual protection & prosperity.",
-          cta_text: "Explore Rudraksha",
-          cta_link: "/shop?category=rudraksha",
-          image_url: "https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&w=1200&q=80",
-          is_active: true,
-        },
-        {
-          id: "banner-2",
-          badge_text: "925 Sterling Silver & Certified",
-          title: "Sacred Zodiac Collection",
-          subtitle: "Handcrafted 925 sterling silver zodiac rings & planetary talisman jewelry.",
-          cta_text: "Explore Zodiac",
-          cta_link: "/shop?category=zodiac",
-          image_url: "https://images.unsplash.com/photo-1599707367072-cd6ada2bc375?auto=format&fit=crop&w=1200&q=80",
-          is_active: true,
-        },
-      ] as any,
-    } as any,
+    // The slider brings its own starting banners, in the visitor's language.
+    initialData: {} as ShopBannerSettings,
     staleTime: 1000 * 30,
   });
 
@@ -617,27 +596,19 @@ function ShopInner() {
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 uppercase tracking-wider mb-1">
                   <Sparkles className="size-3.5 text-amber-600" />
                   <span>
-                    {language === "bn"
-                      ? "পবিত্র প্রতিকার সম্ভার"
-                      : "Consecrated Sacred Catalog"}
+                    {t("Consecrated Sacred Catalog", "পবিত্র প্রতিকার সম্ভার", "पवित्र उपाय संग्रह")}
                   </span>
                 </div>
                 <h3 className="font-serif text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
                   {selectedCategory && activeCategory
                     ? getCategoryLocalizedName(activeCategory, language)
-                    : language === "bn"
-                    ? "ক্যাটাগরি অনুযায়ী বৈদিক প্রতিকার"
-                    : "Consecrated Remedies By Category"}
+                    : t("Consecrated Remedies By Category", "ক্যাটাগরি অনুযায়ী বৈদিক প্রতিকার", "श्रेणी के अनुसार वैदिक उपाय")}
                 </h3>
                 <p className="text-xs sm:text-sm text-stone-500 mt-1">
                   {selectedCategory && activeCategory
                     ? activeCategory.description ||
-                      (language === "bn"
-                        ? `এই ক্যাটাগরিতে মোট ${filteredProducts.length}টি প্রতিকার সামগ্রী প্রদর্শিত হচ্ছে`
-                        : `Showing ${filteredProducts.length} items in this sacred category`)
-                    : language === "bn"
-                    ? `অ্যাডমিন প্যানেলের ৬টি ক্যাটাগরির অধীনে মোট ${filteredProducts.length}টি প্রাণ-প্রতিষ্ঠিত প্রতিকার`
-                    : `Showing ${filteredProducts.length} lab-certified products across sacred categories`}
+                      (t(`Showing ${filteredProducts.length} items in this sacred category`, `এই ক্যাটাগরিতে মোট ${filteredProducts.length}টি প্রতিকার সামগ্রী প্রদর্শিত হচ্ছে`, `इस श्रेणी में ${filteredProducts.length} उत्पाद`))
+                    : t(`Showing ${filteredProducts.length} lab-certified products across sacred categories`, `সব ক্যাটাগরি মিলিয়ে ${filteredProducts.length}টি ল্যাব-প্রমাণিত সামগ্রী`, `सभी श्रेणियों में ${filteredProducts.length} लैब-प्रमाणित उत्पाद`)}
                 </p>
               </div>
 
@@ -648,7 +619,7 @@ function ShopInner() {
                     onClick={() => setSelectedCategory("")}
                     className="inline-flex items-center gap-1 text-xs font-bold text-amber-900 hover:text-amber-950 bg-amber-100 hover:bg-amber-200 px-3.5 py-2 rounded-xl transition-all cursor-pointer shadow-2xs border border-amber-300/80"
                   >
-                    <span>← {language === "bn" ? "সমস্ত ক্যাটাগরি দেখুন" : "View All Categories"}</span>
+                    <span>← {t("View All Categories", "সমস্ত ক্যাটাগরি দেখুন", "सभी श्रेणियां देखें")}</span>
                   </button>
                 )}
 
@@ -668,7 +639,6 @@ function ShopInner() {
                     (selectedZodiac ? 1 : 0) +
                     (selectedCrystal ? 1 : 0)
                   }
-                  language={language as any}
                 />
 
                 {hasActiveFilter && (
@@ -678,7 +648,7 @@ function ShopInner() {
                     className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 px-3 py-2 rounded-xl transition-colors cursor-pointer"
                   >
                     <RotateCcw className="size-3.5" />
-                    <span>{language === "bn" ? "রিসেট" : "Reset"}</span>
+                    <span>{t("Reset", "রিসেট", "रीसेट")}</span>
                   </button>
                 )}
               </div>
@@ -692,9 +662,7 @@ function ShopInner() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder={
-                  language === "bn"
-                    ? "রুদ্রাক্ষ, নীলম, রক্তপ্রবাল, গোমতী চক্র বা উদ্দেশ্য লিখে খুঁজুন..."
-                    : "Search Siddh Rudraksha, Blue Sapphire, Red Coral, Pyrite, Gomti Chakra..."
+                  t("Search Siddh Rudraksha, Blue Sapphire, Red Coral, Pyrite, Gomti Chakra...", "রুদ্রাক্ষ, নীলম, রক্তপ্রবাল, গোমতী চক্র বা উদ্দেশ্য লিখে খুঁজুন...", "रुद्राक्ष, नीलम, मूंगा, पाइराइट या गोमती चक्र खोजें...")
                 }
                 className="w-full rounded-2xl border border-stone-300 bg-white pl-10 pr-4 py-2.5 text-xs sm:text-sm focus:border-amber-600 focus:outline-hidden transition-colors shadow-2xs"
               />
@@ -713,13 +681,13 @@ function ShopInner() {
             {hasActiveFilter && (
               <div className="flex items-center gap-2 flex-wrap text-xs pt-1">
                 <span className="text-stone-500 font-bold">
-                  {language === "bn" ? "সক্রিয় ফিল্টার:" : "Active Filters:"}
+                  {t("Active Filters:", "সক্রিয় ফিল্টার:", "चालू फ़िल्टर:")}
                 </span>
 
                 {selectedCategory && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-bold border border-amber-300">
                     <span>
-                      {language === "bn" ? "ক্যাটাগরি:" : "Category:"}{" "}
+                      {t("Category:", "ক্যাটাগরি:", "श्रेणी:")}{" "}
                       {activeCategory ? getCategoryLocalizedName(activeCategory, language) : selectedCategory}
                     </span>
                     <button
@@ -735,7 +703,7 @@ function ShopInner() {
                 {selectedPurpose && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-orange-900 font-bold border border-orange-300">
                     <span>
-                      {language === "bn" ? "উদ্দেশ্য:" : "Purpose:"} {selectedPurpose}
+                      {t("Purpose:", "উদ্দেশ্য:", "उद्देश्य:")} {selectedPurpose}
                     </span>
                     <button
                       type="button"
@@ -750,7 +718,7 @@ function ShopInner() {
                 {selectedPlanet && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-100 text-indigo-900 font-bold border border-indigo-300">
                     <span>
-                      {language === "bn" ? "গ্রহ:" : "Planet:"} <PlanetText>{selectedPlanet}</PlanetText>
+                      {t("Planet:", "গ্রহ:", "ग्रह:")} <PlanetText>{selectedPlanet}</PlanetText>
                     </span>
                     <button
                       type="button"
@@ -765,7 +733,7 @@ function ShopInner() {
                 {selectedZodiac && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-100 text-purple-900 font-bold border border-purple-300">
                     <span>
-                      {language === "bn" ? "রাশি:" : "Zodiac:"} {selectedZodiac}
+                      {t("Zodiac:", "রাশি:", "राशि:")} {selectedZodiac}
                     </span>
                     <button
                       type="button"
@@ -780,7 +748,7 @@ function ShopInner() {
                 {selectedCrystal && (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold border border-emerald-300">
                     <span>
-                      {language === "bn" ? "ক্রিস্টাল:" : "Crystal:"} {selectedCrystal}
+                      {t("Crystal:", "ক্রিস্টাল:", "क्रिस्टल:")} {selectedCrystal}
                     </span>
                     <button
                       type="button"
@@ -813,7 +781,7 @@ function ShopInner() {
             <div className="py-20 text-center space-y-3">
               <RotateCcw className="size-8 text-amber-600 animate-spin mx-auto" />
               <p className="text-xs text-stone-500 font-medium">
-                {language === "bn" ? "পবিত্র রত্ন ও রুদ্রাক্ষ লোড হচ্ছে..." : "Loading consecrated remedies..."}
+                {t("Loading consecrated remedies...", "পবিত্র রত্ন ও রুদ্রাক্ষ লোড হচ্ছে...", "पवित्र रत्न और रुद्राक्ष लोड हो रहे हैं...")}
               </p>
             </div>
           ) : filteredProducts.length === 0 ? (
@@ -821,17 +789,11 @@ function ShopInner() {
               <Package className="size-12 text-stone-300 mx-auto" />
               <h4 className="font-bold text-base text-stone-800">
                 {rawProducts.length === 0
-                  ? language === "bn"
-                    ? "কোনো প্রতিকার সামগ্রী উপলব্ধ নেই"
-                    : "No remedies available currently"
-                  : language === "bn"
-                  ? "কোনো প্রতিকার খুঁজে পাওয়া যায়নি"
-                  : "No remedies matched your filter"}
+                  ? t("No remedies available currently", "কোনো প্রতিকার সামগ্রী উপলব্ধ নেই", "अभी कोई उपाय सामग्री उपलब्ध नहीं है")
+                  : t("No remedies matched your filter", "কোনো প্রতিকার খুঁজে পাওয়া যায়নি", "इस फ़िल्टर से कोई उपाय नहीं मिला")}
               </h4>
               <p className="text-xs text-stone-500 max-w-sm mx-auto">
-                {language === "bn"
-                  ? "ফিল্টার রিসেট করে অন্য কোনো ক্যাটাগরি বা গ্রহ নির্বাচন করুন।"
-                  : "Try clearing filters or searching another keyword."}
+                {t("Try clearing filters or searching another keyword.", "ফিল্টার রিসেট করে অন্য কোনো ক্যাটাগরি বা গ্রহ নির্বাচন করুন।", "फ़िल्टर हटाएं या कोई और शब्द खोजें।")}
               </p>
               <button
                 type="button"
@@ -839,7 +801,7 @@ function ShopInner() {
                 className="mt-3 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <RotateCcw className="size-3.5" />
-                <span>{language === "bn" ? "সমস্ত ফিল্টার মুছুন" : "Reset All Filters"}</span>
+                <span>{t("Reset All Filters", "সমস্ত ফিল্টার মুছুন", "सभी फ़िल्टर हटाएं")}</span>
               </button>
             </div>
           ) : selectedCategory ? (
@@ -883,7 +845,7 @@ function ShopInner() {
                               {getCategoryLocalizedName(cat, language)}
                             </h4>
                             <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-3xs font-bold border border-amber-300/80">
-                              {catProducts.length} {language === "bn" ? "টি সামগ্রী" : "items"}
+                              {catProducts.length} {t("items", "টি সামগ্রী", "उत्पाद")}
                             </span>
                           </div>
                           {cat.description && (
@@ -903,9 +865,7 @@ function ShopInner() {
                         className="inline-flex items-center gap-1 text-xs font-bold text-amber-800 hover:text-amber-950 transition-colors self-start sm:self-auto group"
                       >
                         <span>
-                          {language === "bn"
-                            ? "শুধুমাত্র এই ক্যাটাগরি দেখুন"
-                            : "Filter this category"}
+                          {t("Filter this category", "শুধুমাত্র এই ক্যাটাগরি দেখুন", "सिर्फ़ यह श्रेणी देखें")}
                         </span>
                         <ChevronRight className="size-3.5 group-hover:translate-x-0.5 transition-transform" />
                       </button>
@@ -944,7 +904,7 @@ function ShopInner() {
               {cartItemCount}
             </span>
           </div>
-          <span>{language === "bn" ? "কার্ট দেখুন" : "View Cart"}</span>
+          <span>{t("View Cart", "কার্ট দেখুন", "कार्ट देखें")}</span>
           <span className="bg-white/20 px-2 py-0.5 rounded-full text-xs font-black">
             ₹{useCartStore.getState().getSubtotal().toLocaleString("en-IN")}
           </span>
@@ -955,7 +915,6 @@ function ShopInner() {
       {detailProduct && (
         <ShopProductDetailOverlay
           product={detailProduct}
-          language={language}
           shown={detailShown}
           closing={detailClosing}
           mainHidden={mainHidden}

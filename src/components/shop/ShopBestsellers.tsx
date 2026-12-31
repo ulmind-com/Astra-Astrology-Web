@@ -7,7 +7,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { toast } from "sonner";
 import { type ShopProduct } from "@/lib/api";
 import { useCartStore } from "@/lib/stores/use-cart-store";
-import { useLanguage } from "@/providers/language-provider";
+import { usePick } from "@/lib/pick-language";
 
 interface Props {
   products?: ShopProduct[];
@@ -15,17 +15,17 @@ interface Props {
 }
 
 export function ShopBestsellers({ products = [], onOpenProduct }: Props) {
-  const { language } = useLanguage();
+  const { t } = usePick();
   const { addItem } = useCartStore();
   const [activeTab, setActiveTab] = React.useState<string>("all");
   const [addedId, setAddedId] = React.useState<string | null>(null);
 
   const categories = [
-    { id: "all", label: "All Bestsellers" },
-    { id: "zodiac", label: "Zodiac" },
-    { id: "bracelets", label: "Bracelets" },
-    { id: "vastu-home", label: "Vastu & Home" },
-    { id: "karungali", label: "Karungali" },
+    { id: "all", label: t("All Bestsellers", "সব বেস্টসেলার", "सभी बेस्टसेलर") },
+    { id: "zodiac", label: t("Zodiac", "রাশি", "राशि") },
+    { id: "bracelets", label: t("Bracelets", "ব্রেসলেট", "ब्रेसलेट") },
+    { id: "vastu-home", label: t("Vastu & Home", "বাস্তু ও গৃহ", "वास्तु और गृह") },
+    { id: "karungali", label: t("Karungali", "করুঙ্গালি", "करुंगली") },
   ];
 
   // Map real database products to Bestseller display items (Zero Dummy Data)
@@ -44,7 +44,7 @@ export function ShopBestsellers({ products = [], onOpenProduct }: Props) {
         : p.category_slug?.includes("vastu") || p.category_slug?.includes("yantra")
         ? "vastu-home"
         : "bracelets") as any,
-      category_label: p.category_type || p.category_slug || "Astro Remedy",
+      category_label: p.category_type || p.category_slug || t("Astro Remedy", "জ্যোতিষ প্রতিকার", "ज्योतिष उपाय"),
       badge: p.discount_percent && p.discount_percent > 0 ? `${p.discount_percent}% OFF` : undefined,
       sale_price: p.sale_price,
       mrp: p.mrp,
@@ -52,7 +52,7 @@ export function ShopBestsellers({ products = [], onOpenProduct }: Props) {
       image: p.featured_image || (p.images && p.images[0]) || "/images/banners/banner-zodiac.jpg",
       description: p.short_description || "",
     }));
-  }, [products]);
+  }, [products, t]);
 
   const filtered = displayItems.filter((p) => {
     if (activeTab === "all") return true;
@@ -70,9 +70,7 @@ export function ShopBestsellers({ products = [], onOpenProduct }: Props) {
 
     setAddedId(item.id);
     toast.success(
-      language === "bn"
-        ? `"${item.title.slice(0, 22)}..." কার্টে যুক্ত হয়েছে!`
-        : `"${item.title.slice(0, 22)}..." added to cart!`
+      t(`"${item.title.slice(0, 22)}..." added to cart!`, `"${item.title.slice(0, 22)}..." কার্টে যুক্ত হয়েছে!`, `"${item.title.slice(0, 22)}..." कार्ट में जोड़ा गया!`)
     );
     setTimeout(() => setAddedId(null), 1500);
   };
@@ -88,10 +86,10 @@ export function ShopBestsellers({ products = [], onOpenProduct }: Props) {
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-[#d97706]">
             <span className="size-2 rounded-full bg-amber-500 inline-block" />
-            <span>BESTSELLERS</span>
+            <span>{t("BESTSELLERS", "বেস্টসেলার", "बेस्टसेलर")}</span>
           </div>
           <h2 className="font-serif text-2xl sm:text-4xl font-bold text-stone-900 tracking-tight">
-            Most Loved By Customers
+            {t("Most Loved By Customers", "ক্রেতাদের সবচেয়ে পছন্দের", "ग्राहकों की सबसे पसंदीदा")}
           </h2>
         </div>
 
@@ -164,7 +162,7 @@ export function ShopBestsellers({ products = [], onOpenProduct }: Props) {
                 {/* Details */}
                 <div className="space-y-1">
                   <span className="text-xs text-stone-400 font-medium block">
-                    {product.category_label || "Astro Product"}
+                    {product.category_label || t("Astro Product", "জ্যোতিষ সামগ্রী", "ज्योतिष उत्पाद")}
                   </span>
                   <h3
                     className="text-sm font-bold text-stone-900 line-clamp-1 hover:text-amber-700 transition-colors block"
@@ -206,10 +204,10 @@ export function ShopBestsellers({ products = [], onOpenProduct }: Props) {
                   {isAdded ? (
                     <>
                       <Check className="size-3.5" />
-                      <span>Added</span>
+                      <span>{t("Added", "যোগ হয়েছে", "जोड़ा गया")}</span>
                     </>
                   ) : (
-                    <span>ADD TO CART</span>
+                    <span>{t("ADD TO CART", "কার্টে যোগ করুন", "कार्ट में डालें")}</span>
                   )}
                 </button>
               </div>
@@ -224,7 +222,7 @@ export function ShopBestsellers({ products = [], onOpenProduct }: Props) {
           href="#all-products"
           className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-stone-900 hover:text-amber-800 underline underline-offset-4 transition-colors"
         >
-          <span>View all All Bestsellers</span>
+          <span>{t("View all products", "সব পণ্য দেখুন", "सभी उत्पाद देखें")}</span>
           <ArrowRight className="size-3.5" />
         </Link>
       </div>

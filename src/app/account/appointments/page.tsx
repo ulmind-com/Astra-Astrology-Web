@@ -741,7 +741,7 @@ export default function MyAppointmentsPage() {
       )}
 
       {selectedTab === "blacklist" ? (
-        <BlockedSeekersCard language={language} />
+        <BlockedSeekersCard />
       ) : selectedTab === "private-links" ? (
         <PrivateLinksManager />
       ) : (

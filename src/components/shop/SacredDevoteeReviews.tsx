@@ -31,7 +31,7 @@ import {
   type ProductReviewCreateInput,
 } from "@/lib/api";
 import { useAuth } from "@/providers/auth-provider";
-import { useLanguage } from "@/providers/language-provider";
+import { usePick } from "@/lib/pick-language";
 
 interface SacredDevoteeReviewsProps {
   product: ShopProduct;
@@ -53,10 +53,17 @@ const RATING_LABELS_EN: Record<number, string> = {
   5: "5/5 - Divine, Siddh & Highly Potent",
 };
 
+const RATING_LABELS_HI: Record<number, string> = {
+  1: "1/5 - उम्मीद से कम",
+  2: "2/5 - ठीक-ठाक",
+  3: "3/5 - अच्छा",
+  4: "4/5 - बहुत अच्छा",
+  5: "5/5 - दिव्य और बहुत प्रभावी",
+};
+
 export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
   const { user, isSignedIn } = useAuth();
-  const { language } = useLanguage();
-  const isBn = language === "bn";
+  const { t } = usePick();
   const queryClient = useQueryClient();
 
   // Filters & Pagination State
@@ -122,9 +129,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
         origin: { y: 0.6 },
       });
       toast.success(
-        isBn
-          ? "ধন্যবাদ! আপনার পবিত্র রিভিউ সফলভাবে প্রকাশিত হয়েছে।"
-          : "Thank you! Your verified devotee review has been submitted."
+        t("Thank you! Your verified devotee review has been submitted.", "ধন্যবাদ! আপনার রিভিউ জমা হয়েছে।", "धन्यवाद! आपकी समीक्षा जमा हो गई है।")
       );
       setIsModalOpen(false);
       setHeadline("");
@@ -135,7 +140,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
       refetchEligibility();
     },
     onError: (err: any) => {
-      toast.error(err?.message || (isBn ? "রিভিউ জমা দেওয়া সম্ভব হয়নি।" : "Failed to submit review."));
+      toast.error(err?.message || (t("Failed to submit review.", "রিভিউ জমা দেওয়া সম্ভব হয়নি।", "समीक्षा जमा नहीं हो सकी।")));
     },
   });
 
@@ -145,13 +150,13 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
     if (!files || files.length === 0) return;
 
     if (images.length >= 3) {
-      toast.error(isBn ? "সর্বোচ্চ ৩টি ছবি আপলোড করা যাবে।" : "Maximum 3 photos allowed.");
+      toast.error(t("Maximum 3 photos allowed.", "সর্বোচ্চ ৩টি ছবি আপলোড করা যাবে।", "ज़्यादा से ज़्यादा 3 तस्वीरें लगा सकते हैं।"));
       return;
     }
 
     const file = files[0];
     if (file.size > 8 * 1024 * 1024) {
-      toast.error(isBn ? "ছবির সাইজ ৮ মেগাবাইটের কম হতে হবে।" : "Photo size must be under 8MB.");
+      toast.error(t("Photo size must be under 8MB.", "ছবির সাইজ ৮ মেগাবাইটের কম হতে হবে।", "तस्वीर 8MB से छोटी होनी चाहिए।"));
       return;
     }
 
@@ -159,9 +164,9 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
     try {
       const res = await shopApi.uploadReviewPhoto(file);
       setImages((prev) => [...prev, res.url]);
-      toast.success(isBn ? "ছবি আপলোড সম্পন্ন হয়েছে।" : "Photo uploaded successfully.");
+      toast.success(t("Photo uploaded successfully.", "ছবি আপলোড সম্পন্ন হয়েছে।", "तस्वीर अपलोड हो गई।"));
     } catch (err: any) {
-      toast.error(err?.message || (isBn ? "ছবি আপলোড ব্যর্থ হয়েছে।" : "Failed to upload photo."));
+      toast.error(err?.message || (t("Failed to upload photo.", "ছবি আপলোড ব্যর্থ হয়েছে।", "तस्वीर अपलोड नहीं हो सकी।")));
     } finally {
       setIsUploadingPhoto(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -175,7 +180,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
   // Handle Helpful Upvote
   const handleHelpfulClick = async (reviewId: string) => {
     if (!isSignedIn) {
-      toast.info(isBn ? "ভোট দিতে দয়া করে সাইন ইন করুন।" : "Please sign in to vote helpful.");
+      toast.info(t("Please sign in to vote helpful.", "ভোট দিতে দয়া করে সাইন ইন করুন।", "वोट देने के लिए साइन इन करें।"));
       return;
     }
 
@@ -183,25 +188,21 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
       await shopApi.toggleReviewHelpful(reviewId);
       queryClient.invalidateQueries({ queryKey: ["shop_product_reviews", product.slug] });
     } catch (err: any) {
-      toast.error(err?.message || "Failed to update vote.");
+      toast.error(err?.message || t("Failed to update vote.", "ভোট দেওয়া যায়নি।", "वोट नहीं हो सका।"));
     }
   };
 
   const handleOpenReviewModal = () => {
     if (!isSignedIn) {
       toast.info(
-        isBn
-          ? "রিভিউ লিখতে অনুগ্রহ করে আপনার একাউন্টে সাইন ইন করুন।"
-          : "Please sign in to submit a review."
+        t("Please sign in to submit a review.", "রিভিউ লিখতে অনুগ্রহ করে আপনার একাউন্টে সাইন ইন করুন।", "समीक्षा लिखने के लिए साइन इन करें।")
       );
       return;
     }
 
     if (eligibility?.already_reviewed) {
       toast.info(
-        isBn
-          ? "আপনি ইতিমধ্যে এই প্রতিকারের জন্য রিভিউ জমা দিয়েছেন।"
-          : "You have already reviewed this product."
+        t("You have already reviewed this product.", "আপনি ইতিমধ্যে এই প্রতিকারের জন্য রিভিউ জমা দিয়েছেন।", "आप इस उत्पाद की समीक्षा पहले ही लिख चुके हैं।")
       );
       return;
     }
@@ -209,9 +210,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
     if (!eligibility?.can_review) {
       toast.error(
         eligibility?.reason ||
-          (isBn
-            ? "শুধুমাত্র যে সকল ভক্তদের কাছে এই প্রতিকারটি সফলভাবে ডেলিভারি হয়েছে, কেবল তারাই রিভিউ দিতে পারেন।"
-            : "Only verified buyers with a delivered order can review this remedy.")
+          (t("Only verified buyers with a delivered order can review this remedy.", "শুধুমাত্র যে সকল ভক্তদের কাছে এই প্রতিকারটি সফলভাবে ডেলিভারি হয়েছে, কেবল তারাই রিভিউ দিতে পারেন।", "सिर्फ़ वही ख़रीदार समीक्षा लिख सकते हैं जिन्हें यह उपाय मिल चुका है।"))
       );
       return;
     }
@@ -223,7 +222,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
     e.preventDefault();
     if (!comment.trim() || comment.trim().length < 5) {
       toast.error(
-        isBn ? "অনুগ্রহ করে অন্তত ৫ অক্ষরের রিভিউ লিখুন।" : "Please write a review of at least 5 characters."
+        t("Please write a review of at least 5 characters.", "অনুগ্রহ করে অন্তত ৫ অক্ষরের রিভিউ লিখুন।", "कृपया कम से कम 5 अक्षरों की समीक्षा लिखें।")
       );
       return;
     }
@@ -246,13 +245,11 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
           <div className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-amber-500 animate-ping" />
             <h3 className="font-cinzel text-lg sm:text-xl font-bold text-stone-900 flex items-center gap-2">
-              <span>{isBn ? "ভক্তদের দিব্য অভিজ্ঞতা ও রেটিং" : "Sacred Devotee Blessings & Reviews"}</span>
+              <span>{t("Sacred Devotee Blessings & Reviews", "ভক্তদের দিব্য অভিজ্ঞতা ও রেটিং", "ग्राहकों के अनुभव और रेटिंग")}</span>
             </h3>
           </div>
           <p className="text-xs text-stone-500 pt-0.5">
-            {isBn
-              ? "কাশীর পণ্ডিতদের দ্বারা সিদ্ধ প্রতিকার ধারণের পর ভক্তদের প্রত্যক্ষ অনুভূতি ও সত্য প্রমাণ"
-              : "Genuine testimonials from devotees whose consecrated orders have been successfully delivered"}
+            {t("Genuine testimonials from devotees whose consecrated orders have been successfully delivered", "কাশীর পণ্ডিতদের দ্বারা সিদ্ধ প্রতিকার ধারণের পর ভক্তদের প্রত্যক্ষ অনুভূতি ও সত্য প্রমাণ", "उन ग्राहकों के अनुभव जिन्हें उनका ऑर्डर मिल चुका है")}
           </p>
         </div>
 
@@ -264,7 +261,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-linear-to-r from-amber-600 to-amber-700 px-5 py-2.5 text-xs font-bold text-white hover:from-amber-700 hover:to-amber-800 transition-all shadow-md hover:shadow-lg cursor-pointer"
           >
             <Star className="size-4 fill-amber-300 text-amber-300" />
-            <span>{isBn ? "আপনার রিভিউ লিখুন" : "Write a Devotee Review"}</span>
+            <span>{t("Write a Devotee Review", "আপনার রিভিউ লিখুন", "अपनी समीक्षा लिखें")}</span>
           </button>
         </div>
       </div>
@@ -299,17 +296,13 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
 
             <p className="text-xs font-bold text-stone-700 pt-0.5">
               {totalReviews > 0
-                ? isBn
-                  ? `মোট ${totalReviews} জন যাচাইকৃত ভক্তের রেটিং`
-                  : `Based on ${totalReviews} verified devotee review${totalReviews > 1 ? "s" : ""}`
-                : isBn
-                ? "এখনও কোনো রিভিউ যুক্ত হয়নি"
-                : "No customer reviews yet"}
+                ? t(`Based on ${totalReviews} verified devotee review${totalReviews > 1 ? "s" : ""}`, `মোট ${totalReviews} জন যাচাইকৃত ভক্তের রেটিং`, `कुल ${totalReviews} सत्यापित समीक्षाएं`)
+                : t("No customer reviews yet", "এখনও কোনো রিভিউ যুক্ত হয়নি", "अभी कोई समीक्षा नहीं है")}
             </p>
 
             <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-3xs font-bold text-emerald-800">
               <ShieldCheck className="size-3.5 text-emerald-600" />
-              <span>{isBn ? "১০০% যাচাইকৃত ক্রেতা গ্যারান্টি" : "100% Verified Buyer Guarantee"}</span>
+              <span>{t("100% Verified Buyer Guarantee", "১০০% যাচাইকৃত ক্রেতা গ্যারান্টি", "सिर्फ़ सत्यापित ख़रीदारों की समीक्षा")}</span>
             </div>
           </div>
 
@@ -392,7 +385,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                 : "bg-white border border-stone-200 text-stone-700 hover:border-amber-400"
             }`}
           >
-            {isBn ? "সমস্ত রিভিউ" : "All Reviews"} ({totalReviews})
+            {t("All Reviews", "সমস্ত রিভিউ", "सभी समीक्षाएं")} ({totalReviews})
           </button>
           {[5, 4, 3].map((r) => (
             <button
@@ -416,7 +409,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
 
         {/* Sort Dropdown */}
         <div className="flex items-center gap-2 text-xs">
-          <span className="text-stone-500 font-medium">{isBn ? "ক্রমানুসার:" : "Sort By:"}</span>
+          <span className="text-stone-500 font-medium">{t("Sort By:", "ক্রমানুসার:", "क्रम:")}</span>
           <select
             value={sortBy}
             onChange={(e) => {
@@ -425,10 +418,10 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
             }}
             className="rounded-xl border border-stone-200 bg-white px-3 py-1.5 font-bold text-stone-800 focus:border-amber-500 focus:outline-none transition-colors"
           >
-            <option value="recent">{isBn ? "সর্বশেষ (Recent)" : "Most Recent"}</option>
-            <option value="highest">{isBn ? "সর্বোচ্চ রেটিং (Highest)" : "Highest Rating"}</option>
-            <option value="lowest">{isBn ? "সর্বনিম্ন রেটিং (Lowest)" : "Lowest Rating"}</option>
-            <option value="helpful">{isBn ? "সবচেয়ে সহায়ক (Most Helpful)" : "Most Helpful"}</option>
+            <option value="recent">{t("Most Recent", "সর্বশেষ", "सबसे नई")}</option>
+            <option value="highest">{t("Highest Rating", "সর্বোচ্চ রেটিং", "सबसे ऊंची रेटिंग")}</option>
+            <option value="lowest">{t("Lowest Rating", "সর্বনিম্ন রেটিং", "सबसे कम रेटिंग")}</option>
+            <option value="helpful">{t("Most Helpful", "সবচেয়ে সহায়ক", "सबसे उपयोगी")}</option>
           </select>
         </div>
       </div>
@@ -439,7 +432,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
       {isLoading ? (
         <div className="py-16 text-center text-xs text-stone-500">
           <Loader2 className="size-6 animate-spin text-amber-600 mx-auto mb-2" />
-          <span>{isBn ? "ভক্ত রিভিউ লোড হচ্ছে..." : "Loading devotee reviews..."}</span>
+          <span>{t("Loading devotee reviews...", "ভক্ত রিভিউ লোড হচ্ছে...", "समीक्षाएं लोड हो रही हैं...")}</span>
         </div>
       ) : reviews.length === 0 ? (
         <div className="rounded-3xl border border-stone-200 bg-white p-10 text-center space-y-3">
@@ -448,17 +441,11 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
           </div>
           <h4 className="font-bold text-sm text-stone-900">
             {ratingFilter
-              ? isBn
-                ? `${ratingFilter} স্টার রেটিংয়ের কোনো রিভিউ নেই`
-                : `No ${ratingFilter}-star reviews found`
-              : isBn
-              ? "এখনও এই প্রতিকারের কোনো রিভিউ নেই"
-              : "Be the first verified devotee to share your blessing!"}
+              ? t(`No ${ratingFilter}-star reviews found`, `${ratingFilter} স্টার রেটিংয়ের কোনো রিভিউ নেই`, `${ratingFilter} स्टार की कोई समीक्षा नहीं है`)
+              : t("Be the first verified devotee to share your blessing!", "এখনও এই প্রতিকারের কোনো রিভিউ নেই", "इस उपाय की अभी कोई समीक्षा नहीं है")}
           </h4>
           <p className="text-xs text-stone-500 max-w-sm mx-auto">
-            {isBn
-              ? "আপনি যদি এই পণ্যটি কিনে থাকেন, তবে ডেলিভারি পাওয়ার পর আপনার অভিজ্ঞতা শেয়ার করুন।"
-              : "Purchased this consecrated remedy? Once your parcel arrives at your doorstep, leave a review to inspire fellow devotees."}
+            {t("Purchased this consecrated remedy? Once your parcel arrives at your doorstep, leave a review to inspire fellow devotees.", "আপনি যদি এই পণ্যটি কিনে থাকেন, তবে ডেলিভারি পাওয়ার পর আপনার অভিজ্ঞতা শেয়ার করুন।", "यह उपाय ख़रीदा है? पार्सल मिलने के बाद अपना अनुभव साझा करें।")}
           </p>
         </div>
       ) : (
@@ -480,12 +467,12 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                         <span className="font-bold text-xs text-stone-900">{rev.author_name}</span>
                         <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 text-4xs font-extrabold text-emerald-800">
                           <Check className="size-2.5 text-emerald-600 stroke-[3]" />
-                          <span>{isBn ? "যাচাইকৃত ক্রেতা" : "Verified Buyer"}</span>
+                          <span>{t("Verified Buyer", "যাচাইকৃত ক্রেতা", "सत्यापित ख़रीदार")}</span>
                         </span>
                       </div>
                       <p className="text-3xs text-stone-400">
                         {new Date(rev.created_at).toLocaleDateString(
-                          isBn ? "bn-IN" : "en-IN",
+                          t("en-IN", "bn-IN", "hi-IN"),
                           { day: "numeric", month: "short", year: "numeric" }
                         )}
                       </p>
@@ -531,7 +518,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                       >
                         <Image
                           src={img}
-                          alt="Devotee parcel photo"
+                          alt={t("Devotee parcel photo", "ক্রেতার পাঠানো ছবি", "ग्राहक की भेजी तस्वीर")}
                           fill
                           sizes="56px"
                           className="object-cover"
@@ -560,14 +547,14 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                     }`}
                   />
                   <span>
-                    {isBn ? "সহায়ক" : "Helpful"}{" "}
+                    {t("Helpful", "সহায়ক", "उपयोगी")}{" "}
                     {rev.helpful_count > 0 && `(${rev.helpful_count})`}
                   </span>
                 </button>
 
                 <span className="text-3xs text-emerald-700 font-semibold flex items-center gap-1">
                   <ShieldCheck className="size-3" />
-                  <span>{isBn ? "প্রমাণিত বিতরণ" : "Delivered Order"}</span>
+                  <span>{t("Delivered Order", "প্রমাণিত বিতরণ", "डिलीवर हो चुका")}</span>
                 </span>
               </div>
             </div>
@@ -581,9 +568,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
       {totalPages > 1 && (
         <div className="flex items-center justify-between pt-4 border-t border-stone-100 text-xs">
           <span className="text-stone-500">
-            {isBn
-              ? `পৃষ্ঠা ${page} / ${totalPages} (মোট ${totalReviews}টি রিভিউ)`
-              : `Page ${page} of ${totalPages} (${totalReviews} reviews)`}
+            {t(`Page ${page} of ${totalPages} (${totalReviews} reviews)`, `পৃষ্ঠা ${page} / ${totalPages} (মোট ${totalReviews}টি রিভিউ)`, `पेज ${page} / ${totalPages} (${totalReviews} समीक्षाएं)`)}
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -592,7 +577,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
               disabled={page <= 1}
               className="rounded-xl border border-stone-200 bg-white px-3 py-1.5 font-bold text-stone-700 hover:border-amber-400 disabled:opacity-40 transition-colors cursor-pointer"
             >
-              {isBn ? "পূর্ববর্তী" : "Previous"}
+              {t("Previous", "পূর্ববর্তী", "पिछला")}
             </button>
             <button
               type="button"
@@ -600,7 +585,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
               disabled={page >= totalPages}
               className="rounded-xl border border-stone-200 bg-white px-3 py-1.5 font-bold text-stone-700 hover:border-amber-400 disabled:opacity-40 transition-colors cursor-pointer"
             >
-              {isBn ? "পরবর্তী" : "Next"}
+              {t("Next", "পরবর্তী", "अगला")}
             </button>
           </div>
         </div>
@@ -623,10 +608,10 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
             <div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-3xs font-bold text-emerald-800 mb-1">
                 <ShieldCheck className="size-3 text-emerald-600" />
-                <span>{isBn ? "যাচাইকৃত ক্রেতা রিভিউ" : "Verified Buyer Review"}</span>
+                <span>{t("Verified Buyer Review", "যাচাইকৃত ক্রেতা রিভিউ", "सत्यापित ख़रीदार की समीक्षा")}</span>
               </div>
               <h3 className="font-cinzel text-lg font-bold text-stone-900">
-                {isBn ? "আপনার পবিত্র অনুভূতি প্রকাশ করুন" : "Share Your Sacred Experience"}
+                {t("Share Your Sacred Experience", "আপনার পবিত্র অনুভূতি প্রকাশ করুন", "अपना अनुभव साझा करें")}
               </h3>
               <p className="text-xs text-stone-500">
                 {product.title}
@@ -637,7 +622,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
               {/* Star Rating Selector */}
               <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-4 space-y-2 text-center">
                 <span className="text-xs font-bold text-stone-700 block">
-                  {isBn ? "প্রতিকারের সামগ্রিক রেটিং দিন:" : "Rate Your Consecrated Remedy:"}
+                  {t("Rate Your Consecrated Remedy:", "প্রতিকারের সামগ্রিক রেটিং দিন:", "उपाय को रेटिंग दें:")}
                 </span>
 
                 <div className="flex items-center justify-center gap-2">
@@ -649,7 +634,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                       onMouseLeave={() => setHoverRating(0)}
                       onClick={() => setStarRating(s)}
                       className="p-1 hover:scale-110 transition-transform cursor-pointer"
-                      aria-label={`Rate ${s} stars`}
+                      aria-label={t(`Rate ${s} stars`, `${s} স্টার দিন`, `${s} स्टार दें`)}
                     >
                       <Star
                         className={`size-7 sm:size-8 ${
@@ -663,25 +648,21 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                 </div>
 
                 <p className="text-xs font-bold text-amber-900">
-                  {isBn
-                    ? RATING_LABELS_BN[hoverRating || starRating]
-                    : RATING_LABELS_EN[hoverRating || starRating]}
+                  {t(RATING_LABELS_EN[hoverRating || starRating], RATING_LABELS_BN[hoverRating || starRating], RATING_LABELS_HI[hoverRating || starRating])}
                 </p>
               </div>
 
               {/* Headline */}
               <div className="space-y-1">
                 <label className="text-xs font-bold text-stone-700">
-                  {isBn ? "রিভিউয়ের শিরোনাম (ঐচ্ছিক)" : "Review Headline (Optional)"}
+                  {t("Review Headline (Optional)", "রিভিউয়ের শিরোনাম (ঐচ্ছিক)", "समीक्षा का शीर्षक (वैकल्पिक)")}
                 </label>
                 <input
                   type="text"
                   value={headline}
                   onChange={(e) => setHeadline(e.target.value)}
                   placeholder={
-                    isBn
-                      ? "যেমন: অসাধারণ খাঁটি রুদ্রাক্ষ ও মানসিক শান্তি"
-                      : "e.g. Authentic Rudraksha with profound calming energy"
+                    t("e.g. Authentic Rudraksha with profound calming energy", "যেমন: অসাধারণ খাঁটি রুদ্রাক্ষ ও মানসিক শান্তি", "जैसे: असली रुद्राक्ष, मन को शांति मिली")
                   }
                   maxLength={150}
                   className="w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-xs text-stone-900 focus:border-amber-500 focus:outline-none transition-colors"
@@ -691,15 +672,13 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
               {/* Detailed Testimony */}
               <div className="space-y-1">
                 <label className="text-xs font-bold text-stone-700">
-                  {isBn ? "বিস্তারিত অভিজ্ঞতা ও অনুভূতি *" : "Detailed Experience & Feedback *"}
+                  {t("Detailed Experience & Feedback *", "বিস্তারিত অভিজ্ঞতা ও অনুভূতি *", "विस्तार से अपना अनुभव *")}
                 </label>
                 <textarea
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder={
-                    isBn
-                      ? "পণ্যটির গুণগত মান, কাশীর প্রাণ-প্রতিষ্ঠার অনুভূতি এবং ধারণ করার পর আপনার জীবনের পরিবর্তন সম্পর্কে লিখুন..."
-                      : "Share how wearing this Siddh remedy influenced your energy, the packaging, authenticity certificate, etc..."
+                    t("Share how wearing this Siddh remedy influenced your energy, the packaging, authenticity certificate, etc...", "পণ্যটির গুণগত মান, কাশীর প্রাণ-প্রতিষ্ঠার অনুভূতি এবং ধারণ করার পর আপনার জীবনের পরিবর্তন সম্পর্কে লিখুন...", "उपाय की गुणवत्ता, पैकिंग, सर्टिफ़िकेट और पहनने के बाद का अनुभव लिखें...")
                   }
                   rows={4}
                   required
@@ -714,7 +693,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                 <div className="flex items-center justify-between">
                   <label className="text-xs font-bold text-stone-700 flex items-center gap-1.5">
                     <Camera className="size-3.5 text-amber-600" />
-                    <span>{isBn ? "প্রাপ্ত সামগ্রীর ছবি যোগ করুন (সর্বোচ্চ ৩টি)" : "Add Photos of Your Received Item (Max 3)"}</span>
+                    <span>{t("Add Photos of Your Received Item (Max 3)", "প্রাপ্ত সামগ্রীর ছবি যোগ করুন (সর্বোচ্চ ৩টি)", "मिले हुए सामान की तस्वीरें जोड़ें (अधिकतम 3)")}</span>
                   </label>
                   <span className="text-2xs text-stone-400 font-semibold">{images.length}/3</span>
                 </div>
@@ -727,7 +706,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                     >
                       <Image
                         src={img}
-                        alt="Upload preview"
+                        alt={t("Upload preview", "ছবির প্রিভিউ", "तस्वीर का प्रीव्यू")}
                         fill
                         className="object-cover"
                         unoptimized
@@ -754,7 +733,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                       ) : (
                         <>
                           <Upload className="size-4 mb-0.5" />
-                          <span className="text-4xs font-bold">{isBn ? "ছবি দিন" : "Upload"}</span>
+                          <span className="text-4xs font-bold">{t("Upload", "ছবি দিন", "अपलोड")}</span>
                         </>
                       )}
                     </button>
@@ -779,12 +758,12 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                   {submitMutation.isPending ? (
                     <>
                       <Loader2 className="size-4 animate-spin" />
-                      <span>{isBn ? "জমা হচ্ছে..." : "Submitting..."}</span>
+                      <span>{t("Submitting...", "জমা হচ্ছে...", "जमा हो रही है...")}</span>
                     </>
                   ) : (
                     <>
                       <Sparkles className="size-4 text-amber-300" />
-                      <span>{isBn ? "রিভিউ প্রকাশ করুন" : "Publish Verified Review"}</span>
+                      <span>{t("Publish Verified Review", "রিভিউ প্রকাশ করুন", "समीक्षा प्रकाशित करें")}</span>
                     </>
                   )}
                 </button>
@@ -816,7 +795,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
             <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-stone-950">
               <Image
                 src={lightboxImage}
-                alt="Enlarged devotee review photo"
+                alt={t("Enlarged devotee review photo", "ক্রেতার ছবি বড় করে", "ग्राहक की बड़ी तस्वीर")}
                 fill
                 className="object-contain"
                 unoptimized

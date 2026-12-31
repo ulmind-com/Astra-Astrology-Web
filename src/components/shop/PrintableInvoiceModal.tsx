@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 
 import { shopApi, type OrderInvoiceData } from "@/lib/api";
-import { useLanguage } from "@/providers/language-provider";
+import { usePick } from "@/lib/pick-language";
 
 interface PrintableInvoiceModalProps {
   orderKey: string;
@@ -35,8 +35,7 @@ export function PrintableInvoiceModal({
   isOpen,
   onClose,
 }: PrintableInvoiceModalProps) {
-  const { language } = useLanguage();
-  const isBn = language === "bn";
+  const { t } = usePick();
 
   const {
     data: invoice,
@@ -74,7 +73,7 @@ export function PrintableInvoiceModal({
             </div>
             <div>
               <h3 className="font-bold text-sm text-stone-900 flex items-center gap-2">
-                <span>{isBn ? "অফিসিয়াল চালান ও ইনভয়েস" : "Official Invoice & Packing Slip"}</span>
+                <span>{t("Official Invoice & Packing Slip", "অফিসিয়াল চালান ও ইনভয়েস", "आधिकारिक बिल और पैकिंग स्लिप")}</span>
                 <span className="text-xs font-mono font-normal text-stone-500">#{orderNumber}</span>
               </h3>
               <p className="text-2xs text-stone-500">
@@ -91,14 +90,14 @@ export function PrintableInvoiceModal({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
             >
               <Printer className="size-3.5" />
-              <span>{isBn ? "প্রিন্ট / PDF ডাউনলোড" : "Print / Download PDF"}</span>
+              <span>{t("Print / Download PDF", "প্রিন্ট / PDF ডাউনলোড", "प्रिंट / PDF डाउनलोड")}</span>
             </button>
 
             <button
               type="button"
               onClick={onClose}
               className="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-200/60 transition-colors cursor-pointer"
-              aria-label="Close"
+              aria-label={t("Close", "বন্ধ করুন", "बंद करें")}
             >
               <X className="size-5" />
             </button>
@@ -111,21 +110,21 @@ export function PrintableInvoiceModal({
             <div className="py-20 text-center space-y-3">
               <RotateCw className="size-8 text-amber-600 animate-spin mx-auto" />
               <p className="text-xs font-semibold text-stone-600">
-                {isBn ? "ইনভয়েস ডাটা প্রস্তুত করা হচ্ছে..." : "Generating authentic invoice document..."}
+                {t("Generating authentic invoice document...", "ইনভয়েস ডাটা প্রস্তুত করা হচ্ছে...", "बिल तैयार हो रहा है...")}
               </p>
             </div>
           ) : isError || !invoice ? (
             <div className="py-16 text-center space-y-3 bg-white rounded-xl p-6 border border-stone-200">
               <AlertCircle className="size-8 text-rose-500 mx-auto" />
               <p className="text-xs font-semibold text-stone-700">
-                {isBn ? "ইনভয়েস লোড করতে সমস্যা হয়েছে।" : "Unable to retrieve invoice data."}
+                {t("Unable to retrieve invoice data.", "ইনভয়েস লোড করতে সমস্যা হয়েছে।", "बिल लोड नहीं हो सका।")}
               </p>
               <button
                 type="button"
                 onClick={() => refetch()}
                 className="px-4 py-1.5 rounded-lg bg-stone-900 text-white text-xs font-bold"
               >
-                {isBn ? "পুনরায় চেষ্টা করুন" : "Retry"}
+                {t("Retry", "পুনরায় চেষ্টা করুন", "दोबारा कोशिश करें")}
               </button>
             </div>
           ) : (
@@ -365,14 +364,14 @@ export function PrintableInvoiceModal({
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 disabled:opacity-50 text-white text-xs font-bold transition-all shadow-xs cursor-pointer"
             >
               <Printer className="size-4 text-amber-400" />
-              <span>{isBn ? "প্রিন্ট করুন" : "Print Invoice"}</span>
+              <span>{t("Print Invoice", "প্রিন্ট করুন", "बिल प्रिंट करें")}</span>
             </button>
             <button
               type="button"
               onClick={onClose}
               className="px-4 py-2 rounded-xl border border-stone-300 hover:bg-stone-100 text-stone-700 text-xs font-semibold transition-all cursor-pointer"
             >
-              {isBn ? "বন্ধ করুন" : "Close"}
+              {t("Close", "বন্ধ করুন", "बंद करें")}
             </button>
           </div>
         </div>

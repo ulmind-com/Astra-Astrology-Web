@@ -18,12 +18,13 @@ import {
   CheckCircle2,
   ShieldCheck,
 } from "lucide-react";
-import { useLanguage } from "@/providers/language-provider";
+import { usePick } from "@/lib/pick-language";
 
 export interface GalleryItem {
   url: string;
   tag_bn: string;
   tag_en: string;
+  tag_hi: string;
   description_bn?: string;
   description_en?: string;
 }
@@ -49,8 +50,7 @@ export function SacredImageGallery({
   freeGiftBadge,
   onShare,
 }: SacredImageGalleryProps) {
-  const { language } = useLanguage();
-  const isBn = language === "bn";
+  const { t } = usePick();
 
   // Build unified tagged gallery items
   const galleryItems = React.useMemo<GalleryItem[]>(() => {
@@ -65,11 +65,11 @@ export function SacredImageGallery({
     if (rawList.length === 0) return [];
 
     const defaultTags = [
-      { bn: "প্রধান দর্শন", en: "Sacred Specimen" },
-      { bn: "প্রাকৃতিক খাঁজ ও মুখ", en: "Natural Clefts & Texture" },
-      { bn: "ল্যাব সিলমোহর", en: "Lab Certificate" },
-      { bn: "পবিত্র বৈদিক প্যাকেজিং", en: "Vedic Sacred Packaging" },
-      { bn: "পবিত্র সুরক্ষা বক্স", en: "Sacred Protective Box" },
+      { bn: "প্রধান দর্শন", en: "Sacred Specimen", hi: "मुख्य तस्वीर" },
+      { bn: "প্রাকৃতিক খাঁজ ও মুখ", en: "Natural Clefts & Texture", hi: "प्राकृतिक बनावट और मुख" },
+      { bn: "ল্যাব সিলমোহর", en: "Lab Certificate", hi: "लैब सर्टिफ़िकेट" },
+      { bn: "পবিত্র বৈদিক প্যাকেজিং", en: "Vedic Sacred Packaging", hi: "पवित्र वैदिक पैकेजिंग" },
+      { bn: "পবিত্র সুরক্ষা বক্স", en: "Sacred Protective Box", hi: "सुरक्षित पवित्र बॉक्स" },
     ];
 
     return rawList.map((url, idx) => {
@@ -77,17 +77,18 @@ export function SacredImageGallery({
       let tag = defaultTags[idx % defaultTags.length];
 
       if (lower.includes("cert") || lower.includes("lab")) {
-        tag = { bn: "ল্যাব সিলমোহর", en: "Lab Certificate" };
+        tag = { bn: "ল্যাব সিলমোহর", en: "Lab Certificate", hi: "लैब सर्टिफ़िकेट" };
       } else if (lower.includes("selenite") || lower.includes("plate")) {
-        tag = { bn: "পবিত্র বৈদিক প্যাকেজিং", en: "Vedic Sacred Packaging" };
+        tag = { bn: "পবিত্র বৈদিক প্যাকেজিং", en: "Vedic Sacred Packaging", hi: "पवित्र वैदिक पैकेजिंग" };
       } else if (lower.includes("box") || lower.includes("package")) {
-        tag = { bn: "পবিত্র সুরক্ষা বক্স", en: "Sacred Protective Box" };
+        tag = { bn: "পবিত্র সুরক্ষা বক্স", en: "Sacred Protective Box", hi: "सुरक्षित पवित्र बॉक्स" };
       }
 
       return {
         url,
         tag_bn: tag.bn,
         tag_en: tag.en,
+        tag_hi: tag.hi,
       };
     });
   }, [featuredImage, images]);
@@ -203,7 +204,7 @@ export function SacredImageGallery({
           {activeUrl ? (
             <Image
               src={activeUrl}
-              alt={`${title} - ${isBn ? activeItem?.tag_bn : activeItem?.tag_en}`}
+              alt={`${title} - ${t(activeItem?.tag_en, activeItem?.tag_bn, activeItem?.tag_hi)}`}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -257,12 +258,12 @@ export function SacredImageGallery({
             )}
             <span className="inline-flex items-center gap-1 bg-gradient-to-r from-emerald-800 to-emerald-700 text-emerald-100 text-3xs font-black px-2.5 py-1 rounded-md shadow-md border border-emerald-500/30">
               <Coins className="size-3 text-amber-300" />
-              <span>{cashbackPercent}% Cashback</span>
+              <span>{cashbackPercent}% {t("Cashback", "ক্যাশব্যাক", "कैशबैक")}</span>
             </span>
             {isEnergized && (
               <span className="inline-flex items-center gap-1 bg-amber-950/90 text-amber-200 text-3xs font-bold px-2.5 py-1 rounded-md shadow-md backdrop-blur-md border border-amber-500/40">
                 <Flame className="size-3 text-amber-400 fill-current animate-pulse" />
-                <span>{isBn ? "কাশী প্রাণ-প্রতিষ্ঠিত" : "Kashi Consecrated"}</span>
+                <span>{t("Kashi Consecrated", "কাশী প্রাণ-প্রতিষ্ঠিত", "काशी में प्राण-प्रतिष्ठित")}</span>
               </span>
             )}
           </div>
@@ -273,8 +274,8 @@ export function SacredImageGallery({
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              aria-label="Expand view in high definition"
-              title={isBn ? "পূর্ণ স্ক্রিনে দেখুন" : "View Fullscreen"}
+              aria-label={t("Expand view in high definition", "বড় করে দেখুন", "बड़ा करके देखें")}
+              title={t("View Fullscreen", "পূর্ণ স্ক্রিনে দেখুন", "पूरी स्क्रीन पर देखें")}
               className="size-9 rounded-full bg-stone-900/80 backdrop-blur-md border border-amber-400/40 flex items-center justify-center text-amber-200 hover:text-white hover:bg-stone-900 hover:scale-105 active:scale-95 shadow-md transition-all cursor-pointer"
             >
               <Maximize2 className="size-4" />
@@ -285,8 +286,8 @@ export function SacredImageGallery({
               <button
                 type="button"
                 onClick={onShare}
-                aria-label="Share product"
-                title={isBn ? "শেয়ার করুন" : "Share"}
+                aria-label={t("Share product", "পণ্য শেয়ার করুন", "उत्पाद शेयर करें")}
+                title={t("Share", "শেয়ার করুন", "शेयर करें")}
                 className="size-9 rounded-full bg-stone-900/80 backdrop-blur-md border border-amber-400/40 flex items-center justify-center text-amber-200 hover:text-white hover:bg-stone-900 hover:scale-105 active:scale-95 shadow-md transition-all cursor-pointer"
               >
                 <Share2 className="size-4" />
@@ -298,13 +299,13 @@ export function SacredImageGallery({
           <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between z-20 pointer-events-none">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-950/85 backdrop-blur-md px-3 py-1 text-2xs font-bold text-amber-300 border border-amber-500/40 shadow-lg">
               <span className="size-1.5 rounded-full bg-amber-400 animate-ping" />
-              <span>{isBn ? activeItem?.tag_bn : activeItem?.tag_en}</span>
+              <span>{t(activeItem?.tag_en, activeItem?.tag_bn, activeItem?.tag_hi)}</span>
             </span>
 
             {/* Microscopic Loupe Status Pill (Desktop Hint) */}
             <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-stone-950/70 backdrop-blur-md px-2.5 py-1 text-3xs font-semibold text-stone-300 border border-stone-700/50">
               <Search className="size-2.5 text-amber-400" />
-              <span>{isBn ? "হোভার করে ফাইবার ও খাঁজ জুম করুন (2.8x)" : "Hover to inspect texture (2.8x)"}</span>
+              <span>{t("Hover to inspect texture (2.8x)", "মাউস ঘুরিয়ে খুঁটিনাটি দেখুন (2.8x)", "बनावट देखने के लिए माउस घुमाएं (2.8x)")}</span>
             </span>
           </div>
         </div>
@@ -323,12 +324,8 @@ export function SacredImageGallery({
             <Search className="size-3.5 text-amber-500" />
             <span>
               {isMobileInspectActive
-                ? isBn
-                  ? "✓ মাইক্রোস্কোপিক জুম চালু (স্পর্শ করুন)"
-                  : "✓ Loupe Active (Drag to Inspect)"
-                : isBn
-                ? "🔍 স্পর্শ করে ফাইবার জুম দেখুন"
-                : "🔍 Tap to Inspect Texture"}
+                ? t("✓ Loupe Active (Drag to Inspect)", "✓ মাইক্রোস্কোপিক জুম চালু (স্পর্শ করুন)", "✓ ज़ूम चालू है (उंगली घुमाकर देखें)")
+                : t("🔍 Tap to Inspect Texture", "🔍 স্পর্শ করে ফাইবার জুম দেখুন", "🔍 बनावट देखने के लिए छुएं")}
             </span>
           </button>
           <span className="text-3xs text-stone-400 font-medium">
@@ -344,7 +341,7 @@ export function SacredImageGallery({
         <div className="space-y-1.5 pt-1">
           <p className="text-3xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1 px-1">
             <Sparkles className="size-3 text-amber-600" />
-            <span>{isBn ? "বিভিন্ন কোণ থেকে পবিত্র দর্শন" : "Multi-Angle Sacred Perspectives"}</span>
+            <span>{t("Multi-Angle Sacred Perspectives", "বিভিন্ন কোণ থেকে পবিত্র দর্শন", "अलग-अलग कोण से देखें")}</span>
           </p>
 
           <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
@@ -368,7 +365,7 @@ export function SacredImageGallery({
                   <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-stone-100 border border-stone-100">
                     <Image
                       src={item.url}
-                      alt={isBn ? item.tag_bn : item.tag_en}
+                      alt={t(item.tag_en, item.tag_bn, item.tag_hi)}
                       fill
                       sizes="90px"
                       className="object-cover group-hover/thumb:scale-106 transition-transform duration-300"
@@ -388,7 +385,7 @@ export function SacredImageGallery({
                         isSelected ? "text-amber-900 font-black" : "text-stone-600 group-hover/thumb:text-stone-900"
                       }`}
                     >
-                      {isBn ? item.tag_bn : item.tag_en}
+                      {t(item.tag_en, item.tag_bn, item.tag_hi)}
                     </p>
                   </div>
                 </button>
@@ -411,7 +408,7 @@ export function SacredImageGallery({
               </h4>
               <p className="text-xs text-stone-400 flex items-center gap-1.5">
                 <ShieldCheck className="size-3.5 text-emerald-400" />
-                <span>{isBn ? activeItem?.tag_bn : activeItem?.tag_en}</span>
+                <span>{t(activeItem?.tag_en, activeItem?.tag_bn, activeItem?.tag_hi)}</span>
                 <span>•</span>
                 <span>{activeIndex + 1} / {galleryItems.length}</span>
               </p>
@@ -423,7 +420,7 @@ export function SacredImageGallery({
                 type="button"
                 onClick={() => setLightboxZoom((z) => Math.min(3, z + 0.3))}
                 disabled={lightboxZoom >= 3}
-                aria-label="Zoom in"
+                aria-label={t("Zoom in", "বড় করুন", "बड़ा करें")}
                 className="size-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors disabled:opacity-30 cursor-pointer"
               >
                 <ZoomIn className="size-4" />
@@ -432,7 +429,7 @@ export function SacredImageGallery({
                 type="button"
                 onClick={() => setLightboxZoom((z) => Math.max(1, z - 0.3))}
                 disabled={lightboxZoom <= 1}
-                aria-label="Zoom out"
+                aria-label={t("Zoom out", "ছোট করুন", "छोटा करें")}
                 className="size-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors disabled:opacity-30 cursor-pointer"
               >
                 <ZoomOut className="size-4" />
@@ -441,10 +438,10 @@ export function SacredImageGallery({
                 <button
                   type="button"
                   onClick={resetLightboxZoom}
-                  aria-label="Reset zoom"
+                  aria-label={t("Reset zoom", "জুম রিসেট", "ज़ूम रीसेट")}
                   className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-2xs font-bold text-amber-300 transition-colors cursor-pointer"
                 >
-                  Reset ({Math.round(lightboxZoom * 100)}%)
+                  {t("Reset", "রিসেট", "रीसेट")} ({Math.round(lightboxZoom * 100)}%)
                 </button>
               )}
               <button
@@ -453,7 +450,7 @@ export function SacredImageGallery({
                   setLightboxOpen(false);
                   resetLightboxZoom();
                 }}
-                aria-label="Close fullscreen view"
+                aria-label={t("Close fullscreen view", "বন্ধ করুন", "बंद करें")}
                 className="size-9 rounded-full bg-white/15 hover:bg-rose-600 text-white flex items-center justify-center transition-colors cursor-pointer ml-2"
               >
                 <X className="size-5" />

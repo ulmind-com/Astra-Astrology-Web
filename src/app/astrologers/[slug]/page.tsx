@@ -42,6 +42,7 @@ import { ApiError } from "@/lib/api/client";
 import { cn, coinsPerMinute, formatNumber } from "@/lib/utils";
 import { DurationPicker } from "@/components/consult/duration-picker";
 import { ReviewList } from "@/components/reviews/review-list";
+import { pick, skillName } from "@/lib/pick-language";
 import { useLanguage } from "@/providers/language-provider";
 import { useLiveAstrologer } from "@/providers/realtime-provider";
 import { isPresent } from "@/lib/realtime";
@@ -49,7 +50,6 @@ import { ASTROLOGERS_I18N } from "@/lib/astrologers-translations";
 import { useAuth } from "@/providers/auth-provider";
 import {
   MODE_LABELS,
-  SKILL_LABELS,
   coinWord,
   formatCoins,
   type AstrologerPublic,
@@ -308,12 +308,10 @@ export default function AstrologerDetailPage() {
                             </span>
                             <div>
                               <p className="text-xs font-extrabold text-amber-950">
-                                {language === "bn"
-                                  ? `কসমিক সিনার্জি স্কোর: ${synergyData.harmony_tier}`
-                                  : `Cosmic Synergy: ${synergyData.harmony_tier}`}
+                                {pick(language, `Cosmic Synergy: ${synergyData.harmony_tier}`, `কসমিক সিনার্জি স্কোর: ${synergyData.harmony_tier}`, `कॉस्मिक तालमेल: ${synergyData.harmony_tier}`)}
                               </p>
                               <p className="text-2xs text-amber-800/90">
-                                {language === "bn" ? "শুভ মুহূর্ত: " : "Recommended Muhurat: "}
+                                {pick(language, "Recommended Muhurat: ", "শুভ মুহূর্ত: ", "शुभ मुहूर्त: ")}
                                 {synergyData.recommended_muhurat}
                               </p>
                             </div>
@@ -335,15 +333,13 @@ export default function AstrologerDetailPage() {
                       <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200/70 bg-amber-50/50 px-3.5 py-2.5 text-xs">
                         <span className="flex items-center gap-1.5 text-amber-900 font-medium">
                           <Sparkles className="size-3.5 text-amber-600" />
-                          {language === "bn"
-                            ? "এই জ্যোতিষীর সাথে আপনার কসমিক সিনার্জি স্কোর দেখতে সাইন ইন করুন।"
-                            : "Sign in to view your personalized Cosmic Resonance score with this astrologer."}
+                          {pick(language, "Sign in to view your personalized Cosmic Resonance score with this astrologer.", "এই জ্যোতিষীর সাথে আপনার কসমিক সিনার্জি স্কোর দেখতে সাইন ইন করুন।", "इस ज्योतिषी के साथ अपना कॉस्मिक तालमेल देखने के लिए साइन इन करें।")}
                         </span>
                         <Link
                           href={`/login?next=${encodeURIComponent(`/astrologers/${slug}`)}`}
                           className="font-bold text-amber-800 underline hover:text-amber-950"
                         >
-                          {language === "bn" ? "সাইন ইন" : "Sign in"}
+                          {pick(language, "Sign in", "সাইন ইন", "साइन इन")}
                         </Link>
                       </div>
                     ) : null}
@@ -427,7 +423,7 @@ export default function AstrologerDetailPage() {
                   <CardBody className="flex flex-wrap gap-2 pt-0">
                     {astrologer.skills.map((skill) => (
                       <Badge key={skill} tone="brand">
-                        {SKILL_LABELS[skill]}
+                        {skillName(skill, language)}
                       </Badge>
                     ))}
                     {astrologer.specialisations.map((item) => (
