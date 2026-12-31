@@ -36,13 +36,13 @@ export const HERO_SLIDES: HeroSlide[] = [
     layout: "one",
     title: {
       en: ["WELCOME TO DIVINLINK"],
-      bn: ["ডিভিনলিংকে স্বাগতম"],
-      hi: ["डिविनलिंक में स्वागत"],
+      bn: ["ডিভাইনলিংকে স্বাগতম"],
+      hi: ["डिवाइनलिंक में स्वागत"],
     },
     heading: {
       en: "Discover DivinLink",
-      bn: "ডিভিনলিংক আবিষ্কার করুন",
-      hi: "डिविनलिंक को जानें",
+      bn: "ডিভাইনলিংক আবিষ্কার করুন",
+      hi: "डिवाइनलिंक को जानें",
     },
     description: {
       en: "Verified Vedic astrologers, free kundli and daily guidance for you and your family",
@@ -107,8 +107,8 @@ function parseSingleLineTitle(text?: string): string[] {
 
 function fixHeroBrandText(text: string | undefined, lang: "bn" | "hi"): string | undefined {
   if (!text) return text;
-  if (lang === "bn") return text.replace(/ডিভাইনলিংক/g, "ডিভিনলিংক");
-  return text.replace(/ডিवाइनलिंक|डिवाइनलिंक/g, "डिविनलिंक");
+  if (lang === "bn") return text.replace(/ডিভিনলিংক|ডিভিনলিঙ্ক/g, "ডিভাইনলিংক");
+  return text.replace(/ডিवाइनलिंक|डिविनलिंक|डिविन्लिंक/g, "डिवाइनलिंक");
 }
 
 export function mapCmsToHeroSlides(
@@ -357,7 +357,7 @@ export const COPY = {
 
   home: { en: "Home", bn: "হোম", hi: "होम" },
   guidedBy: { en: "Guided by", bn: "পরামর্শ দেবেন", hi: "मार्गदर्शन" },
-  verifiedAstrologers: { en: "DivinLink verified astrologers", bn: "ডিভিনলিংক যাচাই করা জ্যোতিষী", hi: "डिविनलिंक सत्यापित ज्योतिषी" },
+  verifiedAstrologers: { en: "DivinLink verified astrologers", bn: "ডিভাইনলিংক যাচাই করা জ্যোতিষী", hi: "डिवाइनलिंक सत्यापित ज्योतिषी" },
   about: { en: "About", bn: "বিস্তারিত:", hi: "विवरण:" },
   bookNow: { en: "Book Now", bn: "এখনই বুক করুন", hi: "अभी बुक करें" },
   consultVia: { en: "Consult via", bn: "মাধ্যম", hi: "माध्यम" },

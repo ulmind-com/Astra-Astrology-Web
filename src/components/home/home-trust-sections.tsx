@@ -114,7 +114,7 @@ export function HomeTrustSections({ language, liveAstrologerCount }: TrustProps)
   return (
     <>
       {/* Live trust stats */}
-      <section className="dl-stats-sec" aria-label={pick(language, "DivinLink in numbers", "সংখ্যায় ডিভিনলিংক", "आंकड़ों में डिविनलिंक")}>
+      <section className="dl-stats-sec" aria-label={pick(language, "DivinLink in numbers", "সংখ্যায় ডিভাইনলিংক", "आंकड़ों में डिवाइनलिंक")}>
         <div ref={statsRef} className={`dl-stats${statsIn ? " is-in" : ""}`}>
           {stats.map((stat) => (
             <div key={stat.label} className="dl-stat">
@@ -170,7 +170,7 @@ export function HomeTrustSections({ language, liveAstrologerCount }: TrustProps)
             <div>
               <p className="dl-kicker">{pick(language, "Trust & Safety", "আস্থা ও নিরাপত্তা", "भरोसा एवं सुरक्षा")}</p>
               <h2 className="dl-sec-title">
-                {pick(language, "Why Choose DivinLink", "কেন ডিভিনলিংক-এ আস্থা রাখবেন", "डिविनलिंक पर क्यों भरोसा करें")}
+                {pick(language, "Why Choose DivinLink", "কেন ডিভাইনলিংক-এ আস্থা রাখবেন", "डिवाइनलिंक पर क्यों भरोसा करें")}
               </h2>
               <p className="dl-sec-lede">
                 {pick(

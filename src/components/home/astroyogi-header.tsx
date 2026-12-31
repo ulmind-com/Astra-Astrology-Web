@@ -360,7 +360,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             icon: Layers,
           },
         ],
-        col4Title: "ডিভিনলিংক শপ",
+        col4Title: "ডিভাইনলিংক শপ",
         col4Icon: ShoppingBag,
         col4Badge: "প্রতিকার",
         col4Items: [
@@ -586,7 +586,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             icon: Layers,
           },
         ],
-        col4Title: "डिविनलिंक शॉप",
+        col4Title: "डिवाइनलिंक शॉप",
         col4Icon: ShoppingBag,
         col4Badge: "उपाय",
         col4Items: [

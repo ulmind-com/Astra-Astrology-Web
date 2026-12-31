@@ -77,7 +77,7 @@ const MODAL_DATA: Record<AstrologyLanguage, ModalTranslation> = {
     yogasTitle: "Major Vedic Planetary Yogas",
   },
   bn: {
-    brand: "ডিভিনলিংক",
+    brand: "ডিভাইনলিংক",
     offerBadge: "১০০% সম্পূর্ণ ফ্রি বৈদিক রিপোর্ট",
     heading: "সম্পূর্ণ জন্মছক ও বৈদিক কুন্ডলী —",
     freeBadge: "১০০% সম্পূর্ণ ফ্রি",

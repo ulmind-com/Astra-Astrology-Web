@@ -54,7 +54,7 @@ const APP_SECTION_DATA: Record<AstrologyLanguage, AppSectionTranslation> = {
     ],
   },
   bn: {
-    eyebrow: "ডিভিনলিংক অ্যাপ",
+    eyebrow: "ডিভাইনলিংক অ্যাপ",
     headingLine1: "জ্যোতিষ এখন আরও সহজ,",
     headingLine2: "আর আপনি পাবেন ",
     headingNum: "২৪×৭",
@@ -75,7 +75,7 @@ const APP_SECTION_DATA: Record<AstrologyLanguage, AppSectionTranslation> = {
     ],
   },
   hi: {
-    eyebrow: "डिविनलिंक ऐप",
+    eyebrow: "डिवाइनलिंक ऐप",
     headingLine1: "ज्योतिष अब और भी आसान,",
     headingLine2: "और आपके लिए उपलब्ध ",
     headingNum: "24×7",
