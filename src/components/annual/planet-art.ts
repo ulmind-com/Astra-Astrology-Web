@@ -91,18 +91,18 @@ export const dayLord = (date = new Date()): PlanetId => WEEKDAY_LORDS[date.getDa
 export const PLANET_CREDIT = "Solar System Scope, CC BY 4.0";
 
 export const ZODIAC_MEDALLIONS = [
-  { id: "aries", icon: "/images/zodiac/medallions/aries.png", names: ["aries", "mesha", "mesh", "মেষ", "मेष"] },
-  { id: "taurus", icon: "/images/zodiac/medallions/taurus.png", names: ["taurus", "vrishabha", "rishabha", "vrishabh", "বৃষ", "বৃষভ", "वृष", "वृषभ"] },
-  { id: "gemini", icon: "/images/zodiac/medallions/gemini.png", names: ["gemini", "mithuna", "mithun", "মিথুন", "मिथुन"] },
-  { id: "cancer", icon: "/images/zodiac/medallions/cancer.png", names: ["cancer", "karka", "kataka", "kark", "কর্কট", "कर्क"] },
-  { id: "leo", icon: "/images/zodiac/medallions/leo.png", names: ["leo", "simha", "singh", "সিংহ", "सिंह"] },
-  { id: "virgo", icon: "/images/zodiac/medallions/virgo.png", names: ["virgo", "kanya", "কন্যা", "कन्या"] },
-  { id: "libra", icon: "/images/zodiac/medallions/libra.png", names: ["libra", "tula", "thula", "তুলা", "तुला"] },
-  { id: "scorpio", icon: "/images/zodiac/medallions/scorpio.png", names: ["scorpio", "vrishchika", "vrischika", "vrishchik", "বৃশ্চিক", "वृश्चिक"] },
-  { id: "sagittarius", icon: "/images/zodiac/medallions/sagittarius.png", names: ["sagittarius", "dhanu", "dhanus", "ধনু", "धनु"] },
-  { id: "capricorn", icon: "/images/zodiac/medallions/capricorn.png", names: ["capricorn", "makara", "makar", "মকর", "मकर"] },
-  { id: "aquarius", icon: "/images/zodiac/medallions/aquarius.png", names: ["aquarius", "kumbha", "kumbh", "কুম্ভ", "कुम्भ", "कुंभ"] },
-  { id: "pisces", icon: "/images/zodiac/medallions/pisces.png", names: ["pisces", "meena", "meen", "মীন", "मीन"] },
+  { id: "aries", icon: "/images/zodiac/signs/aries.webp", names: ["aries", "mesha", "mesh", "মেষ", "मेष"] },
+  { id: "taurus", icon: "/images/zodiac/signs/taurus.webp", names: ["taurus", "vrishabha", "rishabha", "vrishabh", "vrisha", "বৃষ", "বৃষভ", "वृष", "वृषभ"] },
+  { id: "gemini", icon: "/images/zodiac/signs/gemini.webp", names: ["gemini", "mithuna", "mithun", "মিথুন", "मिथुन"] },
+  { id: "cancer", icon: "/images/zodiac/signs/cancer.webp", names: ["cancer", "karka", "kataka", "kark", "কর্কট", "कर्क"] },
+  { id: "leo", icon: "/images/zodiac/signs/leo.webp", names: ["leo", "simha", "singh", "সিংহ", "सिंह"] },
+  { id: "virgo", icon: "/images/zodiac/signs/virgo.webp", names: ["virgo", "kanya", "কন্যা", "कन्या"] },
+  { id: "libra", icon: "/images/zodiac/signs/libra.webp", names: ["libra", "tula", "thula", "তুলা", "तुला"] },
+  { id: "scorpio", icon: "/images/zodiac/signs/scorpio.webp", names: ["scorpio", "vrishchika", "vrischika", "vrishchik", "বৃশ্চিক", "वृश्चिक"] },
+  { id: "sagittarius", icon: "/images/zodiac/signs/sagittarius.webp", names: ["sagittarius", "dhanu", "dhanus", "ধনু", "धनु"] },
+  { id: "capricorn", icon: "/images/zodiac/signs/capricorn.webp", names: ["capricorn", "makara", "makar", "মকর", "मकर"] },
+  { id: "aquarius", icon: "/images/zodiac/signs/aquarius.webp", names: ["aquarius", "kumbha", "kumbh", "কুম্ভ", "कुम्भ", "कुंभ"] },
+  { id: "pisces", icon: "/images/zodiac/signs/pisces.webp", names: ["pisces", "meena", "meen", "মীন", "मीन"] },
 ] as const;
 
 export function signIndexOf(name: string | null | undefined): number | null {

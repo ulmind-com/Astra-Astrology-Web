@@ -106,6 +106,7 @@ import {
 } from "@/types";
 import { coinsPerMinute } from "@/lib/utils";
 import { takeKundliPrefill } from "@/lib/kundli-prefill";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 // Decorative Gold Diamond Divider matching Screenshots
 function GoldDiamondDivider({ className = "" }: { className?: string }) {
@@ -155,21 +156,6 @@ function formatOrdinalEn(n: number): string {
 }
 
 // Zodiac SVGs / Glyphs
-const ZODIAC_SYMBOLS_MAP: Record<string, string> = {
-  Aries: "♈",
-  Taurus: "♉",
-  Gemini: "♊",
-  Cancer: "♋",
-  Leo: "♌",
-  Virgo: "♍",
-  Libra: "♎",
-  Scorpio: "♏",
-  Sagittarius: "♐",
-  Capricorn: "♑",
-  Aquarius: "♒",
-  Pisces: "♓",
-};
-
 // Authentic Vedic Parchment Scroll illustration matching Screenshot 1 (Compact & Sleek)
 function VedicParchmentScroll({ className = "", language = "en" }: { className?: string; language?: "en" | "bn" | "hi" }) {
   const lblLagna = language === "bn" ? "লগ্ন" : language === "hi" ? "लग्न" : "Asc";
@@ -1774,15 +1760,11 @@ export default function KundliPage() {
               <GoldDiamondDivider />
 
               {/* Rashi Graphic Symbol Box */}
-              <div className="mx-auto size-24 rounded-2xl border-2 border-amber-300 bg-amber-50/80 flex items-center justify-center p-2 shadow-xs">
-                <span
-                  className="text-5xl select-none"
-                  role="img"
-                  aria-label={translateRashiName(result.planetary_info.rasi, language)}
-                >
-                  {ZODIAC_SYMBOLS_MAP[result.planetary_info.rasi] || "🦂"}
-                </span>
-              </div>
+              <ZodiacSign
+                sign={result.planetary_info.rasi}
+                alt={translateRashiName(result.planetary_info.rasi, language)}
+                className="mx-auto flex size-28 border-2 border-amber-300 shadow-sm"
+              />
 
               <div>
                 <span className="inline-block rounded-full bg-amber-100 text-amber-950 border border-amber-300 font-bold text-xs px-4 py-1.5 shadow-2xs">

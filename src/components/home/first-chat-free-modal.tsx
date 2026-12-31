@@ -18,6 +18,7 @@ import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { useLanguage } from "@/providers/language-provider";
 import type { AstrologyLanguage } from "@/types";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 interface FirstChatFreeModalProps {
   /** Optional manual trigger override */
@@ -70,7 +71,7 @@ const MODAL_DATA: Record<AstrologyLanguage, ModalTranslation> = {
     tabLagna: "Lagna (D1)",
     tabNavamsha: "Navamsha (D9)",
     tabYogas: "Yogas & Dosha",
-    lagnaTitle: "Birth Ascendant: Leo (Simha ♌)",
+    lagnaTitle: "Birth Ascendant: Leo (Simha)",
     lagnaSub: "Surya in 1st House • Guru in 9th (Bhagya)",
     navamshaTitle: "D9 Navamsha: Soul & Destiny",
     navamshaSub: "Pushkar Navamsha • High Venus & Jupiter Harmony",
@@ -96,7 +97,7 @@ const MODAL_DATA: Record<AstrologyLanguage, ModalTranslation> = {
     tabLagna: "লগ্ন ছক (D1)",
     tabNavamsha: "নবাংশ (D9)",
     tabYogas: "রাজযোগ ও দোষ",
-    lagnaTitle: "জন্ম লগ্ন: সিংহ লগ্ন (♌)",
+    lagnaTitle: "জন্ম লগ্ন: সিংহ লগ্ন",
     lagnaSub: "১ম ভাবে সূর্য • ৯ম ভাবে বৃহস্পতির শুভ অবস্থান",
     navamshaTitle: "নবাংশ কুন্ডলী (D9): ভাগ্য ও বিবাহ",
     navamshaSub: "পুষ্কর নবাংশ • শুক্র ও বৃহস্পতির চমৎকার শুভ মিলন",
@@ -122,7 +123,7 @@ const MODAL_DATA: Record<AstrologyLanguage, ModalTranslation> = {
     tabLagna: "लग्न कुंडली (D1)",
     tabNavamsha: "नवमांश (D9)",
     tabYogas: "योग व दोष",
-    lagnaTitle: "जन्म लग्न: सिंह लग्न (♌)",
+    lagnaTitle: "जन्म लग्न: सिंह लग्न",
     lagnaSub: "प्रथम भाव में सूर्य • नवम भाव में गुरु की कृपा",
     navamshaTitle: "नवमांश (D9): जीवनसाथी व भाग्य",
     navamshaSub: "पुष्कर नवमांश • शुक्र और बृहस्पति की शुभ स्थिति",
@@ -397,22 +398,22 @@ export function FirstChatFreeModal({
                           ☉ Su 14° • ☿ Me
                         </text>
                         <text x="150" y="92" fontSize="9.5" textAnchor="middle" fill="#78350f" className="dark:fill-amber-300 font-medium">
-                          Simha ♌
+                          Simha
                         </text>
 
                         {/* H2 (Top Left) */}
                         <text x="75" y="45" fontSize="10" textAnchor="middle">
-                          2 ♍
+                          2
                         </text>
 
                         {/* H3 (Upper Left) */}
                         <text x="40" y="80" fontSize="10" textAnchor="middle">
-                          3 ♎
+                          3
                         </text>
 
                         {/* H4 (Left Center Diamond): Moon */}
                         <text x="78" y="145" fontSize="10" textAnchor="middle" fill="#d97706">
-                          4 ♏
+                          4
                         </text>
                         <text x="78" y="162" fontSize="11" textAnchor="middle" fontWeight="bold">
                           ☽ Mo 22°
@@ -420,17 +421,17 @@ export function FirstChatFreeModal({
 
                         {/* H5 (Lower Left): Ketu */}
                         <text x="40" y="230" fontSize="10" textAnchor="middle">
-                          5 ♐ ☋ Ke
+                          5 ☋ Ke
                         </text>
 
                         {/* H6 (Bottom Left) */}
                         <text x="75" y="265" fontSize="10" textAnchor="middle">
-                          6 ♑
+                          6
                         </text>
 
                         {/* H7 (Bottom Center Diamond): Venus */}
                         <text x="150" y="215" fontSize="10" textAnchor="middle" fill="#d97706">
-                          7 ♒
+                          7
                         </text>
                         <text x="150" y="235" fontSize="11" textAnchor="middle" fontWeight="bold">
                           ♀ Ve 09°
@@ -438,17 +439,17 @@ export function FirstChatFreeModal({
 
                         {/* H8 (Bottom Right) */}
                         <text x="225" y="265" fontSize="10" textAnchor="middle">
-                          8 ♓
+                          8
                         </text>
 
                         {/* H9 (Lower Right): Jupiter Exalted */}
                         <text x="255" y="225" fontSize="10" textAnchor="middle" fontWeight="bold" fill="#b45309" className="dark:fill-amber-300">
-                          9 ♈ ♃ Ju
+                          9 ♃ Ju
                         </text>
 
                         {/* H10 (Right Center Diamond): Mars Digbala */}
                         <text x="222" y="145" fontSize="10" textAnchor="middle" fill="#d97706">
-                          10 ♉
+                          10
                         </text>
                         <text x="222" y="162" fontSize="11" textAnchor="middle" fontWeight="bold">
                           ♂ Ma 28°
@@ -456,12 +457,12 @@ export function FirstChatFreeModal({
 
                         {/* H11 (Upper Right): Saturn & Rahu */}
                         <text x="255" y="80" fontSize="10" textAnchor="middle" fontWeight="bold">
-                          11 ♊ ♄ • ☊
+                          11 ♄ • ☊
                         </text>
 
                         {/* H12 (Top Right) */}
                         <text x="225" y="45" fontSize="10" textAnchor="middle">
-                          12 ♋
+                          12
                         </text>
                       </g>
                     </svg>
@@ -490,7 +491,10 @@ export function FirstChatFreeModal({
                   <div className="w-full bg-amber-50/60 dark:bg-amber-950/20 rounded-xl p-3 border border-amber-200/60 dark:border-amber-500/20 space-y-2.5 my-1">
                     <div className="flex items-center justify-between text-xs font-semibold">
                       <span className="text-stone-700 dark:text-stone-200">Navamsha Lagna</span>
-                      <span className="text-amber-700 dark:text-amber-300 font-bold">Sagittarius (Dhanu ♐)</span>
+                      <span className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 font-bold">
+                        <ZodiacSign sign="sagittarius" className="size-7" />
+                        Sagittarius (Dhanu)
+                      </span>
                     </div>
                     <div className="flex items-center justify-between text-xs font-semibold">
                       <span className="text-stone-700 dark:text-stone-200">Venus Dignity</span>

@@ -4,6 +4,7 @@ import * as React from "react";
 import type { KPPlanetDetail, KPCuspDetail } from "@/types";
 import { Download, Eye, Sparkles } from "lucide-react";
 import { translateKPPlanet, toLocalizedDigits } from "@/lib/kp-translations";
+import { ZodiacSignSvg } from "@/components/astro/zodiac-sign";
 import { EastChartLines, HouseLabels, NorthChartLines, SignNumber, type HouseLabel } from "./chart-house-labels";
 import {
   EAST_SIGN_FONT,
@@ -37,7 +38,6 @@ const ZODIAC_NAMES_EN = [
   "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"
 ];
 
-const ZODIAC_SYMBOLS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
 
 const NAKSHATRAS_27 = [
   "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashira", "Ardra",
@@ -395,17 +395,7 @@ export function KPChartViewer({
             <g key={`sign-spoke-${sign}`}>
               <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#94a3b8" strokeWidth="1.5" />
               <line x1={cx} y1={cy} x2={x1} y2={y1} stroke="#e2e8f0" strokeDasharray="2,3" />
-              <text
-                x={gx}
-                y={gy}
-                fontSize="18"
-                fill="#94a3b8"
-                textAnchor="middle"
-                dominantBaseline="central"
-                className="opacity-60"
-              >
-                {ZODIAC_SYMBOLS[i]}
-              </text>
+              <ZodiacSignSvg sign={i} x={gx} y={gy} size={34} />
             </g>
           );
         })}

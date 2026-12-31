@@ -39,6 +39,7 @@ import type {
   UserProfile,
   UserPublic,
 } from "@/types";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 const RASHI_OPTIONS: Array<{ value: number; en: string; bn: string; hi: string }> = [
   { value: 1, en: "1. Aries (Mesha)", bn: "১. মেষ (Aries)", hi: "1. मेष (Aries)" },
@@ -1133,7 +1134,8 @@ export default function LiveGocharPage() {
                     key={`${ing.planet}-${ing.at}-${idx}`}
                     className="rounded-xl border border-amber-200/70 bg-amber-50/30 p-3 flex items-center justify-between gap-3"
                   >
-                    <div>
+                    <ZodiacSign sign={ing.to_sign_name} className="size-11" />
+                    <div className="min-w-0 flex-1">
                       <div className="text-xs font-bold text-[#2D1A10]">
                         {pickLang(ing.planet, ing.planet_bn, ing.planet_hi)} →{" "}
                         {pickLang(ing.to_sign_name, ing.to_sign_bn, ing.to_sign_hi)}

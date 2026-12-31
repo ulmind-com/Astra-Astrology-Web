@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { astrologyApi } from "@/lib/api";
 import { useLanguage } from "@/providers/language-provider";
 import type { DailyHoroscopeResult, DailySignHoroscope } from "@/types";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 import initialTeaserData from "./initial-horoscope-teaser.json";
 
 const INITIAL_ZODIAC_TEASER = initialTeaserData as unknown as DailyHoroscopeResult;
@@ -31,7 +31,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "মেষ",
     hindiName: "मेष",
     sanskrit: "Mesha",
-    image: "/images/zodiac/medallions/aries.png",
+    image: "/images/zodiac/signs/aries.webp",
   },
   {
     id: "taurus",
@@ -40,7 +40,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "বৃষ",
     hindiName: "वृषभ",
     sanskrit: "Vrishabha",
-    image: "/images/zodiac/medallions/taurus.png",
+    image: "/images/zodiac/signs/taurus.webp",
   },
   {
     id: "gemini",
@@ -49,7 +49,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "মিথুন",
     hindiName: "मिथुन",
     sanskrit: "Mithuna",
-    image: "/images/zodiac/medallions/gemini.png",
+    image: "/images/zodiac/signs/gemini.webp",
   },
   {
     id: "cancer",
@@ -58,7 +58,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "কর্কট",
     hindiName: "कर्क",
     sanskrit: "Karka",
-    image: "/images/zodiac/medallions/cancer.png",
+    image: "/images/zodiac/signs/cancer.webp",
   },
   {
     id: "leo",
@@ -67,7 +67,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "সিংহ",
     hindiName: "सिंह",
     sanskrit: "Simha",
-    image: "/images/zodiac/medallions/leo.png",
+    image: "/images/zodiac/signs/leo.webp",
   },
   {
     id: "virgo",
@@ -76,7 +76,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "কন্যা",
     hindiName: "कन्या",
     sanskrit: "Kanya",
-    image: "/images/zodiac/medallions/virgo.png",
+    image: "/images/zodiac/signs/virgo.webp",
   },
   {
     id: "libra",
@@ -85,7 +85,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "তুলা",
     hindiName: "तुला",
     sanskrit: "Tula",
-    image: "/images/zodiac/medallions/libra.png",
+    image: "/images/zodiac/signs/libra.webp",
   },
   {
     id: "scorpio",
@@ -94,7 +94,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "বৃশ্চিক",
     hindiName: "वृश्चिक",
     sanskrit: "Vrishchika",
-    image: "/images/zodiac/medallions/scorpio.png",
+    image: "/images/zodiac/signs/scorpio.webp",
   },
   {
     id: "sagittarius",
@@ -103,7 +103,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "ধনু",
     hindiName: "धनु",
     sanskrit: "Dhanu",
-    image: "/images/zodiac/medallions/sagittarius.png",
+    image: "/images/zodiac/signs/sagittarius.webp",
   },
   {
     id: "capricorn",
@@ -112,7 +112,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "মকর",
     hindiName: "मकर",
     sanskrit: "Makara",
-    image: "/images/zodiac/medallions/capricorn.png",
+    image: "/images/zodiac/signs/capricorn.webp",
   },
   {
     id: "aquarius",
@@ -121,7 +121,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "কুম্ভ",
     hindiName: "कुंभ",
     sanskrit: "Kumbha",
-    image: "/images/zodiac/medallions/aquarius.png",
+    image: "/images/zodiac/signs/aquarius.webp",
   },
   {
     id: "pisces",
@@ -130,7 +130,7 @@ const ZODIAC_SIGNS: ZodiacSignItem[] = [
     bengaliName: "মীন",
     hindiName: "मीन",
     sanskrit: "Meena",
-    image: "/images/zodiac/medallions/pisces.png",
+    image: "/images/zodiac/signs/pisces.webp",
   },
 ];
 
@@ -397,22 +397,14 @@ export function AstrologyPredictionZodiac() {
                   selected ? "scale-105" : "hover:-translate-y-1.5"
                 }`}
               >
-                {/* Circular Golden Ring Container */}
-                <div
-                  className={`relative size-20 sm:size-22 md:size-24 rounded-full border flex items-center justify-center p-2.5 sm:p-3 transition-all duration-300 ${
+                <ZodiacSign
+                  sign={sign.id}
+                  className={`size-20 sm:size-22 md:size-24 transition-all duration-300 ${
                     selected
-                      ? "border-amber-500 bg-amber-50/90 ring-4 ring-amber-400/35 shadow-[0_0_24px_rgba(245,158,11,0.35)]"
-                      : "border-amber-300/80 bg-gradient-to-b from-amber-50/40 via-white to-amber-50/20 shadow-xs group-hover:border-amber-400 group-hover:shadow-[0_8px_20px_rgba(245,158,11,0.22)] group-hover:bg-amber-50/60"
+                      ? "border-amber-500 ring-4 ring-amber-400/35 shadow-[0_0_24px_rgba(245,158,11,0.35)]"
+                      : "border-amber-300/80 group-hover:border-amber-400 group-hover:shadow-[0_8px_20px_rgba(245,158,11,0.22)]"
                   }`}
-                >
-                  <Image
-                    src={sign.image}
-                    alt={sign.name}
-                    width={80}
-                    height={80}
-                    className="size-14 sm:size-16 md:size-17 object-contain transform transition-transform duration-300 group-hover:scale-110 drop-shadow-xs"
-                  />
-                </div>
+                />
 
                 {/* Sign Name */}
                 <span
@@ -437,15 +429,7 @@ export function AstrologyPredictionZodiac() {
           {/* Top row: identity + date pill */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200/80 pb-5">
             <div className="flex items-center gap-3.5 sm:gap-4">
-              <div className="size-16 sm:size-18 rounded-full border border-amber-300/90 bg-amber-50/80 p-2 shadow-sm flex items-center justify-center shrink-0">
-                <Image
-                  src={activeMeta.image}
-                  alt={activeMeta.name}
-                  width={64}
-                  height={64}
-                  className="size-12 sm:size-14 object-contain"
-                />
-              </div>
+              <ZodiacSign sign={activeMeta.id} className="size-16 border-amber-300/90 sm:size-18" />
               <div>
                 <div className="flex items-baseline gap-2">
                   <h3 className="text-xl sm:text-2xl font-bold text-[#1d1a1c]">

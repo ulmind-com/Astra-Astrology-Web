@@ -2,8 +2,8 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 interface ZodiacSign {
   id: string;
@@ -276,18 +276,10 @@ export function ZodiacSideScroll() {
               >
                 {/* Top: Modern Illustrated Mascot & Element Badge */}
                 <div className="flex items-center justify-between">
-                  <div
-                    className={`flex size-14 items-center justify-center rounded-2xl border p-1 shadow-sm transition-transform duration-300 group-hover:scale-110 ${style.symbolBg}`}
-                  >
-                    <Image
-                      src={`/images/zodiac/medallions/${sign.id}.png`}
-                      alt={sign.name}
-                      width={48}
-                      height={48}
-                      className="size-11 object-contain drop-shadow-xs"
-                      unoptimized
-                    />
-                  </div>
+                  <ZodiacSign
+                    sign={sign.id}
+                    className="size-16 transition-transform duration-300 group-hover:scale-110"
+                  />
                   <span
                     className={`rounded-full px-2.5 py-0.5 text-2xs font-bold uppercase tracking-wider border ${style.badge}`}
                   >

@@ -102,6 +102,7 @@ import type {
   KundliMatchingPayload,
   KundliMatchingResult,
 } from "@/types";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 // Decorative Gold Diamond Divider matching Astra Aesthetics
 function GoldDiamondDivider({ className = "" }: { className?: string }) {
@@ -116,21 +117,6 @@ function GoldDiamondDivider({ className = "" }: { className?: string }) {
 }
 
 // Zodiac Glyphs Map
-const ZODIAC_SYMBOLS_MAP: Record<string, string> = {
-  Aries: "♈",
-  Taurus: "♉",
-  Gemini: "♊",
-  Cancer: "♋",
-  Leo: "♌",
-  Virgo: "♍",
-  Libra: "♎",
-  Scorpio: "♏",
-  Sagittarius: "♐",
-  Capricorn: "♑",
-  Aquarius: "♒",
-  Pisces: "♓",
-};
-
 interface PersonFormState {
   name: string;
   gender: "male" | "female" | "other";
@@ -1879,7 +1865,7 @@ export default function KundliMatchingPage() {
                   <div className="px-5 py-2.5 flex justify-between items-center">
                     <span className="text-slate-500">{t.janamRashi}</span>
                     <span className="font-semibold text-slate-900 flex items-center gap-1.5">
-                      <span>{ZODIAC_SYMBOLS_MAP[result.groom.janam_rasi] || "♈"}</span>
+                      <ZodiacSign sign={result.groom.janam_rasi} className="size-9" />
                       <span>{translateRashiName(result.groom.janam_rasi, language)}</span>
                     </span>
                   </div>
@@ -1941,7 +1927,7 @@ export default function KundliMatchingPage() {
                   <div className="px-5 py-2.5 flex justify-between items-center">
                     <span className="text-slate-500">{t.janamRashi}</span>
                     <span className="font-semibold text-slate-900 flex items-center gap-1.5">
-                      <span>{ZODIAC_SYMBOLS_MAP[result.bride.janam_rasi] || "♍"}</span>
+                      <ZodiacSign sign={result.bride.janam_rasi} className="size-9" />
                       <span>{translateRashiName(result.bride.janam_rasi, language)}</span>
                     </span>
                   </div>

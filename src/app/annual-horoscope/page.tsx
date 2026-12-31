@@ -57,7 +57,6 @@ import {
   type PlanetId,
   planetTitle,
   signIndexOf,
-  ZODIAC_MEDALLIONS,
 } from "@/components/annual/planet-art";
 import { OrbitLoaderModal, PlanetHero } from "@/components/annual/planet-visuals";
 import { inferPlaceWithTimezone, saveReportPrefill } from "@/lib/report-prefill";
@@ -72,6 +71,7 @@ import type {
   AnnualYearAhead,
   AstrologyLanguage,
 } from "@/types";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 type TabKey = "year" | "months" | "planets" | "remedies";
 
@@ -793,7 +793,6 @@ export default function AnnualHoroscopePage() {
             {/* Three Orbiting Zodiac Medallions */}
             <div className="mt-6 grid grid-cols-3 gap-3 max-w-md">
               {resultSigns.map((s, idx) => {
-                const medallion = s.idx != null ? ZODIAC_MEDALLIONS[s.idx] : null;
                 return (
                   <motion.div
                     key={s.label}
@@ -802,14 +801,9 @@ export default function AnnualHoroscopePage() {
                     transition={{ delay: 0.2 + idx * 0.1, type: "spring", stiffness: 200, damping: 18 }}
                     className="flex flex-col items-center text-center"
                   >
-                    {medallion && (
+                    {s.idx != null && (
                       <SignOrbitMedallion size={66} turnSeconds={13 + idx * 4}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={medallion.icon}
-                          alt={s.name}
-                          className="h-11 w-11 rounded-full object-contain"
-                        />
+                        <ZodiacSign sign={s.idx} className="size-11" />
                       </SignOrbitMedallion>
                     )}
                     <span className="mt-1.5 text-2xs text-white/75">{s.label}</span>

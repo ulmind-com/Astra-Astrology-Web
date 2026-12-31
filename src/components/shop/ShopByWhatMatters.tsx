@@ -15,6 +15,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useLanguage } from "@/providers/language-provider";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 interface Props {
   activeTab?: string;
@@ -89,18 +90,18 @@ export function ShopByWhatMatters({ onSelectFilter }: Props) {
   ];
 
   const rashis = [
-    { id: "aries", name_bn: "মেষ (Aries)", symbol: "♈", stone: "Red Coral & Carnelian" },
-    { id: "taurus", name_bn: "বৃষ (Taurus)", symbol: "♉", stone: "Rose Quartz & Diamond" },
-    { id: "gemini", name_bn: "মিথুন (Gemini)", symbol: "♊", stone: "Emerald & Agate" },
-    { id: "cancer", name_bn: "কর্কট (Cancer)", symbol: "♋", stone: "Moonstone & Pearl" },
-    { id: "leo", name_bn: "সিংহ (Leo)", symbol: "♌", stone: "Sunstone & Pyrite" },
-    { id: "virgo", name_bn: "কন্যা (Virgo)", symbol: "♍", stone: "Green Jade & Peridot" },
-    { id: "libra", name_bn: "তুলা (Libra)", symbol: "♎", stone: "Opal & Rose Quartz" },
-    { id: "scorpio", name_bn: "বৃশ্চিক (Scorpio)", symbol: "♏", stone: "Black Obsidian & Coral" },
-    { id: "sagittarius", name_bn: "ধনু (Sagittarius)", symbol: "♐", stone: "Yellow Topaz & Citrine" },
-    { id: "capricorn", name_bn: "মকর (Capricorn)", symbol: "♑", stone: "Blue Sapphire & 7-Mukhi" },
-    { id: "aquarius", name_bn: "কুম্ভ (Aquarius)", symbol: "♒", stone: "Amethyst & Karungali" },
-    { id: "pisces", name_bn: "মীন (Pisces)", symbol: "♓", stone: "Aquamarine & 5-Mukhi" },
+    { id: "aries", name_bn: "মেষ (Aries)", stone: "Red Coral & Carnelian" },
+    { id: "taurus", name_bn: "বৃষ (Taurus)", stone: "Rose Quartz & Diamond" },
+    { id: "gemini", name_bn: "মিথুন (Gemini)", stone: "Emerald & Agate" },
+    { id: "cancer", name_bn: "কর্কট (Cancer)", stone: "Moonstone & Pearl" },
+    { id: "leo", name_bn: "সিংহ (Leo)", stone: "Sunstone & Pyrite" },
+    { id: "virgo", name_bn: "কন্যা (Virgo)", stone: "Green Jade & Peridot" },
+    { id: "libra", name_bn: "তুলা (Libra)", stone: "Opal & Rose Quartz" },
+    { id: "scorpio", name_bn: "বৃশ্চিক (Scorpio)", stone: "Black Obsidian & Coral" },
+    { id: "sagittarius", name_bn: "ধনু (Sagittarius)", stone: "Yellow Topaz & Citrine" },
+    { id: "capricorn", name_bn: "মকর (Capricorn)", stone: "Blue Sapphire & 7-Mukhi" },
+    { id: "aquarius", name_bn: "কুম্ভ (Aquarius)", stone: "Amethyst & Karungali" },
+    { id: "pisces", name_bn: "মীন (Pisces)", stone: "Aquamarine & 5-Mukhi" },
   ];
 
   const planets = [
@@ -166,7 +167,7 @@ export function ShopByWhatMatters({ onSelectFilter }: Props) {
               : "border-transparent text-stone-500 hover:text-stone-800"
           }`}
         >
-          {language === "bn" ? "♈ রাশি ভিত্তিক (By Rashi)" : "♈ By Zodiac"}
+          {language === "bn" ? "রাশি ভিত্তিক (By Rashi)" : "By Zodiac"}
         </button>
         <button
           type="button"
@@ -242,7 +243,7 @@ export function ShopByWhatMatters({ onSelectFilter }: Props) {
               className="text-left rounded-2xl border border-stone-200 bg-stone-50 hover:bg-amber-50/60 hover:border-amber-400 p-3.5 transition-all cursor-pointer group"
             >
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-xl text-amber-700 font-serif">{r.symbol}</span>
+                <ZodiacSign sign={r.id} className="size-10" />
                 <span className="font-bold text-xs text-stone-900 group-hover:text-amber-800">
                   {r.name_bn}
                 </span>

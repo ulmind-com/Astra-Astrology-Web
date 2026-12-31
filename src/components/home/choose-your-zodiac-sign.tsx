@@ -1,10 +1,10 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { useLanguage } from "@/providers/language-provider";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 export interface ZodiacSignMeta {
   id: string;
@@ -25,7 +25,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "मेष",
     sanskrit: "Mesha",
     dates: "Mar 21 - Apr 19",
-    icon: "/images/zodiac/medallions/aries.png",
+    icon: "/images/zodiac/signs/aries.webp",
     element: "Fire",
   },
   {
@@ -35,7 +35,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "वृषभ",
     sanskrit: "Vrishabha",
     dates: "Apr 20 - May 20",
-    icon: "/images/zodiac/medallions/taurus.png",
+    icon: "/images/zodiac/signs/taurus.webp",
     element: "Earth",
   },
   {
@@ -45,7 +45,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "मिथुन",
     sanskrit: "Mithuna",
     dates: "May 21 - Jun 21",
-    icon: "/images/zodiac/medallions/gemini.png",
+    icon: "/images/zodiac/signs/gemini.webp",
     element: "Air",
   },
   {
@@ -55,7 +55,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "कर्क",
     sanskrit: "Karka",
     dates: "Jun 22 - Jul 22",
-    icon: "/images/zodiac/medallions/cancer.png",
+    icon: "/images/zodiac/signs/cancer.webp",
     element: "Water",
   },
   {
@@ -65,7 +65,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "सिंह",
     sanskrit: "Simha",
     dates: "Jul 23 - Aug 22",
-    icon: "/images/zodiac/medallions/leo.png",
+    icon: "/images/zodiac/signs/leo.webp",
     element: "Fire",
   },
   {
@@ -75,7 +75,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "कन्या",
     sanskrit: "Kanya",
     dates: "Aug 23 - Sept 22",
-    icon: "/images/zodiac/medallions/virgo.png",
+    icon: "/images/zodiac/signs/virgo.webp",
     element: "Earth",
   },
   {
@@ -85,7 +85,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "तुला",
     sanskrit: "Tula",
     dates: "Sept 23 - Oct 23",
-    icon: "/images/zodiac/medallions/libra.png",
+    icon: "/images/zodiac/signs/libra.webp",
     element: "Air",
   },
   {
@@ -95,7 +95,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "वृश्चिक",
     sanskrit: "Vrishchika",
     dates: "Oct 24 - Nov 22",
-    icon: "/images/zodiac/medallions/scorpio.png",
+    icon: "/images/zodiac/signs/scorpio.webp",
     element: "Water",
   },
   {
@@ -105,7 +105,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "धनु",
     sanskrit: "Dhanu",
     dates: "Nov 23 - Dec 21",
-    icon: "/images/zodiac/medallions/sagittarius.png",
+    icon: "/images/zodiac/signs/sagittarius.webp",
     element: "Fire",
   },
   {
@@ -115,7 +115,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "मकर",
     sanskrit: "Makara",
     dates: "Dec 22 - Jan 19",
-    icon: "/images/zodiac/medallions/capricorn.png",
+    icon: "/images/zodiac/signs/capricorn.webp",
     element: "Earth",
   },
   {
@@ -125,7 +125,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "कुंभ",
     sanskrit: "Kumbha",
     dates: "Jan 20 - Feb 18",
-    icon: "/images/zodiac/medallions/aquarius.png",
+    icon: "/images/zodiac/signs/aquarius.webp",
     element: "Air",
   },
   {
@@ -135,7 +135,7 @@ export const ZODIAC_SIGNS_DATA: ZodiacSignMeta[] = [
     hindiName: "मीन",
     sanskrit: "Meena",
     dates: "Feb 19 - Mar 20",
-    icon: "/images/zodiac/medallions/pisces.png",
+    icon: "/images/zodiac/signs/pisces.webp",
     element: "Water",
   },
 ];
@@ -181,24 +181,14 @@ export function ChooseYourZodiacSign({ className = "", onSelectSign, selectedSig
                   isSelected ? "scale-105" : "hover:-translate-y-1.5"
                 }`}
               >
-                {/* Circular Golden Ring Container (Exact Screenshot Style) */}
-                <div
-                  className={`relative size-20 sm:size-22 md:size-24 rounded-full border flex items-center justify-center p-2.5 sm:p-3 transition-all duration-300 ${
+                <ZodiacSign
+                  sign={sign.id}
+                  className={`size-20 sm:size-22 md:size-24 transition-all duration-300 ${
                     isSelected
-                      ? "border-amber-500 bg-amber-50/80 ring-4 ring-amber-400/30 shadow-[0_0_24px_rgba(245,158,11,0.35)]"
-                      : "border-amber-300/80 bg-gradient-to-b from-amber-50/40 via-white to-amber-50/20 shadow-xs group-hover:border-amber-400 group-hover:shadow-[0_8px_20px_rgba(245,158,11,0.22)] group-hover:bg-amber-50/60"
+                      ? "border-amber-500 ring-4 ring-amber-400/35 shadow-[0_0_24px_rgba(245,158,11,0.35)]"
+                      : "border-amber-300/80 group-hover:border-amber-400 group-hover:shadow-[0_8px_20px_rgba(245,158,11,0.22)]"
                   }`}
-                >
-                  <Image
-                    src={sign.icon}
-                    alt={sign.name}
-                    width={80}
-                    height={80}
-                    priority={false}
-                    className="size-14 sm:size-16 md:size-17 object-contain transform transition-transform duration-300 group-hover:scale-110 drop-shadow-xs"
-                    unoptimized
-                  />
-                </div>
+                />
 
                 {/* Sign Name */}
                 <span

@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 
 import { useLanguage } from "@/providers/language-provider";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 interface SacredSpecificationsGridProps {
   rulingPlanet?: string | null;
@@ -803,9 +804,7 @@ export function SacredSpecificationsGrid({
                 }`}
               >
                 <div className="flex items-center justify-between w-full">
-                  <span className={`text-base font-bold ${isSelected ? "text-amber-200" : "text-amber-700"}`}>
-                    {rashi.symbol}
-                  </span>
+                  <ZodiacSign sign={rashi.key} className="size-10" />
                   {recommended && (
                     <span
                       className={`text-4xs font-black px-1.5 py-0.5 rounded-full ${
@@ -853,9 +852,7 @@ export function SacredSpecificationsGrid({
             </button>
 
             <div className="flex items-center gap-2">
-              <span className="size-8 rounded-xl bg-amber-500 text-white font-bold text-lg flex items-center justify-center">
-                {selectedRashi.symbol}
-              </span>
+              <ZodiacSign sign={selectedRashi.key} className="size-12" />
               <div>
                 <h5 className="font-bold text-sm text-stone-900">
                   {isBn ? `${selectedRashi.nameBn} রাশির জন্য কেন এটি সর্বশ্রেষ্ঠ?` : `Why it's best for ${selectedRashi.nameEn}?`}

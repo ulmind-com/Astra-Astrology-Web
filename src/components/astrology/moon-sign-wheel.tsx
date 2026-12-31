@@ -4,6 +4,7 @@ import * as React from "react";
 import { Sparkles } from "lucide-react";
 import type { AstrologyLanguage } from "@/types";
 import { translatePlanetName, translateRashiName } from "@/lib/kundli-translations";
+import { ZodiacSign, ZodiacSignSvg } from "@/components/astro/zodiac-sign";
 
 interface MoonSignWheelProps {
   activeRashiIndex?: number | null;
@@ -13,18 +14,18 @@ interface MoonSignWheelProps {
 }
 
 const ZODIAC_SIGNS = [
-  { index: 0, name: "Aries", hindi: "Mesha", symbol: "♈", lord: "Mars", element: "Fire" },
-  { index: 1, name: "Taurus", hindi: "Vrisha", symbol: "♉", lord: "Venus", element: "Earth" },
-  { index: 2, name: "Gemini", hindi: "Mithuna", symbol: "♊", lord: "Mercury", element: "Air" },
-  { index: 3, name: "Cancer", hindi: "Karka", symbol: "♋", lord: "Moon", element: "Water" },
-  { index: 4, name: "Leo", hindi: "Simha", symbol: "♌", lord: "Sun", element: "Fire" },
-  { index: 5, name: "Virgo", hindi: "Kanya", symbol: "♍", lord: "Mercury", element: "Earth" },
-  { index: 6, name: "Libra", hindi: "Tula", symbol: "♎", lord: "Venus", element: "Air" },
-  { index: 7, name: "Scorpio", hindi: "Vrischika", symbol: "♏", lord: "Mars", element: "Water" },
-  { index: 8, name: "Sagittarius", hindi: "Dhanu", symbol: "♐", lord: "Jupiter", element: "Fire" },
-  { index: 9, name: "Capricorn", hindi: "Makara", symbol: "♑", lord: "Saturn", element: "Earth" },
-  { index: 10, name: "Aquarius", hindi: "Kumbha", symbol: "♒", lord: "Saturn", element: "Air" },
-  { index: 11, name: "Pisces", hindi: "Meena", symbol: "♓", lord: "Jupiter", element: "Water" },
+  { index: 0, name: "Aries", hindi: "Mesha", lord: "Mars", element: "Fire" },
+  { index: 1, name: "Taurus", hindi: "Vrisha", lord: "Venus", element: "Earth" },
+  { index: 2, name: "Gemini", hindi: "Mithuna", lord: "Mercury", element: "Air" },
+  { index: 3, name: "Cancer", hindi: "Karka", lord: "Moon", element: "Water" },
+  { index: 4, name: "Leo", hindi: "Simha", lord: "Sun", element: "Fire" },
+  { index: 5, name: "Virgo", hindi: "Kanya", lord: "Mercury", element: "Earth" },
+  { index: 6, name: "Libra", hindi: "Tula", lord: "Venus", element: "Air" },
+  { index: 7, name: "Scorpio", hindi: "Vrischika", lord: "Mars", element: "Water" },
+  { index: 8, name: "Sagittarius", hindi: "Dhanu", lord: "Jupiter", element: "Fire" },
+  { index: 9, name: "Capricorn", hindi: "Makara", lord: "Saturn", element: "Earth" },
+  { index: 10, name: "Aquarius", hindi: "Kumbha", lord: "Saturn", element: "Air" },
+  { index: 11, name: "Pisces", hindi: "Meena", lord: "Jupiter", element: "Water" },
 ];
 
 const NAKSHATRAS = [
@@ -223,20 +224,8 @@ export function MoonSignWheel({
                   strokeWidth={isSignActive ? "2" : "1"}
                 />
 
-                {/* Glyph Symbol */}
-                <text
-                  x={ix}
-                  y={iy}
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  className={`text-base font-bold ${
-                    isSignActive || isHovered
-                      ? "fill-brand-600 dark:fill-brand-400 font-extrabold"
-                      : "fill-foreground/80"
-                  }`}
-                >
-                  {sign.symbol}
-                </text>
+                {/* Sign picture */}
+                <ZodiacSignSvg sign={i} x={ix} y={iy} size={isSignActive || isHovered ? 48 : 42} />
 
                 {/* Sign Label */}
                 <text
@@ -326,8 +315,8 @@ export function MoonSignWheel({
 
         {/* Center Pill Display on Hover / Selection */}
         {currentSign && (
-          <div className="absolute left-1/2 -bottom-4 -translate-x-1/2 rounded-full border border-brand-500/40 bg-card/95 backdrop-blur-md px-4 py-1.5 shadow-md flex items-center gap-2 text-xs">
-            <span className="text-amber-500 font-bold">{currentSign.symbol}</span>
+          <div className="absolute left-1/2 -bottom-4 -translate-x-1/2 whitespace-nowrap rounded-full border border-brand-500/40 bg-white py-1.5 pl-2 pr-4 shadow-md flex items-center gap-2 text-xs">
+            <ZodiacSign sign={currentSign.index} className="size-8" />
             <span className="font-bold text-foreground">
               {language === "bn"
                 ? `${translateRashiName(currentSign.name, "bn")} (${currentSign.name})`

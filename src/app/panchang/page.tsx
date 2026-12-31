@@ -50,6 +50,7 @@ import {
 import { CelestialZodiacHalo } from "@/components/astro/celestial-zodiac-halo";
 import { cn } from "@/lib/utils";
 import type { HoraItem, ChoghadiyaItem } from "@/types";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 type Lang = "en" | "bn" | "hi";
 
@@ -396,6 +397,7 @@ export default function PanchangPage() {
                 <div className="flex flex-wrap items-center gap-2.5 pt-2">
                   <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-amber-400/20 px-3 py-1 text-xs text-amber-200">
                     <Sun className="size-3.5 text-amber-400" />
+                    <ZodiacSign sign={horoscopeData.sun_sign} className="size-6 border-0" />
                     <span>
                       {pick(lang, "Sun: ", "সূর্য: ", "सूर्य: ")}
                       <strong className="text-amber-100 font-bold">{horoscopeData.sun_sign}</strong>
@@ -404,6 +406,7 @@ export default function PanchangPage() {
 
                   <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-sky-400/20 px-3 py-1 text-xs text-sky-200">
                     <Moon className="size-3.5 text-sky-400" />
+                    <ZodiacSign sign={horoscopeData.moon_sign} className="size-6 border-0" />
                     <span>
                       {pick(lang, "Moon: ", "চন্দ্র: ", "चंद्र: ")}
                       <strong className="text-sky-100 font-bold">
@@ -1798,7 +1801,8 @@ export default function PanchangPage() {
                                 : "bg-slate-50/70 border-slate-200"
                             )}
                           >
-                            <div>
+                            <ZodiacSign sign={lag.sign_name} className="size-10" />
+                            <div className="min-w-0 flex-1">
                               <span className="font-bold text-slate-900 block">
                                 {lag.sign_name}
                               </span>

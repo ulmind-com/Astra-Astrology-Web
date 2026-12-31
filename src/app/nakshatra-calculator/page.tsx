@@ -104,6 +104,7 @@ import type {
   UserProfile,
   UserPublic,
 } from "@/types";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 export default function NakshatraCalculatorPage() {
   const router = useRouter();
@@ -1225,7 +1226,9 @@ export default function NakshatraCalculatorPage() {
                     </span>
                   </h2>
 
-                  <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-xl">
+                  <div className="mt-3 flex items-center gap-3">
+                    <ZodiacSign sign={result.rashi_name_en} className="size-12" />
+                  <p className="text-sm sm:text-base text-slate-300 max-w-xl">
                     {language === "bn" ? (
                       <>
                         চন্দ্রের অবস্থান: <strong className="text-amber-300">{activeRashiName}</strong> রাশিতে{" "}
@@ -1243,6 +1246,7 @@ export default function NakshatraCalculatorPage() {
                       </>
                     )}
                   </p>
+                  </div>
 
                   {/* Auspicious Badges Strip */}
                   <div className="mt-4 flex flex-wrap items-center gap-2">

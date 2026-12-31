@@ -93,6 +93,7 @@ import type {
   UserProfile,
   UserPublic,
 } from "@/types";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 export default function RashiCalculatorPage() {
   // Auth & Profile hooks for dynamic data fetching
@@ -1113,9 +1114,7 @@ export default function RashiCalculatorPage() {
 
               {/* Big Sign Symbol & Typography */}
               <div className="flex flex-col items-center justify-center">
-                <div className="size-20 sm:size-24 rounded-3xl bg-gradient-to-br from-indigo-700 via-purple-700 to-indigo-900 flex items-center justify-center text-4xl sm:text-5xl text-white shadow-lg shadow-indigo-500/25 border-2 border-white/40 mb-3">
-                  <span>{result.rashi_symbol}</span>
-                </div>
+                <ZodiacSign sign={result.rashi_index} className="mb-3 size-24 border-2 border-amber-300 shadow-md sm:size-28" />
 
                 <h2 className="font-display text-3xl sm:text-5xl font-black text-ink-950 tracking-tight">
                   {language === "bn"
@@ -1222,6 +1221,7 @@ export default function RashiCalculatorPage() {
                   {t.ascendantLagna}
                 </p>
                 <p className="mt-1 font-display text-base sm:text-lg font-black text-ink-950">
+                  <ZodiacSign sign={result.ascendant_rashi_name_en} className="mr-2 size-8 align-middle" />
                   {translateRashiName(result.ascendant_rashi_name_en, language)}
                 </p>
                 <span className="text-3xs font-mono font-bold text-amber-700">

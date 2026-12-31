@@ -57,6 +57,7 @@ import type {
   ChoghadiyaItem,
   BiorhythmHour,
 } from "@/types";
+import { ZodiacSign } from "@/components/astro/zodiac-sign";
 
 const PLANET_LOCAL_MAP: Record<string, { bn: string; hi: string }> = {
   Sun: { bn: "সূর্য", hi: "सूर्य" },
@@ -113,18 +114,18 @@ function localizeSeverity(sev: string | undefined, lang: string): string {
 
 // 12 Zodiac signs metadata (with modern illustrated colorful icons)
 const ZODIAC_LIST = [
-  { id: "aries", index: 0, en: "Aries", bn: "মেষ", hi: "मेष", sa: "Mesha", symbol: "♈", element: "Fire", ruler: "Mars", icon: "/images/zodiac/medallions/aries.png" },
-  { id: "taurus", index: 1, en: "Taurus", bn: "বৃষ", hi: "वृष", sa: "Vrishabha", symbol: "♉", element: "Earth", ruler: "Venus", icon: "/images/zodiac/medallions/taurus.png" },
-  { id: "gemini", index: 2, en: "Gemini", bn: "মিথুন", hi: "मिथुन", sa: "Mithuna", symbol: "♊", element: "Air", ruler: "Mercury", icon: "/images/zodiac/medallions/gemini.png" },
-  { id: "cancer", index: 3, en: "Cancer", bn: "কর্কট", hi: "कर्क", sa: "Karka", symbol: "♋", element: "Water", ruler: "Moon", icon: "/images/zodiac/medallions/cancer.png" },
-  { id: "leo", index: 4, en: "Leo", bn: "সিংহ", hi: "सिंह", sa: "Simha", symbol: "♌", element: "Fire", ruler: "Sun", icon: "/images/zodiac/medallions/leo.png" },
-  { id: "virgo", index: 5, en: "Virgo", bn: "কন্যা", hi: "कन्या", sa: "Kanya", symbol: "♍", element: "Earth", ruler: "Mercury", icon: "/images/zodiac/medallions/virgo.png" },
-  { id: "libra", index: 6, en: "Libra", bn: "তুলা", hi: "तुला", sa: "Tula", symbol: "♎", element: "Air", ruler: "Venus", icon: "/images/zodiac/medallions/libra.png" },
-  { id: "scorpio", index: 7, en: "Scorpio", bn: "বৃশ্চিক", hi: "वृश्चिक", sa: "Vrishchika", symbol: "♏", element: "Water", ruler: "Mars", icon: "/images/zodiac/medallions/scorpio.png" },
-  { id: "sagittarius", index: 8, en: "Sagittarius", bn: "ধনু", hi: "धनु", sa: "Dhanu", symbol: "♐", element: "Fire", ruler: "Jupiter", icon: "/images/zodiac/medallions/sagittarius.png" },
-  { id: "capricorn", index: 9, en: "Capricorn", bn: "মকর", hi: "मकर", sa: "Makara", symbol: "♑", element: "Earth", ruler: "Saturn", icon: "/images/zodiac/medallions/capricorn.png" },
-  { id: "aquarius", index: 10, en: "Aquarius", bn: "কুম্ভ", hi: "कुम्भ", sa: "Kumbha", symbol: "♒", element: "Air", ruler: "Saturn", icon: "/images/zodiac/medallions/aquarius.png" },
-  { id: "pisces", index: 11, en: "Pisces", bn: "মীন", hi: "मीन", sa: "Meena", symbol: "♓", element: "Water", ruler: "Jupiter", icon: "/images/zodiac/medallions/pisces.png" },
+  { id: "aries", index: 0, en: "Aries", bn: "মেষ", hi: "मेष", sa: "Mesha", element: "Fire", ruler: "Mars" },
+  { id: "taurus", index: 1, en: "Taurus", bn: "বৃষ", hi: "वृष", sa: "Vrishabha", element: "Earth", ruler: "Venus" },
+  { id: "gemini", index: 2, en: "Gemini", bn: "মিথুন", hi: "मिथुन", sa: "Mithuna", element: "Air", ruler: "Mercury" },
+  { id: "cancer", index: 3, en: "Cancer", bn: "কর্কট", hi: "कर्क", sa: "Karka", element: "Water", ruler: "Moon" },
+  { id: "leo", index: 4, en: "Leo", bn: "সিংহ", hi: "सिंह", sa: "Simha", element: "Fire", ruler: "Sun" },
+  { id: "virgo", index: 5, en: "Virgo", bn: "কন্যা", hi: "कन्या", sa: "Kanya", element: "Earth", ruler: "Mercury" },
+  { id: "libra", index: 6, en: "Libra", bn: "তুলা", hi: "तुला", sa: "Tula", element: "Air", ruler: "Venus" },
+  { id: "scorpio", index: 7, en: "Scorpio", bn: "বৃশ্চিক", hi: "वृश्चिक", sa: "Vrishchika", element: "Water", ruler: "Mars" },
+  { id: "sagittarius", index: 8, en: "Sagittarius", bn: "ধনু", hi: "धनु", sa: "Dhanu", element: "Fire", ruler: "Jupiter" },
+  { id: "capricorn", index: 9, en: "Capricorn", bn: "মকর", hi: "मकर", sa: "Makara", element: "Earth", ruler: "Saturn" },
+  { id: "aquarius", index: 10, en: "Aquarius", bn: "কুম্ভ", hi: "कुम्भ", sa: "Kumbha", element: "Air", ruler: "Saturn" },
+  { id: "pisces", index: 11, en: "Pisces", bn: "মীন", hi: "मीन", sa: "Meena", element: "Water", ruler: "Jupiter" },
 ];
 
 // Lucky-colour name (en/bn/hi including client_rules.COLOURS) → a swatch hex for the colour dot.
@@ -1204,7 +1205,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <option value="">-- {t.selectLagna} --</option>
                       {ZODIAC_LIST.map((z) => (
                         <option key={z.index} value={z.index}>
-                          {z.symbol} {language === "bn" ? z.bn : language === "hi" ? z.hi : z.en} ({z.sa} • {localizePlanet(z.ruler, language)})
+                          {language === "bn" ? z.bn : language === "hi" ? z.hi : z.en} ({z.sa} • {localizePlanet(z.ruler, language)})
                         </option>
                       ))}
                     </select>
@@ -1867,10 +1868,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                   >
                     {/* Top: icon + name + date range + score */}
                     <div className="flex items-start gap-3">
-                      <span className="flex size-13 shrink-0 items-center justify-center rounded-full border border-amber-300/80 bg-gradient-to-b from-amber-50/50 via-white to-amber-50/20 shadow-xs transition-transform group-hover:scale-105 p-1.5">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={sign.icon} alt={sign.en} width={38} height={38} className="size-9 object-contain" />
-                      </span>
+                      <ZodiacSign sign={sign.index} className="size-14 transition-transform group-hover:scale-105" />
                       <div className="min-w-0 flex-1">
                         <h3 className="text-base font-bold leading-tight text-[#1d1a1c] group-hover:text-[#b06d4e] transition-colors">
                           {name}
@@ -1998,16 +1996,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                   
                   {/* Left: Sign Identity */}
                   <div className="flex items-center gap-4 sm:gap-5">
-                    <div className="flex size-16 sm:size-20 shrink-0 items-center justify-center rounded-2xl border border-[#ef9e34] bg-gradient-to-br from-[#fce8db] to-[#f7d09c] shadow-sm">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={ZODIAC_LIST[activeSignIndex]?.icon ?? "/images/zodiac/vedic/mesha.svg"}
-                        alt={activeSignData.sign_name}
-                        width={56}
-                        height={56}
-                        className="size-10 sm:size-12 object-contain"
-                      />
-                    </div>
+                    <ZodiacSign sign={activeSignIndex} alt={activeSignData.sign_name} className="size-16 sm:size-20 shadow-sm" />
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
                         <h2 className="font-cinzel text-2xl sm:text-3xl font-bold text-[#5c5156]">
