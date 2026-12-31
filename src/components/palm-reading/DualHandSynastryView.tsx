@@ -167,7 +167,7 @@ export function DualHandSynastryView({
       {/* Header Banner */}
       <div className="overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-950 via-ink-950 to-brand-950 p-6 text-white shadow-lg">
         <div className="flex flex-col gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-brand-300 w-fit">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-400/20 px-3 py-1 text-3xs font-black uppercase tracking-widest text-brand-300 w-fit">
             <Compass className="size-3" />
             {language === "bn"
               ? "বৈদিক দ্বি-হস্ত তুলনা দর্শন"
@@ -205,7 +205,7 @@ export function DualHandSynastryView({
                     <span className="text-3xl font-black text-brand-700">
                       {dualData.karma_evolution_score}%
                     </span>
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <span className="block text-3xs font-bold uppercase tracking-wider text-muted-foreground">
                       {language === "bn" ? "রূপান্তর মাত্রা" : language === "hi" ? "रूपांतरण" : "Evolution"}
                     </span>
                   </div>
@@ -278,7 +278,7 @@ export function DualHandSynastryView({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {/* Prarabdha Card */}
             <div className="rounded-3xl border border-blue-200 bg-gradient-to-br from-white via-blue-50/20 to-blue-50/40 p-6 shadow-xs space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-blue-800">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-1 text-3xs font-black uppercase tracking-wider text-blue-800">
                 <Hand className="size-3 text-blue-600" />
                 {language === "bn" ? "প্রারব্ধ ও সঞ্চিত কর্ম (বাম হস্ত)" : language === "hi" ? "प्रारब्ध कर्म (बायां हाथ)" : "Prarabdha Blueprint (Inborn)"}
               </span>
@@ -296,7 +296,7 @@ export function DualHandSynastryView({
 
             {/* Purushartha Card */}
             <div className="rounded-3xl border border-brand-200 bg-gradient-to-br from-white via-brand-50/20 to-amber-50/40 p-6 shadow-xs space-y-3">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-brand-800">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-3 py-1 text-3xs font-black uppercase tracking-wider text-brand-800">
                 <Zap className="size-3 text-brand-600" />
                 {language === "bn" ? "পুরুষার্থ ও ক্রিয়মান কর্ম (ডান হস্ত)" : language === "hi" ? "पुरुषार्थ कर्म (दायां हाथ)" : "Purushartha Mastery (Manifested)"}
               </span>
@@ -339,7 +339,7 @@ export function DualHandSynastryView({
             </ul>
 
             <div className="rounded-2xl border border-amber-200 bg-white/90 p-4 text-xs space-y-1">
-              <span className="font-extrabold text-amber-900 uppercase tracking-wider text-[10px]">
+              <span className="font-extrabold text-amber-900 uppercase tracking-wider text-3xs">
                 {language === "bn" ? "সামুদ্রিক কর্ম উপদেশ:" : language === "hi" ? "सामुद्रिक कर्म सलाह:" : "Master Karma Guidance:"}
               </span>
               <p className="text-muted-foreground leading-relaxed">

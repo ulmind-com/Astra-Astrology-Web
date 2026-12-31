@@ -57,12 +57,12 @@ export function AiMarkdown({
             </h4>
           ),
           h3: ({ children }) => (
-            <h5 className="mt-3 mb-1 font-sans text-[13px] font-bold text-amber-900/90 first:mt-0 sm:text-sm">
+            <h5 className="mt-3 mb-1 font-sans text-[14.5px] font-bold text-amber-900/90 first:mt-0 sm:text-sm">
               {children}
             </h5>
           ),
           h4: ({ children }) => (
-            <h5 className="mt-3 mb-1 font-sans text-[13px] font-bold text-amber-900/90 first:mt-0">{children}</h5>
+            <h5 className="mt-3 mb-1 font-sans text-[14.5px] font-bold text-amber-900/90 first:mt-0">{children}</h5>
           ),
 
           p: ({ children }) => <p className="my-2 first:mt-0 last:mb-0 leading-relaxed text-slate-800">{children}</p>,
@@ -81,7 +81,7 @@ export function AiMarkdown({
           // pushes the bubble past the edge of a phone screen.
           table: ({ children }) => (
             <div className="my-3 -mx-1 overflow-x-auto rounded-xl border border-amber-200/60 shadow-xs bg-amber-50/20">
-              <table className="w-full min-w-max border-collapse text-[11px] sm:text-xs">
+              <table className="w-full min-w-max border-collapse text-2xs sm:text-xs">
                 {children}
               </table>
             </div>
@@ -109,7 +109,7 @@ export function AiMarkdown({
             </code>
           ),
           pre: ({ children }) => (
-            <pre className="my-2.5 overflow-x-auto rounded-xl bg-slate-900 text-amber-100 p-3 text-[11px] border border-amber-500/20 font-mono">
+            <pre className="my-2.5 overflow-x-auto rounded-xl bg-slate-900 text-amber-100 p-3 text-2xs border border-amber-500/20 font-mono">
               {children}
             </pre>
           ),

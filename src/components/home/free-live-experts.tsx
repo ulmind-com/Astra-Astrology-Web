@@ -167,12 +167,12 @@ export function FreeLiveExperts() {
                   {/* Top Badge: LIVE or UPCOMING */}
                   <div className="relative p-3.5 pb-2 flex justify-end">
                     {expert.isOnline ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-red-600/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm ring-1 ring-white/20">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-red-600/90 px-2 py-0.5 text-3xs font-bold uppercase tracking-wider text-white shadow-sm ring-1 ring-white/20">
                         <span className="size-1.5 rounded-full bg-white animate-pulse" />
                         LIVE
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-stone-700/80 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white/80 shadow-sm ring-1 ring-white/10">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-stone-700/80 px-2 py-0.5 text-3xs font-bold uppercase tracking-wider text-white/80 shadow-sm ring-1 ring-white/10">
                         ONLINE
                       </span>
                     )}
@@ -203,7 +203,7 @@ export function FreeLiveExperts() {
                     <button
                       type="button"
                       onClick={(e) => toggleFollow(expert.id, e)}
-                      className={`mt-2 rounded-full px-3 py-0.5 text-[10px] font-bold transition-all shadow-xs ${
+                      className={`mt-2 rounded-full px-3 py-0.5 text-3xs font-bold transition-all shadow-xs ${
                         isFollowed
                           ? "bg-emerald-500 text-white"
                           : "bg-white/95 text-[#1d1a1c] hover:bg-white hover:scale-105"
@@ -213,13 +213,13 @@ export function FreeLiveExperts() {
                     </button>
 
                     {/* Name */}
-                    <h3 className="mt-2 font-bold text-sm sm:text-[15px] text-white tracking-wide truncate w-full">
+                    <h3 className="mt-2 font-bold text-sm sm:text-[16.5px] text-white tracking-wide line-clamp-2 w-full">
                       {expert.name}
                     </h3>
 
                     {/* Speech Bubble / Topic Pill */}
                     <div className="mt-2 mb-3.5 w-full">
-                      <span className="inline-block w-full truncate rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-bold text-[#1d1a1c] shadow-xs">
+                      <span className="inline-block w-full truncate rounded-full bg-white/90 px-2.5 py-1 text-2xs font-bold text-[#1d1a1c] shadow-xs">
                         {expert.topic}
                       </span>
                     </div>
@@ -250,7 +250,7 @@ export function FreeLiveExperts() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase">
+                <span className="inline-flex items-center gap-1 rounded-full bg-red-600 px-2.5 py-0.5 text-3xs font-bold text-white uppercase">
                   <span className="size-1.5 rounded-full bg-white animate-pulse" />
                   LIVE
                 </span>

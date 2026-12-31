@@ -173,6 +173,25 @@
   --font-display: var(--font-gilda), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
+  /* Type sizes, a step above Tailwind's own: the site is read by people of
+     every age, so nothing goes below 12px and body text sits at 15 to 17px.
+     The steps under `xs` are for tags and captions; anything smaller belongs
+     only in a tiny badge. Use these instead of a one-off `text-[11px]`. */
+  --text-5xs: 11px;
+  --text-4xs: 12px;
+  --text-3xs: 12.5px;
+  --text-2xs: 13px;
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.96875rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.5;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.5;
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.4;
+
   /* Cards 16px, modals 24px, everything interactive a full pill. */
   --radius-card: 14px;
   --radius-modal: 18px;
@@ -1202,4 +1221,20 @@
 .animate-orbit {
   animation: orbit calc(var(--duration) * 1s) linear infinite;
   animation-delay: calc(var(--delay) * 1s);
+}
+
+/* On paper the reports, certificates and prescriptions keep the sizes they were
+   laid out with, so a printed page still breaks where it was meant to. */
+@media print {
+  :root {
+    --text-5xs: 8px;
+    --text-4xs: 9px;
+    --text-3xs: 10px;
+    --text-2xs: 11px;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+  }
 }

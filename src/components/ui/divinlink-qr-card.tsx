@@ -219,20 +219,20 @@ export function DivinLinkQrCard({
 
         <div className="space-y-1 min-w-0 flex-1">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-xs sm:text-[13px] font-bold text-stone-900">
+            <span className="text-xs sm:text-[14.5px] font-bold text-stone-900">
               {title}
             </span>
             {badgeText && (
-              <span className="text-[9px] font-extrabold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-300 whitespace-nowrap">
+              <span className="text-4xs font-extrabold text-emerald-800 bg-emerald-100 px-1.5 py-0.5 rounded border border-emerald-300 whitespace-nowrap">
                 ✓ {badgeText}
               </span>
             )}
           </div>
-          <p className="text-[11px] sm:text-xs text-stone-600 leading-snug">
+          <p className="text-2xs sm:text-xs text-stone-600 leading-snug">
             {description}
           </p>
           {metaText && (
-            <p className="text-[10px] font-mono text-amber-900 font-semibold truncate">
+            <p className="text-3xs font-mono text-amber-900 font-semibold truncate">
               {metaText}
             </p>
           )}

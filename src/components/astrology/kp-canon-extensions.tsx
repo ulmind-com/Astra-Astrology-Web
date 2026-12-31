@@ -284,18 +284,18 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span>{ps.planet} ({L.housePrefix}{toLocalizedDigits(ps.bhav_house, language)})</span>
                         {ps.is_untenanted && (
-                          <span className="rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-[10px] font-extrabold">
+                          <span className="rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-3xs font-extrabold">
                             {L.untenanted}
                           </span>
                         )}
                         {ps.is_retrograde && (
-                          <span className="rounded bg-rose-100 text-rose-800 px-1.5 py-0.5 text-[10px] font-bold">
+                          <span className="rounded bg-rose-100 text-rose-800 px-1.5 py-0.5 text-3xs font-bold">
                             {L.retro}
                           </span>
                         )}
                       </div>
                       {ps.node_agents.length > 0 && (
-                        <div className="text-[10px] text-indigo-700 font-medium mt-0.5">
+                        <div className="text-3xs text-indigo-700 font-medium mt-0.5">
                           {L.agentsLabel}: {ps.node_agents.join(", ")}
                         </div>
                       )}
@@ -309,7 +309,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                         {ps.sub_lord} [{ps.sub_houses.map((h) => toLocalizedDigits(h, language)).join(", ") || "—"}]
                       </div>
                       <span
-                        className={`inline-block mt-0.5 rounded px-1.5 py-0.5 text-[10px] font-bold ${
+                        className={`inline-block mt-0.5 rounded px-1.5 py-0.5 text-3xs font-bold ${
                           ps.tone === "positive"
                             ? "bg-emerald-100 text-emerald-800"
                             : ps.tone === "caution"
@@ -358,7 +358,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
               <button
                 type="button"
                 onClick={() => setQueryCat("all")}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-2xs font-bold border cursor-pointer ${
                   queryCat === "all" ? "bg-indigo-600 text-white border-indigo-700" : "bg-slate-50 text-slate-700 border-slate-200"
                 }`}
               >
@@ -369,7 +369,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                   key={cid}
                   type="button"
                   onClick={() => setQueryCat(cid)}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                  className={`px-2.5 py-1 rounded-lg text-2xs font-bold border cursor-pointer ${
                     queryCat === cid ? "bg-indigo-600 text-white border-indigo-700" : "bg-slate-50 text-slate-700 border-slate-200"
                   }`}
                 >
@@ -392,13 +392,13 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                     <div>
                       <span className="font-bold text-slate-900">{q.title}</span>
                       {isFocused && (
-                        <span className="ml-1.5 rounded bg-amber-500 text-white px-1.5 py-0.5 text-[9px] font-black">
+                        <span className="ml-1.5 rounded bg-amber-500 text-white px-1.5 py-0.5 text-4xs font-black">
                           {L.focusedTag}
                         </span>
                       )}
                     </div>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold border shrink-0 ${
+                      className={`rounded-full px-2 py-0.5 text-3xs font-bold border shrink-0 ${
                         q.tone === "positive"
                           ? "bg-emerald-100 text-emerald-800 border-emerald-300"
                           : q.tone === "caution"
@@ -409,10 +409,10 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                       {q.status}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-600">
+                  <div className="text-2xs text-slate-600">
                     {L.cuspLabel} {toLocalizedDigits(q.primary_cusp, language)}: <strong>{q.csl}</strong> → {q.csl_star} → {q.csl_sub}
                   </div>
-                  <div className="text-[11px] text-slate-700 flex flex-wrap gap-2">
+                  <div className="text-2xs text-slate-700 flex flex-wrap gap-2">
                     <span>+{q.fav_hits.map((h) => toLocalizedDigits(h, language)).join(",") || "—"}</span>
                     {q.neg_hits.length > 0 && (
                       <span className="text-rose-700">
@@ -420,18 +420,18 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                       </span>
                     )}
                     {q.karaka_linked && (
-                      <span className="rounded bg-emerald-100 text-emerald-800 px-1.5 py-0.5 text-[10px] font-bold">
+                      <span className="rounded bg-emerald-100 text-emerald-800 px-1.5 py-0.5 text-3xs font-bold">
                         {L.karakaOk} ({q.karaka})
                       </span>
                     )}
                     {q.untenanted_csl && (
-                      <span className="rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-[10px] font-bold">
+                      <span className="rounded bg-amber-100 text-amber-900 px-1.5 py-0.5 text-3xs font-bold">
                         {L.untenCsl}
                       </span>
                     )}
                   </div>
                   {q.book_note && (
-                    <p className="text-[10px] text-indigo-800 bg-indigo-50/60 px-2 py-1 rounded border border-indigo-100">
+                    <p className="text-3xs text-indigo-800 bg-indigo-50/60 px-2 py-1 rounded border border-indigo-100">
                       {q.book_note}
                     </p>
                   )}
@@ -462,7 +462,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                   <p className="text-slate-700 leading-relaxed">{extensions.deep_life_insights.career_selector.golden_domain}</p>
                 )}
                 {extensions.deep_life_insights.career_selector.md_ad_relation && (
-                  <p className="text-[11px] font-medium text-indigo-900 bg-white/80 p-2 rounded border border-amber-100">
+                  <p className="text-2xs font-medium text-indigo-900 bg-white/80 p-2 rounded border border-amber-100">
                     {extensions.deep_life_insights.career_selector.md_ad_relation}
                   </p>
                 )}
@@ -474,10 +474,10 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                   {L.fourthCsl}: {extensions.deep_life_insights.property_loan.fourth_csl} · {L.sixthCsl}: {extensions.deep_life_insights.property_loan.sixth_csl}
                 </p>
                 <p className="text-slate-700 leading-relaxed">{extensions.deep_life_insights.property_loan.property_profile}</p>
-                <p className="text-[11px] text-slate-600">{extensions.deep_life_insights.property_loan.ambience_note}</p>
+                <p className="text-2xs text-slate-600">{extensions.deep_life_insights.property_loan.ambience_note}</p>
                 <div className="flex flex-wrap gap-1 pt-1">
                   {extensions.deep_life_insights.property_loan.loan_mediums.map((m, idx) => (
-                    <span key={idx} className="rounded bg-white px-2 py-0.5 border border-emerald-200 text-[10px] font-semibold text-emerald-900">
+                    <span key={idx} className="rounded bg-white px-2 py-0.5 border border-emerald-200 text-3xs font-semibold text-emerald-900">
                       {m}
                     </span>
                   ))}
@@ -491,12 +491,12 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                   <span>{L.seventhCsl}: {extensions.deep_life_insights.relationship_profile.seventh_csl}</span>
                 </p>
                 <p className="text-slate-700 leading-relaxed">{extensions.deep_life_insights.relationship_profile.age_difference_note}</p>
-                <p className="text-[11px] font-semibold text-indigo-900">
+                <p className="text-2xs font-semibold text-indigo-900">
                   {extensions.deep_life_insights.relationship_profile.working_partner ? L.workingPartner : L.homePartner}
                 </p>
                 <div className="flex flex-wrap gap-1">
                   {extensions.deep_life_insights.relationship_profile.meeting_mediums.map((mm, idx) => (
-                    <span key={idx} className="rounded bg-white px-2 py-0.5 border border-indigo-200 text-[10px] font-semibold text-indigo-900">
+                    <span key={idx} className="rounded bg-white px-2 py-0.5 border border-indigo-200 text-3xs font-semibold text-indigo-900">
                       {mm}
                     </span>
                   ))}
@@ -521,7 +521,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                   {L.firstCsl} ({extensions.clinical_profile.longevity.csl} → {extensions.clinical_profile.longevity.star})
                 </p>
                 <p className="font-extrabold text-amber-900">{extensions.clinical_profile.longevity.label}</p>
-                <p className="text-[11px] text-slate-600">
+                <p className="text-2xs text-slate-600">
                   +[{extensions.clinical_profile.longevity.favorable_hits.map((h) => toLocalizedDigits(h, language)).join(",") || "—"}]
                 </p>
               </div>
@@ -539,13 +539,13 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                 <p className="font-bold text-rose-950">
                   {L.sixthOrgans} ({extensions.clinical_profile.disease_profile.sixth_csl})
                 </p>
-                <ul className="list-disc pl-4 space-y-0.5 text-[11px] text-slate-700">
+                <ul className="list-disc pl-4 space-y-0.5 text-2xs text-slate-700">
                   {extensions.clinical_profile.disease_profile.vulnerabilities.map((v, i) => (
                     <li key={i}>{v}</li>
                   ))}
                 </ul>
                 {extensions.clinical_profile.disease_profile.horary_doctor_note && (
-                  <p className="text-[10px] font-bold text-rose-800 pt-1">
+                  <p className="text-3xs font-bold text-rose-800 pt-1">
                     {extensions.clinical_profile.disease_profile.horary_doctor_note}
                   </p>
                 )}
@@ -557,7 +557,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
               {extensions.clinical_profile.karma_utilization!.map((k) => (
                 <div key={k.house} className="p-3 rounded-xl border border-amber-200 bg-amber-50/50 space-y-1">
                   <p className="font-bold text-amber-950">{k.title}</p>
-                  <p className="text-[11px] text-slate-700 leading-relaxed">{k.guidance}</p>
+                  <p className="text-2xs text-slate-700 leading-relaxed">{k.guidance}</p>
                 </div>
               ))}
             </div>
@@ -645,14 +645,14 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                   <span className="font-bold text-slate-900">
                     {dp.md_lord} / {dp.ad_lord}
                   </span>
-                  <span className="text-[11px] text-slate-600 tabular-nums">
+                  <span className="text-2xs text-slate-600 tabular-nums">
                     {toLocalizedDigits(dp.start_date, language)} → {toLocalizedDigits(dp.end_date, language)}
                   </span>
                 </div>
-                <p className="text-[11px] font-semibold text-indigo-900">
+                <p className="text-2xs font-semibold text-indigo-900">
                   {dp.pravesh_sign} ({dp.pravesh_sign_lord} / {dp.pravesh_star_lord})
                 </p>
-                <p className="text-[11px] text-slate-700 leading-relaxed">{dp.verdict}</p>
+                <p className="text-2xs text-slate-700 leading-relaxed">{dp.verdict}</p>
               </div>
             ))}
           </div>
@@ -672,7 +672,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                 key={rot.pivot_house}
                 type="button"
                 onClick={() => setPivotHouse(rot.pivot_house)}
-                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-2xs font-bold border cursor-pointer ${
                   (selectedRotation?.pivot_house ?? 7) === rot.pivot_house
                     ? "bg-amber-500 text-white border-amber-600"
                     : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50"
@@ -691,7 +691,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                     <div className="font-bold text-amber-800">
                       {toLocalizedDigits(r.relative_house, language)} → {L.housePrefix}{toLocalizedDigits(r.natal_house, language)}
                     </div>
-                    <div className="text-slate-800 font-semibold truncate">{r.csl}</div>
+                    <div className="text-slate-800 font-semibold line-clamp-2">{r.csl}</div>
                   </div>
                 ))}
               </div>
@@ -714,7 +714,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                   <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
                   <span>{pr.title}</span>
                 </p>
-                <p className="text-[11px] text-slate-700 leading-relaxed">{pr.description}</p>
+                <p className="text-2xs text-slate-700 leading-relaxed">{pr.description}</p>
               </div>
             ))}
           </div>
@@ -725,8 +725,8 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
                 {extensions.special_remedies_and_gayatri.planetary_43day_remedies!.map((pr) => (
                   <div key={pr.planet_key} className="p-3 rounded-xl border border-slate-200 bg-slate-50/50 space-y-1">
                     <p className="font-bold text-slate-900">{pr.planet}</p>
-                    <p className="text-[10px] text-rose-800 font-medium">{pr.diseases}</p>
-                    <p className="text-[11px] text-slate-700 leading-relaxed">{pr.remedy}</p>
+                    <p className="text-3xs text-rose-800 font-medium">{pr.diseases}</p>
+                    <p className="text-2xs text-slate-700 leading-relaxed">{pr.remedy}</p>
                   </div>
                 ))}
               </div>
@@ -741,7 +741,7 @@ export function KpCanonExtensionsPanel({ extensions, language, focusedQueryKey }
               {(extensions.special_remedies_and_gayatri.gayatri_9 || []).map((g, idx) => (
                 <div key={idx} className="p-3 rounded-xl border border-indigo-200 bg-indigo-50/30 space-y-1">
                   <p className="font-bold text-indigo-950">{g.planet}</p>
-                  <p className="font-serif text-[11px] text-slate-800 leading-relaxed">{g.mantra}</p>
+                  <p className="font-serif text-2xs text-slate-800 leading-relaxed">{g.mantra}</p>
                 </div>
               ))}
             </div>

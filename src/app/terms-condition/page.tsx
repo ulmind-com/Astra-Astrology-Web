@@ -103,7 +103,7 @@ export default function TermsAndConditionsPage() {
           <Card className="p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md">
             <UserCheck className="size-5 text-emerald-600 mb-2" />
             <h3 className="font-bold text-xs text-stone-900 dark:text-white">18+ Eligibility</h3>
-            <p className="text-[11px] text-stone-500 mt-1 leading-normal">
+            <p className="text-2xs text-stone-500 mt-1 leading-normal">
               Paid consultations, wallet recharges, and puja bookings require users to be 18+ years of age.
             </p>
           </Card>
@@ -111,7 +111,7 @@ export default function TermsAndConditionsPage() {
           <Card className="p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md">
             <RefreshCcw className="size-5 text-amber-600 mb-2" />
             <h3 className="font-bold text-xs text-stone-900 dark:text-white">100% Fair Auto-Refunds</h3>
-            <p className="text-[11px] text-stone-500 mt-1 leading-normal">
+            <p className="text-2xs text-stone-500 mt-1 leading-normal">
               Pay-after-accept flow with automatic Razorpay refunds on provider no-show or timeout race conditions.
             </p>
           </Card>
@@ -119,7 +119,7 @@ export default function TermsAndConditionsPage() {
           <Card className="p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md">
             <ShieldAlert className="size-5 text-rose-600 mb-2" />
             <h3 className="font-bold text-xs text-stone-900 dark:text-white">Zero Abuse Tolerance</h3>
-            <p className="text-[11px] text-stone-500 mt-1 leading-normal">
+            <p className="text-2xs text-stone-500 mt-1 leading-normal">
               Strict safety rules for live video/audio calls with instant in-room reporting and moderation.
             </p>
           </Card>
@@ -127,7 +127,7 @@ export default function TermsAndConditionsPage() {
           <Card className="p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md">
             <AlertTriangle className="size-5 text-blue-600 mb-2" />
             <h3 className="font-bold text-xs text-stone-900 dark:text-white">Guidance Only</h3>
-            <p className="text-[11px] text-stone-500 mt-1 leading-normal">
+            <p className="text-2xs text-stone-500 mt-1 leading-normal">
               Vedic readings &amp; pujas are spiritual guidance—not medical, legal, or financial advice.
             </p>
           </Card>
@@ -142,7 +142,7 @@ export default function TermsAndConditionsPage() {
           {/* Quick Table of Contents Sidebar */}
           <aside className="lg:col-span-1 hidden lg:block sticky top-24 self-start space-y-2 text-xs">
             <div className="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xs space-y-2">
-              <span className="font-bold uppercase tracking-wider block text-[10px] text-stone-400">
+              <span className="font-bold uppercase tracking-wider block text-3xs text-stone-400">
                 Table of Contents
               </span>
               <ul className="space-y-1.5 font-medium text-stone-600 dark:text-stone-400">
@@ -520,7 +520,7 @@ export default function TermsAndConditionsPage() {
                     </Link>
                   </p>
                 </div>
-                <p className="text-[11px] text-stone-500 pt-2 border-t border-stone-100 dark:border-stone-800">
+                <p className="text-2xs text-stone-500 pt-2 border-t border-stone-100 dark:border-stone-800">
                   In compliance with Indian IT (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021, grievances are acknowledged within <b>24 hours</b> and resolved within <b>15 business days</b>.
                 </p>
               </Card>

@@ -566,7 +566,7 @@ export function PalmBiometricMeshViewer({
                 ? "3D बायोमेट्रिक हस्त मानचित्र व स्थलाकृति"
                 : "3D Biometric Palm Mesh & Topography"}
             </h4>
-            <p className="text-[10px] text-white/70">
+            <p className="text-3xs text-white/70">
               {language === "bn"
                 ? "২১-জয়েন্ট ল্যান্ডমার্ক নোড · পর্বত উচ্চতা (মিমি) · ৩ডি ত্রিমাত্রিক মডেল"
                 : language === "hi" ? "21 जोड़ बिंदु · पर्वतों की ऊँचाई (मिमी) · त्रि-आयामी मॉडल" : "21-joint 3D nodes · Millimeter mount elevations · Interactive 3D"}
@@ -636,7 +636,7 @@ export function PalmBiometricMeshViewer({
       {/* Layer Filters (Visible in mesh overlay mode when landmarks exist) */}
       {viewMode === "mesh_overlay" && hasValidLandmarks && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface-muted/60 px-4 py-2 text-xs">
-          <span className="text-[11px] font-bold text-muted-foreground flex items-center gap-1.5">
+          <span className="text-2xs font-bold text-muted-foreground flex items-center gap-1.5">
             <Layers className="size-3.5 text-brand-600" />
             {language === "bn" ? "বায়োমেট্রিক লেয়ার ফিল্টার:" : language === "hi" ? "दिखने वाली परतें:" : "Biometric Layer Controls:"}
           </span>
@@ -768,7 +768,7 @@ export function PalmBiometricMeshViewer({
       {(viewMode === "crease_lines" || (!previewUrl && Boolean(result.overlay_image))) && Boolean(result.overlay_image) && (
         <div className="border-t border-white/10 bg-ink-950/95 px-4 py-2.5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5">
           {PALM_LINE_LEGEND.map((item) => (
-            <span key={item.key} className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white/90">
+            <span key={item.key} className="inline-flex items-center gap-1.5 text-2xs font-semibold text-white/90">
               {item.dashed ? (
                 <span
                   className="inline-block w-4 border-t-2 border-dashed"
@@ -784,7 +784,7 @@ export function PalmBiometricMeshViewer({
             </span>
           ))}
           {SECONDARY_LINE_LEGEND.filter((s) => result.secondary_lines?.[s.key]?.found).map((item) => (
-            <span key={item.key} className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white/90">
+            <span key={item.key} className="inline-flex items-center gap-1.5 text-2xs font-semibold text-white/90">
               <span
                 className="inline-block h-2 w-2 rounded-full ring-2 ring-white/20"
                 style={{ backgroundColor: item.color }}
@@ -798,7 +798,7 @@ export function PalmBiometricMeshViewer({
       {/* Bottom Metrics Ticker */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 border-t border-border bg-surface p-3 text-center">
         <div className="rounded-xl bg-surface-muted p-2">
-          <span className="block text-[10px] font-bold text-muted-foreground uppercase">
+          <span className="block text-3xs font-bold text-muted-foreground uppercase">
             {language === "bn" ? "৩ডি নোড সংখ্যা" : language === "hi" ? "3D बिंदु" : "3D Landmarks"}
           </span>
           <span className="text-xs font-black text-brand-700">
@@ -808,7 +808,7 @@ export function PalmBiometricMeshViewer({
           </span>
         </div>
         <div className="rounded-xl bg-surface-muted p-2">
-          <span className="block text-[10px] font-bold text-muted-foreground uppercase">
+          <span className="block text-3xs font-bold text-muted-foreground uppercase">
             {language === "bn" ? "বৃহস্পতি পর্বত" : language === "hi" ? "गुरु पर्वत" : "Jupiter Mount"}
           </span>
           <span className="text-xs font-black text-amber-600">
@@ -816,7 +816,7 @@ export function PalmBiometricMeshViewer({
           </span>
         </div>
         <div className="rounded-xl bg-surface-muted p-2">
-          <span className="block text-[10px] font-bold text-muted-foreground uppercase">
+          <span className="block text-3xs font-bold text-muted-foreground uppercase">
             {language === "bn" ? "মঙ্গল গভীরতা" : language === "hi" ? "मंगल तल की गहराई" : "Mars Plain Cup"}
           </span>
           <span className="text-xs font-black text-cyan-600">
@@ -824,7 +824,7 @@ export function PalmBiometricMeshViewer({
           </span>
         </div>
         <div className="rounded-xl bg-surface-muted p-2">
-          <span className="block text-[10px] font-bold text-muted-foreground uppercase">
+          <span className="block text-3xs font-bold text-muted-foreground uppercase">
             {language === "bn" ? "পবিত্র শুভ চিহ্ন" : language === "hi" ? "पवित्र चिह्न व योग" : "Sacred Yogas"}
           </span>
           <span className="text-xs font-black text-emerald-600">

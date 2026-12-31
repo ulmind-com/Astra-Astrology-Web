@@ -215,7 +215,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             {info.dignity_name ? ` (${info.dignity_name})` : ""}
           </span>
           <span
-            className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+            className={`px-2 py-0.5 rounded-full text-3xs font-bold border ${
               info.dormant
                 ? "bg-amber-100 text-amber-900 border-amber-300"
                 : "bg-emerald-100 text-emerald-800 border-emerald-300"
@@ -224,7 +224,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             {info.dormant ? L.dormantTag : L.awakeTag}
           </span>
         </div>
-        <div className="text-[11px] text-slate-600 flex flex-wrap gap-3">
+        <div className="text-2xs text-slate-600 flex flex-wrap gap-3">
           <span>
             {L.natalHouse}: <strong>{toLocalizedDigits(info.natal_house, language)}</strong>
           </span>
@@ -237,15 +237,15 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             {L.pakkaGhar}: <strong>{toLocalizedDigits(info.pakka_ghar, language)}</strong>
           </span>
         </div>
-        {info.title && <p className="font-semibold text-rose-950 text-[11px]">{info.title}</p>}
+        {info.title && <p className="font-semibold text-rose-950 text-2xs">{info.title}</p>}
         {(info.dormant_reasons || []).map((r, i) => (
-          <p key={i} className="text-[11px] text-amber-900">• {r}</p>
+          <p key={i} className="text-2xs text-amber-900">• {r}</p>
         ))}
         {(info.remedies || []).slice(0, 2).map((r, i) => (
-          <p key={`r-${i}`} className="text-[11px] text-emerald-900">✦ {r}</p>
+          <p key={`r-${i}`} className="text-2xs text-emerald-900">✦ {r}</p>
         ))}
         {(info.annual_remedies || []).slice(0, 1).map((r, i) => (
-          <p key={`ar-${i}`} className="text-[11px] text-indigo-900">★ {r}</p>
+          <p key={`ar-${i}`} className="text-2xs text-indigo-900">★ {r}</p>
         ))}
       </div>
     );
@@ -313,13 +313,13 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                 className="rounded-xl border border-amber-200/80 bg-amber-50/40 p-3.5 space-y-2 text-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-bold text-amber-900 uppercase tracking-wider text-[11px]">
+                  <span className="font-bold text-amber-900 uppercase tracking-wider text-2xs">
                     {r.level}
                   </span>
                   <span className="font-extrabold text-slate-900 text-sm">{r.planet}</span>
                 </div>
                 {(r.star_lord || r.sub_lord) && (
-                  <p className="text-[11px] text-slate-600">
+                  <p className="text-2xs text-slate-600">
                     {L.starLabel}: <strong>{r.star_lord || "—"}</strong> · {L.subLabel}:{" "}
                     <strong>{r.sub_lord || "—"}</strong>
                   </p>
@@ -328,7 +328,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                   {r.houses.map((h) => (
                     <span
                       key={h}
-                      className={`px-2 py-0.5 rounded font-bold text-[11px] border ${
+                      className={`px-2 py-0.5 rounded font-bold text-2xs border ${
                         r.strong_houses.includes(h)
                           ? "bg-amber-500 text-white border-amber-600"
                           : "bg-white text-slate-700 border-slate-200"
@@ -339,26 +339,26 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                   ))}
                 </div>
                 {r.sub_verdict && (
-                  <p className="text-[11px] font-semibold text-indigo-900">{r.sub_verdict}</p>
+                  <p className="text-2xs font-semibold text-indigo-900">{r.sub_verdict}</p>
                 )}
                 <div className="flex flex-wrap gap-1.5 pt-0.5">
                   {r.in_rp && (
-                    <span className="rounded bg-indigo-100 text-indigo-900 px-1.5 py-0.5 text-[10px] font-bold">
+                    <span className="rounded bg-indigo-100 text-indigo-900 px-1.5 py-0.5 text-3xs font-bold">
                       {L.rpBadge}
                     </span>
                   )}
                   {r.is_untenanted && (
-                    <span className="rounded bg-emerald-100 text-emerald-800 px-1.5 py-0.5 text-[10px] font-bold">
+                    <span className="rounded bg-emerald-100 text-emerald-800 px-1.5 py-0.5 text-3xs font-bold">
                       {L.untenanted}
                     </span>
                   )}
                   {r.is_retrograde && (
-                    <span className="rounded bg-rose-100 text-rose-800 px-1.5 py-0.5 text-[10px] font-bold">
+                    <span className="rounded bg-rose-100 text-rose-800 px-1.5 py-0.5 text-3xs font-bold">
                       {L.retroFlag}
                     </span>
                   )}
                   {r.star_lord_retrograde && (
-                    <span className="rounded bg-orange-100 text-orange-800 px-1.5 py-0.5 text-[10px] font-bold">
+                    <span className="rounded bg-orange-100 text-orange-800 px-1.5 py-0.5 text-3xs font-bold">
                       {L.starRetro}
                     </span>
                   )}
@@ -406,11 +406,11 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <span className="font-bold text-slate-900">{ev.domain}</span>
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold border shrink-0 ${badgeCls}`}>
+                    <span className={`rounded-full px-2 py-0.5 text-3xs font-bold border shrink-0 ${badgeCls}`}>
                       {ev.status}
                     </span>
                   </div>
-                  <div className="text-[11px] text-slate-600 space-y-0.5">
+                  <div className="text-2xs text-slate-600 space-y-0.5">
                     <div>
                       <span className="font-semibold text-emerald-700">{L.matched}: </span>
                       {ev.matched_houses.length
@@ -442,23 +442,23 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             </h4>
             <div className="grid grid-cols-3 gap-2 text-xs p-3 rounded-xl bg-amber-50/50 border border-amber-200">
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.activeMd}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.activeMd}</span>
                 <p className="font-bold text-slate-900">{chara.current_sign}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.activeAd}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.activeAd}</span>
                 <p className="font-bold text-amber-800">{chara.current_antar_sign}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.direction}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.direction}</span>
                 <p className="font-bold text-slate-700">{chara.direction}</p>
               </div>
             </div>
 
             {chara.karakas && chara.karakas.length > 0 && (
               <div className="space-y-1.5">
-                <p className="text-[11px] font-bold text-slate-700">{L.karakasTitle}</p>
-                <div className="flex flex-wrap gap-1.5 text-[11px]">
+                <p className="text-2xs font-bold text-slate-700">{L.karakasTitle}</p>
+                <div className="flex flex-wrap gap-1.5 text-2xs">
                   {chara.karakas.map((k) => (
                     <span
                       key={k.abbr}
@@ -496,10 +496,10 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
 
             {chara.active_antardashas && chara.active_antardashas.length > 0 && (
               <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                <p className="text-[11px] font-bold text-slate-700">
+                <p className="text-2xs font-bold text-slate-700">
                   {L.activeAntars} ({chara.current_sign})
                 </p>
-                <div className="grid grid-cols-2 gap-1.5 text-[11px] max-h-36 overflow-y-auto">
+                <div className="grid grid-cols-2 gap-1.5 text-2xs max-h-36 overflow-y-auto">
                   {chara.active_antardashas.map((ad, idx) => (
                     <div
                       key={idx}
@@ -510,7 +510,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                       }`}
                     >
                       <span>{ad.sign}</span>
-                      <span className="tabular-nums text-[10px]">{toLocalizedDigits(ad.start_date, language)}</span>
+                      <span className="tabular-nums text-3xs">{toLocalizedDigits(ad.start_date, language)}</span>
                     </div>
                   ))}
                 </div>
@@ -528,27 +528,27 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             </h4>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs p-3 rounded-xl bg-purple-50/50 border border-purple-200">
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.activeMd}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.activeMd}</span>
                 <p className="font-bold text-purple-900">{kc.current_md || "—"}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.activeAd}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.activeAd}</span>
                 <p className="font-bold text-slate-900">{kc.current_ad || "—"}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.gati}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.gati}</span>
                 <p className="font-bold text-indigo-900">{kc.gati || "—"}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.deha}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.deha}</span>
                 <p className="font-bold text-slate-800">{kc.deha || "—"}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.jeeva}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.jeeva}</span>
                 <p className="font-bold text-slate-800">{kc.jeeva || "—"}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.paramayus}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.paramayus}</span>
                 <p className="font-bold text-slate-800">
                   {kc.paramayus != null ? `${toLocalizedDigits(kc.paramayus, language)}Y` : "—"}
                 </p>
@@ -574,10 +574,10 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             </div>
             {kc.active_antardashas && kc.active_antardashas.length > 0 && (
               <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                <p className="text-[11px] font-bold text-slate-700">
+                <p className="text-2xs font-bold text-slate-700">
                   {L.activeAntars} ({kc.current_md})
                 </p>
-                <div className="grid grid-cols-2 gap-1.5 text-[11px] max-h-36 overflow-y-auto">
+                <div className="grid grid-cols-2 gap-1.5 text-2xs max-h-36 overflow-y-auto">
                   {kc.active_antardashas.map((ad, idx) => (
                     <div
                       key={idx}
@@ -588,7 +588,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                       }`}
                     >
                       <span>{ad.sign_local || ad.sign}</span>
-                      <span className="tabular-nums text-[10px]">{toLocalizedDigits(ad.start, language)}</span>
+                      <span className="tabular-nums text-3xs">{toLocalizedDigits(ad.start, language)}</span>
                     </div>
                   ))}
                 </div>
@@ -606,16 +606,16 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             </h4>
             <div className="grid grid-cols-2 gap-2 text-xs p-3 rounded-xl bg-emerald-50/50 border border-emerald-200">
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.activeMd}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.activeMd}</span>
                 <p className="font-bold text-emerald-900">{ash.current_md || "—"}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.activeAd}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.activeAd}</span>
                 <p className="font-bold text-slate-900">{ash.current_ad || "—"}</p>
               </div>
             </div>
             {ash.applicability && (
-              <p className="text-[11px] font-medium text-emerald-900 bg-emerald-50/60 px-2.5 py-1.5 rounded-lg border border-emerald-100">
+              <p className="text-2xs font-medium text-emerald-900 bg-emerald-50/60 px-2.5 py-1.5 rounded-lg border border-emerald-100">
                 {ash.applicability}
               </p>
             )}
@@ -638,10 +638,10 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             </div>
             {ash.active_antardashas && ash.active_antardashas.length > 0 && (
               <div className="pt-2 border-t border-slate-100 space-y-1.5">
-                <p className="text-[11px] font-bold text-slate-700">
+                <p className="text-2xs font-bold text-slate-700">
                   {L.activeAntars} ({ash.current_md})
                 </p>
-                <div className="grid grid-cols-2 gap-1.5 text-[11px] max-h-36 overflow-y-auto">
+                <div className="grid grid-cols-2 gap-1.5 text-2xs max-h-36 overflow-y-auto">
                   {ash.active_antardashas.map((ad, idx) => (
                     <div
                       key={idx}
@@ -652,7 +652,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                       }`}
                     >
                       <span>{ad.lord_local || ad.lord}</span>
-                      <span className="tabular-nums text-[10px]">{toLocalizedDigits(ad.start, language)}</span>
+                      <span className="tabular-nums text-3xs">{toLocalizedDigits(ad.start, language)}</span>
                     </div>
                   ))}
                 </div>
@@ -670,11 +670,11 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             </h4>
             <div className="grid grid-cols-2 gap-2 text-xs p-3 rounded-xl bg-orange-50/50 border border-orange-200">
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.varshaYear}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.varshaYear}</span>
                 <p className="font-bold text-slate-900">{toLocalizedDigits(mudda.varsha_year, language)}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.activeMd}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.activeMd}</span>
                 <p className="font-bold text-orange-900">{mudda.current_lord || "—"}</p>
               </div>
             </div>
@@ -707,15 +707,15 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             </h4>
             <div className="grid grid-cols-3 gap-2 text-xs p-3 rounded-xl bg-rose-50/50 border border-rose-200">
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.activeMd}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.activeMd}</span>
                 <p className="font-bold text-rose-900">{lk.active_planet}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.roundLabel}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.roundLabel}</span>
                 <p className="font-bold text-slate-900">#{toLocalizedDigits(lk.round, language)}</p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.ageSpan}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.ageSpan}</span>
                 <p className="font-bold text-slate-900">
                   {toLocalizedDigits(lk.from_age, language)}–{toLocalizedDigits(lk.to_age, language)}Y
                 </p>
@@ -726,7 +726,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                 {lk.chart_kinds!.map((ck, idx) => (
                   <span
                     key={idx}
-                    className="rounded-lg bg-amber-100 border border-amber-300 px-2 py-0.5 text-[11px] font-bold text-amber-950"
+                    className="rounded-lg bg-amber-100 border border-amber-300 px-2 py-0.5 text-2xs font-bold text-amber-950"
                   >
                     {ck.name}
                   </span>
@@ -760,7 +760,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
             </h4>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs p-3 rounded-xl bg-indigo-50/50 border border-indigo-200">
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">
+                <span className="text-3xs text-slate-500 font-semibold">
                   {L.mulank} / {L.bhagyank}
                 </span>
                 <p className="font-bold text-indigo-950">
@@ -768,19 +768,19 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                 </p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.activeMd}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.activeMd}</span>
                 <p className="font-bold text-slate-900">
                   {toLocalizedDigits(num.md, language)} · {num.md_planet}
                 </p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.activeAd}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.activeAd}</span>
                 <p className="font-bold text-slate-900">
                   {toLocalizedDigits(num.ad, language)} · {num.ad_planet}
                 </p>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 font-semibold">{L.pdLabel}</span>
+                <span className="text-3xs text-slate-500 font-semibold">{L.pdLabel}</span>
                 <p className="font-bold text-slate-900">
                   {num.pd != null ? toLocalizedDigits(num.pd, language) : "—"}
                 </p>
@@ -790,7 +790,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-indigo-900 bg-indigo-50/60 px-3 py-2 rounded-lg border border-indigo-100">
                 <span>{num.synergy_label}</span>
                 {num.relationship_band && (
-                  <span className="rounded-full bg-white border border-indigo-200 px-2.5 py-0.5 text-[10px] font-bold">
+                  <span className="rounded-full bg-white border border-indigo-200 px-2.5 py-0.5 text-3xs font-bold">
                     {num.relationship_band}
                   </span>
                 )}
@@ -829,7 +829,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
               {bnn.bnn_event_triggers!.map((ev, idx) => (
                 <div key={idx} className="p-3 rounded-xl border border-amber-200 bg-amber-50/50 space-y-1">
                   <p className="font-bold text-amber-950">{ev.title}</p>
-                  <p className="text-[11px] text-slate-700">{ev.description}</p>
+                  <p className="text-2xs text-slate-700">{ev.description}</p>
                 </div>
               ))}
             </div>
@@ -848,11 +848,11 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                   <span className="font-bold text-slate-900">
                     {ov.transit_planet} → {ov.natal_planet} ({ov.relation_label})
                   </span>
-                  <span className="rounded-full bg-white border border-indigo-200 px-2 py-0.5 text-[10px] font-bold text-indigo-900">
+                  <span className="rounded-full bg-white border border-indigo-200 px-2 py-0.5 text-3xs font-bold text-indigo-900">
                     {ov.strength_label}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-700 leading-relaxed">{ov.effect}</p>
+                <p className="text-2xs text-slate-700 leading-relaxed">{ov.effect}</p>
               </div>
             ))}
           </div>
@@ -885,7 +885,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                         {mw.planet} · {mw.sign} (H{toLocalizedDigits(mw.house, language)})
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold border ${
+                        className={`rounded-full px-2 py-0.5 text-3xs font-bold border ${
                           mw.elevated
                             ? "bg-rose-100 text-rose-800 border-rose-300"
                             : "bg-emerald-100 text-emerald-800 border-emerald-300"
@@ -894,10 +894,10 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                         {mw.status}
                       </span>
                     </div>
-                    <p className="text-[11px] font-semibold text-slate-800">{mw.organ_focus}</p>
-                    <p className="text-[11px] text-slate-600">{mw.sign_anatomy}</p>
+                    <p className="text-2xs font-semibold text-slate-800">{mw.organ_focus}</p>
+                    <p className="text-2xs text-slate-600">{mw.sign_anatomy}</p>
                     {mw.reasons.map((r, ridx) => (
-                      <p key={ridx} className="text-[11px] text-rose-900">• {r}</p>
+                      <p key={ridx} className="text-2xs text-rose-900">• {r}</p>
                     ))}
                   </div>
                 ))}
@@ -930,7 +930,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                 {bnn.medical_yogas.map((m, idx) => (
                   <div key={idx} className="p-3 rounded-xl border border-rose-200 bg-rose-50/40 space-y-1">
                     <p className="font-bold text-slate-900">{m.title}</p>
-                    <p className="text-slate-600 text-[11px] leading-relaxed">{m.description}</p>
+                    <p className="text-slate-600 text-2xs leading-relaxed">{m.description}</p>
                   </div>
                 ))}
               </div>
@@ -946,12 +946,12 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-bold text-slate-900">{s.title}</span>
                       {s.rule_ref && (
-                        <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded shrink-0">
+                        <span className="text-3xs font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded shrink-0">
                           {s.rule_ref}
                         </span>
                       )}
                     </div>
-                    <p className="text-slate-600 text-[11px] leading-relaxed">{s.description}</p>
+                    <p className="text-slate-600 text-2xs leading-relaxed">{s.description}</p>
                   </div>
                 ))}
               </div>
@@ -965,7 +965,7 @@ export function DashaMultiCanonTab({ extensions, language }: Props) {
                 {bnn.astro_vastu.map((v, idx) => (
                   <div key={idx} className="p-3 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-1">
                     <p className="font-bold text-slate-900">{v.title}</p>
-                    <p className="text-slate-600 text-[11px] leading-relaxed">{v.description}</p>
+                    <p className="text-slate-600 text-2xs leading-relaxed">{v.description}</p>
                   </div>
                 ))}
               </div>

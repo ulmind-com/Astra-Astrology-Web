@@ -20,7 +20,7 @@ export function UlmindCredit({ className }: { className?: string }) {
         className ?? "",
       ].join(" ")}
     >
-      <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+      <span className="text-2xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
         Designed &amp; developed by
       </span>
       <Image

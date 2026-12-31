@@ -219,7 +219,7 @@ export function LocationPickerModal({
               <button
                 type="button"
                 onClick={() => setRetryNonce((n) => n + 1)}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-700"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-1 text-2xs font-bold text-white hover:bg-amber-700"
               >
                 <RefreshCw className="size-3" />
                 Retry
@@ -254,15 +254,15 @@ export function LocationPickerModal({
                   <MapPin className="size-4 shrink-0 text-brand-600 mt-0.5" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <p className="font-semibold text-foreground truncate">{item.display_name}</p>
+                      <p className="font-semibold text-foreground line-clamp-2">{item.display_name}</p>
                       {item.country && (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded bg-surface-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded bg-surface-muted px-1.5 py-0.5 text-3xs font-medium text-muted-foreground">
                           <Globe2 className="size-2.5" />
                           {item.country}
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-0.5">
+                    <p className="text-2xs text-muted-foreground mt-0.5">
                       Lat: {formatCoord(item.latitude, true)} · Lon: {formatCoord(item.longitude, false)} · {item.timezone_label ?? `UTC${(item.timezone ?? 0) >= 0 ? "+" : ""}${item.timezone ?? "?"}h`}
                     </p>
                   </div>
@@ -289,11 +289,11 @@ export function LocationPickerModal({
                 <MapPin className="size-3.5 text-brand-600" />
                 <span>Selected: {selectedLocation.place}</span>
               </span>
-              <span className="rounded-md bg-brand-500/15 px-2 py-0.5 text-[10px] font-bold text-brand-700 dark:text-brand-300">
+              <span className="rounded-md bg-brand-500/15 px-2 py-0.5 text-3xs font-bold text-brand-700 dark:text-brand-300">
                 UTC{selectedLocation.timezone >= 0 ? "+" : ""}{selectedLocation.timezone}h
               </span>
             </div>
-            <div className="flex items-center gap-4 text-muted-foreground text-[11px]">
+            <div className="flex items-center gap-4 text-muted-foreground text-2xs">
               <span>Latitude: <strong className="text-foreground">{formatCoord(selectedLocation.latitude, true)}</strong></span>
               <span>Longitude: <strong className="text-foreground">{formatCoord(selectedLocation.longitude, false)}</strong></span>
             </div>

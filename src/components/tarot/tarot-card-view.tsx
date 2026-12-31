@@ -264,10 +264,10 @@ export function TarotCardView({
       {/* Position Header above the Card */}
       {showPositionHeader && cardDetail && (
         <div className="mb-2.5 text-center max-w-[240px]">
-          <span className="inline-block text-[11px] font-bold tracking-wider text-amber-950 bg-amber-100/90 border border-amber-300 px-3 py-0.5 rounded-full shadow-2xs">
+          <span className="inline-block text-2xs font-bold tracking-wider text-amber-950 bg-amber-100/90 border border-amber-300 px-3 py-0.5 rounded-full shadow-2xs">
             {cardDetail.position_title}
           </span>
-          <p className="text-[11px] text-stone-600 font-semibold mt-1 leading-snug">
+          <p className="text-2xs text-stone-600 font-semibold mt-1 leading-snug">
             {cardDetail.position_role}
           </p>
         </div>
@@ -301,7 +301,7 @@ export function TarotCardView({
 
               {/* If Reversed: subtle indicator pill floating at bottom of card */}
               {isReversed && (
-                <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 text-[10px] font-bold text-rose-900 bg-rose-50/95 border border-rose-300 px-3 py-0.5 rounded-full shadow-xs whitespace-nowrap">
+                <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 text-3xs font-bold text-rose-900 bg-rose-50/95 border border-rose-300 px-3 py-0.5 rounded-full shadow-xs whitespace-nowrap">
                   <RotateCw className="w-2.5 h-2.5 rotate-180" />
                   <span>
                     {language === "bn" ? "উল্টো" : language === "hi" ? "उल्टा" : "Reversed"}
@@ -330,10 +330,10 @@ export function TarotCardView({
 
               <div className="tarot-z-crest relative z-10 flex flex-col items-center text-center px-3.5 py-2.5 rounded-2xl bg-[#12080e]/85 backdrop-blur-sm border border-[#d4af37]/45 shadow-[0_8px_28px_rgba(0,0,0,0.7)]">
                 <Sparkles className="w-5 h-5 text-amber-300 animate-pulse mb-1" />
-                <span className="font-serif text-[11px] font-bold text-[#fae8b2] tracking-[0.2em] uppercase">
+                <span className="font-serif text-2xs font-bold text-[#fae8b2] tracking-[0.2em] uppercase">
                   DivinLink
                 </span>
-                <p className="text-[10px] text-[#d4ba94]/90 font-medium mt-0.5">
+                <p className="text-3xs text-[#d4ba94]/90 font-medium mt-0.5">
                   {language === "bn" ? "স্পর্শ করুন" : language === "hi" ? "स्पर्श करें" : "Tap to reveal"}
                 </p>
               </div>
@@ -351,14 +351,14 @@ export function TarotCardView({
 
         {/* Spiritual Subtitle */}
         {subtitle && (
-          <p className="text-xs sm:text-[13px] font-serif italic text-amber-900/80 mt-0.5 leading-snug">
+          <p className="text-xs sm:text-[14.5px] font-serif italic text-amber-900/80 mt-0.5 leading-snug">
             {subtitle}
           </p>
         )}
 
         {/* Astrological Ruler / Sign */}
         {cardData.astrology && cardData.astrology !== subtitle && (
-          <p className="text-[10px] tracking-wider uppercase text-stone-500 font-medium mt-0.5">
+          <p className="text-3xs tracking-wider uppercase text-stone-500 font-medium mt-0.5">
             {cardData.astrology}
           </p>
         )}
@@ -366,14 +366,14 @@ export function TarotCardView({
         {/* Warm Sanctuary Micro-tags Row */}
         <div className="mt-2 flex items-center justify-center gap-1.5 flex-wrap">
           {cardData.vedic_graha && (
-            <span className="text-[10px] font-bold text-amber-950 bg-amber-100/90 border border-amber-300 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-2xs whitespace-nowrap">
+            <span className="text-3xs font-bold text-amber-950 bg-amber-100/90 border border-amber-300 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-2xs whitespace-nowrap">
               <Sparkles className="w-2.5 h-2.5 text-amber-600 fill-amber-600 shrink-0" />
               <span>{cardData.vedic_graha}</span>
             </span>
           )}
 
           <span
-            className={`text-[10px] px-2.5 py-0.5 rounded-full border font-bold inline-flex items-center gap-1 shadow-2xs whitespace-nowrap ${
+            className={`text-3xs px-2.5 py-0.5 rounded-full border font-bold inline-flex items-center gap-1 shadow-2xs whitespace-nowrap ${
               ELEMENT_WARM_STYLES[cardData.element] || "border-amber-200 bg-amber-50 text-amber-950"
             }`}
           >
@@ -382,7 +382,7 @@ export function TarotCardView({
           </span>
 
           <span
-            className={`text-[10px] px-2.5 py-0.5 rounded-full border font-bold whitespace-nowrap shadow-2xs ${
+            className={`text-3xs px-2.5 py-0.5 rounded-full border font-bold whitespace-nowrap shadow-2xs ${
               isReversed
                 ? "border-rose-300 bg-rose-50 text-rose-900"
                 : "border-emerald-300 bg-emerald-50 text-emerald-900"

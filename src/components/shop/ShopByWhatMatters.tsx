@@ -219,9 +219,9 @@ export function ShopByWhatMatters({ onSelectFilter }: Props) {
                   </p>
                 </div>
 
-                <div className="pt-3 mt-2 border-t border-stone-200/50 flex items-center justify-between text-[11px] font-bold text-amber-900">
+                <div className="pt-3 mt-2 border-t border-stone-200/50 flex items-center justify-between text-2xs font-bold text-amber-900">
                   <span>Explore Collection</span>
-                  <span className="text-[10px] bg-white px-2 py-0.5 rounded-full border border-stone-200">
+                  <span className="text-3xs bg-white px-2 py-0.5 rounded-full border border-stone-200">
                     100% Cashback
                   </span>
                 </div>
@@ -247,8 +247,8 @@ export function ShopByWhatMatters({ onSelectFilter }: Props) {
                   {r.name_bn}
                 </span>
               </div>
-              <p className="text-[11px] text-stone-500 truncate">{r.stone}</p>
-              <div className="mt-2 text-[10px] text-amber-700 font-bold">
+              <p className="text-2xs text-stone-500 truncate">{r.stone}</p>
+              <div className="mt-2 text-3xs text-amber-700 font-bold">
                 ১০০% প্রাণ-প্রতিষ্ঠিত
               </div>
             </button>

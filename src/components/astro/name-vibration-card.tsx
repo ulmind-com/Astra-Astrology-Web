@@ -125,7 +125,7 @@ export function NameVibrationCard({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-300 border border-amber-500/30">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-2xs font-bold uppercase tracking-wider text-amber-300 border border-amber-500/30">
                 <Sparkles className="size-3 text-amber-400" />
                 {isBn
                   ? "নামের আদ্যক্ষর ও ব্যক্তিত্ব প্রভাব"
@@ -134,7 +134,7 @@ export function NameVibrationCard({
                   : "Name Vibration & Archetype Insight"}
               </span>
               {data.sound_score && (
-                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-[10px] font-black text-emerald-300 border border-emerald-500/30">
+                <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 text-3xs font-black text-emerald-300 border border-emerald-500/30">
                   {data.sound_score}% {isBn ? "কম্পন শক্তি" : isHi ? "कंपन शक्ति" : "Vibe Index"}
                 </span>
               )}
@@ -154,7 +154,7 @@ export function NameVibrationCard({
 
         {(subjectName?.trim() || (data.clean_name && data.clean_name.length > 1)) && (
           <div className="inline-flex self-start sm:self-center items-center gap-2 rounded-xl bg-stone-950/60 px-3.5 py-1.5 border border-amber-500/20">
-            <span className="text-[10px] font-bold uppercase text-stone-400">
+            <span className="text-3xs font-bold uppercase text-stone-400">
               {isBn ? "বিশ্লেষিত নাম" : isHi ? "विश्लेषित नाम" : "Subject Name"}:
             </span>
             <span className="text-sm font-black tracking-wide text-amber-300">
@@ -196,7 +196,7 @@ export function NameVibrationCard({
 
           {progenyRule && (
             <div className="mt-4 pt-3 border-t border-stone-800/80">
-              <span className="text-[11px] font-bold text-amber-300 flex items-center gap-1.5 mb-1">
+              <span className="text-2xs font-bold text-amber-300 flex items-center gap-1.5 mb-1">
                 <Heart className="size-3 text-rose-400" />
                 {isBn ? "পারিবারিক ভূমিকা ও সম্পর্ক:" : isHi ? "पारिवारिक भूमिका:" : "Family Role:"}
               </span>
@@ -308,7 +308,7 @@ export function NameVibrationCard({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
             {data.good_sounds && data.good_sounds.length > 0 && (
               <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/20 p-3.5">
-                <span className="text-[11px] font-black uppercase text-emerald-400 flex items-center gap-1.5 mb-2">
+                <span className="text-2xs font-black uppercase text-emerald-400 flex items-center gap-1.5 mb-2">
                   <Sparkles className="size-3 text-emerald-400" />
                   {isBn
                     ? "শুভ বিজয় ধ্বনি তরঙ্গ:"
@@ -335,7 +335,7 @@ export function NameVibrationCard({
 
             {data.bad_sounds && data.bad_sounds.length > 0 && (
               <div className="rounded-xl border border-rose-500/30 bg-rose-950/20 p-3.5">
-                <span className="text-[11px] font-black uppercase text-rose-400 flex items-center gap-1.5 mb-2">
+                <span className="text-2xs font-black uppercase text-rose-400 flex items-center gap-1.5 mb-2">
                   <AlertTriangle className="size-3 text-rose-400" />
                   {isBn
                     ? "প্রতিকূল সংঘাত ধ্বনি ও প্রতিকার:"
@@ -357,7 +357,7 @@ export function NameVibrationCard({
                           <span className="leading-relaxed">{hazard}</span>
                         </div>
                         {remedy && (
-                          <div className="text-[11px] text-amber-200 mt-1 pl-1">
+                          <div className="text-2xs text-amber-200 mt-1 pl-1">
                             ↳ <span className="font-semibold">{isBn ? "প্রতিকার:" : isHi ? "उपाय:" : "Remedy:"}</span> {remedy}
                           </div>
                         )}

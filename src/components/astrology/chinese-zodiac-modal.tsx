@@ -263,7 +263,7 @@ export function ChineseZodiacModal({ isOpen, onClose }: ChineseZodiacModalProps)
                   <h3 className="text-xl font-bold font-serif text-[#1d1a1c]">
                     The {selectedSign.name} ({selectedSign.pinyin})
                   </h3>
-                  <span className="rounded-full bg-[#fdeee3] border border-[#fbdcc8] px-2.5 py-0.5 text-[11px] font-semibold text-[#bd6c0c]">
+                  <span className="rounded-full bg-[#fdeee3] border border-[#fbdcc8] px-2.5 py-0.5 text-2xs font-semibold text-[#bd6c0c]">
                     Element: {selectedSign.element}
                   </span>
                 </div>
@@ -315,8 +315,8 @@ export function ChineseZodiacModal({ isOpen, onClose }: ChineseZodiacModalProps)
                     {s.chinese}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-[#1d1a1c] truncate">{s.name}</p>
-                    <p className="text-[10px] text-[#5c5156] truncate">{s.recentYears[s.recentYears.length - 1]}</p>
+                    <p className="text-xs font-bold text-[#1d1a1c] line-clamp-2">{s.name}</p>
+                    <p className="text-3xs text-[#5c5156] line-clamp-2">{s.recentYears[s.recentYears.length - 1]}</p>
                   </div>
                 </button>
               );

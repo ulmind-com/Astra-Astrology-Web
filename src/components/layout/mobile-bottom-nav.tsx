@@ -127,7 +127,7 @@ export function MobileBottomNav() {
                 src={user?.avatar_url}
                 name={user?.full_name}
                 size="sm"
-                className="size-[30px] text-[11px]"
+                className="size-[30px] text-2xs"
               />
             ) : (
               <ActiveIcon className="size-[22px] stroke-[2.2] text-ink-950" />
@@ -163,14 +163,14 @@ export function MobileBottomNav() {
                         src={user?.avatar_url}
                         name={user?.full_name}
                         size="sm"
-                        className="size-[22px] text-[9px]"
+                        className="size-[22px] text-4xs"
                       />
                     ) : (
                       <Icon className="size-[21px] stroke-[1.9] text-ink-600 transition-transform duration-200 group-active:scale-90" />
                     )}
 
                     {item.badge && !item.isActive && (
-                      <span className="absolute -right-3 -top-1.5 rounded-full bg-brand-400 px-1 text-[8px] font-black uppercase tracking-wider text-ink-950 shadow-xs">
+                      <span className="absolute -right-6 -top-2 rounded-full bg-brand-400 px-1 text-[9.5px] leading-[1.5] font-black uppercase tracking-wider text-ink-950 shadow-xs">
                         {item.badge}
                       </span>
                     )}
@@ -178,7 +178,7 @@ export function MobileBottomNav() {
 
                   <span
                     className={cn(
-                      "text-[10px] leading-none tracking-tight transition-all duration-300",
+                      "text-3xs leading-none tracking-tight transition-all duration-300",
                       item.isActive
                         ? "-translate-y-1 font-bold text-ink-950"
                         : "translate-y-0 font-medium text-muted-foreground",

@@ -94,7 +94,7 @@ export function GoogleButton({
       disabled={busy}
       className={cn(
         "inline-flex h-[48px] w-full cursor-pointer items-center justify-center gap-3 rounded-xl",
-        "border border-stone-300/90 bg-white text-[15px] font-semibold text-stone-900 shadow-2xs",
+        "border border-stone-300/90 bg-white text-[16.5px] font-semibold text-stone-900 shadow-2xs",
         "transition-all hover:bg-stone-50 hover:shadow-soft disabled:cursor-not-allowed disabled:opacity-60",
         className,
       )}

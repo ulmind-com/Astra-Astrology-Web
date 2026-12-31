@@ -333,12 +333,12 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
                 <span>Mahadasha: {chartResult.mahadasha_lord}</span>
                 {chartResult.antardasha_lord && <span>• Antardasha: {chartResult.antardasha_lord}</span>}
                 {chartResult.lagna_lord && (
-                  <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-[11px]">
+                  <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-2xs">
                     Lagna Lord: {chartResult.lagna_lord}
                   </span>
                 )}
                 {chartResult.bhagya_lord && (
-                  <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-[11px]">
+                  <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-2xs">
                     9th Bhagyesh: {chartResult.bhagya_lord}
                   </span>
                 )}
@@ -362,11 +362,11 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
                       {el.percent.toFixed(0)}% ({el.status})
                     </span>
                   </div>
-                  <div className="text-[11px] text-muted-foreground">
+                  <div className="text-2xs text-muted-foreground">
                     Zones: {el.zones.join(", ")}
                   </div>
                   {el.remedies.length > 0 && (
-                    <ul className="space-y-1 text-[11px] text-foreground/90 pt-1 border-t border-border/50">
+                    <ul className="space-y-1 text-2xs text-foreground/90 pt-1 border-t border-border/50">
                       {el.remedies.slice(0, 2).map((rem, i) => (
                         <li key={i}>• {rem}</li>
                       ))}
@@ -376,7 +376,7 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
               ))}
             </div>
             {chartResult.method_note && (
-              <p className="text-[11px] text-muted-foreground">{chartResult.method_note}</p>
+              <p className="text-2xs text-muted-foreground">{chartResult.method_note}</p>
             )}
           </div>
         )}
@@ -398,7 +398,7 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
               }`}
             >
               <span>{rule.planet_name_bn}</span>
-              <span className="text-[10px] opacity-75 font-normal">({rule.governing_direction.split(" ")[0]})</span>
+              <span className="text-3xs opacity-75 font-normal">({rule.governing_direction.split(" ")[0]})</span>
             </button>
           );
         })}

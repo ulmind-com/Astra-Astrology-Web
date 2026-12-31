@@ -100,7 +100,7 @@ export default function PrivacyPolicyPage() {
           <Card className="p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md">
             <Lock className="size-5 text-emerald-600 mb-2" />
             <h3 className="font-bold text-xs text-stone-900 dark:text-white">256-Bit SSL Encryption</h3>
-            <p className="text-[11px] text-stone-500 mt-1 leading-normal">
+            <p className="text-2xs text-stone-500 mt-1 leading-normal">
               All live consultations, birth details, and payments are transmitted over TLS 1.3 / HTTPS.
             </p>
           </Card>
@@ -108,7 +108,7 @@ export default function PrivacyPolicyPage() {
           <Card className="p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md">
             <CreditCard className="size-5 text-amber-600 mb-2" />
             <h3 className="font-bold text-xs text-stone-900 dark:text-white">Zero Card Storage</h3>
-            <p className="text-[11px] text-stone-500 mt-1 leading-normal">
+            <p className="text-2xs text-stone-500 mt-1 leading-normal">
               Raw card details or CVVs are never stored. Managed by PCI-DSS certified gateways (Razorpay / Google Play).
             </p>
           </Card>
@@ -116,7 +116,7 @@ export default function PrivacyPolicyPage() {
           <Card className="p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md">
             <Eye className="size-5 text-blue-600 mb-2" />
             <h3 className="font-bold text-xs text-stone-900 dark:text-white">No Data Selling</h3>
-            <p className="text-[11px] text-stone-500 mt-1 leading-normal">
+            <p className="text-2xs text-stone-500 mt-1 leading-normal">
               We never sell or rent your personal, astrological, or contact data to third-party advertisers.
             </p>
           </Card>
@@ -124,7 +124,7 @@ export default function PrivacyPolicyPage() {
           <Card className="p-4 bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-md">
             <Trash2 className="size-5 text-rose-600 mb-2" />
             <h3 className="font-bold text-xs text-stone-900 dark:text-white">Right to Erasure</h3>
-            <p className="text-[11px] text-stone-500 mt-1 leading-normal">
+            <p className="text-2xs text-stone-500 mt-1 leading-normal">
               Full in-app and web-based account and data deletion available anytime upon request.
             </p>
           </Card>
@@ -139,7 +139,7 @@ export default function PrivacyPolicyPage() {
           {/* Quick Table of Contents Sidebar */}
           <aside className="lg:col-span-1 hidden lg:block sticky top-24 self-start space-y-2 text-xs">
             <div className="p-4 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-xs space-y-2">
-              <span className="font-bold text-stone-900 dark:text-white uppercase tracking-wider block text-[10px] text-stone-400">
+              <span className="font-bold text-stone-900 dark:text-white uppercase tracking-wider block text-3xs text-stone-400">
                 Table of Contents
               </span>
               <ul className="space-y-1.5 font-medium text-stone-600 dark:text-stone-400">
@@ -255,7 +255,7 @@ export default function PrivacyPolicyPage() {
                     <span className="font-bold text-stone-900 dark:text-white text-xs">
                       Camera Permission (<code>android.permission.CAMERA</code>)
                     </span>
-                    <Badge tone="neutral" className="text-[10px] bg-amber-100 text-amber-900 border-amber-300">
+                    <Badge tone="neutral" className="text-3xs bg-amber-100 text-amber-900 border-amber-300">
                       User Prompted
                     </Badge>
                   </div>
@@ -270,7 +270,7 @@ export default function PrivacyPolicyPage() {
                     <span className="font-bold text-stone-900 dark:text-white text-xs">
                       Microphone Permission (<code>android.permission.RECORD_AUDIO</code>)
                     </span>
-                    <Badge tone="neutral" className="text-[10px] bg-emerald-100 text-emerald-900 border-emerald-300">
+                    <Badge tone="neutral" className="text-3xs bg-emerald-100 text-emerald-900 border-emerald-300">
                       User Prompted
                     </Badge>
                   </div>
@@ -285,7 +285,7 @@ export default function PrivacyPolicyPage() {
                     <span className="font-bold text-stone-900 dark:text-white text-xs">
                       Storage / Photos & Media (<code>READ_MEDIA_IMAGES</code>)
                     </span>
-                    <Badge tone="neutral" className="text-[10px] bg-blue-100 text-blue-900 border-blue-300">
+                    <Badge tone="neutral" className="text-3xs bg-blue-100 text-blue-900 border-blue-300">
                       Optional
                     </Badge>
                   </div>
@@ -300,7 +300,7 @@ export default function PrivacyPolicyPage() {
                     <span className="font-bold text-stone-900 dark:text-white text-xs">
                       Post Notifications (<code>android.permission.POST_NOTIFICATIONS</code>)
                     </span>
-                    <Badge tone="neutral" className="text-[10px] bg-purple-100 text-purple-900 border-purple-300">
+                    <Badge tone="neutral" className="text-3xs bg-purple-100 text-purple-900 border-purple-300">
                       User Granted
                     </Badge>
                   </div>
@@ -460,7 +460,7 @@ export default function PrivacyPolicyPage() {
                       support@divinlink.com
                     </a>
                   </p>
-                  <p className="text-[11px] text-stone-500">
+                  <p className="text-2xs text-stone-500">
                     Subject: <i>&quot;Request Account and Data Deletion&quot;</i>. Please include your registered phone number or email address.
                   </p>
                 </div>
@@ -537,7 +537,7 @@ export default function PrivacyPolicyPage() {
                   </p>
                   <p><b>Country:</b> India</p>
                 </div>
-                <p className="text-[11px] text-stone-500 pt-2 border-t border-stone-100 dark:border-stone-800">
+                <p className="text-2xs text-stone-500 pt-2 border-t border-stone-100 dark:border-stone-800">
                   We acknowledge all grievance complaints within <b>24 hours</b> and resolve them within <b>15 business days</b> as mandated by Indian IT Rules.
                 </p>
               </Card>

@@ -124,9 +124,9 @@ export function CalculationDetails({
       >
         <span className="flex min-w-0 items-center gap-2">
           <Info className="size-4 shrink-0 text-brand-600" />
-          <span className="truncate text-sm font-extrabold text-foreground">{copy.heading}</span>
+          <span className="line-clamp-2 text-sm font-extrabold text-foreground">{copy.heading}</span>
           {needsAttention && (
-            <span className="shrink-0 rounded-md bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
+            <span className="shrink-0 rounded-md bg-amber-100 px-1.5 py-0.5 text-3xs font-bold text-amber-900">
               {warnings.length || 1}
             </span>
           )}
@@ -141,7 +141,7 @@ export function CalculationDetails({
       {/* The timezone summary stays visible even when collapsed, because a wrong
           offset is the single most likely cause of a wrong chart. */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-xl bg-surface-muted px-2.5 py-1.5 text-[11px] font-semibold text-foreground">
+        <span className="inline-flex items-center gap-1.5 rounded-xl bg-surface-muted px-2.5 py-1.5 text-2xs font-semibold text-foreground">
           <Clock className="size-3 text-brand-600" />
           <span className="tabular-nums">{timezone?.offset_label ?? "—"}</span>
           {timezone?.abbreviation && (
@@ -149,13 +149,13 @@ export function CalculationDetails({
           )}
         </span>
         {timezone?.zone_name && (
-          <span className="inline-flex items-center gap-1.5 rounded-xl bg-surface-muted px-2.5 py-1.5 text-[11px] font-semibold text-foreground">
+          <span className="inline-flex items-center gap-1.5 rounded-xl bg-surface-muted px-2.5 py-1.5 text-2xs font-semibold text-foreground">
             <Globe2 className="size-3 text-brand-600" />
             {timezone.zone_name}
           </span>
         )}
         <span
-          className={`rounded-xl px-2.5 py-1.5 text-[11px] font-semibold ${
+          className={`rounded-xl px-2.5 py-1.5 text-2xs font-semibold ${
             timezone?.source === "iana"
               ? "bg-emerald-50 text-emerald-800"
               : "bg-amber-50 text-amber-900"
@@ -164,14 +164,14 @@ export function CalculationDetails({
           {sourceLabel}
         </span>
         {timezone?.is_dst && (
-          <span className="rounded-xl bg-brand-100 px-2.5 py-1.5 text-[11px] font-semibold text-brand-900">
+          <span className="rounded-xl bg-brand-100 px-2.5 py-1.5 text-2xs font-semibold text-brand-900">
             {copy.dstActive}
           </span>
         )}
       </div>
 
       {timezone?.source === "manual" && (
-        <p className="mt-2.5 flex gap-2 rounded-xl bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900">
+        <p className="mt-2.5 flex gap-2 rounded-xl bg-amber-50 p-3 text-2xs leading-relaxed text-amber-900">
           <AlertTriangle className="mt-px size-3.5 shrink-0" />
           {copy.manualWarning}
         </p>
@@ -186,10 +186,10 @@ export function CalculationDetails({
               [copy.engine, calculation?.ephemeris ?? "—"],
             ].map(([label, value]) => (
               <div key={label} className="rounded-xl bg-surface-muted p-3">
-                <dt className="text-[10px] font-bold uppercase tracking-wider text-brand-700">
+                <dt className="text-3xs font-bold uppercase tracking-wider text-brand-700">
                   {label}
                 </dt>
-                <dd className="mt-0.5 text-[11px] font-semibold leading-snug text-foreground">
+                <dd className="mt-0.5 text-2xs font-semibold leading-snug text-foreground">
                   {value}
                 </dd>
               </div>
@@ -198,7 +198,7 @@ export function CalculationDetails({
 
           {warnings.length > 0 && (
             <div className="rounded-2xl border border-amber-300 bg-amber-50 p-4">
-              <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-900">
+              <p className="flex items-center gap-1.5 text-3xs font-bold uppercase tracking-wider text-amber-900">
                 <AlertTriangle className="size-3" />
                 {copy.checkThis}
               </p>
@@ -206,7 +206,7 @@ export function CalculationDetails({
                 {warnings.map((warning, index) => (
                   <li
                     key={index}
-                    className="text-[11px] leading-relaxed text-amber-950"
+                    className="text-2xs leading-relaxed text-amber-950"
                   >
                     • {warning}
                   </li>
@@ -217,7 +217,7 @@ export function CalculationDetails({
 
           {cusps && cusps.length === 12 && (
             <div>
-              <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-700">
+              <p className="flex items-center gap-1.5 text-3xs font-bold uppercase tracking-wider text-brand-700">
                 <Grid3x3 className="size-3" />
                 {copy.cusps}
               </p>
@@ -227,13 +227,13 @@ export function CalculationDetails({
                     key={cusp.house}
                     className="flex items-baseline gap-2 rounded-xl bg-surface-muted px-2.5 py-2"
                   >
-                    <span className="text-[10px] font-extrabold text-brand-700">
+                    <span className="text-3xs font-extrabold text-brand-700">
                       {cusp.house}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-[11px] font-semibold text-foreground">
+                    <span className="min-w-0 flex-1 truncate text-2xs font-semibold text-foreground">
                       {cusp.sign}
                     </span>
-                    <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">
+                    <span className="shrink-0 text-3xs tabular-nums text-muted-foreground">
                       {cusp.degree_formatted}
                     </span>
                   </div>

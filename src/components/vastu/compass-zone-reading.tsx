@@ -132,7 +132,7 @@ export function CompassZoneReading({ slug, zone, language, mode }: CompassZoneRe
           {t("unlock")}
           {price > 0 ? ` · ${price} 🪙` : ""}
         </Button>
-        <p className="text-[11px] text-muted-foreground">{t("unlockNote")}</p>
+        <p className="text-2xs text-muted-foreground">{t("unlockNote")}</p>
       </div>
     );
   }
@@ -174,7 +174,7 @@ export function CompassZoneReading({ slug, zone, language, mode }: CompassZoneRe
     return (
       <div className="space-y-3">
         {data.remedy && <p className="text-xs font-semibold text-foreground">{data.remedy}</p>}
-        <div className="text-[11px] font-bold uppercase text-muted-foreground">{t("bestZones")}</div>
+        <div className="text-2xs font-bold uppercase text-muted-foreground">{t("bestZones")}</div>
         {recommended.map((z) => (
           <div key={z.zone} className={`p-3 rounded-2xl border text-xs space-y-1 ${VERDICT_STYLE[z.verdict]}`}>
             <div className="font-bold flex items-center gap-1.5">
@@ -201,19 +201,19 @@ export function CompassZoneReading({ slug, zone, language, mode }: CompassZoneRe
       </div>
 
       {data.source === "zone_meaning" && (
-        <p className="text-[11px] text-muted-foreground flex items-start gap-1.5">
+        <p className="text-2xs text-muted-foreground flex items-start gap-1.5">
           <Sparkles className="size-3.5 mt-0.5 shrink-0" />
           {t("noRule")}
         </p>
       )}
 
       <div className="space-y-2">
-        <div className="text-[11px] font-bold uppercase text-muted-foreground">{t("allZones")}</div>
+        <div className="text-2xs font-bold uppercase text-muted-foreground">{t("allZones")}</div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {data.zones.map((z) => (
             <div
               key={z.zone}
-              className={`p-3 rounded-xl border text-[11px] leading-relaxed ${VERDICT_STYLE[z.verdict]} ${
+              className={`p-3 rounded-xl border text-2xs leading-relaxed ${VERDICT_STYLE[z.verdict]} ${
                 z.zone === zone ? "ring-2 ring-primary" : ""
               }`}
             >

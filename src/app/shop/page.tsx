@@ -135,11 +135,11 @@ function ProductCard({
             {/* Badges */}
             <div className="absolute top-2 left-2 flex flex-col gap-1 items-start pointer-events-none">
               {discount > 0 && (
-                <span className="bg-rose-600 text-white text-[9px] font-black px-2 py-0.5 rounded shadow-xs">
+                <span className="bg-rose-600 text-white text-4xs font-black px-2 py-0.5 rounded shadow-xs">
                   {discount}% OFF
                 </span>
               )}
-              <span className="inline-flex items-center gap-1 bg-emerald-700 text-emerald-100 text-[9px] font-black px-2 py-0.5 rounded shadow-xs">
+              <span className="inline-flex items-center gap-1 bg-emerald-700 text-emerald-100 text-4xs font-black px-2 py-0.5 rounded shadow-xs">
                 <Coins className="size-2.5 text-amber-300" />
                 <span>100% Cashback</span>
               </span>
@@ -147,7 +147,7 @@ function ProductCard({
           </div>
 
           {/* Gift Badge */}
-          <div className="rounded-lg bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 flex items-center gap-1.5 text-[9px] font-bold text-amber-900 truncate">
+          <div className="rounded-lg bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 flex items-center gap-1.5 text-4xs font-bold text-amber-900 truncate">
             <Gift className="size-2.5 text-amber-600 shrink-0" />
             <span className="truncate">{freeGiftBadge}</span>
           </div>
@@ -161,7 +161,7 @@ function ProductCard({
             {p.title}
           </Link>
 
-          <p className="text-[11px] text-stone-500 line-clamp-2 leading-relaxed">
+          <p className="text-2xs text-stone-500 line-clamp-2 leading-relaxed">
             {p.short_description}
           </p>
         </div>
@@ -174,12 +174,12 @@ function ProductCard({
                 ₹{p.sale_price.toLocaleString("en-IN")}
               </span>
               {p.mrp > p.sale_price && (
-                <span className="text-[11px] text-stone-400 line-through">
+                <span className="text-2xs text-stone-400 line-through">
                   ₹{p.mrp.toLocaleString("en-IN")}
                 </span>
               )}
             </div>
-            <span className="text-[9px] text-emerald-700 font-extrabold uppercase tracking-wider bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+            <span className="text-4xs text-emerald-700 font-extrabold uppercase tracking-wider bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
               In Stock
             </span>
           </div>
@@ -196,7 +196,7 @@ function ProductCard({
                   router.push(productHref);
                 }
               }}
-              className="py-2 px-2 rounded-xl border border-stone-200 text-stone-700 font-bold text-[11px] hover:bg-stone-50 transition-colors text-center flex items-center justify-center cursor-pointer"
+              className="py-2 px-2 rounded-xl border border-stone-200 text-stone-700 font-bold text-2xs hover:bg-stone-50 transition-colors text-center flex items-center justify-center cursor-pointer"
             >
               {language === "bn" ? "বিস্তারিত" : language === "hi" ? "विवरण" : "Details"}
             </button>
@@ -207,7 +207,7 @@ function ProductCard({
                 useCartStore.getState().addItem(p, 1);
                 toast.success(`${p.title} added to cart! Free gift included.`);
               }}
-              className="py-2 px-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-xs active:scale-98"
+              className="py-2 px-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-2xs flex items-center justify-center gap-1 transition-colors cursor-pointer shadow-xs active:scale-98"
             >
               <ShoppingBag className="size-3" />
               <span>{language === "bn" ? "কার্ট" : language === "hi" ? "कार्ट" : "Add"}</span>
@@ -881,7 +881,7 @@ function ShopInner() {
                             <h4 className="font-serif text-lg sm:text-xl font-black text-stone-900">
                               {getCategoryLocalizedName(cat, language)}
                             </h4>
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold border border-amber-300/80">
+                            <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-3xs font-bold border border-amber-300/80">
                               {catProducts.length} {language === "bn" ? "টি সামগ্রী" : "items"}
                             </span>
                           </div>
@@ -939,7 +939,7 @@ function ShopInner() {
         >
           <div className="relative">
             <ShoppingBag className="size-5" />
-            <span className="absolute -top-2 -right-2 bg-rose-600 text-white text-[10px] font-black size-4 rounded-full flex items-center justify-center shadow-xs">
+            <span className="absolute -top-2 -right-2 bg-rose-600 text-white text-3xs font-black size-4 rounded-full flex items-center justify-center shadow-xs">
               {cartItemCount}
             </span>
           </div>

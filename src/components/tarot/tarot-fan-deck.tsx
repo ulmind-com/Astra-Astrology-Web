@@ -75,7 +75,7 @@ export function TarotFanDeck({
               key={tier}
               type="button"
               onClick={() => setActiveTier(tier as 0 | 1 | 2)}
-              className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`px-2.5 py-1 rounded-full text-2xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 activeTier === tier
                   ? "bg-[#f39419] text-stone-950 shadow-xs"
                   : "text-amber-200/80 hover:text-white"
@@ -151,7 +151,7 @@ export function TarotFanDeck({
 
                 <div className="relative z-10 flex flex-col items-center justify-center h-full">
                   <div
-                    className={`w-7 h-7 rounded-full border flex items-center justify-center text-[11px] font-serif font-extrabold transition-transform ${
+                    className={`w-7 h-7 rounded-full border flex items-center justify-center text-2xs font-serif font-extrabold transition-transform ${
                       isChosen
                         ? "border-amber-100 bg-[#f39419] text-stone-950 shadow-[0_0_16px_rgba(243,148,25,0.8)] scale-105"
                         : "border-amber-300/70 bg-black/55 text-amber-200 opacity-0 group-hover:opacity-100 group-hover:scale-110 transition-all"
@@ -197,7 +197,7 @@ export function TarotFanDeck({
               {isChosen && (
                 <div
                   aria-hidden="true"
-                  className="relative z-10 w-6 h-6 rounded-full border border-amber-100 bg-[#f39419] text-stone-950 flex items-center justify-center text-[11px] font-serif font-extrabold shadow-md"
+                  className="relative z-10 w-6 h-6 rounded-full border border-amber-100 bg-[#f39419] text-stone-950 flex items-center justify-center text-2xs font-serif font-extrabold shadow-md"
                 >
                   {pickOrder + 1}
                 </div>
@@ -208,7 +208,7 @@ export function TarotFanDeck({
       </div>
 
       {/* Quick selected counter strip */}
-      <div className="relative z-10 flex items-center justify-center gap-2 pt-2 text-[11px] text-amber-200/85">
+      <div className="relative z-10 flex items-center justify-center gap-2 pt-2 text-2xs text-amber-200/85">
         <span>
           {language === "bn"
             ? `বাছাইকৃত: ${selectedIndices.length} / ${targetCount} · মোট ৭৮ কার্ড (৩টি মণ্ডল)`

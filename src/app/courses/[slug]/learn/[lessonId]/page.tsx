@@ -780,7 +780,7 @@ export default function LessonClassroomPage() {
                 {/* Dynamic Anti-Piracy Watermark (Safe on mobile screens) */}
                 {streamData.watermark_text && (
                   <div
-                    className="pointer-events-none absolute select-none max-w-[72%] sm:max-w-[48%] truncate whitespace-nowrap text-[9px] sm:text-[11px] font-mono font-bold tracking-wider text-white/45 bg-black/35 px-2.5 py-0.5 rounded-full border border-white/10 backdrop-blur-[1px] transition-all duration-1000"
+                    className="pointer-events-none absolute select-none max-w-[72%] sm:max-w-[48%] truncate whitespace-nowrap text-4xs sm:text-2xs font-mono font-bold tracking-wider text-white/45 bg-black/35 px-2.5 py-0.5 rounded-full border border-white/10 backdrop-blur-[1px] transition-all duration-1000"
                     style={{
                       top: watermarkPos.top,
                       left: watermarkPos.left,
@@ -866,7 +866,7 @@ export default function LessonClassroomPage() {
                 <ListVideo className="size-4" />
                 <span>Curriculum</span>
                 {course?.total_lessons ? (
-                  <span className="rounded-full bg-brand-500/10 px-1.5 py-0.2 text-[10px] font-semibold text-brand-600">
+                  <span className="rounded-full bg-brand-500/10 px-1.5 py-0.2 text-3xs font-semibold text-brand-600">
                     {course.total_lessons}
                   </span>
                 ) : null}
@@ -911,7 +911,7 @@ export default function LessonClassroomPage() {
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/50 pb-3">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2 text-xs text-brand-600 font-semibold">
-                          <span className="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-2.5 py-0.5 text-[11px]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-brand-500/10 px-2.5 py-0.5 text-2xs">
                             {currentLesson?.sectionTitle || "Module"}
                           </span>
                           {currentLesson?.duration_minutes ? (
@@ -940,7 +940,7 @@ export default function LessonClassroomPage() {
                         )}
 
                         {isFreePreview && (
-                          <Badge tone="brand" className="text-[11px]">
+                          <Badge tone="brand" className="text-2xs">
                             Free Preview
                           </Badge>
                         )}
@@ -984,7 +984,7 @@ export default function LessonClassroomPage() {
                                 <FileText className="size-4 text-brand-600 shrink-0" />
                                 <div className="min-w-0">
                                   <p className="truncate text-xs font-bold text-foreground">{res.title}</p>
-                                  <span className="text-[10px] uppercase text-muted-foreground font-mono">
+                                  <span className="text-3xs uppercase text-muted-foreground font-mono">
                                     {res.type}
                                   </span>
                                 </div>
@@ -1023,7 +1023,7 @@ export default function LessonClassroomPage() {
                           <GraduationCap className="size-4 text-brand-600" />
                           <span>প্রশিক্ষক পরিচিতি (Instructor Profile)</span>
                         </h4>
-                        <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-[10px] font-bold text-brand-600">
+                        <span className="rounded-full bg-brand-500/10 px-2 py-0.5 text-3xs font-bold text-brand-600">
                           বৈদিক গুরুকুল ফ্যাকাল্টি
                         </span>
                       </div>
@@ -1037,7 +1037,7 @@ export default function LessonClassroomPage() {
                         <div className="min-w-0">
                           <h5 className="text-sm font-bold text-foreground">{course.instructor_name}</h5>
                           <p className="text-xs text-brand-600 font-medium">{course.instructor_title}</p>
-                          <p className="text-[11px] text-muted-foreground mt-0.5">
+                          <p className="text-2xs text-muted-foreground mt-0.5">
                             অভিজ্ঞ জ্যোতিষাচার্য ও শাস্ত্রীয় গবেষক • Astra Gurukul
                           </p>
                         </div>
@@ -1049,11 +1049,11 @@ export default function LessonClassroomPage() {
                   {nextLesson && (
                     <div className="rounded-2xl border border-brand-500/30 bg-brand-500/5 p-4 flex flex-wrap items-center justify-between gap-3">
                       <div className="space-y-0.5">
-                        <span className="text-[10px] uppercase font-bold text-brand-600 tracking-wider">
+                        <span className="text-3xs uppercase font-bold text-brand-600 tracking-wider">
                           পরবর্তী লেকচার (Up Next)
                         </span>
                         <p className="text-xs font-bold text-foreground">{nextLesson.title}</p>
-                        <span className="text-[11px] text-muted-foreground">
+                        <span className="text-2xs text-muted-foreground">
                           {nextLesson.duration_minutes} মিনিট • {nextLesson.sectionTitle}
                         </span>
                       </div>
@@ -1119,7 +1119,7 @@ export default function LessonClassroomPage() {
                               </span>
                             </div>
                             <div className="flex items-center gap-2 shrink-0 text-xs">
-                              <span className="text-[11px] text-muted-foreground font-mono">
+                              <span className="text-2xs text-muted-foreground font-mono">
                                 {completedInSection}/{section.lessons.length} সম্পন্ন
                               </span>
                             </div>
@@ -1153,7 +1153,7 @@ export default function LessonClassroomPage() {
                                         <p className="truncate leading-snug">
                                           {sIdx + 1}.{lIdx + 1} {lesson.title}
                                         </p>
-                                        <div className="flex items-center gap-2 text-[10px] text-muted-foreground mt-0.5">
+                                        <div className="flex items-center gap-2 text-3xs text-muted-foreground mt-0.5">
                                           {lesson.duration_minutes > 0 && (
                                             <span>{lesson.duration_minutes} মিনিট</span>
                                           )}
@@ -1166,7 +1166,7 @@ export default function LessonClassroomPage() {
 
                                     <div className="flex items-center gap-2 shrink-0">
                                       {isCurrent ? (
-                                        <span className="rounded-full bg-brand-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-2xs">
+                                        <span className="rounded-full bg-brand-600 px-2 py-0.5 text-3xs font-bold text-white shadow-2xs">
                                           চলমান
                                         </span>
                                       ) : (
@@ -1231,7 +1231,7 @@ export default function LessonClassroomPage() {
                           <HelpCircle className="size-4 text-brand-600" />
                           আপনার জিজ্ঞাসা ও সংশয় লিখুন
                         </h4>
-                        <span className="text-[11px] text-muted-foreground font-medium">
+                        <span className="text-2xs text-muted-foreground font-medium">
                           সহপাঠী ও গুরুকুল আচার্যরা আলোচনা করবেন
                         </span>
                       </div>
@@ -1314,7 +1314,7 @@ export default function LessonClassroomPage() {
                                 setQSeconds(cur % 60);
                                 toast.success("বর্তমান ভিডিও সময় যুক্ত করা হয়েছে ⏱️");
                               }}
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-semibold text-amber-600 hover:bg-amber-500/20 transition-colors"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-2xs font-semibold text-amber-600 hover:bg-amber-500/20 transition-colors"
                             >
                               <Clock className="size-3" />
                               <span>বর্তমান সময় নিন</span>
@@ -1380,30 +1380,30 @@ export default function LessonClassroomPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleSeekTo(q.timestamp_seconds, q.timestamp_formatted)}
-                                  className="group inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 px-2.5 py-0.5 text-[11px] font-mono font-bold text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-all hover:scale-105 active:scale-95 shadow-2xs"
+                                  className="group inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 px-2.5 py-0.5 text-2xs font-mono font-bold text-amber-700 dark:text-amber-300 border border-amber-500/30 transition-all hover:scale-105 active:scale-95 shadow-2xs"
                                   title="ভিডিওর এই মুহূর্তে প্লে করতে ক্লিক করুন"
                                 >
                                   <PlayCircle className="size-3 text-amber-600 group-hover:scale-110 transition-transform" />
                                   <span>{q.timestamp_formatted}</span>
-                                  <span className="text-[9px] font-sans font-medium opacity-80 underline decoration-amber-500/40">
+                                  <span className="text-4xs font-sans font-medium opacity-80 underline decoration-amber-500/40">
                                     (প্লে করুন)
                                   </span>
                                 </button>
                               ) : (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-muted/60 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-muted/60 px-2 py-0.5 text-3xs font-medium text-muted-foreground">
                                   সাধারণ জিজ্ঞাসা
                                 </span>
                               )}
 
                               {q.has_official_answer && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-bold text-emerald-600 border border-emerald-500/20">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-2xs font-bold text-emerald-600 border border-emerald-500/20">
                                   <ShieldCheck className="size-3.5 text-emerald-600" />
                                   <span>আচার্য উত্তর প্রদান করেছেন</span>
                                 </span>
                               )}
 
                               {q.is_resolved && (
-                                <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-bold text-blue-600">
+                                <span className="rounded-full bg-blue-500/10 px-2 py-0.5 text-3xs font-bold text-blue-600">
                                   ✓ সমাধান হয়েছে
                                 </span>
                               )}
@@ -1414,11 +1414,11 @@ export default function LessonClassroomPage() {
                               <Avatar
                                 src={q.user_avatar}
                                 name={q.user_name}
-                                className="size-5 text-[10px]"
+                                className="size-5 text-3xs"
                               />
                               <span className="font-semibold text-foreground">{q.user_name}</span>
                               <span>•</span>
-                              <span className="text-[11px]">
+                              <span className="text-2xs">
                                 {new Date(q.created_at).toLocaleDateString("bn-IN", {
                                   month: "short",
                                   day: "numeric",
@@ -1485,23 +1485,23 @@ export default function LessonClassroomPage() {
                                       <Avatar
                                         src={ans.user_avatar}
                                         name={ans.user_name}
-                                        className="size-5 text-[10px]"
+                                        className="size-5 text-3xs"
                                       />
                                       <span className="text-xs font-bold text-foreground">
                                         {ans.user_name}
                                       </span>
                                       {ans.is_official ? (
-                                        <span className="inline-flex items-center gap-1 rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-bold uppercase text-white tracking-wider">
+                                        <span className="inline-flex items-center gap-1 rounded bg-emerald-600 px-1.5 py-0.5 text-4xs font-bold uppercase text-white tracking-wider">
                                           <ShieldCheck className="size-2.5" />
                                           আচার্য গুরু উত্তর
                                         </span>
                                       ) : (
-                                        <span className="rounded bg-muted px-1.5 py-0.2 text-[9px] font-medium text-muted-foreground">
+                                        <span className="rounded bg-muted px-1.5 py-0.2 text-4xs font-medium text-muted-foreground">
                                           সহপাঠী
                                         </span>
                                       )}
                                     </div>
-                                    <span className="text-[10px] text-muted-foreground">
+                                    <span className="text-3xs text-muted-foreground">
                                       {new Date(ans.created_at).toLocaleDateString("bn-IN", {
                                         month: "short",
                                         day: "numeric",
@@ -1596,7 +1596,7 @@ export default function LessonClassroomPage() {
                     {notesSubTab === "personal" && (
                       <div className="flex items-center gap-2">
                         {notesSavedStatus && (
-                          <span className="text-[10px] font-mono text-emerald-600 font-semibold animate-in fade-in">
+                          <span className="text-3xs font-mono text-emerald-600 font-semibold animate-in fade-in">
                             {notesSavedStatus}
                           </span>
                         )}
@@ -1604,7 +1604,7 @@ export default function LessonClassroomPage() {
                           size="sm"
                           variant="outline"
                           onClick={handleInsertTimestampToNotes}
-                          className="gap-1 text-[11px] h-8 px-2.5 text-amber-600 border-amber-500/30 hover:bg-amber-500/10"
+                          className="gap-1 text-2xs h-8 px-2.5 text-amber-600 border-amber-500/30 hover:bg-amber-500/10"
                           title="ভিডিওর বর্তমান মিনিট ও সেকেন্ড নোটে যুক্ত করুন"
                         >
                           <Clock className="size-3" />
@@ -1614,7 +1614,7 @@ export default function LessonClassroomPage() {
                           size="sm"
                           variant="outline"
                           onClick={handleDownloadNotes}
-                          className="gap-1 text-[11px] h-8 px-2.5"
+                          className="gap-1 text-2xs h-8 px-2.5"
                           title="নোটবুক ডাউনলোড করুন"
                         >
                           <Download className="size-3" />
@@ -1648,7 +1648,7 @@ export default function LessonClassroomPage() {
                             <Sparkles className="size-3.5 text-amber-500" />
                             ব্যক্তিগত স্টাডি ভল্ট (Private Notebook)
                           </span>
-                          <span className="text-[11px] font-mono">
+                          <span className="text-2xs font-mono">
                             {personalNotes.length} অক্ষর • অটো-সেভড
                           </span>
                         </div>
@@ -1661,7 +1661,7 @@ export default function LessonClassroomPage() {
                           className="w-full rounded-xl border border-border bg-background/60 p-3.5 text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-amber-500/60 focus:ring-2 focus:ring-amber-500/10 resize-y leading-relaxed font-sans"
                         />
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-muted-foreground border-t border-border/40">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-2xs text-muted-foreground border-t border-border/40">
                           <span className="italic">
                             💡 টিপ: ভিডিও চলাকালীন "+ টাইম ট্যাগ" বাটনে ক্লিক করলে বর্তমান সেকেন্ড সরাসরি নোটে বসে যাবে।
                           </span>
@@ -1673,7 +1673,7 @@ export default function LessonClassroomPage() {
                                   handleSavePersonalNotes("");
                                 }
                               }}
-                              className="text-red-500 hover:underline flex items-center gap-1 text-[11px]"
+                              className="text-red-500 hover:underline flex items-center gap-1 text-2xs"
                             >
                               <Trash2 className="size-3" />
                               <span>নোট মুছুন</span>
@@ -1721,7 +1721,7 @@ export default function LessonClassroomPage() {
                           {section.title}
                         </span>
                       </div>
-                      <span className="text-[11px] text-muted-foreground shrink-0">
+                      <span className="text-2xs text-muted-foreground shrink-0">
                         {section.lessons.length}
                       </span>
                     </button>
@@ -1752,7 +1752,7 @@ export default function LessonClassroomPage() {
                               <div className="min-w-0 flex-1">
                                 <p className="line-clamp-2 leading-snug">{lesson.title}</p>
                                 {lesson.duration_minutes > 0 && (
-                                  <span className="text-[10px] text-muted-foreground mt-0.5 block">
+                                  <span className="text-3xs text-muted-foreground mt-0.5 block">
                                     {lesson.duration_minutes} min
                                   </span>
                                 )}
@@ -1783,7 +1783,7 @@ export default function LessonClassroomPage() {
             </div>
 
             <div className="space-y-1">
-              <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+              <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">
                 DivinLink Gurukul Consecrated Award
               </span>
               <h3 className="font-serif text-2xl font-bold text-foreground">

@@ -659,7 +659,7 @@ export default function FestivalsPage() {
             <div className="space-y-3 pt-3 border-t border-amber-900/10">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
                 <div className="lg:col-span-6 space-y-1.5">
-                  <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1.5">
+                  <span className="text-2xs font-bold text-slate-600 flex items-center gap-1.5">
                     <MapPin className="size-3.5 text-amber-600" />
                     {tr("Search Any City (Sunrise & Muhurat):", "যেকোনো শহর খুঁজুন (সূর্যোদয় ও মুহূর্ত):", "कोई भी शहर चुनें (सूर्योदय व मुहूर्त):")}
                   </span>
@@ -692,7 +692,7 @@ export default function FestivalsPage() {
                             })
                           }
                           className={cn(
-                            "px-2 py-0.5 rounded-lg text-[10px] font-bold border cursor-pointer transition-colors",
+                            "px-2 py-0.5 rounded-lg text-3xs font-bold border cursor-pointer transition-colors",
                             isActive
                               ? "bg-amber-100 text-amber-950 border-amber-400"
                               : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-amber-50",
@@ -717,7 +717,7 @@ export default function FestivalsPage() {
                         type="button"
                         onClick={() => setTradition(trad)}
                         className={cn(
-                          "px-2 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer",
+                          "px-2 py-1 rounded-md text-2xs font-bold transition-colors cursor-pointer",
                           tradition === trad
                             ? "bg-amber-600 text-white"
                             : "text-slate-600 hover:text-slate-900",
@@ -807,7 +807,7 @@ export default function FestivalsPage() {
 
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-600 text-white px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider shadow-2xs">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-600 text-white px-2.5 py-0.5 text-3xs font-black uppercase tracking-wider shadow-2xs">
                         <Flame className="size-3 fill-yellow-200 text-yellow-200" />
                         <span>
                           {tr("Next Upcoming Festival", "পরবর্তী আসন্ন মহোৎসব", "अगला आगामी महापर्व")}
@@ -815,7 +815,7 @@ export default function FestivalsPage() {
                       </span>
 
                       {nextUpcoming.daysRemaining !== undefined && (
-                        <span className="rounded-full bg-white/90 border border-amber-300 px-2.5 py-0.5 text-[11px] font-bold text-amber-950">
+                        <span className="rounded-full bg-white/90 border border-amber-300 px-2.5 py-0.5 text-2xs font-bold text-amber-950">
                           {nextUpcoming.daysRemaining === 0
                             ? tr("Today!", "আজ অনুষ্ঠিত হচ্ছে!", "आज पावन पर्व है!")
                             : nextUpcoming.daysRemaining === 1
@@ -829,7 +829,7 @@ export default function FestivalsPage() {
                       )}
 
                       {nextUpcoming.hinduMonth?.[lang] && (
-                        <span className="rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-[10px] font-bold text-amber-900">
+                        <span className="rounded-full bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-3xs font-bold text-amber-900">
                           {nextUpcoming.hinduMonth[lang]}
                         </span>
                       )}
@@ -968,7 +968,7 @@ export default function FestivalsPage() {
                     <span>{cat.label}</span>
                     <span
                       className={cn(
-                        "rounded-full px-1.5 py-0.5 text-[10px] font-extrabold",
+                        "rounded-full px-1.5 py-0.5 text-3xs font-extrabold",
                         active ? "bg-white/20 text-white" : "bg-amber-50 text-amber-800",
                       )}
                     >
@@ -989,7 +989,7 @@ export default function FestivalsPage() {
                     type="button"
                     onClick={() => setSelectedMonth(m.id)}
                     className={cn(
-                      "rounded-lg px-2.5 py-1.5 text-[11px] font-bold transition-all border shrink-0 cursor-pointer",
+                      "rounded-lg px-2.5 py-1.5 text-2xs font-bold transition-all border shrink-0 cursor-pointer",
                       active
                         ? "bg-slate-900 text-amber-300 border-slate-900"
                         : "bg-white/80 text-slate-600 border-slate-200 hover:bg-amber-50",
@@ -1069,13 +1069,13 @@ export default function FestivalsPage() {
 
                           <div className="space-y-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold px-2.5 py-0.5">
+                              <span className="rounded-full bg-amber-100 text-amber-900 text-3xs font-bold px-2.5 py-0.5">
                                 {f.badge[lang] || f.badge.en}
                               </span>
                               {f.hinduMonth?.[lang] && (
                                 <span
                                   className={cn(
-                                    "rounded-full text-[10px] font-bold px-2 py-0.5",
+                                    "rounded-full text-3xs font-bold px-2 py-0.5",
                                     f.isAdhika
                                       ? "bg-purple-100 text-purple-900"
                                       : "bg-slate-100 text-slate-700",
@@ -1085,7 +1085,7 @@ export default function FestivalsPage() {
                                 </span>
                               )}
                               {f.calculationBasis && (
-                                <span className="rounded-full bg-orange-50 border border-orange-200/70 text-orange-900 text-[10px] font-semibold px-2 py-0.5">
+                                <span className="rounded-full bg-orange-50 border border-orange-200/70 text-orange-900 text-3xs font-semibold px-2 py-0.5">
                                   {f.calculationBasis === "solar_ingress"
                                     ? tr("Solar Ingress", "সৌর সংক্রান্তি", "सौर संक्रांति")
                                     : f.calculationBasis === "purnimanta"
@@ -1096,7 +1096,7 @@ export default function FestivalsPage() {
                               {personalTip && (
                                 <span
                                   className={cn(
-                                    "rounded-full text-[10px] font-bold px-2 py-0.5",
+                                    "rounded-full text-3xs font-bold px-2 py-0.5",
                                     personalTip.isAuspicious
                                       ? "bg-emerald-100 text-emerald-900"
                                       : "bg-amber-200 text-amber-950",
@@ -1109,18 +1109,18 @@ export default function FestivalsPage() {
                                 {f.dayOfWeek[lang] || f.dayOfWeek.en}
                               </span>
                               {f.caution?.[lang] && (
-                                <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-rose-100 text-rose-800 text-3xs font-bold px-2 py-0.5">
                                   <AlertTriangle className="size-2.5" />
                                   {tr("Caution", "সতর্কতা", "सावधानी")}
                                 </span>
                               )}
                             </div>
 
-                            <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 truncate">
+                            <h3 className="font-display text-lg sm:text-xl font-bold text-slate-900 leading-snug">
                               {f.name[lang] || f.name.en}
                             </h3>
 
-                            <p className="text-xs text-amber-900 font-semibold truncate">
+                            <p className="text-xs text-amber-900 font-semibold">
                               {f.date[lang] || f.date.en} •{" "}
                               <span className="font-medium text-slate-600">
                                 {f.tithi[lang] || f.tithi.en}
@@ -1131,9 +1131,9 @@ export default function FestivalsPage() {
 
                         <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
                           {f.muhurat?.[lang] && (
-                            <span className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold text-amber-950 flex items-center gap-1.5 shadow-2xs">
+                            <span className="rounded-xl bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold text-amber-950 flex items-center gap-1.5 shadow-2xs">
                               <Clock className="size-3 text-amber-600 shrink-0" />
-                              <span className="truncate max-w-[190px]">{f.muhurat[lang]}</span>
+                              <span className="min-w-0">{f.muhurat[lang]}</span>
                             </span>
                           )}
 
@@ -1150,7 +1150,7 @@ export default function FestivalsPage() {
                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
                               {f.tithiWindow && (
                                 <div className="rounded-xl bg-white border border-amber-200/80 p-3 text-xs">
-                                  <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                                  <span className="block text-3xs font-bold uppercase tracking-wider text-amber-700">
                                     {tr("Exact Tithi Window", "তিথির সময়সীমা", "तिथि अवधि")}
                                   </span>
                                   <span className="font-bold text-slate-900">{f.tithiWindow}</span>
@@ -1158,7 +1158,7 @@ export default function FestivalsPage() {
                               )}
                               {f.nakshatra?.[lang] && (
                                 <div className="rounded-xl bg-white border border-amber-200/80 p-3 text-xs">
-                                  <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                                  <span className="block text-3xs font-bold uppercase tracking-wider text-amber-700">
                                     {tr("Prevailing Nakshatra", "নক্ষত্র যোগ", "नक्षत्र")}
                                   </span>
                                   <span className="font-bold text-slate-900">{f.nakshatra[lang]}</span>
@@ -1166,7 +1166,7 @@ export default function FestivalsPage() {
                               )}
                               {f.samvatInfo && (
                                 <div className="rounded-xl bg-white border border-amber-200/80 p-3 text-xs">
-                                  <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-700">
+                                  <span className="block text-3xs font-bold uppercase tracking-wider text-amber-700">
                                     {tr("Samvat & Calendar", "সম্বৎ ও শকাব্দ", "संवत् एवं शक")}
                                   </span>
                                   <span className="font-bold text-slate-900">{f.samvatInfo}</span>
@@ -1203,7 +1203,7 @@ export default function FestivalsPage() {
                                 )}
                               />
                               <div>
-                                <span className="font-extrabold uppercase tracking-wider text-[10px] block">
+                                <span className="font-extrabold uppercase tracking-wider text-3xs block">
                                   {tr("Personal Rashi & Tara Bala Guidance", "ব্যক্তিগত রাশি ও তারা-বল পরামর্শ", "व्यक्तिगत राशि एवं ताराबल सुझाव")}
                                 </span>
                                 <p className="font-semibold leading-relaxed">{personalTip.tip}</p>
@@ -1216,7 +1216,7 @@ export default function FestivalsPage() {
                             <div className="rounded-2xl border border-rose-300 bg-rose-50/90 p-3.5 text-xs text-rose-950 flex items-start gap-2.5">
                               <AlertTriangle className="size-4 text-rose-600 shrink-0 mt-0.5" />
                               <div>
-                                <span className="font-extrabold uppercase tracking-wider text-[10px] text-rose-700 block">
+                                <span className="font-extrabold uppercase tracking-wider text-3xs text-rose-700 block">
                                   {tr("Shastric Caution (Bhadra / Sutak)", "শাস্ত্রীয় সতর্কতা (ভদ্রা / সূতক)", "शास्त्रीय सावधानी (भद्रा / सूतक)")}
                                 </span>
                                 <p className="font-semibold leading-relaxed">{f.caution[lang]}</p>
@@ -1227,7 +1227,7 @@ export default function FestivalsPage() {
                           {/* Sacred Shloka */}
                           {f.shloka && (
                             <div className="relative rounded-2xl border border-amber-300/80 bg-gradient-to-r from-[#fdf3ec] via-[#fbdeca]/60 to-[#fdf3ec] p-4 text-center shadow-2xs">
-                              <span className="text-[10px] font-extrabold uppercase tracking-widest text-amber-800 block mb-1">
+                              <span className="text-3xs font-extrabold uppercase tracking-widest text-amber-800 block mb-1">
                                 ॐ {tr("Sacred Vedic Shloka", "পবিত্র বৈদিক শ্লোক ও স্তোত্র", "पावन वैदिक श्लोक एवं मंत्र")} ॐ
                               </span>
                               <p className="font-serif text-sm sm:text-base font-semibold text-amber-950 leading-relaxed italic">

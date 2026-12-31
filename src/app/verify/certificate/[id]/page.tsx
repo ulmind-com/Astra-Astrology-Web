@@ -250,7 +250,7 @@ export default function CourseCertificateVerificationPage() {
                   Cryptographic Integrity & Anti-Counterfeit Ledger Audit
                 </h3>
               </div>
-              <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-emerald-400 border border-emerald-500/20">
+              <span className="rounded-full bg-emerald-500/10 px-2.5 py-0.5 font-mono text-3xs font-bold text-emerald-400 border border-emerald-500/20">
                 FIPS 198-1 Compliant
               </span>
             </div>
@@ -266,12 +266,12 @@ export default function CourseCertificateVerificationPage() {
                         "SHA-256 Digest"
                       )
                     }
-                    className="text-amber-400 hover:underline flex items-center gap-1 text-[11px]"
+                    className="text-amber-400 hover:underline flex items-center gap-1 text-2xs"
                   >
                     <Copy className="size-3" /> Copy
                   </button>
                 </div>
-                <div className="break-all font-semibold text-amber-300 bg-neutral-900/80 p-2 rounded-lg text-[11px]">
+                <div className="break-all font-semibold text-amber-300 bg-neutral-900/80 p-2 rounded-lg text-2xs">
                   {cert.canonical_hash || cert.digital_seal?.verification_hash || "N/A"}
                 </div>
               </div>
@@ -286,18 +286,18 @@ export default function CourseCertificateVerificationPage() {
                         "Digital Signature"
                       )
                     }
-                    className="text-amber-400 hover:underline flex items-center gap-1 text-[11px]"
+                    className="text-amber-400 hover:underline flex items-center gap-1 text-2xs"
                   >
                     <Copy className="size-3" /> Copy
                   </button>
                 </div>
-                <div className="break-all font-semibold text-emerald-300 bg-neutral-900/80 p-2 rounded-lg text-[11px]">
+                <div className="break-all font-semibold text-emerald-300 bg-neutral-900/80 p-2 rounded-lg text-2xs">
                   {cert.cryptographic_signature || "CONSECRATED_SOVEREIGN_KEY"}
                 </div>
               </div>
             </div>
 
-            <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-neutral-400 pt-2 border-t border-neutral-800/80">
+            <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-2xs text-neutral-400 pt-2 border-t border-neutral-800/80">
               <div>
                 Authority:{" "}
                 <strong className="text-neutral-200">DivinLink Gurukul</strong>
@@ -342,7 +342,7 @@ export default function CourseCertificateVerificationPage() {
               <div className="space-y-1">
                 <div className="font-serif font-bold text-neutral-100 flex items-center gap-2">
                   <span>Authoritative Ledger Record & Physical Cross-Verification</span>
-                  <span className="rounded-md bg-amber-500/20 px-2 py-0.5 text-[10px] font-mono font-bold text-amber-300">
+                  <span className="rounded-md bg-amber-500/20 px-2 py-0.5 text-3xs font-mono font-bold text-amber-300">
                     ANTI-FORGERY RULE
                   </span>
                 </div>

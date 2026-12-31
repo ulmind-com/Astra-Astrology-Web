@@ -203,7 +203,7 @@ export function ShopProductDetailOverlay({
             >
               <X className="size-4" />
               <span className="hidden sm:inline">{isBn ? "বন্ধ করুন" : "Close"}</span>
-              <kbd className="hidden md:inline-block text-[10px] bg-white/20 px-1 rounded font-mono">Esc</kbd>
+              <kbd className="hidden md:inline-block text-3xs bg-white/20 px-1 rounded font-mono">Esc</kbd>
             </button>
           </div>
         </div>
@@ -223,11 +223,11 @@ export function ShopProductDetailOverlay({
               {/* Badges Over Photo */}
               <div className="absolute top-3 left-3 flex flex-col gap-1 items-start pointer-events-none">
                 {discountPercent > 0 && (
-                  <span className="bg-rose-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-md shadow-xs">
+                  <span className="bg-rose-600 text-white text-3xs font-black px-2.5 py-0.5 rounded-md shadow-xs">
                     {discountPercent}% OFF
                   </span>
                 )}
-                <span className="inline-flex items-center gap-1 bg-emerald-700 text-emerald-100 text-[10px] font-black px-2.5 py-0.5 rounded-md shadow-xs">
+                <span className="inline-flex items-center gap-1 bg-emerald-700 text-emerald-100 text-3xs font-black px-2.5 py-0.5 rounded-md shadow-xs">
                   <Sparkles className="size-3 text-amber-300" />
                   <span>100% Cashback</span>
                 </span>
@@ -264,23 +264,23 @@ export function ShopProductDetailOverlay({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 dl-rise" style={rise()}>
               <div className="rounded-2xl border border-stone-200 bg-white p-2.5 text-center space-y-1 shadow-2xs">
                 <ShieldCheck className="size-4 text-emerald-600 mx-auto" />
-                <p className="text-[10px] font-bold text-stone-800">{isBn ? "১০০% খাঁটি" : "100% Genuine"}</p>
-                <p className="text-[9px] text-stone-500">{isBn ? "প্রাকৃতিক উপাদান" : "Lab Certified"}</p>
+                <p className="text-3xs font-bold text-stone-800">{isBn ? "১০০% খাঁটি" : "100% Genuine"}</p>
+                <p className="text-4xs text-stone-500">{isBn ? "প্রাকৃতিক উপাদান" : "Lab Certified"}</p>
               </div>
               <div className="rounded-2xl border border-stone-200 bg-white p-2.5 text-center space-y-1 shadow-2xs">
                 <Flame className="size-4 text-amber-600 mx-auto" />
-                <p className="text-[10px] font-bold text-stone-800">{isBn ? "প্রাণ-প্রতিষ্ঠিত" : "Consecrated"}</p>
-                <p className="text-[9px] text-stone-500">{isBn ? "কাশীর পুরোহিত দ্বারা" : "Kashi Pandits"}</p>
+                <p className="text-3xs font-bold text-stone-800">{isBn ? "প্রাণ-প্রতিষ্ঠিত" : "Consecrated"}</p>
+                <p className="text-4xs text-stone-500">{isBn ? "কাশীর পুরোহিত দ্বারা" : "Kashi Pandits"}</p>
               </div>
               <div className="rounded-2xl border border-stone-200 bg-white p-2.5 text-center space-y-1 shadow-2xs">
                 <Truck className="size-4 text-blue-600 mx-auto" />
-                <p className="text-[10px] font-bold text-stone-800">{isBn ? "ফ্রি ডেলিভারি" : "Free Shipping"}</p>
-                <p className="text-[9px] text-stone-500">{isBn ? "₹৪৯৯ এর উপরে" : "Orders > ₹499"}</p>
+                <p className="text-3xs font-bold text-stone-800">{isBn ? "ফ্রি ডেলিভারি" : "Free Shipping"}</p>
+                <p className="text-4xs text-stone-500">{isBn ? "₹৪৯৯ এর উপরে" : "Orders > ₹499"}</p>
               </div>
               <div className="rounded-2xl border border-stone-200 bg-white p-2.5 text-center space-y-1 shadow-2xs">
                 <RefreshCw className="size-4 text-purple-600 mx-auto" />
-                <p className="text-[10px] font-bold text-stone-800">{isBn ? "সুরক্ষিত প্যাকেজিং" : "Safe Transit"}</p>
-                <p className="text-[9px] text-stone-500">{isBn ? "ক্ষতিহীন রিপ্লেসমেন্ট" : "Transit Insured"}</p>
+                <p className="text-3xs font-bold text-stone-800">{isBn ? "সুরক্ষিত প্যাকেজিং" : "Safe Transit"}</p>
+                <p className="text-4xs text-stone-500">{isBn ? "ক্ষতিহীন রিপ্লেসমেন্ট" : "Transit Insured"}</p>
               </div>
             </div>
 
@@ -311,7 +311,7 @@ export function ShopProductDetailOverlay({
                   {product.review_count || 128} {isBn ? "ভক্ত রিভিউ" : "reviews"}
                 </span>
               </div>
-              <span className="text-[11px] font-mono text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-md">
+              <span className="text-2xs font-mono text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-md">
                 SKU: {product.sku}
               </span>
             </div>
@@ -345,7 +345,7 @@ export function ShopProductDetailOverlay({
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-stone-500">
+              <p className="text-2xs text-stone-500">
                 {isBn
                   ? "সকল কর অন্তর্ভুক্ত • ₹৪৯৯+ অর্ডারে ফ্রি এক্সপ্রেস ডেলিভারি"
                   : "Inclusive of all taxes • Free express shipping on orders over ₹499"}
@@ -378,7 +378,7 @@ export function ShopProductDetailOverlay({
                   </div>
                 </div>
 
-                <div className="text-[11px] font-medium">
+                <div className="text-2xs font-medium">
                   {product.in_stock ? (
                     <span className="inline-flex items-center gap-1.5 text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
                       <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -556,7 +556,7 @@ export function ShopProductDetailOverlay({
                     <h4 className="font-bold text-sm text-emerald-950">
                       {product.lab_certificate_name || "Govt. Approved Gemological Laboratory Certified"}
                     </h4>
-                    <p className="text-[11px] text-emerald-800">
+                    <p className="text-2xs text-emerald-800">
                       {isBn
                         ? "১০০% খাঁটি ও প্রকৃত আদি উৎস থেকে সংগৃহীত। প্রতিটি সামগ্রী ল্যাবে পরীক্ষিত।"
                         : "100% genuine and verified. Sourced from natural geographical origins."}
@@ -626,7 +626,7 @@ export function ShopProductDetailOverlay({
                             </div>
                           )}
                           {discount > 0 && (
-                            <span className="absolute top-2 left-2 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs">
+                            <span className="absolute top-2 left-2 bg-rose-600 text-white text-4xs font-black px-1.5 py-0.5 rounded shadow-xs">
                               {discount}% OFF
                             </span>
                           )}
@@ -641,10 +641,10 @@ export function ShopProductDetailOverlay({
                         <div className="flex items-baseline gap-1">
                           <span className="font-extrabold text-sm text-stone-900">{formatINR(p.sale_price)}</span>
                           {p.mrp > p.sale_price && (
-                            <span className="text-[10px] text-stone-400 line-through">{formatINR(p.mrp)}</span>
+                            <span className="text-3xs text-stone-400 line-through">{formatINR(p.mrp)}</span>
                           )}
                         </div>
-                        <span className="rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold px-3 py-1 text-[11px] transition-colors">
+                        <span className="rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold px-3 py-1 text-2xs transition-colors">
                           {isBn ? "দেখুন" : "View"}
                         </span>
                       </div>

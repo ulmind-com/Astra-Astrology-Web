@@ -122,8 +122,8 @@ function GooglePlayBadge({ onOpenWaitlist }: { onOpenWaitlist: () => void }) {
           className="size-5 shrink-0 object-contain"
         />
         <span className="flex flex-col text-left">
-          <span className="text-[8px] font-medium uppercase tracking-wide text-zinc-400 leading-tight">Get it on</span>
-          <span className="text-[13px] font-bold tracking-tight text-white leading-snug">Google Play</span>
+          <span className="text-5xs font-medium uppercase tracking-wide text-zinc-400 leading-tight">Get it on</span>
+          <span className="text-[14.5px] font-bold tracking-tight text-white leading-snug">Google Play</span>
         </span>
       </a>
     );
@@ -143,8 +143,8 @@ function GooglePlayBadge({ onOpenWaitlist }: { onOpenWaitlist: () => void }) {
         className="size-5 shrink-0 object-contain"
       />
       <span className="flex flex-col text-left">
-        <span className="text-[8px] font-medium uppercase tracking-wide text-zinc-400 leading-tight">Get it on</span>
-        <span className="text-[13px] font-bold tracking-tight text-white leading-snug">Google Play</span>
+        <span className="text-5xs font-medium uppercase tracking-wide text-zinc-400 leading-tight">Get it on</span>
+        <span className="text-[14.5px] font-bold tracking-tight text-white leading-snug">Google Play</span>
       </span>
     </button>
   );
@@ -258,7 +258,7 @@ export function AppDownloadSection() {
               {/* screen */}
               <div className="flex h-[560px] flex-col overflow-hidden rounded-[2.1rem] bg-[#f4f3f2] sm:h-[600px]">
                 {/* status bar */}
-                <div className="flex items-center justify-between px-5 pt-3 text-[11px] font-semibold text-[#1d1a1c]">
+                <div className="flex items-center justify-between px-5 pt-3 text-2xs font-semibold text-[#1d1a1c]">
                   <span>9:41</span>
                   <span className="flex items-center gap-1">
                     <span className="inline-block h-2.5 w-3.5 rounded-sm bg-[#1d1a1c]/80" />
@@ -282,7 +282,7 @@ export function AppDownloadSection() {
                       {t.name}
                       <Check className="size-3.5 rounded-full bg-[#1d9bf0] p-0.5 text-white" />
                     </div>
-                    <div className="text-[11px] font-medium text-[#8b7d63]">
+                    <div className="text-2xs font-medium text-[#8b7d63]">
                       <span className="text-[#15803d]">{t.online}</span> · {t.rate}
                     </div>
                   </div>
@@ -293,7 +293,7 @@ export function AppDownloadSection() {
 
                 {/* messages */}
                 <div className="flex flex-1 flex-col gap-2.5 overflow-hidden bg-[#f4f3f2] px-3.5 py-4">
-                  <div className="mx-auto rounded-full bg-black/5 px-2.5 py-0.5 text-[10px] font-medium text-[#8b7d63]">
+                  <div className="mx-auto rounded-full bg-black/5 px-2.5 py-0.5 text-3xs font-medium text-[#8b7d63]">
                     {t.today}
                   </div>
 
@@ -306,7 +306,7 @@ export function AppDownloadSection() {
                         className={`flex ${isUser ? "justify-end" : "justify-start"}`}
                       >
                         <div
-                          className={`max-w-[78%] rounded-2xl px-3 py-2 text-[12.5px] leading-snug shadow-xs ${
+                          className={`max-w-[78%] rounded-2xl px-3 py-2 text-xs leading-snug shadow-xs ${
                             isUser
                               ? "rounded-br-sm bg-[#fdd7a6] text-[#3b3425]"
                               : "rounded-bl-sm bg-white text-[#3b3425]"
@@ -331,7 +331,7 @@ export function AppDownloadSection() {
 
                 {/* input bar */}
                 <div className="flex items-center gap-2 border-t border-black/5 bg-white px-3 py-2.5">
-                  <div className="flex-1 rounded-full bg-[#f0efed] px-3.5 py-2 text-[12px] text-[#9a8f78]">
+                  <div className="flex-1 rounded-full bg-[#f0efed] px-3.5 py-2 text-xs text-[#9a8f78]">
                     {t.placeholder}
                   </div>
                   <span className="flex size-9 items-center justify-center rounded-full bg-[#f39419] text-[#1d1a1c]">

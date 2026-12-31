@@ -169,12 +169,12 @@
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: calc(432 * var(--u)) repeat(5, minmax(0, 1fr));
+  grid-template-columns: calc(416 * var(--u)) repeat(5, minmax(0, 1fr));
   column-gap: calc(18 * var(--u));
   align-items: start;
   width: calc(1440 * var(--u));
   margin: 0 auto;
-  padding: calc(80 * var(--u)) calc(80 * var(--u)) 0 calc(120 * var(--u));
+  padding: calc(80 * var(--u)) calc(56 * var(--u)) 0 calc(120 * var(--u));
 }
 
 /* ------------------------------------------------------------------ */
@@ -218,7 +218,7 @@
 .dlf-brand__title {
   margin-top: calc(19 * var(--u));
   font-family: var(--font);
-  font-size: calc(20 * var(--u));
+  font-size: calc(21.5 * var(--u));
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.045em;
@@ -226,10 +226,10 @@
 }
 
 .dlf-brand__text {
-  max-width: calc(380 * var(--u));
+  max-width: calc(396 * var(--u));
   margin-top: calc(14 * var(--u));
   color: var(--body);
-  font-size: calc(13.7 * var(--u));
+  font-size: calc(15.2 * var(--u));
   line-height: 1.43;
   letter-spacing: -0.012em;
 }
@@ -246,12 +246,12 @@
   display: inline-flex;
   align-items: center;
   gap: calc(6 * var(--u));
-  height: calc(32.5 * var(--u));
+  height: calc(37 * var(--u));
   padding: 0 calc(16 * var(--u)) 0 calc(15 * var(--u));
   border-radius: calc(7 * var(--u));
   background: var(--ink);
   color: #fff;
-  font-size: calc(11.8 * var(--u));
+  font-size: calc(13.4 * var(--u));
   font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -284,7 +284,7 @@
 .dlf-brand__copy {
   margin-top: calc(20 * var(--u));
   color: var(--muted);
-  font-size: calc(12.2 * var(--u));
+  font-size: calc(13.5 * var(--u));
   letter-spacing: 0.01em;
 }
 
@@ -293,15 +293,15 @@
   flex-wrap: wrap;
   gap: calc(4 * var(--u)) calc(12 * var(--u));
   margin-top: calc(8 * var(--u));
-  font-size: calc(11.6 * var(--u));
+  font-size: calc(13 * var(--u));
   color: var(--body);
 }
 
 .dlf-brand__note {
-  max-width: calc(380 * var(--u));
+  max-width: calc(396 * var(--u));
   margin-top: calc(8 * var(--u));
   color: var(--muted);
-  font-size: calc(10.6 * var(--u));
+  font-size: calc(12.4 * var(--u));
   line-height: 1.45;
 }
 
@@ -310,7 +310,7 @@
   align-items: center;
   gap: calc(5 * var(--u));
   margin-top: calc(16 * var(--u));
-  font-size: calc(11.8 * var(--u));
+  font-size: calc(13.4 * var(--u));
   font-weight: 500;
   letter-spacing: -0.01em;
 }
@@ -348,12 +348,12 @@
   display: inline-flex;
   align-items: center;
   gap: calc(6 * var(--u));
-  height: calc(25 * var(--u));
+  height: calc(28 * var(--u));
   padding: 0 calc(10 * var(--u));
   border: 1px solid rgb(29 26 28 / 0.12);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.55);
-  font-size: calc(10.8 * var(--u));
+  font-size: calc(12.4 * var(--u));
   font-weight: 500;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -377,7 +377,7 @@ button.dlf-chip:hover {
 }
 
 .dlf-chip--icon {
-  width: calc(25 * var(--u));
+  width: calc(28 * var(--u));
   padding: 0;
   justify-content: center;
 }
@@ -402,7 +402,7 @@ button.dlf-chip:hover {
 
 .dlf-col__title {
   font-family: var(--font);
-  font-size: calc(16 * var(--u));
+  font-size: calc(17.5 * var(--u));
   font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.045em;
@@ -413,7 +413,7 @@ button.dlf-chip:hover {
   gap: calc(15 * var(--u));
   margin-top: calc(22 * var(--u));
   color: #241f21;
-  font-size: calc(13.4 * var(--u));
+  font-size: calc(14.8 * var(--u));
   line-height: 1.24;
   letter-spacing: 0.01em;
 }
@@ -455,9 +455,9 @@ button.dlf-chip:hover {
     background: linear-gradient(
       to bottom,
       var(--paper) 0%,
-      rgb(253 240 231 / 0.95) 50%,
-      rgb(253 240 231 / 0.8) 68%,
-      rgb(253 240 231 / 0) 90%
+      rgb(253 240 231 / 0.95) 64%,
+      rgb(253 240 231 / 0.82) 80%,
+      rgb(253 240 231 / 0) 94%
     );
   }
 
@@ -483,18 +483,18 @@ button.dlf-chip:hover {
   .dlf-brand__text,
   .dlf-brand__note {
     max-width: 34em;
-    font-size: 14px;
+    font-size: 15.5px;
   }
 
   .dlf-brand__note {
-    font-size: 12px;
+    font-size: 13.5px;
   }
 
   .dlf-btn {
-    height: 38px;
+    height: 44px;
     padding: 0 18px 0 16px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .dlf-btn svg {
@@ -505,27 +505,27 @@ button.dlf-chip:hover {
   .dlf-brand__copy,
   .dlf-brand__by,
   .dlf-brand__legal {
-    font-size: 12.5px;
+    font-size: 14px;
   }
 
   .dlf-chip {
-    height: 28px;
-    font-size: 12px;
+    height: 32px;
+    font-size: 13.5px;
   }
 
   .dlf-chip--icon {
-    width: 28px;
+    width: 32px;
   }
 
   .dlf-col__title {
-    font-size: 15px;
+    font-size: 17px;
   }
 
   .dlf-col__list,
   .dlf-col--menu .dlf-col__list {
     gap: 14px;
     margin-top: 20px;
-    font-size: 13px;
+    font-size: 15px;
     letter-spacing: 0;
   }
 

@@ -140,11 +140,11 @@ export function CouponOfferSelector({
                 <span className="font-mono text-xs font-black text-emerald-950 tracking-wider">
                   {appliedCouponCode}
                 </span>
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900">
+                <span className="text-3xs font-bold px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900">
                   {isBn ? "প্রযুক্ত" : "APPLIED"}
                 </span>
               </div>
-              <p className="text-[11px] text-emerald-800 font-medium">
+              <p className="text-2xs text-emerald-800 font-medium">
                 {isBn
                   ? `আপনি এই অর্ডারে ${formatINR(appliedDiscount)} ছাড় পেয়েছেন!`
                   : `You are saving ${formatINR(appliedDiscount)} on this order!`}
@@ -194,7 +194,7 @@ export function CouponOfferSelector({
       {recommendations.length > 0 && (
         <div className="space-y-2 pt-1">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-stone-700 flex items-center gap-1">
+            <span className="text-2xs font-bold text-stone-700 flex items-center gap-1">
               <Sparkles className="size-3.5 text-amber-600" />
               <span>{isBn ? "সেরা উপলব্ধ অফারসমূহ:" : "Available Offers for Your Cart:"}</span>
             </span>
@@ -203,7 +203,7 @@ export function CouponOfferSelector({
               <button
                 type="button"
                 onClick={() => setShowAllOffers(!showAllOffers)}
-                className="text-[10px] text-amber-800 hover:text-amber-950 font-bold flex items-center gap-0.5 cursor-pointer"
+                className="text-3xs text-amber-800 hover:text-amber-950 font-bold flex items-center gap-0.5 cursor-pointer"
               >
                 <span>
                   {showAllOffers
@@ -246,13 +246,13 @@ export function CouponOfferSelector({
                         </span>
 
                         {isBest && (
-                          <span className="text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-linear-to-r from-amber-500 to-orange-500 text-white shadow-2xs">
+                          <span className="text-4xs font-extrabold px-2 py-0.5 rounded-full bg-linear-to-r from-amber-500 to-orange-500 text-white shadow-2xs">
                             🌟 {isBn ? "সর্বোচ্চ সাশ্রয়" : "Best Value"}
                           </span>
                         )}
 
                         {coupon.is_first_order_deal && (
-                          <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 border border-purple-200">
+                          <span className="text-4xs font-bold px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 border border-purple-200">
                             🎁 {isBn ? "প্রথম অর্ডার অফার" : "1st Order Only"}
                           </span>
                         )}
@@ -263,27 +263,27 @@ export function CouponOfferSelector({
                       </h5>
 
                       {coupon.description && (
-                        <p className="text-[10px] text-stone-500 line-clamp-1 italic">
+                        <p className="text-3xs text-stone-500 line-clamp-1 italic">
                           {coupon.description}
                         </p>
                       )}
 
                       {/* Applicable savings vs Locked condition */}
                       {coupon.is_applicable && coupon.discount_amount > 0 ? (
-                        <p className="text-[11px] font-bold text-emerald-700">
+                        <p className="text-2xs font-bold text-emerald-700">
                           {isBn
                             ? `এই কুপনে আপনার ${formatINR(coupon.discount_amount)} সাশ্রয় হবে!`
                             : `Save ${formatINR(coupon.discount_amount)} on this order!`}
                         </p>
                       ) : remainingToUnlock > 0 ? (
-                        <p className="text-[10px] text-amber-800 font-medium">
+                        <p className="text-3xs text-amber-800 font-medium">
                           {isBn
                             ? `আর মাত্র ${formatINR(remainingToUnlock)} এর সামগ্রী যোগ করলেই এই অফারটি আনলক হবে!`
                             : `Add ${formatINR(remainingToUnlock)} more to unlock this deal!`}
                         </p>
                       ) : (
                         coupon.reason_if_inapplicable && (
-                          <p className="text-[10px] text-stone-400">
+                          <p className="text-3xs text-stone-400">
                             {coupon.reason_if_inapplicable}
                           </p>
                         )
@@ -293,7 +293,7 @@ export function CouponOfferSelector({
                     {/* Action Button */}
                     <div className="shrink-0 pt-0.5">
                       {isApplied ? (
-                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-md flex items-center gap-1">
+                        <span className="text-3xs font-bold text-emerald-700 bg-emerald-100 px-2 py-1 rounded-md flex items-center gap-1">
                           <CheckCircle2 className="size-3" />
                           <span>{isBn ? "প্রযুক্ত" : "Applied"}</span>
                         </span>
@@ -301,7 +301,7 @@ export function CouponOfferSelector({
                         <button
                           type="button"
                           onClick={() => handleSelectRecommendation(coupon)}
-                          className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] transition-all shadow-2xs cursor-pointer flex items-center gap-1"
+                          className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-2xs transition-all shadow-2xs cursor-pointer flex items-center gap-1"
                         >
                           <span>{isBn ? "প্রয়োগ করুন" : "Apply"}</span>
                           <ArrowRight className="size-3" />
@@ -310,7 +310,7 @@ export function CouponOfferSelector({
                         <button
                           type="button"
                           onClick={() => handleCopy(coupon.code)}
-                          className="px-2.5 py-1 rounded-lg border border-stone-200 text-stone-500 hover:text-stone-800 text-[10px] font-semibold cursor-pointer flex items-center gap-1"
+                          className="px-2.5 py-1 rounded-lg border border-stone-200 text-stone-500 hover:text-stone-800 text-3xs font-semibold cursor-pointer flex items-center gap-1"
                           title="Copy Code"
                         >
                           <Copy className="size-2.5" />

@@ -80,7 +80,7 @@ function MiniSpreadDiagram({ count, active }: { count: number; active: boolean }
         />
       ))}
       {count > 6 && (
-        <span className="text-[10px] font-bold text-amber-700 ml-0.5">+{count - 6}</span>
+        <span className="text-3xs font-bold text-amber-700 ml-0.5">+{count - 6}</span>
       )}
     </div>
   );
@@ -452,7 +452,7 @@ export default function TarotPage() {
       <main id="tarot-workspace" className="mx-auto max-w-6xl px-3 sm:px-6 pb-8 flex-1 w-full space-y-8 scroll-mt-20">
         {/* Architectural Sanctuary Threshold Card overlapping Hero horizon smoothly */}
         <section className="relative z-20 -mt-10 sm:-mt-12 rounded-3xl border border-amber-200/90 bg-[#fffcf9]/95 backdrop-blur-md p-4 sm:p-6 shadow-[0_18px_50px_rgba(64,31,7,0.09)] space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-500 border-b border-stone-200/70 pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-2xs text-stone-500 border-b border-stone-200/70 pb-3">
             <div className="flex items-center gap-1.5 uppercase tracking-wider font-semibold">
               <Link href="/" className="hover:text-amber-700 transition-colors">
                 {language === "bn" ? "হোম" : language === "hi" ? "होम" : "Home"}
@@ -472,7 +472,7 @@ export default function TarotPage() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-0.5 text-[11px] font-bold text-amber-900">
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-0.5 text-2xs font-bold text-amber-900">
                   <Sparkles className="size-3 text-amber-600" />
                   <span>{t.badge}</span>
                 </div>
@@ -611,7 +611,7 @@ export default function TarotPage() {
                       }`}
                     >
                       <span
-                        className={`size-5 rounded-full text-[10px] font-bold inline-flex items-center justify-center shrink-0 ${
+                        className={`size-5 rounded-full text-3xs font-bold inline-flex items-center justify-center shrink-0 ${
                           isActive
                             ? "bg-[#f39419] text-stone-950"
                             : isDone
@@ -638,7 +638,7 @@ export default function TarotPage() {
                       <Sparkles className="w-5 h-5 text-amber-300" />
                     </div>
                     <div>
-                      <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-amber-300 mb-0.5">
+                      <span className="inline-block text-3xs font-bold uppercase tracking-widest text-amber-300 mb-0.5">
                         {language === "bn"
                           ? "বিনামূল্যে দৈনিক নির্দেশনা"
                           : language === "hi"
@@ -990,7 +990,7 @@ export default function TarotPage() {
                               draggable={false}
                               className="absolute inset-0 w-full h-full object-cover opacity-90 pointer-events-none"
                             />
-                            <div className="relative z-10 px-2 py-0.5 rounded-full bg-black/70 border border-amber-300/75 text-[10px] font-serif font-bold text-amber-200 tracking-wide shadow-sm">
+                            <div className="relative z-10 px-2 py-0.5 rounded-full bg-black/70 border border-amber-300/75 text-3xs font-serif font-bold text-amber-200 tracking-wide shadow-sm">
                               #{slotIdx + 1}
                             </div>
                           </>
@@ -999,7 +999,7 @@ export default function TarotPage() {
                             <span className="text-xs font-serif font-bold text-stone-300 mb-0.5">
                               {slotIdx + 1}
                             </span>
-                            <span className="text-[9px] text-stone-400 font-medium">
+                            <span className="text-4xs text-stone-400 font-medium">
                               {language === "bn" ? `স্থান` : language === "hi" ? `स्थान` : `Slot`}
                             </span>
                           </>
@@ -1325,7 +1325,7 @@ export default function TarotPage() {
                         <span className="text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 px-2.5 py-0.5 rounded-full">
                           {item.spread_name}
                         </span>
-                        <span className="text-[11px] text-stone-500">
+                        <span className="text-2xs text-stone-500">
                           {new Date(item.created_at).toLocaleDateString()}
                         </span>
                       </div>
@@ -1339,7 +1339,7 @@ export default function TarotPage() {
                         {item.cards_summary.map((cs, i) => (
                           <span
                             key={i}
-                            className="text-[11px] bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-md text-stone-700"
+                            className="text-2xs bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-md text-stone-700"
                           >
                             {CARD_NAMES_LOCALIZED[language]?.[cs.id] || cs.name} ({cs.orientation})
                           </span>
@@ -1417,12 +1417,12 @@ export default function TarotPage() {
                       • {selectedExplorerCard.space_element || ELEMENTS_LOCALIZED[language]?.[selectedExplorerCard.element] || selectedExplorerCard.element}
                     </span>
                     {selectedExplorerCard.archetype_tag && (
-                      <span className="text-[11px] font-bold text-amber-950 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-full">
+                      <span className="text-2xs font-bold text-amber-950 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-full">
                         {selectedExplorerCard.archetype_tag}
                       </span>
                     )}
                     {selectedExplorerCard.yes_no && (
-                      <span className="text-[11px] font-bold text-indigo-900 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">
+                      <span className="text-2xs font-bold text-indigo-900 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">
                         {selectedExplorerCard.yes_no}
                       </span>
                     )}
@@ -1448,7 +1448,7 @@ export default function TarotPage() {
                   )}
 
                   {(selectedExplorerCard.decan || selectedExplorerCard.western_dates || selectedExplorerCard.elemental_dignity) && (
-                    <div className="flex flex-wrap gap-1.5 justify-center sm:justify-start text-[11px]">
+                    <div className="flex flex-wrap gap-1.5 justify-center sm:justify-start text-2xs">
                       {selectedExplorerCard.decan != null && (
                         <span className="font-semibold text-stone-700 bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-md">
                           Decan {selectedExplorerCard.decan}
@@ -1521,7 +1521,7 @@ export default function TarotPage() {
                   </p>
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {selectedExplorerCard.upright.keywords.map((kw, i) => (
-                      <span key={i} className="text-[10px] font-semibold text-emerald-800 bg-white border border-emerald-200 px-2 py-0.5 rounded shadow-2xs">
+                      <span key={i} className="text-3xs font-semibold text-emerald-800 bg-white border border-emerald-200 px-2 py-0.5 rounded shadow-2xs">
                         #{kw}
                       </span>
                     ))}
@@ -1537,7 +1537,7 @@ export default function TarotPage() {
                   </p>
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {selectedExplorerCard.reversed.keywords.map((kw, i) => (
-                      <span key={i} className="text-[10px] font-semibold text-rose-800 bg-white border border-rose-200 px-2 py-0.5 rounded shadow-2xs">
+                      <span key={i} className="text-3xs font-semibold text-rose-800 bg-white border border-rose-200 px-2 py-0.5 rounded shadow-2xs">
                         #{kw}
                       </span>
                     ))}

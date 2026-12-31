@@ -488,7 +488,7 @@ function AddressModal({
                 <p className="text-xs sm:text-sm font-semibold text-foreground">
                   Fetch Device Live Location (লাইভ লোকেশন)
                 </p>
-                <p className="text-[11px] sm:text-xs text-muted-foreground">
+                <p className="text-2xs sm:text-xs text-muted-foreground">
                   Automatically fills address line, city, state and pincode from GPS
                 </p>
               </div>
@@ -517,7 +517,7 @@ function AddressModal({
 
         <div className="sm:col-span-2 flex items-center gap-3 my-0.5">
           <span className="h-px flex-1 bg-border" />
-          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          <span className="text-2xs font-medium uppercase tracking-wider text-muted-foreground">
             Address Details (Manual / Editable)
           </span>
           <span className="h-px flex-1 bg-border" />

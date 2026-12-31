@@ -121,14 +121,14 @@ function RuleCard({
 
   return (
     <div className="group rounded-2xl border border-border bg-white p-4 transition-shadow hover:shadow-md">
-      <p className="text-[10px] font-bold uppercase tracking-wider text-brand-700">{label}</p>
+      <p className="text-3xs font-bold uppercase tracking-wider text-brand-700">{label}</p>
       <p className="mt-1 text-sm font-bold leading-snug text-foreground">{value}</p>
 
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
-        className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-semibold text-brand-800 transition-colors hover:text-brand-900"
+        className="mt-2.5 inline-flex items-center gap-1 text-2xs font-semibold text-brand-800 transition-colors hover:text-brand-900"
       >
         {labels.definition}
         <ChevronDown
@@ -138,16 +138,16 @@ function RuleCard({
 
       {expanded && (
         <div className="mt-2 space-y-2 border-t border-border/70 pt-2">
-          <p className="text-[11px] leading-relaxed text-muted-foreground">{definition}</p>
+          <p className="text-2xs leading-relaxed text-muted-foreground">{definition}</p>
           {application && (
             <div className="rounded-xl bg-brand-50 p-2.5">
-              <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-brand-800">
+              <p className="flex items-center gap-1 text-3xs font-bold uppercase tracking-wide text-brand-800">
                 <Lightbulb className="size-3" /> {labels.application}
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-brand-950">{application}</p>
+              <p className="mt-1 text-2xs leading-relaxed text-brand-950">{application}</p>
             </div>
           )}
-          <p className="flex items-center gap-1 text-[10px] font-medium text-muted-foreground/80">
+          <p className="flex items-center gap-1 text-3xs font-medium text-muted-foreground/80">
             <FileText className="size-2.5" /> {source}
           </p>
         </div>
@@ -168,7 +168,7 @@ function ChipList({
   if (items.length === 0) return null;
   return (
     <div className="rounded-2xl border border-border bg-white p-4">
-      <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-700">
+      <p className="flex items-center gap-1.5 text-3xs font-bold uppercase tracking-wider text-brand-700">
         {icon}
         {title}
       </p>
@@ -176,7 +176,7 @@ function ChipList({
         {items.map((item) => (
           <span
             key={item}
-            className="rounded-lg bg-surface-muted px-2 py-1 text-[11px] font-semibold text-foreground"
+            className="rounded-lg bg-surface-muted px-2 py-1 text-2xs font-semibold text-foreground"
           >
             {item}
           </span>
@@ -234,7 +234,7 @@ export function ClientRulesPanel({
                 type="button"
                 aria-selected={tab === key}
                 onClick={() => setTab(key)}
-                className={`rounded-lg px-3 py-1.5 text-[11px] font-bold transition-colors ${
+                className={`rounded-lg px-3 py-1.5 text-2xs font-bold transition-colors ${
                   tab === key
                     ? "bg-brand-300 text-brand-950"
                     : "text-muted-foreground hover:bg-surface-muted"
@@ -299,7 +299,7 @@ export function ClientRulesPanel({
               : "border-border bg-white"
           }`}
         >
-          <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-700">
+          <p className="flex items-center gap-1.5 text-3xs font-bold uppercase tracking-wider text-brand-700">
             {active.guna.is_disputed ? (
               <AlertTriangle className="size-3 text-amber-600" />
             ) : (
@@ -313,14 +313,14 @@ export function ClientRulesPanel({
               <p className="mt-1.5 text-xs font-bold text-amber-900">{copy.gunaDisputed}</p>
               <ul className="mt-2 space-y-1.5">
                 {active.guna.readings.map((reading) => (
-                  <li key={reading.source} className="text-[11px] leading-relaxed">
+                  <li key={reading.source} className="text-2xs leading-relaxed">
                     <span className="font-bold text-foreground">{reading.value}</span>
                     <span className="ml-1.5 text-muted-foreground">— {reading.source}</span>
                   </li>
                 ))}
               </ul>
               {active.guna.notice && (
-                <p className="mt-2 border-t border-amber-200 pt-2 text-[10px] leading-relaxed text-amber-900/90">
+                <p className="mt-2 border-t border-amber-200 pt-2 text-3xs leading-relaxed text-amber-900/90">
                   {active.guna.notice}
                 </p>
               )}
@@ -346,7 +346,7 @@ export function ClientRulesPanel({
         />
         {active.body_parts && (
           <div className="rounded-2xl border border-border bg-white p-4">
-            <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-brand-700">
+            <p className="flex items-center gap-1.5 text-3xs font-bold uppercase tracking-wider text-brand-700">
               <Compass className="size-3" />
               {copy.bodyParts}
             </p>
@@ -360,11 +360,11 @@ export function ClientRulesPanel({
       {kpReference?.basic_rules?.length ? (
         <div className="mt-4 rounded-2xl border border-border bg-white p-4 sm:p-5">
           <p className="text-sm font-extrabold text-foreground">{copy.kpHeading}</p>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">{copy.kpSub}</p>
+          <p className="mt-0.5 text-2xs text-muted-foreground">{copy.kpSub}</p>
           <ol className="mt-3 space-y-2">
             {kpReference.basic_rules.map((rule, index) => (
               <li key={index} className="flex gap-2.5 text-xs leading-relaxed">
-                <span className="mt-px flex size-5 shrink-0 items-center justify-center rounded-lg bg-brand-300 text-[10px] font-extrabold text-brand-950">
+                <span className="mt-px flex size-5 shrink-0 items-center justify-center rounded-lg bg-brand-300 text-3xs font-extrabold text-brand-950">
                   {index + 1}
                 </span>
                 <span className="text-foreground">{rule}</span>
@@ -372,7 +372,7 @@ export function ClientRulesPanel({
             ))}
           </ol>
           {kpReference.source && (
-            <p className="mt-3 flex items-center gap-1 border-t border-border/70 pt-2 text-[10px] font-medium text-muted-foreground/80">
+            <p className="mt-3 flex items-center gap-1 border-t border-border/70 pt-2 text-3xs font-medium text-muted-foreground/80">
               <FileText className="size-2.5" /> {kpReference.source}
             </p>
           )}
@@ -380,7 +380,7 @@ export function ClientRulesPanel({
       ) : null}
 
       {active.sources?.length ? (
-        <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] font-medium text-muted-foreground/80">
+        <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-3xs font-medium text-muted-foreground/80">
           <FileText className="size-2.5" />
           <span className="font-bold uppercase tracking-wide">{copy.sources}:</span>
           {active.sources.join(" · ")}

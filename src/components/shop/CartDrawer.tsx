@@ -139,7 +139,7 @@ export function CartDrawer() {
                       {items.reduce((acc, i) => acc + i.quantity, 0)}
                     </span>
                   </div>
-                  <p className="text-[11px] text-stone-500 font-medium">
+                  <p className="text-2xs text-stone-500 font-medium">
                     {language === "bn"
                       ? "কাশীর পণ্ডিতদের দ্বারা সিদ্ধ প্রতিকার"
                       : "Siddh & Energized Vedic Remedies"}
@@ -172,7 +172,7 @@ export function CartDrawer() {
                       : "🎉 Free Express Delivery Unlocked!"}
                   </span>
                 </span>
-                <span className="text-[11px] font-extrabold text-amber-800">{progressPercent}%</span>
+                <span className="text-2xs font-extrabold text-amber-800">{progressPercent}%</span>
               </div>
               <div className="h-1.5 w-full rounded-full bg-amber-200/60 overflow-hidden">
                 <div
@@ -182,7 +182,7 @@ export function CartDrawer() {
               </div>
 
               {cashbackCoins > 0 && (
-                <div className="mt-2 flex items-center justify-between rounded-lg bg-emerald-600/10 px-2.5 py-1 text-[11px] font-bold text-emerald-800 border border-emerald-500/20">
+                <div className="mt-2 flex items-center justify-between rounded-lg bg-emerald-600/10 px-2.5 py-1 text-2xs font-bold text-emerald-800 border border-emerald-500/20">
                   <span className="flex items-center gap-1.5">
                     <Coins className="size-3.5 text-amber-600 shrink-0" />
                     <span>
@@ -191,7 +191,7 @@ export function CartDrawer() {
                         : `100% Cashback: ₹${subtotal} Coins back to wallet`}
                     </span>
                   </span>
-                  <span className="uppercase text-[9px] tracking-wider text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded font-extrabold">
+                  <span className="uppercase text-4xs tracking-wider text-emerald-700 bg-emerald-100 px-1.5 py-0.2 rounded font-extrabold">
                     Prepaid
                   </span>
                 </div>
@@ -284,7 +284,7 @@ export function CartDrawer() {
                               </span>
                             )}
                             {discountPercent > 0 && (
-                              <span className="rounded bg-emerald-50 px-1.5 py-0.2 text-[10px] font-bold text-emerald-700 border border-emerald-200">
+                              <span className="rounded bg-emerald-50 px-1.5 py-0.2 text-3xs font-bold text-emerald-700 border border-emerald-200">
                                 {discountPercent}% OFF
                               </span>
                             )}
@@ -292,7 +292,7 @@ export function CartDrawer() {
 
                           {/* Sankalpa Indicator */}
                           {item.sankalpa?.devotee_name && (
-                            <div className="mt-1 flex items-center gap-1 text-[10px] font-semibold text-emerald-800">
+                            <div className="mt-1 flex items-center gap-1 text-3xs font-semibold text-emerald-800">
                               <Flame className="size-3 text-amber-500 fill-current shrink-0" />
                               <span className="truncate">
                                 Sankalp: {item.sankalpa.devotee_name} ({item.sankalpa.gotra || "Kashyap"})
@@ -303,7 +303,7 @@ export function CartDrawer() {
 
                         {/* Bottom Stepper Row */}
                         <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-stone-100">
-                          <span className="text-[11px] text-stone-500 font-medium">Quantity:</span>
+                          <span className="text-2xs text-stone-500 font-medium">Quantity:</span>
                           <div className="flex items-center rounded-lg border border-stone-200 bg-stone-50 p-0.5">
                             <button
                               type="button"
@@ -410,7 +410,7 @@ export function CartDrawer() {
                 </button>
 
                 {/* Trust Badges Row */}
-                <div className="flex items-center justify-center gap-3 text-[10px] text-stone-500 font-semibold pt-1">
+                <div className="flex items-center justify-center gap-3 text-3xs text-stone-500 font-semibold pt-1">
                   <span className="flex items-center gap-1">
                     <ShieldCheck className="size-3.5 text-emerald-600" /> 100% Authentic
                   </span>

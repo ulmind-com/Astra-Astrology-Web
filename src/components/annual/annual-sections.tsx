@@ -104,7 +104,7 @@ function ToneBadge({
         ? "bg-rose-100/90 text-rose-800 border-rose-200"
         : "bg-amber-100/90 text-amber-900 border-amber-200";
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${cls}`}>
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-2xs font-bold ${cls}`}>
       {children}
     </span>
   );
@@ -252,7 +252,7 @@ export function AnnualOverviewSection({
                             <span className="tabular-nums">{pct(part.score)}</span>
                           </div>
                           <AnimatedBar value={part.score} color={toneColor(scoreTone(part.score))} height={6} />
-                          <p className="text-[11px] text-stone-500">{t.weight(n(part.weight))}</p>
+                          <p className="text-2xs text-stone-500">{t.weight(n(part.weight))}</p>
                         </div>
                       ))}
                     </div>
@@ -325,15 +325,15 @@ export function AnnualOverviewSection({
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                   <div className="rounded-xl bg-amber-50/70 border border-amber-100 p-2.5 text-center">
-                    <p className="text-[10px] uppercase tracking-wider text-stone-500">{t.luckyDay}</p>
+                    <p className="text-3xs uppercase tracking-wider text-stone-500">{t.luckyDay}</p>
                     <p className="text-xs font-bold text-stone-900 mt-0.5">{year.lucky.day}</p>
                   </div>
                   <div className="rounded-xl bg-amber-50/70 border border-amber-100 p-2.5 text-center">
-                    <p className="text-[10px] uppercase tracking-wider text-stone-500">{t.luckyColour}</p>
+                    <p className="text-3xs uppercase tracking-wider text-stone-500">{t.luckyColour}</p>
                     <p className="text-xs font-bold text-stone-900 mt-0.5">{year.lucky.colour}</p>
                   </div>
                   <div className="rounded-xl bg-amber-50/70 border border-amber-100 p-2.5 text-center">
-                    <p className="text-[10px] uppercase tracking-wider text-stone-500">{t.luckyNumbers}</p>
+                    <p className="text-3xs uppercase tracking-wider text-stone-500">{t.luckyNumbers}</p>
                     <p className="text-xs font-bold text-stone-900 mt-0.5 tabular-nums">
                       {n(year.lucky.numbers.join(", "))}
                     </p>
@@ -383,7 +383,7 @@ export function AnnualOverviewSection({
                     <div className="flex flex-wrap items-center gap-2 text-xs text-stone-500">
                       <span>{area.status}</span>
                       {badge && (
-                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-3xs font-bold text-amber-900">
                           {badge}
                         </span>
                       )}
@@ -418,13 +418,13 @@ export function AnnualOverviewSection({
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {area.key_months && (
                             <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3">
-                              <p className="text-[11px] font-bold text-emerald-800 uppercase">{t.bestMonths}</p>
+                              <p className="text-2xs font-bold text-emerald-800 uppercase">{t.bestMonths}</p>
                               <p className="text-xs text-emerald-950 mt-0.5">{area.key_months}</p>
                             </div>
                           )}
                           {area.precautions && (
                             <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3">
-                              <p className="text-[11px] font-bold text-amber-900 uppercase">{t.careNote}</p>
+                              <p className="text-2xs font-bold text-amber-900 uppercase">{t.careNote}</p>
                               <p className="text-xs text-amber-950 mt-0.5 leading-snug">{area.precautions}</p>
                             </div>
                           )}
@@ -493,7 +493,7 @@ function MonthDayGrid({
       <div className="rounded-2xl border border-stone-200/80 bg-[#fbf6f3] p-3 sm:p-4">
         <div className="grid grid-cols-7 gap-1 text-center mb-2">
           {t.weekShort.map((d, idx) => (
-            <span key={idx} className="text-[11px] font-bold text-stone-500">
+            <span key={idx} className="text-2xs font-bold text-stone-500">
               {d}
             </span>
           ))}
@@ -592,7 +592,7 @@ export function AnnualMonthsSection({
                 >
                   <div className="flex items-center justify-center gap-1">
                     {m.month === currentMonth && <NowDot size={6} />}
-                    <span className={`text-xs font-bold truncate ${on ? "text-amber-900" : "text-stone-800"}`}>
+                    <span className={`text-xs font-bold line-clamp-2 ${on ? "text-amber-900" : "text-stone-800"}`}>
                       {m.name}
                     </span>
                   </div>
@@ -648,7 +648,7 @@ export function AnnualMonthsSection({
                                 {tr.is_retrograde ? ` (${t.retro})` : ""}
                               </span>
                             </p>
-                            <p className="text-[11px] text-stone-500 mt-0.5">
+                            <p className="text-2xs text-stone-500 mt-0.5">
                               {isoDay(tr.date, lang)} · {t.fromMoon(houseLabel(tr.house_from_moon, lang))}
                             </p>
                           </div>
@@ -702,7 +702,7 @@ export function AnnualMonthsSection({
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="text-sm font-bold text-stone-900">{p.planet}</span>
                           {isNow && (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-3xs font-bold text-amber-900">
                               <NowDot size={6} />
                               {t.now}
                             </span>
@@ -972,13 +972,13 @@ export function AnnualPlanetsSection({
                 <div key={b.role} className="flex items-center gap-3.5 py-3 first:pt-0 last:pb-0">
                   {pid && <PlanetPort planet={pid} size={44} />}
                   <div className="min-w-0 flex-1 space-y-1">
-                    <p className="text-[11px] font-medium text-stone-500">{b.role}</p>
+                    <p className="text-2xs font-medium text-stone-500">{b.role}</p>
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-sm font-bold text-stone-900">{b.planet}</span>
                       {won && <ToneBadge tone="good">{t.chosen}</ToneBadge>}
                     </div>
                     <AnimatedBar value={b.strength} max={20} color={won ? "#f39419" : "#f8c76b"} height={5} />
-                    <p className="flex items-center gap-1.5 text-[11px] text-stone-500">
+                    <p className="flex items-center gap-1.5 text-2xs text-stone-500">
                       {b.aspects_lagna ? (
                         <Eye className="size-3.5 text-emerald-600" />
                       ) : (
@@ -1011,10 +1011,10 @@ export function AnnualPlanetsSection({
                   {pid && <PlanetPort planet={pid} size={40} />}
                   <div className="min-w-0 flex-1">
                     <p className="text-xs sm:text-sm font-bold text-stone-900">{s.label}</p>
-                    <p className="text-[11px] text-stone-600">
+                    <p className="text-2xs text-stone-600">
                       {s.sign} · {houseLabel(s.house, lang)}
                     </p>
-                    <p className="text-[11px] text-stone-500">{t.sahamLord(s.lord, houseLabel(s.lord_house, lang))}</p>
+                    <p className="text-2xs text-stone-500">{t.sahamLord(s.lord, houseLabel(s.lord_house, lang))}</p>
                   </div>
                   <ToneBadge tone={s.tone}>{s.tone_label}</ToneBadge>
                 </div>
@@ -1194,8 +1194,8 @@ export function AnnualRemediesSection({
                 >
                   {pid ? <PlanetPort planet={pid} size={44} /> : <Package className="size-7 text-amber-600" />}
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs sm:text-sm font-bold text-stone-900 truncate">{rec.title}</p>
-                    <p className="text-[11px] text-stone-600 line-clamp-2">{rec.sacred_reason}</p>
+                    <p className="text-xs sm:text-sm font-bold text-stone-900 line-clamp-2">{rec.title}</p>
+                    <p className="text-2xs text-stone-600 line-clamp-2">{rec.sacred_reason}</p>
                     <p className="text-xs font-extrabold text-amber-900 mt-1">
                       ₹{rec.sale_price.toLocaleString("en-IN")}
                     </p>

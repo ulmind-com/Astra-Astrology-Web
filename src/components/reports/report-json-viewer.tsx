@@ -62,19 +62,19 @@ export function ReportJsonViewer({
         <SectionCard title="Chart Overview & Running Dasha">
           <div className="grid gap-3 sm:grid-cols-3 text-sm">
             <div className="rounded-xl bg-amber-50/70 p-3">
-              <div className="text-[11px] font-semibold text-stone-500">Ascendant / Moon Sign</div>
+              <div className="text-2xs font-semibold text-stone-500">Ascendant / Moon Sign</div>
               <div className="font-bold text-amber-950">
                 {str(ap.asc)} / {str(pi.rasi || pi.moon_sign)}
               </div>
             </div>
             <div className="rounded-xl bg-amber-50/70 p-3">
-              <div className="text-[11px] font-semibold text-stone-500">Janma Nakshatra</div>
+              <div className="text-2xs font-semibold text-stone-500">Janma Nakshatra</div>
               <div className="font-bold text-amber-950">
                 {str(pi.nakshatra)} (Pada {str(pi.pada || pi.charan, "-")})
               </div>
             </div>
             <div className="rounded-xl bg-amber-50/70 p-3">
-              <div className="text-[11px] font-semibold text-stone-500">Active Mahadasha</div>
+              <div className="text-2xs font-semibold text-stone-500">Active Mahadasha</div>
               <div className="font-bold text-amber-950">
                 {cd && (mahadashaLord || antardashaLord)
                   ? `${mahadashaLord || "—"} / ${antardashaLord || "—"}`
@@ -243,7 +243,7 @@ export function ReportJsonViewer({
               <div className="text-2xl font-black text-amber-950">
                 {str(m.total_received)} / {str(m.total_out_of, "36")}
               </div>
-              <div className="text-[11px] font-bold text-amber-800">{str(m.overall_verdict || m.verdict)}</div>
+              <div className="text-2xs font-bold text-amber-800">{str(m.overall_verdict || m.verdict)}</div>
             </div>
             {Boolean(m.classical_recommendation) && (
               <p className="flex-1 text-xs leading-relaxed text-stone-700">{str(m.classical_recommendation)}</p>
@@ -317,11 +317,11 @@ export function ReportJsonViewer({
               <div key={idx} className="rounded-xl border border-stone-200 p-3">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-amber-950">Month {str(m.month)}</span>
-                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-900">
+                  <span className="rounded-full bg-amber-100 px-2 py-0.5 text-3xs font-bold uppercase text-amber-900">
                     {str(m.band)}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] text-stone-600">
+                <p className="mt-1 text-2xs text-stone-600">
                   Mudda Lords: {asArr(m.lords).map((l) => String(l)).join(", ") || "—"}
                 </p>
               </div>
@@ -448,7 +448,7 @@ function NumerologyView({ data }: { data: Record<string, unknown> }) {
                 }`}
               >
                 <div className="text-lg font-black text-amber-950">{Number(c.count) > 0 ? str(c.repeated) : "—"}</div>
-                <div className="text-[10px] text-stone-600">
+                <div className="text-3xs text-stone-600">
                   {str(c.digit)} · {pick(c, "planet")}
                 </div>
               </div>
@@ -505,7 +505,7 @@ function NumerologyView({ data }: { data: Record<string, unknown> }) {
                 <span>
                   <b className="text-amber-950">{str(it.mobile_number)}</b> ({str(it.compound_number)} / {str(it.single_digit)})
                   {String(it.mobile_number) === String(mobileComp?.best_number) && (
-                    <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                    <span className="ml-2 rounded-full bg-emerald-100 px-2 py-0.5 text-3xs font-bold text-emerald-800">
                       {L.best}
                     </span>
                   )}

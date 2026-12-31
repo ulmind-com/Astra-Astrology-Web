@@ -67,9 +67,9 @@ function Cell({
 }) {
   return (
     <div className="rounded-2xl border border-border bg-white p-4">
-      <p className="text-[10px] font-bold uppercase tracking-wider text-brand-700">{label}</p>
+      <p className="text-3xs font-bold uppercase tracking-wider text-brand-700">{label}</p>
       <p className="mt-1 text-sm font-extrabold leading-snug text-foreground">{value}</p>
-      {sub && <p className="mt-0.5 text-[11px] font-semibold text-muted-foreground">{sub}</p>}
+      {sub && <p className="mt-0.5 text-2xs font-semibold text-muted-foreground">{sub}</p>}
       {typeof progress === "number" && (
         <div
           className="mt-2 h-1 w-full overflow-hidden rounded-full bg-surface-muted"
@@ -143,12 +143,12 @@ export function PanchangStrip({
             className="flex items-center gap-3 rounded-2xl border border-border bg-white px-4 py-3"
           >
             {icon}
-            <span className="text-[10px] font-bold uppercase tracking-wider text-brand-700">
+            <span className="text-3xs font-bold uppercase tracking-wider text-brand-700">
               {label}
             </span>
             <span
               className={`ml-auto font-extrabold tabular-nums ${
-                value ? "text-sm text-foreground" : "text-[11px] text-muted-foreground"
+                value ? "text-sm text-foreground" : "text-2xs text-muted-foreground"
               }`}
             >
               {value ?? copy.notAvailable}

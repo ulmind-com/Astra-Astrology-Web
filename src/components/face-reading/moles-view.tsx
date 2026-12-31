@@ -277,10 +277,10 @@ export function MolesView({
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h3 className="font-display text-xl text-ink-950">{tr(T.title, language)}</h3>
-            <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-ink-700">{tr(T.intro, language)}</p>
+            <p className="mt-1 max-w-xl text-[14.5px] leading-relaxed text-ink-700">{tr(T.intro, language)}</p>
           </div>
           <div className="flex items-center gap-1 rounded-full bg-[#f5ece8] p-1" role="radiogroup" aria-label={tr(T.readingFor, language)}>
-            <span className="px-2 text-[11px] font-semibold text-ink-700">{tr(T.readingFor, language)}</span>
+            <span className="px-2 text-2xs font-semibold text-ink-700">{tr(T.readingFor, language)}</span>
             {(["male", "female"] as const).map((g) => (
               <button
                 key={g}
@@ -348,7 +348,7 @@ export function MolesView({
                     type="button"
                     onClick={onMirror}
                     aria-pressed={mirrored}
-                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium text-ink-700 hover:bg-[#f5ece8]"
+                    className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-2xs font-medium text-ink-700 hover:bg-[#f5ece8]"
                   >
                     <FlipHorizontal2 className="size-3.5" />
                     {tr(mirrored ? T.flipped : T.flip, language)}
@@ -388,7 +388,7 @@ export function MolesView({
                       aria-pressed={on}
                       aria-label={`${number(it.key)}`}
                       className={cn(
-                        "absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-[11px] font-bold transition-transform hover:scale-110",
+                        "absolute flex size-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full text-2xs font-bold transition-transform hover:scale-110",
                         on && !odd && "bg-[#f39419] text-white shadow-[0_0_0_3px_rgba(255,255,255,0.9)]",
                         !on && !odd && "border-2 border-dashed border-white bg-ink-950/40 text-white",
                         odd && "border-2 border-white bg-sky-600 text-white",
@@ -400,7 +400,7 @@ export function MolesView({
                   );
                 })}
               </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">{tr(T.sideRule, language)}</p>
+              <p className="mt-2 text-2xs leading-relaxed text-muted-foreground">{tr(T.sideRule, language)}</p>
             </div>
 
             <div className="space-y-3">
@@ -418,7 +418,7 @@ export function MolesView({
                   <article key={it.key} className="rounded-xl border border-ink-900/10 bg-white p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-2.5">
-                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#f39419] text-[11px] font-bold text-white">
+                        <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#f39419] text-2xs font-bold text-white">
                           {number(it.key)}
                         </span>
                         <span className="text-sm font-semibold text-ink-950">
@@ -428,7 +428,7 @@ export function MolesView({
                       {r && (
                         <span
                           className={cn(
-                            "shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                            "shrink-0 rounded-full px-2.5 py-0.5 text-3xs font-bold",
                             r.polarity === "favourable" && "bg-emerald-50 text-emerald-800",
                             r.polarity === "mixed" && "bg-amber-50 text-amber-800",
                             r.polarity === "neutral" && "bg-[#f5ece8] text-ink-800",
@@ -438,13 +438,13 @@ export function MolesView({
                         </span>
                       )}
                     </div>
-                    <p className={cn("mt-2 text-[13px] leading-relaxed text-ink-800", isFetching && "opacity-60")}>
+                    <p className={cn("mt-2 text-[14.5px] leading-relaxed text-ink-800", isFetching && "opacity-60")}>
                       {r ? (language === "bn" ? r.interpretation_bn : language === "hi" ? r.interpretation_hi : r.interpretation_en) : "…"}
                     </p>
                     {r && own(r, "chart", language) ? (
-                      <p className="mt-1.5 text-[13px] leading-relaxed text-ink-800">{own(r, "chart", language)}</p>
+                      <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-800">{own(r, "chart", language)}</p>
                     ) : null}
-                    <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-2xs text-muted-foreground">
                       {it.colour && <span>{tr(T.colour[it.colour], language)}</span>}
                       {it.diameter_mm ? <span>~{it.diameter_mm} {tr(T.sizeMm, language)}</span> : null}
                       {it.detection === "added" && <span>{tr(T.added, language)}</span>}
@@ -463,7 +463,7 @@ export function MolesView({
               {offered.map((it) => (
                 <div key={it.key} className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-ink-900/20 bg-white/70 px-4 py-3">
                   <span className="flex items-center gap-2.5 text-xs text-ink-800">
-                    <span className="flex size-6 items-center justify-center rounded-full bg-ink-950/50 text-[11px] font-bold text-white">
+                    <span className="flex size-6 items-center justify-center rounded-full bg-ink-950/50 text-2xs font-bold text-white">
                       {number(it.key)}
                     </span>
                     {tr(it.detection === "possible" ? T.isMole : T.restore, language)}
@@ -471,7 +471,7 @@ export function MolesView({
                   <button
                     type="button"
                     onClick={() => toggle(it.key)}
-                    className="rounded-full border border-ink-950 px-3 py-1 text-[11px] font-semibold text-ink-950 transition-colors hover:bg-ink-950 hover:text-white"
+                    className="rounded-full border border-ink-950 px-3 py-1 text-2xs font-semibold text-ink-950 transition-colors hover:bg-ink-950 hover:text-white"
                   >
                     {tr(it.detection === "possible" ? T.yes : T.restore, language)}
                   </button>
@@ -480,7 +480,7 @@ export function MolesView({
 
               {notRead.map((it) => (
                 <div key={it.key} className="flex items-start gap-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-xs text-sky-900">
-                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-sky-600 text-[11px] font-bold text-white">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-sky-600 text-2xs font-bold text-white">
                     {number(it.key)}
                   </span>
                   <div className="space-y-1.5">
@@ -511,7 +511,7 @@ export function MolesView({
                 </div>
               ))}
 
-              <p className="text-[11px] text-muted-foreground">{tr(T.source, language)}</p>
+              <p className="text-2xs text-muted-foreground">{tr(T.source, language)}</p>
             </div>
           </div>
         ) : (

@@ -154,7 +154,7 @@ export function ShopBestsellers({ products = [], onOpenProduct }: Props) {
                   {/* Red FREE Badge (Top-Left, matching Astrotalk Screenshot 1) */}
                   {product.badge && (
                     <div className="absolute top-2.5 left-2.5">
-                      <span className="px-2 py-0.5 rounded-sm bg-[#d93829] text-white text-[9px] font-black tracking-wider uppercase shadow-xs">
+                      <span className="px-2 py-0.5 rounded-sm bg-[#d93829] text-white text-4xs font-black tracking-wider uppercase shadow-xs">
                         {product.badge}
                       </span>
                     </div>

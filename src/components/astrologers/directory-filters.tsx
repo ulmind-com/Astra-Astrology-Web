@@ -108,7 +108,7 @@ export function DirectoryFilters({
             <SlidersHorizontal className="size-3.5 sm:size-4" />
             <span>{t.filtersBtn}</span>
             {active > 0 && (
-              <span className="flex size-5 items-center justify-center rounded-full bg-white text-[11px] font-black text-amber-700 ml-0.5">
+              <span className="flex size-5 items-center justify-center rounded-full bg-white text-2xs font-black text-amber-700 ml-0.5">
                 {active}
               </span>
             )}

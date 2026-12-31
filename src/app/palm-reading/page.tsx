@@ -1291,7 +1291,7 @@ export default function PalmReadingPage() {
       <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:py-12">
         {/* Language selector & top header */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-300 bg-brand-100/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brand-900">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-300 bg-brand-100/70 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-brand-900">
             <Hand className="size-3" />
             {t.badge}
           </span>
@@ -1374,7 +1374,7 @@ export default function PalmReadingPage() {
                   </span>
                   <span
                     className={cn(
-                      "rounded-full px-2.5 py-1 text-[11px] font-bold",
+                      "rounded-full px-2.5 py-1 text-2xs font-bold",
                       availability.can_afford
                         ? "bg-emerald-50 text-emerald-800"
                         : "bg-amber-50 text-amber-900",
@@ -1387,13 +1387,13 @@ export default function PalmReadingPage() {
 
               {availability?.requires?.length ? (
                 <div className="mb-5 rounded-2xl border border-brand-300/70 bg-brand-50/70 p-4">
-                  <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-brand-900">
+                  <p className="flex items-center gap-1.5 text-2xs font-bold uppercase tracking-wider text-brand-900">
                     <Info className="size-3.5" />
                     {t.guidanceTitle}
                   </p>
                   <ul className="mt-2 space-y-1">
                     {availability.requires.map((line) => (
-                      <li key={line} className="text-[11px] leading-relaxed text-brand-950">
+                      <li key={line} className="text-2xs leading-relaxed text-brand-950">
                         • {line}
                       </li>
                     ))}
@@ -1435,7 +1435,7 @@ export default function PalmReadingPage() {
                         {manualHandLengthCm ? ` • ${manualHandLengthCm} cm` : ""}
                       </span>
                       {personalScale && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100/80 border border-amber-300/70 px-2.5 py-1 text-[11px] font-bold text-amber-900">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100/80 border border-amber-300/70 px-2.5 py-1 text-2xs font-bold text-amber-900">
                           <Lock className="size-3 text-amber-700" />
                           {language === "bn"
                             ? `ফোন স্কেল লক (×${personalScale.scaleFactor.toFixed(2)})`
@@ -1447,13 +1447,13 @@ export default function PalmReadingPage() {
                               setPersonalScale(null);
                             }}
                             title="Reset personal phone scale"
-                            className="ml-1 rounded px-1 text-[10px] text-rose-700 hover:bg-white/70 cursor-pointer"
+                            className="ml-1 rounded px-1 text-3xs text-rose-700 hover:bg-white/70 cursor-pointer"
                           >
                             <Unlock className="inline size-2.5" />
                           </button>
                         </span>
                       )}
-                      <span className="hidden sm:inline text-[11px] text-muted-foreground">
+                      <span className="hidden sm:inline text-2xs text-muted-foreground">
                         {language === "bn"
                           ? "সঠিক উচ্চতা চাইলে তালুর পাশে এটিএম মাপের যেকোনো কার্ড সমান করে রাখুন, নম্বর ঢেকে"
                           : language === "hi"
@@ -1464,7 +1464,7 @@ export default function PalmReadingPage() {
                     <button
                       type="button"
                       onClick={() => setEditingSeeker(true)}
-                      className="inline-flex items-center gap-1 rounded-xl border border-amber-200 bg-white px-2.5 py-1 text-[11px] font-bold text-amber-900 hover:bg-amber-50 transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-xl border border-amber-200 bg-white px-2.5 py-1 text-2xs font-bold text-amber-900 hover:bg-amber-50 transition-colors cursor-pointer"
                     >
                       <Edit3 className="size-3" />
                       {language === "bn" ? "পরিবর্তন" : language === "hi" ? "बदलें" : "Edit"}
@@ -1485,7 +1485,7 @@ export default function PalmReadingPage() {
                             ? "जातक विवरण (त्वरित स्कैन)"
                             : "Seeker Details (Quick Scan)"}
                       </h4>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-2xs text-muted-foreground">
                         {language === "bn"
                           ? "সঠিক উচ্চতা ও হস্তরেখার জন্য নাম ও লিঙ্গ দিন (একবার দিলেই অটো সেভ থাকে)"
                           : language === "hi"
@@ -1498,7 +1498,7 @@ export default function PalmReadingPage() {
                     <button
                       type="button"
                       onClick={() => setEditingSeeker(false)}
-                      className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-[10px] font-bold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
+                      className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1 text-3xs font-bold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
                     >
                       {language === "bn" ? "✓ সম্পন্ন" : language === "hi" ? "✓ हो गया" : "✓ Done"}
                     </button>
@@ -1510,7 +1510,7 @@ export default function PalmReadingPage() {
                   <div className="sm:col-span-5">
                     <label
                       htmlFor="palm-seeker-name"
-                      className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1"
+                      className="block text-3xs font-bold uppercase tracking-wider text-muted-foreground mb-1"
                     >
                       {language === "bn"
                         ? "আপনার নাম *"
@@ -1541,7 +1541,7 @@ export default function PalmReadingPage() {
 
                   {/* Gender Selector */}
                   <div className="sm:col-span-4">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
+                    <span className="block text-3xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
                       {language === "bn"
                         ? "লিঙ্গ *"
                         : language === "hi"
@@ -1588,7 +1588,7 @@ export default function PalmReadingPage() {
                   <div className="sm:col-span-3">
                     <label
                       htmlFor="palm-hand-length-cm"
-                      className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1"
+                      className="block text-3xs font-bold uppercase tracking-wider text-muted-foreground mb-1"
                     >
                       {language === "bn"
                         ? "হাতের মাপ (ঐচ্ছিক)"
@@ -1610,7 +1610,7 @@ export default function PalmReadingPage() {
                         className="w-full bg-transparent text-xs font-bold text-foreground placeholder:font-medium placeholder:text-muted-foreground/60 focus:outline-none tabular-nums"
                         aria-label="Optional hand length in centimeters"
                       />
-                      <span className="text-[10px] font-bold text-muted-foreground ml-1">cm</span>
+                      <span className="text-3xs font-bold text-muted-foreground ml-1">cm</span>
                     </div>
                   </div>
                 </div>
@@ -1633,7 +1633,7 @@ export default function PalmReadingPage() {
                             ? "वैदिक जन्म कुंडली संरेखण (वैकल्पिक)"
                             : "Vedic Kundli Synchronization (Optional)"}
                       </h4>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-2xs text-muted-foreground">
                         {language === "bn"
                           ? "হস্তরেখা ও গ্রহ সংস্থানকে একসাথে ১০০% নিখুঁত করতে জন্ম বিবরণ যুক্ত করুন"
                           : language === "hi"
@@ -1662,7 +1662,7 @@ export default function PalmReadingPage() {
                 {syncKundli && (
                   <div className="mt-4 pt-3 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-3 fade-in">
                     <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
+                      <label className="block text-3xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
                         {language === "bn" ? "জন্ম তারিখ" : language === "hi" ? "जन्म तिथि" : "Birth Date"}
                       </label>
                       <KundliDateInput
@@ -1672,7 +1672,7 @@ export default function PalmReadingPage() {
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
+                      <label className="block text-3xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
                         {language === "bn" ? "জন্ম সময়" : language === "hi" ? "जन्म समय" : "Birth Time"}
                       </label>
                       <KundliTimeInput
@@ -1683,7 +1683,7 @@ export default function PalmReadingPage() {
                       />
                     </div>
                     <div className="sm:col-span-2">
-                      <label className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground mb-1">
+                      <label className="block text-3xs font-bold uppercase tracking-wider text-muted-foreground mb-1">
                         {language === "bn" ? "জন্ম স্থান" : language === "hi" ? "जन्म स्थान" : "Birth Place"}
                       </label>
                       <BirthPlaceField
@@ -1697,7 +1697,7 @@ export default function PalmReadingPage() {
                         language={language as PalmLanguage}
                       />
                       {(!birthTime || !birthPlace) && (
-                        <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
+                        <p className="mt-2 text-2xs leading-relaxed text-muted-foreground">
                           {language === "bn"
                             ? "সময় বা স্থান জানা না থাকলে ফাঁকা রাখুন। তখন কুণ্ডলীর ভাব-নির্ভর বিদেশ যোগ হিসাব করা হবে না।"
                             : language === "hi"
@@ -1834,12 +1834,12 @@ export default function PalmReadingPage() {
                     {/* Left Hand: Prarabdha */}
                     <div className="flex flex-col rounded-2xl border-2 border-dashed border-indigo-200 bg-indigo-50/20 p-5 transition-all hover:bg-indigo-50/40 text-left">
                       <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-2.5 py-1 text-[11px] font-black text-indigo-900">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-2.5 py-1 text-2xs font-black text-indigo-900">
                           <Hand className="size-3.5 -scale-x-100 text-indigo-600" />
                           {t.leftHandTitle}
                         </span>
                         {leftHandFile && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                          <span className="inline-flex items-center gap-1 text-2xs font-bold text-emerald-700">
                             <CheckCircle2 className="size-3.5 text-emerald-600" />
                             {language === "bn" ? "প্রস্তুত" : language === "hi" ? "तैयार" : "Ready"}
                           </span>
@@ -1880,7 +1880,7 @@ export default function PalmReadingPage() {
                             <span className="text-xs font-bold text-foreground">
                               {t.uploadLeftHand}
                             </span>
-                            <span className="text-[10px] text-muted-foreground">
+                            <span className="text-3xs text-muted-foreground">
                               JPG, PNG, WEBP
                             </span>
                           </button>
@@ -1891,12 +1891,12 @@ export default function PalmReadingPage() {
                     {/* Right Hand: Purushartha */}
                     <div className="flex flex-col rounded-2xl border-2 border-dashed border-amber-200 bg-amber-50/20 p-5 transition-all hover:bg-amber-50/40 text-left">
                       <div className="flex items-center justify-between">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-black text-amber-900">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-2.5 py-1 text-2xs font-black text-amber-900">
                           <Hand className="size-3.5 text-amber-600" />
                           {t.rightHandTitle}
                         </span>
                         {rightHandFile && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+                          <span className="inline-flex items-center gap-1 text-2xs font-bold text-emerald-700">
                             <CheckCircle2 className="size-3.5 text-emerald-600" />
                             {language === "bn" ? "প্রস্তুত" : language === "hi" ? "तैयार" : "Ready"}
                           </span>
@@ -1937,7 +1937,7 @@ export default function PalmReadingPage() {
                             <span className="text-xs font-bold text-foreground">
                               {t.uploadRightHand}
                             </span>
-                            <span className="text-[10px] text-muted-foreground">
+                            <span className="text-3xs text-muted-foreground">
                               JPG, PNG, WEBP
                             </span>
                           </button>
@@ -1972,7 +1972,7 @@ export default function PalmReadingPage() {
                         </>
                       )}
                     </Button>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-2xs text-muted-foreground">
                       {language === "bn"
                         ? "উভয় হাতের রেখা ও পর্বতের সূক্ষ্ম জ্যামিতি তুলনা করে আপনার কর্ম-বিবর্তন স্কোর নির্ধারিত হবে।"
                         : language === "hi"
@@ -2014,7 +2014,7 @@ export default function PalmReadingPage() {
                     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center p-3">
                       {/* Top-of-Camera Interactive Control Pill Strip (Zero Pre-Scan Clutter) */}
                       <div className="pointer-events-auto absolute top-2.5 inset-x-2.5 flex flex-wrap items-center justify-between gap-1.5 z-30">
-                        <div className="inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-1 text-[10px] font-bold text-white backdrop-blur-md border border-white/15">
+                        <div className="inline-flex items-center gap-1 rounded-full bg-black/65 px-2 py-1 text-3xs font-bold text-white backdrop-blur-md border border-white/15">
                           <CreditCard className="size-3 text-emerald-300" />
                           {language === "bn" ? "কার্ড" : language === "hi" ? "कार्ड" : "Card"}
                           {(
@@ -2043,7 +2043,7 @@ export default function PalmReadingPage() {
                           {levelTilt && (
                             <span
                               className={cn(
-                                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold backdrop-blur-md border",
+                                "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-3xs font-bold backdrop-blur-md border",
                                 levelTilt.flat
                                   ? "border-emerald-400/50 bg-emerald-950/75 text-emerald-200"
                                   : "border-amber-400/50 bg-amber-950/75 text-amber-200",
@@ -2068,7 +2068,7 @@ export default function PalmReadingPage() {
                             type="button"
                             onClick={() => setAutoCaptureEnabled((v) => !v)}
                             className={cn(
-                              "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[10px] font-bold backdrop-blur-md cursor-pointer",
+                              "inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-3xs font-bold backdrop-blur-md cursor-pointer",
                               autoCaptureEnabled
                                 ? "border-emerald-400/50 bg-emerald-950/80 text-emerald-200"
                                 : "border-white/25 bg-black/65 text-white/75",
@@ -2088,14 +2088,14 @@ export default function PalmReadingPage() {
                       {/* Where an ATM card may lie, for an exact hand length */}
                       {referenceObjectMode !== "none" && (
                         <div className="absolute right-3 bottom-24 z-20 flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-emerald-400/65 bg-emerald-950/35 px-2.5 py-2 text-center backdrop-blur-2xs">
-                          <span className="text-[9px] font-black uppercase tracking-wider text-emerald-200">
+                          <span className="text-4xs font-black uppercase tracking-wider text-emerald-200">
                             {language === "bn"
                               ? "এটিএম মাপের কার্ড"
                               : language === "hi"
                                 ? "एटीएम आकार का कार्ड"
                                 : "ATM-size card"}
                           </span>
-                          <span className="text-[8px] text-emerald-100/80">
+                          <span className="text-5xs text-emerald-100/80">
                             {language === "bn"
                               ? "ঐচ্ছিক, নম্বর ঢেকে"
                               : language === "hi"
@@ -2170,7 +2170,7 @@ export default function PalmReadingPage() {
                         </svg>
 
                         {/* Top Planetary Labels Banner */}
-                        <div className="absolute top-2 inset-x-0 flex justify-between px-3 text-[9px] font-black tracking-wider text-white/80">
+                        <div className="absolute top-2 inset-x-0 flex justify-between px-3 text-4xs font-black tracking-wider text-white/80">
                           <span>♃ {language === "bn" ? "বৃহস্পতি" : language === "hi" ? "गुरु" : "JUPITER"}</span>
                           <span>♄ {language === "bn" ? "শনি" : language === "hi" ? "शनि" : "SATURN"}</span>
                           <span>☉ {language === "bn" ? "রবি" : language === "hi" ? "सूर्य" : "SUN"}</span>
@@ -2197,12 +2197,12 @@ export default function PalmReadingPage() {
                           </span>
                         )}
                         {status?.handedness && (
-                          <span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold text-white/90">
+                          <span className="rounded-full bg-white/10 px-2.5 py-1 text-3xs font-bold text-white/90">
                             {status.handedness === "Left" ? t.leftHand : t.rightHand}
                           </span>
                         )}
                         {burstCount >= 1 && (
-                          <span className="rounded-full border border-emerald-400/40 bg-emerald-950/75 px-2.5 py-1 text-[10px] font-bold text-emerald-200 tabular-nums">
+                          <span className="rounded-full border border-emerald-400/40 bg-emerald-950/75 px-2.5 py-1 text-3xs font-bold text-emerald-200 tabular-nums">
                             {burstCount >= 6 ? `3D Lock ${burstCount}/36` : `Sampling ${burstCount}/36`}
                           </span>
                         )}
@@ -2290,14 +2290,14 @@ export default function PalmReadingPage() {
                               ? "3D बायोमेट्रिक नोड मैपिंग जारी..."
                               : "Tracking 21 3D Biometric Landmarks..."}
                           </p>
-                          <p className="text-[11px] text-emerald-400">
+                          <p className="text-2xs text-emerald-400">
                             {language === "bn"
                               ? "গ্রহ পর্বত উচ্চতা পরিমাপ হচ্ছে..."
                               : language === "hi"
                               ? "ग्रह पर्वत ऊंचाई मापी जा रही है..."
                               : "Computing Millimeter Mount Topography..."}
                           </p>
-                          <p className="text-[10px] text-white/70">
+                          <p className="text-3xs text-white/70">
                             {language === "bn"
                               ? "রেখা ও শুভ চিহ্ন মিলিয়ে দেখা হচ্ছে..."
                               : language === "hi" ? "रेखाओं और शुभ चिह्नों का मिलान हो रहा है..." : "Gabor Valley Creases & Sacred Marks correlating..."}
@@ -2351,7 +2351,7 @@ export default function PalmReadingPage() {
                   </button>
 
                   {cameraError && (
-                    <p className="rounded-xl bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900">
+                    <p className="rounded-xl bg-amber-50 p-3 text-2xs leading-relaxed text-amber-900">
                       {cameraError}
                     </p>
                   )}
@@ -2376,7 +2376,7 @@ export default function PalmReadingPage() {
                 <p className="mt-2 text-xs leading-relaxed text-amber-900">
                   {result.message}
                 </p>
-                <p className="mt-2 text-[11px] font-bold text-emerald-800">
+                <p className="mt-2 text-2xs font-bold text-emerald-800">
                   {t.notCharged}
                 </p>
 
@@ -2385,7 +2385,7 @@ export default function PalmReadingPage() {
                     {(result.quality_checks ?? []).map((check) => (
                       <li
                         key={check.name}
-                        className="flex items-start gap-2 text-[11px] leading-relaxed"
+                        className="flex items-start gap-2 text-2xs leading-relaxed"
                       >
                         {check.passed ? (
                           <CheckCircle2 className="mt-px size-3.5 shrink-0 text-emerald-600" />
@@ -2481,14 +2481,14 @@ export default function PalmReadingPage() {
                     <div className="mt-6 overflow-hidden rounded-2xl border border-brand-300 bg-white p-5 shadow-sm">
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-brand-700">
+                          <span className="text-3xs font-bold uppercase tracking-wider text-brand-700">
                             {t.handTypeTitle}
                           </span>
                           <h3 className="text-xl font-black text-foreground sm:text-2xl">
                             {handTypeInfo.title}
                           </h3>
                           {result.hand_type.vedic_shape && (
-                            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50/90 px-3 py-0.5 text-[11px] font-bold text-amber-900">
+                            <div className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50/90 px-3 py-0.5 text-2xs font-bold text-amber-900">
                               <Sparkles className="size-3 text-amber-600" />
                               <span>
                                 {language === "bn"
@@ -2510,7 +2510,7 @@ export default function PalmReadingPage() {
                         {result.hand_type.palm_aspect && (
                           <div className="flex shrink-0 gap-3 rounded-xl bg-brand-50/70 p-3 text-center">
                             <div>
-                              <span className="block text-[10px] font-bold text-muted-foreground uppercase">
+                              <span className="block text-3xs font-bold text-muted-foreground uppercase">
                                 {language === "bn" ? "তালুর অনুপাত" : language === "hi" ? "हथेली अनुपात" : "Aspect Ratio"}
                               </span>
                               <span className="text-sm font-extrabold text-brand-950">
@@ -2519,7 +2519,7 @@ export default function PalmReadingPage() {
                             </div>
                             <div className="h-8 w-px bg-brand-200" />
                             <div>
-                              <span className="block text-[10px] font-bold text-muted-foreground uppercase">
+                              <span className="block text-3xs font-bold text-muted-foreground uppercase">
                                 {language === "bn" ? "আঙুলের অনুপাত" : language === "hi" ? "अंगुली अनुपात" : "Finger Ratio"}
                               </span>
                               <span className="text-sm font-extrabold text-brand-950">
@@ -2593,7 +2593,7 @@ export default function PalmReadingPage() {
                       {result.karmic_summary && result.karmic_summary.role && (
                         <div className="relative overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-white via-brand-50/30 to-amber-50/40 p-5 shadow-xs">
                           <div className="flex items-center justify-between">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-brand-700">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-3 py-1 text-3xs font-black uppercase tracking-wider text-brand-700">
                               <Compass className="size-3 text-brand-600" />
                               {language === "bn" ? "কার্মিক হস্ত বিধান" : language === "hi" ? "कर्म विधान" : "Karmic Axis"}
                             </span>
@@ -2622,7 +2622,7 @@ export default function PalmReadingPage() {
                       {result.skin_vitality && typeof result.skin_vitality.flush_tone === "string" && (
                         <div className="relative overflow-hidden rounded-3xl border border-rose-200/80 bg-gradient-to-br from-white via-rose-50/30 to-orange-50/40 p-5 shadow-xs">
                           <div className="flex items-center justify-between">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-rose-700">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-500/10 px-3 py-1 text-3xs font-black uppercase tracking-wider text-rose-700">
                               <Activity className="size-3 text-rose-600" />
                               {language === "bn" ? "আয়ুর্বেদিক ওজঃ ও কান্তি" : language === "hi" ? "आयुर्वेदिक ओज व कांति" : "Ayurvedic Prana Flush"}
                             </span>
@@ -2678,7 +2678,7 @@ export default function PalmReadingPage() {
                       <div className="overflow-hidden rounded-3xl border border-amber-300 bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 p-5 text-white shadow-md sm:p-6">
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                           <div className="space-y-1">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-100">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-0.5 text-3xs font-black uppercase tracking-wider text-amber-100">
                               <Sparkles className="size-3 text-amber-200" />
                               {language === "bn" ? "দুর্লভ বৈদিক শুভ যোগ সনাক্ত" : language === "hi" ? "दुर्लभ वैदिक शुभ योग मिले" : "Auspicious Sacred Yogas Detected"}
                             </span>
@@ -2712,7 +2712,7 @@ export default function PalmReadingPage() {
                     <div className="overflow-hidden rounded-3xl border border-brand-300/80 bg-gradient-to-r from-ink-950 via-brand-950 to-ink-950 p-5 text-white shadow-lg sm:p-6">
                       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                         <div className="space-y-1.5">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-brand-300">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-400/20 px-3 py-1 text-3xs font-black uppercase tracking-widest text-brand-300">
                             <Sparkles className="size-3" />
                             {language === "bn" ? "নতুন ত্রিমাত্রিক প্রযুক্তি" : language === "hi" ? "सटीक त्रि-आयामी माप" : "Precision 3D Biometrics"}
                           </span>
@@ -2758,7 +2758,7 @@ export default function PalmReadingPage() {
                             <h3 className="text-sm font-extrabold text-foreground">
                               {t.creasesTitle}
                             </h3>
-                            <span className="text-[11px] font-bold text-brand-700">
+                            <span className="text-2xs font-bold text-brand-700">
                               {(Array.isArray(result.creases) ? result.creases.filter((c) => c?.found).length : 0) +
                                 (result.secondary_lines && typeof result.secondary_lines === "object"
                                   ? Object.values(result.secondary_lines).filter((c) => c?.found).length
@@ -2792,22 +2792,22 @@ export default function PalmReadingPage() {
                                     </span>
                                     {crease.found ? (
                                       <span
-                                        className="rounded-md bg-white px-2 py-0.5 text-[10px] font-black text-foreground shadow-xs"
+                                        className="rounded-md bg-white px-2 py-0.5 text-3xs font-black text-foreground shadow-xs"
                                         title={t.contrastTooltip}
                                       >
                                         {crease.contrast.toFixed(1)}×
                                       </span>
                                     ) : (
-                                      <span className="text-[10px] text-amber-700 font-semibold">
+                                      <span className="text-3xs text-amber-700 font-semibold">
                                         {t.notClearLabel}
                                       </span>
                                     )}
                                   </div>
-                                  <p className="mt-1.5 text-[11px] leading-relaxed text-muted-foreground">
+                                  <p className="mt-1.5 text-2xs leading-relaxed text-muted-foreground">
                                     {localizedInfo?.desc}
                                   </p>
                                   {crease.termination_zone && (
-                                    <span className="mt-2 inline-block rounded-md bg-white/80 px-2 py-0.5 text-[10px] font-bold text-ink-900">
+                                    <span className="mt-2 inline-block rounded-md bg-white/80 px-2 py-0.5 text-3xs font-bold text-ink-900">
                                       📍 {crease.termination_zone} {t.endsAtMount}
                                     </span>
                                   )}
@@ -2833,7 +2833,7 @@ export default function PalmReadingPage() {
                                   <span className="text-xs font-bold text-foreground">
                                     {t.featureLabels[sec.feature] || sec.feature_label}: {sec.label}
                                   </span>
-                                  <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+                                  <p className="mt-1 text-2xs leading-relaxed text-muted-foreground">
                                     {sec.meaning}
                                   </p>
                                 </div>
@@ -2865,7 +2865,7 @@ export default function PalmReadingPage() {
                                 className="flex flex-col justify-between rounded-2xl border border-border bg-white p-4.5 shadow-xs transition-shadow hover:shadow-sm"
                               >
                                 <div>
-                                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-brand-700">
+                                  <span className="text-3xs font-extrabold uppercase tracking-wider text-brand-700">
                                     {t.featureLabels[section.feature] || section.feature_label}
                                   </span>
                                   <h4 className="mt-0.5 text-sm font-black text-foreground">
@@ -2879,7 +2879,7 @@ export default function PalmReadingPage() {
                                 <div className="mt-4 border-t border-border/60 pt-3">
                                   {section.because.length > 0 && (
                                     <div className="rounded-xl bg-brand-50/60 p-2.5">
-                                      <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-brand-800">
+                                      <p className="flex items-center gap-1 text-3xs font-bold uppercase tracking-wide text-brand-800">
                                         <Ruler className="size-3" />
                                         {t.measuredLabel}
                                       </p>
@@ -2887,7 +2887,7 @@ export default function PalmReadingPage() {
                                         {section.because.map((reason, index) => (
                                           <li
                                             key={index}
-                                            className="text-[11px] font-medium text-brand-950"
+                                            className="text-2xs font-medium text-brand-950"
                                           >
                                             {reason}
                                           </li>
@@ -2897,7 +2897,7 @@ export default function PalmReadingPage() {
                                   )}
 
                                   {section.source && (
-                                    <p className="mt-2 flex items-center gap-1 text-[10px] font-semibold text-muted-foreground/75">
+                                    <p className="mt-2 flex items-center gap-1 text-3xs font-semibold text-muted-foreground/75">
                                       <FileText className="size-3" />
                                       {section.source}
                                     </p>
@@ -2943,7 +2943,7 @@ export default function PalmReadingPage() {
                     {result.temperament_archetype && result.temperament_archetype.primary_archetype ? (
                       <div className="overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-950 via-ink-950 to-brand-950 p-6 text-white shadow-xl">
                         <div className="flex flex-wrap items-center justify-between gap-3">
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-brand-300">
+                          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-400/20 px-3 py-1 text-3xs font-black uppercase tracking-widest text-brand-300">
                             <Compass className="size-3" />
                             {result.temperament_archetype.elemental_signature} {language === "bn" ? "উপাদান" : language === "hi" ? "तत्व" : "Element Signature"}
                           </span>
@@ -3021,7 +3021,7 @@ export default function PalmReadingPage() {
                           </div>
                         )}
 
-                        <p className="mt-4 text-[10px] text-white/50 flex items-center gap-1 font-semibold">
+                        <p className="mt-4 text-3xs text-white/50 flex items-center gap-1 font-semibold">
                           <FileText className="size-3" />
                           {result.temperament_archetype.source}
                         </p>
@@ -3039,7 +3039,7 @@ export default function PalmReadingPage() {
                   <div className="space-y-6">
                     <div className="overflow-hidden rounded-3xl border border-rose-200 bg-gradient-to-br from-rose-950 via-ink-950 to-purple-950 p-6 text-white shadow-xl">
                       <div className="flex flex-col gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-rose-300 w-fit">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-400/20 px-3 py-1 text-3xs font-black uppercase tracking-widest text-rose-300 w-fit">
                           <Heart className="size-3" />
                           {language === "bn" ? "বৈদিক বিবাহ ও দাম্পত্য রেখা বিচার" : language === "hi" ? "वैदिक विवाह रेखा और संबंध विचार" : "Vedic Vivaha Rekha & Relationship Cards"}
                         </span>
@@ -3065,13 +3065,13 @@ export default function PalmReadingPage() {
                           className="rounded-3xl border border-border bg-white p-5 shadow-xs transition-all hover:shadow-md hover:border-rose-200"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-[10px] font-bold text-rose-700">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 text-3xs font-bold text-rose-700">
                               <Heart className="size-3" />
                               {language === "bn" ? "কার্ড" : language === "hi" ? "कार्ड" : "Card"} {pat.card_id} · {pat.category}
                             </span>
                             <span
                               className={cn(
-                                "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                                "rounded-full px-2.5 py-0.5 text-3xs font-bold",
                                 pat.auspicious ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-800"
                               )}
                             >
@@ -3095,7 +3095,7 @@ export default function PalmReadingPage() {
 
                           {pat.remedy && (
                             <div className="mt-4 rounded-xl bg-surface-muted p-3 border border-border/60">
-                              <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                              <span className="block text-3xs font-bold uppercase tracking-wider text-muted-foreground">
                                 {language === "bn"
                                   ? "শাস্ত্রীয় প্রতিকার ও উপায়"
                                   : language === "hi"
@@ -3108,7 +3108,7 @@ export default function PalmReadingPage() {
                             </div>
                           )}
 
-                          <p className="mt-3 text-[10px] font-semibold text-muted-foreground/70 flex items-center gap-1">
+                          <p className="mt-3 text-3xs font-semibold text-muted-foreground/70 flex items-center gap-1">
                             <FileText className="size-3" />
                             {language === "bn" ? "তথ্যসূত্র:" : language === "hi" ? "संदर्भ:" : "Reference:"} {pat.image_ref}
                           </p>
@@ -3123,7 +3123,7 @@ export default function PalmReadingPage() {
                   <div className="space-y-6">
                     <div className="overflow-hidden rounded-3xl border border-cyan-200 bg-gradient-to-br from-cyan-950 via-ink-950 to-blue-950 p-6 text-white shadow-xl">
                       <div className="flex flex-col gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-cyan-300 w-fit">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-400/20 px-3 py-1 text-3xs font-black uppercase tracking-widest text-cyan-300 w-fit">
                           <Waves className="size-3" />
                           {language === "bn" ? "হাতের চর্মরেখা লুপ ও প্যাটার্ন" : language === "hi" ? "त्वचा-रेखा लूप व पैटर्न" : "Palmer Dermatoglyphics & Energy Loops"}
                         </span>
@@ -3151,11 +3151,11 @@ export default function PalmReadingPage() {
                           className="rounded-3xl border border-border bg-white p-5 shadow-xs transition-all hover:shadow-md hover:border-cyan-200"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-2.5 py-1 text-[10px] font-bold text-cyan-800">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-cyan-50 px-2.5 py-1 text-3xs font-bold text-cyan-800">
                               <Waves className="size-3" />
                               {loop.category}
                             </span>
-                            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                            <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-3xs font-bold text-emerald-700">
                               {Math.round(loop.confidence * 100)}% {language === "bn" ? "নিশ্চয়তা" : language === "hi" ? "विश्वसनीयता" : "Confidence"}
                             </span>
                           </div>
@@ -3168,7 +3168,7 @@ export default function PalmReadingPage() {
                               : loop.name}
                           </h4>
                           <p className="text-xs font-semibold text-cyan-600">{loop.sanskrit_name}</p>
-                          <p className="mt-1 text-[11px] text-muted-foreground font-medium">
+                          <p className="mt-1 text-2xs text-muted-foreground font-medium">
                             {language === "bn" ? "অবস্থান:" : language === "hi" ? "स्थान:" : "Location:"} {loop.location}
                           </p>
                           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
@@ -3179,7 +3179,7 @@ export default function PalmReadingPage() {
                               : loop.meaning}
                           </p>
 
-                          <p className="mt-3 text-[10px] font-semibold text-muted-foreground/70 flex items-center gap-1">
+                          <p className="mt-3 text-3xs font-semibold text-muted-foreground/70 flex items-center gap-1">
                             <FileText className="size-3" />
                             {language === "bn" ? "উৎস:" : language === "hi" ? "स्रोत:" : "Citation:"} {loop.source}
                           </p>
@@ -3194,7 +3194,7 @@ export default function PalmReadingPage() {
                   <div className="space-y-6">
                     <div className="overflow-hidden rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-950 via-ink-950 to-teal-950 p-6 text-white shadow-xl">
                       <div className="flex flex-col gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-emerald-300 w-fit">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-400/20 px-3 py-1 text-3xs font-black uppercase tracking-widest text-emerald-300 w-fit">
                           <Activity className="size-3" />
                           {language === "bn" ? "শারীরিক স্বাস্থ্য ও আয়ুর্বেদিক বিচার" : language === "hi" ? "शारीरिक स्वास्थ्य और आयुर्वेदिक विचार" : "Medical Chirology & Ayurvedic Constitution"}
                         </span>
@@ -3238,7 +3238,7 @@ export default function PalmReadingPage() {
                             {result.medical_constitution.pallor_diagnosis.clinical_significance}
                           </p>
                           <div className="mt-3 rounded-xl bg-surface-muted p-3 border border-border">
-                            <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                            <span className="block text-3xs font-bold uppercase tracking-wider text-muted-foreground">
                               {language === "bn"
                                 ? "আয়ুর্বেদিক প্রতিকার ও পথ্য"
                                 : language === "hi"
@@ -3274,7 +3274,7 @@ export default function PalmReadingPage() {
                             {result.medical_constitution.neuro_serotonin_axis.explanation}
                           </p>
                           <div className="mt-3 rounded-xl bg-surface-muted p-3 border border-border">
-                            <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                            <span className="block text-3xs font-bold uppercase tracking-wider text-muted-foreground">
                               {language === "bn"
                                 ? "সেরোটোনিন উদ্দীপক বৈদিক উপায়"
                                 : language === "hi"
@@ -3309,7 +3309,7 @@ export default function PalmReadingPage() {
                                     </span>
                                     <span
                                       className={cn(
-                                        "rounded-full px-2.5 py-0.5 text-[10px] font-bold border",
+                                        "rounded-full px-2.5 py-0.5 text-3xs font-bold border",
                                         needsCare
                                           ? "bg-amber-50 text-amber-800 border-amber-200"
                                           : "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -3318,8 +3318,8 @@ export default function PalmReadingPage() {
                                       {org.status}
                                     </span>
                                   </div>
-                                  <span className="mt-1 block text-[10px] text-brand-600 font-bold">{org.marker}</span>
-                                  <span className="mt-1.5 block text-[11px] leading-relaxed text-muted-foreground">{org.advice}</span>
+                                  <span className="mt-1 block text-3xs text-brand-600 font-bold">{org.marker}</span>
+                                  <span className="mt-1.5 block text-2xs leading-relaxed text-muted-foreground">{org.advice}</span>
                                 </div>
                               );
                             })}
@@ -3340,7 +3340,7 @@ export default function PalmReadingPage() {
                               .filter(([k]) => !/_(en|bn|hi)$/.test(k))
                               .map(([k, v]) => (
                               <div key={k} className="rounded-xl border border-border bg-surface-muted/40 p-3">
-                                <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                                <span className="block text-3xs font-bold uppercase tracking-wider text-muted-foreground">
                                   {t.nailLabels[k] ?? k.replace(/_/g, " ")}
                                 </span>
                                 <span className="mt-1 block text-xs font-semibold text-foreground">{v}</span>
@@ -3358,7 +3358,7 @@ export default function PalmReadingPage() {
                   <div className="space-y-6">
                     <div className="overflow-hidden rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-950 via-ink-950 to-orange-950 p-6 text-white shadow-xl">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-amber-300">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-1 text-3xs font-black uppercase tracking-widest text-amber-300">
                           <Sun className="size-3" />
                           {language === "bn"
                             ? "কুণ্ডলী ও হস্তরেখা ঐক্যবদ্ধ সংমিশ্রণ"
@@ -3386,7 +3386,7 @@ export default function PalmReadingPage() {
                       </p>
 
                       <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-md">
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                        <span className="block text-3xs font-bold uppercase tracking-wider text-amber-300">
                           {language === "bn"
                             ? "সার্বজনীন প্রধান প্রতিকার"
                             : language === "hi"
@@ -3409,7 +3409,7 @@ export default function PalmReadingPage() {
                             <span className="text-base font-extrabold text-foreground">
                               {language === "en" ? `${pl.graha} (${pl.english_name})` : pl.graha}
                             </span>
-                            <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-[10px] font-bold text-amber-800">
+                            <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-3xs font-bold text-amber-800">
                               {pl.alignment_pct}% {language === "bn" ? "মিল" : language === "hi" ? "संरेखण" : "Match"}
                             </span>
                           </div>
@@ -3420,19 +3420,19 @@ export default function PalmReadingPage() {
                           </div>
 
                           <div className="mt-2">
-                            <span className="inline-block rounded-md bg-surface-muted px-2 py-0.5 text-[10px] font-bold text-brand-700">
+                            <span className="inline-block rounded-md bg-surface-muted px-2 py-0.5 text-3xs font-bold text-brand-700">
                               {pl.manifestation_potency}
                             </span>
                           </div>
 
                           <div className="mt-4 border-t border-border/60 pt-3 space-y-1.5 text-xs">
                             <div className="flex items-center justify-between">
-                              <span className="text-muted-foreground text-[11px]">{language === "bn" ? "রত্ন প্রতিকার:" : language === "hi" ? "रत्न उपाय:" : "Gemstone:"}</span>
-                              <span className="font-bold text-foreground text-[11px]">{pl.gemstone_upaya}</span>
+                              <span className="text-muted-foreground text-2xs">{language === "bn" ? "রত্ন প্রতিকার:" : language === "hi" ? "रत्न उपाय:" : "Gemstone:"}</span>
+                              <span className="font-bold text-foreground text-2xs">{pl.gemstone_upaya}</span>
                             </div>
                             <div>
-                              <span className="block text-[10px] text-muted-foreground">{language === "bn" ? "বৈদিক বীজমন্ত্র:" : language === "hi" ? "वैदिक मंत्र:" : "Mantra:"}</span>
-                              <span className="block text-[10px] font-mono text-ink-950 font-semibold bg-surface-muted p-1.5 rounded-lg mt-0.5">
+                              <span className="block text-3xs text-muted-foreground">{language === "bn" ? "বৈদিক বীজমন্ত্র:" : language === "hi" ? "वैदिक मंत्र:" : "Mantra:"}</span>
+                              <span className="block text-3xs font-mono text-ink-950 font-semibold bg-surface-muted p-1.5 rounded-lg mt-0.5">
                                 {pl.vedic_mantra}
                               </span>
                             </div>
@@ -3449,7 +3449,7 @@ export default function PalmReadingPage() {
                     {/* Header */}
                     <div className="overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-950 via-ink-950 to-brand-950 p-6 text-white shadow-lg">
                       <div className="flex flex-col gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-brand-300 w-fit">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-400/20 px-3 py-1 text-3xs font-black uppercase tracking-widest text-brand-300 w-fit">
                           <Clock className="size-3" />
                           {language === "bn"
                             ? "সমুদ্রিক শাস্ত্রীয় আয়ু নির্ণয়"
@@ -3480,7 +3480,7 @@ export default function PalmReadingPage() {
                         <div className="rounded-3xl border border-border bg-white p-6 shadow-xs space-y-4">
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
-                              <span className="text-[10px] font-black uppercase tracking-wider text-brand-700">
+                              <span className="text-3xs font-black uppercase tracking-wider text-brand-700">
                                 {language === "bn"
                                   ? "১ বছরের রেজোলিউশনে ইন্টারঅ্যাক্টিভ বয়স রুলার"
                                   : language === "hi"
@@ -3527,7 +3527,7 @@ export default function PalmReadingPage() {
                               onChange={(e) => setSelectedAge(Number(e.target.value))}
                               className="w-full accent-brand-500 cursor-pointer h-2.5 bg-brand-100 rounded-lg appearance-none"
                             />
-                            <div className="flex justify-between text-[10px] font-bold text-muted-foreground">
+                            <div className="flex justify-between text-3xs font-bold text-muted-foreground">
                               <span>1 {language === "bn" ? "বছর (শৈশব)" : language === "hi" ? "वर्ष (बचपन)" : "yr"}</span>
                               <span>21 {language === "bn" ? "বছর (যৌবন)" : language === "hi" ? "वर्ष (यौवन)" : "yrs"}</span>
                               <span>35 {language === "bn" ? "বছর (ক্যারিয়ার)" : language === "hi" ? "वर्ष (करियर)" : "yrs"}</span>
@@ -3567,7 +3567,7 @@ export default function PalmReadingPage() {
                                   {yDetail.forecast}
                                 </p>
 
-                                <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1">
+                                <div className="flex items-center justify-between text-2xs text-muted-foreground pt-1">
                                   <span>
                                     📐 {language === "bn" ? "জীবনরেখা পরিমাপ:" : language === "hi" ? "जीवन रेखा का माप:" : "Life Corridor:"} {Math.min(100, Math.round((selectedAge / 85) * 100))}%
                                   </span>
@@ -3615,7 +3615,7 @@ export default function PalmReadingPage() {
                                   </p>
                                 </div>
 
-                                <div className="flex items-center gap-3 border-t border-brand-200/60 pt-3 text-[11px] text-muted-foreground">
+                                <div className="flex items-center gap-3 border-t border-brand-200/60 pt-3 text-2xs text-muted-foreground">
                                   <span className="font-semibold">
                                     📍 {language === "bn" ? "নিয়ামক রেখা:" : language === "hi" ? "शासक रेखा:" : "Governing Axis:"} {activeMilestone.primary_line}
                                   </span>
@@ -3657,23 +3657,23 @@ export default function PalmReadingPage() {
                                 )}
                               >
                                 <div className="flex items-center justify-between">
-                                  <span className="rounded-full bg-brand-100 text-brand-800 px-2.5 py-0.5 text-[11px] font-black">
+                                  <span className="rounded-full bg-brand-100 text-brand-800 px-2.5 py-0.5 text-2xs font-black">
                                     {m.age_range}
                                   </span>
-                                  <span className="text-[11px] font-bold text-emerald-700">
+                                  <span className="text-2xs font-bold text-emerald-700">
                                     {m.vitality_pct}% {language === "bn" ? "প্রাণশক্তি" : language === "hi" ? "प्राणशक्ति" : "Vitality"}
                                   </span>
                                 </div>
                                 <h5 className="mt-2 text-sm font-black text-foreground">
                                   {m.phase}
                                 </h5>
-                                <p className="mt-1 text-[11px] font-semibold text-brand-700">
+                                <p className="mt-1 text-2xs font-semibold text-brand-700">
                                   {m.focus}
                                 </p>
                                 <p className="mt-2 text-xs leading-relaxed text-muted-foreground line-clamp-3">
                                   {m.forecast}
                                 </p>
-                                <div className="mt-3 border-t border-border/50 pt-2 text-[10px] text-muted-foreground flex justify-between">
+                                <div className="mt-3 border-t border-border/50 pt-2 text-3xs text-muted-foreground flex justify-between">
                                   <span>{m.primary_line}</span>
                                   <span className="font-bold text-brand-600">
                                     {selectedAge === m.age
@@ -3716,7 +3716,7 @@ export default function PalmReadingPage() {
                     {/* Header */}
                     <div className="overflow-hidden rounded-3xl border border-amber-300 bg-gradient-to-r from-amber-600 via-brand-600 to-amber-700 p-6 text-white shadow-lg">
                       <div className="flex flex-col gap-2">
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-amber-100 w-fit">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-3xs font-black uppercase tracking-widest text-amber-100 w-fit">
                           <Gem className="size-3 text-amber-200" />
                           {language === "bn" ? "পবিত্র সমুদ্রিক লক্ষণ" : language === "hi" ? "पवित्र सामुद्रिक चिह्न" : "Authentic Vedic Sacred Signs"}
                         </span>
@@ -3749,7 +3749,7 @@ export default function PalmReadingPage() {
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div className="space-y-1">
-                                <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider text-amber-700">
+                                <span className="inline-flex items-center gap-1 text-3xs font-black uppercase tracking-wider text-amber-700">
                                   <Sparkles className="size-3 text-amber-600" />
                                   {mark.sanskrit_name}
                                 </span>
@@ -3764,7 +3764,7 @@ export default function PalmReadingPage() {
 
                               <span
                                 className={cn(
-                                  "rounded-full px-3 py-1 text-[11px] font-black",
+                                  "rounded-full px-3 py-1 text-2xs font-black",
                                   mark.found
                                     ? "bg-amber-100 text-amber-900 border border-amber-300 shadow-xs"
                                     : "bg-surface text-muted-foreground border border-border",
@@ -3803,7 +3803,7 @@ export default function PalmReadingPage() {
                               </p>
                             </div>
 
-                            <div className="mt-4 border-t border-amber-200/60 pt-3 flex items-center justify-between text-[11px]">
+                            <div className="mt-4 border-t border-amber-200/60 pt-3 flex items-center justify-between text-2xs">
                               <span className="font-mono text-muted-foreground">
                                 📍 {language === "bn" ? "তালু স্থানাঙ্ক:" : language === "hi" ? "निर्देशांक:" : "Coords:"} [{((mark.location_norm || []) as number[]).map((n) => Number(n).toFixed(2)).join(", ")}]
                               </span>
@@ -3874,11 +3874,11 @@ export default function PalmReadingPage() {
                               >
                                 <div className="space-y-2.5">
                                   <div className="flex flex-wrap items-center justify-between gap-2">
-                                    <span className="rounded-full bg-brand-500/10 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-brand-700">
+                                    <span className="rounded-full bg-brand-500/10 px-2.5 py-0.5 text-3xs font-black uppercase tracking-wider text-brand-700">
                                       {t.featureLabels[section.feature] ?? section.feature_label}
                                     </span>
                                     {section.area && (
-                                      <span className="text-[10px] font-semibold text-muted-foreground">
+                                      <span className="text-3xs font-semibold text-muted-foreground">
                                         {t.areas[section.area] ?? section.area}
                                       </span>
                                     )}
@@ -3893,7 +3893,7 @@ export default function PalmReadingPage() {
                                   </p>
                                 </div>
 
-                                <div className="mt-4 border-t border-border/60 pt-3 text-[10px]">
+                                <div className="mt-4 border-t border-border/60 pt-3 text-3xs">
                                   {section.because.length > 0 && (
                                     <p className="font-mono text-muted-foreground">
                                       <span className="font-bold text-foreground">
@@ -3946,7 +3946,7 @@ export default function PalmReadingPage() {
                                       <Icon className={cn("size-3.5", theme.text)} />
                                       {localized?.name || line.elemental_name}
                                     </span>
-                                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-black text-amber-900">
+                                    <span className="rounded bg-amber-100 px-1.5 py-0.5 text-3xs font-black text-amber-900">
                                       {line.contrast.toFixed(1)}×
                                     </span>
                                   </div>
@@ -3954,7 +3954,7 @@ export default function PalmReadingPage() {
                                     {localized?.desc}
                                   </p>
                                   {line.termination_zone && (
-                                    <span className="mt-2 inline-block text-[10px] font-bold text-amber-800">
+                                    <span className="mt-2 inline-block text-3xs font-bold text-amber-800">
                                       📍 {line.termination_zone} {t.endsAtMount}
                                     </span>
                                   )}
@@ -3971,7 +3971,7 @@ export default function PalmReadingPage() {
                           key={`${section.feature}-${section.option}`}
                           className="rounded-3xl border border-border bg-white p-6 shadow-xs"
                         >
-                          <span className="text-[10px] font-black uppercase tracking-wider text-brand-600">
+                          <span className="text-3xs font-black uppercase tracking-wider text-brand-600">
                             {t.featureLabels[section.feature] || section.feature_label}
                           </span>
                           <h4 className="mt-1 text-base font-black text-foreground">
@@ -3982,7 +3982,7 @@ export default function PalmReadingPage() {
                           </p>
                           {section.because.length > 0 && (
                             <div className="mt-4 rounded-xl bg-brand-50/70 p-3">
-                              <span className="text-[10px] font-bold text-brand-800 uppercase">
+                              <span className="text-3xs font-bold text-brand-800 uppercase">
                                 {t.measuredLabel}
                               </span>
                               <p className="mt-0.5 text-xs font-semibold text-brand-950">
@@ -4007,7 +4007,7 @@ export default function PalmReadingPage() {
                         >
                           <div className="flex items-center gap-2">
                             <Sparkles className="size-4 text-brand-600" />
-                            <span className="text-[10px] font-black uppercase tracking-wider text-brand-700">
+                            <span className="text-3xs font-black uppercase tracking-wider text-brand-700">
                               {t.featureLabels[section.feature] || section.feature_label}
                             </span>
                           </div>
@@ -4018,7 +4018,7 @@ export default function PalmReadingPage() {
                             {section.meaning}
                           </p>
                           {section.source && (
-                            <p className="mt-4 text-[10px] font-semibold text-muted-foreground/80">
+                            <p className="mt-4 text-3xs font-semibold text-muted-foreground/80">
                               • {section.source}
                             </p>
                           )}
@@ -4061,7 +4061,7 @@ export default function PalmReadingPage() {
                             key={key}
                             className="rounded-2xl border border-border bg-surface-muted/50 p-3"
                           >
-                            <span className="block text-[10px] font-bold text-muted-foreground uppercase">
+                            <span className="block text-3xs font-bold text-muted-foreground uppercase">
                               {label?.[lang] ?? key.replace(/_/g, " ")}
                             </span>
                             <span className="text-sm font-black text-foreground">
@@ -4082,7 +4082,7 @@ export default function PalmReadingPage() {
                       <Info className="size-4 shrink-0 text-muted-foreground" />
                       {t.notAssessedTitle}
                     </h3>
-                    <p className="mt-1 text-[11px] text-muted-foreground">
+                    <p className="mt-1 text-2xs text-muted-foreground">
                       {t.notAssessedSubtitle}
                     </p>
                     <ul className="mt-3 space-y-2">
@@ -4091,7 +4091,7 @@ export default function PalmReadingPage() {
                           <span className="text-xs font-bold text-foreground">
                             {item.feature_label}
                           </span>
-                          <span className="mt-0.5 block text-[11px] leading-relaxed text-muted-foreground">
+                          <span className="mt-0.5 block text-2xs leading-relaxed text-muted-foreground">
                             {item.reason}
                           </span>
                         </li>
@@ -4100,7 +4100,7 @@ export default function PalmReadingPage() {
                   </section>
                 )}
 
-                <div className="text-center text-[11px] text-muted-foreground">
+                <div className="text-center text-2xs text-muted-foreground">
                   {t.scanSpeedFooter}: {((result.processing_ms || 0) / 1000).toFixed(1)} {language === "bn" ? "সেকেন্ড" : language === "hi" ? "सेकंड" : "s"}
                   {Number(result.coins_charged) > 0 && ` · ${result.coins_charged} ${language === "bn" ? "কয়েন" : language === "hi" ? "सिक्के" : "coins"}`}
                 </div>

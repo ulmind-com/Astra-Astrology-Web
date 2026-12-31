@@ -263,12 +263,12 @@ export function GoogleCalendarIntegrationCard() {
             </h3>
 
             {googleSync?.connected ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/90 border border-emerald-300 px-2.5 py-0.5 text-[11px] font-bold text-emerald-900 shadow-2xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/90 border border-emerald-300 px-2.5 py-0.5 text-2xs font-bold text-emerald-900 shadow-2xs">
                 <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>{isBn ? "স্বয়ংক্রিয় সিঙ্ক সক্রিয়" : "Auto-Sync Enabled"}</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900 shadow-2xs">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 text-2xs font-semibold text-amber-900 shadow-2xs">
                 <Zap className="size-3 text-amber-600" />
                 <span>{isBn ? "ডাবল-বুকিং প্রতিরোধ" : "Double-Booking Shield"}</span>
               </span>
@@ -287,7 +287,7 @@ export function GoogleCalendarIntegrationCard() {
 
           {/* Connected Details Pill Strip */}
           {googleSync?.connected && (
-            <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-medium text-stone-600">
+            <div className="flex flex-wrap items-center gap-2 pt-1 text-2xs font-medium text-stone-600">
               {googleSync.email && (
                 <span className="inline-flex items-center gap-1 rounded-lg bg-white/90 border border-stone-200 px-2 py-0.5 text-stone-800 shadow-2xs">
                   <span className="text-stone-400">Google:</span>
@@ -304,7 +304,7 @@ export function GoogleCalendarIntegrationCard() {
                 </span>
               </span>
 
-              <span className="inline-flex items-center gap-1 text-[11px] text-stone-500">
+              <span className="inline-flex items-center gap-1 text-2xs text-stone-500">
                 <Clock className="size-3 text-stone-400" />
                 <span>
                   {isBn ? "সর্বশেষ সিঙ্ক:" : "Last Synced:"}{" "}

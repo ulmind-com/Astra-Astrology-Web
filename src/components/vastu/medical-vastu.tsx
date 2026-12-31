@@ -248,13 +248,13 @@ export function MedicalVastu({ language = "bn" }: MedicalVastuProps) {
                 >
                   <div className="space-y-0.5 min-w-0">
                     <p
-                      className={`text-xs sm:text-sm font-bold truncate ${
+                      className={`text-xs sm:text-sm font-bold line-clamp-2 ${
                         isSelected ? "text-rose-600 dark:text-rose-400" : "text-foreground"
                       }`}
                     >
                       {item.name_bn || item.name_en}
                     </p>
-                    <p className="text-[11px] text-muted-foreground truncate">
+                    <p className="text-2xs text-muted-foreground line-clamp-2">
                       {item.body_organ_bn} • {item.dosha}
                     </p>
                   </div>
@@ -297,7 +297,7 @@ export function MedicalVastu({ language = "bn" }: MedicalVastuProps) {
             {/* Quick Metrics Bar */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-xl bg-surface-muted/60 border border-border/60 space-y-1">
-                <p className="text-[11px] text-muted-foreground flex items-center gap-1 font-medium">
+                <p className="text-2xs text-muted-foreground flex items-center gap-1 font-medium">
                   <Layers className="size-3 text-brand-500" />
                   {t.elementalDomain}
                 </p>
@@ -305,7 +305,7 @@ export function MedicalVastu({ language = "bn" }: MedicalVastuProps) {
               </div>
 
               <div className="p-3 rounded-xl bg-surface-muted/60 border border-border/60 space-y-1">
-                <p className="text-[11px] text-muted-foreground flex items-center gap-1 font-medium">
+                <p className="text-2xs text-muted-foreground flex items-center gap-1 font-medium">
                   <Heart className="size-3 text-rose-500" />
                   {t.bodyOrgan}
                 </p>
@@ -313,7 +313,7 @@ export function MedicalVastu({ language = "bn" }: MedicalVastuProps) {
               </div>
 
               <div className="p-3 rounded-xl bg-surface-muted/60 border border-border/60 space-y-1">
-                <p className="text-[11px] text-muted-foreground flex items-center gap-1 font-medium">
+                <p className="text-2xs text-muted-foreground flex items-center gap-1 font-medium">
                   <Brain className="size-3 text-purple-500" />
                   {t.ayurvedicDosha}
                 </p>

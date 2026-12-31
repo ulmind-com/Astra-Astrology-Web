@@ -1123,7 +1123,7 @@ export function AiGuruHero3D({
       {/* Copy Overlay */}
       <div className="dl-ai-hero-inner relative z-[2] pointer-events-none mx-auto flex max-w-[1344px] flex-col justify-center">
         <div ref={copyRef} className="dl-ai-copy pointer-events-auto">
-          <div className="dl-ai-reveal dl-d1 mb-4 inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-white/85 px-3.5 py-1 text-[11px] font-bold text-amber-900 shadow-2xs backdrop-blur-sm">
+          <div className="dl-ai-reveal dl-d1 mb-4 inline-flex items-center gap-2 rounded-full border border-amber-300/80 bg-white/85 px-3.5 py-1 text-2xs font-bold text-amber-900 shadow-2xs backdrop-blur-sm">
             <Sparkles className="size-3.5 text-amber-600" />
             <span>{copy.badge}</span>
           </div>

@@ -300,7 +300,7 @@ export function ToolRail() {
         {/* Scroll Container */}
         <div
           ref={scrollRef}
-          className="flex items-center gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2.5 px-1 sm:px-8"
+          className="flex items-start gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2.5 px-1 sm:px-8"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {HOME_TOOL_RAIL.map((tool, idx) => {
@@ -334,14 +334,14 @@ export function ToolRail() {
 
                   {/* Badge */}
                   {badge && (
-                    <span className="absolute -top-1.5 -right-1.5 z-20 px-1.5 py-0.5 rounded-full bg-[#dc2626] text-white text-[9px] font-black uppercase tracking-wider shadow-md border border-white">
+                    <span className="absolute -top-1.5 -right-1.5 z-20 px-1.5 py-0.5 rounded-full bg-[#dc2626] text-white text-4xs font-black uppercase tracking-wider shadow-md border border-white">
                       {badge}
                     </span>
                   )}
                 </div>
 
                 {/* Compact Label */}
-                <span className="mt-2.5 text-center text-[11.5px] sm:text-xs font-extrabold text-[#1d1a1c] leading-tight group-hover:text-[#b45309] transition-colors line-clamp-1">
+                <span className="mt-2.5 text-center text-2xs sm:text-xs font-extrabold text-[#1d1a1c] leading-tight group-hover:text-[#b45309] transition-colors line-clamp-2">
                   {tool.short[lang]}
                 </span>
               </Link>

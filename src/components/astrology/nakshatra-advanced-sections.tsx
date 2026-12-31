@@ -56,9 +56,9 @@ export function PanchakAlertCard({
         }`}
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-stone-600">{label}</span>
+          <span className="text-2xs font-bold uppercase tracking-wider text-stone-600">{label}</span>
           <span
-            className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold ${
+            className={`rounded-full px-2.5 py-0.5 text-3xs font-extrabold ${
               active ? "bg-amber-200 text-amber-950" : "bg-emerald-200/80 text-emerald-900"
             }`}
           >
@@ -67,7 +67,7 @@ export function PanchakAlertCard({
         </div>
         <p className="text-xs leading-relaxed text-stone-700">{desc}</p>
         {active && prohibited && (
-          <div className="rounded-xl bg-white/80 px-3 py-2 text-[11px] font-semibold text-amber-950 border border-amber-200">
+          <div className="rounded-xl bg-white/80 px-3 py-2 text-2xs font-semibold text-amber-950 border border-amber-200">
             {prohibited}
           </div>
         )}
@@ -100,7 +100,7 @@ export function PanchakAlertCard({
           </div>
         </div>
         {nextWin && (
-          <span className="rounded-xl bg-amber-100 px-3 py-1.5 text-[11px] font-bold text-amber-950 border border-amber-200">
+          <span className="rounded-xl bg-amber-100 px-3 py-1.5 text-2xs font-bold text-amber-950 border border-amber-200">
             {language === "bn"
               ? `আসন্ন পঞ্চক: ${nextWin.start_date} – ${nextWin.end_date} (${nextWin.start_type_local})`
               : language === "hi"
@@ -186,7 +186,7 @@ export function AbhijitKalachakraCard({
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="rounded-2xl border border-indigo-200/70 bg-white/80 p-3.5">
-          <div className="text-[10px] font-bold uppercase text-stone-500">
+          <div className="text-3xs font-bold uppercase text-stone-500">
             {language === "bn" ? "কালচক্র পরমায়ু ও বর্গ" : language === "hi" ? "कालचक्र वर्ग व आयु" : "Kalachakra Cycle"}
           </div>
           <div className="text-sm font-extrabold text-indigo-950 mt-1">
@@ -195,7 +195,7 @@ export function AbhijitKalachakraCard({
         </div>
 
         <div className="rounded-2xl border border-indigo-200/70 bg-white/80 p-3.5">
-          <div className="text-[10px] font-bold uppercase text-stone-500">
+          <div className="text-3xs font-bold uppercase text-stone-500">
             {language === "bn" ? "দেহ রাশি (Deha)" : language === "hi" ? "देह राशि" : "Deha Rashi (Body)"}
           </div>
           <div className="text-sm font-extrabold text-indigo-950 mt-1">
@@ -204,7 +204,7 @@ export function AbhijitKalachakraCard({
         </div>
 
         <div className="rounded-2xl border border-indigo-200/70 bg-white/80 p-3.5">
-          <div className="text-[10px] font-bold uppercase text-stone-500">
+          <div className="text-3xs font-bold uppercase text-stone-500">
             {language === "bn" ? "জীব রাশি (Jeeva)" : language === "hi" ? "जीव राशि" : "Jeeva Rashi (Soul)"}
           </div>
           <div className="text-sm font-extrabold text-indigo-950 mt-1">
@@ -213,7 +213,7 @@ export function AbhijitKalachakraCard({
         </div>
 
         <div className="rounded-2xl border border-indigo-200/70 bg-white/80 p-3.5">
-          <div className="text-[10px] font-bold uppercase text-stone-500">
+          <div className="text-3xs font-bold uppercase text-stone-500">
             {language === "bn" ? "অষ্টোত্তরী (১০৮ বছর)" : language === "hi" ? "अष्टोत्तरी (१०८ वर्ष)" : "Ashtottari Active"}
           </div>
           <div className="text-sm font-extrabold text-indigo-950 mt-1">
@@ -262,9 +262,9 @@ export function AbhijitKalachakraCard({
                       >
                         <div>
                           <span className="text-stone-900">{m.sign_local}</span>
-                          <span className="ml-1.5 text-[10px] text-indigo-700">({m.gati_local})</span>
+                          <span className="ml-1.5 text-3xs text-indigo-700">({m.gati_local})</span>
                         </div>
-                        <span className="text-[11px] text-stone-600">{m.start} – {m.end}</span>
+                        <span className="text-2xs text-stone-600">{m.start} – {m.end}</span>
                       </div>
                     ))}
                   </div>
@@ -287,7 +287,7 @@ export function AbhijitKalachakraCard({
                         <span className="text-stone-900">
                           {m.lord_local} ({toLocalizedDigits(m.years, language)}y)
                         </span>
-                        <span className="text-[11px] text-stone-600">{m.start} – {m.end}</span>
+                        <span className="text-2xs text-stone-600">{m.start} – {m.end}</span>
                       </div>
                     ))}
                   </div>
@@ -338,7 +338,7 @@ export function KalapurushaBodyNamaksharSection({
                 </div>
               </div>
               {bodyPart.facial_prana_bindu_en && (
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-bold text-rose-900 border border-rose-200">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-2xs font-bold text-rose-900 border border-rose-200">
                   <span>
                     {language === "bn" ? "মুখমণ্ডল প্রাণ-বিন্দু:" : language === "hi" ? "मुख प्राण-बिंदु:" : "Facial Prana Bindu:"}
                   </span>
@@ -378,7 +378,7 @@ export function KalapurushaBodyNamaksharSection({
                 >
                   <div className="flex items-center justify-between gap-2 font-bold">
                     <span className="text-stone-900">{al.role_local}: {al.planet_local}</span>
-                    <span className="text-[10px] text-rose-800">
+                    <span className="text-3xs text-rose-800">
                       {pickLang(al.reason_en, al.reason_bn, al.reason_hi, language)}
                     </span>
                   </div>
@@ -412,7 +412,7 @@ export function KalapurushaBodyNamaksharSection({
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2 text-[11px] font-bold">
+          <div className="flex flex-wrap gap-2 text-2xs font-bold">
             <span className="rounded-lg bg-white px-2.5 py-1 border border-amber-200 text-stone-800">
               {pickLang(namaksharSound.ruling_graha_en, namaksharSound.ruling_graha_bn, namaksharSound.ruling_graha_hi, language)}
             </span>
@@ -443,13 +443,13 @@ export function KalapurushaBodyNamaksharSection({
                 </span>
               </div>
               {namaksharSound.entered_auspicious_clusters && namaksharSound.entered_auspicious_clusters.length > 0 && (
-                <div className="text-[11px] text-emerald-700 font-semibold">
+                <div className="text-2xs text-emerald-700 font-semibold">
                   {language === "bn" ? "শুভ ধ্বনি-গুচ্ছ:" : language === "hi" ? "शुभ ध्वनि-समूह:" : "Auspicious Clusters:"}{" "}
                   {namaksharSound.entered_auspicious_clusters.join(", ")}
                 </div>
               )}
               {namaksharSound.entered_inauspicious_clusters && namaksharSound.entered_inauspicious_clusters.length > 0 && (
-                <div className="text-[11px] text-rose-700 font-semibold">
+                <div className="text-2xs text-rose-700 font-semibold">
                   {language === "bn" ? "সতর্ক ধ্বনি-গুচ্ছ:" : language === "hi" ? "सावधानी ध्वनि:" : "Caution Clusters:"}{" "}
                   {namaksharSound.entered_inauspicious_clusters.join(", ")}
                 </div>
@@ -459,14 +459,14 @@ export function KalapurushaBodyNamaksharSection({
 
           {namaksharSound.all_padas_resonance && namaksharSound.all_padas_resonance.length > 0 && (
             <div className="pt-2 border-t border-amber-200/60">
-              <div className="text-[10px] font-bold uppercase text-amber-900 mb-1.5">
+              <div className="text-3xs font-bold uppercase text-amber-900 mb-1.5">
                 {language === "bn" ? "৪ পদের নামাক্ষর ও অধিপতি:" : language === "hi" ? "४ चरणों के नामाक्षर व स्वामी:" : "All 4 Padas Baby-Name Syllables:"}
               </div>
-              <div className="grid grid-cols-2 gap-2 text-[11px]">
+              <div className="grid grid-cols-2 gap-2 text-2xs">
                 {namaksharSound.all_padas_resonance.map((pr) => (
                   <div key={pr.pada} className="rounded-lg bg-white/80 px-2.5 py-1.5 border border-amber-200/70">
                     <span className="font-bold text-stone-900">P{pr.pada}: &ldquo;{pr.syllable_local}&rdquo;</span>
-                    <span className="block text-[10px] text-stone-600 truncate">{pr.ruling_graha_local}</span>
+                    <span className="text-3xs text-stone-600 line-clamp-2">{pr.ruling_graha_local}</span>
                   </div>
                 ))}
               </div>
@@ -562,18 +562,18 @@ export function ThirtyDayTaraCalendarCard({
             >
               <div className="flex items-center justify-between font-bold text-stone-800">
                 <span>{day.date_label}</span>
-                <span className="text-[10px] text-stone-500">{wd}</span>
+                <span className="text-3xs text-stone-500">{wd}</span>
               </div>
-              <div className="mt-1 font-extrabold text-stone-900 truncate" title={star}>
+              <div className="mt-1 font-extrabold text-stone-900 line-clamp-2" title={star}>
                 {star}
               </div>
               {rashi && day.chandrabala_house != null && (
-                <div className={`text-[10px] font-semibold ${day.is_chandra_shuddha ? "text-stone-600" : "text-amber-700"}`}>
+                <div className={`text-3xs font-semibold ${day.is_chandra_shuddha ? "text-stone-600" : "text-amber-700"}`}>
                   {rashi} ({toLocalizedDigits(day.chandrabala_house, language)}H)
                 </div>
               )}
               <div
-                className={`mt-1 text-[11px] font-bold ${
+                className={`mt-1 text-2xs font-bold ${
                   day.is_auspicious ? "text-emerald-700" : "text-rose-700"
                 }`}
               >
@@ -581,13 +581,13 @@ export function ThirtyDayTaraCalendarCard({
               </div>
               <div className="mt-1 flex flex-wrap gap-1">
                 {day.is_sarva_shreshtha && (
-                  <span className="inline-flex items-center gap-0.5 rounded bg-emerald-600 px-1.5 py-0.5 text-[9px] font-extrabold text-white">
+                  <span className="inline-flex items-center gap-0.5 rounded bg-emerald-600 px-1.5 py-0.5 text-4xs font-extrabold text-white">
                     <Sparkles className="size-2.5" />
                     {language === "bn" ? "সর্বশ্রেষ্ঠ" : language === "hi" ? "सर्वश्रेष्ठ" : "Best"}
                   </span>
                 )}
                 {day.is_panchak && (
-                  <span className="inline-block rounded bg-amber-200/80 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-950">
+                  <span className="inline-block rounded bg-amber-200/80 px-1.5 py-0.5 text-4xs font-extrabold text-amber-950">
                     {pName}
                   </span>
                 )}
@@ -670,12 +670,12 @@ export function PartnerStarCompatibilityCard({
             className="rounded-2xl border border-stone-200/80 bg-white p-3.5 flex items-center justify-between gap-2"
           >
             <div className="min-w-0">
-              <div className="text-sm font-bold text-stone-900 truncate">{row.nakshatra_local}</div>
-              <div className="text-[11px] text-stone-600">
+              <div className="text-sm font-bold text-stone-900 line-clamp-2">{row.nakshatra_local}</div>
+              <div className="text-2xs text-stone-600">
                 {row.verdict} {row.doshas !== "—" ? `• ${row.doshas}` : ""}
               </div>
               {row.yoni_local && (
-                <div className="text-[10px] text-stone-400 truncate">
+                <div className="text-3xs text-stone-400 line-clamp-2">
                   {row.yoni_local} · {row.nadi_local}
                 </div>
               )}
@@ -740,7 +740,7 @@ export function OtherPlanetNakshatrasCard({
                   {block.occupants_local.map((occ, idx) => (
                     <span
                       key={idx}
-                      className="rounded-md bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-800 border border-indigo-200"
+                      className="rounded-md bg-indigo-50 px-2 py-0.5 text-3xs font-bold text-indigo-800 border border-indigo-200"
                     >
                       {occ}
                     </span>
@@ -752,14 +752,14 @@ export function OtherPlanetNakshatrasCard({
                 {block.techniques.map((t) => (
                   <div key={`${block.nakshatra_index}-${t.technique_no}`} className="rounded-xl bg-stone-50 p-3 text-xs space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-amber-800 uppercase text-[10px]">
+                      <span className="font-bold text-amber-800 uppercase text-3xs">
                         {t.theme_local || t.theme}
                       </span>
-                      <span className="text-[10px] text-stone-400">{t.source}</span>
+                      <span className="text-3xs text-stone-400">{t.source}</span>
                     </div>
                     <p className="text-stone-800 leading-relaxed font-medium">{t.rule}</p>
                     {(t.because_local?.length ? t.because_local : t.because)?.[0] && (
-                      <p className="text-[11px] text-indigo-700 font-semibold">
+                      <p className="text-2xs text-indigo-700 font-semibold">
                         ↳ {(t.because_local?.length ? t.because_local : t.because).join(" · ")}
                       </p>
                     )}
@@ -806,7 +806,7 @@ export function KPNakshatraProfileCard({
     <div className="rounded-3xl border border-cyan-300/70 bg-gradient-to-br from-cyan-50/60 via-white to-sky-50/40 p-6 sm:p-8 shadow-sm space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-cyan-600/10 border border-cyan-300 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-cyan-900">
+          <span className="inline-flex items-center gap-1 rounded-full bg-cyan-600/10 border border-cyan-300 px-2.5 py-0.5 text-3xs font-black uppercase tracking-wider text-cyan-900">
             Krishnamurti Paddhati (KP 249 Sub-Division)
           </span>
           <h4 className="font-display text-lg sm:text-xl font-bold text-stone-900 mt-1 flex items-center gap-2">
@@ -856,7 +856,7 @@ export function KPNakshatraProfileCard({
           <div key={key} className="rounded-2xl border border-cyan-200 bg-white p-4 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-black uppercase tracking-wide text-cyan-900">{title}</span>
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200">
+              <span className="text-2xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-50 text-cyan-800 border border-cyan-200">
                 {pickLang(data.nakshatra_en, data.nakshatra_bn, data.nakshatra_hi, language)} · Pada{" "}
                 {toLocalizedDigits(data.pada, language)}
               </span>
@@ -864,29 +864,29 @@ export function KPNakshatraProfileCard({
 
             <div className="grid grid-cols-3 gap-2">
               <div className="rounded-xl bg-stone-50 border border-stone-200 p-2.5">
-                <span className="block text-[10px] font-bold uppercase text-stone-500">
+                <span className="block text-3xs font-bold uppercase text-stone-500">
                   {language === "bn" ? "স্টার লর্ড" : language === "hi" ? "स्टार लॉर्ड" : "Star Lord"}
                 </span>
                 <span className="text-xs font-extrabold text-stone-900">
                   {pickLang(data.star_lord_en, data.star_lord_bn, data.star_lord_hi, language)}
                 </span>
-                <span className="block text-[10px] font-semibold text-cyan-700 mt-0.5">
+                <span className="block text-3xs font-semibold text-cyan-700 mt-0.5">
                   {fmtHouses(data.star_lord_houses)}
                 </span>
               </div>
               <div className="rounded-xl bg-cyan-50 border border-cyan-300 p-2.5">
-                <span className="block text-[10px] font-bold uppercase text-cyan-800">
+                <span className="block text-3xs font-bold uppercase text-cyan-800">
                   {language === "bn" ? "সাব-লর্ড" : language === "hi" ? "सब-लॉर्ड" : "Sub-Lord"}
                 </span>
                 <span className="text-xs font-extrabold text-cyan-950">
                   {pickLang(data.sub_lord_en, data.sub_lord_bn, data.sub_lord_hi, language)}
                 </span>
-                <span className="block text-[10px] font-semibold text-cyan-800 mt-0.5">
+                <span className="block text-3xs font-semibold text-cyan-800 mt-0.5">
                   {fmtHouses(data.sub_lord_houses)}
                 </span>
               </div>
               <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-2.5">
-                <span className="block text-[10px] font-bold uppercase text-amber-800">
+                <span className="block text-3xs font-bold uppercase text-amber-800">
                   {language === "bn" ? "সাব-সাব" : language === "hi" ? "सब-सब" : "Sub-Sub"}
                 </span>
                 <span className="text-xs font-extrabold text-amber-950">
@@ -922,11 +922,11 @@ export function KPNakshatraProfileCard({
                 <tr key={row.planet} className="hover:bg-cyan-50/30">
                   <td className="py-2.5 px-3 font-extrabold text-stone-900 whitespace-nowrap">
                     {pickLang(row.planet_en, row.planet_bn, row.planet_hi, language)}
-                    {row.is_retrograde ? <span className="ml-1 text-[10px] text-rose-600">(R)</span> : null}
+                    {row.is_retrograde ? <span className="ml-1 text-3xs text-rose-600">(R)</span> : null}
                   </td>
                   <td className="py-2.5 px-3 text-stone-700 whitespace-nowrap">
                     {pickLang(row.sign_en, row.sign_bn, row.sign_hi, language)} ({toLocalizedDigits(row.house, language)}) ·{" "}
-                    <span className="text-[11px] text-stone-500">{row.degree_formatted}</span>
+                    <span className="text-2xs text-stone-500">{row.degree_formatted}</span>
                   </td>
                   <td className="py-2.5 px-3 font-semibold text-stone-800 whitespace-nowrap">
                     {pickLang(row.nakshatra_en, row.nakshatra_bn, row.nakshatra_hi, language)} · P{toLocalizedDigits(row.pada, language)}
@@ -940,7 +940,7 @@ export function KPNakshatraProfileCard({
                   <td className="py-2.5 px-3 font-bold text-amber-800 whitespace-nowrap">
                     {pickLang(row.sub_sub_lord_en, row.sub_sub_lord_bn, row.sub_sub_lord_hi, language)}
                   </td>
-                  <td className="py-2.5 px-3 text-[11px] text-stone-600 min-w-[240px]">
+                  <td className="py-2.5 px-3 text-2xs text-stone-600 min-w-[240px]">
                     {pickLang(row.script_en, row.script_bn, row.script_hi, language)}
                   </td>
                 </tr>

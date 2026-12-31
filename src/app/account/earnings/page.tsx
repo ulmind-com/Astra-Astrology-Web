@@ -345,7 +345,7 @@ export default function AccountEarningsPage() {
             <div className="font-mono text-2xl sm:text-3xl font-black text-white">
               ₹{withdrawableRupees.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
             </div>
-            <p className="mt-1 text-[11px] text-neutral-400">
+            <p className="mt-1 text-2xs text-neutral-400">
               Min. withdrawal threshold: <strong className="text-neutral-300">₹500</strong>
             </p>
           </div>
@@ -372,7 +372,7 @@ export default function AccountEarningsPage() {
             <div className="font-mono text-2xl sm:text-3xl font-black text-amber-200">
               ₹{pendingRupees.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
             </div>
-            <p className="mt-1 text-[11px] text-neutral-400">
+            <p className="mt-1 text-2xs text-neutral-400">
               Under admin verification & bank dispatch
             </p>
           </div>
@@ -399,7 +399,7 @@ export default function AccountEarningsPage() {
             <div className="font-mono text-2xl sm:text-3xl font-black text-neutral-200">
               ₹{totalEarnedRupees.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
             </div>
-            <p className="mt-1 text-[11px] text-neutral-400">
+            <p className="mt-1 text-2xs text-neutral-400">
               Settled to your account:{" "}
               <strong className="text-emerald-400">
                 ₹{((balance?.total_settled_paise || 0) / 100).toLocaleString("en-IN", { minimumFractionDigits: 2 })}
@@ -454,14 +454,14 @@ export default function AccountEarningsPage() {
                   <h3 className="font-serif text-sm font-bold text-neutral-100">
                     Your UPI QR Code
                   </h3>
-                  <p className="text-[11px] text-neutral-400">
+                  <p className="text-2xs text-neutral-400">
                     Enables Admin to scan & disburse instantly
                   </p>
                 </div>
               </div>
 
               {balance?.upi_qr_url && (
-                <span className="rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400">
+                <span className="rounded-full bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 text-3xs font-bold text-emerald-400">
                   Active
                 </span>
               )}
@@ -496,7 +496,7 @@ export default function AccountEarningsPage() {
                     <p className="font-serif text-xs font-bold text-neutral-300">
                       No UPI QR Code Uploaded
                     </p>
-                    <p className="text-[11px] text-neutral-500 max-w-[240px] mt-1">
+                    <p className="text-2xs text-neutral-500 max-w-[240px] mt-1">
                       Upload your Google Pay, PhonePe, or Paytm QR code image for faster settlements.
                     </p>
                   </div>
@@ -545,7 +545,7 @@ export default function AccountEarningsPage() {
               )}
             </div>
 
-            <p className="text-[10px] text-neutral-500 text-center">
+            <p className="text-3xs text-neutral-500 text-center">
               * Replacing or deleting cleans up previous Cloudinary assets permanently.
             </p>
           </div>
@@ -561,7 +561,7 @@ export default function AccountEarningsPage() {
                   <h3 className="font-serif text-sm font-bold text-neutral-100">
                     Linked Bank & Settlement Coordinates
                   </h3>
-                  <p className="text-[11px] text-neutral-400">
+                  <p className="text-2xs text-neutral-400">
                     Verified destination for automated withdrawals
                   </p>
                 </div>
@@ -610,7 +610,7 @@ export default function AccountEarningsPage() {
                   {balance?.upi_id && (
                     <button
                       onClick={() => copyToClipboard(balance.upi_id!, "UPI ID")}
-                      className="text-amber-400 hover:underline flex items-center gap-1 text-[11px]"
+                      className="text-amber-400 hover:underline flex items-center gap-1 text-2xs"
                     >
                       <Copy className="size-3" /> Copy
                     </button>
@@ -674,13 +674,13 @@ export default function AccountEarningsPage() {
               <div className="py-16 text-center text-xs text-neutral-500">
                 <IndianRupee className="mx-auto size-8 text-neutral-600 mb-2" />
                 <p className="font-semibold text-neutral-400">No earnings recorded yet</p>
-                <p className="text-[11px] mt-1">Earnings from completed consultations and sacred pujas will show here.</p>
+                <p className="text-2xs mt-1">Earnings from completed consultations and sacred pujas will show here.</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-neutral-800 bg-neutral-950/60 font-semibold uppercase tracking-wider text-[10px] text-neutral-400">
+                    <tr className="border-b border-neutral-800 bg-neutral-950/60 font-semibold uppercase tracking-wider text-3xs text-neutral-400">
                       <th className="py-3.5 pl-6 pr-4">Service & Client</th>
                       <th className="py-3.5 px-4">Duration</th>
                       <th className="py-3.5 px-4">Date & Time</th>
@@ -694,7 +694,7 @@ export default function AccountEarningsPage() {
                           <p className="font-bold text-neutral-200">
                             {row.user_name || "Blessed Devotee"}
                           </p>
-                          <span className="text-[11px] text-amber-400/80 font-mono capitalize">
+                          <span className="text-2xs text-amber-400/80 font-mono capitalize">
                             {row.mode === "appointment" ? "Vedic Offering" : `${row.mode} Consultation`}
                           </span>
                         </td>
@@ -703,7 +703,7 @@ export default function AccountEarningsPage() {
                         </td>
                         <td className="py-4 px-4 whitespace-nowrap">
                           <span className="block text-neutral-200">{formatDateTime(row.created_at)}</span>
-                          <span className="text-[10px] text-neutral-500">{timeAgo(row.created_at)}</span>
+                          <span className="text-3xs text-neutral-500">{timeAgo(row.created_at)}</span>
                         </td>
                         <td className="py-4 pr-6 pl-4 text-right font-mono font-bold text-emerald-400 text-sm whitespace-nowrap">
                           +₹{(row.earning_paise / 100).toFixed(2)}
@@ -749,13 +749,13 @@ export default function AccountEarningsPage() {
               <div className="py-16 text-center text-xs text-neutral-500">
                 <Banknote className="mx-auto size-8 text-neutral-600 mb-2" />
                 <p className="font-semibold text-neutral-400">No withdrawal requests yet</p>
-                <p className="text-[11px] mt-1">Submit your first payout request once your balance reaches ₹500.</p>
+                <p className="text-2xs mt-1">Submit your first payout request once your balance reaches ₹500.</p>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-neutral-800 bg-neutral-950/60 font-semibold uppercase tracking-wider text-[10px] text-neutral-400">
+                    <tr className="border-b border-neutral-800 bg-neutral-950/60 font-semibold uppercase tracking-wider text-3xs text-neutral-400">
                       <th className="py-3.5 pl-6 pr-4">Request Date</th>
                       <th className="py-3.5 px-4">Amount</th>
                       <th className="py-3.5 px-4">Channel</th>
@@ -775,7 +775,7 @@ export default function AccountEarningsPage() {
                             <span className="block text-neutral-200 font-semibold">
                               {formatDateTime(p.requested_at)}
                             </span>
-                            <span className="text-[10px] text-neutral-500">{timeAgo(p.requested_at)}</span>
+                            <span className="text-3xs text-neutral-500">{timeAgo(p.requested_at)}</span>
                           </td>
                           <td className="py-4 px-4 font-mono font-bold text-sm text-neutral-100 whitespace-nowrap">
                             ₹{(p.net_payable_paise / 100).toFixed(2)}
@@ -786,7 +786,7 @@ export default function AccountEarningsPage() {
                           <td className="py-4 px-4 text-center whitespace-nowrap">
                             <span
                               className={cn(
-                                "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider",
+                                "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-3xs font-bold uppercase tracking-wider",
                                 isPending && "bg-amber-500/10 text-amber-400 border border-amber-500/30",
                                 isSettled && "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30",
                                 isRejected && "bg-red-500/10 text-red-400 border border-red-500/30"
@@ -810,11 +810,11 @@ export default function AccountEarningsPage() {
                                 </button>
                               </div>
                             ) : isRejected ? (
-                              <span className="text-[11px] text-red-400 font-semibold">
+                              <span className="text-2xs text-red-400 font-semibold">
                                 Reason: {p.rejection_reason || "Invalid coordinates"}
                               </span>
                             ) : (
-                              <span className="text-[11px] text-neutral-500 italic">
+                              <span className="text-2xs text-neutral-500 italic">
                                 Processing clearance...
                               </span>
                             )}
@@ -842,7 +842,7 @@ export default function AccountEarningsPage() {
                 Update account details for administrative disbursements
               </p>
             </div>
-            <span className="rounded-full bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-[11px] font-bold text-amber-300">
+            <span className="rounded-full bg-amber-500/10 border border-amber-500/20 px-3 py-1 text-2xs font-bold text-amber-300">
               256-Bit SSL Secured
             </span>
           </div>
@@ -961,7 +961,7 @@ export default function AccountEarningsPage() {
                   <h3 className="font-serif text-sm font-bold text-neutral-100">
                     Request Payout Withdrawal
                   </h3>
-                  <p className="text-[11px] text-neutral-400">Disbursed directly to your account</p>
+                  <p className="text-2xs text-neutral-400">Disbursed directly to your account</p>
                 </div>
               </div>
               <button
@@ -1007,7 +1007,7 @@ export default function AccountEarningsPage() {
                       type="button"
                       disabled={withdrawableRupees < amt}
                       onClick={() => setWithdrawAmount(amt.toString())}
-                      className="rounded-lg border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-[11px] font-semibold text-neutral-300 hover:bg-neutral-800 disabled:opacity-30"
+                      className="rounded-lg border border-neutral-800 bg-neutral-950 px-2.5 py-1 text-2xs font-semibold text-neutral-300 hover:bg-neutral-800 disabled:opacity-30"
                     >
                       ₹{amt}
                     </button>
@@ -1015,7 +1015,7 @@ export default function AccountEarningsPage() {
                   <button
                     type="button"
                     onClick={() => setWithdrawAmount(Math.floor(withdrawableRupees).toString())}
-                    className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-bold text-amber-300 hover:bg-amber-500/20"
+                    className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-2xs font-bold text-amber-300 hover:bg-amber-500/20"
                   >
                     All (₹{Math.floor(withdrawableRupees)})
                   </button>
@@ -1040,7 +1040,7 @@ export default function AccountEarningsPage() {
                     <Building className="size-4 shrink-0 text-amber-400" />
                     <div>
                       <p className="font-bold">Bank Transfer</p>
-                      <span className="text-[10px] text-neutral-500 block truncate">
+                      <span className="text-3xs text-neutral-500 block truncate">
                         {balance?.account_number_last4 ? `••${balance.account_number_last4}` : "Via IFSC"}
                       </span>
                     </div>
@@ -1059,7 +1059,7 @@ export default function AccountEarningsPage() {
                     <QrCode className="size-4 shrink-0 text-emerald-400" />
                     <div>
                       <p className="font-bold">UPI / QR Code</p>
-                      <span className="text-[10px] text-neutral-500 block truncate">
+                      <span className="text-3xs text-neutral-500 block truncate">
                         {balance?.upi_id ? balance.upi_id : balance?.upi_qr_url ? "Uploaded QR" : "Set in Settings"}
                       </span>
                     </div>

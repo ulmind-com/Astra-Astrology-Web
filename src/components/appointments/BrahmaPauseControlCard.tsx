@@ -207,7 +207,7 @@ export function BrahmaPauseControlCard() {
                       ? "জরুরি ব্রহ্মা পজ (Brahma Pause) সক্রিয় রয়েছে"
                       : "Brahma Pause Emergency Break is Active"}
                   </h3>
-                  <span className="rounded-full bg-purple-200 border border-purple-300 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-purple-950 animate-pulse">
+                  <span className="rounded-full bg-purple-200 border border-purple-300 px-2.5 py-0.5 text-3xs font-black uppercase tracking-wider text-purple-950 animate-pulse">
                     {isBn ? "লাইভ অফলাইন" : "Live Offline"}
                   </span>
                 </div>
@@ -276,7 +276,7 @@ export function BrahmaPauseControlCard() {
                   </span>
                 </h3>
 
-                <span className="inline-flex items-center gap-1 rounded-full bg-purple-100 border border-purple-200 px-2.5 py-0.5 text-[10px] font-bold text-purple-900 shadow-2xs">
+                <span className="inline-flex items-center gap-1 rounded-full bg-purple-100 border border-purple-200 px-2.5 py-0.5 text-3xs font-bold text-purple-900 shadow-2xs">
                   <ShieldAlert className="size-3 text-purple-600" />
                   <span>{isBn ? "জরুরি ব্রেক কন্ট্রোল" : "Emergency Break Control"}</span>
                 </span>
@@ -323,7 +323,7 @@ export function BrahmaPauseControlCard() {
 
             {/* Duration Selector */}
             <div>
-              <label className="block text-[11px] font-bold text-stone-800 mb-2">
+              <label className="block text-2xs font-bold text-stone-800 mb-2">
                 {isBn ? "বিরতির সময়কাল নির্বাচন করুন *" : "Select Pause Duration *"}
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -343,7 +343,7 @@ export function BrahmaPauseControlCard() {
                       <p className="text-xs font-bold">
                         {isBn ? opt.label_bn : opt.label_en}
                       </p>
-                      <p className="text-[10px] text-stone-500 mt-0.5">
+                      <p className="text-3xs text-stone-500 mt-0.5">
                         {isBn ? opt.desc_bn : opt.desc_en}
                       </p>
                     </button>
@@ -354,7 +354,7 @@ export function BrahmaPauseControlCard() {
 
             {/* Reason Textarea */}
             <div>
-              <label className="block text-[11px] font-bold text-stone-800 mb-1">
+              <label className="block text-2xs font-bold text-stone-800 mb-1">
                 {isBn
                   ? "কারণ বা ক্লায়েন্টের জন্য বার্তা (ঐচ্ছিক)"
                   : "Reason / Note for Clients (Optional)"}
@@ -371,7 +371,7 @@ export function BrahmaPauseControlCard() {
                 maxLength={200}
                 className="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs text-stone-900 focus:border-purple-500 focus:outline-none focus:ring-1 focus:ring-purple-500"
               />
-              <p className="text-[10px] text-stone-400 text-right mt-0.5">
+              <p className="text-3xs text-stone-400 text-right mt-0.5">
                 {pauseReason.length}/200
               </p>
             </div>
@@ -384,7 +384,7 @@ export function BrahmaPauseControlCard() {
                   {isBn ? "ক্লায়েন্ট অটো-রেসকিউ প্রোটোকল:" : "Client Auto-Rescue Protocol:"}
                 </span>
               </div>
-              <ul className="text-[11px] space-y-1 list-disc pl-4 text-stone-700">
+              <ul className="text-2xs space-y-1 list-disc pl-4 text-stone-700">
                 <li>
                   {isBn
                     ? "বুকড ক্লায়েন্টদের তৎক্ষণাৎ ইমেইল ও রিয়েলটাইম নোটিফিকেশন পাঠানো হবে।"

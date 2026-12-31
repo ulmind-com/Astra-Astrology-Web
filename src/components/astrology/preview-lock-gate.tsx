@@ -326,10 +326,10 @@ export function PreviewLockGate({
             <Lock className="size-3.5" />
           </span>
           <div>
-            <p className="text-[11px] font-black uppercase tracking-[0.14em] text-[#fde08d]">
+            <p className="text-2xs font-black uppercase tracking-[0.14em] text-[#fde08d]">
               {t.vaultHeader}
             </p>
-            <p className="text-[11px] text-[#f9e8c3]/85 font-medium">
+            <p className="text-2xs text-[#f9e8c3]/85 font-medium">
               {toolLabel} · {t.confidentialTag}
             </p>
           </div>
@@ -337,7 +337,7 @@ export function PreviewLockGate({
 
         <div className="flex items-center gap-2">
           {!isSignedIn && typeof guestPreviewsRemaining === "number" && (
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-black/25 border border-[#f5d078]/40 px-3 py-1 text-[11px] font-bold text-[#fde08d]">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-black/25 border border-[#f5d078]/40 px-3 py-1 text-2xs font-bold text-[#fde08d]">
               <span>
                 {guestPreviewsRemaining}/{guestPreviewLimit}
               </span>
@@ -391,7 +391,7 @@ export function PreviewLockGate({
                 </div>
               </div>
 
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#d9a441]/60 bg-[#fff5db] px-3.5 py-1 text-[11px] font-black uppercase tracking-wider text-[#6e1b1b]">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#d9a441]/60 bg-[#fff5db] px-3.5 py-1 text-2xs font-black uppercase tracking-wider text-[#6e1b1b]">
                 <Sparkles className="size-3.5 text-amber-600" />
                 <span>{t.badge}</span>
               </div>
@@ -405,7 +405,7 @@ export function PreviewLockGate({
             </div>
 
             {/* 3-Step Unlock Pipeline Status */}
-            <div className="grid grid-cols-3 gap-2 sm:gap-3 rounded-2xl border border-amber-200/90 bg-gradient-to-r from-[#fff9eb] via-white to-[#fff9eb] p-2.5 sm:p-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 rounded-2xl border border-amber-200/90 bg-gradient-to-r from-[#fff9eb] via-white to-[#fff9eb] p-2.5 sm:p-3">
               <div className="flex items-center gap-2 rounded-xl bg-white px-2.5 py-2 border border-amber-100 shadow-2xs">
                 {isSignedIn ? (
                   <CheckCircle2 className="size-4 text-emerald-600 shrink-0" />
@@ -413,10 +413,10 @@ export function PreviewLockGate({
                   <Lock className="size-4 text-amber-600 shrink-0" />
                 )}
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400 truncate">
+                  <p className="text-3xs font-bold uppercase tracking-wider text-stone-400 line-clamp-2">
                     {t.step1Title}
                   </p>
-                  <p className={`text-[11px] font-extrabold truncate ${isSignedIn ? "text-emerald-700" : "text-[#6e1b1b]"}`}>
+                  <p className={`text-2xs font-extrabold line-clamp-2 ${isSignedIn ? "text-emerald-700" : "text-[#6e1b1b]"}`}>
                     {isSignedIn ? t.step1Done : t.step1Todo}
                   </p>
                 </div>
@@ -429,11 +429,11 @@ export function PreviewLockGate({
                   <Wallet className={`size-4 shrink-0 ${needsRecharge ? "text-rose-600" : "text-amber-600"}`} />
                 )}
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400 truncate">
+                  <p className="text-3xs font-bold uppercase tracking-wider text-stone-400 line-clamp-2">
                     {t.step2Title}
                   </p>
                   <p
-                    className={`text-[11px] font-extrabold truncate ${
+                    className={`text-2xs font-extrabold line-clamp-2 ${
                       !isSignedIn
                         ? "text-stone-700"
                         : needsRecharge
@@ -453,10 +453,10 @@ export function PreviewLockGate({
               <div className="flex items-center gap-2 rounded-xl bg-white px-2.5 py-2 border border-amber-100 shadow-2xs">
                 <ShieldCheck className="size-4 text-amber-600 shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-stone-400 truncate">
+                  <p className="text-3xs font-bold uppercase tracking-wider text-stone-400 line-clamp-2">
                     {t.step3Title}
                   </p>
-                  <p className="text-[11px] font-extrabold text-stone-800 truncate">
+                  <p className="text-2xs font-extrabold text-stone-800 line-clamp-2">
                     {t.step3Desc}
                   </p>
                 </div>
@@ -466,7 +466,7 @@ export function PreviewLockGate({
             {/* Numbered Locked Modules Grid */}
             {highlights.length > 0 && (
               <div className="space-y-2.5">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#6e1b1b] text-center">
+                <p className="text-2xs font-extrabold uppercase tracking-wider text-[#6e1b1b] text-center">
                   {t.includedTitle}
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
@@ -476,10 +476,10 @@ export function PreviewLockGate({
                       className="flex items-center justify-between gap-2 rounded-xl border border-amber-200/90 bg-white/90 px-3 py-2 shadow-2xs"
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-[#6e1b1b] text-[10px] font-black text-[#fde08d]">
+                        <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-[#6e1b1b] text-3xs font-black text-[#fde08d]">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <span className="text-xs font-bold text-stone-800 truncate">
+                        <span className="text-xs font-bold text-stone-800 line-clamp-2">
                           {item}
                         </span>
                       </div>
@@ -493,7 +493,7 @@ export function PreviewLockGate({
             {/* Primary Unlock CTA + Optional Direct PDF CTA */}
             <div className="flex flex-col items-center gap-2.5 pt-1">
               {unlockCoins > 0 && (
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-300/80 px-3.5 py-1 text-[11px] font-extrabold text-emerald-900">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-300/80 px-3.5 py-1 text-2xs font-extrabold text-emerald-900">
                   <CheckCircle2 className="size-3.5 text-emerald-600 shrink-0" />
                   <span>
                     {t.oneTimePill} ({unlockCoins} 🪙)
@@ -558,7 +558,7 @@ export function PreviewLockGate({
                 </button>
               )}
 
-              <div className="flex items-center gap-1.5 text-[11px] text-stone-500 pt-1 text-center">
+              <div className="flex items-center gap-1.5 text-2xs text-stone-500 pt-1 text-center">
                 <ShieldCheck className="size-3.5 text-emerald-600 shrink-0" />
                 <span>{t.noDoubleCharge}</span>
               </div>
@@ -680,18 +680,18 @@ export function LockedHeadingSection({
       <div className={`space-y-1.5 ${centered ? "text-center flex flex-col items-center" : ""}`}>
         <div className="flex flex-wrap items-center justify-center gap-2">
           {typeof sectionNumber === "number" && typeof totalSections === "number" && (
-            <span className="inline-flex items-center rounded-full bg-amber-100/90 border border-amber-300 px-2.5 py-0.5 text-[10px] font-black text-amber-950">
+            <span className="inline-flex items-center rounded-full bg-amber-100/90 border border-amber-300 px-2.5 py-0.5 text-3xs font-black text-amber-950">
               {String(sectionNumber).padStart(2, "0")} / {String(totalSections).padStart(2, "0")}
             </span>
           )}
           {badge && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
               <Sparkles className="size-3" />
               {badge}
             </span>
           )}
           <span
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold border ${
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-3xs font-extrabold border ${
               isPrimary
                 ? "bg-[#4b1111]/95 border-[#d9a441]/70 text-[#fde08d]"
                 : "bg-emerald-50 border-emerald-300/80 text-emerald-900"
@@ -827,7 +827,7 @@ export function LockedHeadingSection({
               <span>{ctaLabel}</span>
             </button>
           )}
-          <p className="text-[11px] font-semibold text-[#5a3b2a] max-w-md leading-relaxed">
+          <p className="text-2xs font-semibold text-[#5a3b2a] max-w-md leading-relaxed">
             {isPrimary ? c.primaryHint(unlockCoins) : c.includedHint(unlockCoins)}
           </p>
         </div>

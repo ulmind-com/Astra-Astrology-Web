@@ -592,7 +592,7 @@ export default function KPCalculatorPage() {
           />
 
           <div className="relative z-10 max-w-2xl space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-bold text-amber-900">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-2xs font-bold text-amber-900">
               <Sparkles className="size-3 text-amber-600" />
               <span>{ui.badge}</span>
             </div>
@@ -696,7 +696,7 @@ export default function KPCalculatorPage() {
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                     {ui.dobLabel}
                   </label>
-                  <span className="text-[10px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                  <span className="text-3xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
                     {ui.dobNotice}
                   </span>
                 </div>
@@ -717,7 +717,7 @@ export default function KPCalculatorPage() {
                   <label className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                     {ui.tobLabel}
                   </label>
-                  <span className="text-[10px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                  <span className="text-3xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
                     {ui.tobNotice}
                   </span>
                 </div>
@@ -766,12 +766,12 @@ export default function KPCalculatorPage() {
                     {ui.horaryToggle}
                   </span>
                   {isHoraryMode && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-xs animate-pulse">
+                    <span className="px-2.5 py-0.5 rounded-full text-3xs font-black bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-xs animate-pulse">
                       ACTIVE
                     </span>
                   )}
                 </div>
-                <p className="text-[11px] text-amber-800/80 leading-relaxed max-w-2xl">
+                <p className="text-2xs text-amber-800/80 leading-relaxed max-w-2xl">
                   {ui.horaryHelp}
                 </p>
               </div>
@@ -824,7 +824,7 @@ export default function KPCalculatorPage() {
                       <button
                         type="button"
                         onClick={() => setHoraryNumber(String(Math.floor(Math.random() * 249) + 1))}
-                        className="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-[10px] font-extrabold text-amber-900 cursor-pointer"
+                        className="px-2 py-0.5 rounded bg-amber-100 hover:bg-amber-200 text-3xs font-extrabold text-amber-900 cursor-pointer"
                       >
                         🎲
                       </button>
@@ -864,7 +864,7 @@ export default function KPCalculatorPage() {
               {showAdvance && (
                 <div className="mt-3 p-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-2xs font-bold text-slate-600 uppercase mb-1">
                       {ui.ayanamsaLabel}
                     </label>
                     <select
@@ -882,7 +882,7 @@ export default function KPCalculatorPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-2xs font-bold text-slate-600 uppercase mb-1">
                       {language === "bn"
                         ? "প্রশ্ন/কাস্টিং টাইমজোন (ঐচ্ছিক)"
                         : language === "hi"
@@ -901,7 +901,7 @@ export default function KPCalculatorPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-2xs font-bold text-slate-600 uppercase mb-1">
                       {ui.latitudeLabel}
                     </label>
                     <input
@@ -916,7 +916,7 @@ export default function KPCalculatorPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-slate-600 uppercase mb-1">
+                    <label className="block text-2xs font-bold text-slate-600 uppercase mb-1">
                       {ui.longitudeLabel}
                     </label>
                     <input
@@ -987,7 +987,7 @@ export default function KPCalculatorPage() {
                     {ui.analysisTitle}
                   </span>
                   {result.horary_details && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-2xs">
+                    <span className="px-2.5 py-0.5 rounded-full text-3xs font-black bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-2xs">
                       {ui.horaryDetailsHeading.replace("#{num}", `#${toLocalizedDigits(result.horary_details.horary_number, language)}`)}
                     </span>
                   )}
@@ -1017,7 +1017,7 @@ export default function KPCalculatorPage() {
                 />
                 {result.untenanted_planets && result.untenanted_planets.length > 0 && (
                   <div className="bg-amber-50 border border-amber-200 rounded-xl p-3 flex flex-col gap-1 max-w-sm">
-                    <span className="text-[11px] font-black text-amber-900 flex items-center gap-1.5">
+                    <span className="text-2xs font-black text-amber-900 flex items-center gap-1.5">
                       <Star className="w-3.5 h-3.5 text-amber-600 fill-amber-500" />
                       {ui.untenantedSupreme}
                     </span>
@@ -1025,7 +1025,7 @@ export default function KPCalculatorPage() {
                       {result.untenanted_planets.map((p) => (
                         <span
                           key={`untenanted-badge-${p}`}
-                          className="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-2xs"
+                          className="px-2.5 py-0.5 rounded-md text-2xs font-extrabold bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-2xs"
                         >
                           {translateKPPlanet(p, language)} ★
                         </span>
@@ -1176,7 +1176,7 @@ export default function KPCalculatorPage() {
                       <div className="flex items-center gap-2.5">
                         <Sunrise className="w-5 h-5 text-amber-500" />
                         <div>
-                          <div className="text-[10px] font-bold text-slate-500 uppercase">
+                          <div className="text-3xs font-bold text-slate-500 uppercase">
                             {ui.sunriseLabel}
                           </div>
                           <div className="text-sm font-extrabold text-slate-800 font-mono">
@@ -1187,7 +1187,7 @@ export default function KPCalculatorPage() {
                       <div className="flex items-center gap-2.5">
                         <Sunset className="w-5 h-5 text-orange-500" />
                         <div>
-                          <div className="text-[10px] font-bold text-slate-500 uppercase">
+                          <div className="text-3xs font-bold text-slate-500 uppercase">
                             {ui.sunsetLabel}
                           </div>
                           <div className="text-sm font-extrabold text-slate-800 font-mono">
@@ -1206,7 +1206,7 @@ export default function KPCalculatorPage() {
                     <div className="text-base font-extrabold text-slate-900">
                       {translateKPBalDasa(result.panchang.balance_dasha, language)}
                     </div>
-                    <div className="mt-3 pt-2 border-t border-slate-100 text-[11px] text-slate-500">
+                    <div className="mt-3 pt-2 border-t border-slate-100 text-2xs text-slate-500">
                       {translateKPSign(result.panchang.moon_rashi, language)} • {translateKPNakshatra(result.panchang.moon_nakshatra, language)}
                     </div>
                   </div>
@@ -1324,7 +1324,7 @@ export default function KPCalculatorPage() {
                                 {ps.all_signified_houses.map((h) => (
                                   <span
                                     key={`sig-h-${ps.planet}-${h}`}
-                                    className="px-2 py-0.5 rounded text-[11px] font-black bg-amber-100 text-amber-900 border border-amber-200"
+                                    className="px-2 py-0.5 rounded text-2xs font-black bg-amber-100 text-amber-900 border border-amber-200"
                                   >
                                     {ui.housePrefix} {toLocalizedDigits(h, language)}
                                   </span>
@@ -1424,7 +1424,7 @@ export default function KPCalculatorPage() {
                                 <h3 className="text-sm font-extrabold text-slate-900">
                                   {translateKPLifeEventCategoryTitle(ev.category, ev.title, language)}
                                 </h3>
-                                <div className="text-[11px] text-slate-500">
+                                <div className="text-2xs text-slate-500">
                                   {ui.primaryCusp} {toLocalizedDigits(ev.primary_cusp, language)} • {ui.cslLabel}{" "}
                                   <strong className="text-slate-800">{translateKPPlanet(ev.cuspal_sub_lord, language)}</strong>{" "}
                                   ({ui.starLabel} {translateKPPlanet(ev.csl_star_lord, language) || "-"})
@@ -1433,7 +1433,7 @@ export default function KPCalculatorPage() {
                             </div>
 
                             <span
-                              className={`px-3 py-1 rounded-full text-[10px] font-extrabold border shrink-0 ${
+                              className={`px-3 py-1 rounded-full text-3xs font-extrabold border shrink-0 ${
                                 isHigh
                                   ? "bg-emerald-50 text-emerald-800 border-emerald-300"
                                   : isMed
@@ -1466,7 +1466,7 @@ export default function KPCalculatorPage() {
                           </div>
 
                           {/* Houses Signified vs Favorable */}
-                          <div className="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px]">
+                          <div className="pt-2 border-t border-slate-100 grid grid-cols-2 gap-2 text-2xs">
                             <div>
                               <span className="text-slate-500 block">{ui.favorableHouses}</span>
                               <div className="flex flex-wrap gap-1 mt-0.5">
@@ -1497,7 +1497,7 @@ export default function KPCalculatorPage() {
 
                         {/* Timing hint */}
                         {ev.timing_hint && (
-                          <div className="text-[11px] text-amber-800 bg-amber-50/70 p-2 rounded-lg border border-amber-200/70">
+                          <div className="text-2xs text-amber-800 bg-amber-50/70 p-2 rounded-lg border border-amber-200/70">
                             <strong>{ui.timingHintLabel}</strong> {toLocalizedDigits(ev.timing_hint, language)}
                           </div>
                         )}
@@ -1592,15 +1592,15 @@ export default function KPCalculatorPage() {
                           <tr key={`planet-pos-${p.name}`} className="hover:bg-amber-50/50 transition-colors">
                             <td className="py-3 px-4 font-bold text-slate-900 flex items-center gap-1.5">
                               <span>{translateKPPlanet(p.name, language)}</span>
-                              <span className="text-[10px] text-slate-400">({p.code})</span>
+                              <span className="text-3xs text-slate-400">({p.code})</span>
                             </td>
                             <td className="py-3 px-4">
                               {p.is_retrograde ? (
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-extrabold bg-red-100 text-red-800">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-3xs font-extrabold bg-red-100 text-red-800">
                                   {ui.retrogradeText}
                                 </span>
                               ) : (
-                                <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded text-3xs font-semibold bg-emerald-50 text-emerald-700">
                                   {ui.directText}
                                 </span>
                               )}
@@ -1621,12 +1621,12 @@ export default function KPCalculatorPage() {
                             </td>
                             <td className="py-3 px-4">
                               {p.is_untenanted ? (
-                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-amber-400 to-amber-500 text-amber-950 shadow-2xs">
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-3xs font-black bg-gradient-to-r from-amber-400 to-amber-500 text-amber-950 shadow-2xs">
                                   <Star className="w-2.5 h-2.5 fill-amber-950" />
                                   {ui.untenantedBadge}
                                 </span>
                               ) : (
-                                <span className="text-slate-400 text-[11px]">-</span>
+                                <span className="text-slate-400 text-2xs">-</span>
                               )}
                             </td>
                             <td className="py-3 px-4 font-black text-amber-800 text-sm">
@@ -1898,7 +1898,7 @@ export default function KPCalculatorPage() {
                             </td>
                             <td className="py-3 px-4 whitespace-nowrap">
                               <span
-                                className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                className={`px-2 py-0.5 rounded text-3xs font-bold ${
                                   asp.nature === "Harmonious"
                                     ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
                                     : "bg-rose-50 text-rose-800 border border-rose-200"
@@ -1942,7 +1942,7 @@ export default function KPCalculatorPage() {
                               {translateKPPlanet(rem.planet, language)} {ui.remedySuffix}
                             </h3>
                           </div>
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
+                          <span className="px-2.5 py-0.5 rounded-full text-3xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
                             {ui.afflictedHousePrefix} {toLocalizedDigits(rem.house_involved, language)}
                           </span>
                         </div>
@@ -2015,13 +2015,13 @@ export default function KPCalculatorPage() {
                                     ({translateKPDuration(md.duration, language)})
                                   </span>
                                   {md.is_current && (
-                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-xs animate-pulse">
+                                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-3xs font-black bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-xs animate-pulse">
                                       <Sparkles className="w-2.5 h-2.5" />
                                       <span>{ui.activeStatus}</span>
                                     </span>
                                   )}
                                 </div>
-                                <div className="text-[11px] font-mono text-slate-500 mt-0.5">
+                                <div className="text-2xs font-mono text-slate-500 mt-0.5">
                                   {toLocalizedDigits(md.start_date, language)} → {toLocalizedDigits(md.end_date, language)}
                                 </div>
                               </div>
@@ -2049,14 +2049,14 @@ export default function KPCalculatorPage() {
                           {isInsightExpanded && insight && (
                             <div className="p-4 sm:p-5 bg-gradient-to-br from-amber-50/60 to-orange-50/40 border-t border-amber-200/80 space-y-4 text-xs">
                               <div className="space-y-1">
-                                <span className="font-bold text-amber-900 uppercase tracking-wide text-[11px]">
+                                <span className="font-bold text-amber-900 uppercase tracking-wide text-2xs">
                                   {ui.overviewTitle}
                                 </span>
                                 <p className="text-slate-700 leading-relaxed">{insight.overview}</p>
                               </div>
 
                               <div className="space-y-1">
-                                <span className="font-bold text-amber-900 uppercase tracking-wide text-[11px]">
+                                <span className="font-bold text-amber-900 uppercase tracking-wide text-2xs">
                                   {ui.careerWealthTitle}
                                 </span>
                                 <p className="text-slate-700 leading-relaxed">
@@ -2125,12 +2125,12 @@ export default function KPCalculatorPage() {
                                           {translateKPPlanet(ad.lord, language)} {ui.antardashaTitle}
                                         </span>
                                         {ad.is_current && (
-                                          <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-500 text-white">
+                                          <span className="px-2 py-0.5 rounded-full text-4xs font-black bg-amber-500 text-white">
                                             {ui.activeStatus}
                                           </span>
                                         )}
                                       </div>
-                                      <div className="font-mono text-[11px] text-slate-500">
+                                      <div className="font-mono text-2xs text-slate-500">
                                         {toLocalizedDigits(ad.start_date, language)} → {toLocalizedDigits(ad.end_date, language)} ({translateKPDuration(ad.duration, language)})
                                       </div>
                                     </button>
@@ -2151,12 +2151,12 @@ export default function KPCalculatorPage() {
                                               <span className="flex items-center gap-1 font-semibold text-slate-800">
                                                 <span>{translateKPPlanet(pd.lord, language)}</span>
                                                 {pd.is_current && (
-                                                  <span className="text-[9px] font-black text-amber-700">
+                                                  <span className="text-4xs font-black text-amber-700">
                                                     {ui.activeDot}
                                                   </span>
                                                 )}
                                               </span>
-                                              <span className="font-mono text-[10px] text-slate-500">
+                                              <span className="font-mono text-3xs text-slate-500">
                                                 {toLocalizedDigits(pd.start_date, language)}
                                               </span>
                                             </div>

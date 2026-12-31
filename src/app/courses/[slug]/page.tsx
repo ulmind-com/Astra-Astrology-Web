@@ -525,7 +525,7 @@ export default function CourseDetailPage() {
     return (
       <div className="flex min-h-screen flex-col bg-background">
         <SiteHeader />
-        <main className="mx-auto max-w-4xl flex-1 px-4 py-20 text-center">
+        <main className="w-full min-w-0 mx-auto max-w-4xl flex-1 px-4 py-20 text-center">
           <EmptyState
             icon={GraduationCap}
             title="Masterclass Not Found"
@@ -614,7 +614,7 @@ export default function CourseDetailPage() {
                       </span>
                     </div>
                   ) : (
-                    <span className="inline-flex items-center rounded-md bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-600">
+                    <span className="inline-flex items-center rounded-md bg-amber-500/10 px-2 py-0.5 text-2xs font-semibold text-amber-600">
                       নতুন কোর্স
                     </span>
                   )}
@@ -668,7 +668,7 @@ export default function CourseDetailPage() {
                     ) : (
                       <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-amber-950 via-neutral-900 to-black text-amber-500">
                         <span className="text-3xl mb-1">☸</span>
-                        <span className="text-[11px] font-serif font-bold tracking-widest text-amber-400/80 uppercase">DivinLink Gurukul</span>
+                        <span className="text-2xs font-serif font-bold tracking-widest text-amber-400/80 uppercase">DivinLink Gurukul</span>
                       </div>
                     )}
                     <div className="absolute inset-0 flex items-center justify-center bg-black/40">
@@ -1020,7 +1020,7 @@ export default function CourseDetailPage() {
                     referrerPolicy="origin"
                   />
                   {previewStream.watermark_text && (
-                    <div className="pointer-events-none absolute bottom-3 right-3 text-[10px] font-mono text-white/40 bg-black/40 px-2 py-0.5 rounded backdrop-blur-[1px]">
+                    <div className="pointer-events-none absolute bottom-3 right-3 text-3xs font-mono text-white/40 bg-black/40 px-2 py-0.5 rounded backdrop-blur-[1px]">
                       {previewStream.watermark_text}
                     </div>
                   )}
@@ -1029,7 +1029,7 @@ export default function CourseDetailPage() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
-              <span className="text-[11px] text-muted-foreground font-medium">
+              <span className="text-2xs text-muted-foreground font-medium">
                 {previewLesson.duration_minutes > 0 ? `Duration: ${previewLesson.duration_minutes} minutes` : "Full Free Preview"}
               </span>
               <div className="flex gap-2">
@@ -1088,7 +1088,7 @@ export default function CourseDetailPage() {
 
             {/* Copy Link Input Row */}
             <div className="rounded-xl border border-border bg-surface-muted/50 p-3">
-              <label className="block text-[11px] font-semibold text-muted-foreground mb-1.5">
+              <label className="block text-2xs font-semibold text-muted-foreground mb-1.5">
                 Direct Masterclass Link
               </label>
               <div className="flex items-center gap-2">

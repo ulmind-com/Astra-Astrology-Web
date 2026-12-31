@@ -232,7 +232,7 @@ function TopRemediesCard({ items, title, ui }: { items: LalKitabTopRemedy[]; tit
               </ul>
               <p className="mt-3 font-medium text-stone-900">{item.remedy}</p>
             </div>
-            <p className="mt-3 border-t border-amber-200/70 pt-2 text-[11px] text-stone-500">{item.duration_note}</p>
+            <p className="mt-3 border-t border-amber-200/70 pt-2 text-2xs text-stone-500">{item.duration_note}</p>
           </div>
         ))}
       </div>
@@ -261,7 +261,7 @@ function Chip({ tone = "stone", children }: { tone?: "stone" | "amber" | "rose" 
     sky: "bg-sky-50 text-sky-800 border-sky-200",
   } as const;
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${tones[tone]}`}>
+    <span className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-2xs font-semibold ${tones[tone]}`}>
       {children}
     </span>
   );
@@ -818,7 +818,7 @@ export default function LalKitabPage() {
                   onMinuteChange={(v) => setMinute(v === "" ? Number.NaN : parseInt(v, 10))}
                   onPeriodChange={setPeriod}
                 />
-                <p className="mt-1 text-[11px] text-stone-500">{ui.timeNote}</p>
+                <p className="mt-1 text-2xs text-stone-500">{ui.timeNote}</p>
               </div>
 
               <div>
@@ -1147,7 +1147,7 @@ export default function LalKitabPage() {
                               </span>
                               {isCur ? <Chip tone="emerald">{ui.currentNow}</Chip> : null}
                             </div>
-                            <p className="mb-2 text-[11px] text-stone-500 tabular-nums">{m.starts} → {m.ends} · {ui.sunHouse} {m.sun_house}</p>
+                            <p className="mb-2 text-2xs text-stone-500 tabular-nums">{m.starts} → {m.ends} · {ui.sunHouse} {m.sun_house}</p>
                             <KundliDiamondChart
                               title={`${m.month}`}
                               planets={housesToChartPlanets(m.houses, lang)}

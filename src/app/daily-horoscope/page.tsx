@@ -1209,13 +1209,13 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       ))}
                     </select>
                     <div className="mt-2 flex items-center gap-2">
-                      <span className="text-[11px] font-semibold text-[#6f637b]">{t.genderLabel}:</span>
+                      <span className="text-2xs font-semibold text-[#6f637b]">{t.genderLabel}:</span>
                       {(["male", "female"] as const).map((g) => (
                         <button
                           key={g}
                           type="button"
                           onClick={() => setSelectedGender(g)}
-                          className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                          className={`px-2.5 py-1 rounded-lg text-2xs font-semibold border transition-colors ${
                             selectedGender === g
                               ? "bg-[#b06d4e] text-white border-[#b06d4e]"
                               : "bg-[#fff8f3] text-[#5c5156] border-[#e2d0bf]"
@@ -1281,7 +1281,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                 {/* Navatara Tara Bala Badge */}
                 <div className="flex items-center gap-3 bg-[#fff8f3] border border-[#e5ccba] rounded-2xl p-3 sm:px-4 shadow-2xs">
                   <div className="text-right">
-                    <span className="text-[10px] font-bold text-[#8a7f83] uppercase tracking-wider block">
+                    <span className="text-3xs font-bold text-[#8a7f83] uppercase tracking-wider block">
                       {t.taraBalaBadge}
                     </span>
                     <strong className="text-xs text-[#5c5156] block font-cinzel">
@@ -1508,7 +1508,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                             ? horoscopeData.panchang.panchak.panchak_type_hi || horoscopeData.panchang.panchak.panchak_type
                             : horoscopeData.panchang.panchak.panchak_type}
                         </strong>
-                        <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.2 rounded-full ${
+                        <span className={`text-3xs font-bold uppercase tracking-wider px-2 py-0.2 rounded-full ${
                           horoscopeData.panchang.panchak.severity === "high" ? "bg-rose-200 text-rose-900" : "bg-amber-200 text-amber-900"
                         }`}>
                           {localizeSeverity(horoscopeData.panchang.panchak.severity, language)}
@@ -1535,16 +1535,16 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
               <div className="mt-3.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
                 <div className="rounded-xl bg-[#fff8f3] border border-[#f0dfd2] p-2.5">
                   <span className="text-[#8a7f83] block font-medium">{t.tithi}</span>
-                  <p className="mt-0.5 font-bold text-[#5c5156] truncate">{horoscopeData.panchang.tithi}</p>
-                  <span className="text-[10px] text-[#a597b0] block">
+                  <p className="mt-0.5 font-bold text-[#5c5156] line-clamp-2">{horoscopeData.panchang.tithi}</p>
+                  <span className="text-3xs text-[#a597b0] block">
                     {horoscopeData.panchang.paksha}
                     {horoscopeData.panchang.tithi_end_time ? ` · ${t.endsAt}: ${horoscopeData.panchang.tithi_end_time}` : ""}
                   </span>
                 </div>
                 <div className="rounded-xl bg-[#fff8f3] border border-[#f0dfd2] p-2.5">
                   <span className="text-[#8a7f83] block font-medium">{t.nakshatra}</span>
-                  <p className="mt-0.5 font-bold text-[#5c5156] truncate">{horoscopeData.panchang.nakshatra}</p>
-                  <span className="text-[10px] text-[#a597b0] block">
+                  <p className="mt-0.5 font-bold text-[#5c5156] line-clamp-2">{horoscopeData.panchang.nakshatra}</p>
+                  <span className="text-3xs text-[#a597b0] block">
                     {t.pada} {horoscopeData.panchang.nakshatra_pada}
                     {horoscopeData.panchang.nakshatra_navamsha ? ` · ${horoscopeData.panchang.nakshatra_navamsha}` : ""}
                     {horoscopeData.panchang.nakshatra_akshara ? ` (${horoscopeData.panchang.nakshatra_akshara})` : ""}
@@ -1553,19 +1553,19 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                 </div>
                 <div className="rounded-xl bg-[#fff8f3] border border-[#f0dfd2] p-2.5">
                   <span className="text-[#8a7f83] block font-medium">{t.yoga}</span>
-                  <p className="mt-0.5 font-bold text-[#5c5156] truncate">{horoscopeData.panchang.yoga}</p>
+                  <p className="mt-0.5 font-bold text-[#5c5156] line-clamp-2">{horoscopeData.panchang.yoga}</p>
                 </div>
                 <div className="rounded-xl bg-[#fff8f3] border border-[#f0dfd2] p-2.5">
                   <span className="text-[#8a7f83] block font-medium">{t.karana}</span>
-                  <p className="mt-0.5 font-bold text-[#5c5156] truncate">{horoscopeData.panchang.karana}</p>
+                  <p className="mt-0.5 font-bold text-[#5c5156] line-clamp-2">{horoscopeData.panchang.karana}</p>
                 </div>
                 <div className="rounded-xl bg-[#fff8f3] border border-[#f0dfd2] p-2.5">
                   <span className="text-[#8a7f83] block font-medium">{t.sunSign}</span>
-                  <p className="mt-0.5 font-bold text-[#b06d4e] truncate">{horoscopeData.sun_sign}</p>
+                  <p className="mt-0.5 font-bold text-[#b06d4e] line-clamp-2">{horoscopeData.sun_sign}</p>
                 </div>
                 <div className="rounded-xl bg-[#fff8f3] border border-[#f0dfd2] p-2.5">
                   <span className="text-[#8a7f83] block font-medium">{t.vara}</span>
-                  <p className="mt-0.5 font-bold text-[#5c5156] truncate">{horoscopeData.panchang.vara}</p>
+                  <p className="mt-0.5 font-bold text-[#5c5156] line-clamp-2">{horoscopeData.panchang.vara}</p>
                 </div>
               </div>
 
@@ -1581,12 +1581,12 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span className="text-[#8a7f83]">{t.favorableChandraTitle}:</span>
                     {horoscopeData.panchang.favorable_chandra_rashis.map((r, i) => (
-                      <span key={i} className="px-2 py-0.5 rounded-md bg-[#fff7ef] border border-[#edd7c4] text-[#8c5035] font-semibold text-[11px]">
+                      <span key={i} className="px-2 py-0.5 rounded-md bg-[#fff7ef] border border-[#edd7c4] text-[#8c5035] font-semibold text-2xs">
                         {r}
                       </span>
                     ))}
                     {horoscopeData.panchang.chandrashtama_rashi && (
-                      <span className="px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-amber-900 font-semibold text-[11px]">
+                      <span className="px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-amber-900 font-semibold text-2xs">
                         {language === "bn" ? "চন্দ্রাষ্টম:" : language === "hi" ? "चंद्राष्टम:" : "Chandrashtama:"} {horoscopeData.panchang.chandrashtama_rashi}
                       </span>
                     )}
@@ -1594,7 +1594,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                 )}
               </div>
               {horoscopeData.panchang.panchang_karma_verdict && (
-                <div className="mt-2.5 rounded-xl bg-[#fff8f3] border border-[#eedecf] px-3 py-2 text-[11px] text-[#5c5156]">
+                <div className="mt-2.5 rounded-xl bg-[#fff8f3] border border-[#eedecf] px-3 py-2 text-2xs text-[#5c5156]">
                   <strong className="text-[#8c5035]">
                     {language === "bn" ? "পঞ্চাঙ্গ কর্ম-যোগ বিচার:" : language === "hi" ? "पंचांग कर्म-योग फल:" : "Panchang Karma Guidance:"}
                   </strong>{" "}
@@ -1656,7 +1656,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                           {hora.start_time} – {hora.end_time}
                         </span>
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                          className={`text-3xs font-bold px-2 py-0.5 rounded-full border ${
                             hora.is_auspicious
                               ? "bg-emerald-100 text-emerald-800 border-emerald-300"
                               : "bg-amber-100 text-amber-800 border-amber-300"
@@ -1683,7 +1683,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         <span className="text-xs font-normal text-[#8a7f83]">{hora.planet_sa}</span>
                       </div>
 
-                      <p className="text-[11px] font-medium text-[#5c5156] mb-1">
+                      <p className="text-2xs font-medium text-[#5c5156] mb-1">
                         {language === "bn"
                           ? hora.verdict_bn || hora.verdict
                           : language === "hi"
@@ -1691,7 +1691,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                           : hora.verdict}
                       </p>
 
-                      <p className="text-[10px] leading-relaxed text-[#736881]">
+                      <p className="text-3xs leading-relaxed text-[#736881]">
                         {language === "bn"
                           ? hora.best_activities_bn || hora.best_activities
                           : language === "hi"
@@ -1752,7 +1752,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                           {chog.start_time} – {chog.end_time}
                         </span>
                         <span
-                          className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${getChoghadiyaBadgeClass(
+                          className={`text-3xs font-bold px-2 py-0.5 rounded-full border ${getChoghadiyaBadgeClass(
                             chog.status
                           )}`}
                         >
@@ -1764,10 +1764,10 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         <span>
                           {language === "bn" ? chog.name_bn : language === "hi" ? chog.name_hi || chog.name : chog.name}
                         </span>
-                        <span className="text-[11px] font-normal text-[#8a7f83]">{localizePlanet(chog.ruler_planet, language)}</span>
+                        <span className="text-2xs font-normal text-[#8a7f83]">{localizePlanet(chog.ruler_planet, language)}</span>
                       </div>
 
-                      <p className="text-[11px] leading-relaxed text-[#5c5156] mt-1">
+                      <p className="text-2xs leading-relaxed text-[#5c5156] mt-1">
                         {language === "bn"
                           ? chog.guidance_bn
                           : language === "hi"
@@ -1798,7 +1798,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     key={bio.hour}
                     className="rounded-xl border border-emerald-600/20 bg-white/90 p-2.5 text-center text-xs shadow-2xs"
                   >
-                    <span className="text-[11px] font-semibold text-[#8a7f83] block">
+                    <span className="text-2xs font-semibold text-[#8a7f83] block">
                       {bio.time_label}
                     </span>
                     <strong className="text-base font-bold text-emerald-900 block my-1">
@@ -1818,10 +1818,10 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         style={{ width: `${bio.energy_score}%` }}
                       />
                     </div>
-                    <span className="text-[10px] text-[#5c5156] font-medium block truncate">
+                    <span className="text-3xs text-[#5c5156] font-medium line-clamp-2">
                       {language === "bn" ? bio.status_bn : language === "hi" ? bio.status_hi || bio.status : bio.status}
                     </span>
-                    <span className="text-[9px] text-[#8a7f83] block">
+                    <span className="text-4xs text-[#8a7f83] block">
                       {localizePlanet(bio.dominant_graha, language)}
                     </span>
                   </div>
@@ -1879,7 +1879,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       </div>
                       {typeof score === "number" && (
                         <span
-                          className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold ${
+                          className={`shrink-0 rounded-md px-1.5 py-0.5 text-3xs font-bold ${
                             score >= 75
                               ? "bg-emerald-100 text-emerald-800"
                               : score >= 55
@@ -2028,12 +2028,12 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       {/* Saturn Sade Sati & Jupiter Status Badges */}
                       <div className="mt-2.5 flex items-center gap-2 flex-wrap text-xs">
                         {activeSignData.sade_sati_status && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#f3e7dc] border border-[#d9c4b2] text-[#6d4d3d] font-semibold text-[11px]">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#f3e7dc] border border-[#d9c4b2] text-[#6d4d3d] font-semibold text-2xs">
                             🪐 {t.sadeSatiLabel}: {activeSignData.sade_sati_status}
                           </span>
                         )}
                         {activeSignData.guru_gochar_verdict && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#fbe8db] border border-[#ebd6a4] text-[#73581c] font-semibold text-[11px]">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#fbe8db] border border-[#ebd6a4] text-[#73581c] font-semibold text-2xs">
                             🌟 {t.guruLabel}: {activeSignData.guru_gochar_verdict}
                           </span>
                         )}
@@ -2141,7 +2141,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div className="rounded-xl bg-[#fff8f3] border border-[#f0dfd2] p-3.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#b06d4e]">
+                      <span className="text-3xs font-bold uppercase tracking-wider text-[#b06d4e]">
                         {t.moonTransitHeading}
                       </span>
                       <p className="text-sm font-bold text-[#5c5156] mt-0.5">
@@ -2160,7 +2160,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       </p>
                     </div>
                     <div className="rounded-xl bg-[#fff8f3] border border-[#f0dfd2] p-3.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#b06d4e]">
+                      <span className="text-3xs font-bold uppercase tracking-wider text-[#b06d4e]">
                         {t.lagnaTransitHeading}
                       </span>
                       <p className="text-sm font-bold text-[#5c5156] mt-0.5">
@@ -2243,7 +2243,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <Award className="size-5 text-[#b06d4e]" />
                       <h3 className="font-cinzel text-base font-bold text-[#5c5156]">{t.ashtakavargaTitle}</h3>
                       {activeSignData.ashtakavarga.is_natal_chart_based && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
+                        <span className="text-3xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">
                           {t.natalChartTag}
                         </span>
                       )}
@@ -2260,19 +2260,19 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     <div className="rounded-xl bg-[#fff8f3] border border-[#edd7c4] p-3 text-center">
                       <span className="text-[#8a7f83] block">{t.savTitle}</span>
                       <strong className="text-xl text-[#b06d4e]">{activeSignData.ashtakavarga.sarvashtakavarga_points} / 56</strong>
-                      <span className="text-[10px] text-[#8a7f83] block">{t.savHint}</span>
+                      <span className="text-3xs text-[#8a7f83] block">{t.savHint}</span>
                     </div>
                     <div className="rounded-xl bg-[#fff8f3] border border-[#edd7c4] p-3 text-center">
                       <span className="text-[#8a7f83] block">{t.bavTitle}</span>
                       <strong className="text-xl text-[#5c5156]">{activeSignData.ashtakavarga.moon_bhinnashtakavarga_points} / 8</strong>
-                      <span className="text-[10px] text-[#8a7f83] block">{t.bavHint}</span>
+                      <span className="text-3xs text-[#8a7f83] block">{t.bavHint}</span>
                     </div>
                     <div className="rounded-xl bg-[#fff8f3] border border-[#edd7c4] p-3 text-center">
                       <span className="text-[#8a7f83] block">{t.kpSubLord}</span>
                       <strong className="text-sm text-[#5c5156] block mt-1">
                         {localizePlanet(activeSignData.nakshatra_pada_shift?.kp_sub_lord, language) || "—"}
                       </strong>
-                      <span className="text-[10px] text-[#8a7f83] block">
+                      <span className="text-3xs text-[#8a7f83] block">
                         {t.lord}: {localizePlanet(activeSignData.nakshatra_pada_shift?.nakshatra_lord, language) || "—"}
                       </span>
                     </div>
@@ -2296,7 +2296,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                             {mp.is_retrograde ? " (R)" : ""}
                             {mp.is_combust ? (language === "bn" ? " (অস্ত)" : language === "hi" ? " (अस्त)" : " (C)") : ""} · {mp.sign_local}
                           </span>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          <span className={`text-3xs font-bold px-2 py-0.5 rounded-full ${
                             mp.status === "favourable"
                               ? "bg-emerald-100 text-emerald-800"
                               : mp.status === "obstructed"
@@ -2306,7 +2306,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                             H{mp.house_from_moon}{mp.house_from_lagna ? ` / L${mp.house_from_lagna}` : ""}{mp.bav_bindus != null ? ` · ${mp.bav_bindus}/8` : ""}
                           </span>
                         </div>
-                        <p className="text-[11px] text-[#6e5f7a] leading-snug">{mp.note}</p>
+                        <p className="text-2xs text-[#6e5f7a] leading-snug">{mp.note}</p>
                       </div>
                     ))}
                   </div>
@@ -2332,7 +2332,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                               : d.yoga_name}{" "}
                             ({localizePlanet(d.aspecting_planet, language)})
                           </span>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          <span className={`text-3xs font-bold px-2 py-0.5 rounded-full ${
                             d.is_positive ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
                           }`}>
                             {d.aspect_type}
@@ -2346,7 +2346,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                             : d.impact}
                         </p>
                         {d.classical_remedy && (
-                          <p className="mt-1.5 text-[11px] font-semibold text-[#8c5035]">
+                          <p className="mt-1.5 text-2xs font-semibold text-[#8c5035]">
                             <strong>{t.remedyLabel}:</strong>{" "}
                             {language === "bn"
                               ? d.classical_remedy_bn
@@ -2383,11 +2383,11 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       .slice(0, showClientRules ? 15 : 6)
                       .map((cl: any, idx: number) => (
                         <div key={idx} className="rounded-xl bg-[#fff] border border-[#eedecf] p-2.5">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a7f83] block">
+                          <span className="text-3xs font-bold uppercase tracking-wider text-[#8a7f83] block">
                             {cl.label}
                           </span>
                           <strong className="text-xs text-[#5c5156] block mt-0.5">{cl.value}</strong>
-                          <p className="text-[11px] text-[#6e5f7a] mt-1 line-clamp-2">{cl.definition}</p>
+                          <p className="text-2xs text-[#6e5f7a] mt-1 line-clamp-2">{cl.definition}</p>
                         </div>
                       ))}
                   </div>
@@ -2396,7 +2396,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         {activeSignData.client_classifications.body_parts && (
                           <div className="rounded-xl bg-[#fff] border border-[#eedecf] p-2.5">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a7f83] block">
+                            <span className="text-3xs font-bold uppercase tracking-wider text-[#8a7f83] block">
                               {language === "bn" ? "শরীরের অঙ্গ (01.pdf)" : language === "hi" ? "शरीर के अंग (01.pdf)" : "Body Parts (01.pdf)"}
                             </span>
                             <p className="text-[#5c5156] mt-0.5">{activeSignData.client_classifications.body_parts}</p>
@@ -2404,7 +2404,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         )}
                         {Array.isArray(activeSignData.client_classifications.places) && activeSignData.client_classifications.places.length > 0 && (
                           <div className="rounded-xl bg-[#fff] border border-[#eedecf] p-2.5">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#8a7f83] block">
+                            <span className="text-3xs font-bold uppercase tracking-wider text-[#8a7f83] block">
                               {language === "bn" ? "নির্দেশিত স্থানসমূহ (01.pdf)" : language === "hi" ? "संबंधित स्थान (01.pdf)" : "Signified Places (01.pdf)"}
                             </span>
                             <p className="text-[#5c5156] mt-0.5">{activeSignData.client_classifications.places.join(", ")}</p>
@@ -2412,7 +2412,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                         )}
                       </div>
                       {activeSignData.client_classifications.guna?.is_disputed && activeSignData.client_classifications.guna?.notice && (
-                        <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-2.5 text-[11px] text-amber-950">
+                        <div className="rounded-xl bg-amber-50/70 border border-amber-200 p-2.5 text-2xs text-amber-950">
                           {activeSignData.client_classifications.guna.notice}
                         </div>
                       )}
@@ -2539,7 +2539,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                     {activeSignData.tara_bala && (
                       <div className="flex items-center justify-between py-1.5">
                         <span className="text-[#8a7f83] font-medium">{t.taraBalaBadge}</span>
-                        <span className={`px-2 py-0.5 rounded-md font-bold text-[11px] border ${
+                        <span className={`px-2 py-0.5 rounded-md font-bold text-2xs border ${
                           activeSignData.tara_bala.is_auspicious ? "bg-emerald-100 text-emerald-800 border-emerald-300" : "bg-amber-100 text-amber-800 border-amber-300"
                         }`}>
                           {language === "bn"
@@ -2572,7 +2572,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                   {activeSignData.beej_mantra && (
                     <div className="mt-3 rounded-xl border border-[#e5ccba] bg-[#fff8f3] p-3 flex items-center justify-between gap-3">
                       <div>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#b06d4e] block">
+                        <span className="text-3xs font-bold uppercase tracking-wider text-[#b06d4e] block">
                           {t.beejMantraTitle}
                         </span>
                         <p className="font-serif text-sm font-bold text-[#5c5156] mt-0.5">
@@ -2645,7 +2645,7 @@ export function HoroscopeContent({ detailSign }: { detailSign?: string } = {}) {
                   {t.accuracyDesc}
                 </p>
                 {horoscopeData?.calculation_meta && (
-                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-[#9b8d9f]">
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-2xs text-[#9b8d9f]">
                     <span>{t.engineLabel}: {horoscopeData.calculation_meta.engine}</span>
                     <span>•</span>
                     <span>{t.ayanamshaLabel}: {horoscopeData.calculation_meta.ayanamsha}</span>

@@ -632,7 +632,7 @@ export default function CheckoutPage() {
                   <span>{isBn ? "ট্যাক্স ইনভয়েস আপনার ইমেলে পাঠানো হয়েছে" : "Official Tax Invoice Emailed"}</span>
                   <span className="inline-block size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 </p>
-                <p className="text-stone-600 text-[11px] leading-relaxed">
+                <p className="text-stone-600 text-2xs leading-relaxed">
                   {isBn
                     ? "পবিত্র প্রতিকার সামগ্রীর জিএসটি/চালান বিল আপনার ইমেলে পৌঁছে গেছে। নিচের বাটনে ক্লিক করে সরাসরি দেখতে ও প্রিন্ট করতে পারেন।"
                     : "A computer-generated tax bill & packing receipt has been dispatched to your email. You can also view and print it below."}
@@ -766,7 +766,7 @@ export default function CheckoutPage() {
                     />
                   </div>
                   {fieldErrors.recipient_name && (
-                    <p className="text-[11px] text-rose-600">{fieldErrors.recipient_name}</p>
+                    <p className="text-2xs text-rose-600">{fieldErrors.recipient_name}</p>
                   )}
                 </div>
 
@@ -788,7 +788,7 @@ export default function CheckoutPage() {
                     />
                   </div>
                   {fieldErrors.phone_number && (
-                    <p className="text-[11px] text-rose-600">{fieldErrors.phone_number}</p>
+                    <p className="text-2xs text-rose-600">{fieldErrors.phone_number}</p>
                   )}
                 </div>
 
@@ -845,7 +845,7 @@ export default function CheckoutPage() {
                   className={`w-full rounded-xl border ${fieldErrors.address_line1 ? "border-rose-400 bg-rose-50" : "border-stone-300 bg-stone-50"} px-3 py-2.5 text-sm focus:border-amber-600 focus:bg-white focus:outline-none transition-colors`}
                 />
                 {fieldErrors.address_line1 && (
-                  <p className="text-[11px] text-rose-600">{fieldErrors.address_line1}</p>
+                  <p className="text-2xs text-rose-600">{fieldErrors.address_line1}</p>
                 )}
               </div>
 
@@ -898,12 +898,12 @@ export default function CheckoutPage() {
                       <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-amber-600 animate-spin" />
                     )}
                   </div>
-                  {pincodeError && <p className="text-[11px] text-rose-600">{pincodeError}</p>}
+                  {pincodeError && <p className="text-2xs text-rose-600">{pincodeError}</p>}
                   {fieldErrors.pincode && !pincodeError && (
-                    <p className="text-[11px] text-rose-600">{fieldErrors.pincode}</p>
+                    <p className="text-2xs text-rose-600">{fieldErrors.pincode}</p>
                   )}
                   {pincodeResult?.is_serviceable && (
-                    <div className="flex items-center gap-1 text-[11px] text-emerald-700 font-medium">
+                    <div className="flex items-center gap-1 text-2xs text-emerald-700 font-medium">
                       <Truck className="size-3" />
                       <span>
                         {isBn
@@ -927,7 +927,7 @@ export default function CheckoutPage() {
                     className={`w-full rounded-xl border ${fieldErrors.city ? "border-rose-400 bg-rose-50" : "border-stone-300 bg-stone-50"} px-3 py-2.5 text-sm focus:border-amber-600 focus:bg-white focus:outline-none transition-colors`}
                   />
                   {fieldErrors.city && (
-                    <p className="text-[11px] text-rose-600">{fieldErrors.city}</p>
+                    <p className="text-2xs text-rose-600">{fieldErrors.city}</p>
                   )}
                 </div>
 
@@ -950,7 +950,7 @@ export default function CheckoutPage() {
                     ))}
                   </select>
                   {fieldErrors.state && (
-                    <p className="text-[11px] text-rose-600">{fieldErrors.state}</p>
+                    <p className="text-2xs text-rose-600">{fieldErrors.state}</p>
                   )}
                 </div>
               </div>
@@ -1085,7 +1085,7 @@ export default function CheckoutPage() {
                       <span className="font-bold text-sm text-stone-900">
                         {isBn ? "অনলাইন পেমেন্ট (Razorpay)" : "Online Payment (Razorpay)"}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-black text-emerald-800">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-3xs font-black text-emerald-800">
                         <Coins className="size-2.5" />
                         {isBn ? "১০০% ক্যাশব্যাক" : "100% CASHBACK"}
                       </span>
@@ -1179,7 +1179,7 @@ export default function CheckoutPage() {
                         <p className="text-xs font-semibold text-stone-800 line-clamp-2 leading-tight">
                           {item.title}
                         </p>
-                        <p className="text-[11px] text-stone-500">
+                        <p className="text-2xs text-stone-500">
                           Qty: {item.quantity}
                         </p>
                         <div className="flex items-baseline gap-1">
@@ -1187,7 +1187,7 @@ export default function CheckoutPage() {
                             {formatINR(item.price * item.quantity)}
                           </span>
                           {item.mrp > item.price && (
-                            <span className="text-[11px] text-stone-400 line-through">
+                            <span className="text-2xs text-stone-400 line-through">
                               {formatINR(item.mrp * item.quantity)}
                             </span>
                           )}
@@ -1222,7 +1222,7 @@ export default function CheckoutPage() {
                     <div className="flex justify-between text-sm">
                       <span className="text-emerald-700">
                         {isBn ? "কুপন ছাড়" : "Coupon Discount"}
-                        {couponCode && <span className="text-[10px] ml-1 text-stone-400">({couponCode})</span>}
+                        {couponCode && <span className="text-3xs ml-1 text-stone-400">({couponCode})</span>}
                       </span>
                       <span className="font-semibold text-emerald-700">
                         -{formatINR(discountAmount)}
@@ -1284,7 +1284,7 @@ export default function CheckoutPage() {
               </button>
 
               {/* Trust badges */}
-              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[10px] text-stone-500">
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-3xs text-stone-500">
                 <span className="inline-flex items-center gap-1">
                   <ShieldCheck className="size-3 text-emerald-600" />
                   100% Authentic

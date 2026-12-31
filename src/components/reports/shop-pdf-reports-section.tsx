@@ -106,7 +106,7 @@ export function ShopPdfReportsSection() {
                 className="group flex flex-col justify-between rounded-xl border border-amber-100 bg-amber-50/60 p-3 text-left transition hover:border-amber-400 hover:bg-amber-50"
               >
                 <p className="text-xs font-semibold leading-snug text-stone-800">{q.question[lang]}</p>
-                <div className="mt-2 flex items-center justify-between text-[11px] font-bold text-amber-800">
+                <div className="mt-2 flex items-center justify-between text-2xs font-bold text-amber-800">
                   <span>{q.badge[lang]}</span>
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </div>
@@ -185,7 +185,7 @@ export function ShopPdfReportsSection() {
                     </div>
                   )}
                   {depth && (
-                    <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-0.5 text-[10px] font-bold text-amber-200 backdrop-blur-xs">
+                    <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1 rounded-full bg-black/75 px-2.5 py-0.5 text-3xs font-bold text-amber-200 backdrop-blur-xs">
                       <Sparkles className="size-2.5" />
                       {depth}
                     </span>
@@ -195,7 +195,7 @@ export function ShopPdfReportsSection() {
                 <div className="flex flex-1 flex-col p-4">
                   <h3 className="text-base font-bold text-amber-950 line-clamp-1">{p.title}</h3>
                   <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-stone-600">{p.subtitle}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5 text-[10px] text-stone-600">
+                  <div className="mt-3 flex flex-wrap gap-1.5 text-3xs text-stone-600">
                     <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 font-medium text-amber-900">
                       <Languages className="size-3" />
                       {p.languages.map((l) => LANGUAGE_NAMES[l] ?? l).join(" / ")}
@@ -209,11 +209,11 @@ export function ShopPdfReportsSection() {
                     <div>
                       <span className="text-lg font-black text-amber-950">{priceLabel(p.price_paise, lang, p.price_coins)}</span>
                       {p.mrp_paise && !p.price_coins && (
-                        <span className="ml-1.5 text-[11px] text-stone-500">
+                        <span className="ml-1.5 text-2xs text-stone-500">
                           <s>{rupees(p.mrp_paise)}</s> · {ui.off(off)}
                         </span>
                       )}
-                      <p className="flex items-center gap-1 text-[10px] text-stone-500">
+                      <p className="flex items-center gap-1 text-3xs text-stone-500">
                         <Clock className="size-2.5" />
                         {ui.delivery(p.delivery_minutes)}
                       </p>

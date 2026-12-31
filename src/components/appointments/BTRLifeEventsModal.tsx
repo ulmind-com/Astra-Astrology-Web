@@ -228,7 +228,7 @@ export function BTRLifeEventsModal({
               <Info className="size-4 shrink-0 text-sky-600 dark:text-sky-400" />
               <span>{isBn ? "জ্যোতিষীর বিশেষ অনুরোধ" : "Astrologer's Guidance Note"}</span>
             </div>
-            <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-[11px] pl-6">
+            <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-2xs pl-6">
               “{appointment?.btr_request_note || requestNote}”
             </p>
           </div>
@@ -252,7 +252,7 @@ export function BTRLifeEventsModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold text-foreground mb-1">
+              <label className="block text-2xs font-semibold text-foreground mb-1">
                 {isBn ? "জন্ম তারিখ *" : "Date of Birth *"}
               </label>
               <KundliDateInput
@@ -263,7 +263,7 @@ export function BTRLifeEventsModal({
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold text-foreground mb-1">
+              <label className="block text-2xs font-semibold text-foreground mb-1">
                 {isBn ? "সঠিক / আনুমানিক জন্ম সময় *" : "Exact / Approx Birth Time *"}
               </label>
               <input
@@ -278,7 +278,7 @@ export function BTRLifeEventsModal({
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold text-foreground mb-1">
+            <label className="block text-2xs font-semibold text-foreground mb-1">
               {isBn ? "জন্মস্থান (শহর, জেলা, দেশ) *" : "Birthplace (City, District, Country) *"}
             </label>
             <input
@@ -296,7 +296,7 @@ export function BTRLifeEventsModal({
                   key={c}
                   type="button"
                   onClick={() => setBirthPlace(c)}
-                  className="rounded-full border border-amber-300/60 bg-amber-50/40 dark:border-white/10 dark:bg-white/5 px-2 py-0.5 text-[10px] text-slate-700 dark:text-slate-300 hover:bg-amber-100 dark:hover:bg-white/10"
+                  className="rounded-full border border-amber-300/60 bg-amber-50/40 dark:border-white/10 dark:bg-white/5 px-2 py-0.5 text-3xs text-slate-700 dark:text-slate-300 hover:bg-amber-100 dark:hover:bg-white/10"
                 >
                   {c}
                 </button>
@@ -316,7 +316,7 @@ export function BTRLifeEventsModal({
                   : "2. Key Historical Life Events (4-5 Events)"}
               </span>
             </h4>
-            <span className="text-[10px] text-amber-700/80 dark:text-amber-400 font-medium">
+            <span className="text-3xs text-amber-700/80 dark:text-amber-400 font-medium">
               {isBn ? "লগ্ন নির্ধারণে সহায়ক" : "Aids Lagna Verification"}
             </span>
           </div>
@@ -324,7 +324,7 @@ export function BTRLifeEventsModal({
           <div className="space-y-2.5">
             {/* Event 1: Marriage / Relationship */}
             <div>
-              <label className="block text-[11px] font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
+              <label className="block text-2xs font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                 <Heart className="size-3 text-rose-500" />
                 <span>
                   {isBn
@@ -343,7 +343,7 @@ export function BTRLifeEventsModal({
 
             {/* Event 2: Career / First Job */}
             <div>
-              <label className="block text-[11px] font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
+              <label className="block text-2xs font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                 <Briefcase className="size-3 text-indigo-500" />
                 <span>
                   {isBn
@@ -362,7 +362,7 @@ export function BTRLifeEventsModal({
 
             {/* Event 3: Major Illness / Surgery / Accident */}
             <div>
-              <label className="block text-[11px] font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
+              <label className="block text-2xs font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                 <ShieldAlert className="size-3 text-amber-500" />
                 <span>
                   {isBn
@@ -381,7 +381,7 @@ export function BTRLifeEventsModal({
 
             {/* Event 4: Sibling Birth / Major Family Milestone */}
             <div>
-              <label className="block text-[11px] font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
+              <label className="block text-2xs font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                 <Users className="size-3 text-emerald-500" />
                 <span>
                   {isBn
@@ -400,7 +400,7 @@ export function BTRLifeEventsModal({
 
             {/* Event 5: Higher Education / Foreign Travel */}
             <div>
-              <label className="block text-[11px] font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
+              <label className="block text-2xs font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                 <GraduationCap className="size-3 text-cyan-500" />
                 <span>
                   {isBn
@@ -421,7 +421,7 @@ export function BTRLifeEventsModal({
 
         {/* Section 3: Additional Notes / Source */}
         <div>
-          <label className="block text-[11px] font-semibold text-foreground mb-1">
+          <label className="block text-2xs font-semibold text-foreground mb-1">
             {isBn
               ? "অতিরিক্ত তথ্য ও বিবরণ (যেমন: হাসপাতাল রেকর্ড, আনুমানিক সময়সীমা)"
               : "Additional Notes / Source (Hospital card, approx window)"}

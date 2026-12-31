@@ -251,16 +251,16 @@ export function SacredImageGallery({
           {/* Top Left Spiritual Badges */}
           <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5 items-start z-20 pointer-events-none">
             {discountPercent > 0 && (
-              <span className="bg-gradient-to-r from-rose-600 to-rose-700 text-white text-[10px] font-black px-2.5 py-1 rounded-md shadow-md uppercase tracking-wider border border-rose-400/30">
+              <span className="bg-gradient-to-r from-rose-600 to-rose-700 text-white text-3xs font-black px-2.5 py-1 rounded-md shadow-md uppercase tracking-wider border border-rose-400/30">
                 {discountPercent}% OFF
               </span>
             )}
-            <span className="inline-flex items-center gap-1 bg-gradient-to-r from-emerald-800 to-emerald-700 text-emerald-100 text-[10px] font-black px-2.5 py-1 rounded-md shadow-md border border-emerald-500/30">
+            <span className="inline-flex items-center gap-1 bg-gradient-to-r from-emerald-800 to-emerald-700 text-emerald-100 text-3xs font-black px-2.5 py-1 rounded-md shadow-md border border-emerald-500/30">
               <Coins className="size-3 text-amber-300" />
               <span>{cashbackPercent}% Cashback</span>
             </span>
             {isEnergized && (
-              <span className="inline-flex items-center gap-1 bg-amber-950/90 text-amber-200 text-[10px] font-bold px-2.5 py-1 rounded-md shadow-md backdrop-blur-md border border-amber-500/40">
+              <span className="inline-flex items-center gap-1 bg-amber-950/90 text-amber-200 text-3xs font-bold px-2.5 py-1 rounded-md shadow-md backdrop-blur-md border border-amber-500/40">
                 <Flame className="size-3 text-amber-400 fill-current animate-pulse" />
                 <span>{isBn ? "কাশী প্রাণ-প্রতিষ্ঠিত" : "Kashi Consecrated"}</span>
               </span>
@@ -296,13 +296,13 @@ export function SacredImageGallery({
 
           {/* Bottom Active Angle Tag Overlay */}
           <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between z-20 pointer-events-none">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-950/85 backdrop-blur-md px-3 py-1 text-[11px] font-bold text-amber-300 border border-amber-500/40 shadow-lg">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-stone-950/85 backdrop-blur-md px-3 py-1 text-2xs font-bold text-amber-300 border border-amber-500/40 shadow-lg">
               <span className="size-1.5 rounded-full bg-amber-400 animate-ping" />
               <span>{isBn ? activeItem?.tag_bn : activeItem?.tag_en}</span>
             </span>
 
             {/* Microscopic Loupe Status Pill (Desktop Hint) */}
-            <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-stone-950/70 backdrop-blur-md px-2.5 py-1 text-[10px] font-semibold text-stone-300 border border-stone-700/50">
+            <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-stone-950/70 backdrop-blur-md px-2.5 py-1 text-3xs font-semibold text-stone-300 border border-stone-700/50">
               <Search className="size-2.5 text-amber-400" />
               <span>{isBn ? "হোভার করে ফাইবার ও খাঁজ জুম করুন (2.8x)" : "Hover to inspect texture (2.8x)"}</span>
             </span>
@@ -331,7 +331,7 @@ export function SacredImageGallery({
                 : "🔍 Tap to Inspect Texture"}
             </span>
           </button>
-          <span className="text-[10px] text-stone-400 font-medium">
+          <span className="text-3xs text-stone-400 font-medium">
             {activeIndex + 1} / {galleryItems.length}
           </span>
         </div>
@@ -342,7 +342,7 @@ export function SacredImageGallery({
       {/* =================================================================== */}
       {galleryItems.length > 1 && (
         <div className="space-y-1.5 pt-1">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1 px-1">
+          <p className="text-3xs font-bold uppercase tracking-wider text-stone-500 flex items-center gap-1 px-1">
             <Sparkles className="size-3 text-amber-600" />
             <span>{isBn ? "বিভিন্ন কোণ থেকে পবিত্র দর্শন" : "Multi-Angle Sacred Perspectives"}</span>
           </p>
@@ -384,7 +384,7 @@ export function SacredImageGallery({
                   {/* Micro-Angle Tag Pill */}
                   <div className="pt-1.5 px-0.5 text-center">
                     <p
-                      className={`text-[10px] font-bold truncate leading-tight transition-colors ${
+                      className={`text-3xs font-bold truncate leading-tight transition-colors ${
                         isSelected ? "text-amber-900 font-black" : "text-stone-600 group-hover/thumb:text-stone-900"
                       }`}
                     >
@@ -442,7 +442,7 @@ export function SacredImageGallery({
                   type="button"
                   onClick={resetLightboxZoom}
                   aria-label="Reset zoom"
-                  className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-bold text-amber-300 transition-colors cursor-pointer"
+                  className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-2xs font-bold text-amber-300 transition-colors cursor-pointer"
                 >
                   Reset ({Math.round(lightboxZoom * 100)}%)
                 </button>

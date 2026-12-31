@@ -71,7 +71,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
       {/* Header Banner */}
       <div className="overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-950 via-ink-950 to-brand-950 p-6 text-white shadow-lg">
         <div className="flex flex-col gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-400/20 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-brand-300 w-fit">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-400/20 px-3 py-1 text-3xs font-black uppercase tracking-widest text-brand-300 w-fit">
             <Hand className="size-3" />
             {language === "bn"
               ? "ধ্রুপদী হস্তরেখা ও অঙ্গুলি বিজ্ঞান"
@@ -101,7 +101,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
         {/* Thumb Launchpad Engine Card */}
         <div className="relative overflow-hidden rounded-3xl border border-brand-200 bg-gradient-to-br from-white via-brand-50/30 to-amber-50/40 p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-brand-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-500/10 px-3 py-1 text-3xs font-black uppercase tracking-wider text-brand-700">
               <Zap className="size-3 text-brand-600" />
               {language === "bn" ? "বৃদ্ধাঙ্গুষ্ঠ লঞ্চপ্যাড ইঞ্জিন" : language === "hi" ? "अंगूठा इंजन क्षमता" : "Thumb Engine Launchpad"}
             </span>
@@ -150,7 +150,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
                 title="Logic & Reasoning"
               />
             </div>
-            <div className="flex justify-between text-[10px] text-muted-foreground font-semibold">
+            <div className="flex justify-between text-3xs text-muted-foreground font-semibold">
               <span>{language === "bn" ? "দৃঢ় সংকল্প ও উদ্যোগ" : language === "hi" ? "दृढ़ संकल्प" : "Execution Drive"}</span>
               <span>{language === "bn" ? "কৌশলগত পরিকল্পনা ও যুক্তি" : language === "hi" ? "रणनीतिक विचार" : "Strategic Reasoning"}</span>
             </div>
@@ -160,7 +160,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
         {/* 2D:4D Digit Ratio Card */}
         <div className="relative overflow-hidden rounded-3xl border border-blue-200 bg-gradient-to-br from-white via-blue-50/20 to-blue-50/40 p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-blue-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-1 text-3xs font-black uppercase tracking-wider text-blue-800">
               <Hand className="size-3 text-blue-600" />
               {language === "bn" ? "তর্জনী বনাম অনামিকা (২ডি:৪ডি)" : language === "hi" ? "तर्जनी बनाम अनामिका (2D:4D)" : "2D:4D Digit Ratio"}
             </span>
@@ -187,7 +187,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
           </div>
 
           <div className="rounded-2xl border border-blue-200/70 bg-white/80 p-3.5 text-xs space-y-1">
-            <span className="font-bold text-blue-950 uppercase tracking-wider text-[10px]">
+            <span className="font-bold text-blue-950 uppercase tracking-wider text-3xs">
               {language === "bn" ? "মনস্তাত্ত্বিক স্বভাব:" : language === "hi" ? "मनोवैज्ञानिक प्रकृति:" : "Behavioral Tendency:"}
             </span>
             <p className="text-muted-foreground leading-relaxed">
@@ -278,7 +278,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
             )}
           </div>
 
-          <p className="text-[11px] text-muted-foreground leading-relaxed">
+          <p className="text-2xs text-muted-foreground leading-relaxed">
             {language === "bn"
               ? "নমনীয় বৃদ্ধাঙ্গুষ্ঠ জাতককে বহুমুখী কাজে দক্ষ এবং নতুন পরিবেশে দ্রুত খাপ খাইয়ে নিতে সাহায্য করে। অন্যদিকে উন্মুক্ত আঙুল স্বাধীন চিন্তাভাবনা নির্দেশ করে।"
               : language === "hi"
@@ -290,7 +290,7 @@ export function FingersThumbView({ result, language }: FingersThumbViewProps) {
         {/* Nail Health & Lunula Crescent */}
         <div className="rounded-3xl border border-rose-200 bg-gradient-to-br from-white via-rose-50/20 to-orange-50/30 p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-rose-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 px-3 py-1 text-3xs font-black uppercase tracking-wider text-rose-800">
               <Heart className="size-3 text-rose-600" />
               {language === "bn" ? "নখের অর্ধচন্দ্র (লুনুলা) বিচার" : language === "hi" ? "नख अर्धचंद्र (लूनुला) विचार" : "Nail Lunula Crescent"}
             </span>

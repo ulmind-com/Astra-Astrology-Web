@@ -146,7 +146,7 @@ export function MoonSignWheel({
                   textAnchor="middle"
                   dominantBaseline="central"
                   transform={`rotate(${textRotation}, ${tx}, ${ty})`}
-                  className={`text-[8.5px] font-medium tracking-tighter ${
+                  className={`text-5xs font-medium tracking-tighter ${
                     isNakActive ? "fill-amber-600 dark:fill-amber-400 font-bold" : "fill-muted-foreground/80"
                   }`}
                 >
@@ -245,7 +245,7 @@ export function MoonSignWheel({
                   textAnchor="middle"
                   dominantBaseline="central"
                   transform={`rotate(${textRotation}, ${tx}, ${ty})`}
-                  className={`text-[10px] font-bold tracking-tight ${
+                  className={`text-3xs font-bold tracking-tight ${
                     isSignActive
                       ? "fill-brand-600 dark:fill-brand-400 font-black"
                       : isHovered
@@ -335,7 +335,7 @@ export function MoonSignWheel({
                 ? `${translateRashiName(currentSign.name, "hi")} (${currentSign.name})`
                 : `${currentSign.name} (${currentSign.hindi})`}
             </span>
-            <span className="text-muted-foreground text-[11px]">
+            <span className="text-muted-foreground text-2xs">
               · {language === "bn" ? "অধিপতি:" : language === "hi" ? "स्वामी:" : "Lord:"}{" "}
               <strong className="text-foreground">
                 {language === "bn"

@@ -35,7 +35,7 @@ export function ReportSampleGallery({
     <div className="rounded-2xl border border-amber-200/80 bg-white p-5">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-sm font-bold text-amber-950">{title}</h2>
-        <span className="text-[11px] text-stone-500">{hint}</span>
+        <span className="text-2xs text-stone-500">{hint}</span>
       </div>
 
       <div className="flex gap-3 overflow-x-auto pb-2">
@@ -48,7 +48,7 @@ export function ReportSampleGallery({
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={`Sample page ${idx + 1}`} loading="lazy" className="h-60 w-auto object-cover" />
-            <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-amber-950/75 py-1.5 text-[11px] font-bold text-amber-100 opacity-90 transition group-hover:bg-amber-950/90">
+            <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-amber-950/75 py-1.5 text-2xs font-bold text-amber-100 opacity-90 transition group-hover:bg-amber-950/90">
               <Eye className="size-3.5" />
               Page {idx + 1} / {pages.length}
             </span>

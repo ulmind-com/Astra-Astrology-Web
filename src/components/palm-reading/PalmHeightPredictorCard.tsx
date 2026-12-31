@@ -381,7 +381,7 @@ export function PalmHeightPredictorCard({
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-3xs font-black uppercase tracking-wider text-amber-800">
               <Ruler className="size-3 text-amber-600" />
               {language === "bn"
                 ? "বায়োমেট্রিক উচ্চতা সূত্র"
@@ -391,7 +391,7 @@ export function PalmHeightPredictorCard({
             </span>
             <span
               className={cn(
-                "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold border",
+                "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-3xs font-bold border",
                 isCalibrated
                   ? "bg-emerald-50 text-emerald-700 border-emerald-200"
                   : "bg-amber-50 text-amber-800 border-amber-300",
@@ -442,7 +442,7 @@ export function PalmHeightPredictorCard({
             </span>
             {prediction?.boundary_refinement_factor &&
               prediction.boundary_refinement_factor > 1.001 && (
-                <span className="inline-flex items-center rounded-full border border-amber-200 bg-white px-2 py-0.5 text-[10px] font-bold text-amber-800 tabular-nums">
+                <span className="inline-flex items-center rounded-full border border-amber-200 bg-white px-2 py-0.5 text-3xs font-bold text-amber-800 tabular-nums">
                   +{Math.round((prediction.boundary_refinement_factor - 1) * 1000) / 10}%{" "}
                   {language === "bn" ? "স্কিন-এজ" : language === "hi" ? "त्वचा-किनारा" : "skin-edge"}
                 </span>
@@ -489,7 +489,7 @@ export function PalmHeightPredictorCard({
       <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Left: Predicted Height Result Card */}
         <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-amber-300/70 bg-gradient-to-br from-[#2b1708] via-[#3c210b] to-[#1d1107] p-5 text-white shadow-md">
-          <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-amber-200/80">
+          <div className="flex items-center justify-between text-2xs font-bold uppercase tracking-wider text-amber-200/80">
             <span>
               {language === "bn"
                 ? "আনুমানিক উচ্চতা"
@@ -499,7 +499,7 @@ export function PalmHeightPredictorCard({
             </span>
             <span
               className={cn(
-                "rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-amber-200",
+                "rounded-full bg-white/10 px-2 py-0.5 text-3xs text-amber-200",
                 noHeight && "hidden",
               )}
             >
@@ -540,7 +540,7 @@ export function PalmHeightPredictorCard({
             </div>
           </div>
 
-          <div className="rounded-xl bg-white/10 px-3 py-2 text-[11px] leading-relaxed text-amber-100/90 backdrop-blur-xs">
+          <div className="rounded-xl bg-white/10 px-3 py-2 text-2xs leading-relaxed text-amber-100/90 backdrop-blur-xs">
             {units((noHeight ? calNote : summary) ?? "")}
           </div>
         </div>
@@ -556,7 +556,7 @@ export function PalmHeightPredictorCard({
                     ? "हथेली की लंबाई (कलाई → मध्यमा)"
                     : "Hand Length (Wrist Crease → Middle Tip)"}
               </p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">
+              <p className="text-2xs text-muted-foreground mt-0.5">
                 {prediction?.cv_estimated_hand_length_cm && !noHeight
                   ? language === "bn"
                     ? `৩ডি স্ক্যান অনুমান: ${prediction.cv_estimated_hand_length_cm} সেমি`
@@ -598,7 +598,7 @@ export function PalmHeightPredictorCard({
                   className="w-14 bg-transparent text-center text-sm font-black text-foreground tabular-nums focus:outline-none"
                   aria-label="Hand length in centimeters"
                 />
-                <span className="text-[11px] font-bold text-muted-foreground">{cm}</span>
+                <span className="text-2xs font-bold text-muted-foreground">{cm}</span>
               </div>
               <button
                 type="button"
@@ -614,7 +614,7 @@ export function PalmHeightPredictorCard({
           {/* Slider + True-DPI Screen Calibrator Trigger */}
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+              <span className="text-3xs font-bold uppercase tracking-wider text-muted-foreground">
                 {language === "bn"
                   ? "দ্রুত মাপ স্লাইডার (০.১ / ০.৫ সেমি)"
                   : language === "hi"
@@ -624,7 +624,7 @@ export function PalmHeightPredictorCard({
               <button
                 type="button"
                 onClick={() => setDpiModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1 text-[11px] font-black text-emerald-800 hover:bg-emerald-100 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-1 text-2xs font-black text-emerald-800 hover:bg-emerald-100 transition-colors cursor-pointer"
               >
                 <Smartphone className="size-3.5 text-emerald-600" />
                 {language === "bn"
@@ -646,7 +646,7 @@ export function PalmHeightPredictorCard({
               className="w-full accent-amber-600 cursor-pointer"
               aria-label="Calibrate hand length slider"
             />
-            <div className="flex justify-between text-[10px] font-bold text-muted-foreground tabular-nums">
+            <div className="flex justify-between text-3xs font-bold text-muted-foreground tabular-nums">
               <span>16.0 {cm}</span>
               <span>18.0 {cm}</span>
               <span>20.0 {cm}</span>
@@ -656,12 +656,12 @@ export function PalmHeightPredictorCard({
           </div>
 
           {/* Calibration Status Note */}
-          <div className="flex items-start gap-2 rounded-xl border border-amber-100 bg-amber-50/50 p-3 text-[11px] leading-relaxed text-amber-950">
+          <div className="flex items-start gap-2 rounded-xl border border-amber-100 bg-amber-50/50 p-3 text-2xs leading-relaxed text-amber-950">
             <Info className="size-4 text-amber-600 shrink-0 mt-0.5" />
             <div className="flex-1">
               <span>{calNote}</span>
               {isCalibrating && (
-                <span className="ml-2 text-[10px] font-bold text-amber-700 animate-pulse">
+                <span className="ml-2 text-3xs font-bold text-amber-700 animate-pulse">
                   Syncing...
                 </span>
               )}
@@ -807,7 +807,7 @@ export function PalmHeightPredictorCard({
                       )}
                   </svg>
                 </div>
-                <div className="mt-2 flex w-full flex-wrap justify-between gap-1 rounded-lg bg-black/70 px-2.5 py-1 text-[10px] font-bold text-white">
+                <div className="mt-2 flex w-full flex-wrap justify-between gap-1 rounded-lg bg-black/70 px-2.5 py-1 text-3xs font-bold text-white">
                   <span className="text-sky-300">● {language === "bn" ? "কব্জির ভাঁজ" : language === "hi" ? "कलाई की रेखा" : "Wrist crease"}</span>
                   {prediction?.reference_object?.detected && (
                     <span className="text-emerald-300">
@@ -864,21 +864,21 @@ export function PalmHeightPredictorCard({
                           : "border-border bg-surface-muted/40 opacity-75",
                       )}
                     >
-                      <div className="flex items-center justify-between text-[11px] font-black">
+                      <div className="flex items-center justify-between text-2xs font-black">
                         <span>{band.title}</span>
                         {isActive && <CheckCircle2 className="size-3.5 text-emerald-600" />}
                       </div>
                       <div className="mt-1 text-xs font-bold text-amber-900 tabular-nums">
                         {units(band.range)}
                       </div>
-                      <div className="text-[10px] text-muted-foreground tabular-nums">
+                      <div className="text-3xs text-muted-foreground tabular-nums">
                         {units(band.height)}
                       </div>
                     </div>
                   );
                 })}
               </div>
-              <p className="text-[11px] text-muted-foreground leading-relaxed">
+              <p className="text-2xs text-muted-foreground leading-relaxed">
                 {language === "bn"
                   ? "টিপস: স্কেল দিয়ে কব্জির মূল ভাঁজ থেকে মধ্যমা আঙুলের ডগা পর্যন্ত সোজাসুজি মাপলে সবচেয়ে নিখুঁত ফলাফল পাবেন।"
                   : language === "hi" ? "सुझाव: कलाई की मुख्य रेखा से मध्यमा उंगली के सिरे तक सीधा नापें।" : "Tip: Always measure straight from the proximal wrist flexion crease to the fleshy tip of the middle finger."}
@@ -899,7 +899,7 @@ export function PalmHeightPredictorCard({
                       ? "अपना ज्ञात कद चुनकर हथेली की लंबाई सत्यापित करें"
                       : "Reverse Verification: Check Expected Palm Length From Known Height"}
                 </h5>
-                <p className="text-[11px] text-muted-foreground">
+                <p className="text-2xs text-muted-foreground">
                   {language === "bn"
                     ? "আপনার জানা উচ্চতা নির্বাচন করলে সামুদ্রিক চার্ট অনুযায়ী হাতের প্রত্যাশিত দৈর্ঘ্য দেখাবে।"
                     : language === "hi" ? "अपना असली कद चुनें, सामुद्रिक चार्ट के अनुसार हाथ की अपेक्षित लंबाई दिखेगी।" : "Select your actual height below to compare your scanned palm span against the canonical Samudrika ratio."}
@@ -943,7 +943,7 @@ export function PalmHeightPredictorCard({
                 </strong>
                 <span
                   className={cn(
-                    "ml-2 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold tabular-nums",
+                    "ml-2 inline-flex rounded-full px-2 py-0.5 text-3xs font-bold tabular-nums",
                     Math.abs(reverseDeltaCm) <= 0.5
                       ? "bg-emerald-100 text-emerald-800"
                       : "bg-amber-100 text-amber-900",
@@ -956,7 +956,7 @@ export function PalmHeightPredictorCard({
                 <button
                   type="button"
                   onClick={() => handleCmChange(reverseExpectedCm, true, "manual_calibrated")}
-                  className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-[11px] font-bold text-amber-900 hover:bg-amber-50 transition-colors cursor-pointer"
+                  className="rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-2xs font-bold text-amber-900 hover:bg-amber-50 transition-colors cursor-pointer"
                 >
                   {language === "bn"
                     ? `${reverseExpectedCm.toFixed(1)} সেমি সেট করুন`
@@ -975,7 +975,7 @@ export function PalmHeightPredictorCard({
                       handleCmChange(reverseExpectedCm, true, "personal_scale_locked");
                     }
                   }}
-                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-[11px] font-black text-white shadow-2xs hover:bg-emerald-700 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-2xs font-black text-white shadow-2xs hover:bg-emerald-700 transition-colors cursor-pointer"
                 >
                   <Lock className="size-3" />
                   {language === "bn"
@@ -987,7 +987,7 @@ export function PalmHeightPredictorCard({
               </div>
             </div>
             {savedScale && (
-              <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-[11px] text-emerald-900">
+              <div className="flex items-center justify-between rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-2xs text-emerald-900">
                 <span>
                   <Lock className="inline size-3 mr-1 text-emerald-700" />
                   {language === "bn"
@@ -1000,7 +1000,7 @@ export function PalmHeightPredictorCard({
                     clearPersonalHandScale();
                     setSavedScale(null);
                   }}
-                  className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-rose-700 border border-rose-200 hover:bg-rose-50 cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-lg bg-white px-2 py-0.5 text-3xs font-bold text-rose-700 border border-rose-200 hover:bg-rose-50 cursor-pointer"
                 >
                   <Unlock className="size-2.5" />
                   {language === "bn" ? "রিসেট" : language === "hi" ? "रीसेट" : "Reset"}
@@ -1014,7 +1014,7 @@ export function PalmHeightPredictorCard({
         {showChart && (
           <div className="mt-3 overflow-x-auto rounded-2xl border border-amber-200/70 bg-white">
             <table className="w-full text-left text-xs">
-              <thead className="bg-amber-50/80 text-[10px] font-black uppercase tracking-wider text-amber-900">
+              <thead className="bg-amber-50/80 text-3xs font-black uppercase tracking-wider text-amber-900">
                 <tr>
                   <th className="px-4 py-2.5">
                     {language === "bn" ? "হাতের দৈর্ঘ্য" : language === "hi" ? "हथेली की लंबाई" : "Hand Length"}
@@ -1042,7 +1042,7 @@ export function PalmHeightPredictorCard({
                       <td className="px-4 py-2 tabular-nums">
                         {row.hand_length_cm.toFixed(1)} {cm}
                         {isMatch && (
-                          <span className="ml-2 inline-block rounded-full bg-amber-600 px-2 py-0.5 text-[9px] font-black text-white">
+                          <span className="ml-2 inline-block rounded-full bg-amber-600 px-2 py-0.5 text-4xs font-black text-white">
                             {language === "bn" ? "ম্যাচ" : language === "hi" ? "मिलान" : "Match"}
                           </span>
                         )}

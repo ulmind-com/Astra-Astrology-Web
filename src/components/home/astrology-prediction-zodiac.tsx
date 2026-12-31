@@ -424,7 +424,7 @@ export function AstrologyPredictionZodiac() {
                 </span>
 
                 {/* Subtitle / Vedic Sanskrit Rashi (not Western Sun dates) */}
-                <span className="text-[10px] sm:text-[11px] text-stone-500 font-medium mt-0.5 whitespace-nowrap">
+                <span className="text-3xs sm:text-2xs text-stone-500 font-medium mt-0.5 whitespace-nowrap">
                   {sign.sanskrit}
                 </span>
               </button>

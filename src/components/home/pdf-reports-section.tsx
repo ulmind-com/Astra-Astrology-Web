@@ -111,17 +111,17 @@ export function PdfReportsSection() {
                         </div>
                       )}
                       {depth && (
-                        <span className="absolute left-2.5 bottom-2.5 rounded-full bg-black/70 px-2.5 py-0.5 text-[10px] font-bold text-amber-200 backdrop-blur-xs">
+                        <span className="absolute left-2.5 bottom-2.5 max-w-[calc(100%-20px)] rounded-2xl leading-snug bg-black/70 px-2.5 py-0.5 text-3xs font-bold text-amber-200 backdrop-blur-xs">
                           {depth}
                         </span>
                       )}
                     </div>
 
                     <div className="flex flex-1 flex-col p-4">
-                      <h3 className="text-base font-bold text-amber-950 line-clamp-1">{p.title}</h3>
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-stone-600">{p.subtitle}</p>
+                      <h3 className="text-base font-bold text-amber-950 line-clamp-2">{p.title}</h3>
+                      <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-stone-600">{p.subtitle}</p>
 
-                      <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-stone-500">
+                      <div className="mt-3 mb-3.5 flex flex-wrap gap-2 text-2xs text-stone-500">
                         <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 font-medium text-amber-900">
                           <Languages className="size-3" />
                           {p.languages.map((l) => LANGUAGE_NAMES[l] ?? l).join(" / ")}
@@ -132,17 +132,17 @@ export function PdfReportsSection() {
                         </span>
                       </div>
 
-                      <div className="mt-auto flex items-center justify-between border-t border-stone-100 pt-3.5">
+                      <div className="mt-auto flex flex-col gap-3 border-t border-stone-100 pt-3.5 [&>:last-child]:w-full [&>:last-child]:justify-center">
                         <div>
                           <span className="text-lg font-black text-amber-950">
                             {priceLabel(p.price_paise, lang, p.price_coins)}
                           </span>
                           {p.mrp_paise && !p.price_coins && (
-                            <span className="ml-1.5 text-[11px] text-stone-500">
+                            <span className="ml-1.5 text-2xs text-stone-500">
                               <s>{rupees(p.mrp_paise)}</s> · {ui.off(off)}
                             </span>
                           )}
-                          <p className="flex items-center gap-1 text-[10px] text-stone-500">
+                          <p className="flex items-center gap-1 text-3xs text-stone-500">
                             <Clock className="size-2.5" />
                             {ui.delivery(p.delivery_minutes)}
                           </p>

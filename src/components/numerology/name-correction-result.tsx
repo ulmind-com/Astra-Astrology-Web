@@ -88,8 +88,8 @@ function LetterTiles({ letters, t }: { letters: NameLetterTile[]; t: Texts }) {
                 <div className="text-sm font-bold text-foreground">
                   {x.letter} <span className="text-brand-600">{x.value}</span>
                 </div>
-                <div className="text-[11px] leading-tight text-muted-foreground">{x.planet}</div>
-                <div className="text-[11px] leading-tight text-muted-foreground">{x.element}</div>
+                <div className="text-2xs leading-tight text-muted-foreground">{x.planet}</div>
+                <div className="text-2xs leading-tight text-muted-foreground">{x.element}</div>
               </div>
             ))}
           </div>

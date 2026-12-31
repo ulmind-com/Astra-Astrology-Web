@@ -239,7 +239,7 @@ export default function SupportPage() {
                             <span className={`flex size-6 shrink-0 items-center justify-center rounded-lg ${cat.bg} ${cat.color}`}>
                               <Icon className="size-3.5" />
                             </span>
-                            <span className="truncate">{cat.label}</span>
+                            <span className="min-w-0 leading-tight">{cat.label}</span>
                           </button>
                         );
                       })}
@@ -357,7 +357,7 @@ export default function SupportPage() {
                     <div key={t.id} className="py-3 text-xs space-y-1">
                       <div className="flex items-center justify-between">
                         <span className="font-mono font-bold text-amber-600 dark:text-amber-400">{t.ticket_number}</span>
-                        <span className={`capitalize rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                        <span className={`capitalize rounded-full px-2 py-0.5 text-3xs font-semibold ${
                           t.status === "resolved"
                             ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
                             : t.status === "in_progress"
@@ -370,7 +370,7 @@ export default function SupportPage() {
                       <p className="font-medium text-foreground">{t.subject}</p>
                       <p className="text-muted-foreground">{new Date(t.created_at).toLocaleDateString()}</p>
                       {t.admin_notes && (
-                        <div className="mt-2 rounded-lg bg-muted/60 p-2.5 text-[11px] text-foreground border border-border">
+                        <div className="mt-2 rounded-lg bg-muted/60 p-2.5 text-2xs text-foreground border border-border">
                           <span className="font-semibold text-amber-600 dark:text-amber-400">Admin Response: </span>
                           {t.admin_notes}
                         </div>

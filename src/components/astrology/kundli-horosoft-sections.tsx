@@ -142,7 +142,7 @@ export function SudarshanChakraSvg({ result, language }: { result: KundliCalcula
           {pick(language, "Lagna·Moon·Sun", "লগ্ন·চন্দ্র·সূর্য", "लग्न·चंद्र·सूर्य")}
         </text>
       </svg>
-      <div className="flex flex-wrap justify-center gap-3 text-[11px] font-semibold text-[#574133]">
+      <div className="flex flex-wrap justify-center gap-3 text-2xs font-semibold text-[#574133]">
         <span>{pick(language, "Outer: Lagna Ring", "বাইরের বলয়: লগ্ন", "बाहरी चक्र: लग्न")}</span>
         <span>·</span>
         <span>{pick(language, "Middle: Chandra Ring", "মধ্য বলয়: চন্দ্র", "मध्य चक्र: चंद्र")}</span>
@@ -217,7 +217,7 @@ export function KundliHorosoftSections({
       {(shadbala || vimsopaka.length > 0 || maitri) && (
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
               <Award className="h-3.5 w-3.5" />
               {pick(language, "BPHS Strength Analytics", "পরাশরী বল ও মৈত্রী বিশ্লেষণ", "पाराशरी षड्बल एवं मैत्री विश्लेषण")}
             </span>
@@ -312,7 +312,7 @@ export function KundliHorosoftSections({
 
           {maitri?.rows && maitri.rows.length > 0 && (
             <div className="overflow-x-auto rounded-2xl border border-amber-200/80">
-              <table className="w-full text-[11px] border-collapse">
+              <table className="w-full text-2xs border-collapse">
                 <thead>
                   <tr className="bg-amber-100/70 text-amber-950 font-bold border-b border-amber-200">
                     <th className="py-2 px-3 text-left">{pick(language, "Panchadha Maitri", "পঞ্চধা মৈত্রী", "पंचधा मैत्री")}</th>
@@ -342,7 +342,7 @@ export function KundliHorosoftSections({
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
                 <Grid3X3 className="h-3.5 w-3.5" />
                 {pick(language, "Prastarashtakavarga & Shodhana", "প্রস্তারাষ্টকবর্গ ও শোধ্য পিণ্ড", "प्रस्ताराष्टकवर्ग व शोध्य पिंड")}
               </span>
@@ -439,7 +439,7 @@ export function KundliHorosoftSections({
       {(yoginiList.length > 0 || charaPeriods.length > 0 || kala || ash) && (
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-5">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
               <Clock className="h-3.5 w-3.5" />
               {pick(language, "Multi-System Dasha Explorer", "বহু-পদ্ধতি দশা চয়নক", "बहु-प्रणाली दशा विश्लेषण")}
             </span>
@@ -605,7 +605,7 @@ export function KundliHorosoftSections({
       {(upagrahas || arudha || ghat) && (
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
               <Layers className="h-3.5 w-3.5" />
               {pick(language, "Upagrahas, Arudha Padas & Ghat Chakra", "উপগ্রহ, আরূঢ় পদ ও ঘাত চক্র", "उपग्रह, आरूढ़ पद एवं घात चक्र")}
             </span>
@@ -649,7 +649,7 @@ export function KundliHorosoftSections({
                     <div key={a.code} className="rounded-xl border border-amber-200/70 bg-amber-50/40 p-2.5 text-center">
                       <div className="font-bold text-amber-900">{a.code}</div>
                       <div className="font-semibold text-[#2D1A10]">{a.sign_local ?? a.sign}</div>
-                      <div className="text-[11px] text-[#6B4E3D]">H{a.placed_in_house}</div>
+                      <div className="text-2xs text-[#6B4E3D]">H{a.placed_in_house}</div>
                     </div>
                   ))}
                 </div>
@@ -660,7 +660,7 @@ export function KundliHorosoftSections({
                     <div key={vl.code} className="rounded-xl border border-amber-200/70 bg-amber-50/30 p-2.5">
                       <div className="font-bold text-amber-900">{vl.name_local ?? vl.code}</div>
                       <div className="font-semibold text-[#2D1A10]">{vl.sign_local ?? vl.sign}</div>
-                      <div className="text-[10px] text-[#6B4E3D]">{vl.degree}</div>
+                      <div className="text-3xs text-[#6B4E3D]">{vl.degree}</div>
                     </div>
                   ))}
                 </div>
@@ -681,7 +681,7 @@ export function KundliHorosoftSections({
                 [pick(language, "Ghat Chandra", "ঘাত চন্দ্র", "घात चंद्र"), ghat.chandra],
               ].map(([k, v]) => (
                 <div key={String(k)} className="rounded-xl border border-rose-200/70 bg-rose-50/30 p-3">
-                  <div className="text-[11px] text-rose-800 font-semibold">{k}</div>
+                  <div className="text-2xs text-rose-800 font-semibold">{k}</div>
                   <div className="font-bold text-[#2D1A10] mt-0.5">{v ?? "—"}</div>
                 </div>
               ))}
@@ -694,7 +694,7 @@ export function KundliHorosoftSections({
       {(tarabala || nakPred.length > 0 || nakClassical.length > 0 || result.siddh_sutras?.birth_time_sun_check) && (
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
               <Users className="h-3.5 w-3.5" />
               {pick(language, "Tarabala, Partner Milan & Birth-Time Check", "তারাবল, নক্ষত্র মিলন ও জন্মসময় যাচাই", "ताराबल, नक्षत्र मिलान एवं जन्म-समय जांच")}
             </span>
@@ -761,7 +761,7 @@ export function KundliHorosoftSections({
       {(tajika?.sahams || tajika?.harsha_bala || bnn?.degree_sequence || bnn?.age_cycle_progressions) && (
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
               <Compass className="h-3.5 w-3.5" />
               {pick(language, "Tajika Sahams, Harsha Bala & BNN Age Cycles", "তাজিক ৪০ সহম, হর্ষ বল ও BNN যুগচক্র", "ताजिक 40 सहम, हर्ष बल व BNN प्रगति चक्र")}
             </span>
@@ -805,7 +805,7 @@ export function KundliHorosoftSections({
                 >
                   <div className="font-bold text-amber-950 flex items-center justify-between">
                     <span>{pick(language, `Jupiter Round ${ag.round}`, `বৃহস্পতি চক্র ${ag.round}`, `गुरु चक्र ${ag.round}`)}</span>
-                    <span className="text-[11px]">{String(ag.age_range)}</span>
+                    <span className="text-2xs">{String(ag.age_range)}</span>
                   </div>
                   <div className="font-semibold text-[#2D1A10]">
                     {String(ag.progressed_sign)} · {String(ag.activated_planets_local)}
@@ -839,7 +839,7 @@ export function KundliHorosoftSections({
                       <div className="text-amber-900 font-semibold">
                         {String(sh.position_local ?? sh.position)} ({String(sh.lord_local ?? sh.lord)})
                       </div>
-                      <div className="text-[11px] text-[#6B4E3D]">{String(sh.significance)}</div>
+                      <div className="text-2xs text-[#6B4E3D]">{String(sh.significance)}</div>
                     </div>
                   ))}
                 </div>

@@ -210,7 +210,7 @@ export function ChooseYourZodiacSign({ className = "", onSelectSign, selectedSig
                 </span>
 
                 {/* Date Range (Exact InstaAstro Screenshot Style) */}
-                <span className="text-[10px] sm:text-[11px] text-stone-500 font-medium mt-0.5 whitespace-nowrap">
+                <span className="text-3xs sm:text-2xs text-stone-500 font-medium mt-0.5 whitespace-nowrap">
                   {sign.dates}
                 </span>
               </div>

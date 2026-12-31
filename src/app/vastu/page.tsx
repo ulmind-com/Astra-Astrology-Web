@@ -355,7 +355,7 @@ export default function VastuPage() {
           />
 
           <div className="relative z-10 max-w-2xl space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-bold text-amber-900">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-2xs font-bold text-amber-900">
               <Sparkles className="size-3 text-amber-600" />
               <span>{t.badge}</span>
             </div>
@@ -516,7 +516,7 @@ export default function VastuPage() {
                     className="w-full h-2 bg-muted rounded-lg appearance-none cursor-pointer accent-brand-500"
                   />
 
-                  <div className="flex justify-between text-[11px] text-muted-foreground font-mono">
+                  <div className="flex justify-between text-2xs text-muted-foreground font-mono">
                     <span>0° N (North)</span>
                     <span>90° E (East)</span>
                     <span>180° S (South)</span>
@@ -533,7 +533,7 @@ export default function VastuPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {roomsForType.map((item) => (
                       <div key={item.id} className="p-3 bg-surface rounded-xl border border-border/80 space-y-1.5">
-                        <label className="block text-xs font-semibold text-foreground truncate">{item.label}</label>
+                        <label className="text-xs font-semibold text-foreground line-clamp-2">{item.label}</label>
                         <select
                           value={placements[item.id] || "N"}
                           onChange={(e) => setPlacements({ ...placements, [item.id]: e.target.value })}
@@ -561,7 +561,7 @@ export default function VastuPage() {
                         <button
                           type="button"
                           onClick={() => setCuts([])}
-                          className="text-[11px] font-semibold text-amber-600 hover:underline cursor-pointer"
+                          className="text-2xs font-semibold text-amber-600 hover:underline cursor-pointer"
                         >
                           {language === "bn" ? "রিসেট" : language === "hi" ? "रीसेट" : "Reset"}
                         </button>
@@ -579,7 +579,7 @@ export default function VastuPage() {
                                 prev.includes(z.code) ? prev.filter((x) => x !== z.code) : [...prev, z.code]
                               )
                             }
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-lg text-2xs font-bold border transition-all cursor-pointer ${
                               active
                                 ? "bg-rose-500 text-white border-rose-600"
                                 : "bg-surface-muted/50 text-muted-foreground border-border/80 hover:text-foreground"
@@ -631,7 +631,7 @@ export default function VastuPage() {
                         {language === "bn" ? "বর্ধিত জোন (Extended Corners)" : language === "hi" ? "बढ़े हुए ज़ोन (Extensions)" : "Extended Plot Zones (Optional)"}
                       </span>
                       {extensions.length > 0 && (
-                        <button type="button" onClick={() => setExtensions([])} className="text-[11px] font-semibold text-amber-600 hover:underline cursor-pointer">
+                        <button type="button" onClick={() => setExtensions([])} className="text-2xs font-semibold text-amber-600 hover:underline cursor-pointer">
                           {language === "bn" ? "রিসেট" : language === "hi" ? "रीसेट" : "Reset"}
                         </button>
                       )}
@@ -648,7 +648,7 @@ export default function VastuPage() {
                                 prev.includes(z.code) ? prev.filter((x) => x !== z.code) : [...prev, z.code]
                               )
                             }
-                            className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                            className={`px-2.5 py-1 rounded-lg text-2xs font-bold border transition-all cursor-pointer ${
                               active
                                 ? "bg-emerald-600 text-white border-emerald-700"
                                 : "bg-surface-muted/50 text-muted-foreground border-border/80 hover:text-foreground"
@@ -727,7 +727,7 @@ export default function VastuPage() {
                         ? "इंटरैक्टिव 16-ज़ोन फ़्लोर-प्लान व दीवार रंग ग्रिड (ज़ोन चुनें)"
                         : "Interactive 16-Zone Floor-Plan Grid & Wall Color Checker (Tap any zone)"}
                     </span>
-                    <span className="text-[11px] font-mono text-amber-700 dark:text-amber-300 font-bold">
+                    <span className="text-2xs font-mono text-amber-700 dark:text-amber-300 font-bold">
                       Active: {selectedGridZone}
                     </span>
                   </div>
@@ -752,16 +752,16 @@ export default function VastuPage() {
                               : "bg-surface border-border/80 hover:bg-surface-muted/50"
                           }`}
                         >
-                          <div className="flex items-center justify-between text-[11px] font-bold">
+                          <div className="flex items-center justify-between text-2xs font-bold">
                             <span>{z.code}</span>
-                            {isCut && <span className="text-rose-600 text-[9px]">CUT</span>}
-                            {!isCut && isExt && <span className="text-emerald-600 text-[9px]">EXT</span>}
+                            {isCut && <span className="text-rose-600 text-4xs">CUT</span>}
+                            {!isCut && isExt && <span className="text-emerald-600 text-4xs">EXT</span>}
                           </div>
-                          <div className="text-[9px] text-muted-foreground truncate">
+                          <div className="text-4xs text-muted-foreground line-clamp-2">
                             {assigned.length ? assigned.join(", ") : "—"}
                           </div>
                           {zColor && (
-                            <div className="text-[9px] font-semibold text-amber-700 dark:text-amber-300 uppercase">
+                            <div className="text-4xs font-semibold text-amber-700 dark:text-amber-300 uppercase">
                               {zColor}
                             </div>
                           )}
@@ -794,7 +794,7 @@ export default function VastuPage() {
                             return next;
                           })
                         }
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-semibold border cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-md text-2xs font-semibold border cursor-pointer ${
                           (zoneColors[selectedGridZone] || "") === col.id
                             ? "bg-brand-500 text-brand-foreground border-brand-500"
                             : "bg-surface border-border text-muted-foreground"
@@ -826,7 +826,7 @@ export default function VastuPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2 border-t border-border/60">
                       {extendedHouseholdRooms.map((item) => (
                         <div key={item.id} className="p-2.5 bg-surface-muted/30 rounded-xl border border-border/70 space-y-1">
-                          <label className="block text-[11px] font-semibold text-foreground truncate">{item.label}</label>
+                          <label className="text-2xs font-semibold text-foreground line-clamp-2">{item.label}</label>
                           <select
                             value={placements[item.id] || ""}
                             onChange={(e) => setPlacements({ ...placements, [item.id]: e.target.value })}
@@ -937,7 +937,7 @@ export default function VastuPage() {
                       <span className="text-2xl font-serif font-black text-foreground">
                         {auditResult.overall_score}
                       </span>
-                      <span className="text-[10px] text-muted-foreground">/100</span>
+                      <span className="text-3xs text-muted-foreground">/100</span>
                     </div>
                   </div>
                 </div>
@@ -976,7 +976,7 @@ export default function VastuPage() {
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-sm text-foreground">{ev.category_name}</span>
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            className={`px-2 py-0.5 rounded text-3xs font-bold ${
                               ev.rating === "Excellent"
                                 ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20"
                                 : ev.rating === "Good"
@@ -995,7 +995,7 @@ export default function VastuPage() {
                         <p className="text-xs text-foreground/80 leading-relaxed">{ev.impact_bn}</p>
 
                         {ev.remedy_bn && (
-                          <div className="pt-2 border-t border-border/80 text-[11px] space-y-1">
+                          <div className="pt-2 border-t border-border/80 text-2xs space-y-1">
                             <div>
                               <span className="font-bold text-amber-600 dark:text-amber-400">
                                 {t.remedyLabel}
@@ -1043,8 +1043,8 @@ export default function VastuPage() {
                               {item.points}/{item.max_points}
                             </span>
                           </div>
-                          <p className="text-[11px] font-medium text-muted-foreground">{item.placed}</p>
-                          <p className="text-[11px] text-foreground/80">{item.note}</p>
+                          <p className="text-2xs font-medium text-muted-foreground">{item.placed}</p>
+                          <p className="text-2xs text-foreground/80">{item.note}</p>
                         </div>
                       ))}
                     </div>
@@ -1197,23 +1197,23 @@ export default function VastuPage() {
                   <div className="text-xs text-muted-foreground">
                     {z.element_bn} • {z.dosha}
                   </div>
-                  <div className="text-[11px] text-foreground/80">
+                  <div className="text-2xs text-foreground/80">
                     <span className="font-semibold text-muted-foreground">
                       {t.organLabel}
                     </span>{" "}
                     {z.body_organs}
                   </div>
-                  <div className="text-[11px] text-foreground/80">
+                  <div className="text-2xs text-foreground/80">
                     <span className="font-semibold text-muted-foreground">
                       {t.aspectLabel}
                     </span>{" "}
                     {z.life_aspect}
                   </div>
-                  <div className="pt-2 border-t border-border/80 text-[10px] space-y-1">
-                    <div className="text-emerald-600 dark:text-emerald-400 truncate">
+                  <div className="pt-2 border-t border-border/80 text-3xs space-y-1">
+                    <div className="text-emerald-600 dark:text-emerald-400 line-clamp-2">
                       {t.colorsLabel} {z.self_colors.join(", ")}
                     </div>
-                    <div className="text-red-500 truncate">
+                    <div className="text-red-500 line-clamp-2">
                       {t.avoidColorsLabel} {z.destructive_colors.join(", ")}
                     </div>
                   </div>
@@ -1273,7 +1273,7 @@ export default function VastuPage() {
                       <div key={d.devta_id} className="card-surface p-4 rounded-xl border border-border/80 space-y-1.5 text-xs">
                         <div className="flex items-center justify-between">
                           <span className="font-bold text-sm text-foreground">{d.name}</span>
-                          <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold text-[10px]">
+                          <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold text-3xs">
                             {d.zone} · {d.pada_code}
                           </span>
                         </div>
@@ -1313,7 +1313,7 @@ export default function VastuPage() {
                       <h4 className="font-bold text-sm text-foreground">{th.name}</h4>
                       <p className="text-amber-800 dark:text-amber-200 font-semibold">{th.focus}</p>
                       <p className="text-foreground/85 leading-relaxed">{th.application}</p>
-                      <p className="text-[11px] text-rose-600 dark:text-rose-400">⚠ {th.caution}</p>
+                      <p className="text-2xs text-rose-600 dark:text-rose-400">⚠ {th.caution}</p>
                     </div>
                   ))}
                 </div>
@@ -1396,10 +1396,10 @@ export default function VastuPage() {
                     </div>
                     <h4 className="text-sm font-bold text-foreground">{rem.title_bn}</h4>
                     <p className="text-xs text-foreground/80 leading-relaxed">{rem.action_bn}</p>
-                    <div className="flex items-center justify-between text-[11px] text-amber-600 dark:text-amber-400 font-medium pt-2 border-t border-border/80">
+                    <div className="flex items-center justify-between text-2xs text-amber-600 dark:text-amber-400 font-medium pt-2 border-t border-border/80">
                       <span>{t.requiredItemLabel} {rem.item_required}</span>
                       {rem.source && rem.source !== "catalog" && (
-                        <span className="font-mono text-[10px] text-muted-foreground">#{rem.source}</span>
+                        <span className="font-mono text-3xs text-muted-foreground">#{rem.source}</span>
                       )}
                     </div>
                   </div>

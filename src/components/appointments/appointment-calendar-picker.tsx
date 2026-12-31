@@ -395,11 +395,11 @@ export function AppointmentCalendarPicker({
                 {weekRangeLabel}
               </span>
               <span className="hidden sm:inline-block size-1 rounded-full bg-amber-500" />
-              <span className="hidden sm:inline-block text-[11px] font-bold text-amber-900/70 uppercase tracking-wider">
+              <span className="hidden sm:inline-block text-2xs font-bold text-amber-900/70 uppercase tracking-wider">
                 {t.selectDate}
               </span>
             </div>
-            <p className="text-[11px] font-medium text-stone-500">
+            <p className="text-2xs font-medium text-stone-500">
               {t.weekdaysFull[selectedDate.getDay()]},{" "}
               {t.months[selectedDate.getMonth()]} {selectedDate.getDate()},{" "}
               {selectedDate.getFullYear()}
@@ -511,7 +511,7 @@ export function AppointmentCalendarPicker({
                   {/* Day Name */}
                   <span
                     className={cn(
-                      "text-[10px] sm:text-[11px] font-black uppercase tracking-wider",
+                      "text-3xs sm:text-2xs font-black uppercase tracking-wider",
                       isSelected ? "text-amber-100" : "text-stone-400 group-hover:text-amber-700"
                     )}
                   >
@@ -526,7 +526,7 @@ export function AppointmentCalendarPicker({
                   {/* Month Name */}
                   <span
                     className={cn(
-                      "text-[10px] font-bold uppercase",
+                      "text-3xs font-bold uppercase",
                       isSelected ? "text-amber-100" : "text-stone-500"
                     )}
                   >
@@ -537,7 +537,7 @@ export function AppointmentCalendarPicker({
                   {item.isToday && (
                     <span
                       className={cn(
-                        "absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-full px-2 py-0.5 text-[8.5px] font-black uppercase tracking-wider shadow-sm ring-1 ring-white/80",
+                        "absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-full px-2 py-0.5 text-5xs font-black uppercase tracking-wider shadow-sm ring-1 ring-white/80",
                         isSelected
                           ? "bg-white text-amber-950 font-black"
                           : "bg-gradient-to-r from-amber-500 to-orange-500 text-white"
@@ -550,7 +550,7 @@ export function AppointmentCalendarPicker({
                   {item.isTomorrow && (
                     <span
                       className={cn(
-                        "absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-full px-2 py-0.5 text-[8.5px] font-black uppercase tracking-wider shadow-sm ring-1 ring-white/80",
+                        "absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 whitespace-nowrap rounded-full px-2 py-0.5 text-5xs font-black uppercase tracking-wider shadow-sm ring-1 ring-white/80",
                         isSelected
                           ? "bg-white text-amber-950 font-black"
                           : "bg-sky-600 text-white"
@@ -650,7 +650,7 @@ export function AppointmentCalendarPicker({
                 <span
                   key={dayName}
                   className={cn(
-                    "text-[11px] font-black uppercase tracking-wider py-1",
+                    "text-2xs font-black uppercase tracking-wider py-1",
                     idx === 0 || idx === 6 ? "text-amber-700" : "text-stone-400"
                   )}
                 >
@@ -696,7 +696,7 @@ export function AppointmentCalendarPicker({
                     {item.isToday && (
                       <span
                         className={cn(
-                          "text-[8px] font-black uppercase tracking-tight -mt-0.5",
+                          "text-5xs font-black uppercase tracking-tight -mt-0.5",
                           isSelected ? "text-amber-100" : "text-amber-600"
                         )}
                       >

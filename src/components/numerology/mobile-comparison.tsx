@@ -241,7 +241,7 @@ export function MobileComparisonSection({
                   <Trophy className="size-6" />
                 </div>
                 <div>
-                  <span className="text-[11px] font-bold text-brand-700 dark:text-brand-300 uppercase tracking-wider">
+                  <span className="text-2xs font-bold text-brand-700 dark:text-brand-300 uppercase tracking-wider">
                     {t.winnerTitle}
                   </span>
                   <div className="text-xl sm:text-2xl font-mono font-black text-foreground">
@@ -285,12 +285,12 @@ export function MobileComparisonSection({
                           {item.mobile_number}
                         </span>
                         {isBest && (
-                          <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-500 text-ink-950">
+                          <span className="px-1.5 py-0.5 rounded text-3xs font-bold bg-brand-500 text-ink-950">
                             Best
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] text-muted-foreground mt-0.5">
+                      <div className="text-2xs text-muted-foreground mt-0.5">
                         {item.compound_quality}
                       </div>
                     </div>
@@ -299,7 +299,7 @@ export function MobileComparisonSection({
                       <div className="text-lg font-serif font-black text-brand-600">
                         {item.single_digit}
                       </div>
-                      <span className="text-[10px] font-mono text-muted-foreground">
+                      <span className="text-3xs font-mono text-muted-foreground">
                         {t.totalSum} {item.compound_number}
                       </span>
                     </div>
@@ -327,7 +327,7 @@ export function MobileComparisonSection({
 
                   {/* Pair Breakdown */}
                   <div className="space-y-1.5 text-xs border-t border-border/60 pt-2.5">
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-2xs">
                       <span className="text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-1">
                         <CheckCircle2 className="size-3" /> {t.positivePairs(item.positive_pairs.length)}
                       </span>
@@ -336,7 +336,7 @@ export function MobileComparisonSection({
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px]">
+                    <div className="flex items-center justify-between text-2xs">
                       <span className="text-rose-700 dark:text-rose-300 font-semibold flex items-center gap-1">
                         <ShieldAlert className="size-3" /> {t.negativePairs(item.negative_pairs.length)}
                       </span>
@@ -346,7 +346,7 @@ export function MobileComparisonSection({
                     </div>
                   </div>
 
-                  <p className="text-[11px] text-muted-foreground leading-relaxed border-t border-border/50 pt-2">
+                  <p className="text-2xs text-muted-foreground leading-relaxed border-t border-border/50 pt-2">
                     {item.verdict_bn}
                   </p>
                 </div>

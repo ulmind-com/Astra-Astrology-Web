@@ -564,7 +564,7 @@ export default function DevoteePujaVideoRoomPage() {
           { id: "aarti", label: "পুষ্পাঞ্জলি ও আশীর্বাদ গ্রহণ" },
         ]}
         leftExtra={
-          <div className="space-y-1 text-[11px] text-emerald-100/80">
+          <div className="space-y-1 text-2xs text-emerald-100/80">
             <p><span className="text-emerald-300 font-bold">সংকল্প নাম:</span> {booking.sankalpa_name}</p>
             <p><span className="text-emerald-300 font-bold">গোত্র:</span> {booking.sankalpa_gotra || "Kashyapa"}</p>
           </div>

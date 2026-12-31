@@ -653,7 +653,7 @@ function AppointmentsContent() {
 
               {bookableAstrologers.length > 1 && (
                 <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                  <span className="text-[11px] font-bold text-slate-500 shrink-0">
+                  <span className="text-2xs font-bold text-slate-500 shrink-0">
                     {language === "bn" ? "জ্যোতিষী পরিবর্তন:" : "Switch:"}
                   </span>
                   {bookableAstrologers.map((astro) => (
@@ -691,7 +691,7 @@ function AppointmentsContent() {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                     <span className="relative inline-flex rounded-full size-2 bg-emerald-500"></span>
                   </span>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800">
+                  <span className="text-3xs font-black uppercase tracking-wider text-emerald-800">
                     {language === "bn" ? "লাইভ বুকিং ম্যাট্রিক্স" : "Live Booking Matrix"}
                   </span>
                 </div>
@@ -713,7 +713,7 @@ function AppointmentsContent() {
             {bookableAstrologers.length > 1 && (
               <div className="space-y-2.5 pt-1">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-950/70 flex items-center gap-1.5">
+                  <span className="text-2xs font-bold uppercase tracking-wider text-amber-950/70 flex items-center gap-1.5">
                     <Users className="size-3.5 text-amber-600" />
                     <span>Select Master Astrologer ({bookableAstrologers.length} Available)</span>
                   </span>
@@ -749,7 +749,7 @@ function AppointmentsContent() {
                         </div>
                         <div className="text-left">
                           <p className="truncate max-w-[150px] font-bold tracking-tight">{astro.display_name}</p>
-                          <p className={cn("text-[10px] font-semibold", isSelected ? "text-amber-100" : "text-amber-700")}>
+                          <p className={cn("text-3xs font-semibold", isSelected ? "text-amber-100" : "text-amber-700")}>
                             ₹{rupees(astro.appointment.price_paise)} / {astro.appointment.block_minutes}m
                           </p>
                         </div>
@@ -775,7 +775,7 @@ function AppointmentsContent() {
                             ? "আপনার একটি সক্রিয় অ্যাপয়েন্টমেন্ট ইতোমধ্যে সংরক্ষিত রয়েছে"
                             : "You Have an Active Appointment Scheduled"}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-950 border border-amber-500/40">
+                        <span className="px-2.5 py-0.5 rounded-full text-3xs font-black uppercase tracking-wider bg-amber-500/20 text-amber-950 border border-amber-500/40">
                           {language === "bn" ? "নীতিমালা: ১টি সক্রিয় সেশন সীমা" : "Policy: Max 1 Active Booking"}
                         </span>
                       </div>
@@ -828,7 +828,7 @@ function AppointmentsContent() {
                         <h2 className="font-display text-lg sm:text-3xl font-black tracking-tight text-slate-900 leading-tight">
                           {selectedAstrologer.display_name}
                         </h2>
-                        <span className="rounded-full bg-gradient-to-r from-amber-500/15 to-orange-500/15 border border-amber-500/30 px-2 sm:px-3 py-0.5 text-[11px] sm:text-xs font-bold text-amber-950 flex items-center gap-1 shadow-2xs">
+                        <span className="rounded-full bg-gradient-to-r from-amber-500/15 to-orange-500/15 border border-amber-500/30 px-2 sm:px-3 py-0.5 text-2xs sm:text-xs font-bold text-amber-950 flex items-center gap-1 shadow-2xs">
                           <Sparkles className="size-3 text-amber-600" />
                           <span>{SKILL_LABELS[selectedAstrologer.skills[0] || "vedic_astrology"]}</span>
                         </span>
@@ -866,7 +866,7 @@ function AppointmentsContent() {
                   {/* Consultation Mode & Fee Summary */}
                   <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-100">
                     <div className="text-left lg:text-right space-y-0.5">
-                      <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                      <p className="text-2xs font-bold uppercase tracking-wider text-slate-400">
                         Consultation Session Rate
                       </p>
                       <p className="font-display text-3xl font-black text-slate-900 tabular-nums">
@@ -908,11 +908,11 @@ function AppointmentsContent() {
                               ? "জ্যোতিষী বর্তমানে জরুরি ব্রহ্ম বিরতিতে (Brahma Pause) আছেন"
                               : "Astrologer is on Emergency Brahma Pause"}
                           </h4>
-                          <span className="rounded-full bg-amber-600 px-2 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
+                          <span className="rounded-full bg-amber-600 px-2 py-0.5 text-3xs font-bold text-white uppercase tracking-wider">
                             {language === "bn" ? "জরুরি বিরতি" : "Emergency Break"}
                           </span>
                         </div>
-                        <p className="text-[11px] text-stone-700 leading-relaxed font-medium">
+                        <p className="text-2xs text-stone-700 leading-relaxed font-medium">
                           {language === "bn"
                             ? `পণ্ডিতজি জরুরি ব্যক্তিগত বা আধ্যাত্মিক কারণে সাময়িক বিরতিতে আছেন${pauseReason ? ` ("${pauseReason}")` : ""}। পুনরায় সক্রিয় হবেন: ${pauseUntil ? new Date(pauseUntil).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" }) : "শীঘ্রই"}। এই বিরতিকালীন স্লটগুলো স্বয়ংক্রিয়ভাবে শিল্ডেড রাখা হয়েছে, আপনি বিরতির পরের উন্মুক্ত স্লট বেছে নিতে পারেন।`
                             : `The astrologer has activated an emergency pause${pauseReason ? ` ("${pauseReason}")` : ""}. Resuming schedule around ${pauseUntil ? new Date(pauseUntil).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" }) : "soon"}. Slots during this period are shielded; please select an open slot after this pause.`}
@@ -951,7 +951,7 @@ function AppointmentsContent() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 rounded-3xl border border-amber-900/10 bg-white/95 backdrop-blur-md p-5 sm:p-6 shadow-[0_10px_30px_rgba(0,0,0,0.03)] ring-1 ring-amber-400/10">
             {/* Session Duration Selector */}
             <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <span className="text-2xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                 <Clock className="size-3.5 text-amber-600" />
                 <span>Select Consultation Duration</span>
               </span>
@@ -978,12 +978,12 @@ function AppointmentsContent() {
                       )}
                     >
                       <span>{dur.label}</span>
-                      <span className={cn("text-[10px] font-bold", isSelected ? "text-amber-400" : "text-amber-700")}>
+                      <span className={cn("text-3xs font-bold", isSelected ? "text-amber-400" : "text-amber-700")}>
                         ₹{rupees(price)}
                       </span>
                       {dur.highlight && (
                         <span className={cn(
-                          "rounded-full px-1.5 py-0.2 text-[9px] uppercase font-black",
+                          "rounded-full px-1.5 py-0.2 text-4xs uppercase font-black",
                           isSelected ? "bg-amber-500 text-slate-900" : "bg-amber-100 text-amber-900",
                         )}>
                           Popular
@@ -997,7 +997,7 @@ function AppointmentsContent() {
 
             {/* Time of Day & Auspicious Filter */}
             <div className="space-y-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <span className="text-2xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                 <Sparkles className="size-3.5 text-amber-600" />
                 <span>Filter By Showtimes & Vedic Muhurat</span>
               </span>
@@ -1154,7 +1154,7 @@ function AppointmentsContent() {
                           {dayView.auspicious_transit.primary_event}
                         </span>
                       </div>
-                      <span className="rounded-full bg-amber-200/90 border border-amber-400 px-2.5 py-0.5 text-[11px] font-black text-amber-950">
+                      <span className="rounded-full bg-amber-200/90 border border-amber-400 px-2.5 py-0.5 text-2xs font-black text-amber-950">
                         🔥 {dayView.auspicious_transit.remedial_demand_surge || "১০x প্রতিকার চাহিদা"}
                       </span>
                     </div>
@@ -1167,13 +1167,13 @@ function AppointmentsContent() {
 
                     {dayView.auspicious_transit.recommended_remedies && dayView.auspicious_transit.recommended_remedies.length > 0 && (
                       <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                        <span className="text-[11px] font-bold text-amber-950 mr-1">
+                        <span className="text-2xs font-bold text-amber-950 mr-1">
                           {language === "bn" ? "অনুকূল প্রতিকার:" : "Remedy Focus:"}
                         </span>
                         {dayView.auspicious_transit.recommended_remedies.map((remedy: string, idx: number) => (
                           <span
                             key={idx}
-                            className="rounded-full bg-white/90 border border-amber-300 px-2.5 py-0.5 text-[10.5px] font-bold text-amber-900 shadow-2xs"
+                            className="rounded-full bg-white/90 border border-amber-300 px-2.5 py-0.5 text-3xs font-bold text-amber-900 shadow-2xs"
                           >
                             ✨ {remedy}
                           </span>
@@ -1217,7 +1217,7 @@ function AppointmentsContent() {
                         <Sunset className="size-4 text-amber-600" />
                         <span>Evening Peak Sessions · সন্ধ্যা (05:00 PM – 09:00 PM)</span>
                       </div>
-                      <span className="rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-950 text-[10px] font-black px-2.5 py-0.5 border border-amber-400/40">
+                      <span className="rounded-full bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-950 text-3xs font-black px-2.5 py-0.5 border border-amber-400/40">
                         High Demand Window 🔥
                       </span>
                     </div>
@@ -1306,7 +1306,7 @@ function AppointmentsContent() {
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                       <span className="relative inline-flex rounded-full size-2 bg-emerald-500"></span>
                     </span>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-800">
+                    <span className="text-3xs font-black uppercase tracking-wider text-emerald-800">
                       {language === "bn" ? "লাইভ জ্যোতিষী চেম্বার" : "Live Astrologer Chamber"}
                     </span>
                   </div>
@@ -1420,7 +1420,7 @@ function AppointmentsContent() {
                               ? "আপনার একটি সক্রিয় অ্যাপয়েন্টমেন্ট ইতোমধ্যে সংরক্ষিত রয়েছে"
                               : "You Have an Active Appointment Scheduled"}
                           </span>
-                          <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-950 border border-amber-500/40">
+                          <span className="px-2.5 py-0.5 rounded-full text-3xs font-black uppercase tracking-wider bg-amber-500/20 text-amber-950 border border-amber-500/40">
                             {language === "bn" ? "নীতিমালা: ১টি সক্রিয় সেশন সীমা" : "Policy: Max 1 Active Booking"}
                           </span>
                         </div>
@@ -1516,7 +1516,7 @@ function AppointmentsContent() {
                                   <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 truncate">
                                     {astro.display_name}
                                   </h3>
-                                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 text-3xs font-bold text-amber-900">
                                     <ShieldCheck className="size-3 text-amber-600" />
                                     <span>{language === "bn" ? "যাচাইকৃত" : "Verified"}</span>
                                   </span>
@@ -1555,19 +1555,19 @@ function AppointmentsContent() {
                                 {astro.skills.slice(0, 3).map((sk) => (
                                   <span
                                     key={sk}
-                                    className="rounded-lg bg-amber-50 border border-amber-200/60 px-2 py-0.5 text-[11px] font-medium text-amber-900"
+                                    className="rounded-lg bg-amber-50 border border-amber-200/60 px-2 py-0.5 text-2xs font-medium text-amber-900"
                                   >
                                     {SKILL_LABELS[sk] || sk}
                                   </span>
                                 ))}
                                 {astro.skills.length > 3 && (
-                                  <span className="rounded-lg bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">
+                                  <span className="rounded-lg bg-slate-100 px-1.5 py-0.5 text-3xs font-semibold text-slate-600">
                                     +{astro.skills.length - 3}
                                   </span>
                                 )}
                               </div>
 
-                              <p className="text-[11px] text-slate-500 truncate flex items-center gap-1">
+                              <p className="text-2xs text-slate-500 truncate flex items-center gap-1">
                                 <Languages className="size-3 text-amber-600 shrink-0" />
                                 <span>{astro.languages?.join(", ") || "English, Hindi, Bengali"}</span>
                               </p>
@@ -1579,11 +1579,11 @@ function AppointmentsContent() {
                             <div>
                               <p className="font-display text-lg font-black text-slate-900 tabular-nums">
                                 ₹{rupees(astro.appointment.price_paise)}
-                                <span className="text-[11px] font-normal text-slate-500 ml-1">
+                                <span className="text-2xs font-normal text-slate-500 ml-1">
                                   / {astro.appointment.block_minutes || 30}m
                                 </span>
                               </p>
-                              <p className="text-[10px] font-semibold text-emerald-700">
+                              <p className="text-3xs font-semibold text-emerald-700">
                                 ~₹{perMin}/min · Video Chamber
                               </p>
                             </div>
@@ -1667,7 +1667,7 @@ function AppointmentsContent() {
                     <h4 className="font-display font-bold text-slate-900 text-sm sm:text-base truncate">
                       {selectedAstrologer.display_name}
                     </h4>
-                    <span className="rounded-full bg-amber-500/15 text-amber-950 px-2 py-0.5 text-[10px] font-black uppercase">
+                    <span className="rounded-full bg-amber-500/15 text-amber-950 px-2 py-0.5 text-3xs font-black uppercase">
                       {minutes} mins session
                     </span>
                   </div>
@@ -1691,7 +1691,7 @@ function AppointmentsContent() {
               {/* Right: Price & Grand Action Button */}
               <div className="flex items-center gap-5 w-full sm:w-auto justify-between sm:justify-end">
                 <div className="text-left sm:text-right">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Consultation Fee</p>
+                  <p className="text-3xs font-bold uppercase tracking-wider text-slate-400">Total Consultation Fee</p>
                   <p className="font-display text-xl sm:text-2xl font-black text-slate-900 tabular-nums">
                     ₹{rupees(computedPricePaise)}
                   </p>
@@ -1738,7 +1738,7 @@ function AppointmentsContent() {
                   <h4 className="font-display font-bold text-sm text-slate-900 truncate">
                     {selectedAstrologer.display_name}
                   </h4>
-                  <p className="text-[11px] text-slate-600">
+                  <p className="text-2xs text-slate-600">
                     {SKILL_LABELS[selectedAstrologer.skills[0] || "vedic_astrology"]} · {selectedAstrologer.experience_years} years experience
                   </p>
                 </div>
@@ -1746,7 +1746,7 @@ function AppointmentsContent() {
                   <p className="font-display text-base font-black text-slate-900">
                     ₹{rupees(quote?.price_paise ?? computedPricePaise)}
                   </p>
-                  <p className="text-[10px] text-slate-500">{minutes} minutes</p>
+                  <p className="text-3xs text-slate-500">{minutes} minutes</p>
                 </div>
               </div>
 
@@ -1764,12 +1764,12 @@ function AppointmentsContent() {
                           : "Instant Priority Tatkal Window"}
                       </span>
                     </div>
-                    <span className="rounded-full bg-amber-200/90 border border-amber-400 px-2 py-0.5 text-[10px] font-black uppercase text-amber-950">
+                    <span className="rounded-full bg-amber-200/90 border border-amber-400 px-2 py-0.5 text-3xs font-black uppercase text-amber-950">
                       {quote.tatkal_multiplier ? `${quote.tatkal_multiplier}x Rate` : "VIP"}
                     </span>
                   </div>
                   {dayView?.auspicious_transit?.is_auspicious_transit_day && (
-                    <p className="text-[11px] text-amber-800 leading-tight">
+                    <p className="text-2xs text-amber-800 leading-tight">
                       👑 {dayView.auspicious_transit.primary_event} উপলক্ষে উচ্চ চাহিদার দিন। ১০x গ্রহীয় ফলদায়ক প্রতিকারের জন্য এই ভিআইপি স্লট প্রযোজ্য।
                     </p>
                   )}
@@ -1796,7 +1796,7 @@ function AppointmentsContent() {
                         {language === "bn" ? "চোঘড়িয়া মুহূর্ত" : "Choghadiya Muhurat"}
                       </span>
                     </span>
-                    <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-[10px] uppercase font-bold text-amber-800">
+                    <span className="rounded-full bg-amber-500/20 px-2 py-0.5 text-3xs uppercase font-bold text-amber-800">
                       {selectedSlotMuhurat.quality === "super_auspicious" || selectedSlotMuhurat.quality === "auspicious"
                         ? "⭐️ পরম শুভ সময়"
                         : selectedSlotMuhurat.is_rahu_kaal
@@ -1804,7 +1804,7 @@ function AppointmentsContent() {
                         : "সাধারণ মুহূর্ত"}
                     </span>
                   </div>
-                  <p className="text-[11px] opacity-90 leading-relaxed">
+                  <p className="text-2xs opacity-90 leading-relaxed">
                     {language === "bn" ? selectedSlotMuhurat.descriptionBn : selectedSlotMuhurat.descriptionEn}
                   </p>
                 </div>
@@ -1812,13 +1812,13 @@ function AppointmentsContent() {
 
               {/* Consultation Focus Pillar Selector */}
               <div>
-                <label className="block text-[11px] font-bold text-slate-900 mb-1.5 flex items-center justify-between">
+                <label className="block text-2xs font-bold text-slate-900 mb-1.5 flex items-center justify-between">
                   <span>
                     {language === "bn"
                       ? "পরামর্শের প্রধান বিষয় (Consultation Focus Pillar)"
                       : "Consultation Focus Pillar"}
                   </span>
-                  <span className="text-[10px] text-amber-600 font-semibold">*Required</span>
+                  <span className="text-3xs text-amber-600 font-semibold">*Required</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {CONSULTATION_PILLARS.map((p) => {
@@ -1841,7 +1841,7 @@ function AppointmentsContent() {
                           <span>{p.icon}</span>
                           <span className="truncate">{title}</span>
                         </div>
-                        <span className="text-[10px] line-clamp-1 mt-0.5 text-slate-500">
+                        <span className="text-3xs line-clamp-1 mt-0.5 text-slate-500">
                           {desc}
                         </span>
                       </button>
@@ -1853,7 +1853,7 @@ function AppointmentsContent() {
               {/* Birth Details Snapshot for Kundli pre-reading */}
               <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-slate-900 flex items-center gap-1.5">
+                  <span className="text-2xs font-bold text-slate-900 flex items-center gap-1.5">
                     <Compass className="size-3.5 text-amber-600" />
                     <span>
                       {language === "bn"
@@ -1861,14 +1861,14 @@ function AppointmentsContent() {
                         : "Birth Details for Kundli Preparation (Optional)"}
                     </span>
                   </span>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-3xs text-slate-400">
                     {language === "bn" ? "জ্যোতিষীর আগাম বিশ্লেষণের জন্য" : "For astrologer pre-analysis"}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   <div>
-                    <label className="text-[10px] font-medium text-slate-500 block mb-1">
+                    <label className="text-3xs font-medium text-slate-500 block mb-1">
                       {language === "bn" ? "জন্ম তারিখ (Date of Birth)" : "Date of Birth"}
                     </label>
                     <KundliDateInput
@@ -1878,7 +1878,7 @@ function AppointmentsContent() {
                     />
                   </div>
                   <div>
-                    <label className="text-[10px] font-medium text-slate-500 block mb-1">
+                    <label className="text-3xs font-medium text-slate-500 block mb-1">
                       {language === "bn" ? "জন্ম সময় (Time of Birth)" : "Time of Birth"}
                     </label>
                     <KundliTimeInput
@@ -1889,7 +1889,7 @@ function AppointmentsContent() {
                     />
                   </div>
                   <div className="sm:col-span-2">
-                    <label className="text-[10px] font-medium text-slate-500">
+                    <label className="text-3xs font-medium text-slate-500">
                       {language === "bn" ? "জন্মস্থান (City, State)" : "Place of Birth (City, State)"}
                     </label>
                     <input
@@ -1924,15 +1924,15 @@ function AppointmentsContent() {
                 {cosmicSynergy && (
                   <div className="rounded-xl border border-amber-300/80 bg-gradient-to-r from-amber-50 via-orange-50/50 to-amber-50 p-2.5 space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-amber-900 flex items-center gap-1.5">
+                      <span className="text-2xs font-bold text-amber-900 flex items-center gap-1.5">
                         <Sparkles className="size-3.5 text-amber-600" />
                         <span>মহাজাগতিক সংযোগ (Cosmic Resonance)</span>
                       </span>
-                      <span className="text-[10px] font-black text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full">
+                      <span className="text-3xs font-black text-amber-800 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full">
                         {cosmicSynergy.score}% {cosmicSynergy.harmony_tier}
                       </span>
                     </div>
-                    <p className="text-[10px] text-amber-800/80 leading-tight">
+                    <p className="text-3xs text-amber-800/80 leading-tight">
                       {(cosmicSynergy.resonance_factors || []).join(" • ")}
                     </p>
                   </div>
@@ -1950,7 +1950,7 @@ function AppointmentsContent() {
                     <div className="flex justify-between items-center text-slate-600">
                       <span className="flex items-center gap-1.5">
                         <span>Upfront Slot Deposit ({quote.commission_percent}%)</span>
-                        <span className="text-[10px] text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded font-semibold border border-amber-200/50">Debited now</span>
+                        <span className="text-3xs text-amber-800 bg-amber-50 px-1.5 py-0.5 rounded font-semibold border border-amber-200/50">Debited now</span>
                       </span>
                       <span className="font-bold text-amber-800 tabular-nums">
                         ₹{rupees(quote.deposit_paise)} · {quote.deposit_coins} coins
@@ -1960,7 +1960,7 @@ function AppointmentsContent() {
                     <div className="flex justify-between items-center text-slate-600">
                       <span className="flex items-center gap-1.5">
                         <span>Escrow Held Balance</span>
-                        <span className="text-[10px] text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded font-semibold border border-indigo-200/50">Blocked in escrow</span>
+                        <span className="text-3xs text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded font-semibold border border-indigo-200/50">Blocked in escrow</span>
                       </span>
                       <span className="font-bold text-indigo-900 tabular-nums">
                         ₹{rupees(quote.balance_due_paise)} · {quote.balance_due_coins ?? Math.max(0, (quote.total_coins || Math.round(quote.price_paise / 100)) - quote.deposit_coins)} coins
@@ -1975,7 +1975,7 @@ function AppointmentsContent() {
                     </div>
 
                     {/* Escrow & Grace Window Explanation Card */}
-                    <div className="mt-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 p-3 text-[11px] space-y-1.5 text-amber-950">
+                    <div className="mt-2.5 rounded-xl bg-amber-50/70 border border-amber-200/80 p-3 text-2xs space-y-1.5 text-amber-950">
                       <div className="flex items-center justify-between font-bold text-amber-900">
                         <span className="flex items-center gap-1">
                           <Clock className="size-3 text-amber-700" />
@@ -1983,11 +1983,11 @@ function AppointmentsContent() {
                             {language === "bn" ? "বাতিল ও রিফান্ড নীতিমালা" : "Cancellation & Escrow Policy"}
                           </span>
                         </span>
-                        <span className="text-[10px] bg-amber-200/70 px-2 py-0.5 rounded-full font-bold">
+                        <span className="text-3xs bg-amber-200/70 px-2 py-0.5 rounded-full font-bold">
                           {selectedAstrologer?.appointment?.cancellation_window_minutes ?? 30} mins grace window
                         </span>
                       </div>
-                      <p className="text-[10.5px] leading-relaxed text-amber-900/85">
+                      <p className="text-3xs leading-relaxed text-amber-900/85">
                         {language === "bn"
                           ? `বুকিংয়ের পর ${selectedAstrologer?.appointment?.cancellation_window_minutes ?? 30} মিনিটের মধ্যে আপনি নিজে বাতিল করলে ব্লক করা ব্যালেন্স কয়েন তৎক্ষণাৎ ফেরত পাবেন (আমানত কয়েন ফেরতযোগ্য নয়)। জ্যোতিষী বাতিল করলে সম্পূর্ণ ১০০% কয়েন রিফান্ড পাবেন। সেশন সম্পন্ন হলে ব্লক করা ব্যালেন্স রিলিজ হবে।`
                           : `The session balance is locked safely in escrow. If you cancel within ${selectedAstrologer?.appointment?.cancellation_window_minutes ?? 30} minutes after booking, your held coins are released back. If the astrologer cancels, 100% full refund is issued.`}
@@ -1999,7 +1999,7 @@ function AppointmentsContent() {
 
               {/* User Note / Questions */}
               <div>
-                <label className="block text-[11px] font-semibold text-slate-800 mb-1">
+                <label className="block text-2xs font-semibold text-slate-800 mb-1">
                   {language === "bn" ? "বিশেষ প্রশ্ন বা বিবরণ (ঐচ্ছিক)" : "Specific Questions / Notes (Optional)"}
                 </label>
                 <Textarea
@@ -2060,7 +2060,7 @@ function AppointmentsContent() {
                     <CheckCircle2 className="size-4 mr-1.5" />
                     {language === "bn" ? "বুকিং ও স্লট নিশ্চিত করুন" : "Confirm & Reserve Slot"}
                   </Button>
-                  <p className="mt-2 text-center text-[10px] text-slate-400">
+                  <p className="mt-2 text-center text-3xs text-slate-400">
                     Deposit is debited immediately and session balance is held safely in escrow.
                   </p>
                 </div>
@@ -2114,7 +2114,7 @@ function AppointmentsContent() {
         )}
       >
         {isTatkal && (
-          <span className="absolute -top-2.5 inset-x-1 flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 px-1.5 py-0.5 text-[8.5px] font-black uppercase text-white shadow-xs tracking-wider truncate">
+          <span className="absolute -top-2.5 inset-x-1 flex items-center justify-center gap-1 rounded-full bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 px-1.5 py-0.5 text-5xs font-black uppercase text-white shadow-xs tracking-wider truncate">
             <Zap className="size-2.5 fill-white shrink-0" />
             <span className="truncate">
               {dayView?.auspicious_transit?.badge_label
@@ -2130,7 +2130,7 @@ function AppointmentsContent() {
 
         <span
           className={cn(
-            "mt-1.5 rounded-full px-2 py-0.5 text-[9.5px] font-bold leading-none uppercase tracking-wider flex items-center gap-1 transition-colors",
+            "mt-1.5 rounded-full px-2 py-0.5 text-4xs font-bold leading-none uppercase tracking-wider flex items-center gap-1 transition-colors",
             isSelected
               ? "bg-white/20 text-white"
               : isTatkal
@@ -2149,7 +2149,7 @@ function AppointmentsContent() {
 
         <span
           className={cn(
-            "mt-2 text-[10px] font-bold tabular-nums",
+            "mt-2 text-3xs font-bold tabular-nums",
             isSelected
               ? "text-amber-100"
               : isTatkal

@@ -216,19 +216,19 @@ function PurohitsDirectoryContent() {
 
                       <div className="flex flex-col items-end gap-1">
                         {purohit.is_busy ? (
-                          <Badge tone="neutral" className="bg-amber-100 text-amber-900 border-amber-300 font-bold text-[11px]">
+                          <Badge tone="neutral" className="bg-amber-100 text-amber-900 border-amber-300 font-bold text-2xs">
                             🟡 অন্য পূজায় ব্যস্ত
                           </Badge>
                         ) : purohit.is_online ? (
-                          <Badge tone="neutral" className="bg-emerald-100 text-emerald-900 border-emerald-300 font-bold text-[11px] animate-pulse">
+                          <Badge tone="neutral" className="bg-emerald-100 text-emerald-900 border-emerald-300 font-bold text-2xs animate-pulse">
                             🟢 Live Available
                           </Badge>
                         ) : (
-                          <Badge tone="neutral" className="bg-stone-100 text-stone-500 border-stone-200 text-[10px]">
+                          <Badge tone="neutral" className="bg-stone-100 text-stone-500 border-stone-200 text-3xs">
                             ⚪ Offline
                           </Badge>
                         )}
-                        <span className="text-[11px] font-bold text-stone-500">
+                        <span className="text-2xs font-bold text-stone-500">
                           দক্ষিণা ₹{purohit.starting_price_inr} থেকে শুরু
                         </span>
                       </div>
@@ -272,7 +272,7 @@ function PurohitsDirectoryContent() {
 
                     {/* Languages */}
                     {purohit.languages?.length > 0 && (
-                      <div className="flex items-center gap-1.5 text-[11px] text-stone-500">
+                      <div className="flex items-center gap-1.5 text-2xs text-stone-500">
                         <Globe className="size-3 text-stone-400 shrink-0" />
                         <span className="truncate">{purohit.languages.join(", ")}</span>
                       </div>
@@ -280,7 +280,7 @@ function PurohitsDirectoryContent() {
 
                     {/* Available Pujas in Catalog */}
                     <div className="p-3 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-xs space-y-1.5">
-                      <div className="flex items-center justify-between font-bold text-amber-950 dark:text-amber-200 text-[11px]">
+                      <div className="flex items-center justify-between font-bold text-amber-950 dark:text-amber-200 text-2xs">
                         <span>পূজা ক্যাটালগ ({activePujas.length} টি পূজা)</span>
                         <span className="text-amber-700 dark:text-amber-400">দক্ষিণা ও সময়</span>
                       </div>
@@ -293,7 +293,7 @@ function PurohitsDirectoryContent() {
                           return (
                             <span
                               key={puja.id}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-[11px] font-medium ${
+                              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md border text-2xs font-medium ${
                                 matchesQuery
                                   ? "bg-amber-600 text-white border-amber-600 font-bold shadow-xs"
                                   : "bg-white dark:bg-stone-900 border-amber-200 dark:border-amber-800 text-stone-700 dark:text-stone-300"
@@ -307,7 +307,7 @@ function PurohitsDirectoryContent() {
                           );
                         })}
                         {activePujas.length > 3 && (
-                          <span className="text-[11px] text-amber-700 dark:text-amber-400 font-bold self-center">
+                          <span className="text-2xs text-amber-700 dark:text-amber-400 font-bold self-center">
                             +{activePujas.length - 3} আরও
                           </span>
                         )}

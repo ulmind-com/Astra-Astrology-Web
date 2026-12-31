@@ -131,7 +131,7 @@ function TransactionRow({ txn }: { txn: WalletTransaction }) {
           {modeBadge && (
             <span
               className={cn(
-                "inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-bold tracking-wide uppercase",
+                "inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-3xs font-bold tracking-wide uppercase",
                 modeBadge.cls,
               )}
             >
@@ -140,7 +140,7 @@ function TransactionRow({ txn }: { txn: WalletTransaction }) {
             </span>
           )}
         </div>
-        <p className="text-[11px] sm:text-xs text-muted-foreground truncate mt-0.5">
+        <p className="text-2xs sm:text-xs text-muted-foreground truncate mt-0.5">
           {formatDateTime(txn.created_at)}
           {consultation?.duration_seconds != null && consultation.duration_seconds > 0 && (
             ` · ${Math.max(1, Math.round(consultation.duration_seconds / 60))} mins`
@@ -161,7 +161,7 @@ function TransactionRow({ txn }: { txn: WalletTransaction }) {
           {isCredit ? "+" : "−"}
           {formatCoins(txn.amount_coins)}
         </p>
-        <p className="text-[11px] sm:text-xs text-muted-foreground tabular-nums">
+        <p className="text-2xs sm:text-xs text-muted-foreground tabular-nums">
           {formatCoins(txn.balance_after_coins)} left
         </p>
       </div>
@@ -263,7 +263,7 @@ export default function WalletPage() {
                 <WalletIcon className="size-4 text-emerald-600" />
                 Spendable Balance
               </span>
-              <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-500/20">
+              <span className="text-3xs font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-500/20">
                 Active
               </span>
             </div>
@@ -288,11 +288,11 @@ export default function WalletPage() {
                 Escrow Reserved
               </span>
               {(summary.wallet.blocked_coins || 0) > 0 ? (
-                <span className="text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-900 px-2 py-0.5 rounded-full border border-amber-500/30">
+                <span className="text-3xs font-black uppercase tracking-wider bg-amber-500/20 text-amber-900 px-2 py-0.5 rounded-full border border-amber-500/30">
                   Locked
                 </span>
               ) : (
-                <span className="text-[10px] font-medium text-slate-400">
+                <span className="text-3xs font-medium text-slate-400">
                   0 locked
                 </span>
               )}
@@ -317,7 +317,7 @@ export default function WalletPage() {
                 <Coins className="size-4 text-slate-500" />
                 Total Balance
               </span>
-              <span className="text-[10px] text-slate-500 font-medium">Ledger</span>
+              <span className="text-3xs text-slate-500 font-medium">Ledger</span>
             </div>
             <p className="mt-3 text-3xl font-extrabold text-slate-900 tabular-nums">
               {formatCoins(summary.wallet.balance_coins)}{" "}
@@ -371,7 +371,7 @@ export default function WalletPage() {
                     <span className="font-bold text-sm text-foreground">
                       {hold.astrologer_name}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 text-3xs font-bold text-amber-900">
                       <Lock className="size-2.5" />
                       Held in Escrow
                     </span>
@@ -386,11 +386,11 @@ export default function WalletPage() {
 
                 <div className="flex items-center justify-between sm:justify-end gap-6">
                   <div className="text-left sm:text-right">
-                    <p className="text-[11px] text-muted-foreground">Escrow Hold</p>
+                    <p className="text-2xs text-muted-foreground">Escrow Hold</p>
                     <p className="text-sm font-extrabold text-amber-900 tabular-nums">
                       {formatCoins(hold.held_coins)} coins
                     </p>
-                    <p className="text-[10px] text-muted-foreground">
+                    <p className="text-3xs text-muted-foreground">
                       (Deposit paid: {hold.deposit_coins} coins)
                     </p>
                   </div>

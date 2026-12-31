@@ -126,11 +126,11 @@ export function NumerologyDobBhagyankPanel({
                   <span className="text-foreground">
                     {pick(language, `Digit ${rep.digit}`, `সংখ্যা ${rep.digit}`, `अंक ${rep.digit}`)}
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-brand-500/20 text-brand-800 dark:text-brand-300 font-mono text-[11px]">
+                  <span className="px-2 py-0.5 rounded bg-brand-500/20 text-brand-800 dark:text-brand-300 font-mono text-2xs">
                     {rep.count}x
                   </span>
                 </div>
-                <p className="text-muted-foreground leading-relaxed text-[11px]">{rep.effect}</p>
+                <p className="text-muted-foreground leading-relaxed text-2xs">{rep.effect}</p>
               </div>
             ))}
           </div>
@@ -191,7 +191,7 @@ export function NumerologyDashaDeepPanel({
           {/* 4th Tier Sukshma Dasha Pill */}
           <div className="p-3.5 rounded-xl bg-surface border border-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-amber-500 text-ink-950 font-black text-[11px]">
+              <span className="px-2 py-0.5 rounded bg-amber-500 text-ink-950 font-black text-2xs">
                 SD
               </span>
               <span className="font-bold text-foreground">
@@ -250,7 +250,7 @@ export function NumerologyDashaDeepPanel({
                   "सक्रिय प्रत्यंतर्दशा की 9 घंटे-वार सूक्ष्म दशा विंडो",
                 )}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-2xs">
                 {insight.sd_schedule.map((slot, idx) => (
                   <div
                     key={`sdslot-${idx}`}
@@ -264,11 +264,11 @@ export function NumerologyDashaDeepPanel({
                       <span className="font-bold text-foreground">
                         #{slot.number} {slot.planet}
                       </span>
-                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-surface border border-border/70">
+                      <span className="text-3xs px-1.5 py-0.5 rounded bg-surface border border-border/70">
                         {slot.relation} · {slot.duration_hours}h
                       </span>
                     </div>
-                    <div className="font-mono text-[10px] text-muted-foreground">
+                    <div className="font-mono text-3xs text-muted-foreground">
                       {slot.start_datetime} → {slot.end_datetime}
                     </div>
                   </div>
@@ -323,11 +323,11 @@ export function NumerologyDashaDeepPanel({
                       <span>
                         {pName} (#{md.number})
                       </span>
-                      <span className="text-[11px] font-mono">
+                      <span className="text-2xs font-mono">
                         {md.duration_years} {pick(language, "yrs", "বছর", "वर्ष")}
                       </span>
                     </div>
-                    <div className="text-[11px] font-mono text-muted-foreground">
+                    <div className="text-2xs font-mono text-muted-foreground">
                       {md.start_date} ➔ {md.end_date}
                     </div>
                   </div>
@@ -394,15 +394,15 @@ export function NumerologyNameAdvancedPanel({
                 key={`comp-${idx}`}
                 className="p-3 rounded-xl bg-surface-muted/40 border border-border/70 text-xs space-y-1"
               >
-                <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <div className="text-3xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {comp.role}
                 </div>
                 <div className="font-bold text-sm text-foreground">{comp.text}</div>
                 <div className="flex items-center justify-between pt-1 border-t border-border/50">
-                  <span className="font-mono text-[11px] font-bold">
+                  <span className="font-mono text-2xs font-bold">
                     {comp.compound} → {comp.root}
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-surface border border-border/70 text-[10px] font-semibold">
+                  <span className="px-2 py-0.5 rounded bg-surface border border-border/70 text-3xs font-semibold">
                     {comp.harmony}
                   </span>
                 </div>
@@ -431,14 +431,14 @@ export function NumerologyNameAdvancedPanel({
               >
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-sm text-foreground">{cnItem.calling_name}</span>
-                  <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-950 dark:text-amber-200 font-bold text-[10px]">
+                  <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-950 dark:text-amber-200 font-bold text-3xs">
                     {cnItem.compound_number} → {cnItem.single_number}
                   </span>
                 </div>
-                <div className="text-[11px] font-semibold text-brand-700 dark:text-brand-400">
+                <div className="text-2xs font-semibold text-brand-700 dark:text-brand-400">
                   {cnItem.compound_name}
                 </div>
-                <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1">
+                <div className="flex items-center justify-between text-2xs text-muted-foreground pt-1">
                   <span>{cnItem.harmony_with_mulank}</span>
                   <span className="font-mono font-bold">{cnItem.sound_vibration_score}/100</span>
                 </div>
@@ -508,20 +508,20 @@ export function NumerologyMobileAdvancedPanel({
       {/* Mulank & Bhagyank Compatibility + Last-6 / Last-2 + Charging Dir */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
         <div className="p-3.5 rounded-xl bg-surface-muted/40 border border-border/70 space-y-1">
-          <div className="text-[11px] font-semibold text-muted-foreground">
+          <div className="text-2xs font-semibold text-muted-foreground">
             {pick(language, "Mulank Compatibility", "মূলাঙ্কের সাথে সামঞ্জস্য", "मूलांक के साथ तालमेल")}
           </div>
           <div className="font-bold text-foreground">{mobile.mulank_compatibility}</div>
         </div>
         <div className="p-3.5 rounded-xl bg-surface-muted/40 border border-border/70 space-y-1">
-          <div className="text-[11px] font-semibold text-muted-foreground">
+          <div className="text-2xs font-semibold text-muted-foreground">
             {pick(language, "Bhagyank Compatibility", "ভাগ্যাঙ্কের সাথে সামঞ্জস্য", "भाग्यांक के साथ तालमेल")}
           </div>
           <div className="font-bold text-foreground">{mobile.bhagyank_compatibility}</div>
         </div>
         {mobile.charging_direction && (
           <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-1">
-            <div className="text-[11px] font-semibold text-amber-800 dark:text-amber-300 flex items-center gap-1">
+            <div className="text-2xs font-semibold text-amber-800 dark:text-amber-300 flex items-center gap-1">
               <Compass className="size-3.5" />
               {pick(language, "Lucky Charging Direction", "ফোন চার্জের শুভ দিক", "फ़ोन चार्जिंग की शुभ दिशा")}
             </div>
@@ -560,7 +560,7 @@ export function NumerologyMobileAdvancedPanel({
               <Grid3X3 className="size-4 text-brand-600" />
               {pick(language, "Sepharial 3×3 Mobile Grid", "সেফারিয়াল ৩×৩ মোবাইল গ্রিড", "सेफरियल 3×3 मोबाइल ग्रिड")}
             </h4>
-            <span className="text-[11px] font-mono text-muted-foreground">3-1-9 / 6-7-5 / 2-8-4</span>
+            <span className="text-2xs font-mono text-muted-foreground">3-1-9 / 6-7-5 / 2-8-4</span>
           </div>
           <div className="grid grid-cols-3 gap-2">
             {SEPHARIAL_ORDER.map((d) => {
@@ -575,7 +575,7 @@ export function NumerologyMobileAdvancedPanel({
                   }`}
                 >
                   <div className="text-lg font-serif">{cnt > 0 ? String(d).repeat(cnt) : d}</div>
-                  <div className="text-[10px] font-mono">
+                  <div className="text-3xs font-mono">
                     {cnt > 0 ? `${cnt}x` : pick(language, "absent", "নেই", "नहीं")}
                   </div>
                 </div>
@@ -636,11 +636,11 @@ export function NumerologyMobileAdvancedPanel({
                       <span className="font-mono text-base tracking-widest text-foreground">
                         {pin.pin_suggestion}
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded bg-brand-500/20 text-brand-800 dark:text-brand-300">
+                      <span className="text-3xs px-2 py-0.5 rounded bg-brand-500/20 text-brand-800 dark:text-brand-300">
                         Root {pin.root_total}
                       </span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground mt-1">{pin.note}</p>
+                    <p className="text-2xs text-muted-foreground mt-1">{pin.note}</p>
                   </div>
                 ))}
               </div>
@@ -673,7 +673,7 @@ export function NumerologyMobileAdvancedPanel({
               </div>
               <div className="space-y-1.5">
                 {mobile.digit_repetitions.map((r) => (
-                  <div key={`mrep-${r.digit}`} className="text-[11px] leading-relaxed">
+                  <div key={`mrep-${r.digit}`} className="text-2xs leading-relaxed">
                     <span className="font-bold text-foreground">
                       {String(r.digit).repeat(Math.min(3, r.count))} ({r.count}x):{" "}
                     </span>
@@ -703,7 +703,7 @@ export function NumerologyMobileAdvancedPanel({
                 <div className="font-bold text-brand-700 dark:text-brand-400">
                   {asp.pair_code} ({asp.from_digit} → {asp.to_digit})
                 </div>
-                <p className="text-[11px] text-muted-foreground">{asp.meaning}</p>
+                <p className="text-2xs text-muted-foreground">{asp.meaning}</p>
               </div>
             ))}
           </div>
@@ -779,11 +779,11 @@ export function NumerologyMobileAdvancedPanel({
                 <span>
                   PIN {pinAudit.pin} (Total {pinAudit.total_sum} → Root {pinAudit.root_total})
                 </span>
-                <span className="px-2 py-0.5 rounded bg-surface text-[10px] border border-border/70">
+                <span className="px-2 py-0.5 rounded bg-surface text-3xs border border-border/70">
                   {pinAudit.status}
                 </span>
               </div>
-              <ul className="space-y-0.5 list-disc list-inside text-[11px] text-muted-foreground">
+              <ul className="space-y-0.5 list-disc list-inside text-2xs text-muted-foreground">
                 {pinAudit.notes.map((n, i) => (
                   <li key={i}>{n}</li>
                 ))}
@@ -793,14 +793,14 @@ export function NumerologyMobileAdvancedPanel({
 
           {mobile.purpose_pins && mobile.purpose_pins.length > 0 && (
             <div className="pt-2 space-y-1.5">
-              <div className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+              <div className="text-2xs font-bold text-muted-foreground uppercase tracking-wider">
                 {pick(language, "Purpose-Matched PIN Blueprints (03.pdf)", "উদ্দেশ্যভিত্তিক শুভ পিন তালিকা", "उद्देश्य अनुसार शुभ पिन")}
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {mobile.purpose_pins.map((pp, idx) => (
                   <span
                     key={`pp-${idx}`}
-                    className={`px-2 py-1 rounded-lg border text-[11px] ${
+                    className={`px-2 py-1 rounded-lg border text-2xs ${
                       pp.friendly_for_mulank
                         ? "bg-emerald-500/10 border-emerald-500/30 text-foreground"
                         : "bg-surface border-border/70 text-muted-foreground"
@@ -831,7 +831,7 @@ export function NumerologyMobileAdvancedPanel({
               ))}
             </ul>
             {mobile.dob_unknown_note && (
-              <div className="p-2.5 rounded-lg bg-surface/80 border border-amber-500/30 text-[11px] font-medium">
+              <div className="p-2.5 rounded-lg bg-surface/80 border border-amber-500/30 text-2xs font-medium">
                 {mobile.dob_unknown_note}
               </div>
             )}

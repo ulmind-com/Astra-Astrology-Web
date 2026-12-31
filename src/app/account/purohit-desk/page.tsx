@@ -480,7 +480,7 @@ export default function WebPurohitDeskPage() {
                       <p className="text-xs text-stone-600 line-clamp-2">{item.description}</p>
                     )}
                     {item.samagri_notes && (
-                      <p className="text-[11px] text-amber-800 bg-amber-50 rounded-lg p-2">
+                      <p className="text-2xs text-amber-800 bg-amber-50 rounded-lg p-2">
                         Samagri: {item.samagri_notes}
                       </p>
                     )}

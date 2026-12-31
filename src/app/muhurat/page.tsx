@@ -552,7 +552,7 @@ export default function MuhuratPage() {
                 <div className="mt-2 text-lg font-black text-emerald-950">
                   {abhijitFormatted}
                 </div>
-                <p className="mt-1 text-[11px] text-emerald-800/80 leading-snug">
+                <p className="mt-1 text-2xs text-emerald-800/80 leading-snug">
                   {t.abhijitDesc}
                 </p>
               </div>
@@ -572,7 +572,7 @@ export default function MuhuratPage() {
                 <div className="mt-2 text-lg font-black text-rose-950">
                   {rahuFormatted}
                 </div>
-                <p className="mt-1 text-[11px] text-rose-800/80 leading-snug">
+                <p className="mt-1 text-2xs text-rose-800/80 leading-snug">
                   {t.rahuDesc}
                 </p>
               </div>
@@ -586,7 +586,7 @@ export default function MuhuratPage() {
                 <div className="mt-2 text-lg font-black text-indigo-950">
                   {brahmaFormatted}
                 </div>
-                <p className="mt-1 text-[11px] text-indigo-800/80 leading-snug">
+                <p className="mt-1 text-2xs text-indigo-800/80 leading-snug">
                   {lang === "bn" ? "ধ্যান, যোগ ও ঈশ্বর আরাধনার পরম পবিত্র ক্ষণ।" : "Sacred pre-dawn window for meditation & study."}
                 </p>
               </div>
@@ -600,7 +600,7 @@ export default function MuhuratPage() {
                 <div className="mt-2 text-lg font-black text-amber-950">
                   {gulikaFormatted}
                 </div>
-                <p className="mt-1 text-[11px] text-amber-800/80 leading-snug">
+                <p className="mt-1 text-2xs text-amber-800/80 leading-snug">
                   {lang === "bn" ? "স্থায়ী সম্পদ ক্রয়ের জন্য প্রশমিত শুভ।" : "Steady persistence energy window."}
                 </p>
               </div>
@@ -609,19 +609,19 @@ export default function MuhuratPage() {
             {/* Extra Row: Yamaganda, Vijaya, Godhuli */}
             <div className="mt-4 pt-4 border-t border-amber-200/60 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
               <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
-                <span className="text-[11px] font-bold text-stone-700 block">{t.yamaghantaLabel}</span>
+                <span className="text-2xs font-bold text-stone-700 block">{t.yamaghantaLabel}</span>
                 <span className="text-sm font-black text-stone-900">{yamaFormatted}</span>
-                <span className="text-[10px] text-stone-500 block">{lang === "bn" ? "নতুন কাজে বর্জনীয়" : "Avoid commencement"}</span>
+                <span className="text-3xs text-stone-500 block">{lang === "bn" ? "নতুন কাজে বর্জনীয়" : "Avoid commencement"}</span>
               </div>
               <div className="p-3 bg-amber-50/80 rounded-xl border border-amber-200">
-                <span className="text-[11px] font-bold text-amber-800 block">{t.vijayaLabel}</span>
+                <span className="text-2xs font-bold text-amber-800 block">{t.vijayaLabel}</span>
                 <span className="text-sm font-black text-amber-950">{vijayaFormatted}</span>
-                <span className="text-[10px] text-amber-700 block">{lang === "bn" ? "মামলা ও চ্যালেঞ্জে বিজয়" : "Triumph & legal resolution"}</span>
+                <span className="text-3xs text-amber-700 block">{lang === "bn" ? "মামলা ও চ্যালেঞ্জে বিজয়" : "Triumph & legal resolution"}</span>
               </div>
               <div className="p-3 bg-rose-50/60 rounded-xl border border-rose-200">
-                <span className="text-[11px] font-bold text-rose-800 block">{t.godhuliLabel}</span>
+                <span className="text-2xs font-bold text-rose-800 block">{t.godhuliLabel}</span>
                 <span className="text-sm font-black text-rose-950">{godhuliFormatted}</span>
-                <span className="text-[10px] text-rose-700 block">{lang === "bn" ? "সন্ধ্যা আরতি ও শুভ লগ্ন" : "Twilight sanctification"}</span>
+                <span className="text-3xs text-rose-700 block">{lang === "bn" ? "সন্ধ্যা আরতি ও শুভ লগ্ন" : "Twilight sanctification"}</span>
               </div>
             </div>
           </div>
@@ -714,12 +714,12 @@ export default function MuhuratPage() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider mb-1"
+                            className="inline-block px-2.5 py-0.5 rounded-full text-3xs font-extrabold uppercase tracking-wider mb-1"
                             style={{ backgroundColor: `${m.accentColor}18`, color: m.accentColor }}
                           >
                             {m.deckTitle[lang]}
                           </span>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                          <span className={`text-3xs font-bold px-2 py-0.5 rounded-full ${
                             compat === "Favorable"
                               ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
                               : "bg-amber-100 text-amber-900 border border-amber-300"
@@ -752,19 +752,19 @@ export default function MuhuratPage() {
                         <span className="font-bold text-stone-900 block mb-1">
                           {t.nakshatraTitle}
                         </span>
-                        <p className="text-stone-700 leading-relaxed bg-stone-50 rounded-xl p-2.5 border border-stone-200/80 text-[11.5px]">
+                        <p className="text-stone-700 leading-relaxed bg-stone-50 rounded-xl p-2.5 border border-stone-200/80 text-2xs">
                           {m.bestNakshatras}
                         </p>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                         <div className="bg-stone-50/80 rounded-xl p-2.5 border border-stone-200/70">
-                          <span className="font-bold text-stone-800 text-[11px] block">{t.tithiTitle}</span>
-                          <span className="text-[11px] text-stone-600">{m.bestTithis}</span>
+                          <span className="font-bold text-stone-800 text-2xs block">{t.tithiTitle}</span>
+                          <span className="text-2xs text-stone-600">{m.bestTithis}</span>
                         </div>
                         <div className="bg-stone-50/80 rounded-xl p-2.5 border border-stone-200/70">
-                          <span className="font-bold text-stone-800 text-[11px] block">{t.choghadiyaTitle}</span>
-                          <span className="text-[11px] text-amber-800 font-semibold">{m.bestChoghadiya}</span>
+                          <span className="font-bold text-stone-800 text-2xs block">{t.choghadiyaTitle}</span>
+                          <span className="text-2xs text-amber-800 font-semibold">{m.bestChoghadiya}</span>
                         </div>
                       </div>
 
@@ -772,8 +772,8 @@ export default function MuhuratPage() {
                       <div className="rounded-xl border border-rose-200/80 bg-rose-50/60 p-3 flex items-start gap-2 text-rose-900">
                         <AlertTriangle className="size-4 shrink-0 text-rose-600 mt-0.5" />
                         <div>
-                          <span className="font-bold text-[11px] block">{t.cautionTitle}</span>
-                          <p className="text-[11px] text-rose-800/90 leading-snug mt-0.5">
+                          <span className="font-bold text-2xs block">{t.cautionTitle}</span>
+                          <p className="text-2xs text-rose-800/90 leading-snug mt-0.5">
                             {m.caution}
                           </p>
                         </div>
@@ -781,7 +781,7 @@ export default function MuhuratPage() {
                     </div>
 
                     {/* Footer Scripture Citation & Action */}
-                    <div className="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+                    <div className="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-2xs text-stone-500">
                       <div className="flex items-center gap-1.5 font-medium italic">
                         <BookOpen className="size-3 text-amber-600" />
                         <span>{m.scriptureRef}</span>
@@ -852,12 +852,12 @@ export default function MuhuratPage() {
                     }`}
                   >
                     {slot.is_active && (
-                      <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-amber-600 text-white text-[9px] font-black uppercase tracking-wider animate-pulse">
+                      <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-amber-600 text-white text-4xs font-black uppercase tracking-wider animate-pulse">
                         {lang === "bn" ? "চলমান মুহূর্ত" : "ACTIVE NOW"}
                       </span>
                     )}
 
-                    <span className="text-[10px] font-bold text-stone-500 uppercase tracking-wider block">
+                    <span className="text-3xs font-bold text-stone-500 uppercase tracking-wider block">
                       Slot #{slot.slot_index} · {slot.ruling_planet}
                     </span>
 
@@ -869,7 +869,7 @@ export default function MuhuratPage() {
                       {slot.start_time} – {slot.end_time}
                     </div>
 
-                    <p className="mt-2 text-[11px] text-stone-600 leading-snug">
+                    <p className="mt-2 text-2xs text-stone-600 leading-snug">
                       {slot.description[lang] || slot.description.en}
                     </p>
                   </div>
@@ -898,16 +898,16 @@ export default function MuhuratPage() {
                       : "border-stone-200 bg-white"
                   }`}
                 >
-                  <span className="text-[10px] font-mono text-stone-500 block">
+                  <span className="text-3xs font-mono text-stone-500 block">
                     {h.start_time} – {h.end_time}
                   </span>
                   <span className="font-cinzel font-black text-base text-amber-950 mt-1 block">
                     {h.lord}
                   </span>
-                  <span className="text-[9px] font-bold text-amber-800 block truncate">
+                  <span className="text-4xs font-bold text-amber-800 line-clamp-2">
                     {h.nature}
                   </span>
-                  <p className="mt-1 text-[10px] text-stone-600 line-clamp-2">
+                  <p className="mt-1 text-3xs text-stone-600 line-clamp-2">
                     {h.activities}
                   </p>
                 </div>

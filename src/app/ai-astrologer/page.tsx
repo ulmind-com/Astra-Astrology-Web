@@ -1243,12 +1243,12 @@ export default function AIAstrologerPage() {
                   <h1 className="font-display text-sm sm:text-base font-bold text-amber-950 tracking-tight leading-none">
                     {t.title}
                   </h1>
-                  <span className="hidden items-center gap-1 rounded-full border border-emerald-300/70 bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 shadow-2xs sm:inline-flex">
+                  <span className="hidden items-center gap-1 rounded-full border border-emerald-300/70 bg-emerald-50 px-2 py-0.5 text-3xs font-bold text-emerald-700 shadow-2xs sm:inline-flex">
                     <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
                     <span>Vedic 2.10</span>
                   </span>
                 </div>
-                <p className="hidden text-[11px] text-amber-900/60 sm:block">
+                <p className="hidden text-2xs text-amber-900/60 sm:block">
                   {t.badge}
                 </p>
               </div>
@@ -1273,7 +1273,7 @@ export default function AIAstrologerPage() {
                     ? `${birthPlace ? birthPlace.split(",")[0] : "Kundli"} • ${birthDate.split("-")[0]}`
                     : t.linkKundli}
                 </span>
-                {birthDate && <span className="text-[10px] text-emerald-600 font-bold">✓</span>}
+                {birthDate && <span className="text-3xs text-emerald-600 font-bold">✓</span>}
               </button>
 
               {/* Past Sessions Drawer Trigger */}
@@ -1284,7 +1284,7 @@ export default function AIAstrologerPage() {
                 className="group flex min-h-9 items-center gap-1.5 rounded-xl border border-amber-200/80 bg-white/90 px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-amber-900 shadow-2xs press transition-all hover:border-amber-300 hover:bg-amber-50 cursor-pointer"
               >
                 <History className="size-3.5 text-amber-600" />
-                <span className="hidden md:inline text-[11px] font-bold">
+                <span className="hidden md:inline text-2xs font-bold">
                   {language === "bn" ? "হিস্ট্রি" : language === "hi" ? "इतिहास" : "History"}
                 </span>
               </button>
@@ -1316,7 +1316,7 @@ export default function AIAstrologerPage() {
                 className="group flex min-h-9 items-center gap-1.5 rounded-xl border border-rose-200/80 bg-rose-50/60 px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-rose-700 shadow-2xs press transition-all hover:border-rose-300 hover:bg-rose-100/70 cursor-pointer"
               >
                 <ShieldAlert className="size-3.5 text-rose-600 transition-transform group-hover:scale-110" />
-                <span className="hidden md:inline text-[11px] font-bold">
+                <span className="hidden md:inline text-2xs font-bold">
                   {t.purgeMemory}
                 </span>
               </button>
@@ -1356,7 +1356,7 @@ export default function AIAstrologerPage() {
                     key={l.code}
                     type="button"
                     onClick={() => void setLanguage(l.code)}
-                    className={`min-h-9 min-w-9 inline-flex items-center justify-center rounded-lg px-2 py-2 text-[11px] font-bold press transition-all ${
+                    className={`min-h-9 min-w-9 inline-flex items-center justify-center rounded-lg px-2 py-2 text-2xs font-bold press transition-all ${
                       language === l.code
                         ? "bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-2xs"
                         : "text-slate-600 hover:text-amber-900 hover:bg-amber-50"
@@ -1415,7 +1415,7 @@ export default function AIAstrologerPage() {
                         <Sparkles className="size-4" />
                       </span>
                       <div>
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-700">
+                        <div className="text-2xs font-bold uppercase tracking-wider text-indigo-700">
                           {language === "bn"
                             ? "পূর্ণ কুণ্ডলী কনটেক্সট সংযুক্ত"
                             : language === "hi"
@@ -1425,7 +1425,7 @@ export default function AIAstrologerPage() {
                         <div className="text-xs font-bold text-slate-900">{linkedChartLabel}</div>
                       </div>
                     </div>
-                    <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 shrink-0">
+                    <span className="rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 text-3xs font-bold text-emerald-800 shrink-0">
                       ✓ {t.kundliLinked}
                     </span>
                   </div>
@@ -1455,7 +1455,7 @@ export default function AIAstrologerPage() {
                         key={q}
                         type="button"
                         onClick={() => void handleSendMessage(q)}
-                        className="rounded-full border border-indigo-200 bg-white hover:bg-indigo-600 hover:text-white px-2.5 py-1 text-[11px] font-semibold text-indigo-900 transition-colors cursor-pointer"
+                        className="rounded-full border border-indigo-200 bg-white hover:bg-indigo-600 hover:text-white px-2.5 py-1 text-2xs font-semibold text-indigo-900 transition-colors cursor-pointer"
                       >
                         {q}
                       </button>
@@ -1509,17 +1509,17 @@ export default function AIAstrologerPage() {
                               <Icon className="size-4" />
                             </span>
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-900/70 bg-amber-50/80 px-2 py-0.5 rounded-full border border-amber-200/50">
+                              <span className="text-3xs font-bold uppercase tracking-wider text-amber-900/70 bg-amber-50/80 px-2 py-0.5 rounded-full border border-amber-200/50">
                                 {p.category}
                               </span>
                               <ArrowRight className="size-3 text-amber-500 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-amber-700 transition-all duration-200" />
                             </div>
                           </div>
-                          <h3 className="mt-2.5 text-xs sm:text-[13px] font-bold text-stone-900 group-hover:text-amber-900 transition-colors">
+                          <h3 className="mt-2.5 text-xs sm:text-[14.5px] font-bold text-stone-900 group-hover:text-amber-900 transition-colors">
                             {p.title}
                           </h3>
                         </div>
-                        <p className="mt-1.5 line-clamp-2 text-[11px] text-stone-500 leading-snug group-hover:text-stone-600 transition-colors">
+                        <p className="mt-1.5 line-clamp-2 text-2xs text-stone-500 leading-snug group-hover:text-stone-600 transition-colors">
                           {p.query}
                         </p>
                       </button>
@@ -1595,7 +1595,7 @@ export default function AIAstrologerPage() {
                     {/* Interactive Suggested Follow-up Pills */}
                     {!isUser && msg.suggested_followups && msg.suggested_followups.length > 0 && (
                       <div className="mt-3.5 pt-3 border-t border-amber-200/60 space-y-2">
-                        <p className="text-[10px] uppercase font-bold text-amber-800 tracking-wider">
+                        <p className="text-3xs uppercase font-bold text-amber-800 tracking-wider">
                           {t.followupHeader}
                         </p>
                         <div className="flex flex-wrap gap-1.5">
@@ -1605,7 +1605,7 @@ export default function AIAstrologerPage() {
                               type="button"
                               onClick={() => handleSendMessage(followup)}
                               disabled={loading}
-                              className="group flex items-center gap-1.5 rounded-full border border-amber-300/80 bg-amber-50/70 px-3 py-1 text-[11px] font-medium text-amber-950 shadow-2xs hover:bg-amber-100 hover:border-amber-400 press transition-all text-left cursor-pointer"
+                              className="group flex items-center gap-1.5 rounded-full border border-amber-300/80 bg-amber-50/70 px-3 py-1 text-2xs font-medium text-amber-950 shadow-2xs hover:bg-amber-100 hover:border-amber-400 press transition-all text-left cursor-pointer"
                             >
                               <span>{followup}</span>
                               <span className="text-amber-600 transition-transform group-hover:translate-x-0.5">➔</span>
@@ -1622,13 +1622,13 @@ export default function AIAstrologerPage() {
                           <button
                             type="button"
                             onClick={() => copyToClipboard(msg.content, idx)}
-                            className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-slate-500 hover:bg-amber-100/60 hover:text-amber-900 press transition-colors cursor-pointer"
+                            className="flex items-center gap-1 rounded-lg px-2 py-1 text-2xs font-medium text-slate-500 hover:bg-amber-100/60 hover:text-amber-900 press transition-colors cursor-pointer"
                             title="Copy message"
                           >
                             {copiedIndex === idx ? (
                               <>
                                 <Check className="size-3 text-emerald-600" />
-                                <span className="text-emerald-700 text-[10px] font-bold">Copied</span>
+                                <span className="text-emerald-700 text-3xs font-bold">Copied</span>
                               </>
                             ) : (
                               <>
@@ -1640,7 +1640,7 @@ export default function AIAstrologerPage() {
                         </div>
 
                         <div className="flex items-center gap-1.5">
-                          <span className="hidden sm:inline text-[11px] text-slate-400">
+                          <span className="hidden sm:inline text-2xs text-slate-400">
                             {t.helpfulPrompt}
                           </span>
                           <button
@@ -1656,7 +1656,7 @@ export default function AIAstrologerPage() {
                           >
                             <ThumbsUp className="size-3.5" />
                             {feedbackGiven[idx] === 1 && (
-                              <span className="text-[10px] text-emerald-700 font-bold">✓</span>
+                              <span className="text-3xs text-emerald-700 font-bold">✓</span>
                             )}
                           </button>
                           <button
@@ -1672,7 +1672,7 @@ export default function AIAstrologerPage() {
                           >
                             <ThumbsDown className="size-3.5" />
                             {feedbackGiven[idx] === -1 && (
-                              <span className="text-[10px] text-rose-700 font-bold">✕</span>
+                              <span className="text-3xs text-rose-700 font-bold">✕</span>
                             )}
                           </button>
                         </div>
@@ -1702,7 +1702,7 @@ export default function AIAstrologerPage() {
             {/* Quick Prompt Pill Drawer (when chatting actively) */}
             {!isFreshConversation && (
               <div className="mb-2 flex items-center gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none]">
-                <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-amber-900/60">
+                <span className="shrink-0 text-3xs font-bold uppercase tracking-wider text-amber-900/60">
                   {language === "bn" ? "পরামর্শ:" : language === "hi" ? "सुझाव:" : "Quick:"}
                 </span>
                 {promptList.slice(0, 4).map((p, idx) => (
@@ -1711,7 +1711,7 @@ export default function AIAstrologerPage() {
                     type="button"
                     onClick={() => handleSendMessage(p.query)}
                     disabled={loading}
-                    className="shrink-0 rounded-full border border-amber-200/80 bg-amber-50/70 px-2.5 py-0.5 text-[11px] font-medium text-amber-950 hover:bg-amber-100 hover:border-amber-300 press transition-colors cursor-pointer"
+                    className="shrink-0 rounded-full border border-amber-200/80 bg-amber-50/70 px-2.5 py-0.5 text-2xs font-medium text-amber-950 hover:bg-amber-100 hover:border-amber-300 press transition-colors cursor-pointer"
                   >
                     {p.title}
                   </button>
@@ -1774,7 +1774,7 @@ export default function AIAstrologerPage() {
             ) : (
               <div className="space-y-1.5">
                 {linkedChartLabel && (
-                  <div className="flex items-center justify-between rounded-xl border border-indigo-200/80 bg-indigo-50/70 px-3 py-1 text-[11px] text-indigo-900">
+                  <div className="flex items-center justify-between rounded-xl border border-indigo-200/80 bg-indigo-50/70 px-3 py-1 text-2xs text-indigo-900">
                     <span className="truncate font-semibold">
                       ✦ {language === "bn" ? "সংযুক্ত ছক:" : language === "hi" ? "संलग्न कुंडली:" : "Active Kundli:"}{" "}
                       <strong>{linkedChartLabel}</strong>
@@ -1791,7 +1791,7 @@ export default function AIAstrologerPage() {
                           // ignore
                         }
                       }}
-                      className="ml-2 shrink-0 text-[10px] font-bold text-indigo-700 hover:underline cursor-pointer"
+                      className="ml-2 shrink-0 text-3xs font-bold text-indigo-700 hover:underline cursor-pointer"
                     >
                       {language === "bn" ? "সরিয়ে দিন" : language === "hi" ? "हटाएँ" : "Detach"}
                     </button>
@@ -1847,7 +1847,7 @@ export default function AIAstrologerPage() {
             )}
 
             {/* Footer Disclaimer */}
-            <p className="mt-2 text-center text-[10px] text-slate-400 sm:text-[11px]">
+            <p className="mt-2 text-center text-3xs text-slate-400 sm:text-2xs">
               {t.disclaimer}
             </p>
           </div>
@@ -1869,7 +1869,7 @@ export default function AIAstrologerPage() {
                     <h3 className="font-display text-base font-bold text-amber-950">
                       {t.modalTitle}
                     </h3>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-2xs text-slate-500">
                       {t.modalSubtitle}
                     </p>
                   </div>
@@ -1984,7 +1984,7 @@ export default function AIAstrologerPage() {
                       key={cIdx}
                       type="button"
                       onClick={() => setDislikeReason((prev) => (prev ? `${prev}, ${chip}` : chip))}
-                      className="rounded-full border border-amber-200 bg-amber-50/70 px-2.5 py-1 text-[11px] font-medium text-amber-900 hover:bg-amber-100 press transition-colors cursor-pointer"
+                      className="rounded-full border border-amber-200 bg-amber-50/70 px-2.5 py-1 text-2xs font-medium text-amber-900 hover:bg-amber-100 press transition-colors cursor-pointer"
                     >
                       + {chip}
                     </button>
@@ -2036,7 +2036,7 @@ export default function AIAstrologerPage() {
                     <h3 className="font-display text-base font-bold text-slate-900">
                       {t.purgeModalTitle}
                     </h3>
-                    <p className="text-[11px] text-rose-600 font-medium">
+                    <p className="text-2xs text-rose-600 font-medium">
                       {t.purgeModalSubtitle}
                     </p>
                   </div>
@@ -2175,7 +2175,7 @@ export default function AIAstrologerPage() {
                           <p className="truncate text-xs font-bold text-slate-900">
                             {s.title || "Vedic Consultation"}
                           </p>
-                          <p className="text-[11px] text-slate-500 mt-0.5">
+                          <p className="text-2xs text-slate-500 mt-0.5">
                             {s.message_count ?? 0} messages ·{" "}
                             {s.updated_at ? new Date(s.updated_at).toLocaleDateString() : ""}
                           </p>

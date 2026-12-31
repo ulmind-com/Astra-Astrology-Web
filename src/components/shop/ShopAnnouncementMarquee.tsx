@@ -42,7 +42,7 @@ export function ShopAnnouncementMarquee({
       : "Check out our exciting new launches 🎉✨");
 
   return (
-    <div className="w-full bg-black text-white text-[11px] sm:text-xs py-2 px-4 select-none border-b border-stone-800">
+    <div className="w-full bg-black text-white text-2xs sm:text-xs py-2 px-4 select-none border-b border-stone-800">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Left Arrow Icon */}
         <button

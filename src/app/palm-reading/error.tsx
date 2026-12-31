@@ -32,7 +32,7 @@ export default function PalmReadingError({
         </p>
 
         {error?.message && (
-          <div className="mt-4 rounded-xl bg-black/50 p-2.5 text-[11px] font-mono text-amber-300/80 border border-white/10 truncate">
+          <div className="mt-4 rounded-xl bg-black/50 p-2.5 text-2xs font-mono text-amber-300/80 border border-white/10 truncate">
             {error.message}
           </div>
         )}

@@ -174,13 +174,13 @@ export function AstrologersCinematicHero({
         </div>
 
         {/* Jupiter Glyph */}
-        <div className="absolute bottom-12 right-12 sm:right-36 flex items-center gap-1.5 rounded-full bg-white/80 backdrop-blur-md px-3 py-1 text-xs font-black text-amber-950 shadow-md border border-amber-400/40 animate-float-2">
+        <div className="absolute bottom-28 right-12 sm:right-36 flex items-center gap-1.5 rounded-full bg-white/80 backdrop-blur-md px-3 py-1 text-xs font-black text-amber-950 shadow-md border border-amber-400/40 animate-float-2">
           <span className="text-amber-500 font-bold text-sm">♃</span>
           <span>Brihaspati · Jupiter</span>
         </div>
 
         {/* Venus Glyph */}
-        <div className="absolute top-28 right-4 sm:right-10 hidden md:flex items-center gap-1.5 rounded-full bg-white/80 backdrop-blur-md px-2.5 py-1 text-[11px] font-black text-amber-950 shadow-md border border-amber-400/40 animate-float-3">
+        <div className="absolute top-28 right-4 sm:right-10 hidden md:flex items-center gap-1.5 rounded-full bg-white/80 backdrop-blur-md px-2.5 py-1 text-2xs font-black text-amber-950 shadow-md border border-amber-400/40 animate-float-3">
           <span className="text-rose-500 font-bold text-xs">♀</span>
           <span>Shukra · Venus</span>
         </div>
@@ -261,7 +261,7 @@ export function AstrologersCinematicHero({
             </div>
             <div className="min-w-0">
               <p className="text-xs font-black text-stone-900 leading-tight">{t.trust1}</p>
-              <p className="text-[10px] text-stone-500 font-medium truncate">{t.trust1Sub}</p>
+              <p className="text-3xs text-stone-500 font-medium line-clamp-2 leading-snug">{t.trust1Sub}</p>
             </div>
           </div>
 
@@ -272,7 +272,7 @@ export function AstrologersCinematicHero({
             </div>
             <div className="min-w-0">
               <p className="text-xs font-black text-stone-900 leading-tight">{t.trust2}</p>
-              <p className="text-[10px] text-stone-500 font-medium truncate">{t.trust2Sub}</p>
+              <p className="text-3xs text-stone-500 font-medium line-clamp-2 leading-snug">{t.trust2Sub}</p>
             </div>
           </div>
 
@@ -283,7 +283,7 @@ export function AstrologersCinematicHero({
             </div>
             <div className="min-w-0">
               <p className="text-xs font-black text-stone-900 leading-tight">{t.trust3}</p>
-              <p className="text-[10px] text-stone-500 font-medium truncate">{t.trust3Sub}</p>
+              <p className="text-3xs text-stone-500 font-medium line-clamp-2 leading-snug">{t.trust3Sub}</p>
             </div>
           </div>
 
@@ -294,30 +294,30 @@ export function AstrologersCinematicHero({
             </div>
             <div className="min-w-0">
               <p className="text-xs font-black text-stone-900 leading-tight">{t.trust4}</p>
-              <p className="text-[10px] text-stone-500 font-medium truncate">{t.trust4Sub}</p>
+              <p className="text-3xs text-stone-500 font-medium line-clamp-2 leading-snug">{t.trust4Sub}</p>
             </div>
           </div>
         </div>
 
         {/* Floating Consultation Wave Badges (Horizontally scrollable on mobile) */}
         <div className="mt-6 flex items-center gap-2 overflow-x-auto scrollbar-none py-1">
-          <span className="text-[11px] font-bold text-amber-900/70 uppercase tracking-wider shrink-0 flex items-center gap-1">
+          <span className="text-2xs font-bold text-amber-900/70 uppercase tracking-wider shrink-0 flex items-center gap-1">
             <Compass className="size-3 text-amber-600" />
             {language === "bn" ? "জনপ্রিয় ক্ষেত্র:" : language === "hi" ? "प्रमुख विषय:" : "Trending Topics:"}
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 px-3 py-1 text-[11px] font-bold text-amber-950 shrink-0">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 px-3 py-1 text-2xs font-bold text-amber-950 shrink-0">
             <span>❤️</span>
             <span>{t.pill1}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 px-3 py-1 text-[11px] font-bold text-amber-950 shrink-0">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 px-3 py-1 text-2xs font-bold text-amber-950 shrink-0">
             <span>💼</span>
             <span>{t.pill2}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 px-3 py-1 text-[11px] font-bold text-amber-950 shrink-0">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 px-3 py-1 text-2xs font-bold text-amber-950 shrink-0">
             <span>🪐</span>
             <span>{t.pill3}</span>
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 px-3 py-1 text-[11px] font-bold text-amber-950 shrink-0">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 px-3 py-1 text-2xs font-bold text-amber-950 shrink-0">
             <span>🌿</span>
             <span>{t.pill4}</span>
           </span>

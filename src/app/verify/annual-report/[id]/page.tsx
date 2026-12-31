@@ -220,7 +220,7 @@ export default function AnnualReportVerificationPage() {
                 : "Dharmo Rakshati Rakshitah • Grahadhinam Jagatsarvam"}
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-amber-800 font-medium pt-1">
+            <div className="flex flex-wrap items-center justify-center gap-3 text-2xs text-amber-800 font-medium pt-1">
               <span>{isBn ? "সনদ নং:" : isHi ? "प्रमाणपत्र क्र.:" : "Certificate ID:"} <strong className="font-mono text-amber-950">{reportId}</strong></span>
               <span>•</span>
               <span>{isBn ? "বর্ষফল সাল:" : isHi ? "वर्षफल वर्ष:" : "Varshphal Year:"} <strong className="text-amber-950">{targetYear}</strong></span>
@@ -232,7 +232,7 @@ export default function AnnualReportVerificationPage() {
           {/* Seeker Information Matrix */}
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white/70 border border-amber-200 rounded-2xl p-4 text-center">
             <div className="p-2 border-r border-amber-100 last:border-0">
-              <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider block">
+              <span className="text-3xs text-stone-500 font-bold uppercase tracking-wider block">
                 {isBn ? "জাতক / জাতিকা" : isHi ? "जातक" : "Seeker"}
               </span>
               <span className="font-cinzel font-black text-sm text-amber-950 mt-0.5 block truncate">
@@ -241,19 +241,19 @@ export default function AnnualReportVerificationPage() {
             </div>
 
             <div className="p-2 border-r border-amber-100 last:border-0">
-              <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider block">
+              <span className="text-3xs text-stone-500 font-bold uppercase tracking-wider block">
                 {isBn ? "জন্ম বিবরণ" : isHi ? "जन्म विवरण" : "Birth Details"}
               </span>
               <span className="text-xs font-bold text-stone-800 mt-0.5 block">
                 {verifiedData?.date_of_birth || "Recorded"}
               </span>
-              <span className="text-[10px] text-stone-500 block">
+              <span className="text-3xs text-stone-500 block">
                 {verifiedData?.city_name || (isBn ? "বৈদিক স্থানাঙ্ক" : isHi ? "वैदिक निर्देशांक" : "Vedic Coordinates")}
               </span>
             </div>
 
             <div className="p-2 border-r border-amber-100 last:border-0">
-              <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider block">
+              <span className="text-3xs text-stone-500 font-bold uppercase tracking-wider block">
                 {isBn ? "লগ্ন ও রাশি" : isHi ? "लग्न एवं राशि" : "Lagna & Rashi"}
               </span>
               <span className="text-xs font-bold text-amber-900 mt-0.5 block">
@@ -261,7 +261,7 @@ export default function AnnualReportVerificationPage() {
                   ? isBn ? `${verifiedData.natal_lagna} লগ্ন` : isHi ? `${verifiedData.natal_lagna} लग्न` : `${verifiedData.natal_lagna} Lagna`
                   : isBn ? "শাস্ত্রীয় লগ্ন" : isHi ? "शास्त्रीय लग्न" : "Classical Lagna"}
               </span>
-              <span className="text-[10px] text-stone-500 block">
+              <span className="text-3xs text-stone-500 block">
                 {verifiedData?.moon_rashi
                   ? isBn ? `${verifiedData.moon_rashi} রাশি` : isHi ? `${verifiedData.moon_rashi} राशि` : `${verifiedData.moon_rashi} Rashi`
                   : isBn ? "চন্দ্র রাশি" : isHi ? "चन्द्र राशि" : "Moon Sign"}
@@ -269,13 +269,13 @@ export default function AnnualReportVerificationPage() {
             </div>
 
             <div className="p-2">
-              <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider block">
+              <span className="text-3xs text-stone-500 font-bold uppercase tracking-wider block">
                 {isBn ? "শুভ সূচক স্কোর" : isHi ? "शुभ सूचकांक" : "Auspicious Index"}
               </span>
               <span className="font-serif font-black text-lg text-emerald-700 mt-0.5 block">
                 {score}%
               </span>
-              <span className="text-[9px] text-emerald-800 font-semibold block">
+              <span className="text-4xs text-emerald-800 font-semibold block">
                 {isBn ? "মহাজাগতিক স্থিতি" : isHi ? "ग्रह संतुलन" : "Cosmic Resilience"}
               </span>
             </div>
@@ -297,7 +297,7 @@ export default function AnnualReportVerificationPage() {
                 “{verifiedData.summary_text}”
               </p>
             )}
-            <div className="pt-2 border-t border-amber-200 text-[11px] text-amber-900 font-semibold flex items-center justify-between">
+            <div className="pt-2 border-t border-amber-200 text-2xs text-amber-900 font-semibold flex items-center justify-between">
               <span>{isBn ? "স্ট্যাটাস: সক্রিয় ও বৈদিক সত্যতা অনুমোদিত" : isHi ? "स्थिति: सक्रिय एवं वैदिक सत्यापित" : "Status: Active & Canonically Verified"}</span>
               <span className="text-emerald-700 font-bold">✓ IMMUTABLE VERIFIED RECORD</span>
             </div>
@@ -312,7 +312,7 @@ export default function AnnualReportVerificationPage() {
                 sizeClassName="size-24"
                 alt="Astra Verification QR Code"
               />
-              <p className="text-[10px] font-bold text-amber-900">
+              <p className="text-3xs font-bold text-amber-900">
                 {isBn ? "স্ক্যান করে অনলাইনে সত্যতা যাচাই করুন" : isHi ? "स्कैन कर ऑनलाइन सत्यापन करें" : "Scan to verify online authenticity"}
               </p>
             </div>
@@ -320,14 +320,14 @@ export default function AnnualReportVerificationPage() {
             {/* Official Royal Seal */}
             <div className="flex flex-col items-center text-center space-y-1">
               <div className="size-20 rounded-full border-4 border-double border-amber-600 bg-gradient-to-tr from-amber-400 via-amber-300 to-amber-500 shadow-md flex flex-col items-center justify-center p-1 text-amber-950">
-                <span className="text-[8px] font-black uppercase tracking-widest">ASTRA SEAL</span>
+                <span className="text-5xs font-black uppercase tracking-widest">ASTRA SEAL</span>
                 <span className="text-xl font-serif">{isBn ? "ওঁ" : isHi ? "ॐ" : "Om"}</span>
-                <span className="text-[7px] font-extrabold tracking-tighter">CONSECRATED</span>
+                <span className="text-5xs font-extrabold tracking-tighter">CONSECRATED</span>
               </div>
               <p className="font-serif font-black text-xs text-amber-950 mt-1">
                 ASTRA DIVINE JYOTISH SANSTHAN
               </p>
-              <span className="font-mono text-[9px] text-stone-600 truncate max-w-[200px]">
+              <span className="font-mono text-4xs text-stone-600 truncate max-w-[200px]">
                 {authHash}
               </span>
             </div>
@@ -339,10 +339,10 @@ export default function AnnualReportVerificationPage() {
                   {astrologer.split(" (")[0] || "Pt. Rahul Sharma"}
                 </span>
               </div>
-              <p className="text-[11px] font-black text-slate-800">
+              <p className="text-2xs font-black text-slate-800">
                 {astrologer}
               </p>
-              <span className="inline-flex items-center gap-1 text-[9px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-full border border-emerald-300">
+              <span className="inline-flex items-center gap-1 text-4xs font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-full border border-emerald-300">
                 <CheckCircle2 className="size-2.5" />
                 <span>{isBn ? "সত্যতা নিশ্চিত" : isHi ? "डिजिटल सत्यापित" : "Cryptographically Sealed"}</span>
               </span>

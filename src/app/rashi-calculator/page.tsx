@@ -712,7 +712,7 @@ export default function RashiCalculatorPage() {
     <div className="min-h-screen bg-[#fbf6f3]/70 text-stone-900 flex flex-col font-sans pb-24 selection:bg-amber-100 selection:text-amber-900">
       <SiteHeader />
 
-      <main className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 lg:px-8 space-y-8 flex-1">
+      <main className="w-full min-w-0 mx-auto max-w-5xl px-4 pt-6 sm:px-6 lg:px-8 space-y-8 flex-1">
         {/* =========================================================================
             1. BREADCRUMB & LANGUAGE SWITCHER
         ========================================================================= */}
@@ -761,7 +761,7 @@ export default function RashiCalculatorPage() {
           />
 
           <div className="relative z-10 max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-bold text-amber-900">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-2xs font-bold text-amber-900">
               <Sparkles className="size-3 text-amber-600" />
               <span>{t.badge}</span>
             </div>
@@ -939,7 +939,7 @@ export default function RashiCalculatorPage() {
                   <label className="block text-xs font-bold text-stone-700">
                     {t.tob} <span className="text-stone-400 font-normal">({language === "bn" ? "ঐচ্ছিক" : language === "hi" ? "वैकल्पिक" : "optional"})</span>
                   </label>
-                  <span className="text-[11px] text-stone-400">
+                  <span className="text-2xs text-stone-400">
                     {hour.trim() === ""
                       ? (language === "bn" ? "না দিলে দুপুর ১২:০০ ধরা হবে" : language === "hi" ? "खाली रहने पर 12:00 PM माना जाएगा" : "Defaults to 12:00 PM")
                       : ""}
@@ -1001,7 +1001,7 @@ export default function RashiCalculatorPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {/* Ayanamsa */}
                     <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-stone-600 block">{t.ayanamsa}</label>
+                      <label className="text-2xs font-bold text-stone-600 block">{t.ayanamsa}</label>
                       <select
                         value={ayanamsa}
                         onChange={(e) => setAyanamsa(e.target.value as any)}
@@ -1019,7 +1019,7 @@ export default function RashiCalculatorPage() {
 
                     {/* House System */}
                     <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-stone-600 block">{t.houseSystem}</label>
+                      <label className="text-2xs font-bold text-stone-600 block">{t.houseSystem}</label>
                       <select
                         value={houseSystem}
                         onChange={(e) => setHouseSystem(e.target.value as any)}
@@ -1034,7 +1034,7 @@ export default function RashiCalculatorPage() {
 
                     {/* Chart Style */}
                     <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-stone-600 block">{t.chartStyle}</label>
+                      <label className="text-2xs font-bold text-stone-600 block">{t.chartStyle}</label>
                       <select
                         value={chartStyle}
                         onChange={(e) => setChartStyle(e.target.value as any)}
@@ -1128,7 +1128,7 @@ export default function RashiCalculatorPage() {
                   </span>
                 </h2>
 
-                <p className="mt-3 text-xs sm:text-[13px] text-ink-700 max-w-2xl leading-relaxed font-medium">
+                <p className="mt-3 text-xs sm:text-[14.5px] text-ink-700 max-w-2xl leading-relaxed font-medium">
                   {activeTraits.overview}
                 </p>
 
@@ -1182,7 +1182,7 @@ export default function RashiCalculatorPage() {
             {/* 2. Nakshatra & KP Sub-Lord Metrics Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
               <div className="rounded-2xl border border-border/80 bg-card p-4 text-center shadow-2xs">
-                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+                <p className="text-2xs font-bold text-muted-foreground uppercase tracking-wider">
                   {t.nakshatraPada}
                 </p>
                 <p className="mt-1 font-display text-base sm:text-lg font-black text-ink-950">
@@ -1194,37 +1194,37 @@ export default function RashiCalculatorPage() {
               </div>
 
               <div className="rounded-2xl border border-border/80 bg-card p-4 text-center shadow-2xs">
-                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+                <p className="text-2xs font-bold text-muted-foreground uppercase tracking-wider">
                   {t.starLordKP}
                 </p>
                 <p className="mt-1 font-display text-base sm:text-lg font-black text-ink-950">
                   {translatePlanetName(result.nakshatra_lord, language)}
                 </p>
-                <span className="text-[10px] font-semibold text-muted-foreground">
+                <span className="text-3xs font-semibold text-muted-foreground">
                   {t.governsResult}
                 </span>
               </div>
 
               <div className="rounded-2xl border border-border/80 bg-card p-4 text-center shadow-2xs">
-                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+                <p className="text-2xs font-bold text-muted-foreground uppercase tracking-wider">
                   {t.kpSubLord}
                 </p>
                 <p className="mt-1 font-display text-base sm:text-lg font-black text-amber-700">
                   {translatePlanetName(result.kp_sub_lord, language)}
                 </p>
-                <span className="text-[10px] font-semibold text-muted-foreground">
+                <span className="text-3xs font-semibold text-muted-foreground">
                   {t.qualifiesOutcome}
                 </span>
               </div>
 
               <div className="rounded-2xl border border-border/80 bg-card p-4 text-center shadow-2xs">
-                <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+                <p className="text-2xs font-bold text-muted-foreground uppercase tracking-wider">
                   {t.ascendantLagna}
                 </p>
                 <p className="mt-1 font-display text-base sm:text-lg font-black text-ink-950">
                   {translateRashiName(result.ascendant_rashi_name_en, language)}
                 </p>
-                <span className="text-[10px] font-mono font-bold text-amber-700">
+                <span className="text-3xs font-mono font-bold text-amber-700">
                   {toLocalizedDigits(result.ascendant_degree_formatted, language)}
                 </span>
               </div>
@@ -1291,73 +1291,73 @@ export default function RashiCalculatorPage() {
                   {/* 6 Avakahada Pillars Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
                     <div className="rounded-xl bg-surface-muted/60 p-3.5 border border-border/60">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase tracking-wider">
                         {t.varna}
                       </p>
                       <p className="mt-1 font-extrabold text-ink-950 text-sm">
                         {result.avakahada_chakra?.varna || activeTraits.element}
                       </p>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-3xs text-muted-foreground">
                         {t.varnaSub}
                       </span>
                     </div>
 
                     <div className="rounded-xl bg-surface-muted/60 p-3.5 border border-border/60">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase tracking-wider">
                         {t.vashya}
                       </p>
                       <p className="mt-1 font-extrabold text-ink-950 text-sm">
                         {result.avakahada_chakra?.vashya || "—"}
                       </p>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-3xs text-muted-foreground">
                         {t.vashyaSub}
                       </span>
                     </div>
 
                     <div className="rounded-xl bg-surface-muted/60 p-3.5 border border-border/60">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase tracking-wider">
                         {t.yoni}
                       </p>
                       <p className="mt-1 font-extrabold text-ink-950 text-sm">
                         {result.avakahada_chakra?.yoni || "—"}
                       </p>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-3xs text-muted-foreground">
                         {t.yoniSub}
                       </span>
                     </div>
 
                     <div className="rounded-xl bg-surface-muted/60 p-3.5 border border-border/60">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase tracking-wider">
                         {t.gana}
                       </p>
                       <p className="mt-1 font-extrabold text-ink-950 text-sm">
                         {result.avakahada_chakra?.gana || "—"}
                       </p>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-3xs text-muted-foreground">
                         {t.ganaSub}
                       </span>
                     </div>
 
                     <div className="rounded-xl bg-surface-muted/60 p-3.5 border border-border/60">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase tracking-wider">
                         {t.nadi}
                       </p>
                       <p className="mt-1 font-extrabold text-ink-950 text-sm">
                         {result.avakahada_chakra?.nadi || "—"}
                       </p>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-3xs text-muted-foreground">
                         {t.nadiSub}
                       </span>
                     </div>
 
                     <div className="rounded-xl bg-surface-muted/60 p-3.5 border border-border/60">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase tracking-wider">
                         {t.tatva}
                       </p>
                       <p className="mt-1 font-extrabold text-ink-950 text-sm">
                         {result.avakahada_chakra?.tatva || activeTraits.element}
                       </p>
-                      <span className="text-[10px] text-muted-foreground">
+                      <span className="text-3xs text-muted-foreground">
                         {t.tatvaSub}
                       </span>
                     </div>
@@ -1401,7 +1401,7 @@ export default function RashiCalculatorPage() {
                       <span className="text-muted-foreground">
                         {t.vargottamaStatus}
                       </span>
-                      <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-black ${
+                      <span className={`px-2.5 py-0.5 rounded-full text-2xs font-black ${
                         result.is_vargottama
                           ? "bg-emerald-100 text-emerald-950 border border-emerald-300"
                           : "bg-surface-muted text-muted-foreground border border-border"
@@ -1602,14 +1602,14 @@ export default function RashiCalculatorPage() {
 
                       {/* Natural Friendships of Ruling Lord */}
                       <div className="rounded-2xl border border-border/80 bg-surface-muted/50 p-4 space-y-2.5">
-                        <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+                        <p className="text-2xs font-bold text-muted-foreground uppercase tracking-wider">
                           {t.naturalFriendships(
                             translatePlanetName(result.rashi_lord, language)
                           )}
                         </p>
 
                         <div className="flex items-start gap-2 pt-1">
-                          <span className="rounded-md bg-emerald-100 text-emerald-950 px-2 py-0.5 font-bold text-[10px] shrink-0">
+                          <span className="rounded-md bg-emerald-100 text-emerald-950 px-2 py-0.5 font-bold text-3xs shrink-0">
                             {t.friends}
                           </span>
                           <span className="text-ink-950 font-medium">
@@ -1620,7 +1620,7 @@ export default function RashiCalculatorPage() {
                         </div>
 
                         <div className="flex items-start gap-2 pt-1 border-t border-border/40">
-                          <span className="rounded-md bg-rose-100 text-rose-950 px-2 py-0.5 font-bold text-[10px] shrink-0">
+                          <span className="rounded-md bg-rose-100 text-rose-950 px-2 py-0.5 font-bold text-3xs shrink-0">
                             {t.enemies}
                           </span>
                           <span className="text-ink-950 font-medium">
@@ -1631,7 +1631,7 @@ export default function RashiCalculatorPage() {
                         </div>
 
                         <div className="flex items-start gap-2 pt-1 border-t border-border/40">
-                          <span className="rounded-md bg-amber-100 text-amber-950 px-2 py-0.5 font-bold text-[10px] shrink-0">
+                          <span className="rounded-md bg-amber-100 text-amber-950 px-2 py-0.5 font-bold text-3xs shrink-0">
                             {t.neutrals}
                           </span>
                           <span className="text-ink-950 font-medium">
@@ -1680,7 +1680,7 @@ export default function RashiCalculatorPage() {
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                       <div className="rounded-xl bg-surface-muted/60 p-3.5 border border-border/60">
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase">
+                        <p className="text-3xs font-bold text-muted-foreground uppercase">
                           {t.transitingMoonSign}
                         </p>
                         <p className="mt-1 font-extrabold text-ink-950 text-base">
@@ -1689,7 +1689,7 @@ export default function RashiCalculatorPage() {
                       </div>
 
                       <div className="rounded-xl bg-surface-muted/60 p-3.5 border border-border/60">
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase">
+                        <p className="text-3xs font-bold text-muted-foreground uppercase">
                           {t.houseFromMoon}
                         </p>
                         <p className="mt-1 font-extrabold text-amber-700 text-base">
@@ -1701,7 +1701,7 @@ export default function RashiCalculatorPage() {
                       </div>
 
                       <div className="rounded-xl bg-surface-muted/60 p-3.5 border border-border/60">
-                        <p className="text-[10px] font-bold text-muted-foreground uppercase">
+                        <p className="text-3xs font-bold text-muted-foreground uppercase">
                           {t.resultCategory}
                         </p>
                         <p className="mt-1 font-extrabold text-ink-950 text-sm">
@@ -1716,10 +1716,10 @@ export default function RashiCalculatorPage() {
 
                     {/* Narrative Description & Advice */}
                     <div className="rounded-2xl border border-border/80 bg-surface-muted/40 p-4 sm:p-5 space-y-2">
-                      <p className="text-xs sm:text-[13px] text-ink-950 leading-relaxed font-medium">
+                      <p className="text-xs sm:text-[14.5px] text-ink-950 leading-relaxed font-medium">
                         {result.chandra_bala.description}
                       </p>
-                      <p className="text-[11px] text-muted-foreground italic pt-1 border-t border-border/40">
+                      <p className="text-2xs text-muted-foreground italic pt-1 border-t border-border/40">
                         {t.muhurtaRule}
                       </p>
                     </div>
@@ -1757,7 +1757,7 @@ export default function RashiCalculatorPage() {
                     <div className="rounded-2xl border border-amber-300/60 bg-gradient-to-r from-amber-500/10 via-card to-card p-4 sm:p-5">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
-                          <p className="text-[10px] font-bold text-muted-foreground uppercase">
+                          <p className="text-3xs font-bold text-muted-foreground uppercase">
                             {t.activePhase}
                           </p>
                           <h4 className="font-display text-base sm:text-lg font-black text-ink-950 mt-0.5">
@@ -1774,7 +1774,7 @@ export default function RashiCalculatorPage() {
                         </span>
                       </div>
 
-                      <p className="mt-3 text-xs sm:text-[13px] text-ink-900 leading-relaxed font-medium">
+                      <p className="mt-3 text-xs sm:text-[14.5px] text-ink-900 leading-relaxed font-medium">
                         {result.sade_sati_status.description}
                       </p>
                     </div>
@@ -1785,7 +1785,7 @@ export default function RashiCalculatorPage() {
                         <CheckCircle2 className="size-4" />
                         <span>{t.remedyHeading}</span>
                       </div>
-                      <p className="text-xs sm:text-[13px] text-ink-950 font-medium leading-relaxed">
+                      <p className="text-xs sm:text-[14.5px] text-ink-950 font-medium leading-relaxed">
                         {result.sade_sati_status.remedy_summary}
                       </p>
                     </div>
@@ -1811,13 +1811,13 @@ export default function RashiCalculatorPage() {
                         <h3 className="font-display text-base sm:text-lg font-extrabold text-ink-950">
                           {t.cautionsHeading}
                         </h3>
-                        <p className="text-[11px] font-semibold text-rose-700/90">
+                        <p className="text-2xs font-semibold text-rose-700/90">
                           {t.cautionsSub}
                         </p>
                       </div>
                     </div>
 
-                    <ul className="space-y-3 text-xs sm:text-[13px] text-ink-950">
+                    <ul className="space-y-3 text-xs sm:text-[14.5px] text-ink-950">
                       {activeTraits.cautions_and_pitfalls.map((caution, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 font-medium">
                           <span className="mt-1.5 size-2 shrink-0 rounded-full bg-rose-600 shadow-xs" />
@@ -1837,13 +1837,13 @@ export default function RashiCalculatorPage() {
                         <h3 className="font-display text-base sm:text-lg font-extrabold text-ink-950">
                           {t.remediesHeading}
                         </h3>
-                        <p className="text-[11px] font-semibold text-emerald-700/90">
+                        <p className="text-2xs font-semibold text-emerald-700/90">
                           {t.remediesSub}
                         </p>
                       </div>
                     </div>
 
-                    <ul className="space-y-3 text-xs sm:text-[13px] text-ink-950">
+                    <ul className="space-y-3 text-xs sm:text-[14.5px] text-ink-950">
                       {activeTraits.beneficial_actions_and_remedies.map((remedy, idx) => (
                         <li key={idx} className="flex items-start gap-2.5 font-medium">
                           <span className="mt-1.5 size-2 shrink-0 rounded-full bg-emerald-600 shadow-xs" />
@@ -1870,7 +1870,7 @@ export default function RashiCalculatorPage() {
                   {/* Attribute Cards Grid */}
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
                     <div className="rounded-xl bg-surface-muted/60 p-3 border border-border/60 flex flex-col justify-start">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase flex items-center gap-1">
                         <Gem className="size-3 text-amber-600 shrink-0" />{" "}
                         <span>{t.luckyGem}</span>
                       </p>
@@ -1885,7 +1885,7 @@ export default function RashiCalculatorPage() {
                     ) : null}
 
                     <div className="rounded-xl bg-surface-muted/60 p-3 border border-border/60 flex flex-col justify-start">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase flex items-center gap-1">
                         <Palette className="size-3 text-indigo-600 shrink-0" />{" "}
                         <span>{t.luckyColors}</span>
                       </p>
@@ -1893,7 +1893,7 @@ export default function RashiCalculatorPage() {
                     </div>
 
                     <div className="rounded-xl bg-surface-muted/60 p-3 border border-border/60 flex flex-col justify-start">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase">
                         {t.luckyNumbers}
                       </p>
                       <p className="mt-1.5 font-extrabold text-ink-950 break-words leading-snug">
@@ -1902,21 +1902,21 @@ export default function RashiCalculatorPage() {
                     </div>
 
                     <div className="rounded-xl bg-surface-muted/60 p-3 border border-border/60 flex flex-col justify-start">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase">
                         {t.luckyDay}
                       </p>
                       <p className="mt-1.5 font-extrabold text-ink-950 break-words leading-snug">{activeTraits.lucky_day}</p>
                     </div>
 
                     <div className="rounded-xl bg-surface-muted/60 p-3 border border-border/60 flex flex-col justify-start">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase">
                         {t.rulingDeity}
                       </p>
                       <p className="mt-1.5 font-extrabold text-ink-950 break-words leading-snug">{activeTraits.ruling_deity}</p>
                     </div>
 
                     <div className="rounded-xl bg-surface-muted/60 p-3 border border-border/60 flex flex-col justify-start">
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase">
+                      <p className="text-3xs font-bold text-muted-foreground uppercase">
                         {t.compatibleSigns}
                       </p>
                       <p className="mt-1.5 font-extrabold text-ink-950 break-words leading-snug">
@@ -2069,7 +2069,7 @@ export default function RashiCalculatorPage() {
 
           {/* Element Filter Pills */}
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-[11px] font-bold text-stone-500 mr-1">
+            <span className="text-2xs font-bold text-stone-500 mr-1">
               {language === "bn" ? "তত্ত্ব (Element):" : language === "hi" ? "तत्व (Element):" : "Element:"}
             </span>
             {[
@@ -2106,12 +2106,12 @@ export default function RashiCalculatorPage() {
                     <h4 className="text-base font-serif font-bold text-stone-900">
                       {item.name[language]}
                     </h4>
-                    <p className="text-[11px] text-stone-500 mt-0.5">
+                    <p className="text-2xs text-stone-500 mt-0.5">
                       {language === "bn" ? "তত্ত্ব:" : language === "hi" ? "तत्व:" : "Element:"}{" "}
                       <span className="font-semibold text-stone-700">{item.element[language]}</span>
                     </p>
                   </div>
-                  <div className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                  <div className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-2xs font-bold text-amber-900">
                     <span>{item.ruler[language]}</span>
                   </div>
                 </div>
@@ -2145,14 +2145,14 @@ export default function RashiCalculatorPage() {
                   </div>
 
                   <div className="pt-1">
-                    <span className="text-[11px] font-bold text-stone-500 block mb-1">
+                    <span className="text-2xs font-bold text-stone-500 block mb-1">
                       {language === "bn" ? "সেরা সামঞ্জস্যপূর্ণ রাশি:" : language === "hi" ? "सर्वोत्तम अनुकूल राशियां:" : "Best Matching Signs:"}
                     </span>
                     <div className="flex flex-wrap gap-1.5 pl-3">
                       {item.bestMatches.map((m, idx) => (
                         <span
                           key={idx}
-                          className="rounded-lg bg-amber-50 border border-amber-200/80 text-amber-950 font-bold px-2 py-0.5 text-[11px]"
+                          className="rounded-lg bg-amber-50 border border-amber-200/80 text-amber-950 font-bold px-2 py-0.5 text-2xs"
                         >
                           ✦ {m}
                         </span>
@@ -2205,7 +2205,7 @@ export default function RashiCalculatorPage() {
                     <span className="size-2 rounded-full bg-[#f39419]" />
                     <span>{rule.element[language]}</span>
                   </h4>
-                  <span className="text-[11px] font-semibold text-stone-500">
+                  <span className="text-2xs font-semibold text-stone-500">
                     {rule.signs[language]}
                   </span>
                 </div>

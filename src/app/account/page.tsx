@@ -206,7 +206,7 @@ export default function ProfilePage() {
           <div>
             <h3 className="font-bold text-sm text-stone-900 flex items-center gap-2">
               <span>{language === "bn" ? "প্রতিকার সামগ্রী ও লাইভ ট্র্যাকার" : "Remedy Orders & Live Vedic Tracker"}</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+              <span className="text-3xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
                 ● LIVE
               </span>
             </h3>
@@ -270,7 +270,7 @@ export default function ProfilePage() {
             <div>
               <h3 className="font-bold text-sm text-stone-900 flex items-center gap-2">
                 <span>{language === "bn" ? "অবরুদ্ধ ক্লায়েন্টদের তালিকা" : "Blocked Seekers & Blacklist"}</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300">
+                <span className="text-3xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300">
                   Trust & Safety
                 </span>
               </h3>
@@ -615,7 +615,7 @@ function LanguagePreferenceCard() {
                 <p className="text-xs text-muted-foreground font-medium">
                   {item.nameEn} • {item.taglineNative}
                 </p>
-                <span className="mt-2 text-[11px] text-muted-foreground/85 line-clamp-1">
+                <span className="mt-2 text-2xs text-muted-foreground/85 line-clamp-1">
                   {item.taglineEn}
                 </span>
               </button>

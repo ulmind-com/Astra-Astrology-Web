@@ -307,7 +307,7 @@ function PrivateBookingContent() {
                 <Lock className="size-7" />
               </div>
               <div className="space-y-1">
-                <Badge tone="gold" className="uppercase tracking-wider text-[10px]">
+                <Badge tone="gold" className="uppercase tracking-wider text-3xs">
                   Passcode-Protected VIP Session
                 </Badge>
                 <h2 className="font-display text-xl font-black text-slate-900">
@@ -326,7 +326,7 @@ function PrivateBookingContent() {
               <Avatar src={invite.astrologer_avatar} name={invite.astrologer_name || "Astrologer"} size="md" />
               <div>
                 <p className="font-bold text-xs text-slate-900">{invite.astrologer_name}</p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-2xs text-slate-500">
                   {invite.astrologer_experience_years} years Vedic experience
                 </p>
               </div>
@@ -382,7 +382,7 @@ function PrivateBookingContent() {
         <div className="rounded-3xl border border-amber-300 bg-gradient-to-br from-amber-500/15 via-yellow-500/10 to-amber-500/20 p-6 sm:p-8 shadow-sm space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-amber-950">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-2xs font-black uppercase tracking-wider text-amber-950">
                 <ShieldCheck className="size-3.5 text-amber-700" />
                 <span>Verified Private Consultation</span>
               </div>
@@ -399,14 +399,14 @@ function PrivateBookingContent() {
             <div className="flex flex-wrap items-center gap-2">
               {invite.custom_price_paise ? (
                 <span className="rounded-2xl bg-white/90 border border-amber-300 px-3 py-2 text-center shadow-xs">
-                  <span className="block text-[10px] font-bold uppercase text-slate-500">Private Rate</span>
+                  <span className="block text-3xs font-bold uppercase text-slate-500">Private Rate</span>
                   <span className="font-display text-base font-black text-slate-900">
                     ₹{rupees(invite.custom_price_paise)}
                   </span>
                 </span>
               ) : invite.discount_percent ? (
                 <span className="rounded-2xl bg-emerald-50 border border-emerald-300 px-3 py-2 text-center shadow-xs">
-                  <span className="block text-[10px] font-bold uppercase text-emerald-700">VIP Courtesy</span>
+                  <span className="block text-3xs font-bold uppercase text-emerald-700">VIP Courtesy</span>
                   <span className="font-display text-base font-black text-emerald-900">
                     {invite.discount_percent}% Discount
                   </span>
@@ -415,7 +415,7 @@ function PrivateBookingContent() {
 
               {invite.is_tatkal && (
                 <span className="rounded-2xl bg-amber-600 text-white px-3 py-2 text-center shadow-xs">
-                  <span className="block text-[10px] font-bold uppercase opacity-90">Priority</span>
+                  <span className="block text-3xs font-bold uppercase opacity-90">Priority</span>
                   <span className="font-display text-sm font-black flex items-center gap-1 justify-center">
                     <Zap className="size-3.5 fill-white" />
                     Tatkal
@@ -468,7 +468,7 @@ function PrivateBookingContent() {
                       : "bg-white text-slate-700 border-slate-200 hover:border-amber-400 hover:bg-amber-50/50"
                   )}
                 >
-                  <span className="text-[10px] font-bold uppercase tracking-wider opacity-75">
+                  <span className="text-3xs font-bold uppercase tracking-wider opacity-75">
                     {day.label}
                   </span>
                   <span className="font-display text-base font-black mt-0.5">{day.dayNum}</span>
@@ -519,7 +519,7 @@ function PrivateBookingContent() {
                     <span className="font-extrabold text-sm tabular-nums">{clock(slot)}</span>
                     <span
                       className={cn(
-                        "text-[10px] font-bold mt-1",
+                        "text-3xs font-bold mt-1",
                         isSelected ? "text-amber-100" : "text-amber-700"
                       )}
                     >
@@ -564,7 +564,7 @@ function PrivateBookingContent() {
                   <span className="text-xl shrink-0 mt-0.5">{p.icon}</span>
                   <div>
                     <p className="font-bold text-xs text-slate-900">{p.labelEn}</p>
-                    <p className="text-[11px] text-slate-500 leading-tight mt-0.5">{p.descEn}</p>
+                    <p className="text-2xs text-slate-500 leading-tight mt-0.5">{p.descEn}</p>
                   </div>
                 </button>
               );
@@ -594,7 +594,7 @@ function PrivateBookingContent() {
               {quote ? `₹${rupees(quote.price_paise)}` : invite.custom_price_paise ? `₹${rupees(invite.custom_price_paise)}` : "Calculating..."}
             </p>
             {quote && (
-              <p className="text-[11px] text-slate-500 font-medium mt-0.5">
+              <p className="text-2xs text-slate-500 font-medium mt-0.5">
                 Deposit + Escrow Balance: {quote.total_coins} coins
               </p>
             )}
@@ -640,7 +640,7 @@ function PrivateBookingContent() {
                 <p className="text-slate-600">
                   📅 {selectedSlot.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })} • {clock(selectedSlot)}
                 </p>
-                <p className="text-slate-500 text-[11px]">
+                <p className="text-slate-500 text-2xs">
                   Practitioner: {invite.astrologer_name} · Duration: {minutes} mins
                 </p>
               </div>
@@ -670,7 +670,7 @@ function PrivateBookingContent() {
                     <CheckCircle2 className="size-4 mr-1.5" />
                     Confirm Private Booking
                   </Button>
-                  <p className="text-center text-[10px] text-slate-400 mt-2">
+                  <p className="text-center text-3xs text-slate-400 mt-2">
                     Held securely in escrow until consultation completion.
                   </p>
                 </div>

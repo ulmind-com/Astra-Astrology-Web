@@ -939,7 +939,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             // Collapsed vs Expanded Dimensions & Corners
             !isExpanded
               ? "w-[min(96vw,1200px)] rounded-b-[22px] max-h-[52px]"
-              : "w-[min(96vw,1280px)] rounded-b-[28px] max-h-[min(640px,88vh)] shadow-[0_24px_56px_-12px_rgba(114,63,19,0.22),0_4px_18px_rgba(114,63,19,0.08)]",
+              : "w-[min(96vw,1280px)] rounded-b-[28px] max-h-[min(780px,90vh)] shadow-[0_24px_56px_-12px_rgba(114,63,19,0.22),0_4px_18px_rgba(114,63,19,0.08)]",
           )}
           aria-expanded={isExpanded}
           role="navigation"
@@ -1068,7 +1068,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                       setIsManualExpanded(false);
                     }}
                     className={cn(
-                      "relative z-10 inline-flex items-center rounded-full px-3 py-1.5 text-[13.5px] font-medium transition-colors duration-200 select-none tracking-tight",
+                      "relative z-10 inline-flex items-center rounded-full px-3 py-1.5 text-[15px] font-medium transition-colors duration-200 select-none tracking-tight",
                       isActive
                         ? "text-[#1d1a1c] font-bold"
                         : "text-[#4a3f43] hover:text-[#1d1a1c]",
@@ -1088,7 +1088,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                 }}
                 onMouseEnter={(e) => updateIndicator(e.currentTarget, 1)}
                 onClick={() => setIsManualExpanded((prev) => !prev)}
-                className="relative z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12.5px] font-semibold text-amber-900 transition-colors ml-1 cursor-pointer select-none border border-amber-900/10 hover:border-amber-900/20 bg-amber-50/60 hover:bg-amber-100/80 shadow-2xs"
+                className="relative z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-amber-900 transition-colors ml-1 cursor-pointer select-none border border-amber-900/10 hover:border-amber-900/20 bg-amber-50/60 hover:bg-amber-100/80 shadow-2xs"
                 title={isExpanded ? "Collapse Menu" : "Explore Mega Menu"}
                 aria-label="Toggle Cosmic Menu"
               >
@@ -1121,7 +1121,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                 <button
                   type="button"
                   onClick={() => setLangDropdownOpen((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200/80 px-2.5 py-1 text-[12px] font-medium text-[#1d1a1c] transition-colors shadow-2xs"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200/80 px-2.5 py-1 text-xs font-medium text-[#1d1a1c] transition-colors shadow-2xs"
                   aria-label="Change language"
                   aria-expanded={langDropdownOpen}
                 >
@@ -1154,7 +1154,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                           )}
                         >
                           <span>{l.label}</span>
-                          <span className="text-[10px] text-[#8a7f83]">{l.badge}</span>
+                          <span className="text-3xs text-[#8a7f83]">{l.badge}</span>
                         </button>
                       ))}
                     </div>
@@ -1173,7 +1173,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                 >
                   <ShoppingBag className="size-4 text-amber-700" />
                   {cartItemCount > 0 && (
-                    <span className="absolute -top-1 -right-1.5 flex size-4.5 items-center justify-center rounded-full bg-[#f39419] text-[9.5px] font-bold text-white shadow-xs ring-2 ring-[#fffbf7]">
+                    <span className="absolute -top-1 -right-1.5 flex size-4.5 items-center justify-center rounded-full bg-[#f39419] text-4xs font-bold text-white shadow-xs ring-2 ring-[#fffbf7]">
                       {cartItemCount > 99 ? "99+" : cartItemCount}
                     </span>
                   )}
@@ -1199,7 +1199,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                       setIsHovered(false);
                       setIsManualExpanded(false);
                     }}
-                    className="inline-flex items-center gap-1 rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 text-[12px] font-semibold text-[#1d1a1c] transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full bg-amber-50/90 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 text-xs font-semibold text-[#1d1a1c] transition-colors"
                     title={signInLabel}
                   >
                     <User className="size-3.5 text-amber-700" />
@@ -1224,7 +1224,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                         />
                         <div className="min-w-0 flex-1">
                           <p className="font-semibold text-sm text-[#1d1a1c] truncate leading-tight">{nameOf}</p>
-                          <p className="text-[11.5px] text-[#8a7f83] truncate mt-0.5">
+                          <p className="text-2xs text-[#8a7f83] truncate mt-0.5">
                             {user?.email || (user as { phone_number?: string })?.phone_number || (language === "bn" ? "অ্যাস্ট্রা ভক্ত" : language === "hi" ? "एस्ट्रा भक्त" : "Astra Devotee")}
                           </p>
                         </div>
@@ -1306,7 +1306,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                   setIsHovered(false);
                   setIsManualExpanded(false);
                 }}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f6a650] via-[#f39419] to-[#d97706] px-3.5 py-1.5 text-[12.5px] font-bold text-white shadow-[0_4px_14px_rgba(217,119,6,0.35)] hover:brightness-105 hover:shadow-[0_4px_18px_rgba(217,119,6,0.55)] transition-all shrink-0 ml-0.5"
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#f6a650] via-[#f39419] to-[#d97706] px-3.5 py-1.5 text-xs font-bold text-white shadow-[0_4px_14px_rgba(217,119,6,0.35)] hover:brightness-105 hover:shadow-[0_4px_18px_rgba(217,119,6,0.55)] transition-all shrink-0 ml-0.5"
               >
                 <Phone className="size-3.5 stroke-[2.2]" />
                 <span>{menuData.talkCta}</span>
@@ -1333,7 +1333,7 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             className={cn(
               "overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]",
               isExpanded
-                ? "opacity-100 max-h-[min(580px,84vh)] visible"
+                ? "opacity-100 max-h-[min(720px,84vh)] visible"
                 : "opacity-0 max-h-0 invisible pointer-events-none",
             )}
           >
@@ -1341,17 +1341,17 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
             <div className="h-px w-full bg-gradient-to-r from-transparent via-amber-300/60 to-transparent" />
 
             {/* 4-Column Mega Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 lg:p-6 overflow-y-auto max-h-[min(480px,70vh)]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 lg:p-6 overflow-y-auto max-h-[min(620px,74vh)]">
               {/* Column 1: Consultations */}
               <div className="space-y-2">
                 <div className="flex items-center gap-2 pb-1.5 border-b border-amber-200/60">
                   <span className="flex size-6 items-center justify-center rounded-lg bg-[#fbe7da] text-[#b45309]">
                     <menuData.col1Icon className="size-3.5" />
                   </span>
-                  <span className="text-[13px] font-bold text-[#1d1a1c] tracking-wide">
+                  <span className="text-[14.5px] font-bold text-[#1d1a1c] tracking-wide">
                     {menuData.col1Title}
                   </span>
-                  <span className="ml-auto rounded-full bg-[#fbe4d6] px-2 py-0.5 text-[9px] font-bold text-[#78350f]">
+                  <span className="ml-auto rounded-full bg-[#fbe4d6] px-2 py-0.5 text-4xs font-bold text-[#78350f]">
                     {menuData.col1Badge}
                   </span>
                 </div>
@@ -1373,16 +1373,16 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-1.5">
-                            <span className="text-[12.5px] font-semibold text-[#1d1a1c] group-hover:text-[#b45309] transition-colors truncate">
+                            <span className="text-xs font-semibold text-[#1d1a1c] group-hover:text-[#b45309] transition-colors line-clamp-2 leading-snug">
                               {item.label}
                             </span>
                             {item.badge && (
-                              <span className="shrink-0 rounded-full bg-[#fef3c7] text-[#92400e] border border-amber-300/50 text-[9px] font-bold px-1.5 py-0.2">
+                              <span className="shrink-0 rounded-full bg-[#fef3c7] text-[#92400e] border border-amber-300/50 text-4xs font-bold px-1.5 py-0.2">
                                 {item.badge}
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-[#73676c] line-clamp-1 mt-0.5">
+                          <p className="text-2xs text-[#73676c] line-clamp-2 leading-snug mt-0.5">
                             {item.desc}
                           </p>
                         </div>
@@ -1398,10 +1398,10 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                   <span className="flex size-6 items-center justify-center rounded-lg bg-[#fbe7da] text-[#b45309]">
                     <menuData.col2Icon className="size-3.5" />
                   </span>
-                  <span className="text-[13px] font-bold text-[#1d1a1c] tracking-wide">
+                  <span className="text-[14.5px] font-bold text-[#1d1a1c] tracking-wide">
                     {menuData.col2Title}
                   </span>
-                  <span className="ml-auto rounded-full bg-[#fbe4d6] px-2 py-0.5 text-[9px] font-bold text-[#78350f]">
+                  <span className="ml-auto rounded-full bg-[#fbe4d6] px-2 py-0.5 text-4xs font-bold text-[#78350f]">
                     {menuData.col2Badge}
                   </span>
                 </div>
@@ -1423,16 +1423,16 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-1.5">
-                            <span className="text-[12.5px] font-semibold text-[#1d1a1c] group-hover:text-[#b45309] transition-colors truncate">
+                            <span className="text-xs font-semibold text-[#1d1a1c] group-hover:text-[#b45309] transition-colors line-clamp-2 leading-snug">
                               {item.label}
                             </span>
                             {item.badge && (
-                              <span className="shrink-0 rounded-full bg-[#fef3c7] text-[#92400e] border border-amber-300/50 text-[9px] font-bold px-1.5 py-0.2">
+                              <span className="shrink-0 rounded-full bg-[#fef3c7] text-[#92400e] border border-amber-300/50 text-4xs font-bold px-1.5 py-0.2">
                                 {item.badge}
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-[#73676c] line-clamp-1 mt-0.5">
+                          <p className="text-2xs text-[#73676c] line-clamp-2 leading-snug mt-0.5">
                             {item.desc}
                           </p>
                         </div>
@@ -1448,10 +1448,10 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                   <span className="flex size-6 items-center justify-center rounded-lg bg-[#fbe7da] text-[#b45309]">
                     <menuData.col3Icon className="size-3.5" />
                   </span>
-                  <span className="text-[13px] font-bold text-[#1d1a1c] tracking-wide">
+                  <span className="text-[14.5px] font-bold text-[#1d1a1c] tracking-wide">
                     {menuData.col3Title}
                   </span>
-                  <span className="ml-auto rounded-full bg-[#fbe4d6] px-2 py-0.5 text-[9px] font-bold text-[#78350f]">
+                  <span className="ml-auto rounded-full bg-[#fbe4d6] px-2 py-0.5 text-4xs font-bold text-[#78350f]">
                     {menuData.col3Badge}
                   </span>
                 </div>
@@ -1473,16 +1473,16 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-1.5">
-                            <span className="text-[12.5px] font-semibold text-[#1d1a1c] group-hover:text-[#b45309] transition-colors truncate">
+                            <span className="text-xs font-semibold text-[#1d1a1c] group-hover:text-[#b45309] transition-colors line-clamp-2 leading-snug">
                               {item.label}
                             </span>
                             {item.badge && (
-                              <span className="shrink-0 rounded-full bg-[#fef3c7] text-[#92400e] border border-amber-300/50 text-[9px] font-bold px-1.5 py-0.2">
+                              <span className="shrink-0 rounded-full bg-[#fef3c7] text-[#92400e] border border-amber-300/50 text-4xs font-bold px-1.5 py-0.2">
                                 {item.badge}
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-[#73676c] line-clamp-1 mt-0.5">
+                          <p className="text-2xs text-[#73676c] line-clamp-2 leading-snug mt-0.5">
                             {item.desc}
                           </p>
                         </div>
@@ -1498,10 +1498,10 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                   <span className="flex size-6 items-center justify-center rounded-lg bg-[#fbe7da] text-[#b45309]">
                     <menuData.col4Icon className="size-3.5" />
                   </span>
-                  <span className="text-[13px] font-bold text-[#1d1a1c] tracking-wide">
+                  <span className="text-[14.5px] font-bold text-[#1d1a1c] tracking-wide">
                     {menuData.col4Title}
                   </span>
-                  <span className="ml-auto rounded-full bg-[#fbe4d6] px-2 py-0.5 text-[9px] font-bold text-[#78350f]">
+                  <span className="ml-auto rounded-full bg-[#fbe4d6] px-2 py-0.5 text-4xs font-bold text-[#78350f]">
                     {menuData.col4Badge}
                   </span>
                 </div>
@@ -1523,16 +1523,16 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                         </span>
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-1.5">
-                            <span className="text-[12.5px] font-semibold text-[#1d1a1c] group-hover:text-[#b45309] transition-colors truncate">
+                            <span className="text-xs font-semibold text-[#1d1a1c] group-hover:text-[#b45309] transition-colors line-clamp-2 leading-snug">
                               {item.label}
                             </span>
                             {item.badge && (
-                              <span className="shrink-0 rounded-full bg-[#fef3c7] text-[#92400e] border border-amber-300/50 text-[9px] font-bold px-1.5 py-0.2">
+                              <span className="shrink-0 rounded-full bg-[#fef3c7] text-[#92400e] border border-amber-300/50 text-4xs font-bold px-1.5 py-0.2">
                                 {item.badge}
                               </span>
                             )}
                           </div>
-                          <p className="text-[11px] text-[#73676c] line-clamp-1 mt-0.5">
+                          <p className="text-2xs text-[#73676c] line-clamp-2 leading-snug mt-0.5">
                             {item.desc}
                           </p>
                         </div>
@@ -1558,13 +1558,13 @@ export function AstroyogiHeader({ overlay = false, forceSolid = false, onLogoCli
                   <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                   <span className="relative inline-flex size-2 rounded-full bg-emerald-600" />
                 </span>
-                <span className="text-[11.5px] font-semibold text-emerald-800 group-hover/status:underline underline-offset-2">
+                <span className="text-2xs font-semibold text-emerald-800 group-hover/status:underline underline-offset-2">
                   {menuData.statusText}
                 </span>
               </Link>
 
               {/* Right Utility Links */}
-              <div className="flex items-center gap-3 ml-auto text-[11.5px] text-[#6b5f63]">
+              <div className="flex items-center gap-3 ml-auto text-2xs text-[#6b5f63]">
                 <Link
                   href="/palm-reading"
                   onClick={() => {

@@ -290,10 +290,10 @@ export function VedicFestivalsSection() {
                     </div>
 
                     <div className="flex flex-col items-end gap-1.5">
-                      <span className="rounded-full border border-amber-300/60 bg-[#fceade] px-2.5 py-0.5 text-[11px] font-bold text-[#8b5e0a] shadow-2xs">
+                      <span className="rounded-full border border-amber-300/60 bg-[#fceade] px-2.5 py-0.5 text-2xs font-bold text-[#8b5e0a] shadow-2xs">
                         {badge}
                       </span>
-                      <div className="flex items-center gap-1 text-[11px] font-semibold text-[#8b7d63]">
+                      <div className="flex items-center gap-1 text-2xs font-semibold text-[#8b7d63]">
                         <CalendarDays className="size-3 text-amber-600" />
                         <span>{date}</span>
                       </div>
@@ -301,7 +301,7 @@ export function VedicFestivalsSection() {
                   </div>
 
                   {/* Title & Tithi */}
-                  <h3 className="text-lg font-bold tracking-tight text-[#1d1a1c] group-hover:text-amber-900 transition-colors line-clamp-1">
+                  <h3 className="text-lg font-bold tracking-tight text-[#1d1a1c] group-hover:text-amber-900 transition-colors line-clamp-2">
                     {name}
                   </h3>
 
@@ -318,7 +318,7 @@ export function VedicFestivalsSection() {
 
                 {/* Footer Link */}
                 <div className="mt-5 pt-3 border-t border-[#fbdcc8]/80 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold text-[#8a7f83]">
+                  <span className="text-2xs font-semibold text-[#8a7f83]">
                     {isBn ? "পবিত্র তিথি মহিমা" : isHi ? "पवित्र तिथि महात्म्य" : "Sacred Tithi Ritual"}
                   </span>
                   <Link

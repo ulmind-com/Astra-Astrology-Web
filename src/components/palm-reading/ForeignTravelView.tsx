@@ -188,7 +188,7 @@ export function ForeignTravelView({
             {tr(data, "agreement_text", lang)}
           </p>
         )}
-        <p className="mt-3 text-[11px] leading-relaxed text-muted-foreground">
+        <p className="mt-3 text-2xs leading-relaxed text-muted-foreground">
           {t.seen(data.areas_seen, data.areas_total) + (lang === "en" ? "." : "।")}{" "}
           {tr(data, "disclaimer", lang)}
         </p>
@@ -204,7 +204,7 @@ export function ForeignTravelView({
                   <span className="text-xs font-bold text-foreground">{tr(sign, "title", lang)}</span>
                   <span
                     className={cn(
-                      "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold",
+                      "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-2xs font-bold",
                       className,
                     )}
                   >

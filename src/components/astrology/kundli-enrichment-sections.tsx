@@ -94,7 +94,7 @@ export function KundliEnrichmentSections({
       {topics.length > 0 && (
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-5">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
               <Sparkles className="h-3.5 w-3.5" />
               {pick(
                 language,
@@ -134,7 +134,7 @@ export function KundliEnrichmentSections({
                         <h4 className="text-base font-bold text-[#2D1A10]">
                           {topic.title}
                         </h4>
-                        <span className="rounded-full bg-amber-100 border border-amber-300/70 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                        <span className="rounded-full bg-amber-100 border border-amber-300/70 px-2.5 py-0.5 text-2xs font-bold text-amber-900">
                           {pct}/100 {topic.strength_label ? `· ${topic.strength_label}` : ""}
                         </span>
                       </div>
@@ -162,7 +162,7 @@ export function KundliEnrichmentSections({
 
                   {topic.is_locked && (
                     <div className="rounded-xl border border-amber-300 bg-amber-100/70 p-3 flex flex-wrap items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-950">
+                      <span className="inline-flex items-center gap-1.5 text-2xs font-bold text-amber-950">
                         <Lock className="h-3.5 w-3.5 text-amber-700" />
                         {pick(
                           language,
@@ -179,7 +179,7 @@ export function KundliEnrichmentSections({
                             e.stopPropagation();
                             void onUnlockTopic(topic.topic_key);
                           }}
-                          className="rounded-lg bg-amber-700 hover:bg-amber-800 disabled:opacity-60 text-white px-3 py-1.5 text-[11px] font-bold cursor-pointer transition-colors"
+                          className="rounded-lg bg-amber-700 hover:bg-amber-800 disabled:opacity-60 text-white px-3 py-1.5 text-2xs font-bold cursor-pointer transition-colors"
                         >
                           {unlockingTopic === topic.topic_key
                             ? pick(language, "Unlocking...", "আনলক হচ্ছে...", "अनलॉक हो रहा है...")
@@ -250,7 +250,7 @@ export function KundliEnrichmentSections({
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
                 <Hash className="h-3.5 w-3.5" />
                 {pick(
                   language,
@@ -330,7 +330,7 @@ export function KundliEnrichmentSections({
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
                 <Grid3X3 className="h-3.5 w-3.5" />
                 {pick(
                   language,
@@ -362,13 +362,13 @@ export function KundliEnrichmentSections({
                       : "border-amber-200/80 bg-amber-50/30"
                   }`}
                 >
-                  <div className="text-[11px] font-bold text-[#6B4E3D]">
+                  <div className="text-2xs font-bold text-[#6B4E3D]">
                     H{hs.house_num} · {language === "bn" ? hs.sign_bn || hs.sign_name : hs.sign_name}
                   </div>
                   <div className="text-lg font-extrabold text-[#2D1A10]">
                     {hs.sarvashtakavarga_points}
                   </div>
-                  <div className="text-[10px] font-semibold text-amber-900">
+                  <div className="text-3xs font-semibold text-amber-900">
                     {language === "bn" ? hs.strength_bn || hs.strength : hs.strength}
                   </div>
                 </div>
@@ -413,8 +413,8 @@ export function KundliEnrichmentSections({
                       key={lbl}
                       className="rounded-xl border border-amber-200/70 bg-amber-50/40 px-2.5 py-2"
                     >
-                      <div className="text-[10px] text-[#6B4E3D]">{lbl}</div>
-                      <div className="font-bold text-[#2D1A10] truncate">
+                      <div className="text-3xs text-[#6B4E3D]">{lbl}</div>
+                      <div className="font-bold text-[#2D1A10] line-clamp-2">
                         {String(val || "-")}
                       </div>
                     </div>
@@ -433,13 +433,13 @@ export function KundliEnrichmentSections({
                         key={abbr}
                         className="rounded-xl border border-amber-200/60 bg-white px-2.5 py-1.5"
                       >
-                        <div className="text-[10px] font-bold text-amber-800">
+                        <div className="text-3xs font-bold text-amber-800">
                           {abbr} · {info.karaka_name || ""}
                         </div>
                         <div className="font-semibold text-[#2D1A10]">
                           {info.planet_local || info.planet}
                         </div>
-                        <div className="text-[10px] text-[#6B4E3D]">
+                        <div className="text-3xs text-[#6B4E3D]">
                           {info.sign_local || info.sign}
                         </div>
                       </div>
@@ -476,11 +476,11 @@ export function KundliEnrichmentSections({
                         <span>
                           {pick(language, `H${row.house}`, `ভাব ${row.house}`, `भाव ${row.house}`)}
                         </span>
-                        <span className="text-[10px] text-amber-900">
+                        <span className="text-3xs text-amber-900">
                           {row.verdict_local || row.verdict}
                         </span>
                       </div>
-                      <div className="text-[11px] text-[#574133]">
+                      <div className="text-2xs text-[#574133]">
                         + {benList.join(", ") || "-"} | − {malList.join(", ") || "-"}
                       </div>
                     </div>
@@ -497,7 +497,7 @@ export function KundliEnrichmentSections({
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
                 <Activity className="h-3.5 w-3.5" />
                 {pick(
                   language,
@@ -559,7 +559,7 @@ export function KundliEnrichmentSections({
                   <div className="font-bold text-[#2D1A10]">
                     H{kp.house_num} · {language === "bn" ? kp.rashi_bn || kp.rashi_name : kp.rashi_name}
                   </div>
-                  <div className="text-[11px] font-semibold text-amber-900">
+                  <div className="text-2xs font-semibold text-amber-900">
                     {language === "bn" ? kp.body_part_bn || kp.body_part : kp.body_part}
                   </div>
                   <p className="text-[#574133] leading-relaxed">
@@ -593,7 +593,7 @@ export function KundliEnrichmentSections({
                       <span className="font-bold text-[#2D1A10]">
                         {nt.theme_local || nt.theme}
                       </span>
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-3xs font-bold text-amber-900">
                         #{nt.technique_no}
                       </span>
                     </div>
@@ -609,13 +609,13 @@ export function KundliEnrichmentSections({
                       <span className="font-bold text-[#2D1A10]">
                         {ont.theme_local || ont.theme}
                         {ont.nakshatra_name_local || ont.nakshatra_name ? (
-                          <span className="ml-1.5 font-normal text-[11px] text-amber-900">
+                          <span className="ml-1.5 font-normal text-2xs text-amber-900">
                             · {ont.nakshatra_name_local || ont.nakshatra_name}
                             {ont.occupants_label ? ` (${ont.occupants_label})` : ""}
                           </span>
                         ) : null}
                       </span>
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-3xs font-bold text-amber-900">
                         #{ont.technique_no}
                       </span>
                     </div>
@@ -633,7 +633,7 @@ export function KundliEnrichmentSections({
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
                 <Calendar className="h-3.5 w-3.5" />
                 {pick(
                   language,
@@ -674,7 +674,7 @@ export function KundliEnrichmentSections({
               <div className="text-base font-bold text-[#2D1A10]">
                 {tajika.muntha_sign_local || tajika.muntha_sign} · H{tajika.muntha_house}
               </div>
-              <div className="text-[11px] text-amber-900">
+              <div className="text-2xs text-amber-900">
                 {tajika.muntha_verdict_local}
               </div>
             </div>
@@ -686,7 +686,7 @@ export function KundliEnrichmentSections({
                 {tajika.year_lord_local || tajika.year_lord}
               </div>
               {tajika.year_lord_reason_local && (
-                <div className="text-[11px] text-[#574133]">{tajika.year_lord_reason_local}</div>
+                <div className="text-2xs text-[#574133]">{tajika.year_lord_reason_local}</div>
               )}
             </div>
             <div className="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-3.5 space-y-0.5">
@@ -696,7 +696,7 @@ export function KundliEnrichmentSections({
               <div className="text-base font-bold text-[#2D1A10]">
                 {tajika.punya_saham_local || tajika.punya_saham || "-"}
               </div>
-              <div className="text-[11px] text-[#574133]">
+              <div className="text-2xs text-[#574133]">
                 {pick(language, "Age Year", "বয়স বর্ষ", "आयु वर्ष")}: {tajika.age_years ?? "-"}
               </div>
             </div>
@@ -747,8 +747,8 @@ export function KundliEnrichmentSections({
                   className="rounded-xl border border-amber-200/70 bg-amber-50/30 p-2 text-center"
                 >
                   <div className="font-bold text-[#2D1A10]">{pl.planet_local || pl.planet}</div>
-                  <div className="text-[11px] font-semibold text-amber-900">H{pl.house}</div>
-                  <div className="text-[10px] text-[#6B4E3D] truncate">{pl.position_local || pl.position}</div>
+                  <div className="text-2xs font-semibold text-amber-900">H{pl.house}</div>
+                  <div className="text-3xs text-[#6B4E3D] line-clamp-2">{pl.position_local || pl.position}</div>
                 </div>
               ))}
             </div>
@@ -761,7 +761,7 @@ export function KundliEnrichmentSections({
         <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
                 <Compass className="h-3.5 w-3.5" />
                 {pick(
                   language,
@@ -800,10 +800,10 @@ export function KundliEnrichmentSections({
                   >
                     <div className="space-y-0.5">
                       <div className="font-bold text-sm text-[#2D1A10]">{dom.title}</div>
-                      <div className="text-[11px] text-[#6B4E3D]">{dom.subtitle}</div>
+                      <div className="text-2xs text-[#6B4E3D]">{dom.subtitle}</div>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                      <span className="rounded-full bg-amber-100 px-2 py-0.5 text-3xs font-bold text-amber-900">
                         {dom.insights.length}
                       </span>
                       {isOpen ? (
@@ -829,7 +829,7 @@ export function KundliEnrichmentSections({
                             className="rounded-xl bg-white/90 border border-amber-100 p-3 space-y-1 text-xs"
                           >
                             <div className="flex flex-wrap items-center gap-2">
-                              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${badgeCls}`}>
+                              <span className={`rounded-full px-2 py-0.5 text-3xs font-bold ${badgeCls}`}>
                                 {ins.badge}
                               </span>
                               <span className="font-bold text-[#2D1A10]">{ins.headline}</span>

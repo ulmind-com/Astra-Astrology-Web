@@ -44,12 +44,12 @@ function CourseCard({ course }: { course: CourseListItem }) {
           </div>
         )}
         {course.discount_percent > 0 && (
-          <span className="absolute left-3 top-3 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 px-2.5 py-1 text-[11px] font-extrabold text-white shadow-sm">
+          <span className="absolute left-3 top-3 rounded-lg bg-gradient-to-br from-amber-500 to-orange-600 px-2.5 py-1 text-2xs font-extrabold text-white shadow-sm">
             {course.discount_percent}% OFF
           </span>
         )}
         {course.level && (
-          <span className="absolute right-3 top-3 rounded-lg bg-black/70 px-2.5 py-1 text-[11px] font-bold text-white backdrop-blur-sm">
+          <span className="absolute right-3 top-3 rounded-lg bg-black/70 px-2.5 py-1 text-2xs font-bold text-white backdrop-blur-sm">
             {course.level.replace(/_/g, " ")}
           </span>
         )}
@@ -63,7 +63,7 @@ function CourseCard({ course }: { course: CourseListItem }) {
       {/* Body */}
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-center justify-between">
-          <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#8b5e0a]">
+          <span className="text-2xs font-bold uppercase tracking-[0.12em] text-[#8b5e0a]">
             {course.category?.replace(/_/g, " ")}
           </span>
           {hasRating ? (
@@ -73,17 +73,17 @@ function CourseCard({ course }: { course: CourseListItem }) {
               <span className="font-normal text-[#8a7f83]">({ratingCount})</span>
             </span>
           ) : (
-            <span className="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+            <span className="text-2xs font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
               Vedic Certified
             </span>
           )}
         </div>
 
-        <h3 className="mt-2 line-clamp-1 font-display text-base font-bold text-[#1d1a1c] transition-colors group-hover:text-brand-900">
+        <h3 className="mt-2 line-clamp-2 font-display text-base font-bold text-[#1d1a1c] transition-colors group-hover:text-brand-900">
           {course.title}
         </h3>
         {course.subtitle && (
-          <p className="mt-0.5 line-clamp-1 text-xs text-[#5c5156]">{course.subtitle}</p>
+          <p className="mt-0.5 line-clamp-2 text-xs text-[#5c5156]">{course.subtitle}</p>
         )}
 
         {/* Instructor */}
@@ -105,13 +105,13 @@ function CourseCard({ course }: { course: CourseListItem }) {
             )}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-[13px] font-bold text-[#1d1a1c]">{course.instructor_name}</p>
-            <p className="truncate text-[11px] text-[#8a7f83]">{course.instructor_title}</p>
+            <p className="truncate text-[14.5px] font-bold text-[#1d1a1c]">{course.instructor_name}</p>
+            <p className="truncate text-2xs text-[#8a7f83]">{course.instructor_title}</p>
           </div>
         </div>
 
         {/* Meta */}
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-medium text-[#5c5156]">
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-2xs font-medium text-[#5c5156]">
           <span className="inline-flex items-center gap-1">
             <Clock className="size-3.5 text-[#8a7f83]" />
             {course.duration_hours} hrs

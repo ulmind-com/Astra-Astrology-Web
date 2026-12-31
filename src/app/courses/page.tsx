@@ -220,7 +220,7 @@ export default function CoursesPage() {
           {/* Course Grid */}
           <div className="mt-8 relative min-h-[300px]">
             {isFetching && !isLoading && (
-              <div className="absolute -top-5 right-0 flex items-center gap-1.5 text-[11px] font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/60 animate-pulse">
+              <div className="absolute -top-5 right-0 flex items-center gap-1.5 text-2xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/60 animate-pulse">
                 <span className="size-1.5 rounded-full bg-amber-500 animate-ping" />
                 <span>Syncing live masterclasses…</span>
               </div>
@@ -293,8 +293,8 @@ function CourseCard({ course }: { course: CourseListItem }) {
               <div className="flex size-14 items-center justify-center rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 mb-2 shadow-inner">
                 <span className="text-2xl drop-shadow-md">☸</span>
               </div>
-              <span className="text-[11px] font-serif font-bold uppercase tracking-[2px] text-amber-300 drop-shadow-sm">DivinLink Gurukul</span>
-              <span className="text-[10px] text-amber-200/80 line-clamp-1 mt-0.5">{course.title}</span>
+              <span className="text-2xs font-serif font-bold uppercase tracking-[2px] text-amber-300 drop-shadow-sm">DivinLink Gurukul</span>
+              <span className="text-3xs text-amber-200/80 line-clamp-1 mt-0.5">{course.title}</span>
             </div>
           )}
 
@@ -345,7 +345,7 @@ function CourseCard({ course }: { course: CourseListItem }) {
                 </span>
               </div>
             ) : (
-              <span className="inline-flex items-center rounded-md bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-600">
+              <span className="inline-flex items-center rounded-md bg-amber-500/10 px-2 py-0.5 text-2xs font-semibold text-amber-600">
                 নতুন কোর্স
               </span>
             )}
@@ -386,7 +386,7 @@ function CourseCard({ course }: { course: CourseListItem }) {
               <p className="truncate text-xs font-semibold text-foreground">
                 {course.instructor_name}
               </p>
-              <p className="truncate text-[10px] text-muted-foreground">
+              <p className="truncate text-3xs text-muted-foreground">
                 {course.instructor_title}
               </p>
             </div>

@@ -293,7 +293,7 @@ export function PersonFields({
             aria-invalid={showInvalid && !normaliseMobile(value.mobile)}
             className={INPUT}
           />
-          <p className="mt-1 text-[11px] text-stone-500">{ui.mobileHint}</p>
+          <p className="mt-1 text-2xs text-stone-500">{ui.mobileHint}</p>
         </div>
       ) : (
       <>
@@ -361,8 +361,8 @@ export function PersonFields({
             {ui.timeUnknown}
           </label>
         )}
-        {allowUnknownTime && !value.timeKnown && <p className="mt-1 text-[11px] text-amber-800">{ui.timeUnknownNote}</p>}
-        {!allowUnknownTime && !value.timeKnown && <p className="mt-1 text-[11px] text-amber-800">{ui.timeDefaultHint}</p>}
+        {allowUnknownTime && !value.timeKnown && <p className="mt-1 text-2xs text-amber-800">{ui.timeUnknownNote}</p>}
+        {!allowUnknownTime && !value.timeKnown && <p className="mt-1 text-2xs text-amber-800">{ui.timeDefaultHint}</p>}
       </div>
 
       <div>
@@ -552,7 +552,7 @@ export function NumerologyExtraFields({
           <Building2 className="mt-0.5 size-4 shrink-0 text-amber-600" />
           <div>
             <p className="text-xs sm:text-sm font-bold text-amber-950">{L.toggle}</p>
-            <p className="text-[11px] text-stone-500">{L.sub}</p>
+            <p className="text-2xs text-stone-500">{L.sub}</p>
           </div>
         </div>
         {open ? <ChevronUp className="size-4 shrink-0 text-amber-700" /> : <ChevronDown className="size-4 shrink-0 text-amber-700" />}

@@ -138,7 +138,7 @@ export function DurationPicker({
                       )}
                     >
                       <span className="block text-base font-semibold">{m}</span>
-                      <span className="block text-[11px] opacity-80">min</span>
+                      <span className="block text-2xs opacity-80">min</span>
                     </button>
                   );
                 })}

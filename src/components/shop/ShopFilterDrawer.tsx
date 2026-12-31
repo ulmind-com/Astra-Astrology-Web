@@ -84,7 +84,7 @@ export function ShopFilterDrawer({
           <Filter className="size-3.5 text-amber-700" />
           <span>{language === "bn" ? "ফিল্টার ও বাছাই" : "Filter Remedies"}</span>
           {activeCount > 0 && (
-            <span className="flex size-5 items-center justify-center rounded-full bg-amber-600 text-[10px] font-black text-white">
+            <span className="flex size-5 items-center justify-center rounded-full bg-amber-600 text-3xs font-black text-white">
               {activeCount}
             </span>
           )}
@@ -103,7 +103,7 @@ export function ShopFilterDrawer({
                 <Sparkles className="size-4 text-amber-600" />
                 <span>{language === "bn" ? "প্রতিকার বাছাই ফিল্টার" : "Filter Sacred Remedies"}</span>
               </Drawer.Title>
-              <Drawer.Description className="text-[11px] text-stone-500">
+              <Drawer.Description className="text-2xs text-stone-500">
                 {language === "bn"
                   ? "গ্রহ, উদ্দেশ্য ও সামগ্রী অনুযায়ী তাৎক্ষণিক খুঁজুন"
                   : "Filter by ruling planet, purpose, and remedy category"}
@@ -125,7 +125,7 @@ export function ShopFilterDrawer({
           <div className="overflow-y-auto p-6 space-y-6 text-xs">
             {/* Category Filter */}
             <div className="space-y-2.5">
-              <h5 className="font-bold text-stone-900 uppercase tracking-wider text-[11px]">
+              <h5 className="font-bold text-stone-900 uppercase tracking-wider text-2xs">
                 {language === "bn" ? "ক্যাটাগরি (Category)" : "Category"}
               </h5>
               <div className="flex flex-wrap gap-2">
@@ -152,7 +152,7 @@ export function ShopFilterDrawer({
 
             {/* Ruling Planet */}
             <div className="space-y-2.5">
-              <h5 className="font-bold text-stone-900 uppercase tracking-wider text-[11px]">
+              <h5 className="font-bold text-stone-900 uppercase tracking-wider text-2xs">
                 {language === "bn" ? "গ্রহ ও গ্রহদোষ (Ruling Planet)" : "Ruling Planet"}
               </h5>
               <div className="grid grid-cols-3 gap-2">
@@ -178,7 +178,7 @@ export function ShopFilterDrawer({
 
             {/* Purpose */}
             <div className="space-y-2.5">
-              <h5 className="font-bold text-stone-900 uppercase tracking-wider text-[11px]">
+              <h5 className="font-bold text-stone-900 uppercase tracking-wider text-2xs">
                 {language === "bn" ? "উদ্দেশ্য (Life Goal / Need)" : "Purpose"}
               </h5>
               <div className="flex flex-wrap gap-2">

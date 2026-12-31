@@ -464,7 +464,7 @@ export function KundliTimeInput({
           onChange={(e) => commit(curH, curM, curS, e.target.value as "AM" | "PM")}
           className={cn(
             "text-center font-bold text-stone-800 bg-stone-100 rounded-lg py-1 px-2 outline-none cursor-pointer",
-            compact ? "text-[11px]" : "text-xs",
+            compact ? "text-2xs" : "text-xs",
           )}
         >
           <option value="AM">AM</option>

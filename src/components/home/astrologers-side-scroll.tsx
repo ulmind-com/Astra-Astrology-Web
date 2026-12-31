@@ -285,7 +285,7 @@ export function AstrologersSideScroll() {
                           {/* Live status badge — this is the real one. */}
                           <span
                             className={cn(
-                              "absolute -bottom-1 -right-1 flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm ring-2 ring-white transition-colors duration-300",
+                              "absolute -bottom-1 -right-1 flex items-center gap-1 rounded-full px-1.5 py-0.5 text-4xs font-bold text-white shadow-sm ring-2 ring-white transition-colors duration-300",
                               status === "online" && "bg-emerald-600",
                               status === "busy" && "bg-amber-500",
                               status === "offline" && "bg-stone-400",
@@ -310,7 +310,7 @@ export function AstrologersSideScroll() {
                             </div>
                           )}
                           {astro.total_consultations > 0 && (
-                            <p className="mt-1 text-[11px] text-muted-foreground">
+                            <p className="mt-1 text-2xs text-muted-foreground">
                               {formatNumber(astro.total_consultations)}+ orders
                             </p>
                           )}
@@ -339,13 +339,13 @@ export function AstrologersSideScroll() {
                         {chips.map((s) => (
                           <span
                             key={s}
-                            className="rounded-md bg-[#fdeee3] px-2 py-0.5 text-[10px] font-semibold text-[#5c5156]"
+                            className="rounded-md bg-[#fdeee3] px-2 py-0.5 text-3xs font-semibold text-[#5c5156]"
                           >
                             {s}
                           </span>
                         ))}
                         {astro.experience_years > 0 && (
-                          <span className="rounded-md bg-stone-100 border border-stone-200 px-2 py-0.5 text-[10px] font-medium text-[#5c5156]">
+                          <span className="rounded-md bg-stone-100 border border-stone-200 px-2 py-0.5 text-3xs font-medium text-[#5c5156]">
                             {astro.experience_years} yrs exp
                           </span>
                         )}
@@ -353,7 +353,7 @@ export function AstrologersSideScroll() {
 
                       {/* Languages */}
                       {astro.languages.length > 0 && (
-                        <p className="mt-3 text-[11px] text-[#5c5156] line-clamp-1">
+                        <p className="mt-3 text-2xs text-[#5c5156] line-clamp-1">
                           <span className="font-medium text-[#5c5156]">Languages: </span>
                           {astro.languages.join(", ")}
                         </p>
@@ -363,7 +363,7 @@ export function AstrologersSideScroll() {
                     {/* Bottom: Pricing & Call to Action */}
                     <div className="mt-5 pt-3.5 border-t border-[#fde9dc] flex items-center justify-between">
                       <div>
-                        <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
+                        <span className="text-3xs text-muted-foreground uppercase font-bold tracking-wider">
                           Rate
                         </span>
                         <div className="text-sm sm:text-base font-bold text-[#bd6c0c]">

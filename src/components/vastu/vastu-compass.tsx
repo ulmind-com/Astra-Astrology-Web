@@ -507,7 +507,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
             {activeCategory.icon}
           </div>
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <div className="text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
               {language === "bn"
                 ? "নির্বাচিত বাস্তু উপাদান"
                 : language === "hi"
@@ -654,10 +654,10 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                         >
                           <span className="text-2xl">{cat.icon}</span>
                           <div className="flex-1 min-w-0">
-                            <div className="text-xs font-bold text-foreground truncate">
+                            <div className="text-xs font-bold text-foreground line-clamp-2">
                               {language === "bn" ? cat.name_bn : cat.name}
                             </div>
-                            <div className="text-[10px] text-muted-foreground truncate">
+                            <div className="text-3xs text-muted-foreground line-clamp-2">
                               {language === "bn" ? cat.name : cat.name_bn}
                             </div>
                           </div>
@@ -704,10 +704,10 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                         >
                           <span className="text-2xl">{cat.icon}</span>
                           <div className="flex-1 min-w-0">
-                            <div className="text-xs font-bold text-foreground truncate">
+                            <div className="text-xs font-bold text-foreground line-clamp-2">
                               {language === "bn" ? cat.name_bn : cat.name}
                             </div>
-                            <div className="text-[10px] text-muted-foreground truncate">
+                            <div className="text-3xs text-muted-foreground line-clamp-2">
                               {language === "bn" ? cat.name : cat.name_bn}
                             </div>
                           </div>
@@ -1093,7 +1093,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
             </div>
 
             {/* Touch Rotate Hint */}
-            <div className="text-[11px] font-medium text-muted-foreground flex items-center gap-1.5 mt-1">
+            <div className="text-2xs font-medium text-muted-foreground flex items-center gap-1.5 mt-1">
               <RotateCcw className="size-3" />
               <span>
                 {language === "bn"
@@ -1197,7 +1197,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                     // Sixteen of these sit in a grid and each was 23px tall.
                     // On a compass people use one-handed while walking round a
                     // room, a mis-tap means a wrong reading.
-                    className={`inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg px-2 py-2 text-[11px] font-extrabold transition-all ${
+                    className={`inline-flex min-h-9 min-w-9 items-center justify-center rounded-lg px-2 py-2 text-2xs font-extrabold transition-all ${
                       isSelected
                         ? "bg-amber-500 text-white shadow-xs scale-105"
                         : "bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -1327,7 +1327,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
             {/* 6 Key Elemental Attributes */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
-                <div className="text-[10px] font-bold uppercase text-muted-foreground">
+                <div className="text-3xs font-bold uppercase text-muted-foreground">
                   {language === "bn" ? "পদ ও দেবতা" : "Pada & Deity"}
                 </div>
                 <div className="text-sm font-extrabold text-foreground mt-0.5">
@@ -1336,7 +1336,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
               </div>
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
-                <div className="text-[10px] font-bold uppercase text-muted-foreground">
+                <div className="text-3xs font-bold uppercase text-muted-foreground">
                   {language === "bn" ? "তত্ত্ব (Element)" : "Element"}
                 </div>
                 <div className="text-sm font-extrabold text-foreground mt-0.5 flex items-center gap-1.5">
@@ -1349,25 +1349,25 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
               </div>
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
-                <div className="text-[10px] font-bold uppercase text-muted-foreground">
+                <div className="text-3xs font-bold uppercase text-muted-foreground">
                   {language === "bn" ? "জীবন ক্ষেত্র" : "Life Aspect"}
                 </div>
-                <div className="text-sm font-extrabold text-foreground mt-0.5 truncate">
+                <div className="text-sm font-extrabold text-foreground mt-0.5 line-clamp-2">
                   {language === "bn" ? pada.life_aspect_bn : pada.life_aspect}
                 </div>
               </div>
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
-                <div className="text-[10px] font-bold uppercase text-muted-foreground">
+                <div className="text-3xs font-bold uppercase text-muted-foreground">
                   {language === "bn" ? "কোণ (Kon)" : "Corner / Kon"}
                 </div>
-                <div className="text-sm font-extrabold text-foreground mt-0.5 truncate">
+                <div className="text-sm font-extrabold text-foreground mt-0.5 line-clamp-2">
                   {pada.corner}
                 </div>
               </div>
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
-                <div className="text-[10px] font-bold uppercase text-muted-foreground">
+                <div className="text-3xs font-bold uppercase text-muted-foreground">
                   {language === "bn" ? "অভিভাবক দেবতা" : "Dikpala Lord"}
                 </div>
                 <div className="text-sm font-extrabold text-foreground mt-0.5">
@@ -1376,7 +1376,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
               </div>
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
-                <div className="text-[10px] font-bold uppercase text-muted-foreground">
+                <div className="text-3xs font-bold uppercase text-muted-foreground">
                   {language === "bn" ? "প্রবেশদ্বার রেটিং" : "Entrance Rating"}
                 </div>
                 <div
@@ -1458,7 +1458,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
             <div className="card-surface p-5 sm:p-6 rounded-3xl border border-border/80 shadow-2xs space-y-4">
               <div className="flex items-center justify-between border-b border-border/60 pb-3">
                 <div className="space-y-0.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-primary">
+                  <div className="text-2xs font-bold uppercase tracking-wider text-primary">
                     {dir16} ({DIR16_FULL[dir16] ?? dir16})
                   </div>
                   <h4 className="text-base sm:text-lg font-black text-foreground">{zoneInfo.zone_name}</h4>
@@ -1538,14 +1538,14 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60 space-y-1">
-                <div className="text-[10px] font-bold uppercase text-muted-foreground">
+                <div className="text-3xs font-bold uppercase text-muted-foreground">
                   {language === "bn" ? "স্বাভাবিক রঙ (Self Colour)" : "Self Colour"}
                 </div>
                 <div className="text-xs font-bold text-foreground">{pada.self_colour}</div>
               </div>
 
               <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
-                <div className="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300">
+                <div className="text-3xs font-bold uppercase text-emerald-700 dark:text-emerald-300">
                   {language === "bn" ? "বর্ধক রঙ (Enhancing Colour)" : "Enhancing Colour"}
                 </div>
                 <div className="text-xs font-bold text-emerald-950 dark:text-emerald-100">
@@ -1554,14 +1554,14 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
               </div>
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60 space-y-1">
-                <div className="text-[10px] font-bold uppercase text-muted-foreground">
+                <div className="text-3xs font-bold uppercase text-muted-foreground">
                   {language === "bn" ? "গ্রহণযোগ্য রঙ (Acceptable Colour)" : "Acceptable Colour"}
                 </div>
                 <div className="text-xs font-bold text-foreground">{pada.acceptable_colour}</div>
               </div>
 
               <div className="p-3 rounded-2xl bg-red-500/10 border border-red-500/25 space-y-1">
-                <div className="text-[10px] font-bold uppercase text-red-700 dark:text-red-300">
+                <div className="text-3xs font-bold uppercase text-red-700 dark:text-red-300">
                   {language === "bn" ? "ধ্বংসাত্মক বর্জনীয় রঙ (Destructive Colour)" : "Destructive Colour (Avoid)"}
                 </div>
                 <div className="text-xs font-bold text-red-950 dark:text-red-100">
@@ -1625,19 +1625,19 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                 {/* 5 Sacred 7D Pillars */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 text-left">
                   <div className="p-2 rounded-xl bg-muted/40 border border-border/60">
-                    <div className="text-[9px] font-bold uppercase text-muted-foreground">Planet</div>
+                    <div className="text-4xs font-bold uppercase text-muted-foreground">Planet</div>
                     <div className="text-xs font-extrabold text-foreground">{pada.planet}</div>
                   </div>
                   <div className="p-2 rounded-xl bg-muted/40 border border-border/60">
-                    <div className="text-[9px] font-bold uppercase text-muted-foreground">Day</div>
+                    <div className="text-4xs font-bold uppercase text-muted-foreground">Day</div>
                     <div className="text-xs font-extrabold text-foreground">{pada.day}</div>
                   </div>
                   <div className="p-2 rounded-xl bg-muted/40 border border-border/60">
-                    <div className="text-[9px] font-bold uppercase text-muted-foreground">Metal</div>
+                    <div className="text-4xs font-bold uppercase text-muted-foreground">Metal</div>
                     <div className="text-xs font-extrabold text-foreground">{pada.metal}</div>
                   </div>
                   <div className="p-2 rounded-xl bg-muted/40 border border-border/60">
-                    <div className="text-[9px] font-bold uppercase text-muted-foreground">Shape</div>
+                    <div className="text-4xs font-bold uppercase text-muted-foreground">Shape</div>
                     <div className="text-xs font-extrabold text-foreground">{pada.shape}</div>
                   </div>
                 </div>
@@ -1708,7 +1708,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
             ) : nexusSubTab === "residential" ? (
               <div className="space-y-2">
                 <div
-                  className={`inline-block px-2.5 py-1 rounded-full text-[11px] font-black uppercase ${
+                  className={`inline-block px-2.5 py-1 rounded-full text-2xs font-black uppercase ${
                     padaInfo.entrance_rating === "positive"
                       ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-200"
                       : padaInfo.entrance_rating === "neutral"
@@ -1736,7 +1736,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                     [pick("Metal", "ধাতু", "धातु"), padaInfo.metal],
                   ].map(([label, value]) => (
                     <div key={label} className="p-3 rounded-xl bg-muted/40 border border-border/60">
-                      <div className="text-[10px] uppercase font-bold text-muted-foreground">{label}</div>
+                      <div className="text-3xs uppercase font-bold text-muted-foreground">{label}</div>
                       <div className="text-xs font-black text-foreground">{value}</div>
                     </div>
                   ))}

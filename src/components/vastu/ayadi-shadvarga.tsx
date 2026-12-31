@@ -702,7 +702,7 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
           <h4 className="text-sm font-bold text-foreground flex items-center gap-2">
             <Compass className="size-4 text-amber-500" />
             <span>{t.enterDimensions}</span>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600">
+            <span className="text-2xs font-mono px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-600">
               Ratio 1:{ratio}
             </span>
           </h4>
@@ -850,7 +850,7 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
               {/* Score & Verdict Pill */}
               <div className="flex items-center gap-3">
                 <div className="text-right">
-                  <p className="text-[11px] font-bold text-muted-foreground uppercase">{t.scoreLabel}</p>
+                  <p className="text-2xs font-bold text-muted-foreground uppercase">{t.scoreLabel}</p>
                   <p className="text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-400">
                     {result.shadvarga_score ?? 85} / 100
                   </p>
@@ -874,14 +874,14 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
             {/* Quick Dimensional Metrics */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
               <div className="p-3.5 rounded-xl bg-surface/80 border border-border/70 space-y-1">
-                <p className="text-[11px] text-muted-foreground flex items-center gap-1 font-medium">
+                <p className="text-2xs text-muted-foreground flex items-center gap-1 font-medium">
                   <Layers className="size-3 text-amber-500" />
                   {t.totalArea}
                 </p>
                 <p className="text-sm font-extrabold text-foreground">
                   {result.area_sqft} sq ft
                   {result.area_hasta ? (
-                    <span className="block text-[10px] text-muted-foreground font-normal">
+                    <span className="block text-3xs text-muted-foreground font-normal">
                       ≈ {result.area_hasta} {language === "bn" ? "বর্গহাত" : language === "hi" ? "वर्ग हाथ" : "sq hasta"}
                     </span>
                   ) : null}
@@ -889,14 +889,14 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
               </div>
 
               <div className="p-3.5 rounded-xl bg-surface/80 border border-border/70 space-y-1">
-                <p className="text-[11px] text-muted-foreground flex items-center gap-1 font-medium">
+                <p className="text-2xs text-muted-foreground flex items-center gap-1 font-medium">
                   <Ruler className="size-3 text-blue-500" />
                   {t.perimeterLabel}
                 </p>
                 <p className="text-sm font-extrabold text-foreground">
                   {result.perimeter_ft ?? (2 * (length + width))} ft
                   {result.perimeter_hasta ? (
-                    <span className="block text-[10px] text-muted-foreground font-normal">
+                    <span className="block text-3xs text-muted-foreground font-normal">
                       ≈ {result.perimeter_hasta} {language === "bn" ? "হাত" : language === "hi" ? "हाथ" : "hasta"}
                     </span>
                   ) : null}
@@ -904,7 +904,7 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
               </div>
 
               <div className="p-3.5 rounded-xl bg-surface/80 border border-border/70 space-y-1">
-                <p className="text-[11px] text-muted-foreground flex items-center gap-1 font-medium">
+                <p className="text-2xs text-muted-foreground flex items-center gap-1 font-medium">
                   <TrendingUp className="size-3 text-emerald-500" />
                   {t.dhanaVsRina}
                 </p>
@@ -912,7 +912,7 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
                   <span className="text-emerald-700 dark:text-emerald-400">{result.dhana_score}</span> :{" "}
                   <span className="text-rose-700 dark:text-rose-400">{result.rina_score}</span>
                   {result.is_dhana_dominant && (
-                    <span className="text-[10px] text-emerald-700 dark:text-emerald-300 ml-1 font-bold">
+                    <span className="text-3xs text-emerald-700 dark:text-emerald-300 ml-1 font-bold">
                       ({t.goodStatus})
                     </span>
                   )}
@@ -920,7 +920,7 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
               </div>
 
               <div className="p-3.5 rounded-xl bg-surface/80 border border-border/70 space-y-1">
-                <p className="text-[11px] text-muted-foreground flex items-center gap-1 font-medium">
+                <p className="text-2xs text-muted-foreground flex items-center gap-1 font-medium">
                   <Clock className="size-3 text-amber-500" />
                   {t.longevity}
                 </p>
@@ -1005,7 +1005,7 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
               >
                 {/* Central Brahmasthan Marker */}
                 <div className="size-3 rounded-full bg-amber-400 border-2 border-amber-950 animate-pulse" />
-                <span className="text-[10px] text-amber-300 font-bold mt-1 uppercase tracking-widest">
+                <span className="text-3xs text-amber-300 font-bold mt-1 uppercase tracking-widest">
                   {language === "bn" ? "ব্রহ্মস্থান" : language === "hi" ? "ब्रह्मस्थान" : "BRAHMASTHAN"}
                 </span>
 
@@ -1013,16 +1013,16 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
                   <p className="text-xs font-bold text-white font-mono">
                     {result.area_sqft} sq ft
                   </p>
-                  <p className="text-[10px] text-amber-200">
+                  <p className="text-3xs text-amber-200">
                     {view.aayaName}
                   </p>
                 </div>
 
                 {/* Length & Width dimension annotations */}
-                <span className="absolute -top-5 text-[10px] font-mono text-amber-400 font-bold">
+                <span className="absolute -top-5 text-3xs font-mono text-amber-400 font-bold">
                   W: {result.width} {unit}
                 </span>
-                <span className="absolute -left-12 top-1/2 -translate-y-1/2 text-[10px] font-mono text-amber-400 font-bold -rotate-90">
+                <span className="absolute -left-12 top-1/2 -translate-y-1/2 text-3xs font-mono text-amber-400 font-bold -rotate-90">
                   L: {result.length} {unit}
                 </span>
               </div>
@@ -1231,11 +1231,11 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
                     }`}
                   >
                     <div>
-                      <p className="text-[11px] font-semibold text-muted-foreground">{vc.label}</p>
+                      <p className="text-2xs font-semibold text-muted-foreground">{vc.label}</p>
                       <p className="font-bold text-foreground mt-0.5">{vc.value}</p>
                     </div>
                     <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                      className={`px-2 py-0.5 rounded text-3xs font-bold uppercase ${
                         vc.status === "good"
                           ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
                           : vc.status === "bad"
@@ -1283,7 +1283,7 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
                       <span>{opt.length} × {opt.width} {unit}</span>
                       <span>{opt.good_vargas}/6</span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground leading-snug">{opt.text}</p>
+                    <p className="text-2xs text-muted-foreground leading-snug">{opt.text}</p>
                   </button>
                 ))}
               </div>
@@ -1387,7 +1387,7 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
                   }`}
                 >
                   <p className="font-bold text-foreground">{gramResult.overall_verdict}</p>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-2xs text-muted-foreground">
                     {gramResult.person_name}: {gramResult.person_varga} ({gramResult.person_lord}) · {gramResult.city_name}: {gramResult.city_varga} ({gramResult.city_lord})
                   </p>
                 </div>

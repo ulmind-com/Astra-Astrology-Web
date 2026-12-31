@@ -147,7 +147,7 @@ export function KundaliChart({
           return (
             <span
               key={p.name}
-              className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[9.5px] font-bold tabular-nums shadow-xs transition-transform ${
+              className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-4xs font-bold tabular-nums shadow-xs transition-transform ${
                 isMoon
                   ? "bg-gradient-to-r from-amber-500 to-amber-600 text-white ring-1 ring-amber-300 font-black scale-105"
                   : isCosmic
@@ -156,7 +156,7 @@ export function KundaliChart({
               }`}
             >
               <span>{p.name.slice(0, 2)}</span>
-              <span className={`text-[8px] ${isMoon ? "text-amber-100" : isCosmic ? "text-amber-300/80" : "text-ink-600"}`}>
+              <span className={`text-5xs ${isMoon ? "text-amber-100" : isCosmic ? "text-amber-300/80" : "text-ink-600"}`}>
                 {Math.floor(p.degree_in_sign)}°
               </span>
             </span>
@@ -182,7 +182,7 @@ export function KundaliChart({
         </div>
 
         {/* Theme Mode Toggle (Parchment vs Cosmic) */}
-        <div className="flex items-center gap-1 rounded-xl bg-surface-muted p-1 border border-border/70 text-[11px] font-semibold">
+        <div className="flex items-center gap-1 rounded-xl bg-surface-muted p-1 border border-border/70 text-2xs font-semibold">
           <button
             type="button"
             onClick={() => setTheme("parchment")}
@@ -262,8 +262,8 @@ export function KundaliChart({
                       }}
                     >
                       <span className="text-xs font-bold" style={{ color: textColor }}>South Indian</span>
-                      <span className="text-[10px] opacity-75" style={{ color: textColor }}>Fixed Zodiac Grid</span>
-                      <span className="mt-1 text-[11px] font-extrabold" style={{ color: ascColor }}>
+                      <span className="text-3xs opacity-75" style={{ color: textColor }}>Fixed Zodiac Grid</span>
+                      <span className="mt-1 text-2xs font-extrabold" style={{ color: ascColor }}>
                         {getAscendantLabel()}: {RASHI_SHORT[ascendantRashiIndex]}
                       </span>
                     </div>
@@ -286,10 +286,10 @@ export function KundaliChart({
                       : "transparent",
                   }}
                 >
-                  <div className="flex items-center justify-between text-[9.5px] font-bold">
+                  <div className="flex items-center justify-between text-4xs font-bold">
                     <span style={{ color: textColor }}>{RASHI_SHORT[signIdx]}</span>
                     {isAscendant && (
-                      <span className="font-extrabold uppercase text-[8.5px]" style={{ color: ascColor }}>
+                      <span className="font-extrabold uppercase text-5xs" style={{ color: ascColor }}>
                         ASC
                       </span>
                     )}
@@ -326,8 +326,8 @@ export function KundaliChart({
             {/* Center Label */}
             <div className="absolute top-[35%] left-[35%] w-[30%] h-[30%] flex flex-col items-center justify-center p-1 text-center pointer-events-none">
               <span className="text-xs font-bold" style={{ color: textColor }}>East Indian</span>
-              <span className="text-[10px] opacity-75" style={{ color: textColor }}>বাংলা ঐতিহ্যবাহী ছক</span>
-              <span className="mt-1 text-[11px] font-extrabold" style={{ color: ascColor }}>
+              <span className="text-3xs opacity-75" style={{ color: textColor }}>বাংলা ঐতিহ্যবাহী ছক</span>
+              <span className="mt-1 text-2xs font-extrabold" style={{ color: ascColor }}>
                 {getAscendantLabel()}: {language === "bn" ? RASHI_BN[ascendantRashiIndex] : RASHI_SHORT[ascendantRashiIndex]}
               </span>
             </div>

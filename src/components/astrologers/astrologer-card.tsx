@@ -151,7 +151,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
               {/* Status Pill on Avatar */}
               <div className="absolute -bottom-1 -right-1 flex items-center gap-1 rounded-full bg-white px-2 py-0.5 shadow-sm border border-black/10">
                 <StatusDot online={isOnline} busy={isBusy} />
-                <span className="text-[10px] font-black text-stone-800">
+                <span className="text-3xs font-black text-stone-800">
                   {isBusy
                     ? language === "bn"
                       ? "ব্যস্ত"
@@ -170,7 +170,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
             {/* Badges Column: Featured & Bookmark */}
             <div className="flex items-center gap-1.5">
               {astrologer.is_featured && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-white shadow-xs shadow-amber-500/30">
+                <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 px-2.5 py-1 text-3xs font-black uppercase tracking-wider text-white shadow-xs shadow-amber-500/30">
                   <Sparkles className="size-3" />
                   <span>{t.featuredBadge}</span>
                 </span>
@@ -200,7 +200,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
           {/* Astrologer Name & Verified Lineage */}
           <div className="mt-1">
             <div className="flex items-center gap-1.5">
-              <h3 className="font-display font-black text-lg sm:text-[20px] leading-snug text-stone-900 tracking-tight transition-colors duration-200 group-hover:text-amber-700 line-clamp-1">
+              <h3 className="font-display font-black text-lg sm:text-xl leading-snug text-stone-900 tracking-tight transition-colors duration-200 group-hover:text-amber-700 line-clamp-2">
                 {astrologer.display_name}
               </h3>
               <span title="Verified Vedic Astrologer" className="shrink-0 text-amber-600">
@@ -208,7 +208,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
               </span>
             </div>
 
-            <p className="mt-1 line-clamp-1 text-xs text-stone-600 font-medium leading-relaxed">
+            <p className="mt-1 line-clamp-2 text-xs text-stone-600 font-medium leading-relaxed">
               {astrologer.tagline ||
                 (astrologer.specialisations?.length
                   ? astrologer.specialisations.join(" · ")
@@ -218,20 +218,20 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
 
           {/* Languages & Skill Pill Row */}
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-300/70 px-2.5 py-0.5 text-[11px] font-black text-amber-950">
-              <span className="text-amber-500 text-[10px]">✦</span>
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 border border-amber-300/70 px-2.5 py-0.5 text-2xs font-black text-amber-950">
+              <span className="text-amber-500 text-3xs">✦</span>
               <span>{primarySkill ? SKILL_LABELS[primarySkill] : "Vedic Astrology"}</span>
             </span>
 
             {remainingSkillsCount > 0 && (
-              <span className="inline-flex items-center rounded-full bg-stone-100 border border-stone-200 px-2 py-0.5 text-[10px] font-bold text-stone-600">
+              <span className="inline-flex items-center rounded-full bg-stone-100 border border-stone-200 px-2 py-0.5 text-3xs font-bold text-stone-600">
                 +{remainingSkillsCount} {language === "bn" ? "অন্যান্য" : "more"}
               </span>
             )}
 
             {languagesList && (
               <span
-                className="ml-auto inline-flex items-center gap-1 text-[10px] text-stone-500 font-medium truncate max-w-[120px]"
+                className="ml-auto inline-flex items-center gap-1 text-3xs text-stone-500 font-medium truncate max-w-[190px]"
                 title={languagesList}
               >
                 <Globe className="size-3 text-stone-400 shrink-0" />
@@ -241,20 +241,20 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
           </div>
 
           {/* 3-Pillar Celestial Stats Matrix */}
-          <div className="grid grid-cols-3 divide-x divide-amber-500/20 border-y border-amber-500/25 py-3 my-4 bg-gradient-to-r from-amber-50/40 via-amber-100/30 to-amber-50/40 rounded-2xl">
+          <div className="grid grid-cols-[1.15fr_1.1fr_0.8fr] divide-x divide-amber-500/20 border-y border-amber-500/25 py-3 my-4 bg-gradient-to-r from-amber-50/40 via-amber-100/30 to-amber-50/40 rounded-2xl">
             {/* Rating */}
-            <div className="flex flex-col items-center justify-center px-1">
+            <div className="flex min-w-0 flex-col items-center justify-center px-0.5 whitespace-nowrap">
               <div className="flex items-center gap-1 font-black text-sm text-stone-900 tabular-nums">
                 <Star className="size-3.5 fill-amber-400 text-amber-500 shrink-0" />
                 <span>{rating.count > 0 ? rating.average.toFixed(1) : "5.0"}</span>
               </div>
-              <span className="mt-0.5 text-[10px] text-stone-500 font-bold uppercase tracking-wider">
+              <span className="mt-0.5 text-3xs text-stone-500 font-bold">
                 {rating.count > 0 ? `${rating.count} reviews` : "Verified"}
               </span>
             </div>
 
             {/* Experience / Consultations */}
-            <div className="flex flex-col items-center justify-center px-1">
+            <div className="flex min-w-0 flex-col items-center justify-center px-0.5 whitespace-nowrap">
               <span className="font-black text-sm text-stone-900 tabular-nums flex items-center gap-0.5">
                 <Flame className="size-3 text-orange-500 fill-orange-500 shrink-0" />
                 {astrologer.experience_years > 0
@@ -263,18 +263,18 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
                   ? `${formatNumber(astrologer.total_consultations)}+`
                   : "10+ Yrs"}
               </span>
-              <span className="mt-0.5 text-[10px] text-stone-500 font-bold uppercase tracking-wider">
+              <span className="mt-0.5 text-3xs text-stone-500 font-bold">
                 {astrologer.experience_years > 0 ? t.expLabel : t.consultsLabel}
               </span>
             </div>
 
             {/* Rate per minute */}
-            <div className="flex flex-col items-center justify-center px-1">
+            <div className="flex min-w-0 flex-col items-center justify-center px-0.5 whitespace-nowrap">
               <div className="flex items-baseline justify-center gap-0.5 font-black text-sm text-amber-950 tabular-nums">
                 <span>{formatCoins(price)}</span>
-                <span className="text-[10px] font-normal text-stone-500">/m</span>
+                <span className="text-3xs font-normal text-stone-500">/m</span>
               </div>
-              <span className="mt-0.5 text-[10px] text-stone-500 font-bold uppercase tracking-wider">
+              <span className="mt-0.5 text-3xs text-stone-500 font-bold">
                 {t.rateLabel}
               </span>
             </div>
@@ -320,9 +320,9 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
                   e.stopPropagation();
                   router.push(href);
                 }}
-                className="w-full flex items-center justify-center gap-2 rounded-full border border-amber-500/30 bg-amber-50/50 text-stone-800 py-2.5 px-3 text-xs sm:text-sm font-bold transition-all duration-200 hover:bg-amber-100/60 active:scale-[0.98]"
+                className="w-full flex items-center justify-center gap-2 rounded-full border border-amber-500/30 bg-amber-50/50 text-stone-800 py-2.5 px-3 text-xs font-bold leading-snug transition-all duration-200 hover:bg-amber-100/60 active:scale-[0.98]"
               >
-                <span className="size-2 rounded-full bg-stone-400" />
+                <span className="size-2 shrink-0 rounded-full bg-stone-400" />
                 <span>
                   {t.offlineBadge} ·{" "}
                   {language === "bn"

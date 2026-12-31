@@ -162,40 +162,40 @@ export function CashbackConsultationBridge({
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div className="rounded-xl bg-white/5 p-3 border border-white/10 space-y-1">
-                <span className="size-5 rounded-full bg-amber-400 text-stone-950 font-black text-[11px] flex items-center justify-center">
+                <span className="size-5 rounded-full bg-amber-400 text-stone-950 font-black text-2xs flex items-center justify-center">
                   ১
                 </span>
                 <p className="font-bold text-white">{isBn ? "১. প্রতিকার সামগ্রী অর্ডার করুন" : "1. Order Remedy"}</p>
-                <p className="text-[11px] text-emerald-200/80">
+                <p className="text-2xs text-emerald-200/80">
                   {isBn
                     ? "অনলাইনে প্রিপেইড পেমেন্ট সম্পূর্ণ করে নিশ্চিত করুন।"
                     : "Complete your prepaid order securely via UPI or Card."}
                 </p>
               </div>
               <div className="rounded-xl bg-white/5 p-3 border border-white/10 space-y-1">
-                <span className="size-5 rounded-full bg-amber-400 text-stone-950 font-black text-[11px] flex items-center justify-center">
+                <span className="size-5 rounded-full bg-amber-400 text-stone-950 font-black text-2xs flex items-center justify-center">
                   ২
                 </span>
                 <p className="font-bold text-white">{isBn ? "২. ওয়ালেটে কয়েন ক্রেডিট" : "2. Instant Coin Credit"}</p>
-                <p className="text-[11px] text-emerald-200/80">
+                <p className="text-2xs text-emerald-200/80">
                   {isBn
                     ? `অর্ডার কনফার্ম হলেই ${cashbackCoins} কয়েন আপনার Astra Wallet-এ সরাসরি জমা হবে।`
                     : `${cashbackCoins} coins instantly credited to your consultation wallet.`}
                 </p>
               </div>
               <div className="rounded-xl bg-white/5 p-3 border border-white/10 space-y-1">
-                <span className="size-5 rounded-full bg-amber-400 text-stone-950 font-black text-[11px] flex items-center justify-center">
+                <span className="size-5 rounded-full bg-amber-400 text-stone-950 font-black text-2xs flex items-center justify-center">
                   ৩
                 </span>
                 <p className="font-bold text-white">{isBn ? "৩. লাইভ পরামর্শ শুরু করুন" : "3. Consult Astrologers"}</p>
-                <p className="text-[11px] text-emerald-200/80">
+                <p className="text-2xs text-emerald-200/80">
                   {isBn
                     ? "পছন্দের বৈদিক বিশেষজ্ঞের সাথে কল বা চ্যাটে আপনার রুদ্রাক্ষ ধারণ বিধি বা কুন্ডলী আলোচনা করুন।"
                     : "Talk to expert astrologers about wear rituals, dosha remedies, or kundli."}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 text-[11px] text-amber-300/90 pt-1 border-t border-white/10">
+            <div className="flex items-center gap-2 text-2xs text-amber-300/90 pt-1 border-t border-white/10">
               <ShieldCheck className="size-4 text-emerald-400 shrink-0" />
               <span>
                 {isBn
@@ -210,7 +210,7 @@ export function CashbackConsultationBridge({
         <div className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-900/40 border border-emerald-500/30 text-xs">
           <div className="flex items-center gap-2 min-w-0">
             <Coins className="size-4 text-amber-300 shrink-0 animate-pulse" />
-            <span className="text-emerald-100 font-medium truncate text-[11px] sm:text-xs">
+            <span className="text-emerald-100 font-medium truncate text-2xs sm:text-xs">
               {isBn
                 ? `${cashbackCoins} কয়েন ফেরত (~${freeCallMinutes} মিনিট শীর্ষ জ্যোতিষীদের সাথে ফ্রি পরামর্শ)`
                 : `${cashbackCoins} coins bonus (~${freeCallMinutes} mins free live consultation)`}
@@ -219,7 +219,7 @@ export function CashbackConsultationBridge({
           <button
             type="button"
             onClick={() => setShowDetails(!showDetails)}
-            className="text-[10px] font-bold text-amber-300 hover:text-white bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded-md border border-amber-300/30 transition-colors shrink-0 ml-2 cursor-pointer"
+            className="text-3xs font-bold text-amber-300 hover:text-white bg-white/10 hover:bg-white/20 px-2 py-0.5 rounded-md border border-amber-300/30 transition-colors shrink-0 ml-2 cursor-pointer"
           >
             {showDetails
               ? isBn
@@ -244,7 +244,7 @@ export function CashbackConsultationBridge({
                 ? `এই ${formatINR(salePrice)}-এ আপনি বাস্তবে যা যা পাচ্ছেন:`
                 : `What you actually receive for ${formatINR(salePrice)}:`}
             </span>
-            <span className="text-[11px] text-amber-300 font-semibold bg-amber-950/60 border border-amber-500/30 px-2 py-0.5 rounded-md">
+            <span className="text-2xs text-amber-300 font-semibold bg-amber-950/60 border border-amber-500/30 px-2 py-0.5 rounded-md">
               {isBn ? "বাস্তব ভ্যালু ক্যালকুলেটর" : "Tangible Value Calculator"}
             </span>
           </div>
@@ -262,13 +262,13 @@ export function CashbackConsultationBridge({
               </div>
               <div>
                 <p className="font-bold text-xs text-white line-clamp-1">{productTitle}</p>
-                <p className="text-[11px] text-emerald-200/70 mt-0.5">
+                <p className="text-2xs text-emerald-200/70 mt-0.5">
                   {isBn
                     ? "১০০% খাঁটি, কাশীর পণ্ডিতদের দ্বারা প্রাণ-প্রতিষ্ঠিত।"
                     : "100% Authentic & Consecrated by Kashi Pandits."}
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1 text-[10px] text-emerald-400 font-medium">
+              <div className="inline-flex items-center gap-1 text-3xs text-emerald-400 font-medium">
                 <CheckCircle2 className="size-3" />
                 <span>{isBn ? "ল্যাব সার্টিফায়েড প্রতিকার" : "Lab Certified Specimen"}</span>
               </div>
@@ -283,7 +283,7 @@ export function CashbackConsultationBridge({
                   </span>
                   <div className="text-right">
                     {giftVal > 0 && (
-                      <span className="text-[10px] text-stone-400 line-through mr-1.5">
+                      <span className="text-3xs text-stone-400 line-through mr-1.5">
                         {formatINR(giftVal)}
                       </span>
                     )}
@@ -294,13 +294,13 @@ export function CashbackConsultationBridge({
                 </div>
                 <div>
                   <p className="font-bold text-xs text-white line-clamp-1">{giftTitle}</p>
-                  <p className="text-[11px] text-emerald-200/70 mt-0.5">
+                  <p className="text-2xs text-emerald-200/70 mt-0.5">
                     {isBn
                       ? "প্রতিকারের শক্তি আজীবন রিচার্জ ও জাগ্রত রাখার জন্য।"
                       : "Maintains & recharges sacred crystallographic energy."}
                   </p>
                 </div>
-                <div className="inline-flex items-center gap-1 text-[10px] text-amber-300 font-medium">
+                <div className="inline-flex items-center gap-1 text-3xs text-amber-300 font-medium">
                   <Gift className="size-3" />
                   <span>{freeGiftBadge || (isBn ? `মূল্য ${formatINR(giftVal)} (উপহার)` : `Worth ${formatINR(giftVal)}`)}</span>
                 </div>
@@ -315,7 +315,7 @@ export function CashbackConsultationBridge({
                   🪙
                 </span>
                 <div className="text-right">
-                  <span className="text-[10px] text-stone-400 line-through mr-1.5">
+                  <span className="text-3xs text-stone-400 line-through mr-1.5">
                     {formatINR(cashbackCoins)}
                   </span>
                   <span className="text-xs font-bold text-amber-300 bg-amber-950/80 px-1.5 py-0.5 rounded border border-amber-500/40">
@@ -327,13 +327,13 @@ export function CashbackConsultationBridge({
                 <p className="font-bold text-xs text-white">
                   {cashbackCoins} {isBn ? "কয়েন ওয়ালেট ক্যাশব্যাক" : "Coins Cashback"}
                 </p>
-                <p className="text-[11px] text-amber-200/80 mt-0.5">
+                <p className="text-2xs text-amber-200/80 mt-0.5">
                   {isBn
                     ? `শীর্ষ বৈদিক জ্যোতিষীর সাথে ~${freeCallMinutes} মিনিটের ফ্রি লাইভ কনসালটেশন!`
                     : `~${freeCallMinutes} mins of free live consultation with top astrologers!`}
                 </p>
               </div>
-              <div className="inline-flex items-center gap-1 text-[10px] text-emerald-300 font-medium">
+              <div className="inline-flex items-center gap-1 text-3xs text-emerald-300 font-medium">
                 <Coins className="size-3 text-amber-400" />
                 <span>{isBn ? "১০০% তাৎক্ষণিক ওয়ালেট ব্যালেন্স" : "100% Instant Consultation Balance"}</span>
               </div>
@@ -425,7 +425,7 @@ export function CashbackConsultationBridge({
                     ? `মোট সাশ্রয় ${formatINR(netBundleSavings)} (${totalSavingsPercent}%)`
                     : `Total Benefit ${formatINR(netBundleSavings)} (${totalSavingsPercent}%)`}
                 </span>
-                <p className="text-[10px] text-stone-400 mt-1">
+                <p className="text-3xs text-stone-400 mt-1">
                   {isBn ? "*রুদ্রাক্ষ ও উপহার সহ ১০০% ক্যাশব্যাক" : "*Remedy + Gift + 100% Coins Cashback"}
                 </p>
               </div>
@@ -447,7 +447,7 @@ export function CashbackConsultationBridge({
                     : "Astrologers you can consult using your cashback coins:"}
                 </span>
               </h4>
-              <p className="text-[11px] text-emerald-200/70">
+              <p className="text-2xs text-emerald-200/70">
                 {isBn
                   ? "রুদ্রাক্ষ ধারণ বিধি, গ্রহদোষ ও জন্মকুণ্ডলী পর্যালোচনার জন্য শীর্ষ ভেরিফায়েড বিশেষজ্ঞ"
                   : "Verified experts in Rudraksha rituals, planetary doshas & Vedic Kundli"}
@@ -456,7 +456,7 @@ export function CashbackConsultationBridge({
 
             <Link
               href="/astrologers"
-              className="text-[11px] font-bold text-amber-300 hover:text-amber-100 flex items-center gap-1 transition-colors"
+              className="text-2xs font-bold text-amber-300 hover:text-amber-100 flex items-center gap-1 transition-colors"
             >
               <span>{isBn ? "সকল জ্যোতিষী দেখুন" : "View all astrologers"}</span>
               <ArrowRight className="size-3" />
@@ -495,12 +495,12 @@ export function CashbackConsultationBridge({
                         </h5>
                         <CheckCircle2 className="size-3 text-emerald-400 shrink-0" />
                       </div>
-                      <p className="text-[10px] text-stone-300 truncate">
+                      <p className="text-3xs text-stone-300 truncate">
                         {astrologer.specialisations?.[0] ||
                           astrologer.tagline ||
                           (isBn ? "রুদ্রাক্ষ ও বৈদিক বিশেষজ্ঞ" : "Vedic & Gemology Expert")}
                       </p>
-                      <div className="flex items-center gap-2 text-[10px] text-stone-400">
+                      <div className="flex items-center gap-2 text-3xs text-stone-400">
                         <span className="text-amber-300 font-bold">
                           ★ {astrologer.rating?.average?.toFixed(1) || "4.9"}
                         </span>
@@ -515,7 +515,7 @@ export function CashbackConsultationBridge({
 
                     <Link
                       href={astrologerHref}
-                      className="shrink-0 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-stone-950 border border-amber-400/40 px-2.5 py-1.5 text-[11px] font-bold transition-all text-center"
+                      className="shrink-0 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-200 hover:text-stone-950 border border-amber-400/40 px-2.5 py-1.5 text-2xs font-bold transition-all text-center"
                     >
                       {isBn ? "পরামর্শ" : "Consult"}
                     </Link>
@@ -541,7 +541,7 @@ export function CashbackConsultationBridge({
           </div>
 
             {/* Reassurance Footer */}
-            <div className="flex items-center justify-between flex-wrap gap-2 pt-1 text-[11px] text-stone-400">
+            <div className="flex items-center justify-between flex-wrap gap-2 pt-1 text-2xs text-stone-400">
               <span className="flex items-center gap-1.5 text-emerald-300">
                 <CheckCircle2 className="size-3.5 text-emerald-400" />
                 <span>

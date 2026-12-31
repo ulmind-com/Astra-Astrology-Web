@@ -95,13 +95,13 @@ function DashaRow({
       <div className="flex items-baseline justify-between gap-2">
         <p
           className={cn(
-            "text-[10px] font-bold tracking-wider",
+            "text-3xs font-bold tracking-wider",
             isDark ? "text-amber-400" : "text-amber-800",
           )}
         >
           {label}
         </p>
-        <p className={cn("shrink-0 text-[10px]", isDark ? "text-white/60" : "text-slate-600")}>
+        <p className={cn("shrink-0 text-3xs", isDark ? "text-white/60" : "text-slate-600")}>
           {period.days_remaining} দিন বাকি ({period.days_remaining}d left)
         </p>
       </div>
@@ -114,11 +114,11 @@ function DashaRow({
         >
           {period.lord_label}
         </p>
-        <span className={cn("text-[10px] font-medium", isDark ? "text-white/60" : "text-slate-600")}>
+        <span className={cn("text-3xs font-medium", isDark ? "text-white/60" : "text-slate-600")}>
           {pct.toFixed(0)}% সমাপ্ত
         </span>
       </div>
-      <p className={cn("text-[10px]", isDark ? "text-white/60" : "text-slate-500")}>
+      <p className={cn("text-3xs", isDark ? "text-white/60" : "text-slate-500")}>
         {period.starts_on} → {period.ends_on}
       </p>
       <div
@@ -150,13 +150,13 @@ function GrahaGrid({
       <div className="flex items-center justify-between">
         <p
           className={cn(
-            "text-[10px] font-bold tracking-wider",
+            "text-3xs font-bold tracking-wider",
             isDark ? "text-amber-300/80" : "text-amber-900/80",
           )}
         >
           PLANETARY POSITIONS (গ্রহাবস্থান)
         </p>
-        <span className={cn("text-[9px]", isDark ? "text-white/40" : "text-slate-500")}>
+        <span className={cn("text-4xs", isDark ? "text-white/40" : "text-slate-500")}>
           Vedic Bhava (ভাব)
         </span>
       </div>
@@ -174,19 +174,19 @@ function GrahaGrid({
             <div className="flex items-center justify-between">
               <span
                 className={cn(
-                  "truncate text-[11px] font-bold",
+                  "truncate text-2xs font-bold",
                   isDark ? "text-amber-200" : "text-amber-950",
                 )}
               >
                 {p.label}
               </span>
               {p.is_retrograde && (
-                <span className="rounded bg-rose-500/20 px-1 py-0.2 text-[8px] font-bold text-rose-500">
+                <span className="rounded bg-rose-500/20 px-1 py-0.2 text-5xs font-bold text-rose-500">
                   বক্রী [R]
                 </span>
               )}
             </div>
-            <div className="mt-0.5 flex items-baseline justify-between text-[10px]">
+            <div className="mt-0.5 flex items-baseline justify-between text-3xs">
               <span className="font-semibold text-amber-500">{p.house}H</span>
               <span
                 className={cn("truncate", isDark ? "text-white/70" : "text-slate-600")}
@@ -196,7 +196,7 @@ function GrahaGrid({
               </span>
             </div>
             {p.degree_formatted && (
-              <span className={cn("text-[9px]", isDark ? "text-white/40" : "text-slate-400")}>
+              <span className={cn("text-4xs", isDark ? "text-white/40" : "text-slate-400")}>
                 {p.degree_formatted}
               </span>
             )}
@@ -287,7 +287,7 @@ function BirthEntryForm({
             type="button"
             onClick={onCancel}
             className={cn(
-              "text-[10px] font-semibold",
+              "text-3xs font-semibold",
               isDark ? "text-white/50 hover:text-white" : "text-slate-500 hover:text-slate-800",
             )}
           >
@@ -299,7 +299,7 @@ function BirthEntryForm({
       <div>
         <label
           className={cn(
-            "block text-[10px] font-semibold tracking-wider",
+            "block text-3xs font-semibold tracking-wider",
             isDark ? "text-white/70" : "text-slate-700",
           )}
         >
@@ -318,7 +318,7 @@ function BirthEntryForm({
         <div className="flex items-center justify-between">
           <label
             className={cn(
-              "block text-[10px] font-semibold tracking-wider",
+              "block text-3xs font-semibold tracking-wider",
               isDark ? "text-white/70" : "text-slate-700",
             )}
           >
@@ -326,7 +326,7 @@ function BirthEntryForm({
           </label>
           <label
             className={cn(
-              "flex cursor-pointer items-center gap-1.5 text-[10px]",
+              "flex cursor-pointer items-center gap-1.5 text-3xs",
               isDark ? "text-amber-300/90" : "text-amber-800",
             )}
           >
@@ -357,7 +357,7 @@ function BirthEntryForm({
       <div>
         <label
           className={cn(
-            "block text-[10px] font-semibold tracking-wider",
+            "block text-3xs font-semibold tracking-wider",
             isDark ? "text-white/70" : "text-slate-700",
           )}
         >
@@ -387,7 +387,7 @@ function BirthEntryForm({
               type="button"
               onClick={() => setPlace(c)}
               className={cn(
-                "rounded-full border px-2 py-0.5 text-[9px] transition-colors",
+                "rounded-full border px-2 py-0.5 text-4xs transition-colors",
                 isDark
                   ? "border-white/10 bg-white/5 text-white/70 hover:border-amber-300/40 hover:bg-white/10 hover:text-white"
                   : "border-amber-200 bg-white text-amber-900 hover:border-amber-400 hover:bg-amber-50",
@@ -472,7 +472,7 @@ export function AstroCoPilotDrawer({
             >
               Astro Co-Pilot
             </h3>
-            <p className={cn("truncate text-[10px] mt-0.5", isDark ? "text-white/60" : "text-slate-500")}>
+            <p className={cn("truncate text-3xs mt-0.5", isDark ? "text-white/60" : "text-slate-500")}>
               {data?.client_name ? `ক্লায়েন্ট: ${data.client_name}` : "লাইভ চেম্বার অ্যাসিস্ট্যান্ট"}
             </p>
           </div>
@@ -485,7 +485,7 @@ export function AstroCoPilotDrawer({
               onClick={() => setIsEditing(!isEditing)}
               title="Edit / Rectify client birth details"
               className={cn(
-                "flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-semibold transition-colors border",
+                "flex items-center gap-1 rounded-lg px-2 py-1 text-2xs font-semibold transition-colors border",
                 isEditing
                   ? "bg-amber-500/20 border-amber-500/40 text-amber-500"
                   : isDark
@@ -522,7 +522,7 @@ export function AstroCoPilotDrawer({
             <p className={cn("text-xs font-semibold", isDark ? "text-white/80" : "text-slate-700")}>
               লাইভ কুন্ডলী ও গোচর দশা রিড করা হচ্ছে...
             </p>
-            <span className={cn("text-[11px]", isDark ? "text-white/50" : "text-slate-500")}>
+            <span className={cn("text-2xs", isDark ? "text-white/50" : "text-slate-500")}>
               Reading Vedic chart & transit...
             </span>
           </div>
@@ -536,7 +536,7 @@ export function AstroCoPilotDrawer({
             <p className={cn("text-xs font-bold", isDark ? "text-white/80" : "text-slate-800")}>
               Co-Pilot ডাটা লোড করা যায়নি
             </p>
-            <p className={cn("text-[11px]", isDark ? "text-white/60" : "text-slate-600")}>
+            <p className={cn("text-2xs", isDark ? "text-white/60" : "text-slate-600")}>
               Could not load client astrological summary.
             </p>
             <div className="flex items-center justify-center gap-3 pt-2">
@@ -582,7 +582,7 @@ export function AstroCoPilotDrawer({
               )}
             >
               <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-500" />
-              <p className="text-[11px] leading-snug font-medium">{data.unavailable_reason}</p>
+              <p className="text-2xs leading-snug font-medium">{data.unavailable_reason}</p>
             </div>
 
             <BirthEntryForm
@@ -604,7 +604,7 @@ export function AstroCoPilotDrawer({
                 )}
               >
                 <TriangleAlert className="mt-0.5 size-3.5 shrink-0 text-amber-500" />
-                <p className="text-[10px] leading-snug">{data.accuracy_note}</p>
+                <p className="text-3xs leading-snug">{data.accuracy_note}</p>
               </div>
             )}
 
@@ -635,7 +635,7 @@ export function AstroCoPilotDrawer({
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-[11px] border-t pt-1.5 border-dashed border-amber-300/40">
+              <div className="flex items-center justify-between text-2xs border-t pt-1.5 border-dashed border-amber-300/40">
                 <div>
                   <span className={cn(isDark ? "text-white/50" : "text-slate-500")}>
                     চন্দ্র রাশি:&nbsp;
@@ -666,7 +666,7 @@ export function AstroCoPilotDrawer({
 
               <div
                 className={cn(
-                  "flex flex-wrap items-center gap-2 border-t pt-1.5 text-[10px]",
+                  "flex flex-wrap items-center gap-2 border-t pt-1.5 text-3xs",
                   isDark ? "border-white/10 text-white/60" : "border-amber-200 text-slate-600",
                 )}
               >
@@ -728,24 +728,24 @@ export function AstroCoPilotDrawer({
                 )}
               >
                 <div className="flex items-center justify-between">
-                  <p className="text-[10px] font-bold tracking-wider opacity-70">
+                  <p className="text-3xs font-bold tracking-wider opacity-70">
                     শনি গোচর (SATURN TRANSIT)
                   </p>
-                  <span className="rounded bg-black/20 px-1.5 py-0.5 text-[9px] font-bold capitalize">
+                  <span className="rounded bg-black/20 px-1.5 py-0.5 text-4xs font-bold capitalize">
                     {data.sade_sati.impact_level} প্রভাব
                   </span>
                 </div>
-                <p className="mt-0.5 text-[11px] font-bold leading-snug">
+                <p className="mt-0.5 text-2xs font-bold leading-snug">
                   {data.sade_sati.phase_title}
                 </p>
-                <p className="mt-0.5 text-[10px] opacity-75">
+                <p className="mt-0.5 text-3xs opacity-75">
                   শনি {data.sade_sati.saturn_sign}-এ · চন্দ্র থেকে {data.sade_sati.saturn_house_from_moon}ম ভাবে অবস্থান
                 </p>
-                <p className="mt-1 text-[10px] leading-snug opacity-90">
+                <p className="mt-1 text-3xs leading-snug opacity-90">
                   {data.sade_sati.description}
                 </p>
                 {data.sade_sati.remedy_summary && (
-                  <p className="mt-1.5 border-t border-current/20 pt-1 text-[10px] font-medium">
+                  <p className="mt-1.5 border-t border-current/20 pt-1 text-3xs font-medium">
                     💡 {data.sade_sati.remedy_summary}
                   </p>
                 )}
@@ -765,7 +765,7 @@ export function AstroCoPilotDrawer({
                 <div className="flex items-center justify-between">
                   <p
                     className={cn(
-                      "text-[10px] font-bold tracking-wider",
+                      "text-3xs font-bold tracking-wider",
                       isDark ? "text-amber-300" : "text-amber-800",
                     )}
                   >
@@ -777,7 +777,7 @@ export function AstroCoPilotDrawer({
                 </div>
                 <p
                   className={cn(
-                    "text-[10px] leading-snug",
+                    "text-3xs leading-snug",
                     isDark ? "text-white/80" : "text-slate-700",
                   )}
                 >
@@ -787,7 +787,7 @@ export function AstroCoPilotDrawer({
                 {data.remedy_focus.gemstone && (
                   <div
                     className={cn(
-                      "flex items-start gap-1.5 rounded-lg p-1.5 text-[10px]",
+                      "flex items-start gap-1.5 rounded-lg p-1.5 text-3xs",
                       isDark ? "bg-black/30" : "bg-white border border-amber-200/70",
                     )}
                   >
@@ -807,7 +807,7 @@ export function AstroCoPilotDrawer({
                 {data.remedy_focus.gemstone_caution && (
                   <p
                     className={cn(
-                      "rounded-lg p-1.5 text-[10px] font-semibold",
+                      "rounded-lg p-1.5 text-3xs font-semibold",
                       isDark ? "bg-rose-950/40 text-rose-200" : "border border-rose-200 bg-rose-50 text-rose-900",
                     )}
                   >
@@ -818,7 +818,7 @@ export function AstroCoPilotDrawer({
                 {data.remedy_focus.beej_mantra && (
                   <div
                     className={cn(
-                      "flex items-start gap-1.5 rounded-lg p-1.5 text-[10px]",
+                      "flex items-start gap-1.5 rounded-lg p-1.5 text-3xs",
                       isDark ? "bg-amber-950/40" : "bg-amber-100/50 border border-amber-200",
                     )}
                   >
@@ -833,7 +833,7 @@ export function AstroCoPilotDrawer({
                 {data.remedy_focus.remedies && data.remedy_focus.remedies.length > 0 && (
                   <ul
                     className={cn(
-                      "space-y-1 pt-1 text-[10px]",
+                      "space-y-1 pt-1 text-3xs",
                       isDark ? "text-white/80" : "text-slate-700",
                     )}
                   >

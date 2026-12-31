@@ -269,25 +269,25 @@ export default function AstrologerDetailPage() {
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-100 px-2.5 py-1 sm:px-3 border border-gold-400/40">
                           <Star className="size-3.5 fill-gold-500 text-gold-600" />
                           <span className="font-semibold text-gold-600">{astrologer.rating.average.toFixed(1)}</span>
-                          <span className="text-muted-foreground text-[11px] sm:text-xs">({formatNumber(astrologer.rating.count)})</span>
+                          <span className="text-muted-foreground text-2xs sm:text-xs">({formatNumber(astrologer.rating.count)})</span>
                         </span>
                       )}
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-2.5 py-1 sm:px-3 border border-brand-500/30">
                         <Award className="size-3.5 text-brand-700" />
                         <span className="font-semibold text-foreground">{astrologer.experience_years}</span>
-                        <span className="text-muted-foreground text-[11px] sm:text-xs">{t.expYrsLabel}</span>
+                        <span className="text-muted-foreground text-2xs sm:text-xs">{t.expYrsLabel}</span>
                       </span>
                       {astrologer.total_consultations > 0 && (
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-2.5 py-1 sm:px-3 border border-brand-500/30">
                           <Sparkles className="size-3.5 text-brand-700" />
                           <span className="font-semibold text-foreground">{formatNumber(astrologer.total_consultations)}</span>
-                          <span className="text-muted-foreground text-[11px] sm:text-xs">{t.consultsCountLabel}</span>
+                          <span className="text-muted-foreground text-2xs sm:text-xs">{t.consultsCountLabel}</span>
                         </span>
                       )}
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-rose-50 px-2.5 py-1 sm:px-3 border border-rose-200/80 text-rose-800">
                         <Heart className="size-3.5 fill-rose-500 text-rose-500" />
                         <span className="font-semibold text-rose-900">{formatNumber(favCount)}</span>
-                        <span className="text-rose-700/80 text-[11px] sm:text-xs">favorites</span>
+                        <span className="text-rose-700/80 text-2xs sm:text-xs">favorites</span>
                       </span>
                     </div>
 
@@ -312,7 +312,7 @@ export default function AstrologerDetailPage() {
                                   ? `কসমিক সিনার্জি স্কোর: ${synergyData.harmony_tier}`
                                   : `Cosmic Synergy: ${synergyData.harmony_tier}`}
                               </p>
-                              <p className="text-[11px] text-amber-800/90">
+                              <p className="text-2xs text-amber-800/90">
                                 {language === "bn" ? "শুভ মুহূর্ত: " : "Recommended Muhurat: "}
                                 {synergyData.recommended_muhurat}
                               </p>
@@ -321,7 +321,7 @@ export default function AstrologerDetailPage() {
                           <Badge tone="gold">{synergyData.harmony_tier}</Badge>
                         </div>
                         {synergyData.resonance_factors?.length > 0 && (
-                          <ul className="mt-2 space-y-1 border-t border-amber-200/70 pt-2 text-[11px] text-amber-900">
+                          <ul className="mt-2 space-y-1 border-t border-amber-200/70 pt-2 text-2xs text-amber-900">
                             {synergyData.resonance_factors.slice(0, 2).map((factor, idx) => (
                               <li key={idx} className="flex items-start gap-1.5">
                                 <Sparkles className="size-3 mt-0.5 shrink-0 text-amber-600" />
@@ -363,7 +363,7 @@ export default function AstrologerDetailPage() {
                               <Sparkles className="size-3.5 text-brand-600" />
                               <span>{t.serviceDeliveryTitle}</span>
                             </span>
-                            <span className="text-[11px] font-bold text-muted-foreground bg-white/80 px-2.5 py-0.5 rounded-full border border-black/[0.06] shadow-2xs">
+                            <span className="text-2xs font-bold text-muted-foreground bg-white/80 px-2.5 py-0.5 rounded-full border border-black/[0.06] shadow-2xs">
                               {t.totalDurationDelivered(totalMinutes)}
                             </span>
                           </div>
@@ -373,21 +373,21 @@ export default function AstrologerDetailPage() {
                                 <Video className="size-3.5" />
                                 <span className="tabular-nums">{t.formatDurationBadge(videoMinutes)}</span>
                               </div>
-                              <span className="text-[10px] sm:text-[11px] font-medium text-purple-900 mt-0.5 truncate max-w-full px-1">{t.videoCallDuration(videoMinutes)}</span>
+                              <span className="text-3xs sm:text-2xs font-medium text-purple-900 mt-0.5 truncate max-w-full px-1">{t.videoCallDuration(videoMinutes)}</span>
                             </div>
                             <div className="flex flex-col items-center justify-center rounded-xl bg-white/95 p-2 border border-amber-200/60 shadow-2xs">
                               <div className="flex items-center gap-1 text-amber-700 font-bold">
                                 <MessageCircle className="size-3.5" />
                                 <span className="tabular-nums">{t.formatDurationBadge(chatMinutes)}</span>
                               </div>
-                              <span className="text-[10px] sm:text-[11px] font-medium text-amber-900 mt-0.5 truncate max-w-full px-1">{t.chatDuration(chatMinutes)}</span>
+                              <span className="text-3xs sm:text-2xs font-medium text-amber-900 mt-0.5 truncate max-w-full px-1">{t.chatDuration(chatMinutes)}</span>
                             </div>
                             <div className="flex flex-col items-center justify-center rounded-xl bg-white/95 p-2 border border-emerald-200/60 shadow-2xs">
                               <div className="flex items-center gap-1 text-emerald-700 font-bold">
                                 <Phone className="size-3.5" />
                                 <span className="tabular-nums">{t.formatDurationBadge(callMinutes)}</span>
                               </div>
-                              <span className="text-[10px] sm:text-[11px] font-medium text-emerald-900 mt-0.5 truncate max-w-full px-1">{t.callDuration(callMinutes)}</span>
+                              <span className="text-3xs sm:text-2xs font-medium text-emerald-900 mt-0.5 truncate max-w-full px-1">{t.callDuration(callMinutes)}</span>
                             </div>
                           </div>
                         </div>
@@ -517,7 +517,7 @@ export default function AstrologerDetailPage() {
                             <Maximize2 className="size-4" />
                           </span>
                         </div>
-                        <span className="absolute bottom-2 left-2 rounded-md bg-black/60 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                        <span className="absolute bottom-2 left-2 rounded-md bg-black/60 px-1.5 py-0.5 text-3xs font-bold text-white">
                           #{idx + 1}
                         </span>
                       </div>
@@ -633,7 +633,7 @@ function ConsultationOptions({
                 ? `${astrologer.display_name} अभी ऑफ़लाइन हैं`
                 : `${astrologer.display_name} is currently offline`}
             </p>
-            <p className="text-[11px] leading-relaxed text-amber-900/80 dark:text-amber-300/80">
+            <p className="text-2xs leading-relaxed text-amber-900/80 dark:text-amber-300/80">
               {language === "bn"
                 ? "জ্যোতিষী অনলাইনে এলে সরাসরি লাইভ চ্যাট, কল বা ভিডিও কল নিতে পারবেন।"
                 : language === "hi"

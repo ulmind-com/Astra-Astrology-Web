@@ -496,7 +496,7 @@ export default function PanchangPage() {
             {/* Location + Ayanamsa Bar */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-slate-100">
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-600 flex items-center gap-1.5">
+                <label className="text-2xs font-bold text-slate-600 flex items-center gap-1.5">
                   <MapPin className="size-3.5 text-amber-600" />
                   <span>
                     {pick(
@@ -522,7 +522,7 @@ export default function PanchangPage() {
                         type="button"
                         onClick={() => setSelectedPlace(city.place)}
                         className={cn(
-                          "px-2 py-0.5 rounded-lg text-[10px] font-bold border cursor-pointer transition-colors",
+                          "px-2 py-0.5 rounded-lg text-3xs font-bold border cursor-pointer transition-colors",
                           isCityActive
                             ? "bg-amber-100 text-amber-950 border-amber-400"
                             : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-amber-50"
@@ -536,7 +536,7 @@ export default function PanchangPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-600 flex items-center gap-1.5">
+                <label className="text-2xs font-bold text-slate-600 flex items-center gap-1.5">
                   <SlidersHorizontal className="size-3.5 text-amber-600" />
                   <span>
                     {pick(lang, "Vedic Ayanamsa System", "অয়নাংশ পদ্ধতি", "अयनांश पद्धति")}
@@ -551,7 +551,7 @@ export default function PanchangPage() {
                         type="button"
                         onClick={() => setAyanamsa(opt.id)}
                         className={cn(
-                          "px-3 py-2 rounded-xl text-[11px] font-bold border transition-all cursor-pointer",
+                          "px-3 py-2 rounded-xl text-2xs font-bold border transition-all cursor-pointer",
                           active
                             ? "bg-amber-600 text-white border-amber-700 shadow-xs"
                             : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50 hover:border-amber-300"
@@ -568,7 +568,7 @@ export default function PanchangPage() {
             {/* Personalised Tarabala / Chandrabala / Ghataka Strip */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-slate-100">
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-600 flex items-center justify-between gap-2">
+                <label className="text-2xs font-bold text-slate-600 flex items-center justify-between gap-2">
                   <span>
                     {pick(
                       lang,
@@ -578,7 +578,7 @@ export default function PanchangPage() {
                     )}
                   </span>
                   {savedDob && birthRashi == null && (
-                    <span className="text-[10px] text-emerald-700 font-bold">
+                    <span className="text-3xs text-emerald-700 font-bold">
                       {pick(lang, "Synced from profile", "প্রোফাইল থেকে যুক্ত", "प्रोफ़ाइल से जुड़ा")}
                     </span>
                   )}
@@ -604,7 +604,7 @@ export default function PanchangPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-slate-600 block">
+                <label className="text-2xs font-bold text-slate-600 block">
                   {pick(
                     lang,
                     "Your Janma Nakshatra (Optional — Navatara Tarabala)",
@@ -690,12 +690,12 @@ export default function PanchangPage() {
                         )}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          <span className="text-3xs font-bold uppercase tracking-wider text-slate-600">
                             {pick(lang, "Navatara Tarabala", "নবতারা বল", "नवतारा बल")}
                           </span>
                           <span
                             className={cn(
-                              "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                              "rounded-full px-2.5 py-0.5 text-3xs font-bold",
                               panchang.personalized_panchang.tarabala.is_auspicious
                                 ? "bg-emerald-100 text-emerald-900"
                                 : "bg-rose-100 text-rose-900"
@@ -725,10 +725,10 @@ export default function PanchangPage() {
                         )}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                          <span className="text-3xs font-bold uppercase tracking-wider text-slate-600">
                             {pick(lang, "Chandrabala Status", "চন্দ্রবল বিচার", "चंद्रबल विचार")}
                           </span>
-                          <span className="rounded-full bg-white/90 border border-slate-200 px-2.5 py-0.5 text-[10px] font-bold text-slate-800">
+                          <span className="rounded-full bg-white/90 border border-slate-200 px-2.5 py-0.5 text-3xs font-bold text-slate-800">
                             {pick(lang, "House", "ভাব", "भाव")} {panchang.personalized_panchang.chandrabala.house_from_janma}
                           </span>
                         </div>
@@ -757,7 +757,7 @@ export default function PanchangPage() {
                         </span>
                         <span
                           className={cn(
-                            "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                            "rounded-full px-2.5 py-0.5 text-3xs font-bold",
                             panchang.personalized_panchang.ghataka_chakra.is_ghataka_today
                               ? "bg-rose-100 text-rose-900"
                               : "bg-emerald-100 text-emerald-900"
@@ -774,14 +774,14 @@ export default function PanchangPage() {
                         </span>
                       </div>
                       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-                        <div><span className="text-[10px] text-slate-500 block">{pick(lang, "Ghataka Vara", "ঘাতক বার", "घातक वार")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.vara}</strong></div>
-                        <div><span className="text-[10px] text-slate-500 block">{pick(lang, "Ghataka Tithi", "ঘাতক তিথি", "घातक तिथि")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.tithi}</strong></div>
-                        <div><span className="text-[10px] text-slate-500 block">{pick(lang, "Ghataka Nakshatra", "ঘাতক নক্ষত্র", "घातक नक्षत्र")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.nakshatra}</strong></div>
-                        <div><span className="text-[10px] text-slate-500 block">{pick(lang, "Ghataka Chandra", "ঘাতক চন্দ্র", "घातक चंद्र")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.chandra}</strong></div>
-                        <div><span className="text-[10px] text-slate-500 block">{pick(lang, "Ghataka Month", "ঘাতক মাস", "घातक मास")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.maasa}</strong></div>
+                        <div><span className="text-3xs text-slate-500 block">{pick(lang, "Ghataka Vara", "ঘাতক বার", "घातक वार")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.vara}</strong></div>
+                        <div><span className="text-3xs text-slate-500 block">{pick(lang, "Ghataka Tithi", "ঘাতক তিথি", "घातक तिथि")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.tithi}</strong></div>
+                        <div><span className="text-3xs text-slate-500 block">{pick(lang, "Ghataka Nakshatra", "ঘাতক নক্ষত্র", "घातक नक्षत्र")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.nakshatra}</strong></div>
+                        <div><span className="text-3xs text-slate-500 block">{pick(lang, "Ghataka Chandra", "ঘাতক চন্দ্র", "घातक चंद्र")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.chandra}</strong></div>
+                        <div><span className="text-3xs text-slate-500 block">{pick(lang, "Ghataka Month", "ঘাতক মাস", "घातक मास")}</span><strong className="text-slate-800">{panchang.personalized_panchang.ghataka_chakra.maasa}</strong></div>
                       </div>
                       {panchang.personalized_panchang.ghataka_chakra.note && (
-                        <p className="text-[11px] text-slate-600">{panchang.personalized_panchang.ghataka_chakra.note}</p>
+                        <p className="text-2xs text-slate-600">{panchang.personalized_panchang.ghataka_chakra.note}</p>
                       )}
                     </div>
                   )}
@@ -793,7 +793,7 @@ export default function PanchangPage() {
                 <div className="rounded-3xl border border-amber-400/50 bg-gradient-to-br from-amber-500/15 via-orange-50 to-rose-50/50 p-5 sm:p-6 shadow-sm space-y-4">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="space-y-1">
-                      <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5">
+                      <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-600 text-white text-3xs font-bold uppercase tracking-wider px-2.5 py-0.5">
                         <Star className="size-3" />
                         <span>
                           {pick(lang, "Today's Sacred Vrat, Ekadashi & Puja Vidhi", "আজকের পবিত্র ব্রত, একাদশী ও পূজাবিধি", "आज का पावन व्रत, एकादशी व पूजा विधि")}
@@ -838,12 +838,12 @@ export default function PanchangPage() {
                       )}
                       {panchang.daily_vrat_details.rituals && panchang.daily_vrat_details.rituals.length > 0 && (
                         <div className="space-y-1">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-900">
+                          <span className="text-2xs font-bold uppercase tracking-wider text-amber-900">
                             {pick(lang, "Puja Vidhi & Vrat Sankalpa:", "পূজাবিধি ও ব্রত নিয়মাবলি:", "पूजा विधि व व्रत नियम:")}
                           </span>
                           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                             {panchang.daily_vrat_details.rituals.map((step, idx) => (
-                              <li key={idx} className="rounded-xl bg-white/80 border border-amber-200/60 px-3 py-2 text-[11px] text-slate-700 flex items-start gap-2">
+                              <li key={idx} className="rounded-xl bg-white/80 border border-amber-200/60 px-3 py-2 text-2xs text-slate-700 flex items-start gap-2">
                                 <span className="font-bold text-amber-700">{idx + 1}.</span>
                                 <span>{step}</span>
                               </li>
@@ -873,7 +873,7 @@ export default function PanchangPage() {
                     </h2>
                     {panchang.panchang_karma_verdict && (
                       <div className="flex flex-wrap items-center gap-2">
-                        <div className="inline-flex rounded-xl bg-slate-100 p-0.5 text-[10px] font-bold">
+                        <div className="inline-flex rounded-xl bg-slate-100 p-0.5 text-3xs font-bold">
                           <button
                             type="button"
                             onClick={() => setLunarTradition("purnimanta")}
@@ -895,7 +895,7 @@ export default function PanchangPage() {
                             {pick(lang, "Amanta (South/West)", "অমান্ত", "अमांत")}
                           </button>
                         </div>
-                        <span className="rounded-full bg-amber-50 border border-amber-200 text-amber-950 font-bold text-[11px] px-3 py-1">
+                        <span className="rounded-full bg-amber-50 border border-amber-200 text-amber-950 font-bold text-2xs px-3 py-1">
                           {panchang.panchang_karma_verdict}
                         </span>
                       </div>
@@ -905,7 +905,7 @@ export default function PanchangPage() {
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
                     {panchang.vikram_samvat ? (
                       <div className="rounded-2xl bg-amber-50/70 border border-amber-200/70 p-3">
-                        <span className="block text-[10px] font-bold uppercase text-amber-800">
+                        <span className="block text-3xs font-bold uppercase text-amber-800">
                           {pick(lang, "Vikram Samvat", "বিক্রম সংবৎ", "विक्रम संवत्")}
                         </span>
                         <span className="font-display font-extrabold text-sm text-slate-900">
@@ -915,7 +915,7 @@ export default function PanchangPage() {
                     ) : null}
                     {panchang.shaka_samvat ? (
                       <div className="rounded-2xl bg-amber-50/70 border border-amber-200/70 p-3">
-                        <span className="block text-[10px] font-bold uppercase text-amber-800">
+                        <span className="block text-3xs font-bold uppercase text-amber-800">
                           {pick(lang, "Shaka Samvat", "শকাব্দ", "शक संवत्")}
                         </span>
                         <span className="font-display font-extrabold text-sm text-slate-900">
@@ -925,7 +925,7 @@ export default function PanchangPage() {
                     ) : null}
                     {panchang.kaliyuga_year ? (
                       <div className="rounded-2xl bg-amber-50/70 border border-amber-200/70 p-3">
-                        <span className="block text-[10px] font-bold uppercase text-amber-800">
+                        <span className="block text-3xs font-bold uppercase text-amber-800">
                           {pick(lang, "Kaliyuga Year", "কলিযুগ অব্দ", "कलियुग वर्ष")}
                         </span>
                         <span className="font-display font-extrabold text-sm text-slate-900">
@@ -935,7 +935,7 @@ export default function PanchangPage() {
                     ) : null}
                     {panchang.bengali_year ? (
                       <div className="rounded-2xl bg-amber-50/70 border border-amber-200/70 p-3">
-                        <span className="block text-[10px] font-bold uppercase text-amber-800">
+                        <span className="block text-3xs font-bold uppercase text-amber-800">
                           {pick(lang, "Bangabda & Solar", "বঙ্গাব্দ ও সৌর মাস", "बंगाब्द व सौर मास")}
                         </span>
                         <span className="font-display font-extrabold text-sm text-slate-900 block">
@@ -948,10 +948,10 @@ export default function PanchangPage() {
                         "rounded-2xl border p-3",
                         lunarTradition === "purnimanta" ? "bg-amber-50/70 border-amber-300" : "bg-slate-50 border-slate-200/80"
                       )}>
-                        <span className="block text-[10px] font-bold uppercase text-slate-500">
+                        <span className="block text-3xs font-bold uppercase text-slate-500">
                           {pick(lang, "Purnimanta Month", "পূর্ণিমান্ত মাস", "पूर्णिमांत मास")}
                         </span>
-                        <span className="font-bold text-slate-900 block truncate">
+                        <span className="font-bold text-slate-900 line-clamp-2">
                           {panchang.hindu_month_purnimanta}
                         </span>
                       </div>
@@ -961,17 +961,17 @@ export default function PanchangPage() {
                         "rounded-2xl border p-3",
                         lunarTradition === "amanta" ? "bg-amber-50/70 border-amber-300" : "bg-slate-50 border-slate-200/80"
                       )}>
-                        <span className="block text-[10px] font-bold uppercase text-slate-500">
+                        <span className="block text-3xs font-bold uppercase text-slate-500">
                           {pick(lang, "Amanta Month", "অমান্ত মাস", "अमांत मास")}
                         </span>
-                        <span className="font-bold text-slate-900 block truncate">
+                        <span className="font-bold text-slate-900 line-clamp-2">
                           {panchang.hindu_month_amanta}
                         </span>
                       </div>
                     ) : null}
                     {panchang.ritu ? (
                       <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3">
-                        <span className="block text-[10px] font-bold uppercase text-slate-500">
+                        <span className="block text-3xs font-bold uppercase text-slate-500">
                           {pick(lang, "Ritu (Season)", "ঋতু", "ऋतु")}
                         </span>
                         <span className="font-bold text-slate-900">{panchang.ritu}</span>
@@ -979,7 +979,7 @@ export default function PanchangPage() {
                     ) : null}
                     {panchang.ayana ? (
                       <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-3">
-                        <span className="block text-[10px] font-bold uppercase text-slate-500">
+                        <span className="block text-3xs font-bold uppercase text-slate-500">
                           {pick(lang, "Ayana", "অয়ন", "अयन")}
                         </span>
                         <span className="font-bold text-slate-900">{panchang.ayana}</span>
@@ -1002,7 +1002,7 @@ export default function PanchangPage() {
                           <div>
                             <span className="font-extrabold">{sy.name}</span>
                             {sy.effect && (
-                              <span className="text-emerald-800 ml-1.5 text-[11px]">
+                              <span className="text-emerald-800 ml-1.5 text-2xs">
                                 — {sy.effect}
                               </span>
                             )}
@@ -1030,7 +1030,7 @@ export default function PanchangPage() {
                           "सूर्य-चंद्र उदय-अस्त एवं दैनिक मुहूर्त चक्र"
                         )}
                       </h2>
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-2xs text-slate-500">
                         {selectedPlace?.displayName || selectedPlace?.place || "Kolkata, India"} · {horoscopeData.calculation_meta?.ayanamsha}
                       </p>
                     </div>
@@ -1054,7 +1054,7 @@ export default function PanchangPage() {
                 {/* Sunrise / Sunset / Moonrise / Moonset Strip */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                   <div className="rounded-2xl bg-amber-50/70 border border-amber-200/80 p-3">
-                    <span className="block text-[10px] font-bold uppercase text-amber-800">
+                    <span className="block text-3xs font-bold uppercase text-amber-800">
                       ☀️ {pick(lang, "Sunrise", "সূর্যোদয়", "सूर्योदय")}
                     </span>
                     <span className="font-display text-base font-black text-amber-950 tabular-nums">
@@ -1062,7 +1062,7 @@ export default function PanchangPage() {
                     </span>
                   </div>
                   <div className="rounded-2xl bg-orange-50/70 border border-orange-200/80 p-3">
-                    <span className="block text-[10px] font-bold uppercase text-orange-800">
+                    <span className="block text-3xs font-bold uppercase text-orange-800">
                       🌇 {pick(lang, "Sunset", "সূর্যাস্ত", "सूर्यास्त")}
                     </span>
                     <span className="font-display text-base font-black text-orange-950 tabular-nums">
@@ -1070,7 +1070,7 @@ export default function PanchangPage() {
                     </span>
                   </div>
                   <div className="rounded-2xl bg-indigo-50/70 border border-indigo-200/80 p-3">
-                    <span className="block text-[10px] font-bold uppercase text-indigo-800">
+                    <span className="block text-3xs font-bold uppercase text-indigo-800">
                       🌒 {pick(lang, "Moonrise", "চন্দ্রোদয়", "चंद्रोदय")}
                     </span>
                     <span className="font-display text-base font-black text-indigo-950 tabular-nums">
@@ -1078,7 +1078,7 @@ export default function PanchangPage() {
                     </span>
                   </div>
                   <div className="rounded-2xl bg-slate-100/80 border border-slate-200 p-3">
-                    <span className="block text-[10px] font-bold uppercase text-slate-600">
+                    <span className="block text-3xs font-bold uppercase text-slate-600">
                       🌘 {pick(lang, "Moonset", "চন্দ্রাস্ত", "चंद्रास्त")}
                     </span>
                     <span className="font-display text-base font-black text-slate-900 tabular-nums">
@@ -1140,7 +1140,7 @@ export default function PanchangPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-1 text-xs">
                   {panchang.brahma_muhurat && (
                     <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-3.5">
-                      <span className="block text-[10px] font-bold uppercase text-emerald-800">
+                      <span className="block text-3xs font-bold uppercase text-emerald-800">
                         {pick(lang, "Brahma Muhurat (Meditation)", "ব্রাহ্ম মুহূর্ত (ধ্যান ও সাধনা)", "ब्रह्म मुहूर्त (ध्यान व साधना)")}
                       </span>
                       <span className="font-bold text-sm text-emerald-950 tabular-nums">
@@ -1150,7 +1150,7 @@ export default function PanchangPage() {
                   )}
                   {panchang.vijaya_muhurat && (
                     <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-3.5">
-                      <span className="block text-[10px] font-bold uppercase text-emerald-800">
+                      <span className="block text-3xs font-bold uppercase text-emerald-800">
                         {pick(lang, "Vijaya Muhurat (Victory)", "বিজয় মুহূর্ত (কর্মজয়)", "विजय मुहूर्त (कार्य सिद्धि)")}
                       </span>
                       <span className="font-bold text-sm text-emerald-950 tabular-nums">
@@ -1160,7 +1160,7 @@ export default function PanchangPage() {
                   )}
                   {panchang.godhuli_muhurat && (
                     <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-3.5">
-                      <span className="block text-[10px] font-bold uppercase text-emerald-800">
+                      <span className="block text-3xs font-bold uppercase text-emerald-800">
                         {pick(lang, "Godhuli Muhurat (Evening Worship)", "গোধূলি মুহূর্ত (সন্ধ্যা আরতি)", "गोधूलि मुहूर्त (संध्या पूजा)")}
                       </span>
                       <span className="font-bold text-sm text-emerald-950 tabular-nums">
@@ -1170,7 +1170,7 @@ export default function PanchangPage() {
                   )}
                   {panchang.yamaganda && (
                     <div className="rounded-2xl border border-rose-200 bg-rose-50/50 p-3.5">
-                      <span className="block text-[10px] font-bold uppercase text-rose-800">
+                      <span className="block text-3xs font-bold uppercase text-rose-800">
                         {pick(lang, "Yamaganda Kaal (Avoid Travel)", "যমগণ্ড কাল (যাত্রা বর্জনীয়)", "यमगंड काल (यात्रा वर्जित)")}
                       </span>
                       <span className="font-bold text-sm text-rose-950 tabular-nums">
@@ -1180,7 +1180,7 @@ export default function PanchangPage() {
                   )}
                   {panchang.gulika_kaal && (
                     <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-3.5">
-                      <span className="block text-[10px] font-bold uppercase text-amber-800">
+                      <span className="block text-3xs font-bold uppercase text-amber-800">
                         {pick(lang, "Gulika Kaal", "গুলিক কাল", "गुलिक काल")}
                       </span>
                       <span className="font-bold text-sm text-amber-950 tabular-nums">
@@ -1190,7 +1190,7 @@ export default function PanchangPage() {
                   )}
                   {panchang.amrit_kaal && (
                     <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5">
-                      <span className="block text-[10px] font-bold uppercase text-emerald-800">
+                      <span className="block text-3xs font-bold uppercase text-emerald-800">
                         {pick(lang, "Amrit Kaal (Super Auspicious)", "অমৃত কাল (পরম শুভ)", "अमृत काल (अति शुभ)")}
                       </span>
                       <span className="font-bold text-sm text-emerald-950 tabular-nums">
@@ -1200,7 +1200,7 @@ export default function PanchangPage() {
                   )}
                   {panchang.durmuhurat && (
                     <div className="rounded-2xl border border-rose-200 bg-rose-50/50 p-3.5">
-                      <span className="block text-[10px] font-bold uppercase text-rose-800">
+                      <span className="block text-3xs font-bold uppercase text-rose-800">
                         {pick(lang, "Durmuhurat (Caution)", "দুর্মুহূর্ত (সতর্কতা)", "दुर्मुहूर्त (सावधानी)")}
                       </span>
                       <span className="font-bold text-sm text-rose-950 tabular-nums">
@@ -1231,7 +1231,7 @@ export default function PanchangPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                     {panchang.daily_scriptural_guidance.lal_kitab_daily_upay && (
                       <div className="rounded-2xl bg-amber-50/70 border border-amber-200 p-3.5 space-y-1">
-                        <span className="text-[10px] font-bold uppercase text-amber-800 block">
+                        <span className="text-3xs font-bold uppercase text-amber-800 block">
                           {pick(lang, "1952 Lal Kitab Daily Remedy & Daan", "লাল কিতাব দৈনিক উপায় ও দান", "लाल किताब दैनिक उपाय एवं दान")}
                         </span>
                         <p className="text-slate-700 leading-relaxed">
@@ -1241,7 +1241,7 @@ export default function PanchangPage() {
                     )}
                     {panchang.daily_scriptural_guidance.siddh_sutra_note && (
                       <div className="rounded-2xl bg-indigo-50/60 border border-indigo-200 p-3.5 space-y-1">
-                        <span className="text-[10px] font-bold uppercase text-indigo-800 block">
+                        <span className="text-3xs font-bold uppercase text-indigo-800 block">
                           {pick(lang, "Siddh Jyotish Sutra & Vastu Guidance", "সিদ্ধ জ্যোতিষ সূত্র ও বাস্তু নির্দেশনা", "सिद्ध ज्योतिष सूत्र एवं वास्तु मार्गदर्शन")}
                         </span>
                         <p className="text-slate-700 leading-relaxed">
@@ -1251,7 +1251,7 @@ export default function PanchangPage() {
                     )}
                   </div>
                   {(panchang.daily_scriptural_guidance.nakshatra_tree || panchang.daily_scriptural_guidance.nakshatra_mantra) && (
-                    <div className="flex flex-wrap gap-2 text-[11px] pt-1">
+                    <div className="flex flex-wrap gap-2 text-2xs pt-1">
                       {panchang.daily_scriptural_guidance.nakshatra_tree && (
                         <span className="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-1 font-bold text-emerald-950">
                           🌳 {pick(lang, "Sacred Tree:", "নক্ষত্র বৃক্ষ:", "पवित्र वृक्ष:")} {panchang.daily_scriptural_guidance.nakshatra_tree}
@@ -1355,16 +1355,16 @@ export default function PanchangPage() {
                       <TithiMoonClipart size={64} />
                       <div className="flex-1 space-y-1.5">
                         <div className="flex flex-wrap items-center justify-between gap-1.5">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                          <span className="text-2xs font-bold uppercase tracking-wider text-amber-700">
                             {pick(lang, "1. TITHI · LUNAR PHASE", "১. তিথি · চান্দ্র দিন", "१. तिथि · चंद्र दिवस")}
                           </span>
                           <div className="flex items-center gap-1">
                             {panchang.tithi_group && (
-                              <span className="rounded-full bg-slate-100 text-slate-700 font-bold text-[10px] px-2 py-0.5">
+                              <span className="rounded-full bg-slate-100 text-slate-700 font-bold text-3xs px-2 py-0.5">
                                 {panchang.tithi_group}
                               </span>
                             )}
-                            <span className="rounded-full bg-amber-100 text-amber-900 font-bold text-[10px] px-2.5 py-0.5">
+                            <span className="rounded-full bg-amber-100 text-amber-900 font-bold text-3xs px-2.5 py-0.5">
                               {panchang.paksha}
                             </span>
                           </div>
@@ -1373,7 +1373,7 @@ export default function PanchangPage() {
                           {panchang.tithi}
                         </h3>
                         {panchang.tithi_end_time && (
-                          <p className="text-[11px] font-semibold text-amber-800">
+                          <p className="text-2xs font-semibold text-amber-800">
                             {pick(lang, "Ends:", "সমাপ্তি:", "समाप्ति:")} {panchang.tithi_end_time}
                           </p>
                         )}
@@ -1393,10 +1393,10 @@ export default function PanchangPage() {
                       <NakshatraStarClipart size={64} />
                       <div className="flex-1 space-y-1.5">
                         <div className="flex items-center justify-between gap-1.5">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                          <span className="text-2xs font-bold uppercase tracking-wider text-amber-700">
                             {pick(lang, "2. NAKSHATRA · LUNAR MANSION", "২. নক্ষত্র · চন্দ্র নিবাস", "२. नक्षत्र · चंद्र निवास")}
                           </span>
-                          <span className="rounded-full bg-amber-500/15 text-amber-950 font-bold text-[10px] px-2.5 py-0.5 border border-amber-500/25">
+                          <span className="rounded-full bg-amber-500/15 text-amber-950 font-bold text-3xs px-2.5 py-0.5 border border-amber-500/25">
                             {pick(lang, `Pada ${panchang.nakshatra_pada}`, `পদ ${panchang.nakshatra_pada}`, `चरण ${panchang.nakshatra_pada}`)}
                           </span>
                         </div>
@@ -1404,11 +1404,11 @@ export default function PanchangPage() {
                           {panchang.nakshatra}
                         </h3>
                         {panchang.nakshatra_end_time && (
-                          <p className="text-[11px] font-semibold text-amber-800">
+                          <p className="text-2xs font-semibold text-amber-800">
                             {pick(lang, "Ends:", "সমাপ্তি:", "समाप्ति:")} {panchang.nakshatra_end_time}
                           </p>
                         )}
-                        <div className="flex flex-wrap gap-1.5 pt-0.5 text-[10px] font-bold text-slate-700">
+                        <div className="flex flex-wrap gap-1.5 pt-0.5 text-3xs font-bold text-slate-700">
                           {panchang.nakshatra_navamsha && (
                             <span className="rounded-lg bg-slate-100 px-2 py-0.5">
                               {pick(lang, "Navamsha:", "নবাংশ:", "नवांश:")} {panchang.nakshatra_navamsha}
@@ -1443,10 +1443,10 @@ export default function PanchangPage() {
                       <YogaUnionClipart size={64} />
                       <div className="flex-1 space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                          <span className="text-2xs font-bold uppercase tracking-wider text-amber-700">
                             {pick(lang, "3. YOGA · SOLAR-LUNAR UNION", "৩. যোগ · রবি-চন্দ্রের মিলন", "३. योग · सूर्य-चंद्र संयोग")}
                           </span>
-                          <span className="rounded-full bg-slate-100 text-slate-700 font-bold text-[10px] px-2 py-0.5">
+                          <span className="rounded-full bg-slate-100 text-slate-700 font-bold text-3xs px-2 py-0.5">
                             {pick(lang, "27 Vedic Yogas", "২৭ মহা যোগ", "२७ वैदिक योग")}
                           </span>
                         </div>
@@ -1469,10 +1469,10 @@ export default function PanchangPage() {
                       <KaranaKalashClipart size={64} />
                       <div className="flex-1 space-y-1">
                         <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                          <span className="text-2xs font-bold uppercase tracking-wider text-amber-700">
                             {pick(lang, "4. KARANA · HALF TITHI", "৪. করণ · তিথির অর্ধাংশ", "४. करण · अर्ध तिथि")}
                           </span>
-                          <span className="rounded-full bg-slate-100 text-slate-700 font-bold text-[10px] px-2 py-0.5">
+                          <span className="rounded-full bg-slate-100 text-slate-700 font-bold text-3xs px-2 py-0.5">
                             {pick(lang, "11 Karana Cycle", "১১ করণ চক্র", "११ करण चक्र")}
                           </span>
                         </div>
@@ -1497,10 +1497,10 @@ export default function PanchangPage() {
                       <VaraSunClipart size={64} />
                       <div className="flex-1 space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                          <span className="text-2xs font-bold uppercase tracking-wider text-amber-700">
                             {pick(lang, "5. VARA · PLANETARY RULER", "৫. বার · বারাধিপতি গ্রহ", "५. वार · दिन के स्वामी")}
                           </span>
-                          <span className="rounded-full bg-amber-500/15 text-amber-950 font-bold text-[10px] px-2.5 py-0.5 border border-amber-500/25">
+                          <span className="rounded-full bg-amber-500/15 text-amber-950 font-bold text-3xs px-2.5 py-0.5 border border-amber-500/25">
                             {localizeGraha(horoscopeData.vara_lord, lang)}
                           </span>
                         </div>
@@ -1521,7 +1521,7 @@ export default function PanchangPage() {
                     <div className="flex flex-wrap gap-2 text-xs">
                       {panchang.moon_sign_end_time && (
                         <div className="rounded-2xl bg-sky-50 border border-sky-200 px-3.5 py-2">
-                          <span className="block text-[10px] font-bold uppercase text-sky-700">
+                          <span className="block text-3xs font-bold uppercase text-sky-700">
                             {pick(lang, "Moon Rashi Ends", "চন্দ্র রাশি ত্যাগ", "चंद्र राशि समाप्ति")}
                           </span>
                           <span className="font-bold text-sky-950">{panchang.moon_sign_end_time}</span>
@@ -1529,7 +1529,7 @@ export default function PanchangPage() {
                       )}
                       {panchang.chandrashtama_rashi && (
                         <div className="rounded-2xl bg-rose-50 border border-rose-200 px-3.5 py-2">
-                          <span className="block text-[10px] font-bold uppercase text-rose-700">
+                          <span className="block text-3xs font-bold uppercase text-rose-700">
                             {pick(lang, "Chandrashtama (Caution)", "চন্দ্রাষ্টম রাশি (সতর্কতা)", "चंद्राष्टम राशि (सावधानी)")}
                           </span>
                           <span className="font-bold text-rose-950">{panchang.chandrashtama_rashi}</span>
@@ -1543,7 +1543,7 @@ export default function PanchangPage() {
                     <div className="rounded-3xl border border-rose-200 bg-gradient-to-r from-rose-50/70 via-white to-amber-50/40 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center gap-6">
                       <VedicCompassClipart size={100} blockedDirection={panchang.disha_shoola} lang={lang} />
                       <div className="space-y-2 text-center sm:text-left flex-1">
-                        <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold px-3 py-1">
+                        <div className="inline-flex items-center gap-1.5 rounded-full bg-rose-100 text-rose-800 text-2xs font-bold px-3 py-1">
                           <Compass className="size-3.5" />
                           <span>{pick(lang, "Disha Shoola Alert", "দিশা শূল সতর্কতা", "दिशा शूल चेतावनी")}</span>
                         </div>
@@ -1591,7 +1591,7 @@ export default function PanchangPage() {
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
                               <span
-                                className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                                className={`rounded-full px-2.5 py-0.5 text-3xs font-bold uppercase tracking-wider ${
                                   panchang.panchak.is_panchak
                                     ? "bg-rose-200/80 text-rose-900 border border-rose-300"
                                     : "bg-emerald-200/80 text-emerald-900 border border-emerald-300"
@@ -1600,7 +1600,7 @@ export default function PanchangPage() {
                                 {pick(lang, "Panchak Status", "পঞ্চক বিচার", "पंचक विचार")}
                               </span>
                               {panchang.panchak.severity && (
-                                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-700">
+                                <span className="rounded-full bg-slate-100 px-2 py-0.5 text-3xs font-bold text-slate-700">
                                   {localizePanchakSeverity(panchang.panchak.severity, lang)}
                                 </span>
                               )}
@@ -1643,7 +1643,7 @@ export default function PanchangPage() {
 
                       {panchang.panchak.is_panchak && panchang.panchak.prohibited_activities && panchang.panchak.prohibited_activities.length > 0 && (
                         <div className="pt-2 border-t border-rose-200/80 space-y-2">
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-rose-800 flex items-center gap-1.5">
+                          <span className="text-2xs font-bold uppercase tracking-wider text-rose-800 flex items-center gap-1.5">
                             <AlertTriangle className="size-3.5 text-rose-600" />
                             <span>{pick(lang, "Prohibited Activities:", "বর্জনীয় ৫টি বিশেষ কর্ম:", "वर्जित कार्य:")}</span>
                           </span>
@@ -1742,7 +1742,7 @@ export default function PanchangPage() {
                                 <span className="font-bold text-sm text-slate-900">{m.name}</span>
                                 <span
                                   className={cn(
-                                    "rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                                    "rounded-full px-2.5 py-0.5 text-3xs font-bold",
                                     isFav
                                       ? "bg-emerald-100 text-emerald-900"
                                       : isAvoid
@@ -1755,7 +1755,7 @@ export default function PanchangPage() {
                               </div>
                               <p className="text-slate-700 leading-relaxed">{m.today_reason}</p>
                               {m.best_choghadiya && (
-                                <p className="text-[11px] text-slate-500">
+                                <p className="text-2xs text-slate-500">
                                   {pick(lang, "Best Window:", "উত্তম সময়:", "उत्तम समय:")} {m.best_choghadiya}
                                 </p>
                               )}
@@ -1802,7 +1802,7 @@ export default function PanchangPage() {
                               <span className="font-bold text-slate-900 block">
                                 {lag.sign_name}
                               </span>
-                              <span className="text-[11px] text-slate-500">
+                              <span className="text-2xs text-slate-500">
                                 {pick(lang, "Lord:", "অধিপতি:", "स्वामी:")} {lag.lord}
                               </span>
                             </div>
@@ -1811,7 +1811,7 @@ export default function PanchangPage() {
                                 {lag.start_time} – {lag.end_time}
                               </span>
                               {lag.is_udaya_lagna && (
-                                <span className="inline-block mt-0.5 rounded-full bg-amber-600 text-white text-[9px] font-bold px-2 py-0.5">
+                                <span className="inline-block mt-0.5 rounded-full bg-amber-600 text-white text-4xs font-bold px-2 py-0.5">
                                   {pick(lang, "Udaya Lagna", "উদয় লগ্ন", "उदय लग्न")}
                                 </span>
                               )}
@@ -1837,8 +1837,8 @@ export default function PanchangPage() {
                         {panchang.upcoming_festivals.map((uf, i) => (
                           <div key={`${uf.id || i}`} className="rounded-2xl border border-amber-200/70 bg-amber-50/40 p-3 space-y-0.5">
                             <span className="font-bold text-slate-900 block">{uf.name}</span>
-                            <span className="text-[11px] text-amber-800 font-semibold block">{uf.date_formatted || uf.date}</span>
-                            {uf.tithi && <span className="text-[10px] text-slate-500 block">{uf.tithi}</span>}
+                            <span className="text-2xs text-amber-800 font-semibold block">{uf.date_formatted || uf.date}</span>
+                            {uf.tithi && <span className="text-3xs text-slate-500 block">{uf.tithi}</span>}
                           </div>
                         ))}
                       </div>
@@ -1908,12 +1908,12 @@ export default function PanchangPage() {
                           )}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-[11px] font-bold text-slate-500">
+                            <span className="font-mono text-2xs font-bold text-slate-500">
                               #{hora.hora_number}
                             </span>
                             <span
                               className={cn(
-                                "rounded-full px-2 py-0.5 text-[10px] font-bold",
+                                "rounded-full px-2 py-0.5 text-3xs font-bold",
                                 hora.is_auspicious
                                   ? "bg-emerald-100 text-emerald-800"
                                   : "bg-amber-100 text-amber-800"
@@ -1928,17 +1928,17 @@ export default function PanchangPage() {
                           <div className="space-y-0.5">
                             <p className="font-bold text-sm text-slate-900">
                               {isBn ? hora.planet_bn : isHi ? hora.planet_hi : hora.planet}
-                              <span className="text-[11px] font-normal text-slate-500 ml-1">
+                              <span className="text-2xs font-normal text-slate-500 ml-1">
                                 ({hora.planet_sa || hora.planet})
                               </span>
                             </p>
-                            <p className="text-[11px] font-mono text-slate-500">
+                            <p className="text-2xs font-mono text-slate-500">
                               {hora.start_time} – {hora.end_time}
                             </p>
                           </div>
 
                           {hora.best_activities && (
-                            <p className="text-[11px] text-slate-600 pt-1 border-t border-slate-100 leading-relaxed">
+                            <p className="text-2xs text-slate-600 pt-1 border-t border-slate-100 leading-relaxed">
                               {isBn
                                 ? hora.best_activities_bn || hora.best_activities
                                 : isHi
@@ -2027,14 +2027,14 @@ export default function PanchangPage() {
                                   {isBn ? chog.name_bn || chog.name : isHi ? chog.name_hi || chog.name : chog.name}
                                 </span>
                                 {chog.ruler_planet && (
-                                  <span className="text-[10px] font-semibold text-slate-500">
+                                  <span className="text-3xs font-semibold text-slate-500">
                                     {localizeGraha(chog.ruler_planet, lang)}
                                   </span>
                                 )}
                               </div>
                               <span
                                 className={cn(
-                                  "rounded-full px-2 py-0.5 text-[10px] font-bold shrink-0",
+                                  "rounded-full px-2 py-0.5 text-3xs font-bold shrink-0",
                                   isGood
                                     ? "bg-emerald-100 text-emerald-800"
                                     : isNeutral
@@ -2046,12 +2046,12 @@ export default function PanchangPage() {
                               </span>
                             </div>
 
-                            <p className="font-mono text-[11px] text-slate-500 font-bold">
+                            <p className="font-mono text-2xs text-slate-500 font-bold">
                               {chog.start_time} – {chog.end_time}
                             </p>
 
                             {chog.guidance && (
-                              <p className="text-[11px] text-slate-600 pt-1 border-t border-slate-100 leading-relaxed">
+                              <p className="text-2xs text-slate-600 pt-1 border-t border-slate-100 leading-relaxed">
                                 {chog.guidance}
                               </p>
                             )}

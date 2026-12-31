@@ -240,7 +240,7 @@ export function AudioGuruPlayer({ result, language, className }: AudioGuruPlayer
 
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-brand-500/20 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-brand-300 border border-brand-400/30">
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand-500/20 px-2.5 py-0.5 text-3xs font-black uppercase tracking-wider text-brand-300 border border-brand-400/30">
                 <Sparkles className="size-3 text-amber-300" />
                 {language === "bn"
                   ? "অ্যাস্ট্রো-গুরু অডিও কথন"
@@ -284,7 +284,7 @@ export function AudioGuruPlayer({ result, language, className }: AudioGuruPlayer
         {/* Right: Controls & Speed */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Speed Pills */}
-          <div className="flex items-center rounded-xl bg-white/10 p-1 border border-white/10 text-[11px] font-bold">
+          <div className="flex items-center rounded-xl bg-white/10 p-1 border border-white/10 text-2xs font-bold">
             {[0.85, 1.0, 1.25].map((rate) => (
               <button
                 key={rate}

@@ -114,7 +114,7 @@ export default function AccountSavedReportDetailPage() {
                 </p>
               </div>
             </div>
-            <span className="rounded-full bg-green-50 border border-green-200 px-3 py-1 text-[11px] font-bold text-green-700">
+            <span className="rounded-full bg-green-50 border border-green-200 px-3 py-1 text-2xs font-bold text-green-700">
               {ui.stage[o.stage]}
             </span>
           </div>

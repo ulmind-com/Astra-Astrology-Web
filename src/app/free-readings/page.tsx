@@ -358,7 +358,7 @@ export default function FreeReadingsPage() {
                       </div>
 
                       {tool.badge && (
-                        <span className="rounded-full border border-amber-300/60 bg-[#fceade] px-2.5 py-0.5 text-[11px] font-bold text-[#8b5e0a] shadow-2xs">
+                        <span className="rounded-full border border-amber-300/60 bg-[#fceade] px-2.5 py-0.5 text-2xs font-bold text-[#8b5e0a] shadow-2xs">
                           {tool.badge}
                         </span>
                       )}

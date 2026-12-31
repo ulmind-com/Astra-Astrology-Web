@@ -455,7 +455,7 @@ export default function NumerologyPage() {
           />
 
           <div className="relative z-10 max-w-2xl space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-bold text-amber-900">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-2xs font-bold text-amber-900">
               <Sparkles className="size-3 text-amber-600" />
               <span>{t.badge}</span>
             </div>
@@ -605,7 +605,7 @@ export default function NumerologyPage() {
               <div className="text-3xl sm:text-4xl font-serif font-black text-emerald-500 mt-1.5">
                 {data.year_prediction_number}
               </div>
-              <div className="text-xs font-medium text-foreground mt-1 truncate">
+              <div className="text-xs font-medium text-foreground mt-1 line-clamp-2">
                 {data.year_prediction_summary}
               </div>
             </div>
@@ -776,7 +776,7 @@ export default function NumerologyPage() {
                 {/* Secondary Optional Precision Inputs: Target Year + Actual Calling Names */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 pt-1">
                   <div className="lg:col-span-2">
-                    <label className="block text-[11px] font-semibold text-foreground-muted mb-1">
+                    <label className="block text-2xs font-semibold text-foreground-muted mb-1">
                       {language === "bn" ? "টার্গেট বছর (বর্ষফল)" : language === "hi" ? "लक्ष्य वर्ष (Personal Year)" : "Prediction Target Year"}
                     </label>
                     <input
@@ -789,7 +789,7 @@ export default function NumerologyPage() {
                     />
                   </div>
                   <div className="sm:col-span-1 lg:col-span-4">
-                    <label className="block text-[11px] font-semibold text-foreground-muted mb-1">
+                    <label className="block text-2xs font-semibold text-foreground-muted mb-1">
                       {language === "bn"
                         ? "ব্যবহৃত ডাকনাম (কমা দিয়ে লিখুন, ঐচ্ছিক — যেমন Sunny, Raja)"
                         : language === "hi"
@@ -889,14 +889,14 @@ export default function NumerologyPage() {
                                 {cell.count > 0 ? cell.repeated : cell.digit}
                               </span>
                               {cell.count > 0 && (
-                                <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500 text-ink-950 shrink-0">
+                                <span className="px-1.5 py-0.5 rounded text-3xs font-bold bg-amber-500 text-ink-950 shrink-0">
                                   {cell.count}x
                                 </span>
                               )}
                             </div>
                             <div className="space-y-0.5">
-                              <div className="text-[11px] font-bold text-foreground truncate">{cell.digit} • {planet}</div>
-                              <div className="text-[10px] text-muted-foreground truncate">{dir}</div>
+                              <div className="text-2xs font-bold text-foreground line-clamp-2">{cell.digit} • {planet}</div>
+                              <div className="text-3xs text-muted-foreground line-clamp-2">{dir}</div>
                             </div>
                           </div>
                         );
@@ -946,7 +946,7 @@ export default function NumerologyPage() {
                             <span className="font-bold text-foreground">
                               {language === "bn" ? yg.name_bn : language === "hi" ? yg.name_hi : yg.name_en}
                             </span>
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                            <span className={`px-2 py-0.5 rounded text-3xs font-bold shrink-0 ${
                               yg.is_active ? "bg-emerald-500 text-white" : "bg-surface border border-border/80 text-muted-foreground"
                             }`}>
                               {yg.completion_pct}%
@@ -988,12 +988,12 @@ export default function NumerologyPage() {
                             {cell.digit}
                           </span>
                           {cell.count > 0 && (
-                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-500 text-ink-950">
+                            <span className="px-1.5 py-0.5 rounded text-3xs font-bold bg-brand-500 text-ink-950">
                               {cell.count}x
                             </span>
                           )}
                         </div>
-                        <div className="text-[10px] text-muted-foreground truncate font-medium">
+                        <div className="text-3xs text-muted-foreground line-clamp-2 font-medium">
                           {cell.element} • {cell.direction}
                         </div>
                       </div>
@@ -1017,14 +1017,14 @@ export default function NumerologyPage() {
                           }`}
                         >
                           <div className="font-bold flex items-center justify-between">
-                            <span className="truncate">{yoga.name}</span>
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                            <span className="line-clamp-2">{yoga.name}</span>
+                            <span className={`px-2 py-0.5 rounded text-3xs font-bold shrink-0 ${
                               yoga.is_active ? "bg-amber-400 text-amber-950" : "bg-surface text-muted-foreground border border-border/80"
                             }`}>
                               {yoga.is_active ? t.activeStatus : t.inactiveStatus}
                             </span>
                           </div>
-                          <p className="text-[11px] leading-relaxed opacity-90">{yoga.description}</p>
+                          <p className="text-2xs leading-relaxed opacity-90">{yoga.description}</p>
                         </div>
                       ))}
                     </div>
@@ -1045,7 +1045,7 @@ export default function NumerologyPage() {
                       <div key={plane.name} className="p-3 bg-surface-muted/40 rounded-xl border border-border/70 space-y-2">
                         <div className="flex justify-between items-center text-xs">
                           <span className="font-semibold text-foreground">{plane.name}</span>
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded text-3xs font-bold ${
                             plane.status === "Complete"
                               ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30"
                               : plane.status === "Partial"
@@ -1067,7 +1067,7 @@ export default function NumerologyPage() {
                             style={{ width: `${plane.percentage}%` }}
                           />
                         </div>
-                        <p className="text-[11px] text-muted-foreground">{plane.significance}</p>
+                        <p className="text-2xs text-muted-foreground">{plane.significance}</p>
                       </div>
                     ))}
                   </div>
@@ -1147,7 +1147,7 @@ export default function NumerologyPage() {
                           <h4 className="text-sm sm:text-base font-bold text-foreground">
                             {period.planet} ({t.numberLabel(period.number)})
                           </h4>
-                          <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${
+                          <span className={`text-3xs px-2 py-0.5 rounded font-bold ${
                             period.friendship_score === "Favorable"
                               ? "bg-emerald-500/20 text-emerald-800 dark:text-emerald-300"
                               : period.friendship_score === "Unfavorable"
@@ -1164,7 +1164,7 @@ export default function NumerologyPage() {
                         <div className="text-xs font-mono font-bold text-foreground">
                           {period.start_date} <span className="text-muted-foreground">➔</span> {period.end_date}
                         </div>
-                        <div className="text-[11px] text-muted-foreground mt-0.5">
+                        <div className="text-2xs text-muted-foreground mt-0.5">
                           {language === "bn" ? `স্থায়িত্ব: ${period.duration_days} দিন` : language === "hi" ? `अवधि: ${period.duration_days} दिन` : `Duration: ${period.duration_days} days`}
                         </div>
                       </div>
@@ -1198,18 +1198,18 @@ export default function NumerologyPage() {
                               {md.number} • {language === "bn" ? md.planet_bn : language === "hi" ? md.planet_hi : md.planet_en} ({md.duration_years}y)
                             </span>
                             {md.is_current && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500 text-ink-950">
+                              <span className="px-2 py-0.5 rounded text-3xs font-bold bg-amber-500 text-ink-950">
                                 {language === "bn" ? "সক্রিয়" : language === "hi" ? "सक्रिय" : "ACTIVE"}
                               </span>
                             )}
                           </div>
-                          <div className="font-mono text-[11px] text-muted-foreground">
+                          <div className="font-mono text-2xs text-muted-foreground">
                             {md.start_date} → {md.end_date}
                           </div>
                           {md.is_current && md.antardashas.length > 0 && (
                             <div className="pt-2 mt-2 border-t border-amber-500/30 space-y-1">
                               {md.antardashas.map((ad) => (
-                                <div key={`vad-${ad.number}`} className={`flex items-center justify-between text-[10px] ${ad.is_current ? "font-bold text-amber-800 dark:text-amber-300" : "text-muted-foreground"}`}>
+                                <div key={`vad-${ad.number}`} className={`flex items-center justify-between text-3xs ${ad.is_current ? "font-bold text-amber-800 dark:text-amber-300" : "text-muted-foreground"}`}>
                                   <span>{ad.number} ({language === "bn" ? ad.planet_bn : language === "hi" ? ad.planet_hi : ad.planet_en})</span>
                                   <span>{ad.start_date.slice(0, 7)} → {ad.end_date.slice(0, 7)}</span>
                                 </div>
@@ -1245,7 +1245,7 @@ export default function NumerologyPage() {
                   </div>
 
                   <div className="px-4 py-2 bg-surface-muted/60 border border-border/80 rounded-xl text-left sm:text-right">
-                    <div className="text-[11px] text-muted-foreground">{t.auditVerdict}</div>
+                    <div className="text-2xs text-muted-foreground">{t.auditVerdict}</div>
                     <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
                       {data.name_analysis.overall_name_verdict}
                     </div>
@@ -1297,7 +1297,7 @@ export default function NumerologyPage() {
                         <h4 className="text-sm font-bold text-foreground">
                           {language === "bn" ? "ধ্বনি তরঙ্গ বিজ্ঞান (Acoustic Phonetics)" : "Phonetic Sound Vibrations Engine"}
                         </h4>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-2xs text-muted-foreground">
                           {language === "bn" ? "শাস্ত্রীয় শুভ ধ্বনি (Victory/Wealth) ও অশুভ ধ্বনি (Loss/Conflict) স্ক্যানিং" : "Binary Auspicious vs Inauspicious Phonemes Scan"}
                         </p>
                       </div>
@@ -1324,11 +1324,11 @@ export default function NumerologyPage() {
                               <span className="font-mono font-black text-sm text-emerald-700 dark:text-emerald-300">
                                 '{sound.cluster}' ধ্বনি
                               </span>
-                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 font-semibold">
+                              <span className="text-3xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 font-semibold">
                                 {sound.category}
                               </span>
                             </div>
-                            <p className="text-[11px] text-foreground-muted leading-relaxed">
+                            <p className="text-2xs text-foreground-muted leading-relaxed">
                               {sound.meaning}
                             </p>
                           </div>
@@ -1351,14 +1351,14 @@ export default function NumerologyPage() {
                               <span className="font-mono font-black text-sm text-red-700 dark:text-red-300">
                                 '{sound.cluster}' ধ্বনি
                               </span>
-                              <span className="text-[10px] px-2 py-0.5 rounded-full bg-red-500/20 text-red-800 dark:text-red-200 font-semibold">
+                              <span className="text-3xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-800 dark:text-red-200 font-semibold">
                                 {sound.category}
                               </span>
                             </div>
-                            <p className="text-[11px] text-red-950 dark:text-red-200 leading-relaxed">
+                            <p className="text-2xs text-red-950 dark:text-red-200 leading-relaxed">
                               <strong className="text-red-700 dark:text-red-400">ক্ষতিকর প্রভাব:</strong> {sound.hazard}
                             </p>
-                            <p className="text-[11px] text-foreground-muted leading-relaxed">
+                            <p className="text-2xs text-foreground-muted leading-relaxed">
                               <strong className="text-emerald-700 dark:text-emerald-400">প্রতিকার:</strong> {sound.remedy}
                             </p>
                           </div>
@@ -1396,17 +1396,17 @@ export default function NumerologyPage() {
                             <span className="font-bold text-xs">
                               {sutra.title_bn || sutra.title}
                             </span>
-                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-surface border border-border/70 font-semibold shrink-0">
+                            <span className="text-3xs px-2 py-0.5 rounded-full bg-surface border border-border/70 font-semibold shrink-0">
                               সূত্র #{sutra.sutra_id}
                             </span>
                           </div>
-                          <p className="text-[11px] italic text-muted-foreground">
+                          <p className="text-2xs italic text-muted-foreground">
                             "{sutra.hindi_sutra}"
                           </p>
-                          <p className="text-[11px] leading-relaxed">
+                          <p className="text-2xs leading-relaxed">
                             {sutra.bengali_sutra}
                           </p>
-                          <div className="pt-1 border-t border-border/50 text-[11px] text-foreground-muted">
+                          <div className="pt-1 border-t border-border/50 text-2xs text-foreground-muted">
                             <strong className="text-brand-600 dark:text-brand-400">বাস্তবায়ন নির্দেশিকা: </strong>
                             {sutra.actionable_guidance}
                           </div>
@@ -1428,7 +1428,7 @@ export default function NumerologyPage() {
                           <h4 className="text-sm font-bold text-foreground">
                             {language === "bn" ? `আদ্যক্ষর '${data.name_analysis.first_letter_profile.letter}' এর রূপ ও বাস্তু নির্দেশ` : `Initial '${data.name_analysis.first_letter_profile.letter}' Profile & Vastu Rules`}
                           </h4>
-                          <p className="text-[11px] text-brand-700 dark:text-brand-400 font-semibold">
+                          <p className="text-2xs text-brand-700 dark:text-brand-400 font-semibold">
                             {data.name_analysis.first_letter_profile.archetype_title} • {data.name_analysis.first_letter_profile.ruling_graha}
                           </p>
                         </div>
@@ -1445,7 +1445,7 @@ export default function NumerologyPage() {
                             <Home className="size-3.5 text-brand-600" />
                             {language === "bn" ? "বাস্তু ও শয়নকক্ষ সূত্র" : "Vastu Living Space Rule"}
                           </div>
-                          <p className="text-muted-foreground text-[11px]">
+                          <p className="text-muted-foreground text-2xs">
                             {data.name_analysis.first_letter_profile.vastu_bedroom_rule}
                           </p>
                         </div>
@@ -1457,7 +1457,7 @@ export default function NumerologyPage() {
                             <Compass className="size-3.5 text-brand-600" />
                             {language === "bn" ? "বসার অবস্থান ও শারীরিক মুদ্রা" : "Seating Ergonomics & Posture"}
                           </div>
-                          <p className="text-muted-foreground text-[11px]">
+                          <p className="text-muted-foreground text-2xs">
                             {data.name_analysis.first_letter_profile.seating_posture_rule}
                           </p>
                         </div>
@@ -1469,7 +1469,7 @@ export default function NumerologyPage() {
                             <HeartPulse className="size-3.5 text-brand-600" />
                             {language === "bn" ? "স্বাস্থ্য দুর্বলতা ও শারীরিক লক্ষণ" : "Health Vulnerabilities"}
                           </div>
-                          <p className="text-muted-foreground text-[11px]">
+                          <p className="text-muted-foreground text-2xs">
                             {data.name_analysis.first_letter_profile.health_tendency}
                           </p>
                         </div>
@@ -1481,7 +1481,7 @@ export default function NumerologyPage() {
                             <Activity className="size-3.5 text-brand-600" />
                             {language === "bn" ? "দৈনন্দিন স্বভাব ও অভ্যাস" : "Behavioral Quirks & Micro-Signals"}
                           </div>
-                          <p className="text-muted-foreground text-[11px]">
+                          <p className="text-muted-foreground text-2xs">
                             {data.name_analysis.first_letter_profile.behavioral_quirks}
                           </p>
                         </div>
@@ -1500,7 +1500,7 @@ export default function NumerologyPage() {
                       <div key={idx} className="p-3 bg-surface-muted/40 border border-border/70 rounded-xl text-center space-y-1">
                         <div className="text-xl font-serif font-black text-brand-600">{ltr.letter}</div>
                         <div className="text-xs font-semibold text-foreground">{t.valueLabel} {ltr.value}</div>
-                        <div className="text-[10px] text-muted-foreground truncate">{ltr.sound_element} • {ltr.ruling_graha || ""}</div>
+                        <div className="text-3xs text-muted-foreground line-clamp-2">{ltr.sound_element} • {ltr.ruling_graha || ""}</div>
                       </div>
                     ))}
                   </div>
@@ -1534,7 +1534,7 @@ export default function NumerologyPage() {
 
                   <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                     <div className="px-4 py-2 bg-surface-muted/60 border border-border/80 rounded-xl text-left sm:text-right">
-                      <div className="text-[11px] text-muted-foreground">{t.auditVerdict}</div>
+                      <div className="text-2xs text-muted-foreground">{t.auditVerdict}</div>
                       <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
                         {data.mobile_analysis.overall_verdict}
                       </div>
@@ -1562,7 +1562,7 @@ export default function NumerologyPage() {
                       <Sparkles className="size-4 text-brand-600" />
                       {t.conjunctionPairsTitle}
                     </h4>
-                    <span className="text-[11px] text-muted-foreground">{t.conjunctionFormula}</span>
+                    <span className="text-2xs text-muted-foreground">{t.conjunctionFormula}</span>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1581,11 +1581,11 @@ export default function NumerologyPage() {
                           <span className="text-sm font-serif">{p.pair} {t.pairSuffix}</span>
                           <div className="flex items-center gap-1.5">
                             {p.dob_resonance && (
-                              <span className="px-1.5 py-0.5 rounded bg-amber-400 text-amber-950 text-[9px] font-black">
+                              <span className="px-1.5 py-0.5 rounded bg-amber-400 text-amber-950 text-4xs font-black">
                                 {language === "bn" ? "জন্ম-মিল" : language === "hi" ? "जन्म-मेल" : "DOB Match"}
                               </span>
                             )}
-                            <span className={`px-2 py-0.5 rounded text-[10px] ${
+                            <span className={`px-2 py-0.5 rounded text-3xs ${
                               p.category === "Good"
                                 ? "bg-emerald-500 text-white"
                                 : p.category === "Malefic"
@@ -1596,7 +1596,7 @@ export default function NumerologyPage() {
                             </span>
                           </div>
                         </div>
-                        <p className="text-[11px] opacity-90 leading-relaxed">{p.manifestation}</p>
+                        <p className="text-2xs opacity-90 leading-relaxed">{p.manifestation}</p>
                       </div>
                     ))}
                   </div>
@@ -1612,7 +1612,7 @@ export default function NumerologyPage() {
                       {data.mobile_analysis.l_shapes_formed.map((l, idx) => (
                         <div key={idx} className="p-3 bg-surface-muted/40 border border-border/70 rounded-xl text-xs space-y-1">
                           <div className="font-bold text-brand-700 dark:text-brand-400">L-Shape: {l.shape_code}</div>
-                          <p className="text-[11px] text-muted-foreground">{l.meaning}</p>
+                          <p className="text-2xs text-muted-foreground">{l.meaning}</p>
                         </div>
                       ))}
                     </div>
@@ -1659,7 +1659,7 @@ export default function NumerologyPage() {
                       <p className="text-xs text-foreground font-medium">{t.impactLabel} {rem.impact}</p>
                       <div className="p-2.5 bg-surface rounded-lg text-xs border border-border/70 space-y-1">
                         <div><span className="font-bold text-brand-700 dark:text-brand-400">{t.remedyLabel}</span> {rem.remedy}</div>
-                        <div className="text-[11px] text-muted-foreground">{t.rudrakshaLabel} {rem.rudraksha} • {t.crystalLabel} {rem.crystal}</div>
+                        <div className="text-2xs text-muted-foreground">{t.rudrakshaLabel} {rem.rudraksha} • {t.crystalLabel} {rem.crystal}</div>
                       </div>
                     </div>
                   ))}

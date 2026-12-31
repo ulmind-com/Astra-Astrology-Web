@@ -302,7 +302,7 @@ export function ChatRoom({
                   <React.Fragment key={message.id}>
                     {newDay && (
                       <li className="flex justify-center py-3">
-                        <span className="rounded-full bg-surface/80 px-3 py-1 text-[11px] font-semibold text-muted-foreground shadow-sm ring-1 ring-border/60 backdrop-blur">
+                        <span className="rounded-full bg-surface/80 px-3 py-1 text-2xs font-semibold text-muted-foreground shadow-sm ring-1 ring-border/60 backdrop-blur">
                           {day}
                         </span>
                       </li>
@@ -327,7 +327,7 @@ export function ChatRoom({
                         </p>
                         <span
                           className={cn(
-                            "mt-1 flex items-center justify-end gap-1 text-[10px]",
+                            "mt-1 flex items-center justify-end gap-1 text-3xs",
                             mine ? "text-white/80" : "text-muted-foreground",
                           )}
                         >

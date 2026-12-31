@@ -545,7 +545,7 @@ export function BirthPlaceField({
                 <button
                   type="button"
                   onClick={() => setRetryNonce((n) => n + 1)}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-amber-700"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-amber-600 px-2.5 py-1 text-2xs font-bold text-white hover:bg-amber-700"
                 >
                   <RefreshCw className="size-3" />
                   {copy.retry}
@@ -554,7 +554,7 @@ export function BirthPlaceField({
             )}
 
             {usingFallbackHubs && visibleResults.length > 0 && (
-              <p className="px-3 py-1 text-[11px] font-medium text-muted-foreground">
+              <p className="px-3 py-1 text-2xs font-medium text-muted-foreground">
                 {copy.offlineHint}
               </p>
             )}
@@ -589,22 +589,22 @@ export function BirthPlaceField({
                   <MapPin className="mt-0.5 size-4 shrink-0 text-rose-500" aria-hidden />
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center justify-between gap-2">
-                      <span className="truncate text-sm font-semibold text-foreground">
+                      <span className="line-clamp-2 text-sm font-semibold text-foreground">
                         {label}
                       </span>
                       {item.country && (
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-stone-100 px-1.5 py-0.5 text-[10px] font-semibold text-stone-700">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-stone-100 px-1.5 py-0.5 text-3xs font-semibold text-stone-700">
                           <Globe2 className="size-2.5 text-stone-500" />
                           {item.country}
                         </span>
                       )}
                     </span>
                     {rest && (
-                      <span className="block truncate text-[11px] text-muted-foreground">
+                      <span className="line-clamp-2 text-2xs text-muted-foreground">
                         {rest}
                       </span>
                     )}
-                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] font-medium text-muted-foreground">
+                    <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-3xs font-medium text-muted-foreground">
                       <span className="tabular-nums">
                         {formatCoordinate(item.latitude, true)} ·{" "}
                         {formatCoordinate(item.longitude, false)}
@@ -632,7 +632,7 @@ export function BirthPlaceField({
           disabled={locating}
           // "Use my current location" was 19px tall — and it is the control
           // that spares someone typing their birth place by hand.
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-brand-800 transition-colors hover:bg-brand-100 disabled:opacity-60"
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2 py-1.5 text-2xs font-semibold text-brand-800 transition-colors hover:bg-brand-100 disabled:opacity-60"
         >
           {locating ? (
             <Loader2 className="size-3 animate-spin" />
@@ -643,7 +643,7 @@ export function BirthPlaceField({
         </button>
 
         {value && (
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
+          <span className="inline-flex items-center gap-1.5 text-2xs font-medium text-muted-foreground">
             <Clock className="size-3 text-brand-600" />
             {value.timezoneName ? (
               <>
@@ -660,7 +660,7 @@ export function BirthPlaceField({
         )}
       </div>
 
-      <p id={`${id}-hint`} className="text-[11px] leading-relaxed text-muted-foreground">
+      <p id={`${id}-hint`} className="text-2xs leading-relaxed text-muted-foreground">
         {invalid && !value ? (
           <span className="font-semibold text-rose-600">{copy.required}</span>
         ) : (
@@ -668,7 +668,7 @@ export function BirthPlaceField({
         )}
       </p>
 
-      {error && <p className="text-[11px] font-semibold text-rose-600">{error}</p>}
+      {error && <p className="text-2xs font-semibold text-rose-600">{error}</p>}
     </div>
   );
 }

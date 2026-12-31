@@ -19,7 +19,7 @@ export function UnifiedEventTimingCard({ items, language }: Props) {
   return (
     <div className="rounded-3xl border border-amber-200/80 bg-white p-5 sm:p-7 shadow-soft space-y-5">
       <div className="space-y-1">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
           <Target className="h-3.5 w-3.5" />
           {pick(
             language,
@@ -74,7 +74,7 @@ export function UnifiedEventTimingCard({ items, language }: Props) {
                   )}
                 </div>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold shrink-0 ${
+                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-2xs font-bold shrink-0 ${
                     isYes
                       ? "bg-emerald-100 text-emerald-900 border-emerald-300"
                       : isCond
@@ -91,7 +91,7 @@ export function UnifiedEventTimingCard({ items, language }: Props) {
                 </span>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 text-[11px]">
+              <div className="flex flex-wrap gap-1.5 text-2xs">
                 <span className="rounded-lg bg-white border border-amber-200/80 px-2 py-0.5 font-semibold text-[#2D1A10]">
                   CSL H{item.primary_cusp}: {item.cuspal_sub_lord_local || item.cuspal_sub_lord}
                 </span>
@@ -112,7 +112,7 @@ export function UnifiedEventTimingCard({ items, language }: Props) {
 
               {Array.isArray(item.timing_windows) && item.timing_windows.length > 0 ? (
                 <div className="space-y-1.5 pt-1">
-                  <div className="text-[11px] font-bold uppercase tracking-wide text-[#6B4E3D] flex items-center gap-1">
+                  <div className="text-2xs font-bold uppercase tracking-wide text-[#6B4E3D] flex items-center gap-1">
                     <Calendar className="h-3 w-3" />
                     {pick(language, "Active Dasha + Transit Windows", "সম্ভাব্য দশা ও গোচর সময়সীমা", "प्रमुख दशा एवं गोचर अवधि")}
                   </div>
@@ -120,7 +120,7 @@ export function UnifiedEventTimingCard({ items, language }: Props) {
                     {item.timing_windows.map((w, idx) => (
                       <div
                         key={`${w.md_lord}-${w.ad_lord}-${idx}`}
-                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/90 border border-amber-200/70 px-2.5 py-1.5 text-[11px]"
+                        className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/90 border border-amber-200/70 px-2.5 py-1.5 text-2xs"
                       >
                         <span className="font-bold text-[#2D1A10]">
                           {w.md_lord_local || w.md_lord} / {w.ad_lord_local || w.ad_lord}

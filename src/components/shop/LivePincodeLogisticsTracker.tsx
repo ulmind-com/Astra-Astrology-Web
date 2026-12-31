@@ -295,11 +295,11 @@ export function LivePincodeLogisticsTracker({
           <div>
             <h3 className="font-cinzel text-xs sm:text-sm font-bold text-stone-900 flex items-center gap-1.5">
               <span>{isBn ? "লাইভ বৈদিক ডিসপ্যাচ ও ডেলিভারি ট্র্যাকার" : "Live Vedic Dispatch & Delivery Tracker"}</span>
-              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+              <span className="inline-flex items-center px-1.5 py-0.5 rounded-full text-4xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                 ● LIVE
               </span>
             </h3>
-            <p className="text-[11px] text-stone-500">
+            <p className="text-2xs text-stone-500">
               {isBn
                 ? "কাশীর বিশ্বনাথ ঘাট থেকে সরাসরি পবিত্র অভিষেক ও এয়ার এক্সপ্রেস পরিবহন"
                 : "Consecrated at Kashi Ghats & Dispatched via Express Air Cargo"}
@@ -308,10 +308,10 @@ export function LivePincodeLogisticsTracker({
         </div>
 
         {/* Real-time Aarti Dispatch Cutoff Badge */}
-        <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-linear-to-r from-amber-100/90 via-orange-100/80 to-amber-100/90 border border-amber-300 text-[11px] font-medium text-amber-950 shadow-2xs">
+        <div className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-linear-to-r from-amber-100/90 via-orange-100/80 to-amber-100/90 border border-amber-300 text-2xs font-medium text-amber-950 shadow-2xs">
           <Flame className="size-3.5 text-orange-600 animate-bounce shrink-0" />
           <div className="flex items-center gap-1">
-            <span className="text-[10px] text-stone-700">
+            <span className="text-3xs text-stone-700">
               {isBn
                 ? timeLeft.isAfter6pm
                   ? "সকালের ব্রহ্মমুহূর্ত সংকল্পে:"
@@ -390,7 +390,7 @@ export function LivePincodeLogisticsTracker({
 
         {/* Quick Metro Region Chips */}
         <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-          <span className="text-[10px] text-stone-500 font-medium">
+          <span className="text-3xs text-stone-500 font-medium">
             {isBn ? "জনপ্রিয় শহরসমূহ:" : "Quick Select:"}
           </span>
           {POPULAR_PINCODES.map((item) => {
@@ -400,7 +400,7 @@ export function LivePincodeLogisticsTracker({
                 key={item.code}
                 type="button"
                 onClick={() => handleSelectQuickPincode(item.code)}
-                className={`text-[10px] px-2 py-0.5 rounded-lg border transition-all cursor-pointer ${
+                className={`text-3xs px-2 py-0.5 rounded-lg border transition-all cursor-pointer ${
                   isSelected
                     ? "bg-amber-100 border-amber-400 text-amber-900 font-bold shadow-2xs"
                     : "bg-stone-50 hover:bg-stone-100 border-stone-200 text-stone-600"
@@ -415,7 +415,7 @@ export function LivePincodeLogisticsTracker({
         {error && (
           <div className="flex items-center gap-1.5 p-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs animate-in fade-in">
             <AlertCircle className="size-3.5 shrink-0" />
-            <p className="text-[11px] font-medium">{error}</p>
+            <p className="text-2xs font-medium">{error}</p>
           </div>
         )}
       </div>
@@ -434,19 +434,19 @@ export function LivePincodeLogisticsTracker({
                 <span>
                   {result.city}, {result.state} ({result.pincode})
                 </span>
-                <span className="text-[10px] font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md border border-emerald-200">
+                <span className="text-3xs font-semibold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md border border-emerald-200">
                   {isBn ? "এক্সপ্রেস সক্রিয়" : "Express Active"}
                 </span>
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="text-[11px] text-emerald-800 font-bold shrink-0">
+              <div className="text-2xs text-emerald-800 font-bold shrink-0">
                 {isBn ? `পৌঁছাবে ${dates.estDays} দিনে` : `In ${dates.estDays} Days`}
               </div>
               <button
                 type="button"
                 onClick={() => setShowDetailedRoadmap(!showDetailedRoadmap)}
-                className="text-[10px] font-bold text-amber-900 hover:text-amber-950 bg-amber-100/90 hover:bg-amber-200/90 border border-amber-300 px-2 py-0.5 rounded-md transition-colors cursor-pointer"
+                className="text-3xs font-bold text-amber-900 hover:text-amber-950 bg-amber-100/90 hover:bg-amber-200/90 border border-amber-300 px-2 py-0.5 rounded-md transition-colors cursor-pointer"
               >
                 {showDetailedRoadmap
                   ? isBn
@@ -470,11 +470,11 @@ export function LivePincodeLogisticsTracker({
               </div>
               <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 space-y-1 shadow-2xs transition-all hover:bg-amber-50">
                 <div className="flex items-center justify-between gap-1 flex-wrap">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1">
+                  <span className="text-3xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1">
                     <Sparkles className="size-3 text-amber-600" />
                     {isBn ? "ধাপ ১: আজ" : "Step 1: Today"} ({dates.today})
                   </span>
-                  <span className="text-[10px] font-bold text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded-full border border-amber-300">
+                  <span className="text-3xs font-bold text-amber-900 bg-amber-200/80 px-2 py-0.5 rounded-full border border-amber-300">
                     {isBn ? "পবিত্র সংকল্প ও প্রাণ-প্রতিষ্ঠা" : "Sacred Consecration"}
                   </span>
                 </div>
@@ -483,7 +483,7 @@ export function LivePincodeLogisticsTracker({
                     ? "কাশীর বিশ্বনাথ ঘাটে আপনার নামে সংকল্প ও বৈদিক মোম সিলমোহর"
                     : "Consecration & Vedic Wax Seal at Kashi Vishwanath Ghat"}
                 </h4>
-                <p className="text-[11px] text-stone-600 leading-relaxed">
+                <p className="text-2xs text-stone-600 leading-relaxed">
                   {isBn
                     ? "পবিত্র গঙ্গাজল ও পঞ্চামৃতে অভিষেক পূর্বক আপনার নাম-গোত্রে বৈদিক স্তোত্র পাঠ এবং প্রামাণ্য হলোগ্রাফিক ল্যাব সিলমোহর প্রদান।"
                     : "Vedic Abhishek with Holy Ganga Jal, customized Devotee Sankalpa chanting, and authentic holographic wax-sealed security."}
@@ -498,11 +498,11 @@ export function LivePincodeLogisticsTracker({
               </div>
               <div className="rounded-xl border border-indigo-100 bg-indigo-50/40 p-3 space-y-1 shadow-2xs transition-all hover:bg-indigo-50/70">
                 <div className="flex items-center justify-between gap-1 flex-wrap">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-800 flex items-center gap-1">
+                  <span className="text-3xs font-extrabold uppercase tracking-wider text-indigo-800 flex items-center gap-1">
                     <Plane className="size-3 text-indigo-600" />
                     {isBn ? "ধাপ ২: আগামীকাল" : "Step 2: Tomorrow"} ({dates.tomorrow})
                   </span>
-                  <span className="text-[10px] font-bold text-indigo-900 bg-indigo-200/70 px-2 py-0.5 rounded-full border border-indigo-300">
+                  <span className="text-3xs font-bold text-indigo-900 bg-indigo-200/70 px-2 py-0.5 rounded-full border border-indigo-300">
                     {isBn ? "এয়ার এক্সপ্রেস কার্গো" : "Express Air Cargo"}
                   </span>
                 </div>
@@ -511,7 +511,7 @@ export function LivePincodeLogisticsTracker({
                     ? "কাশী বিমানবন্দর থেকে দিল্লিভেরি / ব্লু ডার্ট এয়ার কার্গোতে ডিসপ্যাচ"
                     : "Priority Air Cargo Dispatch via Delhivery / Blue Dart Express"}
                 </h4>
-                <p className="text-[11px] text-stone-600 leading-relaxed">
+                <p className="text-2xs text-stone-600 leading-relaxed">
                   {isBn
                     ? `কাশী আন্তর্জাতিক বিমানবন্দর থেকে দ্রুততম এয়ার কার্গো মারফত ${result.city} ট্রানজিট সেন্টারের উদ্দেশ্যে প্রেরণ করা হবে।`
                     : `Dispatched from Varanasi Cargo Terminal directly to your nearest ${result.city} delivery hub.`}
@@ -526,11 +526,11 @@ export function LivePincodeLogisticsTracker({
               </div>
               <div className="rounded-xl border border-emerald-200 bg-emerald-50/80 p-3 space-y-1 shadow-2xs transition-all hover:bg-emerald-50">
                 <div className="flex items-center justify-between gap-1 flex-wrap">
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1">
+                  <span className="text-3xs font-extrabold uppercase tracking-wider text-emerald-800 flex items-center gap-1">
                     <CheckCircle2 className="size-3 text-emerald-600" />
                     {isBn ? "ধাপ ৩: আনুমানিক ডেলিভারি" : "Step 3: Delivery Day"} ({dates.delivery})
                   </span>
-                  <span className="text-[10px] font-bold text-emerald-900 bg-emerald-200 px-2 py-0.5 rounded-full border border-emerald-300">
+                  <span className="text-3xs font-bold text-emerald-900 bg-emerald-200 px-2 py-0.5 rounded-full border border-emerald-300">
                     {isBn ? "দরজায় পবিত্র অর্পণ" : "Guaranteed Doorstep Delivery"}
                   </span>
                 </div>
@@ -539,7 +539,7 @@ export function LivePincodeLogisticsTracker({
                     ? `${result.city}-তে আপনার দরজায় টেম্পার-প্রুফ খাঁটি বৈদিক বক্সে হস্তান্তর`
                     : `Safe Doorstep Delivery to ${result.city} in Tamper-Proof Sacred Box`}
                 </h4>
-                <p className="text-[11px] text-stone-600 leading-relaxed">
+                <p className="text-2xs text-stone-600 leading-relaxed">
                   {isBn
                     ? `সুরক্ষিত সিলমোহর, ফ্রি সেলিনাইট ক্রিস্টাল প্লেট ও লাইভ এসএমএস/হোয়াটসঅ্যাপ ট্র্যাকিং আপডেট সহ আপনার ঠিকানায় অর্পণ করা হবে।`
                     : `Delivered safely with tamper-proof seal, Selenite charging plate, and live real-time WhatsApp cargo tracking.`}
@@ -561,7 +561,7 @@ export function LivePincodeLogisticsTracker({
               </div>
 
               {/* Tab Selector Buttons */}
-              <div className="inline-flex rounded-lg bg-stone-100 p-0.5 border border-stone-200 text-[11px]">
+              <div className="inline-flex rounded-lg bg-stone-100 p-0.5 border border-stone-200 text-2xs">
                 <button
                   type="button"
                   onClick={() => setSelectedPayTab("prepaid")}
@@ -584,7 +584,7 @@ export function LivePincodeLogisticsTracker({
                 >
                   {isBn ? "💵 ক্যাশ অন ডেলিভারি" : "💵 COD"}
                   {result && !result.cod_available && (
-                    <span className="ml-1 text-[9px] text-rose-400 font-medium">
+                    <span className="ml-1 text-4xs text-rose-400 font-medium">
                       ({isBn ? "অনুপলব্ধ" : "Off"})
                     </span>
                   )}
@@ -600,7 +600,7 @@ export function LivePincodeLogisticsTracker({
                     <BadgeCheck className="size-4 text-emerald-600" />
                     {isBn ? "অনলাইন প্রিপেইড পেমেন্ট সুবিধা (UPI / Card / NetBanking)" : "Prepaid Online Payment Benefits"}
                   </span>
-                  <span className="text-[10px] font-extrabold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-300">
+                  <span className="text-3xs font-extrabold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-300">
                     {isBn ? "🏆 ৯৮% ভক্তদের প্রথম পছন্দ" : "🏆 98% Devotees Choose This"}
                   </span>
                 </div>
@@ -612,7 +612,7 @@ export function LivePincodeLogisticsTracker({
                       <span className="font-bold text-stone-900">
                         {isBn ? "১০০% কয়েন ক্যাশব্যাক:" : "100% Coin Cashback:"}
                       </span>
-                      <p className="text-[11px] text-stone-600">
+                      <p className="text-2xs text-stone-600">
                         {isBn
                           ? `ডেলিভারির পর নিরাপদভাবে ${cashbackCoins} টি ওয়ালেট কয়েন ক্রেডিট (জ্যোতিষীর সাথে ফ্রি পরামর্শে ব্যবহার্য)`
                           : `${cashbackCoins} coins safely credited to wallet upon delivery for free live astrologer calls.`}
@@ -626,7 +626,7 @@ export function LivePincodeLogisticsTracker({
                       <span className="font-bold text-stone-900">
                         {isBn ? "ফ্রি এক্সপ্রেস শিপিং:" : "Zero Delivery Fee:"}
                       </span>
-                      <p className="text-[11px] text-stone-600">
+                      <p className="text-2xs text-stone-600">
                         {isBn
                           ? "₹৭০ ডেলিভারি ফি সম্পূর্ণ মাফ (ফ্রি ব্লু ডার্ট এয়ার কার্গো)"
                           : "Save ₹70 delivery charges with free priority air cargo."}
@@ -640,7 +640,7 @@ export function LivePincodeLogisticsTracker({
                       <span className="font-bold text-stone-900">
                         {isBn ? "ভিআইপি প্রায়োরিটি সংকল্প:" : "VIP Priority Batch:"}
                       </span>
-                      <p className="text-[11px] text-stone-600">
+                      <p className="text-2xs text-stone-600">
                         {isBn
                           ? "কাশীর প্রথম সকালের মহাভিষেক ব্যাচে অগ্রাধিকার ভিত্তিতে পূজা"
                           : "First priority consecration batch at Varanasi temple ghats."}
@@ -650,7 +650,7 @@ export function LivePincodeLogisticsTracker({
                 </div>
 
                 {/* Total savings banner */}
-                <div className="flex items-center justify-between pt-1 px-1 text-[11px] text-emerald-900 font-bold border-t border-emerald-200/80">
+                <div className="flex items-center justify-between pt-1 px-1 text-2xs text-emerald-900 font-bold border-t border-emerald-200/80">
                   <span>{isBn ? "✨ প্রিপেইডে মোট মোট সাশ্রয়:" : "✨ Total Savings on Prepaid:"}</span>
                   <span className="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">
                     {isBn ? `₹${totalPrepaidSavings} সাশ্রয় + ফ্রি পরামর্শ` : `Save ₹${totalPrepaidSavings} + Free Advice`}
@@ -664,7 +664,7 @@ export function LivePincodeLogisticsTracker({
                     <Info className="size-4 text-stone-600" />
                     {isBn ? "ক্যাশ অন ডেলিভারি (COD) শর্তাবলী" : "Cash on Delivery (COD) Terms"}
                   </span>
-                  <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                  <span className={`text-3xs font-bold px-2 py-0.5 rounded-full ${
                     result?.cod_available
                       ? "text-stone-600 bg-stone-200"
                       : "text-rose-700 bg-rose-100 border border-rose-300"
@@ -715,7 +715,7 @@ export function LivePincodeLogisticsTracker({
                   </div>
                 )}
 
-                <p className="text-[10px] text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200">
+                <p className="text-3xs text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-200">
                   {isBn
                     ? "💡 পরামর্শ: ১০০% ক্যাশব্যাক উপভোগ করতে চেকআউট পেজে UPI বা অনলাইন প্রিপেইড বেছে নেওয়ার পরামর্শ দেওয়া হচ্ছে।"
                     : "💡 Tip: Choose online Prepaid at checkout to unlock 100% cashback coins!"}
@@ -732,40 +732,40 @@ export function LivePincodeLogisticsTracker({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
             <div className="rounded-xl border border-stone-200 bg-stone-50/80 p-2 text-center space-y-1">
               <ShieldCheck className="size-4 text-amber-700 mx-auto" />
-              <div className="text-[10px] font-bold text-stone-800">
+              <div className="text-3xs font-bold text-stone-800">
                 {isBn ? "বৈদিক মোম সিল" : "Wax Sealed"}
               </div>
-              <div className="text-[9px] text-stone-500">
+              <div className="text-4xs text-stone-500">
                 {isBn ? "১০০% অক্ষত সুরক্ষা" : "Tamper-proof Box"}
               </div>
             </div>
 
             <div className="rounded-xl border border-stone-200 bg-stone-50/80 p-2 text-center space-y-1">
               <Sparkles className="size-4 text-amber-700 mx-auto" />
-              <div className="text-[10px] font-bold text-stone-800">
+              <div className="text-3xs font-bold text-stone-800">
                 {isBn ? "গঙ্গাজল অভিষিক্ত" : "Ganga Consecrated"}
               </div>
-              <div className="text-[9px] text-stone-500">
+              <div className="text-4xs text-stone-500">
                 {isBn ? "কাশীর মূল মন্দিরে" : "Direct From Kashi"}
               </div>
             </div>
 
             <div className="rounded-xl border border-stone-200 bg-stone-50/80 p-2 text-center space-y-1">
               <Clock className="size-4 text-amber-700 mx-auto" />
-              <div className="text-[10px] font-bold text-stone-800">
+              <div className="text-3xs font-bold text-stone-800">
                 {isBn ? "লাইভ ট্র্যাকিং" : "Live Cargo SMS"}
               </div>
-              <div className="text-[9px] text-stone-500">
+              <div className="text-4xs text-stone-500">
                 {isBn ? "WhatsApp এ আপডেট" : "Real-time updates"}
               </div>
             </div>
 
             <div className="rounded-xl border border-stone-200 bg-stone-50/80 p-2 text-center space-y-1">
               <RefreshCw className="size-4 text-amber-700 mx-auto" />
-              <div className="text-[10px] font-bold text-stone-800">
+              <div className="text-3xs font-bold text-stone-800">
                 {isBn ? "৭ দিনের রিটার্ন" : "7-Day Return"}
               </div>
-              <div className="text-[9px] text-stone-500">
+              <div className="text-4xs text-stone-500">
                 {isBn ? "সহজ প্রতিস্থাপন" : "Easy Replacement"}
               </div>
             </div>

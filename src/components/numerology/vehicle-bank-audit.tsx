@@ -194,7 +194,7 @@ export function VehicleBankAuditSection({
                   {t.compoundLabel(result.compound_number)}
                 </span>
               </div>
-              <p className="text-[11px] font-mono text-muted-foreground truncate">
+              <p className="text-2xs font-mono text-muted-foreground truncate">
                 {result.extracted_digits}
               </p>
             </div>

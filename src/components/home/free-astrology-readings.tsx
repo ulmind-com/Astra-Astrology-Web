@@ -226,7 +226,7 @@ export function FreeAstrologyReadings() {
                 </div>
 
                 {/* label below panel */}
-                <span className="mt-2.5 pb-1 text-center text-[13px] font-extrabold leading-tight text-[#1d1a1c] group-hover:text-[#b45309] transition-colors">
+                <span className="mt-2.5 pb-1 text-center text-[14.5px] font-extrabold leading-tight text-[#1d1a1c] group-hover:text-[#b45309] transition-colors">
                   {label}
                 </span>
               </Link>

@@ -259,13 +259,13 @@ function AstrologerMatchmakingCard({
                     </div>
 
                     <div className="min-w-0">
-                      <h4 className="text-xs sm:text-sm font-bold text-stone-900 truncate">
+                      <h4 className="text-xs sm:text-sm font-bold text-stone-900 line-clamp-2">
                         {astrologer.display_name}
                       </h4>
-                      <p className="text-[11px] text-stone-500 truncate">
+                      <p className="text-2xs text-stone-500 line-clamp-2">
                         {skills}
                       </p>
-                      <div className="flex items-center gap-1.5 text-[11px] text-stone-700 font-medium pt-0.5">
+                      <div className="flex items-center gap-1.5 text-2xs text-stone-700 font-medium pt-0.5">
                         <span className="text-amber-500 font-bold flex items-center gap-0.5">
                           <Star className="size-3 fill-amber-500 text-amber-500" /> 5.0
                         </span>
@@ -323,7 +323,7 @@ function SampleMatchReportModal({
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
           <div className="space-y-1">
-            <span className="inline-block text-[11px] font-bold text-amber-800 tracking-wider uppercase">
+            <span className="inline-block text-2xs font-bold text-amber-800 tracking-wider uppercase">
               {language === "bn" ? "বৈদিক যোটক বিচার নমুনা" : language === "hi" ? "वैदिक कुंडली मिलान नमूना" : "Vedic Milan Sample Preview"}
             </span>
             <h3 className="font-display text-xl font-extrabold text-stone-900">
@@ -389,7 +389,7 @@ function SampleMatchReportModal({
               },
             ].map((item, idx) => (
               <div key={idx} className="p-3 rounded-xl border border-stone-200 bg-stone-50">
-                <span className="block text-[11px] text-stone-500">{item.label}</span>
+                <span className="block text-2xs text-stone-500">{item.label}</span>
                 <span className="font-bold text-stone-900">{item.val}</span>
               </div>
             ))}
@@ -1086,7 +1086,7 @@ export default function KundliMatchingPage() {
                 <button
                   type="button"
                   onClick={() => setExpandedHero(!expandedHero)}
-                  className="inline-flex items-center gap-1 font-bold text-amber-700 hover:text-amber-800 transition-colors cursor-pointer text-[11px] pt-0.5"
+                  className="inline-flex items-center gap-1 font-bold text-amber-700 hover:text-amber-800 transition-colors cursor-pointer text-2xs pt-0.5"
                 >
                   {expandedHero ? t.readLess : t.readMore}
                 </button>
@@ -1151,7 +1151,7 @@ export default function KundliMatchingPage() {
                     title={language === "bn" ? "প্রোফাইল থেকে লোড করুন" : "Load from Profile"}
                   >
                     <span>{t.chooseKundliBtn}</span>
-                    <span className="text-[10px]">▾</span>
+                    <span className="text-3xs">▾</span>
                   </button>
                   {groom.name && (
                     <button
@@ -1231,7 +1231,7 @@ export default function KundliMatchingPage() {
                   <label className="block text-xs font-bold text-stone-700">
                     {t.form.tobLabel} <span className="text-stone-400 font-normal">({t.birthTimeOptional})</span>
                   </label>
-                  <span className="text-[11px] text-stone-400">{t.timeDefaultHint}</span>
+                  <span className="text-2xs text-stone-400">{t.timeDefaultHint}</span>
                 </div>
                 <KundliTimeInput
                   hour={groom.hour}
@@ -1272,7 +1272,7 @@ export default function KundliMatchingPage() {
               </div>
 
               {/* Exact time lagna hint */}
-              <div className="pt-0.5 flex items-start gap-1.5 text-[11px] text-stone-500 italic">
+              <div className="pt-0.5 flex items-start gap-1.5 text-2xs text-stone-500 italic">
                 <Info className="size-3.5 text-amber-600 shrink-0 mt-0.5" />
                 <span>{t.exactTimeLagnaHint}</span>
               </div>
@@ -1343,7 +1343,7 @@ export default function KundliMatchingPage() {
                     title={language === "bn" ? "নমুনা কুন্ডলি লোড করুন" : "Load sample partner"}
                   >
                     <span>{t.chooseKundliBtn}</span>
-                    <span className="text-[10px]">▾</span>
+                    <span className="text-3xs">▾</span>
                   </button>
                   {bride.name && (
                     <button
@@ -1423,7 +1423,7 @@ export default function KundliMatchingPage() {
                   <label className="block text-xs font-bold text-stone-700">
                     {t.form.tobLabel} <span className="text-stone-400 font-normal">({t.birthTimeOptional})</span>
                   </label>
-                  <span className="text-[11px] text-stone-400">{t.timeDefaultHint}</span>
+                  <span className="text-2xs text-stone-400">{t.timeDefaultHint}</span>
                 </div>
                 <KundliTimeInput
                   hour={bride.hour}
@@ -1464,7 +1464,7 @@ export default function KundliMatchingPage() {
               </div>
 
               {/* Exact time lagna hint */}
-              <div className="pt-0.5 flex items-start gap-1.5 text-[11px] text-stone-500 italic">
+              <div className="pt-0.5 flex items-start gap-1.5 text-2xs text-stone-500 italic">
                 <Info className="size-3.5 text-amber-600 shrink-0 mt-0.5" />
                 <span>{t.exactTimeLagnaHint}</span>
               </div>
@@ -1550,7 +1550,7 @@ export default function KundliMatchingPage() {
             5. RELATED GUIDES PILLS
         ========================================================================= */}
         <div className="space-y-2 pt-2">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-stone-400">
+          <p className="text-2xs font-bold uppercase tracking-wider text-stone-400">
             {language === "bn" ? "প্রাসঙ্গিক সহায়িকা" : language === "hi" ? "संबंधित गाइड" : "RELATED GUIDES"}
           </p>
           <div className="flex flex-wrap items-center gap-2">
@@ -1567,7 +1567,7 @@ export default function KundliMatchingPage() {
                 className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white hover:bg-stone-50 hover:border-amber-300 px-3.5 py-1.5 text-xs font-semibold text-stone-700 hover:text-stone-900 transition-colors shadow-2xs"
               >
                 <span>{guide.label}</span>
-                <span className="text-stone-400 text-[10px]">→</span>
+                <span className="text-stone-400 text-3xs">→</span>
               </Link>
             ))}
           </div>
@@ -1728,13 +1728,13 @@ export default function KundliMatchingPage() {
 
                   {/* Header text */}
                   <div className="space-y-0.5 pt-1">
-                    <span className="text-[9px] font-bold tracking-widest text-amber-700 uppercase">
+                    <span className="text-4xs font-bold tracking-widest text-amber-700 uppercase">
                       Astra Vedic
                     </span>
                     <h4 className="font-serif text-sm sm:text-base font-extrabold tracking-tight text-amber-950 uppercase">
                       Kundli Milan
                     </h4>
-                    <span className="inline-block text-[10px] tracking-widest text-amber-600 font-bold">
+                    <span className="inline-block text-3xs tracking-widest text-amber-600 font-bold">
                       ✦ REPORT ✦
                     </span>
                   </div>
@@ -1751,10 +1751,10 @@ export default function KundliMatchingPage() {
 
                   {/* Footer badge */}
                   <div className="pb-1 space-y-0.5 border-t border-amber-200/60 pt-1">
-                    <p className="text-[10px] font-serif font-bold text-stone-800">
+                    <p className="text-3xs font-serif font-bold text-stone-800">
                       36 Guna Ashtakoota Analysis
                     </p>
-                    <p className="text-[9px] text-amber-700/80">
+                    <p className="text-4xs text-amber-700/80">
                       Manglik Dosha & Bhakoot Shanti
                     </p>
                   </div>
@@ -1767,7 +1767,7 @@ export default function KundliMatchingPage() {
                     <span className="text-base font-bold text-stone-900">₹1,599</span>
                     <span className="text-xs text-stone-400 line-through">₹3,199</span>
                   </div>
-                  <span className="inline-block text-[10px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 rounded px-1.5 py-0.5">
+                  <span className="inline-block text-3xs font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 rounded px-1.5 py-0.5">
                     {t.sampleReportDiscount}
                   </span>
                 </div>
@@ -1872,7 +1872,7 @@ export default function KundliMatchingPage() {
                   </div>
                   <div className="px-5 py-2.5 flex justify-between">
                     <span className="text-slate-500">{t.birthPlace}</span>
-                    <span className="font-medium text-slate-800 text-right max-w-[200px] truncate">
+                    <span className="font-medium text-slate-800 text-right max-w-[200px] line-clamp-2">
                       {result.groom.birth_place}
                     </span>
                   </div>
@@ -1934,7 +1934,7 @@ export default function KundliMatchingPage() {
                   </div>
                   <div className="px-5 py-2.5 flex justify-between">
                     <span className="text-slate-500">{t.birthPlace}</span>
-                    <span className="font-medium text-slate-800 text-right max-w-[200px] truncate">
+                    <span className="font-medium text-slate-800 text-right max-w-[200px] line-clamp-2">
                       {result.bride.birth_place}
                     </span>
                   </div>
@@ -2223,7 +2223,7 @@ export default function KundliMatchingPage() {
                         </span>
                       </div>
                       <span
-                        className={`inline-block mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                        className={`inline-block mt-2 px-2.5 py-0.5 rounded-full text-2xs font-bold ${
                           result.total_received >= 18
                             ? "bg-emerald-100 text-emerald-800"
                             : "bg-rose-100 text-rose-800"
@@ -2244,7 +2244,7 @@ export default function KundliMatchingPage() {
                         {result.doshas.rajjoo_dosha ? t.metricCards.yes : t.metricCards.no}
                       </div>
                       <span
-                        className={`inline-block mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                        className={`inline-block mt-2 px-2.5 py-0.5 rounded-full text-2xs font-bold ${
                           !result.doshas.rajjoo_dosha
                             ? "bg-emerald-100 text-emerald-800"
                             : "bg-rose-100 text-rose-800"
@@ -2265,7 +2265,7 @@ export default function KundliMatchingPage() {
                         {result.doshas.vedha_dosha ? t.metricCards.yes : t.metricCards.no}
                       </div>
                       <span
-                        className={`inline-block mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                        className={`inline-block mt-2 px-2.5 py-0.5 rounded-full text-2xs font-bold ${
                           !result.doshas.vedha_dosha
                             ? "bg-emerald-100 text-emerald-800"
                             : "bg-rose-100 text-rose-800"
@@ -2286,7 +2286,7 @@ export default function KundliMatchingPage() {
                         {result.doshas.manglik_match ? t.metricCards.yes : t.metricCards.no}
                       </div>
                       <span
-                        className={`inline-block mt-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                        className={`inline-block mt-2 px-2.5 py-0.5 rounded-full text-2xs font-bold ${
                           result.doshas.manglik_match
                             ? "bg-emerald-100 text-emerald-800"
                             : "bg-rose-100 text-rose-800"
@@ -2321,7 +2321,7 @@ export default function KundliMatchingPage() {
                     <div className="bg-white rounded-2xl border border-amber-200/80 shadow-xs p-5">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-stone-100 gap-2">
                         <div>
-                          <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-900 border border-amber-300/40">
+                          <div className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-0.5 text-3xs font-bold uppercase tracking-wider text-amber-900 border border-amber-300/40">
                             <Sparkles className="size-3 text-amber-600" />
                             <span>8-Koota Cosmic Harmony</span>
                           </div>
@@ -2625,7 +2625,7 @@ export default function KundliMatchingPage() {
                           {c.cancellation_reason}
                         </p>
 
-                        <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1 border-t border-slate-100">
+                        <div className="flex items-center justify-between text-2xs text-slate-500 pt-1 border-t border-slate-100">
                           <span>
                             <strong>{t.shastraCitationLabel}</strong> {c.shastra_citation}
                           </span>
@@ -2757,19 +2757,19 @@ export default function KundliMatchingPage() {
                         </div>
                         <div className="grid grid-cols-3 gap-2 text-center py-2">
                           <div className="bg-white p-2 rounded border border-slate-200">
-                            <span className="text-slate-500 text-[10px] block">
+                            <span className="text-slate-500 text-3xs block">
                               {t.fromLagna}
                             </span>
                             <strong className="text-slate-800">{toLocalizedDigits(result.papasamya.groom_score.lagna_points, language)}</strong>
                           </div>
                           <div className="bg-white p-2 rounded border border-slate-200">
-                            <span className="text-slate-500 text-[10px] block">
+                            <span className="text-slate-500 text-3xs block">
                               {t.fromMoon}
                             </span>
                             <strong className="text-slate-800">{toLocalizedDigits(result.papasamya.groom_score.moon_points, language)}</strong>
                           </div>
                           <div className="bg-white p-2 rounded border border-slate-200">
-                            <span className="text-slate-500 text-[10px] block">
+                            <span className="text-slate-500 text-3xs block">
                               {t.fromVenus}
                             </span>
                             <strong className="text-slate-800">{toLocalizedDigits(result.papasamya.groom_score.venus_points, language)}</strong>
@@ -2786,19 +2786,19 @@ export default function KundliMatchingPage() {
                         </div>
                         <div className="grid grid-cols-3 gap-2 text-center py-2">
                           <div className="bg-white p-2 rounded border border-slate-200">
-                            <span className="text-slate-500 text-[10px] block">
+                            <span className="text-slate-500 text-3xs block">
                               {t.fromLagna}
                             </span>
                             <strong className="text-slate-800">{toLocalizedDigits(result.papasamya.bride_score.lagna_points, language)}</strong>
                           </div>
                           <div className="bg-white p-2 rounded border border-slate-200">
-                            <span className="text-slate-500 text-[10px] block">
+                            <span className="text-slate-500 text-3xs block">
                               {t.fromMoon}
                             </span>
                             <strong className="text-slate-800">{toLocalizedDigits(result.papasamya.bride_score.moon_points, language)}</strong>
                           </div>
                           <div className="bg-white p-2 rounded border border-slate-200">
-                            <span className="text-slate-500 text-[10px] block">
+                            <span className="text-slate-500 text-3xs block">
                               {t.fromVenus}
                             </span>
                             <strong className="text-slate-800">{toLocalizedDigits(result.papasamya.bride_score.venus_points, language)}</strong>
@@ -2996,7 +2996,7 @@ export default function KundliMatchingPage() {
                     {/* Age Recommendations Row */}
                     <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-amber-200/70">
                       <div className="rounded-xl bg-white/85 border border-amber-200/80 p-3.5">
-                        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+                        <span className="text-2xs font-bold text-slate-500 uppercase tracking-wider block">
                           {t.idealMarriageAgeBoy}
                         </span>
                         <p className="mt-1 font-bold text-slate-900 text-xs sm:text-sm">
@@ -3004,7 +3004,7 @@ export default function KundliMatchingPage() {
                         </p>
                       </div>
                       <div className="rounded-xl bg-white/85 border border-amber-200/80 p-3.5">
-                        <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+                        <span className="text-2xs font-bold text-slate-500 uppercase tracking-wider block">
                           {t.idealMarriageAgeGirl}
                         </span>
                         <p className="mt-1 font-bold text-slate-900 text-xs sm:text-sm">
@@ -3180,7 +3180,7 @@ export default function KundliMatchingPage() {
                               {result.dasha_comparison.groom_dasha.dasha_sequence.slice(0, 3).map((p, idx) => (
                                 <span
                                   key={idx}
-                                  className="text-[11px] px-2 py-0.5 rounded-md font-medium border bg-white text-slate-600 border-slate-200"
+                                  className="text-2xs px-2 py-0.5 rounded-md font-medium border bg-white text-slate-600 border-slate-200"
                                 >
                                   {translatePlanetName(p.planet, language)}: {toLocalizedDigits(p.start_date.split("-")[0], language)} - {toLocalizedDigits(p.end_date.split("-")[0], language)}
                                 </span>
@@ -3215,7 +3215,7 @@ export default function KundliMatchingPage() {
                               {result.dasha_comparison.bride_dasha.dasha_sequence.slice(0, 3).map((p, idx) => (
                                 <span
                                   key={idx}
-                                  className="text-[11px] px-2 py-0.5 rounded-md font-medium border bg-white text-slate-600 border-slate-200"
+                                  className="text-2xs px-2 py-0.5 rounded-md font-medium border bg-white text-slate-600 border-slate-200"
                                 >
                                   {translatePlanetName(p.planet, language)}: {toLocalizedDigits(p.start_date.split("-")[0], language)} - {toLocalizedDigits(p.end_date.split("-")[0], language)}
                                 </span>
@@ -3636,7 +3636,7 @@ export default function KundliMatchingPage() {
                         className="bg-white rounded-2xl border border-amber-200/80 p-5 shadow-xs space-y-4"
                       >
                         <div>
-                          <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+                          <span className="text-2xs font-bold uppercase tracking-wider text-amber-700">
                             {side.role}
                           </span>
                           <h4 className="text-base font-serif font-bold text-slate-900">
@@ -3735,11 +3735,11 @@ export default function KundliMatchingPage() {
                             sub.rows &&
                             sub.rows.length > 0 && (
                               <div key={sub.title} className="pt-2 border-t border-amber-100">
-                                <h5 className="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1.5">
+                                <h5 className="text-2xs font-bold uppercase tracking-wider text-amber-800 mb-1.5">
                                   {sub.title}
                                 </h5>
                                 <div className="overflow-x-auto">
-                                  <table className="w-full text-left border-collapse text-[11px]">
+                                  <table className="w-full text-left border-collapse text-2xs">
                                     <tbody className="divide-y divide-amber-50">
                                       {sub.rows.map((sr, sIdx) => (
                                         <tr
@@ -3834,7 +3834,7 @@ export default function KundliMatchingPage() {
                             {result.advanced_synastry.bnn.relationship_nature_tags.map((tg, tidx) => (
                               <span
                                 key={tidx}
-                                className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 border border-amber-200 text-amber-900"
+                                className="px-2.5 py-1 rounded-full text-2xs font-bold bg-amber-50 border border-amber-200 text-amber-900"
                               >
                                 {tg}
                               </span>
@@ -3854,7 +3854,7 @@ export default function KundliMatchingPage() {
                               : "Joint Marriage Timing Windows (Double-Transit & BNN Jupiter Rounds)"}
                           </h4>
                           {result.advanced_synastry.bnn.bnn_jupiter_rounds && (
-                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] text-indigo-900">
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-2xs text-indigo-900">
                               <div className="bg-white/80 rounded-lg border border-indigo-100 p-2">
                                 <strong>{result.groom.name}: </strong>
                                 {result.advanced_synastry.bnn.bnn_jupiter_rounds.groom_round}
@@ -3872,11 +3872,11 @@ export default function KundliMatchingPage() {
                                   <div key={wIdx} className="bg-white rounded-lg border border-indigo-100 p-2.5">
                                     <div className="flex items-center justify-between gap-2 mb-0.5">
                                       <strong className="text-indigo-950">{w.date_range}</strong>
-                                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">
+                                      <span className="text-3xs font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">
                                         {w.strength}
                                       </span>
                                     </div>
-                                    <p className="text-[11px] text-slate-600">{w.detail}</p>
+                                    <p className="text-2xs text-slate-600">{w.detail}</p>
                                   </div>
                                 ))}
                               </div>
@@ -4003,19 +4003,19 @@ export default function KundliMatchingPage() {
                                   </div>
                                   <p className="text-slate-800">{p.d.verdict}</p>
                                   {p.d.age_difference_note && (
-                                    <div className="text-[11px] text-slate-600">• {p.d.age_difference_note}</div>
+                                    <div className="text-2xs text-slate-600">• {p.d.age_difference_note}</div>
                                   )}
                                   {p.d.meeting_channel_note && (
-                                    <div className="text-[11px] text-slate-600">• {p.d.meeting_channel_note}</div>
+                                    <div className="text-2xs text-slate-600">• {p.d.meeting_channel_note}</div>
                                   )}
                                   {p.d.partner_profession_note && (
-                                    <div className="text-[11px] text-slate-600">• {p.d.partner_profession_note}</div>
+                                    <div className="text-2xs text-slate-600">• {p.d.partner_profession_note}</div>
                                   )}
                                   {p.d.reunion_stability_note && (
-                                    <div className="text-[11px] text-emerald-800">• {p.d.reunion_stability_note}</div>
+                                    <div className="text-2xs text-emerald-800">• {p.d.reunion_stability_note}</div>
                                   )}
                                   {p.d.risk_flags && p.d.risk_flags.length > 0 && (
-                                    <div className="text-[11px] text-rose-700 font-semibold">
+                                    <div className="text-2xs text-rose-700 font-semibold">
                                       ⚠ {p.d.risk_flags.join(" · ")}
                                     </div>
                                   )}
@@ -4169,7 +4169,7 @@ export default function KundliMatchingPage() {
                         </p>
                         {result.advanced_synastry.lal_kitab.stri_or_putra_rin &&
                           result.advanced_synastry.lal_kitab.stri_or_putra_rin.length > 0 && (
-                            <p className="text-[11px] font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
+                            <p className="text-2xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">
                               {result.advanced_synastry.lal_kitab.stri_or_putra_rin.join(" · ")}
                             </p>
                           )}

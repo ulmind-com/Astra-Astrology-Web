@@ -210,10 +210,10 @@ export function OurServicesSection() {
                 </div>
 
                 {/* Text */}
-                <h3 className="relative mt-3 sm:mt-5 text-[13px] sm:text-[15px] font-extrabold tracking-tight text-[#1d1a1c]">
+                <h3 className="relative mt-3 sm:mt-5 text-[14.5px] sm:text-[16.5px] font-extrabold tracking-tight text-[#1d1a1c]">
                   {svc.title[lang]}
                 </h3>
-                <p className="relative mt-1 text-[10.5px] sm:text-[11.5px] leading-snug text-[#5c5156] min-h-[28px] sm:min-h-[32px]">
+                <p className="relative mt-1 text-3xs sm:text-2xs leading-snug text-[#5c5156] min-h-[28px] sm:min-h-[32px]">
                   {svc.subtitle[lang]}
                 </p>
 

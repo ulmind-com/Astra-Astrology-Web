@@ -213,7 +213,7 @@ export default function FaceReadingPage() {
 
           {/* Language Selector Bar */}
           <div className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-cream-200/80 p-1.5 border border-ink-900/10 shadow-sm backdrop-blur-sm">
-            <span className="text-[11px] font-medium text-ink-700 pl-2 pr-1 flex items-center gap-1">
+            <span className="text-2xs font-medium text-ink-700 pl-2 pr-1 flex items-center gap-1">
               <Globe className="size-3.5 text-brand-800" />
               {ui.langLabel}:
             </span>
@@ -814,7 +814,7 @@ function Capture({
                   ? "जिसका चेहरा स्कैन कर रहे हैं उसका नाम *"
                   : "Person's Full Name *"}
               </label>
-              <span className="text-[11px] text-muted-foreground block">
+              <span className="text-2xs text-muted-foreground block">
                 {language === "bn"
                   ? "নিজের অথবা পরিবারের কারও নাম দিন — নাম কম্পন ও সামুদ্রিক রিপোর্ট এই নামেই তৈরি হবে"
                   : language === "hi"
@@ -832,7 +832,7 @@ function Capture({
                   setSubjectName(accountName);
                   if (nameError) setNameError(false);
                 }}
-                className="rounded-full border border-brand-300 bg-amber-50 hover:bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-900 transition-colors cursor-pointer"
+                className="rounded-full border border-brand-300 bg-amber-50 hover:bg-amber-100 px-2.5 py-1 text-3xs font-bold text-amber-900 transition-colors cursor-pointer"
               >
                 {language === "bn"
                   ? "আমার নিজের নাম"
@@ -848,7 +848,7 @@ function Capture({
                   setSubjectName("");
                   setTimeout(() => nameInputRef.current?.focus(), 20);
                 }}
-                className="rounded-full border border-ink-900/15 bg-white hover:bg-cream-100 px-2.5 py-1 text-[10px] font-bold text-ink-700 transition-colors cursor-pointer"
+                className="rounded-full border border-ink-900/15 bg-white hover:bg-cream-100 px-2.5 py-1 text-3xs font-bold text-ink-700 transition-colors cursor-pointer"
               >
                 {language === "bn"
                   ? "অন্যজনের নাম লিখুন"
@@ -885,7 +885,7 @@ function Capture({
           )}
         />
         {nameError && (
-          <p className="text-[11px] font-semibold text-rose-700">
+          <p className="text-2xs font-semibold text-rose-700">
             {language === "bn"
               ? "স্ক্যান করার আগে অনুগ্রহ করে নাম লিখুন (যেমন: রাহুল বা পরিবারের সদস্যের নাম)।"
               : language === "hi"
@@ -895,7 +895,7 @@ function Capture({
         )}
 
         <div className="flex flex-wrap items-center gap-2 pt-1" role="radiogroup" aria-label="Gender">
-          <span className="text-[11px] font-semibold text-ink-800">
+          <span className="text-2xs font-semibold text-ink-800">
             {language === "bn" ? "তিল বিচারের জন্য:" : language === "hi" ? "तिल विचार के लिए:" : "For the mole reading:"}
           </span>
           {(["male", "female"] as const).map((g) => (
@@ -940,7 +940,7 @@ function Capture({
                   ? "वैदिक कुंडली व लग्न संरेखण (वैकल्पिक)"
                   : "Vedic Kundli & Lagna Sync (Optional)"}
               </span>
-              <span className="text-[11px] text-muted-foreground">
+              <span className="text-2xs text-muted-foreground">
                 {language === "bn"
                   ? "১২টি ভাব, কালপুরুষ নক্ষত্র ও তিল বিচারের সাথে মেলবন্ধন"
                   : language === "hi"
@@ -963,7 +963,7 @@ function Capture({
         {enableKundliSync && (
           <div className="pt-3 border-t border-ink-900/10 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
             <div>
-              <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
+              <label className="block text-3xs font-bold uppercase text-ink-600 mb-1">
                 {language === "bn" ? "জন্ম তারিখ" : language === "hi" ? "जन्म तिथि" : "Birth Date"}
               </label>
               <KundliDateInput
@@ -973,7 +973,7 @@ function Capture({
               />
             </div>
             <div>
-              <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
+              <label className="block text-3xs font-bold uppercase text-ink-600 mb-1">
                 {language === "bn" ? "জন্ম সময়" : language === "hi" ? "जन्म समय" : "Birth Time"}
               </label>
               <KundliTimeInput
@@ -984,7 +984,7 @@ function Capture({
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-[10px] font-bold uppercase text-ink-600 mb-1">
+              <label className="block text-3xs font-bold uppercase text-ink-600 mb-1">
                 {language === "bn" ? "জন্মস্থান" : language === "hi" ? "जन्म स्थान" : "Birth Place"}
               </label>
               <BirthPlaceField
@@ -1611,15 +1611,15 @@ function Reading({
                     {scanResult.head_pose ? (
                       <div className="grid grid-cols-3 gap-2 text-center pt-1">
                         <div className="bg-white p-2 rounded-lg border border-ink-900/5 shadow-2xs">
-                          <div className="text-[10px] text-muted-foreground uppercase">{isBn ? "পাশে ঘোরা" : isHi ? "दाएँ-बाएँ" : "Turn"}</div>
+                          <div className="text-3xs text-muted-foreground uppercase">{isBn ? "পাশে ঘোরা" : isHi ? "दाएँ-बाएँ" : "Turn"}</div>
                           <div className="text-sm font-bold text-ink-900">{scanResult.head_pose.yaw}°</div>
                         </div>
                         <div className="bg-white p-2 rounded-lg border border-ink-900/5 shadow-2xs">
-                          <div className="text-[10px] text-muted-foreground uppercase">{isBn ? "উপর-নিচ" : isHi ? "ऊपर-नीचे" : "Up–down"}</div>
+                          <div className="text-3xs text-muted-foreground uppercase">{isBn ? "উপর-নিচ" : isHi ? "ऊपर-नीचे" : "Up–down"}</div>
                           <div className="text-sm font-bold text-ink-900">{scanResult.head_pose.pitch}°</div>
                         </div>
                         <div className="bg-white p-2 rounded-lg border border-ink-900/5 shadow-2xs">
-                          <div className="text-[10px] text-muted-foreground uppercase">{isBn ? "হেলানো" : isHi ? "झुकाव" : "Tilt"}</div>
+                          <div className="text-3xs text-muted-foreground uppercase">{isBn ? "হেলানো" : isHi ? "झुकाव" : "Tilt"}</div>
                           <div className="text-sm font-bold text-ink-900">{scanResult.head_pose.roll}°</div>
                         </div>
                       </div>
@@ -1630,7 +1630,7 @@ function Reading({
 
                   <div className="grid grid-cols-2 gap-2">
                     <div className="bg-cream-100/70 p-3 rounded-xl border border-ink-900/5">
-                      <span className="text-[10px] text-muted-foreground uppercase block">
+                      <span className="text-3xs text-muted-foreground uppercase block">
                         {isBn ? "স্পষ্টতা" : isHi ? "स्पष्टता" : "Clarity"}
                       </span>
                       <span className="text-sm font-bold text-ink-900">
@@ -1638,7 +1638,7 @@ function Reading({
                       </span>
                     </div>
                     <div className="bg-cream-100/70 p-3 rounded-xl border border-ink-900/5">
-                      <span className="text-[10px] text-muted-foreground uppercase block">
+                      <span className="text-3xs text-muted-foreground uppercase block">
                         {isBn ? "ফ্রেমে মুখ" : isHi ? "फ्रेम में चेहरा" : "Face in frame"}
                       </span>
                       <span className="text-sm font-bold text-ink-900">
@@ -1672,7 +1672,7 @@ function Reading({
                       </h3>
                     </div>
                     {firstTr.areaLabel && (
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-brand-800 bg-brand-50 px-2.5 py-1 rounded-md border border-brand-200">
+                      <span className="text-2xs font-bold uppercase tracking-wider text-brand-800 bg-brand-50 px-2.5 py-1 rounded-md border border-brand-200">
                         {firstTr.areaLabel}
                       </span>
                     )}
@@ -1695,7 +1695,7 @@ function Reading({
                               {tr.label}
                             </h4>
                             {displayItems.length > 1 && (
-                              <span className="text-[10px] font-semibold text-muted-foreground bg-cream-100 px-2 py-0.5 rounded">
+                              <span className="text-3xs font-semibold text-muted-foreground bg-cream-100 px-2 py-0.5 rounded">
                                 {isBn ? `বৈশিষ্ট্য ${idx + 1}` : isHi ? `लक्षण ${idx + 1}` : `Aspect ${idx + 1}`}
                               </span>
                             )}
@@ -1747,7 +1747,7 @@ function Reading({
                       <h3 className="font-display text-base font-bold text-ink-950">
                         {isBn ? "ত্রিকাল ও আয়ু মণ্ডল বিশ্লেষণ (০–২৮, ২৮–৫০, ৫০+ বছর)" : isHi ? "त्रिकाल व आयु मंडल विश्लेषण" : "Tri-Zone Temporal Life-Span Balance"}
                       </h3>
-                      <p className="text-[11px] text-muted-foreground">
+                      <p className="text-2xs text-muted-foreground">
                         {isBn ? "কপাল (পূর্বপুণ্য/বাল্যকাল), মধ্যভাগ (পুরুষার্থ/যৌবন), ও চিবুক (স্থায়িত্ব/বার্ধক্য)" : isHi ? "माथा (बचपन), मध्य भाग (युवावस्था) और ठोड़ी (बाद का जीवन)" : "Forehead (early life), middle (working years) and chin (later life)"}
                       </p>
                     </div>
@@ -1771,7 +1771,7 @@ function Reading({
                   </div>
                 </div>
                 {triZone.upper_zone_source === "estimated" && (
-                  <p className="text-[11px] leading-relaxed text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                  <p className="text-2xs leading-relaxed text-amber-900 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
                     {isBn
                       ? "ছবিতে চুলের রেখা স্পষ্ট দেখা যায়নি (চুল, টুপি বা ক্রপ), তাই উর্ধ্ব মণ্ডল আনুমানিক। সঠিক ফলের জন্য কপাল খোলা রেখে স্ক্যান করুন।"
                       : isHi
@@ -1793,7 +1793,7 @@ function Reading({
                     className="card-surface p-5 rounded-2xl border border-ink-900/10 space-y-3 bg-white shadow-soft"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-brand-800 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">
+                      <span className="text-3xs font-bold uppercase tracking-wider text-brand-800 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">
                         {isBn ? era.age_span_bn || era.age_span : isHi ? era.age_span_hi || era.age_span : era.age_span}
                       </span>
                       <span className="font-mono text-sm font-bold text-ink-900">
@@ -1816,7 +1816,7 @@ function Reading({
                       {own(era, "forecast", language)}
                     </p>
                     {era.rulers && (
-                      <div className="text-[10px] text-muted-foreground pt-1 border-t border-ink-900/5">
+                      <div className="text-3xs text-muted-foreground pt-1 border-t border-ink-900/5">
                         {isBn ? `অধিপতি: ${era.rulers_bn || era.rulers}` : isHi ? `स्वामी: ${era.rulers_hi || era.rulers}` : `Rulers: ${era.rulers}`}
                       </div>
                     )}
@@ -1895,14 +1895,14 @@ function Reading({
 
                 {/* 5 Element Meters */}
                 <div className="space-y-2.5 pt-1">
-                  <h5 className="text-[11px] font-bold uppercase tracking-wider text-ink-600">
+                  <h5 className="text-2xs font-bold uppercase tracking-wider text-ink-600">
                     {isBn ? "পঞ্চ মহাভূত শতাংশ বিভাজন" : isHi ? "पंच महाभूत प्रतिशत विभाजन" : "Pancha Mahabhuta Distribution"}
                   </h5>
 
                   <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
                     {/* Fire */}
                     <div className="p-3 rounded-xl bg-white border border-rose-200/60 shadow-2xs text-center space-y-1">
-                      <span className="text-[10px] font-bold text-rose-700 uppercase block">{isBn ? "অগ্নি (মঙ্গল)" : isHi ? "अग्नि (मंगल)" : "Fire (Mars)"}</span>
+                      <span className="text-3xs font-bold text-rose-700 uppercase block">{isBn ? "অগ্নি (মঙ্গল)" : isHi ? "अग्नि (मंगल)" : "Fire (Mars)"}</span>
                       <div className="text-base font-bold text-rose-950">{elementScore(mahabhuta.scores, "fire")}%</div>
                       <div className="w-full bg-rose-100 rounded-full h-1.5 overflow-hidden">
                         <div className="bg-rose-500 h-1.5 rounded-full" style={{ width: `${elementScore(mahabhuta.scores, "fire")}%` }} />
@@ -1911,7 +1911,7 @@ function Reading({
 
                     {/* Earth */}
                     <div className="p-3 rounded-xl bg-white border border-emerald-200/60 shadow-2xs text-center space-y-1">
-                      <span className="text-[10px] font-bold text-emerald-700 uppercase block">{isBn ? "পৃথিবী (বুধ)" : isHi ? "पृथ्वी (बुध)" : "Earth (Mercury)"}</span>
+                      <span className="text-3xs font-bold text-emerald-700 uppercase block">{isBn ? "পৃথিবী (বুধ)" : isHi ? "पृथ्वी (बुध)" : "Earth (Mercury)"}</span>
                       <div className="text-base font-bold text-emerald-950">{elementScore(mahabhuta.scores, "earth")}%</div>
                       <div className="w-full bg-emerald-100 rounded-full h-1.5 overflow-hidden">
                         <div className="bg-emerald-500 h-1.5 rounded-full" style={{ width: `${elementScore(mahabhuta.scores, "earth")}%` }} />
@@ -1920,7 +1920,7 @@ function Reading({
 
                     {/* Water */}
                     <div className="p-3 rounded-xl bg-white border border-sky-200/60 shadow-2xs text-center space-y-1">
-                      <span className="text-[10px] font-bold text-sky-700 uppercase block">{isBn ? "জল (শুক্র)" : isHi ? "जल (शुक्र)" : "Water (Venus)"}</span>
+                      <span className="text-3xs font-bold text-sky-700 uppercase block">{isBn ? "জল (শুক্র)" : isHi ? "जल (शुक्र)" : "Water (Venus)"}</span>
                       <div className="text-base font-bold text-sky-950">{elementScore(mahabhuta.scores, "water")}%</div>
                       <div className="w-full bg-sky-100 rounded-full h-1.5 overflow-hidden">
                         <div className="bg-sky-500 h-1.5 rounded-full" style={{ width: `${elementScore(mahabhuta.scores, "water")}%` }} />
@@ -1929,7 +1929,7 @@ function Reading({
 
                     {/* Air */}
                     <div className="p-3 rounded-xl bg-white border border-violet-200/60 shadow-2xs text-center space-y-1">
-                      <span className="text-[10px] font-bold text-violet-700 uppercase block">{isBn ? "বায়ু (শনি)" : isHi ? "वायु (शनि)" : "Air (Saturn)"}</span>
+                      <span className="text-3xs font-bold text-violet-700 uppercase block">{isBn ? "বায়ু (শনি)" : isHi ? "वायु (शनि)" : "Air (Saturn)"}</span>
                       <div className="text-base font-bold text-violet-950">{elementScore(mahabhuta.scores, "air")}%</div>
                       <div className="w-full bg-violet-100 rounded-full h-1.5 overflow-hidden">
                         <div className="bg-violet-500 h-1.5 rounded-full" style={{ width: `${elementScore(mahabhuta.scores, "air")}%` }} />
@@ -1938,7 +1938,7 @@ function Reading({
 
                     {/* Ether */}
                     <div className="p-3 rounded-xl bg-white border border-amber-200/60 shadow-2xs text-center space-y-1">
-                      <span className="text-[10px] font-bold text-amber-700 uppercase block">{isBn ? "আকাশ (বৃহস্পতি)" : isHi ? "आकाश (बृहस्पति)" : "Ether (Jupiter)"}</span>
+                      <span className="text-3xs font-bold text-amber-700 uppercase block">{isBn ? "আকাশ (বৃহস্পতি)" : isHi ? "आकाश (बृहस्पति)" : "Ether (Jupiter)"}</span>
                       <div className="text-base font-bold text-amber-950">{elementScore(mahabhuta.scores, "ether")}%</div>
                       <div className="w-full bg-amber-100 rounded-full h-1.5 overflow-hidden">
                         <div className="bg-amber-500 h-1.5 rounded-full" style={{ width: `${elementScore(mahabhuta.scores, "ether")}%` }} />
@@ -1979,7 +1979,7 @@ function Reading({
                       <Compass className="size-5" />
                     </span>
                     <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-brand-900">
+                      <div className="text-2xs font-bold uppercase tracking-wider text-brand-900">
                         {isBn ? "মুখ ও কুণ্ডলীর মিল" : isHi ? "मुख और कुंडली का मेल" : "Face and Kundli together"}
                       </div>
                       <h3 className="font-display text-lg font-bold text-ink-950">
@@ -2003,10 +2003,10 @@ function Reading({
                         </h4>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] font-mono font-bold text-indigo-900 bg-indigo-100 px-2.5 py-0.5 rounded-full border border-indigo-200">
+                        <span className="text-2xs font-mono font-bold text-indigo-900 bg-indigo-100 px-2.5 py-0.5 rounded-full border border-indigo-200">
                           {scanResult.birth_rectification.match_confidence_pct}% {isBn ? "লগ্ন সংগতি" : isHi ? "लग्न मेल" : "Lagna fit"}
                         </span>
-                        <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                        <span className="text-3xs font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                           {scanResult.birth_rectification.is_exact_match
                             ? (isBn ? "মুখ লগ্নের সাথে সংগত" : isHi ? "चेहरा लग्न से संगत" : "Face agrees with lagna")
                             : scanResult.birth_rectification.suggested_lagna && scanResult.birth_rectification.suggested_offset_minutes
@@ -2053,7 +2053,7 @@ function Reading({
                         <BookOpen className="size-3.5 text-amber-800" />
                         {isBn ? "কালপুরুষের মুখস্থ ১০ নক্ষত্র চক্র" : isHi ? "कालपुरुष का मुखस्थ 10 नक्षत्र चक्र" : "Kalpurush 10 Nakshatras on Face"}
                       </span>
-                      <span className="text-[11px] font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded">
+                      <span className="text-2xs font-bold text-amber-900 bg-amber-100 px-2 py-0.5 rounded">
                         {(isBn ? kundliSync.kalpurush_highlight.nakshatra_bn : isHi ? kundliSync.kalpurush_highlight.nakshatra_hi : "") || kundliSync.kalpurush_highlight.nakshatra} ({isBn ? "অধিপতি:" : isHi ? "स्वामी:" : "Lord:"} {(isBn ? kundliSync.kalpurush_highlight.lord_bn : isHi ? kundliSync.kalpurush_highlight.lord_hi : "") || kundliSync.kalpurush_highlight.lord})
                       </span>
                     </div>
@@ -2083,10 +2083,10 @@ function Reading({
                         className="p-3.5 rounded-xl bg-white border border-ink-900/10 shadow-2xs space-y-2 hover:border-brand-400 transition-colors"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="flex size-6 items-center justify-center rounded-full bg-brand-100 text-[11px] font-bold text-brand-900">
+                          <span className="flex size-6 items-center justify-center rounded-full bg-brand-100 text-2xs font-bold text-brand-900">
                             {h.house}
                           </span>
-                          <span className="text-[10px] font-bold uppercase tracking-wide text-brand-800 bg-brand-50 px-2 py-0.5 rounded">
+                          <span className="text-3xs font-bold uppercase tracking-wide text-brand-800 bg-brand-50 px-2 py-0.5 rounded">
                             {isBn ? h.face_part_bn : isHi ? (h.face_part_hi || h.face_part) : h.face_part}
                           </span>
                         </div>
@@ -2095,12 +2095,12 @@ function Reading({
                             {isBn ? h.house_name_bn : isHi ? (h.house_name_hi || h.house_name) : h.house_name}
                           </div>
                           {h.planets_occupying && (
-                            <div className="text-[10px] text-amber-800 font-semibold mt-0.5">
+                            <div className="text-3xs text-amber-800 font-semibold mt-0.5">
                               {isBn ? `অবস্থিত গ্রহ: ${h.planets_occupying_bn || h.planets_occupying}` : isHi ? `स्थित ग्रह: ${h.planets_occupying_hi || h.planets_occupying}` : `Occupying: ${h.planets_occupying}`}
                             </div>
                           )}
                         </div>
-                        <p className="text-[11px] text-ink-700 leading-relaxed border-t border-ink-900/5 pt-1.5">
+                        <p className="text-2xs text-ink-700 leading-relaxed border-t border-ink-900/5 pt-1.5">
                           {isBn ? h.significance_bn : isHi ? (h.significance_hi || h.significance_en) : h.significance_en}
                         </p>
                       </div>
@@ -2131,14 +2131,14 @@ function Reading({
                           <span className="font-bold text-ink-900 text-xs">
                             {isBn ? til.zone_bn : isHi ? (til.zone_hi || til.zone_en) : til.zone_en}
                           </span>
-                          <span className="text-[10px] font-bold text-brand-800 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">
+                          <span className="text-3xs font-bold text-brand-800 bg-brand-50 px-2 py-0.5 rounded border border-brand-200">
                             {(isBn ? til.planet_bn : isHi ? til.planet_hi : "") || til.planet}
                           </span>
                         </div>
-                        <div className="text-[11px] text-brand-950 font-medium">
+                        <div className="text-2xs text-brand-950 font-medium">
                           {isBn ? til.type_bn : isHi ? (til.type_hi || til.type_en) : til.type_en}
                         </div>
-                        <p className="text-[11px] text-ink-700 leading-relaxed pt-1 border-t border-ink-900/5">
+                        <p className="text-2xs text-ink-700 leading-relaxed pt-1 border-t border-ink-900/5">
                           {isBn ? til.body_correlation_bn : isHi ? (til.body_correlation_hi || til.body_correlation_en) : til.body_correlation_en}
                         </p>
                       </div>
@@ -2190,7 +2190,7 @@ function Reading({
                       ? "माथे की रेखाएं व ग्रह सिलवटें विश्लेषण"
                       : "Forehead Lines & Planetary Folds Analysis"}
                   </h3>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-2xs text-muted-foreground">
                     {isBn
                       ? "বৈদিক সমুদ্র শাস্ত্র গ্রহীয় রেখা বিশ্লেষণ (শনি, বৃহস্পতি, মঙ্গল, সূর্য, চন্দ্র, শুক্র, বুধ)"
                       : isHi
@@ -2223,7 +2223,7 @@ function Reading({
             {/* Individual Detected Planetary Lines Grid */}
             {scanResult?.forehead_lines_data && scanResult.forehead_lines_data.length > 0 && (
               <div className="space-y-2 pt-1">
-                <h5 className="text-[11px] font-bold uppercase tracking-wider text-ink-600">
+                <h5 className="text-2xs font-bold uppercase tracking-wider text-ink-600">
                   {isBn ? "সনাক্তকৃত গ্রহীয় রেখাসমূহ" : isHi ? "पहचानी गई ग्रहीय रेखाएं" : "Identified Planetary Tracks"}
                 </h5>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -2233,12 +2233,12 @@ function Reading({
                       className="flex items-center justify-between p-2.5 rounded-lg bg-white/80 border border-ink-900/5 text-xs shadow-2xs"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="flex size-5 items-center justify-center rounded-full bg-brand-100 text-[10px] font-bold text-brand-900">
+                        <span className="flex size-5 items-center justify-center rounded-full bg-brand-100 text-3xs font-bold text-brand-900">
                           {i + 1}
                         </span>
                         <div>
                           <div className="font-bold text-ink-900">{(isBn ? lineTrack.planet_name_bn : isHi ? lineTrack.planet_name_hi : "") || lineTrack.planet_name}</div>
-                          <div className="text-[10px] text-muted-foreground">
+                          <div className="text-3xs text-muted-foreground">
                             {lineTrack.is_continuous
                                   ? isBn ? "অখণ্ড" : isHi ? "अखंड" : "Unbroken"
                                   : isBn ? "খণ্ডিত" : isHi ? "खंडित" : "Broken"}
@@ -2246,7 +2246,7 @@ function Reading({
                         </div>
                       </div>
                       <div className="text-right">
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-brand-50 text-brand-800 border border-brand-200">
+                        <span className="text-3xs font-mono px-2 py-0.5 rounded bg-brand-50 text-brand-800 border border-brand-200">
                           {Math.round(lineTrack.prominence * 100)}% {isBn ? "গভীরতা" : isHi ? "गहराई" : "depth"}
                         </span>
                       </div>
@@ -2291,7 +2291,7 @@ function Reading({
                   <h3 className="font-display text-base font-bold text-ink-950">
                     {isBn ? "সামুদ্রিক ও বৈদিক শাস্ত্রীয় প্রতিকার" : isHi ? "सामुद्रिक व वैदिक उपाय" : "Classical Vedic Remedies & Upayas"}
                   </h3>
-                  <p className="text-[11px] text-muted-foreground">
+                  <p className="text-2xs text-muted-foreground">
                     {isBn ? "আপনার মুখ ও জন্মকুণ্ডলী যা চায়" : isHi ? "आपके चेहरे और जन्म कुंडली के अनुसार" : "From what your face and birth chart show"}
                   </p>
                 </div>
@@ -2323,11 +2323,11 @@ function Reading({
                     className="p-4 rounded-xl bg-white border border-ink-900/10 shadow-2xs space-y-2"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      <span className="text-3xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                         {(isBn ? rem.category_bn : isHi ? rem.category_hi : "") || rem.category}
                       </span>
                       {rem.gemstone && (
-                        <span className="text-[11px] font-bold text-brand-900 bg-brand-50 px-2 py-0.5 rounded">
+                        <span className="text-2xs font-bold text-brand-900 bg-brand-50 px-2 py-0.5 rounded">
                           {(isBn ? rem.gemstone_bn : isHi ? rem.gemstone_hi : "") || rem.gemstone}
                         </span>
                       )}
@@ -2366,12 +2366,12 @@ function Reading({
             <div className="mt-3 pt-3 border-t border-ink-900/10 overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-ink-900/10 text-[10px] uppercase text-muted-foreground">
+                  <tr className="border-b border-ink-900/10 text-3xs uppercase text-muted-foreground">
                     <th className="py-1.5 pr-2">{isBn ? "পরিমাপ" : isHi ? "माप" : "Metric"}</th>
                     <th className="py-1.5 px-2">{isBn ? "মান" : isHi ? "मान" : "Value"}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-ink-900/5 text-[11px]">
+                <tbody className="divide-y divide-ink-900/5 text-2xs">
                   {measures.map(([key, item]) => (
                     <tr key={key} className="hover:bg-cream-100/50">
                       <td className="py-1.5 pr-2 font-medium text-ink-900">{own(item, "name", language)}</td>
@@ -2519,7 +2519,7 @@ function AudioGuruPlayer({
               {isBn ? "এআই শাস্ত্রজ্ঞ গুরুর কন্ঠে শুনুন" : isHi ? "एआई शास्त्रीय गुरु की वाणी में सुनें" : "AI Guru Audio Narration"}
             </span>
           </div>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-2xs text-muted-foreground">
             {isBn
               ? "মুখাবয়বের মূল সারসংক্ষেপ ও শাস্ত্রীয় ভবিষ্যদ্বাণী অডিও শুনুন"
               : isHi
@@ -2629,7 +2629,7 @@ function Timeline100View({
               <Clock className="size-5" />
             </span>
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-brand-900">
+              <div className="text-2xs font-bold uppercase tracking-wider text-brand-900">
                 {isBn ? "১০০ বছরের বৈদিক আয়ু ও ভাগ্য চক্র" : isHi ? "100 वर्षीय वैदिक आयु व भाग्य चक्र" : "100-Year Life Luck Age Map"}
               </div>
               <h3 className="font-display text-lg font-bold text-ink-950">
@@ -2672,7 +2672,7 @@ function Timeline100View({
               </span>
             </div>
             {activeInfo?.governor_planet && (
-              <span className="text-[11px] font-bold text-brand-900 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-200">
+              <span className="text-2xs font-bold text-brand-900 bg-brand-50 px-2.5 py-0.5 rounded-full border border-brand-200">
                 {isBn ? "অধিপতি গ্রহ" : isHi ? "स्वामी ग्रह" : "Ruled by"}: {own(activeInfo, "governor", language) || activeInfo.governor_planet}
               </span>
             )}
@@ -2721,7 +2721,7 @@ function AyurvedaView({
               <Activity className="size-5" />
             </span>
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-brand-900">
+              <div className="text-2xs font-bold uppercase tracking-wider text-brand-900">
                 {isBn ? "মুখাবয়ব থেকে নির্ণীত প্রকৃত সংবিধান" : isHi ? "मुखाकृति से निर्धारित त्रिदोष प्रकृति" : "Facial Constitutional Prakriti"}
               </div>
               <h3 className="font-display text-lg font-bold text-ink-950">
@@ -2738,7 +2738,7 @@ function AyurvedaView({
             </div>
           )}
           {ayurveda.basis_note_en && (
-            <p className="basis-full text-[11px] leading-relaxed text-ink-700">
+            <p className="basis-full text-2xs leading-relaxed text-ink-700">
               {isBn ? ayurveda.basis_note_bn : isHi ? ayurveda.basis_note_hi : ayurveda.basis_note_en}
             </p>
           )}
@@ -2760,7 +2760,7 @@ function AyurvedaView({
               <div className="w-full bg-sky-100 rounded-full h-2 overflow-hidden">
                 <div className="bg-sky-500 h-2 rounded-full" style={{ width: `${ayurveda.vata_percentage}%` }} />
               </div>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-3xs text-muted-foreground">
                 {isBn ? "চঞ্চল চোখ, পাতলা ঠোঁট, পরিবর্তনশীলতা" : isHi ? "गति, तेज़ सोच, फुर्ती" : "Movement, quick thinking, agility"}
               </p>
             </div>
@@ -2774,7 +2774,7 @@ function AyurvedaView({
               <div className="w-full bg-rose-100 rounded-full h-2 overflow-hidden">
                 <div className="bg-rose-500 h-2 rounded-full" style={{ width: `${ayurveda.pitta_percentage}%` }} />
               </div>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-3xs text-muted-foreground">
                 {isBn ? "তীক্ষ্ণ দৃষ্টি, লালচে আভা, মেধা ও তেজ" : isHi ? "तेज, पैनी दृष्टि, पाचन" : "Intensity, sharp vision, metabolism"}
               </p>
             </div>
@@ -2788,7 +2788,7 @@ function AyurvedaView({
               <div className="w-full bg-emerald-100 rounded-full h-2 overflow-hidden">
                 <div className="bg-emerald-500 h-2 rounded-full" style={{ width: `${ayurveda.kapha_percentage}%` }} />
               </div>
-              <p className="text-[10px] text-muted-foreground">
+              <p className="text-3xs text-muted-foreground">
                 {isBn ? "উজ্জ্বল ত্বক, স্নেহপূর্ণ দৃষ্টি, স্থিরতা ও সহন" : isHi ? "स्थिरता, सहनशक्ति, पोषण" : "Stability, endurance, nourishment"}
               </p>
             </div>
@@ -2923,7 +2923,7 @@ function CoupleMatchView({
               <Heart className="size-5" />
             </span>
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-rose-900">
+              <div className="text-2xs font-bold uppercase tracking-wider text-rose-900">
                 {isBn ? "বৈদিক সামুদ্রিক যুগল মুখ মিলন" : isHi ? "वैदिक सामुद्रिक युगल मुख मिलन" : "Vedic Couple Face Compatibility"}
               </div>
               <h3 className="font-display text-lg font-bold text-ink-950">
@@ -2976,7 +2976,7 @@ function CoupleMatchView({
               ) : (
                 <div className="p-4 text-center">
                   <Users className="size-8 text-muted-foreground/40 mx-auto" />
-                  <span className="text-[10px] text-muted-foreground block mt-1">
+                  <span className="text-3xs text-muted-foreground block mt-1">
                     {isBn ? "সঙ্গীর ছবি আপলোড করুন" : isHi ? "साथी की फ़ोटो जोड़ें" : "Upload Partner Photo"}
                   </span>
                 </div>
@@ -3013,7 +3013,7 @@ function CoupleMatchView({
         <div className="card-surface p-6 rounded-2xl border border-rose-300/40 bg-white space-y-5 shadow-soft">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-900/10 pb-4">
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-wider text-rose-900">
+              <div className="text-2xs font-bold uppercase tracking-wider text-rose-900">
                 {isBn ? "মুখ মিলন ফলাফল" : isHi ? "मुख मिलन परिणाम" : "Mukha Milan Results"}
               </div>
               <h3 className="font-display text-xl font-bold text-ink-950">
@@ -3079,7 +3079,7 @@ function CoupleMatchView({
 
           {/* Strengths */}
           <div className="space-y-2 text-xs">
-            <h4 className="font-bold text-ink-950 uppercase tracking-wide text-[11px]">
+            <h4 className="font-bold text-ink-950 uppercase tracking-wide text-2xs">
               {isBn ? "সম্পর্কের প্রধান শক্তিমত্তা" : isHi ? "संबंध की प्रमुख शक्तियां" : "Key Relationship Strengths"}
             </h4>
             <div className="space-y-1.5">
@@ -3094,7 +3094,7 @@ function CoupleMatchView({
 
           {((isBn ? result.challenges_bn : isHi ? result.challenges_hi : result.challenges_en) ?? []).length > 0 && (
             <div className="p-4 rounded-xl bg-white border border-amber-200 text-xs space-y-2">
-              <h4 className="font-bold text-ink-950 uppercase tracking-wide text-[11px]">
+              <h4 className="font-bold text-ink-950 uppercase tracking-wide text-2xs">
                 {isBn ? "যেখানে যত্ন দরকার" : isHi ? "जहाँ ध्यान देना है" : "Where to take care"}
               </h4>
               <div className="space-y-1.5">

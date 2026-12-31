@@ -24,7 +24,7 @@ const VARIANTS: Record<Variant, string> = {
 // cramped. The medium height is the 51px the spec asks for.
 const SIZES: Record<Size, string> = {
   sm: "h-9 px-5 text-xs gap-1.5",
-  md: "h-[51px] px-8 text-[15px] gap-2",
+  md: "h-[51px] px-8 text-[16.5px] gap-2",
   lg: "h-[56px] px-9 text-base gap-2",
   icon: "h-11 w-11 p-0",
 };

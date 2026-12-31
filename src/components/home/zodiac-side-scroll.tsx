@@ -289,7 +289,7 @@ export function ZodiacSideScroll() {
                     />
                   </div>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider border ${style.badge}`}
+                    className={`rounded-full px-2.5 py-0.5 text-2xs font-bold uppercase tracking-wider border ${style.badge}`}
                   >
                     {sign.element}
                   </span>
@@ -320,7 +320,7 @@ export function ZodiacSideScroll() {
                     {sign.traits.map((trait) => (
                       <span
                         key={trait}
-                        className="rounded-md bg-[#fdeee3] px-2 py-0.5 text-[10px] font-semibold text-[#5c5156]"
+                        className="rounded-md bg-[#fdeee3] px-2 py-0.5 text-3xs font-semibold text-[#5c5156]"
                       >
                         {trait}
                       </span>
@@ -329,7 +329,7 @@ export function ZodiacSideScroll() {
                 </div>
 
                 {/* Interactive CTA Link */}
-                <div className="mt-4 pt-2 flex items-center justify-between text-[11px] font-bold text-[#bd6c0c] uppercase tracking-wider">
+                <div className="mt-4 pt-2 flex items-center justify-between text-2xs font-bold text-[#bd6c0c] uppercase tracking-wider">
                   <span>Explore Horoscope</span>
                   <span className="transition-transform duration-300 group-hover:translate-x-1.5">
                     ──────▶

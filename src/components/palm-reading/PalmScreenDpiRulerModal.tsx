@@ -188,7 +188,7 @@ export function PalmScreenDpiRulerModal({
         {/* Top Bar */}
         <div className="flex items-start justify-between gap-3 border-b border-amber-100 pb-4">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-0.5 text-3xs font-black uppercase tracking-wider text-amber-800">
               <Smartphone className="size-3 text-amber-600" />
               {language === "bn"
                 ? "স্ক্রিন রুলার ক্যালিব্রেটর"
@@ -251,7 +251,7 @@ export function PalmScreenDpiRulerModal({
             </button>
           </div>
 
-          <span className="text-[11px] font-bold text-muted-foreground tabular-nums">
+          <span className="text-2xs font-bold text-muted-foreground tabular-nums">
             {hasSavedCalibration ? "✓ " : ""}
             {estimatedPpi} PPI ({pxPerMm.toFixed(2)} px/mm)
           </span>
@@ -276,12 +276,12 @@ export function PalmScreenDpiRulerModal({
                 }}
                 className="relative shrink-0 rounded-xl border-2 border-amber-600 bg-gradient-to-br from-[#2b1708] via-[#41250e] to-[#1d1107] p-3 text-white shadow-lg flex flex-col justify-between transition-all duration-75"
               >
-                <div className="flex items-center justify-between text-[10px] font-black tracking-wider text-amber-200">
+                <div className="flex items-center justify-between text-3xs font-black tracking-wider text-amber-200">
                   <span>{language === "bn" ? "কার্ডের আসল মাপ" : language === "hi" ? "कार्ड का असली माप" : "Standard card size"}</span>
                   <span>85.6 × 54.0 {mm}</span>
                 </div>
                 <div className="h-6 w-9 rounded-md border border-amber-300/60 bg-amber-400/20" />
-                <div className="text-[10px] font-bold text-white/80">
+                <div className="text-3xs font-bold text-white/80">
                   {language === "bn"
                     ? "আপনার কার্ডের মাপ এখানে মেলান"
                     : language === "hi"
@@ -352,7 +352,7 @@ export function PalmScreenDpiRulerModal({
             {/* 1-Tap Device Size Presets (Zero Card Needed!) */}
             <div className="rounded-2xl border border-amber-200/70 bg-white p-3 space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[11px] font-black text-foreground">
+                <span className="text-2xs font-black text-foreground">
                   {language === "bn"
                     ? "১-ট্যাপ ডিভাইস সাইজ প্রিসেট (কার্ড ছাড়াই):"
                     : language === "hi"
@@ -362,7 +362,7 @@ export function PalmScreenDpiRulerModal({
                 <button
                   type="button"
                   onClick={() => setStep("calibrate")}
-                  className="text-[11px] font-bold text-amber-700 hover:underline cursor-pointer"
+                  className="text-2xs font-bold text-amber-700 hover:underline cursor-pointer"
                 >
                   {language === "bn" ? "কার্ড দিয়ে সূক্ষ্ম মেলান →" : language === "hi" ? "एटीएम कार्ड से सटीक मिलाएँ →" : "Fine-tune with ATM Card →"}
                 </button>
@@ -376,7 +376,7 @@ export function PalmScreenDpiRulerModal({
                       type="button"
                       onClick={() => handleApplyPreset(preset.pxPerMm)}
                       className={cn(
-                        "rounded-lg border px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer",
+                        "rounded-lg border px-2.5 py-1 text-2xs font-bold transition-colors cursor-pointer",
                         isActive
                           ? "border-emerald-500 bg-emerald-600 text-white"
                           : "border-amber-200 bg-amber-50/50 text-amber-950 hover:bg-amber-100/70",
@@ -391,7 +391,7 @@ export function PalmScreenDpiRulerModal({
 
             {/* Mode Switcher: Direct (Desktop/Tablet) vs 2-Step 10 cm (Phone) */}
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200/70 bg-amber-50/50 p-3">
-              <div className="text-[11px] font-bold text-amber-950">
+              <div className="text-2xs font-bold text-amber-950">
                 {rulerMode === "split_10cm"
                   ? language === "bn"
                     ? "মোবাইল ২-ধাপ মোড (প্রথমে কব্জি থেকে ১০ সেমি দাগ দিন, তারপর বাকি অংশ মাপুন)"
@@ -404,7 +404,7 @@ export function PalmScreenDpiRulerModal({
                       ? "डायरेक्ट फुल रूलर (कलाई 0 सेमी पर रखकर मध्यमा की नोक पर टैप करें)"
                       : "Direct Full Ruler: Place wrist crease at 0 cm and tap beneath your middle fingertip"}
               </div>
-              <div className="inline-flex rounded-lg border border-amber-200 bg-white p-0.5 text-[11px] font-bold shrink-0">
+              <div className="inline-flex rounded-lg border border-amber-200 bg-white p-0.5 text-2xs font-bold shrink-0">
                 <button
                   type="button"
                   onClick={() => setRulerMode("split_10cm")}
@@ -460,7 +460,7 @@ export function PalmScreenDpiRulerModal({
                     style={{ left: `${Math.round(10 * pxPerMm * 10)}px` }}
                     className="absolute top-0 bottom-0 z-10 w-0.5 bg-sky-400/90"
                   >
-                    <span className="absolute -bottom-0.5 -translate-x-1/2 rounded bg-sky-500 px-1.5 py-0.5 text-[9px] font-black text-white whitespace-nowrap">
+                    <span className="absolute -bottom-0.5 -translate-x-1/2 rounded bg-sky-500 px-1.5 py-0.5 text-4xs font-black text-white whitespace-nowrap">
                       10.0 {cm}
                     </span>
                   </div>
@@ -471,7 +471,7 @@ export function PalmScreenDpiRulerModal({
                   style={{ width: `${Math.round(activeBarCm * pxPerMm * 10)}px` }}
                   className="absolute left-0 top-9 bottom-6 rounded-r-lg bg-emerald-500/35 border-r-2 border-emerald-400 transition-all duration-75"
                 >
-                  <span className="absolute -right-8 -top-5 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-black text-white shadow">
+                  <span className="absolute -right-8 -top-5 rounded-full bg-emerald-500 px-2 py-0.5 text-3xs font-black text-white shadow">
                     {activeMeasuredCm.toFixed(1)} {cm}
                   </span>
                 </div>
@@ -485,7 +485,7 @@ export function PalmScreenDpiRulerModal({
                         className="absolute top-0 flex flex-col items-start"
                       >
                         <div className="h-5 w-[1.5px] bg-amber-300" />
-                        <span className="mt-0.5 -translate-x-1/2 text-[9px] font-black text-amber-200 tabular-nums">
+                        <span className="mt-0.5 -translate-x-1/2 text-4xs font-black text-amber-200 tabular-nums">
                           {rulerMode === "split_10cm" ? `+${cmIdx}` : cmIdx}
                         </span>
                       </div>
@@ -499,7 +499,7 @@ export function PalmScreenDpiRulerModal({
                   ))}
                 </div>
 
-                <div className="mt-9 text-[10px] font-semibold text-amber-100/80">
+                <div className="mt-9 text-3xs font-semibold text-amber-100/80">
                   {rulerMode === "split_10cm"
                     ? language === "bn"
                       ? "নোট: ১০ সেমি রেফারেন্স লাইনের ওপর কব্জির +১০ সেমি চিহ্ন বসিয়ে আঙুলের ডগায় ট্যাপ করুন।"
@@ -514,7 +514,7 @@ export function PalmScreenDpiRulerModal({
             {/* Fine +/- Control & Result Readout */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-amber-200/80 bg-[#fffaf2] p-4">
               <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+                <div className="text-2xs font-bold uppercase tracking-wider text-muted-foreground">
                   {language === "bn" ? "মাপা হাতের দৈর্ঘ্য" : language === "hi" ? "मापी गई हथेली लंबाई" : "Measured Span"}
                 </div>
                 <div className="text-2xl font-black text-amber-900 tabular-nums">

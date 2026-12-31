@@ -604,7 +604,7 @@ export function AnnualHoroscopeDossierModal({
             {report.digital_seal.seal_motto}
           </p>
 
-          <div className="flex items-center justify-center gap-4 text-[11px] text-amber-800 font-medium pt-1">
+          <div className="flex items-center justify-center gap-4 text-2xs text-amber-800 font-medium pt-1">
             <span>{lang === "bn" ? "সনদ নং:" : lang === "hi" ? "प्रमाणपत्र सं:" : "Certificate ID:"} {report.report_id}</span>
             <span>•</span>
             <span>{lang === "bn" ? "প্রতিষ্ঠাকাল:" : lang === "hi" ? "अंकन तिथि:" : "Consecration:"} {report.consecration_date}</span>
@@ -614,13 +614,13 @@ export function AnnualHoroscopeDossierModal({
         {/* Personal & Astrological Profile Grid */}
         <div className="mt-6 rounded-2xl border border-amber-300/80 bg-amber-50/60 p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
           <div>
-            <span className="text-[10px] uppercase font-bold text-amber-800 block">
+            <span className="text-3xs uppercase font-bold text-amber-800 block">
               {lang === "bn" ? "জাতক / জাতিকা" : lang === "hi" ? "जातक" : "Client Name"}
             </span>
             <span className="font-bold text-stone-900 text-sm">{report.personal_details.name}</span>
           </div>
           <div>
-            <span className="text-[10px] uppercase font-bold text-amber-800 block">
+            <span className="text-3xs uppercase font-bold text-amber-800 block">
               {lang === "bn" ? "জন্ম বিবরণ" : lang === "hi" ? "जन्म विवरण" : "Birth Details"}
             </span>
             <span className="font-semibold text-stone-800">
@@ -628,7 +628,7 @@ export function AnnualHoroscopeDossierModal({
             </span>
           </div>
           <div>
-            <span className="text-[10px] uppercase font-bold text-amber-800 block">
+            <span className="text-3xs uppercase font-bold text-amber-800 block">
               {lang === "bn" ? "জন্ম রাশি ও নক্ষত্র" : lang === "hi" ? "जन्म राशि व नक्षत्र" : "Moon Sign & Nakshatra"}
             </span>
             <span className="font-bold text-stone-900">
@@ -636,7 +636,7 @@ export function AnnualHoroscopeDossierModal({
             </span>
           </div>
           <div>
-            <span className="text-[10px] uppercase font-bold text-amber-800 block">
+            <span className="text-3xs uppercase font-bold text-amber-800 block">
               {lang === "bn" ? `${report.target_year} বর্ষফল লগ্ন` : lang === "hi" ? `${report.target_year} वर्षफल लग्न` : `${report.target_year} Varshphal Lagna`}
             </span>
             <span className="font-bold text-amber-900 text-sm">
@@ -650,10 +650,10 @@ export function AnnualHoroscopeDossierModal({
           <div className="flex items-center gap-4">
             <div className="size-16 rounded-2xl bg-amber-600 text-white flex flex-col items-center justify-center font-bold shadow-md shrink-0">
               <span className="text-xl leading-none">{report.overall_score}%</span>
-              <span className="text-[9px] uppercase tracking-wider">{lang === "bn" ? "স্কোর" : lang === "hi" ? "स्कोर" : "Score"}</span>
+              <span className="text-4xs uppercase tracking-wider">{lang === "bn" ? "স্কোর" : lang === "hi" ? "स्कोर" : "Score"}</span>
             </div>
             <div>
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-full border border-emerald-300 mb-1">
+              <span className="inline-flex items-center gap-1 text-2xs font-bold text-emerald-800 bg-emerald-100/90 px-2.5 py-0.5 rounded-full border border-emerald-300 mb-1">
                 <CheckCircle2 className="size-3" />
                 <span>
                   {report.overall_score >= 80
@@ -704,7 +704,7 @@ export function AnnualHoroscopeDossierModal({
 
                 <p className="text-xs text-stone-700 leading-relaxed">{pillar.analysis}</p>
 
-                <div className="pt-2 border-t border-stone-100 text-[11px] space-y-1">
+                <div className="pt-2 border-t border-stone-100 text-2xs space-y-1">
                   <p className="text-amber-900 font-semibold">
                     <span className="font-bold text-amber-950">⚠️ {lang === "bn" ? "সতর্কতা:" : lang === "hi" ? "सावधानी:" : "Precaution:"}</span> {pillar.precautions}
                   </p>
@@ -737,14 +737,14 @@ export function AnnualHoroscopeDossierModal({
                 className="rounded-2xl border border-amber-200 bg-amber-50/50 p-3.5 space-y-1.5 text-xs page-avoid"
               >
                 <div className="flex items-center justify-between font-bold text-amber-950">
-                  <span className="bg-amber-600 text-white px-2 py-0.5 rounded-md text-[10px]">
+                  <span className="bg-amber-600 text-white px-2 py-0.5 rounded-md text-3xs">
                     {q.quarter}
                   </span>
-                  <span className="text-[10px] text-stone-500 font-normal">{q.dates}</span>
+                  <span className="text-3xs text-stone-500 font-normal">{q.dates}</span>
                 </div>
                 <h5 className="font-bold text-xs text-stone-900">{q.title}</h5>
-                <p className="text-[11px] text-stone-700 leading-relaxed">{q.guidance}</p>
-                <div className="pt-1.5 border-t border-amber-200/60 text-[10px] space-y-0.5">
+                <p className="text-2xs text-stone-700 leading-relaxed">{q.guidance}</p>
+                <div className="pt-1.5 border-t border-amber-200/60 text-3xs space-y-0.5">
                   <span className="text-emerald-800 font-bold block">✓ {lang === "bn" ? "শুভ তারিখ:" : lang === "hi" ? "शुभ तिथियां:" : "Favorable:"} {q.favorable_dates}</span>
                   <span className="text-rose-800 font-bold block">⚠ {lang === "bn" ? "সতর্ক তারিখ:" : lang === "hi" ? "सावधान तिथियां:" : "Caution:"} {q.caution_dates}</span>
                 </div>
@@ -807,7 +807,7 @@ export function AnnualHoroscopeDossierModal({
 
           <div className="overflow-x-auto rounded-2xl border border-amber-200">
             <table className="w-full text-xs text-left bg-white/80">
-              <thead className="bg-amber-100/70 text-amber-950 font-bold text-[11px] uppercase">
+              <thead className="bg-amber-100/70 text-amber-950 font-bold text-2xs uppercase">
                 <tr>
                   <th className="p-2.5">{lang === "bn" ? "গ্রহ" : lang === "hi" ? "ग्रह" : "Planet"}</th>
                   <th className="p-2.5">{lang === "bn" ? "বর্ষ ভাব" : lang === "hi" ? "वर्ष भाव" : "Varsh Bhava"}</th>
@@ -830,7 +830,7 @@ export function AnnualHoroscopeDossierModal({
                     <td className="p-2.5 text-stone-600">{p.degree}°</td>
                     <td className="p-2.5">
                       <span
-                        className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        className={`inline-block px-2 py-0.5 rounded-full text-3xs font-bold ${
                           p.nature === "shubh"
                             ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
                             : p.nature === "ashubh"
@@ -885,7 +885,7 @@ export function AnnualHoroscopeDossierModal({
                     <span className="font-serif text-amber-700 text-lg">{rem.symbol}</span>
                     <span>{rem.title}</span>
                   </h4>
-                  <span className="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">
+                  <span className="text-3xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">
                     {lang === "bn" ? "বর্ষ প্রতিকার" : lang === "hi" ? "वर्ष उपाय" : "Varsh Upay"}
                   </span>
                 </div>
@@ -893,7 +893,7 @@ export function AnnualHoroscopeDossierModal({
                 {/* Dos & Don'ts */}
                 {rem.dos_and_donts.length > 0 && (
                   <div>
-                    <h5 className="text-[11px] font-bold text-amber-900 uppercase tracking-wider mb-1">
+                    <h5 className="text-2xs font-bold text-amber-900 uppercase tracking-wider mb-1">
                       ⚠️ {lang === "bn" ? "সাবধানতা ও অনুশাসন (Do's & Don'ts):" : lang === "hi" ? "सावधानियां (Do's & Don'ts):" : "Precautions (Do's & Don'ts):"}
                     </h5>
                     <ul className="list-disc list-inside text-xs text-stone-700 space-y-1">
@@ -907,7 +907,7 @@ export function AnnualHoroscopeDossierModal({
                 {/* Upay */}
                 {rem.upay_list.length > 0 && (
                   <div>
-                    <h5 className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider mb-1">
+                    <h5 className="text-2xs font-bold text-emerald-800 uppercase tracking-wider mb-1">
                       🌿 {lang === "bn" ? "শাস্ত্রীয় সমাধান ও প্রতিবিধান (Authentic Remedies):" : lang === "hi" ? "उपाय (Authentic Remedies):" : "Authentic Remedies (Upay):"}
                     </h5>
                     <ul className="list-disc list-inside text-xs text-emerald-950 font-medium space-y-1">
@@ -921,7 +921,7 @@ export function AnnualHoroscopeDossierModal({
                 {/* Direct Consecrated Store Remedy Link */}
                 {(rem as any).store_remedy_query && (
                   <div className="pt-2 border-t border-amber-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-                    <span className="text-[11px] text-amber-900 font-medium flex items-center gap-1.5">
+                    <span className="text-2xs text-amber-900 font-medium flex items-center gap-1.5">
                       <Sparkles className="size-3 text-amber-600 shrink-0" />
                       <span>
                         {(rem as any).store_remedy_query.sacred_intent ||
@@ -936,7 +936,7 @@ export function AnnualHoroscopeDossierModal({
                       href={(rem as any).store_remedy_query.explore_url || "/shop"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 text-white text-[10px] font-bold hover:from-amber-700 hover:to-amber-600 transition-all shadow-2xs shrink-0 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1 px-3 py-1 rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 text-white text-3xs font-bold hover:from-amber-700 hover:to-amber-600 transition-all shadow-2xs shrink-0 cursor-pointer"
                     >
                       <span>
                         {lang === "bn"
@@ -996,7 +996,7 @@ export function AnnualHoroscopeDossierModal({
                 className="rounded-2xl border border-amber-200 bg-white/90 p-3.5 text-xs space-y-1 shadow-2xs page-avoid"
               >
                 <div className="font-bold text-amber-900 flex items-center gap-1.5">
-                  <span className="size-5 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center text-[10px] shrink-0 font-bold">
+                  <span className="size-5 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center text-3xs shrink-0 font-bold">
                     {idx + 1}
                   </span>
                   <span>{item.problem}</span>
@@ -1049,11 +1049,11 @@ export function AnnualHoroscopeDossierModal({
                 >
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
-                      <div className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-900 bg-amber-100/90 px-2 py-0.5 rounded-md border border-amber-300">
+                      <div className="inline-flex items-center gap-1 text-3xs font-bold text-amber-900 bg-amber-100/90 px-2 py-0.5 rounded-md border border-amber-300">
                         <span>{item.planet_symbol}</span>
                         <span>{item.ruling_planet}</span>
                       </div>
-                      <span className="text-[9px] font-black uppercase text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
+                      <span className="text-4xs font-black uppercase text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-300">
                         {item.badge}
                       </span>
                     </div>
@@ -1077,7 +1077,7 @@ export function AnnualHoroscopeDossierModal({
                           ₹{item.mrp.toLocaleString("en-IN")}
                         </span>
                       </div>
-                      <span className="text-[10px] font-bold text-emerald-700">
+                      <span className="text-3xs font-bold text-emerald-700">
                         {item.discount_percent}% {lang === "bn" ? "ছাড়" : lang === "hi" ? "छूट" : "OFF"}
                       </span>
                     </div>
@@ -1110,7 +1110,7 @@ export function AnnualHoroscopeDossierModal({
                 : "Universal Lal Kitab Ethical Codes"}
             </span>
           </h4>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-stone-600 list-disc list-inside">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-2xs text-stone-600 list-disc list-inside">
             {report.general_precautions.map((p, idx) => (
               <li key={idx}>{p}</li>
             ))}
@@ -1126,7 +1126,7 @@ export function AnnualHoroscopeDossierModal({
               sizeClassName="size-24"
               alt="Astra Verification QR Code"
             />
-            <p className="text-[10px] font-bold text-amber-900">
+            <p className="text-3xs font-bold text-amber-900">
               {lang === "bn" ? "স্ক্যান করে অনলাইনে সত্যতা যাচাই করুন" : lang === "hi" ? "स्कैन कर ऑनलाइन सत्यापन करें" : "Scan to verify online authenticity"}
             </p>
           </div>
@@ -1134,14 +1134,14 @@ export function AnnualHoroscopeDossierModal({
           {/* Official Royal Seal */}
           <div className="flex flex-col items-center text-center space-y-1">
             <div className="size-20 rounded-full border-4 border-double border-amber-600 bg-gradient-to-tr from-amber-400 via-amber-300 to-amber-500 shadow-md flex flex-col items-center justify-center p-1 text-amber-950">
-              <span className="text-[8px] font-black uppercase tracking-widest">ASTRA SEAL</span>
+              <span className="text-5xs font-black uppercase tracking-widest">ASTRA SEAL</span>
               <span className="text-xl font-serif">ॐ</span>
-              <span className="text-[7px] font-extrabold tracking-tighter">CONSECRATED</span>
+              <span className="text-5xs font-extrabold tracking-tighter">CONSECRATED</span>
             </div>
             <p className="font-serif font-black text-xs text-amber-950 mt-1">
               ASTRA DIVINE JYOTISH SANSTHAN
             </p>
-            <p className="text-[9px] font-serif italic text-amber-800">
+            <p className="text-4xs font-serif italic text-amber-800">
               "{report.digital_seal.seal_motto}"
             </p>
           </div>
@@ -1153,10 +1153,10 @@ export function AnnualHoroscopeDossierModal({
                 Acharya Rahul Sharma
               </span>
             </div>
-            <p className="text-[11px] font-black text-slate-800">
+            <p className="text-2xs font-black text-slate-800">
               {report.digital_seal.chief_astrologer}
             </p>
-            <span className="inline-flex items-center gap-1 text-[9px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-full border border-emerald-300">
+            <span className="inline-flex items-center gap-1 text-4xs font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-full border border-emerald-300">
               <CheckCircle2 className="size-2.5" />
               <span>{report.digital_seal.authenticity_hash}</span>
             </span>
@@ -1164,7 +1164,7 @@ export function AnnualHoroscopeDossierModal({
         </div>
 
         {/* Disclaimer */}
-        <div className="mt-6 p-2.5 bg-amber-950 text-amber-200/80 text-[10px] text-center font-medium rounded-xl">
+        <div className="mt-6 p-2.5 bg-amber-950 text-amber-200/80 text-3xs text-center font-medium rounded-xl">
           {lang === "bn"
             ? `সনদটি আস্ট্রা অ্যাস্ট্রোলজি ভেরিফিকেশন ইঞ্জিন দ্বারা অনুমোদিত এবং এর সত্যতা অনলাইনে সংরক্ষিত। সর্বস্বত্ব সংরক্ষিত © ${new Date().getFullYear()} Astra Astrology Inc.`
             : lang === "hi"

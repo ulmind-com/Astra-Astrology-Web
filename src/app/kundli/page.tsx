@@ -340,13 +340,13 @@ function AstrologerSidebarCard({
                     </div>
 
                     <div className="min-w-0">
-                      <h4 className="text-xs sm:text-sm font-bold text-stone-900 truncate">
+                      <h4 className="text-xs sm:text-sm font-bold text-stone-900 line-clamp-2">
                         {astrologer.display_name}
                       </h4>
-                      <p className="text-[11px] text-stone-500 truncate">
+                      <p className="text-2xs text-stone-500 line-clamp-2">
                         {skills}
                       </p>
-                      <div className="flex items-center gap-1.5 text-[11px] text-stone-700 font-medium pt-0.5">
+                      <div className="flex items-center gap-1.5 text-2xs text-stone-700 font-medium pt-0.5">
                         <span className="text-amber-500 font-bold flex items-center gap-0.5">
                           <Star className="size-3 fill-amber-500 text-amber-500" /> 5.0
                         </span>
@@ -405,7 +405,7 @@ function SampleReportModal({
         {/* Header */}
         <div className="flex items-start justify-between gap-4 border-b border-stone-100 pb-4">
           <div className="space-y-1">
-            <span className="inline-block text-[11px] font-bold text-amber-800 tracking-wider uppercase">
+            <span className="inline-block text-2xs font-bold text-amber-800 tracking-wider uppercase">
               {language === "bn" ? "প্রামাণ্য বৈদিক নমুনা" : language === "hi" ? "प्रमाणित वैदिक नमूना" : "Vedic Sample Preview"}
             </span>
             <h3 className="font-display text-xl font-extrabold text-stone-900">
@@ -428,26 +428,26 @@ function SampleReportModal({
         <div className="space-y-4 text-xs">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
             <div>
-              <span className="text-stone-500 block text-[11px]">{t.nameLabel}</span>
+              <span className="text-stone-500 block text-2xs">{t.nameLabel}</span>
               <span className="font-bold text-stone-900">{language === "bn" ? "আর্যন শর্মা" : language === "hi" ? "आर्यन शर्मा" : "Aryan Sharma"}</span>
             </div>
             <div>
-              <span className="text-stone-500 block text-[11px]">{t.lblAsc}</span>
+              <span className="text-stone-500 block text-2xs">{t.lblAsc}</span>
               <span className="font-bold text-stone-900">{language === "bn" ? "তুলা" : language === "hi" ? "तुला" : "Libra"}</span>
             </div>
             <div>
-              <span className="text-stone-500 block text-[11px]">{t.lblRasi}</span>
+              <span className="text-stone-500 block text-2xs">{t.lblRasi}</span>
               <span className="font-bold text-stone-900">{language === "bn" ? "মেষ" : language === "hi" ? "मेष" : "Aries"}</span>
             </div>
             <div>
-              <span className="text-stone-500 block text-[11px]">{t.thNakshatra}</span>
+              <span className="text-stone-500 block text-2xs">{t.thNakshatra}</span>
               <span className="font-bold text-stone-900">{language === "bn" ? "অশ্বিনী (পাদ ৩)" : language === "hi" ? "अश्विनी (चरण ३)" : "Ashwini (Pada 3)"}</span>
             </div>
           </div>
 
           {/* Miniature Diamond Chart Artwork */}
           <div className="p-4 bg-amber-50/40 rounded-2xl border border-amber-200 flex flex-col items-center justify-center space-y-2">
-            <span className="text-[11px] font-bold text-amber-900">
+            <span className="text-2xs font-bold text-amber-900">
               {language === "bn" ? "লগ্ন কুন্ডলী (D1) ও নবাংশ (D9) চার্ট স্যাম্পল" : language === "hi" ? "लग्न कुंडली (D1) एवं नवांश (D9) नमूना चार्ट" : "Lagna (D1) & Navamsa (D9) Chart Sample"}
             </span>
             <div className="w-48 sm:w-56">
@@ -1371,7 +1371,7 @@ export default function KundliPage() {
                 <button
                   type="button"
                   onClick={() => setExpandedHero((prev) => !prev)}
-                  className="inline-flex items-center gap-1 font-bold text-amber-700 hover:text-amber-800 transition-colors cursor-pointer text-[11px] pt-0.5"
+                  className="inline-flex items-center gap-1 font-bold text-amber-700 hover:text-amber-800 transition-colors cursor-pointer text-2xs pt-0.5"
                 >
                   {expandedHero ? t.readLess : t.readMore}
                 </button>
@@ -1499,7 +1499,7 @@ export default function KundliPage() {
                   <div className="space-y-1.5">
                     <label className="block text-xs font-bold text-stone-700">
                       {t.tobLabel}{" "}
-                      <span className="text-[11px] font-normal text-stone-500">
+                      <span className="text-2xs font-normal text-stone-500">
                         ({t.tobOptional})
                       </span>
                     </label>
@@ -1544,7 +1544,7 @@ export default function KundliPage() {
                 </div>
 
                 {/* Exact Birth Time Lagna Note */}
-                <div className="pt-1 flex items-start gap-1.5 text-[11px] sm:text-xs text-stone-500 italic">
+                <div className="pt-1 flex items-start gap-1.5 text-2xs sm:text-xs text-stone-500 italic">
                   <Info className="size-3.5 text-amber-600 shrink-0 mt-0.5" />
                   <span>{t.exactBirthTimeHint}</span>
                 </div>
@@ -1643,7 +1643,7 @@ export default function KundliPage() {
         ========================================================================= */}
         <div className="rounded-2xl border border-amber-200/90 bg-[#fef6f1] p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
           <div className="space-y-1">
-            <span className="inline-block text-[11px] font-bold tracking-wider text-amber-800 uppercase">
+            <span className="inline-block text-2xs font-bold tracking-wider text-amber-800 uppercase">
               {t.notSureYet}
             </span>
             <h3 className="font-display text-lg sm:text-xl font-extrabold text-stone-900">
@@ -1734,7 +1734,7 @@ export default function KundliPage() {
                       <span className="text-xs sm:text-sm font-bold text-stone-900">
                         {language === "bn" ? planet.bn : language === "hi" ? planet.hi : planet.name}:
                       </span>
-                      <p className="text-[11px] sm:text-xs text-stone-600 leading-snug">
+                      <p className="text-2xs sm:text-xs text-stone-600 leading-snug">
                         {language === "bn" ? planet.roleBn : language === "hi" ? planet.roleHi : planet.role}
                       </p>
                     </div>
@@ -1834,11 +1834,11 @@ export default function KundliPage() {
                     <Sparkles className="size-3.5 text-amber-600" />
                     <span>{t.fullReportBadge}</span>
                     {kundliPdfFeature?.coins != null && kundliPdfFeature.coins > 0 ? (
-                      <span className="rounded-full bg-amber-400 text-stone-950 px-2 py-0.5 text-[10px] font-extrabold">
+                      <span className="rounded-full bg-amber-400 text-stone-950 px-2 py-0.5 text-3xs font-extrabold">
                         {kundliPdfFeature.coins} 🪙
                       </span>
                     ) : (
-                      <span className="rounded-full bg-emerald-500 text-white px-2 py-0.5 text-[10px] font-extrabold uppercase">
+                      <span className="rounded-full bg-emerald-500 text-white px-2 py-0.5 text-3xs font-extrabold uppercase">
                         {language === "bn" ? "বিনামূল্যে" : language === "hi" ? "निःशुल्क" : "Free"}
                       </span>
                     )}
@@ -1849,7 +1849,7 @@ export default function KundliPage() {
                   <p className="text-xs sm:text-sm text-stone-600 max-w-2xl leading-relaxed">
                     {t.downloadFullPdfDesc}
                   </p>
-                  <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-semibold text-stone-700">
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-2xs font-semibold text-stone-700">
                     {language === "bn" ? (
                       <>
                         <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ D1, D9, D10 ও চন্দ্র কুন্ডলী</span>
@@ -1922,7 +1922,7 @@ export default function KundliPage() {
                       </span>
                     </button>
                   </div>
-                  <span className="text-[11px] text-stone-500">
+                  <span className="text-2xs text-stone-500">
                     {language === "bn" ? "প্রিন্ট-রেডি ভেক্টর গ্রাফিক্স ও রাজকীয় সিলমোহর" : language === "hi" ? "प्रिंट-रेडी वेक्टर चार्ट एवं प्रमाणित मुहर" : "Print-ready vector charts & consecrated seal"}
                   </span>
                 </div>
@@ -1971,7 +1971,7 @@ export default function KundliPage() {
                       🪐
                     </div>
                     <div>
-                      <div className="text-[11px] font-bold text-amber-800 uppercase tracking-widest">
+                      <div className="text-2xs font-bold text-amber-800 uppercase tracking-widest">
                         {t.currentRunningDasha}
                       </div>
                       <h3 className="font-display text-lg sm:text-xl font-extrabold text-foreground">
@@ -2021,41 +2021,41 @@ export default function KundliPage() {
                   {t.personalDetailsCard}
                 </div>
                 <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.nameLabel}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.nameLabel}
                     </span>
-                    <span className="font-bold text-foreground truncate max-w-[120px]">
+                    <span className="font-bold text-foreground line-clamp-2 max-w-[170px]">
                       {result.personal_details.name}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.genderLabel}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.genderLabel}
                     </span>
                     <span className="font-bold text-foreground">
                       {KUNDLI_GENDER_NAMES[result.personal_details.gender.toLowerCase()]?.[language] || result.personal_details.gender}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.dobLabel}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.dobLabel}
                     </span>
                     <span className="font-bold text-foreground tabular-nums">
                       {toLocalizedDigits(result.personal_details.date_of_birth, language)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.tobLabel}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.tobLabel}
                     </span>
                     <span className="font-bold text-foreground tabular-nums">
                       {toLocalizedDigits(result.personal_details.time_of_birth, language)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblDay}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblDay}
                     </span>
                     <span className="font-bold text-foreground">
                       {translateDayName(result.personal_details.day, language)}
@@ -2063,7 +2063,7 @@ export default function KundliPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblVedicDay}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblVedicDay}
                     </span>
                     <span className="font-bold text-foreground">
                       {translateDayName(result.personal_details.vedic_day, language)}
@@ -2078,37 +2078,37 @@ export default function KundliPage() {
                   {t.astronomicalInfoCard}
                 </div>
                 <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblJulianDay}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblJulianDay}
                     </span>
                     <span className="font-bold text-foreground tabular-nums">
                       {toLocalizedDigits(result.astronomical_info.julian_day, language)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblAyanType}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblAyanType}
                     </span>
                     <span className="font-bold text-foreground">{result.astronomical_info.ayan_type}</span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblHouseSystem}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblHouseSystem}
                     </span>
                     <span className="font-bold text-foreground">{result.astronomical_info.house_system}</span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblPlace}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblPlace}
                     </span>
-                    <span className="font-bold text-foreground truncate max-w-[120px]" title={result.astronomical_info.place}>
+                    <span className="font-bold text-foreground line-clamp-2 max-w-[170px]" title={result.astronomical_info.place}>
                       {result.astronomical_info.place}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblLongitude}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblLongitude}
                     </span>
                     <span className="font-bold text-foreground tabular-nums">
                       {toLocalizedDigits(result.astronomical_info.longitude_formatted, language)}
@@ -2116,7 +2116,7 @@ export default function KundliPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblLatitude}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblLatitude}
                     </span>
                     <span className="font-bold text-foreground tabular-nums">
                       {toLocalizedDigits(result.astronomical_info.latitude_formatted, language)}
@@ -2131,41 +2131,41 @@ export default function KundliPage() {
                   {t.astroPositionsCard}
                 </div>
                 <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblAscLord}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblAscLord}
                     </span>
                     <span className="font-bold text-foreground">
                       {translatePlanetName(result.astro_positions.asc_lord, language)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblAsc}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblAsc}
                     </span>
                     <span className="font-bold text-foreground">
                       {translateRashiName(result.astro_positions.asc, language)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblYoga}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblYoga}
                     </span>
                     <span className="font-bold text-foreground">
                       {translateYoga(result.astro_positions.yoga, language)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblTithi}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblTithi}
                     </span>
                     <span className="font-bold text-foreground">
                       {translateTithi(result.astro_positions.tithi, language)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblSunset}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblSunset}
                     </span>
                     <span className="font-bold text-foreground tabular-nums">
                       {toLocalizedDigits(result.astro_positions.sunset, language)}
@@ -2173,7 +2173,7 @@ export default function KundliPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblSunrise}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblSunrise}
                     </span>
                     <span className="font-bold text-foreground tabular-nums">
                       {toLocalizedDigits(result.astro_positions.sunrise, language)}
@@ -2188,41 +2188,41 @@ export default function KundliPage() {
                   {t.planetaryInfoCard}
                 </div>
                 <div className="space-y-2 text-xs">
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblBalDasa}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblBalDasa}
                     </span>
                     <span className="font-bold text-foreground tabular-nums">
                       {translateBalDasa(result.planetary_info.bal_dasa, language)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblKaran}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblKaran}
                     </span>
                     <span className="font-bold text-foreground">
                       {translateKaran(result.planetary_info.karan, language)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.thNakshatraLord}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.thNakshatraLord}
                     </span>
                     <span className="font-bold text-foreground">
                       {translatePlanetName(result.planetary_info.nakshatra_lord, language)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.thNakshatra}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.thNakshatra}
                     </span>
                     <span className="font-bold text-foreground">
                       {translateNakshatraName(result.planetary_info.nakshatra, language)}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between border-b border-amber-100/70 pb-1.5">
+                  <div className="flex items-center justify-between gap-3 [&>:last-child]:text-right border-b border-amber-100/70 pb-1.5">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblRasiLord}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblRasiLord}
                     </span>
                     <span className="font-bold text-foreground">
                       {translatePlanetName(result.planetary_info.rasi_lord, language)}
@@ -2230,7 +2230,7 @@ export default function KundliPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1.5 text-foreground-muted font-medium">
-                      <span className="text-amber-600 text-[10px]">➔</span> {t.lblRasi}
+                      <span className="text-amber-600 text-3xs">➔</span> {t.lblRasi}
                     </span>
                     <span className="font-bold text-foreground">
                       {translateRashiName(result.planetary_info.rasi, language)}
@@ -2327,25 +2327,25 @@ export default function KundliPage() {
                         key={`planet-row-${idx}`}
                         className="hover:bg-amber-50/60 transition-colors"
                       >
-                        <td className="py-3 px-4 text-center font-bold text-foreground">
+                        <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-foreground">
                           {translatePlanetName(row.name, language)}
                         </td>
-                        <td className="py-3 px-4 text-center font-bold text-foreground tabular-nums">
+                        <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-foreground tabular-nums">
                           {translateDmsStyled(row.longitude_formatted, language)}
                         </td>
-                        <td className="py-3 px-4 text-center text-foreground-muted">
+                        <td className="whitespace-nowrap py-3 px-4 text-center text-foreground-muted">
                           {translateNakshatraName(row.nakshatra, language)}
                         </td>
-                        <td className="py-3 px-4 text-center text-foreground-muted">
+                        <td className="whitespace-nowrap py-3 px-4 text-center text-foreground-muted">
                           {translatePlanetName(row.nakshatra_lord, language)}
                         </td>
-                        <td className="py-3 px-4 text-center font-bold text-amber-800 tabular-nums">
+                        <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-amber-800 tabular-nums">
                           {toLocalizedDigits(row.pada, language)}
                         </td>
-                        <td className="py-3 px-4 text-center font-bold text-foreground">
+                        <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-foreground">
                           {translatePlanetName(row.sub_lord, language)}
                         </td>
-                        <td className="py-3 px-4 text-center text-foreground-muted tabular-nums">
+                        <td className="whitespace-nowrap py-3 px-4 text-center text-foreground-muted tabular-nums">
                           {toLocalizedDigits(row.full_degree_formatted, language)}
                         </td>
                       </tr>
@@ -2380,7 +2380,7 @@ export default function KundliPage() {
                         </h4>
 
                         <div className="mt-3 overflow-x-auto">
-                          <table className="w-full text-[11px] text-left">
+                          <table className="w-full text-2xs text-left">
                             <thead>
                               <tr className="bg-amber-100/80 text-amber-950 font-bold">
                                 <th className="py-1.5 px-2 font-bold">{t.thAntarDasha}</th>
@@ -2394,7 +2394,7 @@ export default function KundliPage() {
                                   <td className="py-1.5 px-2 font-bold text-foreground flex items-center gap-1">
                                     <span>{translatePlanetName(ant.lord, language)}</span>
                                     {ant.duration !== "-" && (
-                                      <span className="text-amber-600 text-[9px]">➔</span>
+                                      <span className="text-amber-600 text-4xs">➔</span>
                                     )}
                                   </td>
                                   <td className="py-1.5 px-2 text-center text-foreground-muted tabular-nums">
@@ -2616,7 +2616,7 @@ export default function KundliPage() {
                           ? `नीचे के सभी 10 प्रीमियम सेक्शन केवल 1 बार ${result.unlock_coins ?? kundliFeature?.coins ?? 50} कॉइन अनलॉक में शामिल हैं`
                           : `All 10 Premium Sections Below Are Included in Your Single ${result.unlock_coins ?? kundliFeature?.coins ?? 50}-Coin Unlock`}
                       </p>
-                      <p className="text-[11px] text-stone-600">
+                      <p className="text-2xs text-stone-600">
                         {language === "bn"
                           ? "প্রতিটি সেকশনের জন্য আলাদা কয়েন কাটে না — উপরের বাটনে একবার আনলক করলেই সবগুলো একসাথে খুলে যাবে।"
                           : language === "hi"
@@ -2630,7 +2630,7 @@ export default function KundliPage() {
                     onClick={() => {
                       document.getElementById("preview-unlock-vault")?.scrollIntoView({ behavior: "smooth", block: "center" });
                     }}
-                    className="shrink-0 inline-flex items-center justify-center rounded-xl bg-[#5a1414] hover:bg-[#701d1d] border border-[#d9a441] px-3.5 py-2 text-[11px] font-black text-[#fde08d] cursor-pointer transition-colors"
+                    className="shrink-0 inline-flex items-center justify-center rounded-xl bg-[#5a1414] hover:bg-[#701d1d] border border-[#d9a441] px-3.5 py-2 text-2xs font-black text-[#fde08d] cursor-pointer transition-colors"
                   >
                     {language === "bn"
                       ? `একবার আনলক (${result.unlock_coins ?? kundliFeature?.coins ?? 50} 🪙) ↑`
@@ -2722,7 +2722,7 @@ export default function KundliPage() {
             {result.siddh_sutras && (
               <div className="rounded-3xl border border-amber-200/80 bg-white p-6 sm:p-8 shadow-soft space-y-6">
                 <div className="space-y-1">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-800">
                     <Sparkles className="h-3.5 w-3.5" />
                     {language === "bn"
                       ? "সিদ্ধ জ্যোতিষ সূত্র ও উপায়"
@@ -2773,7 +2773,7 @@ export default function KundliPage() {
                         <div className="flex items-start justify-between gap-2">
                           <div className="text-sm font-bold text-[#2D1A10]">{item.title}</div>
                           {item.rule_ref && (
-                            <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                            <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-3xs font-bold text-amber-900">
                               {item.rule_ref}
                             </span>
                           )}
@@ -2817,7 +2817,7 @@ export default function KundliPage() {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-sm font-bold text-emerald-950">{rem.title}</span>
-                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+                          <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-3xs font-bold text-emerald-800">
                             {rem.planet}
                           </span>
                         </div>
@@ -2877,25 +2877,25 @@ export default function KundliPage() {
                         key={`house-row-${idx}`}
                         className="hover:bg-amber-50/60 transition-colors"
                       >
-                        <td className="py-3 px-4 text-center font-bold text-foreground">
+                        <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-foreground">
                           {translateHouseName(row.name, language)}
                         </td>
-                        <td className="py-3 px-4 text-center font-bold text-foreground tabular-nums">
+                        <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-foreground tabular-nums">
                           {translateDmsStyled(row.longitude_formatted, language)}
                         </td>
-                        <td className="py-3 px-4 text-center text-foreground-muted">
+                        <td className="whitespace-nowrap py-3 px-4 text-center text-foreground-muted">
                           {translateNakshatraName(row.nakshatra, language)}
                         </td>
-                        <td className="py-3 px-4 text-center text-foreground-muted">
+                        <td className="whitespace-nowrap py-3 px-4 text-center text-foreground-muted">
                           {translatePlanetName(row.nakshatra_lord, language)}
                         </td>
-                        <td className="py-3 px-4 text-center font-bold text-amber-800 tabular-nums">
+                        <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-amber-800 tabular-nums">
                           {toLocalizedDigits(row.pada, language)}
                         </td>
-                        <td className="py-3 px-4 text-center font-bold text-foreground">
+                        <td className="whitespace-nowrap py-3 px-4 text-center font-bold text-foreground">
                           {translatePlanetName(row.sub_lord, language)}
                         </td>
-                        <td className="py-3 px-4 text-center text-foreground-muted tabular-nums">
+                        <td className="whitespace-nowrap py-3 px-4 text-center text-foreground-muted tabular-nums">
                           {toLocalizedDigits(row.full_degree_formatted, language)}
                         </td>
                       </tr>
@@ -2943,7 +2943,7 @@ export default function KundliPage() {
                           <td className="py-3 px-4 text-center font-bold text-foreground">
                             {translatePlanetName(item.planet, language)}
                             {item.is_retrograde && (
-                              <span className="ml-1 text-[11px] text-amber-700 font-bold">
+                              <span className="ml-1 text-2xs text-amber-700 font-bold">
                                 ({t.retroTag})
                               </span>
                             )}
@@ -2952,13 +2952,13 @@ export default function KundliPage() {
                             <span className="font-semibold text-foreground">
                               {translateRashiName(item.sign, language)}
                             </span>
-                            <span className="ml-1 text-[11px] tabular-nums text-foreground-muted">
+                            <span className="ml-1 text-2xs tabular-nums text-foreground-muted">
                               ({toLocalizedDigits(item.degree_formatted, language)})
                             </span>
                           </td>
                           <td className="py-3 px-4 text-center font-bold text-amber-900 tabular-nums">
                             {toLocalizedDigits(item.house, language)}
-                            <span className="text-[10px] text-foreground-muted ml-0.5">
+                            <span className="text-3xs text-foreground-muted ml-0.5">
                               {t.houseSuffix}
                             </span>
                           </td>
@@ -3057,7 +3057,7 @@ export default function KundliPage() {
                         <div className="font-display font-extrabold text-sm tabular-nums">
                           {toLocalizedDigits(h.house_number, language)}
                         </div>
-                        <div className="text-[10px] font-bold truncate">
+                        <div className="text-3xs font-bold line-clamp-2">
                           {hNameDisplay}
                         </div>
                       </button>
@@ -3096,7 +3096,7 @@ export default function KundliPage() {
                     <div className="rounded-2xl border-2 border-amber-200 bg-gradient-to-br from-amber-50/40 via-white to-amber-50/20 p-5 sm:p-6 space-y-4">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-amber-200">
                         <div>
-                          <div className="text-[11px] font-bold text-amber-800 uppercase tracking-widest">
+                          <div className="text-2xs font-bold text-amber-800 uppercase tracking-widest">
                             {t.houseOverviewLabel}
                           </div>
                           <h4 className="font-display text-xl font-extrabold text-foreground flex items-center gap-2">
@@ -3123,7 +3123,7 @@ export default function KundliPage() {
                             {sel.occupants.map((occ, oIdx) => (
                               <span
                                 key={`occ-${oIdx}`}
-                                className="px-2.5 py-0.5 rounded-lg bg-amber-500 text-white font-bold text-[11px]"
+                                className="px-2.5 py-0.5 rounded-lg bg-amber-500 text-white font-bold text-2xs"
                               >
                                 {translatePlanetName(occ, language)}
                               </span>
@@ -3631,7 +3631,7 @@ export default function KundliPage() {
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
                             <span
-                              className={`text-[11px] font-bold uppercase tracking-widest ${
+                              className={`text-2xs font-bold uppercase tracking-widest ${
                                 card.data.avoid ? "text-rose-800" : "text-amber-800"
                               }`}
                             >
@@ -3787,24 +3787,24 @@ export default function KundliPage() {
 
       {/* Floating Action Bar at Bottom matching Screenshot 2 & 5 */}
       {result && (
-        <div className="fixed bottom-4 inset-x-0 mx-auto max-w-xl px-4 z-40">
+        <div className="fixed bottom-[88px] md:bottom-4 inset-x-0 mx-auto max-w-2xl px-3 sm:px-4 z-40">
           <div className="rounded-2xl bg-white/95 border-2 border-amber-300 shadow-xl p-2 flex items-center justify-between gap-1.5 sm:gap-2 backdrop-blur-md">
             <button
               type="button"
               onClick={() => toast.success(t.toastSaved)}
-              className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 py-2.5 px-2.5 text-xs font-bold text-amber-950 press transition-colors shadow-2xs cursor-pointer"
+              className="flex-1 min-w-0 inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-center leading-tight rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 py-2 px-1.5 sm:py-2.5 sm:px-2.5 text-2xs sm:text-xs font-bold text-amber-950 press transition-colors shadow-2xs cursor-pointer"
             >
               <Lock className="size-3.5 text-amber-600 shrink-0" />
-              <span className="truncate">{t.saveKundli}</span>
+              <span>{t.saveKundli}</span>
             </button>
 
             <button
               type="button"
               onClick={handleAskAiAboutKundli}
-              className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 py-2.5 px-2.5 text-xs font-bold text-white shadow-xs press transition-all cursor-pointer"
+              className="flex-1 min-w-0 inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-center leading-tight rounded-xl bg-gradient-to-r from-indigo-600 to-purple-700 hover:from-indigo-700 hover:to-purple-800 py-2 px-1.5 sm:py-2.5 sm:px-2.5 text-2xs sm:text-xs font-bold text-white shadow-xs press transition-all cursor-pointer"
             >
               <Sparkles className="size-3.5 text-amber-200 shrink-0" />
-              <span className="truncate">
+              <span className="line-clamp-2">
                 {language === "bn" ? "AI চ্যাট" : language === "hi" ? "AI पूछें" : "Ask AI"}
               </span>
             </button>
@@ -3813,18 +3813,18 @@ export default function KundliPage() {
               type="button"
               onClick={handleDownloadPdf}
               disabled={downloadingPdf}
-              className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 py-2.5 px-2.5 text-xs font-bold text-white shadow-xs press transition-all cursor-pointer disabled:opacity-60"
+              className="flex-1 min-w-0 inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-center leading-tight rounded-xl bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-700 hover:to-teal-800 py-2 px-1.5 sm:py-2.5 sm:px-2.5 text-2xs sm:text-xs font-bold text-white shadow-xs press transition-all cursor-pointer disabled:opacity-60"
             >
               <Download className="size-3.5 shrink-0" />
-              <span className="truncate">{t.downloadBtn}</span>
+              <span className="line-clamp-2">{t.downloadBtn}</span>
             </button>
 
             <Link
               href="/astrologers"
-              className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-brand-400 hover:bg-brand-500 py-2.5 px-2.5 text-xs font-bold text-ink-900 shadow-glow press transition-all"
+              className="flex-1 min-w-0 inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 text-center leading-tight rounded-xl bg-brand-400 hover:bg-brand-500 py-2 px-1.5 sm:py-2.5 sm:px-2.5 text-2xs sm:text-xs font-bold text-ink-900 shadow-glow press transition-all"
             >
               <MessageCircle className="size-3.5 text-ink-900 shrink-0" />
-              <span className="truncate">{t.consultBtn}</span>
+              <span className="line-clamp-2">{t.consultBtn}</span>
             </Link>
           </div>
         </div>

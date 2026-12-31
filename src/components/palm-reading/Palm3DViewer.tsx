@@ -657,7 +657,7 @@ export function Palm3DViewer({
                 ? "त्रिविमीय 3D हस्त स्थलाकृति मॉडल"
                 : "3D Volumetric Palm Topography"}
             </h4>
-            <p className="text-[10px] text-white/70">
+            <p className="text-3xs text-white/70">
               {language === "bn"
                 ? "৩৬০° ড্র্যাগ রোটেশন · মিলিমিটার পর্বত উচ্চতা · সারফেস রিলিফ"
                 : language === "hi" ? "360° घुमाएँ · पर्वतों की ऊँचाई (मिमी) · सतह का उभार" : "360° Drag Orbit · Millimeter Mount Elevations · Surface Heatmap"}
@@ -718,7 +718,7 @@ export function Palm3DViewer({
         <canvas ref={canvasRef} className="size-full" />
 
         {/* On-screen 3D Controls HUD */}
-        <div className="pointer-events-none absolute left-4 top-4 flex flex-col gap-1 text-[10px] font-mono text-cyan-300/80 bg-black/60 p-2.5 rounded-xl border border-white/10 backdrop-blur-xs">
+        <div className="pointer-events-none absolute left-4 top-4 flex flex-col gap-1 text-3xs font-mono text-cyan-300/80 bg-black/60 p-2.5 rounded-xl border border-white/10 backdrop-blur-xs">
           <span>{language === "bn" ? "ঘোরানো" : language === "hi" ? "घुमाव" : "Turn"}: {(rotY * (180 / Math.PI)).toFixed(0)}°</span>
           <span>{language === "bn" ? "কাত" : language === "hi" ? "झुकाव" : "Tilt"}: {(rotX * (180 / Math.PI)).toFixed(0)}°</span>
           <span>{language === "bn" ? "জুম" : language === "hi" ? "ज़ूम" : "Zoom"}: {(zoom * 100).toFixed(0)}%</span>
@@ -759,7 +759,7 @@ export function Palm3DViewer({
 
         {/* Orbit Drag Helper Pill */}
         <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 px-4 py-1.5 text-[11px] font-bold text-white/90 border border-white/15 shadow-lg backdrop-blur-md">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/70 px-4 py-1.5 text-2xs font-bold text-white/90 border border-white/15 shadow-lg backdrop-blur-md">
             <Orbit className="size-3.5 text-cyan-400 animate-spin" />
             {language === "bn"
               ? "হাতটি ৩৬০° কোণে ঘুরিয়ে দেখতে মাউস বা টাচ টেনে নিন"
@@ -787,7 +787,7 @@ export function Palm3DViewer({
                 )}
               >
                 <span
-                  className="flex size-5 items-center justify-center rounded-full text-[10px] font-black"
+                  className="flex size-5 items-center justify-center rounded-full text-3xs font-black"
                   style={{ backgroundColor: meta.color, color: "#000" }}
                 >
                   {meta.sym}

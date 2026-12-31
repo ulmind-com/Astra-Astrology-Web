@@ -645,7 +645,7 @@ html:has(.dl-home) body {
   margin: 10px 0 0;
   max-width: 280px;
   font-family: var(--urbanist), "Kohinoor Bangla", "Noto Sans Bengali", sans-serif;
-  font-size: clamp(13px, 1.05vw, 15.5px);
+  font-size: clamp(15px, 1.15vw, 17px);
   font-weight: 500;
   line-height: 1.5;
   color: #ffffff;
@@ -745,7 +745,7 @@ html:has(.dl-home) body {
 }
 
 .dl-field-label {
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
@@ -756,7 +756,7 @@ html:has(.dl-home) body {
 .dl-field-sub {
   margin-top: 4px;
   padding-left: 24px;
-  font-size: 13px;
+  font-size: 14.5px;
   color: var(--ink-3);
   white-space: nowrap;
   overflow: hidden;
@@ -815,7 +815,7 @@ html:has(.dl-home) body {
 }
 
 .dl-cal-title {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
 }
 
@@ -848,7 +848,7 @@ html:has(.dl-home) body {
   height: 26px;
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-3);
 }
@@ -860,7 +860,7 @@ html:has(.dl-home) body {
   display: grid;
   place-items: center;
   border-radius: 9px;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -923,7 +923,7 @@ html:has(.dl-home) body {
   gap: 8px;
   padding: 9px 18px 10px;
   border-radius: 14px 14px 0 0;
-  font-size: 13px;
+  font-size: 14.5px;
   white-space: nowrap;
   cursor: pointer;
   border: 1px solid rgba(255, 255, 255, 0.4);
@@ -971,7 +971,7 @@ html:has(.dl-home) body {
 
 .dl-search-tab-btn .dl-tab-desc {
   color: #8c827a;
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 400;
   margin-left: 2px;
 }
@@ -993,7 +993,7 @@ html:has(.dl-home) body {
   border-radius: 14px 14px 0 0;
   background: rgba(255, 255, 255, 0.93);
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 14px;
   white-space: nowrap;
   overflow: hidden;
   pointer-events: none;
@@ -1027,13 +1027,13 @@ html:has(.dl-home) body {
   border-radius: 10px;
   background: #fff1e4;
   color: #b0610c;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .dl-pop-note {
   margin: 8px 0 0;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
   color: var(--ink-3);
 }
@@ -1080,7 +1080,7 @@ html:has(.dl-home) body {
   height: 34px;
   padding: 0 10px;
   border-radius: 9px;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--ink-2);
   transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
@@ -1111,7 +1111,7 @@ html:has(.dl-home) body {
   border-radius: 11px;
   background: #141113 !important;
   color: #fff !important;
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 600;
   transition: opacity 0.25s ease, transform 0.3s var(--out);
 }
@@ -1166,7 +1166,7 @@ html:has(.dl-home) body {
   display: grid;
   gap: 4px;
   flex: 1 1 0;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1201,7 +1201,7 @@ html:has(.dl-home) body {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--ink-2);
 }
@@ -1254,7 +1254,7 @@ html:has(.dl-home) body {
   padding: 0 20px;
   border: 1.4px solid var(--ink);
   border-radius: 20px;
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 600;
   transition:
     background-color 0.35s var(--out),
@@ -1337,7 +1337,7 @@ html:has(.dl-home) body {
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   color: var(--ink);
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -1400,7 +1400,7 @@ html:has(.dl-home) body {
   margin: 0;
   font-family: var(--urbanist);
   font-weight: 600;
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -1412,7 +1412,7 @@ html:has(.dl-home) body {
   align-items: center;
   gap: 5px;
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 14px;
   opacity: 0.9;
   white-space: nowrap;
   overflow: hidden;
@@ -1430,7 +1430,7 @@ html:has(.dl-home) body {
   align-items: center;
   gap: 2px;
   margin-top: 7px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -1495,7 +1495,7 @@ html:has(.dl-home) body {
   align-items: center;
   gap: 8px;
   margin-bottom: 26px;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -1591,7 +1591,7 @@ html:has(.dl-home) body {
   align-items: center;
   gap: 8px;
   margin-top: 12px;
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--ink-2);
 }
 
@@ -1617,7 +1617,7 @@ html:has(.dl-home) body {
 
 .dl-about {
   margin: 0;
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--ink-2);
 }
@@ -1637,7 +1637,7 @@ html:has(.dl-home) body {
 }
 
 .dl-book-price span {
-  font-size: 14px;
+  font-size: 15.5px;
   font-weight: 500;
   color: var(--ink-3);
 }
@@ -1660,7 +1660,7 @@ html:has(.dl-home) body {
 }
 
 .dl-book-label {
-  font-size: 11.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1669,7 +1669,7 @@ html:has(.dl-home) body {
 
 .dl-book-value {
   margin-top: 4px;
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 600;
 }
 
@@ -1692,7 +1692,7 @@ html:has(.dl-home) body {
   border-radius: 999px;
   background: var(--orange) !important;
   color: #fff !important;
-  font-size: 15.5px;
+  font-size: 16.5px;
   font-weight: 700;
   transition:
     background-color 0.4s var(--out),
@@ -1728,7 +1728,7 @@ html:has(.dl-home) body {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 14px;
+  font-size: 15.5px;
 }
 
 .dl-rating-score strong {
@@ -1775,7 +1775,7 @@ html:has(.dl-home) body {
   padding: 0 18px;
   border: 1.4px solid var(--ink) !important;
   border-radius: 999px;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 600;
   transition:
     background-color 0.3s ease,
@@ -1797,7 +1797,7 @@ html:has(.dl-home) body {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13.5px;
+  font-size: 15px;
   color: var(--ink-2);
 }
 
@@ -1815,7 +1815,7 @@ html:has(.dl-home) body {
 
 .dl-seg--book button {
   height: 30px;
-  font-size: 12.5px;
+  font-size: 14px;
 }
 
 .dl-seg--book button.is-on {
@@ -1880,7 +1880,7 @@ html:has(.dl-home) body {
   }
 
   .dl-field-label {
-    font-size: 18px;
+    font-size: 19px;
   }
 }
 
@@ -1929,11 +1929,11 @@ html:has(.dl-home) body {
   }
 
   .dl-field-label {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .dl-field-sub {
-    font-size: 12px;
+    font-size: 14px;
     padding-left: 0;
   }
 
@@ -1960,7 +1960,7 @@ html:has(.dl-home) body {
 
   .dl-send-text {
     display: inline;
-    font-size: 14.5px;
+    font-size: 16px;
     font-weight: 600;
   }
 
@@ -1987,7 +1987,7 @@ html:has(.dl-home) body {
 
   .dl-search-tab-btn {
     padding: 7px 12px 8px;
-    font-size: 11.5px;
+    font-size: 13px;
     gap: 6px;
   }
 
@@ -1999,7 +1999,7 @@ html:has(.dl-home) body {
     left: 14px;
     max-width: calc(100% - 28px);
     padding: 7px 12px 8px;
-    font-size: 11.5px;
+    font-size: 13px;
   }
 
   .dl-search-tab span {
@@ -2022,7 +2022,7 @@ html:has(.dl-home) body {
   .dl-see-all {
     height: 34px;
     padding: 0 14px;
-    font-size: 13px;
+    font-size: 14.5px;
   }
 
   .dl-gallery {
@@ -2080,7 +2080,7 @@ html:has(.dl-home) body {
   align-items: center;
   gap: 8px;
   margin: 0 0 10px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2127,7 +2127,7 @@ html:has(.dl-home) body {
 .dl-sec-lede {
   margin: 12px auto 0;
   max-width: 560px;
-  font-size: 15px;
+  font-size: 16.5px;
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -2302,7 +2302,7 @@ html:has(.dl-home) body {
 
 .dl-spot-badge {
   margin: 0 0 12px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -2329,7 +2329,7 @@ html:has(.dl-home) body {
 .dl-spot-desc {
   margin: 14px 0 0;
   max-width: 440px;
-  font-size: 15px;
+  font-size: 16.5px;
   line-height: 1.6;
   color: rgb(255 255 255 / 0.78);
   display: -webkit-box;
@@ -2348,7 +2348,7 @@ html:has(.dl-home) body {
   border-radius: 999px;
   background: var(--orange);
   color: #fff !important;
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 700;
   box-shadow: 0 14px 30px -14px rgb(243 148 25 / 0.9);
   transition:
@@ -2543,7 +2543,7 @@ html:has(.dl-home) body {
 }
 
 .dl-quick-title {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
   color: var(--ink);
 }
@@ -2552,7 +2552,7 @@ html:has(.dl-home) body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 12.5px;
+  font-size: 14px;
   color: var(--ink-3);
 }
 
@@ -2600,7 +2600,7 @@ html:has(.dl-home) body {
 
 .dl-stat-label {
   margin-top: 10px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -2686,7 +2686,7 @@ html:has(.dl-home) body {
   border-radius: 999px;
   background: var(--ink);
   color: #fff;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -2705,7 +2705,7 @@ html:has(.dl-home) body {
 .dl-step-body {
   position: relative;
   margin: 10px 0 0;
-  font-size: 14.5px;
+  font-size: 16px;
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -2759,7 +2759,7 @@ html:has(.dl-home) body {
 
 .dl-why-title {
   margin: 18px 0 0;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--ink);
@@ -2767,7 +2767,7 @@ html:has(.dl-home) body {
 
 .dl-why-body {
   margin: 8px 0 0;
-  font-size: 14px;
+  font-size: 15.5px;
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -2842,7 +2842,7 @@ html:has(.dl-home) body {
 .dl-cta-body {
   margin: 16px auto 0;
   max-width: 560px;
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -2863,7 +2863,7 @@ html:has(.dl-home) body {
   border-radius: 999px;
   border: 1.4px solid var(--ink);
   color: var(--ink);
-  font-size: 15px;
+  font-size: 16.5px;
   font-weight: 600;
   transition:
     background-color 0.35s var(--out),

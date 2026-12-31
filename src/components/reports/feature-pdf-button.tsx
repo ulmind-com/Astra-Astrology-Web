@@ -102,7 +102,7 @@ export function FeaturePdfButton({
         value={pdfLang}
         onChange={(e) => setPdfLang(normLang(e.target.value))}
         disabled={downloading || disabled}
-        className="h-9 rounded-lg border border-amber-500/40 bg-amber-950/20 px-2 text-xs font-medium text-amber-900 dark:bg-stone-900 dark:text-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
+        className="h-9 rounded-lg border border-amber-500/40 bg-amber-50 px-2 text-xs font-medium text-amber-900 dark:bg-stone-900 dark:text-amber-200 focus:outline-none focus:ring-2 focus:ring-amber-500/40 cursor-pointer"
       >
         <option value="en">EN</option>
         <option value="bn">বাংলা</option>

@@ -660,7 +660,7 @@ export function CosmicWhiteboard({
               Astrologer&apos;s Whiteboard (কসমিক হোয়াইটবোর্ড)
               <span
                 className={cn(
-                  "rounded-full px-1.5 py-0.5 text-[9px] font-bold",
+                  "rounded-full px-1.5 py-0.5 text-4xs font-bold",
                   isDark
                     ? "bg-emerald-500/20 text-emerald-300"
                     : "bg-emerald-100 text-emerald-800 border border-emerald-300/80 shadow-2xs",
@@ -669,7 +669,7 @@ export function CosmicWhiteboard({
                 Live Sync
               </span>
             </h3>
-            <p className={cn("text-[10px]", isDark ? "text-white/60" : "text-[#8c6d32] font-medium")}>
+            <p className={cn("text-3xs", isDark ? "text-white/60" : "text-[#8c6d32] font-medium")}>
               Lagna: {RASHI_NAMES[ascSignNum]?.bn} ({RASHI_NAMES[ascSignNum]?.en} {ascSignNum})
             </p>
           </div>
@@ -681,7 +681,7 @@ export function CosmicWhiteboard({
             type="button"
             onClick={handleToggleTheme}
             className={cn(
-              "flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-bold transition-all border",
+              "flex items-center gap-1 rounded-lg px-2 py-1 text-2xs font-bold transition-all border",
               isDark
                 ? "border-amber-400/30 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20"
                 : "border-[#f5c484] bg-white text-[#78350f] hover:bg-[#fdf0e7] shadow-2xs",
@@ -706,7 +706,7 @@ export function CosmicWhiteboard({
             variant="secondary"
             onClick={handleDownloadSnapshot}
             className={cn(
-              "h-7 px-2 text-[10px] font-semibold border transition-colors",
+              "h-7 px-2 text-3xs font-semibold border transition-colors",
               isDark
                 ? "border-white/10 text-white hover:bg-white/10"
                 : "border-[#f5c484] text-[#5c4a22] hover:bg-[#faeed1] hover:text-[#1d1a1c] bg-white/90 shadow-2xs font-bold",
@@ -773,7 +773,7 @@ export function CosmicWhiteboard({
               key={t.id}
               onClick={() => setActiveTab(t.id)}
               className={cn(
-                "rounded-lg px-2.5 py-1 text-[11px] font-medium transition-colors",
+                "rounded-lg px-2.5 py-1 text-2xs font-medium transition-colors",
                 activeTab === t.id
                   ? isDark
                     ? "bg-amber-500 text-slate-950 font-black shadow-sm"
@@ -792,7 +792,7 @@ export function CosmicWhiteboard({
           <button
             onClick={() => setShowTransit((v) => !v)}
             className={cn(
-              "flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10px] font-bold transition-colors",
+              "flex items-center gap-1 rounded-lg border px-2 py-0.5 text-3xs font-bold transition-colors",
               showTransit
                 ? isDark
                   ? "border-emerald-400 bg-emerald-950/60 text-emerald-300 shadow-[0_0_10px_rgba(16,185,129,0.3)]"
@@ -810,7 +810,7 @@ export function CosmicWhiteboard({
           <button
             onClick={() => setChartStyle((s) => (s === "north" ? "south" : "north"))}
             className={cn(
-              "flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[10px] transition-colors",
+              "flex items-center gap-1 rounded-lg border px-2 py-0.5 text-3xs transition-colors",
               isDark
                 ? "border-white/10 bg-white/5 text-white/70 hover:bg-white/10"
                 : "border-[#f5c484] bg-white/90 text-[#5c5156] hover:bg-[#fdf0e8] font-semibold shadow-2xs",
@@ -827,7 +827,7 @@ export function CosmicWhiteboard({
       {activeDrishti && (
         <div
           className={cn(
-            "flex items-center justify-between px-3 py-1 text-[11px] font-medium border-b transition-colors",
+            "flex items-center justify-between px-3 py-1 text-2xs font-medium border-b transition-colors",
             activeDrishti.nature === "auspicious"
               ? isDark
                 ? "bg-emerald-950/60 text-emerald-200 border-emerald-500/30"
@@ -848,7 +848,7 @@ export function CosmicWhiteboard({
               {activeDrishti.aspects_houses.map((h) => `${h}th`).join(", ")}
             </span>
           </div>
-          <span className="text-[10px] opacity-80 font-mono font-bold">
+          <span className="text-3xs opacity-80 font-mono font-bold">
             {activeDrishti.nature.toUpperCase()}
           </span>
         </div>
@@ -1312,7 +1312,7 @@ export function CosmicWhiteboard({
                   </span>
                   <span
                     className={cn(
-                      "text-[10px]",
+                      "text-3xs",
                       isDark ? "text-white/60" : "text-[#78350f]/80 font-bold",
                     )}
                   >
@@ -1321,7 +1321,7 @@ export function CosmicWhiteboard({
                 </div>
                 <p
                   className={cn(
-                    "text-[11px] leading-relaxed",
+                    "text-2xs leading-relaxed",
                     isDark ? "text-white/80" : "text-[#57482f] font-medium",
                   )}
                 >
@@ -1330,7 +1330,7 @@ export function CosmicWhiteboard({
                 {inHouse.length > 0 && (
                   <p
                     className={cn(
-                      "text-[10px] font-semibold",
+                      "text-3xs font-semibold",
                       isDark ? "text-emerald-300" : "text-[#065f46] font-bold",
                     )}
                   >

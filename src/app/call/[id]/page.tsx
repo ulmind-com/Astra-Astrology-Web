@@ -497,7 +497,7 @@ export default function CallPage() {
               </Alert>
             )}
 
-            <p className="text-[11px] text-slate-500 italic">
+            <p className="text-2xs text-slate-500 italic">
               * সম্মতি দিলে কলটি কোনো বিরতি ছাড়া চলমান থাকবে এবং স্বয়ংক্রিয়ভাবে ঘড়িতে অতিরিক্ত সময় যুক্ত হবে।
             </p>
           </div>

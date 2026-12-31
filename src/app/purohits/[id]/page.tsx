@@ -245,14 +245,14 @@ export default function PurohitDetailPage() {
                 <span className="block text-xl font-black text-amber-900 dark:text-amber-200">
                   {purohit.total_pujas_performed || 48}+
                 </span>
-                <span className="text-[11px] text-stone-500 font-medium">সম্পন্ন পূজা</span>
+                <span className="text-2xs text-stone-500 font-medium">সম্পন্ন পূজা</span>
               </div>
               <div className="h-8 w-px bg-amber-200 dark:bg-amber-800" />
               <div className="text-center px-3">
                 <span className="block text-xl font-black text-emerald-600 dark:text-emerald-400">
                   ₹{purohit.starting_price_inr}
                 </span>
-                <span className="text-[11px] text-stone-500 font-medium">দক্ষিণা শুরু</span>
+                <span className="text-2xs text-stone-500 font-medium">দক্ষিণা শুরু</span>
               </div>
             </div>
           </div>
@@ -314,7 +314,7 @@ export default function PurohitDetailPage() {
                       <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 block">
                         ₹{puja.price_inr}
                       </span>
-                      <span className="text-[10px] text-stone-400 font-bold uppercase">Dakshina</span>
+                      <span className="text-3xs text-stone-400 font-bold uppercase">Dakshina</span>
                     </div>
                   </div>
 
@@ -325,7 +325,7 @@ export default function PurohitDetailPage() {
                   )}
 
                   {puja.samagri_notes && (
-                    <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-[11px] text-amber-900 dark:text-amber-200 space-y-1">
+                    <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-2xs text-amber-900 dark:text-amber-200 space-y-1">
                       <div className="font-bold flex items-center gap-1">
                         <Sparkles className="size-3 text-amber-600" />
                         <span>ভক্তের প্রয়োজনীয় সামগ্রী:</span>
@@ -379,7 +379,7 @@ export default function PurohitDetailPage() {
             {/* Selected Puja Summary Card */}
             <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-bold text-amber-800 uppercase tracking-wider block">
+                <span className="text-3xs font-bold text-amber-800 uppercase tracking-wider block">
                   নির্বাচিত পূজা
                 </span>
                 <h4 className="font-bold text-sm text-stone-900 dark:text-white">
@@ -389,7 +389,7 @@ export default function PurohitDetailPage() {
               </div>
               <div className="text-right">
                 <span className="text-lg font-black text-emerald-600">₹{selectedPuja.price_inr}</span>
-                <span className="text-[10px] text-stone-500 block">নির্ধারিত দক্ষিণা</span>
+                <span className="text-3xs text-stone-500 block">নির্ধারিত দক্ষিণা</span>
               </div>
             </div>
 
@@ -427,7 +427,7 @@ export default function PurohitDetailPage() {
                 placeholder="যেমন: কাশ্যপ (Kashyapa), ভরদ্বাজ, শাণ্ডিল্য..."
                 className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-xs focus:ring-2 focus:ring-amber-500"
               />
-              <span className="text-[10px] text-stone-400">গোত্র জানা না থাকলে শাস্ত্রীয় নিয়মানুযায়ী 'কাশ্যপ' লিখুন।</span>
+              <span className="text-3xs text-stone-400">গোত্র জানা না থাকলে শাস্ত্রীয় নিয়মানুযায়ী 'কাশ্যপ' লিখুন।</span>
             </div>
 
             {/* Special Wish / Sankalpa Purpose */}
@@ -448,7 +448,7 @@ export default function PurohitDetailPage() {
             {/* Pay-After-Accept Assurance Note */}
             <div className="rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 p-3 text-xs text-emerald-900 dark:text-emerald-200 space-y-1">
               <p className="font-bold">🔒 আগে পুরোহিত নিশ্চিত করবেন, তারপর পেমেন্ট (₹0 অগ্রিম)</p>
-              <p className="text-[11px] opacity-85 leading-relaxed">
+              <p className="text-2xs opacity-85 leading-relaxed">
                 অনুরোধ পাঠানোর সময় কোনো টাকা কাটবে না। পুরোহিতজী ৪৫ সেকেন্ডের মধ্যে গ্রহণ করলে তবেই ৯০ সেকেন্ডের মধ্যে UPI/Card বা Wallet দিয়ে পেমেন্ট করে লাইভ রুমে প্রবেশ করবেন।
               </p>
             </div>

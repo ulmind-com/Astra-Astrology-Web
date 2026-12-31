@@ -556,7 +556,7 @@ export function KPChartViewer({
                 <span style={{ color: isSelected ? "#ffffff" : color }}>
                   {translateKPPlanet(p.name, language)}
                 </span>
-                <span className="ml-1 text-[10px] opacity-75">
+                <span className="ml-1 text-3xs opacity-75">
                   {toLocalizedDigits(Math.floor(p.degree_in_sign), language)}°
                 </span>
               </button>

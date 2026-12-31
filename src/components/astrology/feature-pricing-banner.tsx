@@ -94,7 +94,7 @@ export function FeatureCoinBadge({
 
       {/* User Wallet Balance Indicator if charged */}
       {!isFree && showWallet && (
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-raised px-2.5 py-1 text-[11px] font-medium text-foreground">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-raised px-2.5 py-1 text-2xs font-medium text-foreground">
           <Wallet className="size-3 text-muted-foreground" />
           {isSignedIn ? (
             <span>
@@ -126,7 +126,7 @@ export function FeatureCoinBadge({
           {isSignedIn && (walletBalance ?? 0) < cost && (
             <Link
               href="/account/wallet"
-              className="ml-1 inline-flex items-center gap-0.5 text-amber-800 hover:text-amber-950 font-bold underline text-[11px]"
+              className="ml-1 inline-flex items-center gap-0.5 text-amber-800 hover:text-amber-950 font-bold underline text-2xs"
             >
               <PlusCircle className="size-3" />
               {language === "bn" ? "রিচার্জ" : language === "hi" ? "रिचार्ज" : "Recharge"}

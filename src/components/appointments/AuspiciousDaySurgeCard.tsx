@@ -281,7 +281,7 @@ export function AuspiciousDaySurgeCard() {
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-[11px] text-muted-foreground">
+                <span className="text-2xs text-muted-foreground">
                   {isBn ? "সুপারিশকৃত রেট:" : "Recommended Surge:"}
                 </span>
                 <Badge tone="gold" className="font-bold">
@@ -299,10 +299,10 @@ export function AuspiciousDaySurgeCard() {
 
             {transit.remedy_focus_bn && (
               <div className="mt-2 flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[11px] font-medium text-foreground">
+                <span className="text-2xs font-medium text-foreground">
                   {isBn ? "উচ্চ চাহিদাসম্পন্ন প্রতিকারসমূহ:" : "High-Demand Remedies:"}
                 </span>
-                <span className="inline-block rounded-md bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:text-amber-200">
+                <span className="inline-block rounded-md bg-amber-500/15 px-2 py-0.5 text-2xs font-semibold text-amber-800 dark:text-amber-200">
                   {transit.remedy_focus_bn}
                 </span>
               </div>
@@ -339,7 +339,7 @@ export function AuspiciousDaySurgeCard() {
                   )}
                 >
                   <span className="text-xs font-bold text-foreground">{opt.label}</span>
-                  <span className="text-[10px] text-muted-foreground">{isBn ? opt.noteBn : `${opt.val}x standard rate`}</span>
+                  <span className="text-3xs text-muted-foreground">{isBn ? opt.noteBn : `${opt.val}x standard rate`}</span>
                 </button>
               );
             })}

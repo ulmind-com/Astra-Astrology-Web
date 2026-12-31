@@ -62,11 +62,11 @@ export function CalculatorReportCta({
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-900">
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-3xs font-bold uppercase tracking-wide text-amber-900">
                 <Sparkles className="size-3" />
                 {depth || "PDF"}
               </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+              <span className="inline-flex items-center gap-1 text-2xs font-semibold text-emerald-700">
                 <CheckCircle2 className="size-3.5" />
                 {rLang === "bn"
                   ? "তথ্য অটো-ফিল থাকবে"

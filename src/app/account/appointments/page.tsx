@@ -165,7 +165,7 @@ Notes: ${prescription.astrologer_notes || "None"}`;
                 ? "पवित्र वैदिक परामर्श व उपाय पत्र"
                 : "Sacred Vedic Prescription & Remedial Sheet"}
             </h4>
-            <p className="text-[10px] text-muted-foreground">
+            <p className="text-3xs text-muted-foreground">
               {language === "bn"
                 ? "জ্যোতিষীর অনুমোদিত দৈব প্রতিকার ও মন্ত্র নির্দেশনা"
                 : "Official Vedic remedies prescribed by your consulting astrologer"}
@@ -176,7 +176,7 @@ Notes: ${prescription.astrologer_notes || "None"}`;
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1 text-[11px] font-semibold text-foreground hover:bg-surface-muted transition-all shadow-2xs cursor-pointer"
+          className="inline-flex items-center gap-1 rounded-lg border border-border bg-card px-2.5 py-1 text-2xs font-semibold text-foreground hover:bg-surface-muted transition-all shadow-2xs cursor-pointer"
         >
           <Copy className="size-3 text-muted-foreground" />
           <span>{copied ? "Copied" : "Copy Sheet"}</span>
@@ -186,7 +186,7 @@ Notes: ${prescription.astrologer_notes || "None"}`;
       <div className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         {prescription.gemstone && (
           <div className="rounded-xl border border-amber-500/20 bg-card/80 p-3">
-            <p className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
+            <p className="text-3xs uppercase font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
               <Gem className="size-3" />
               <span>{language === "bn" ? "রত্ন প্রতিকার (Gemstone)" : "Prescribed Gemstone"}</span>
             </p>
@@ -196,7 +196,7 @@ Notes: ${prescription.astrologer_notes || "None"}`;
 
         {prescription.rudraksha && (
           <div className="rounded-xl border border-amber-500/20 bg-card/80 p-3">
-            <p className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
+            <p className="text-3xs uppercase font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
               <Sparkles className="size-3" />
               <span>{language === "bn" ? "রুদ্রাক্ষ প্রতিকার (Rudraksha)" : "Prescribed Rudraksha"}</span>
             </p>
@@ -206,13 +206,13 @@ Notes: ${prescription.astrologer_notes || "None"}`;
 
         {prescription.mantra && (
           <div className="sm:col-span-2 rounded-xl border border-amber-500/20 bg-card/80 p-3">
-            <p className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-300 flex items-center justify-between">
+            <p className="text-3xs uppercase font-bold text-amber-700 dark:text-amber-300 flex items-center justify-between">
               <span className="flex items-center gap-1.5">
                 <Flame className="size-3" />
                 <span>{language === "bn" ? "সিদ্ধ বৈদিক মন্ত্র (Sacred Mantra)" : "Sacred Mantra"}</span>
               </span>
               {prescription.mantra_count && (
-                <span className="rounded-md bg-amber-500/20 px-2 py-0.5 text-[10px] font-bold text-amber-800 dark:text-amber-200">
+                <span className="rounded-md bg-amber-500/20 px-2 py-0.5 text-3xs font-bold text-amber-800 dark:text-amber-200">
                   {prescription.mantra_count} {language === "bn" ? "বার জপ" : "times Japa"}
                 </span>
               )}
@@ -225,7 +225,7 @@ Notes: ${prescription.astrologer_notes || "None"}`;
 
         {prescription.daan_remedy && (
           <div className="sm:col-span-2 rounded-xl border border-amber-500/20 bg-card/80 p-3">
-            <p className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-300">
+            <p className="text-3xs uppercase font-bold text-amber-700 dark:text-amber-300">
               {language === "bn" ? "দান ও লোককল্যাণ প্রতিবিধান (Charity / Daan)" : "Vedic Daan & Charitable Rituals"}
             </p>
             <p className="mt-1 font-medium text-foreground text-xs">{prescription.daan_remedy}</p>
@@ -234,7 +234,7 @@ Notes: ${prescription.astrologer_notes || "None"}`;
 
         {prescription.astrologer_notes && (
           <div className="sm:col-span-2 rounded-xl border border-amber-500/20 bg-card/80 p-3">
-            <p className="text-[10px] uppercase font-bold text-amber-700 dark:text-amber-300">
+            <p className="text-3xs uppercase font-bold text-amber-700 dark:text-amber-300">
               {language === "bn" ? "জ্যোতিষীর বিশেষ নির্দেশিকা (Astrologer Guidance)" : "Astrologer's Custom Guidance"}
             </p>
             <p className="mt-1 text-xs text-muted-foreground leading-relaxed whitespace-pre-line">
@@ -315,7 +315,7 @@ function VedicRemedyFollowUpCard({
                   : "Complimentary Remedy Clarification"}
               </h4>
               {/* Requested Green Badge */}
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 text-white px-2.5 py-0.5 text-[10px] font-bold shadow-xs">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 text-white px-2.5 py-0.5 text-3xs font-bold shadow-xs">
                 <span className="size-1.5 rounded-full bg-white animate-pulse" />
                 <span>
                   {remainingHours <= 24
@@ -324,7 +324,7 @@ function VedicRemedyFollowUpCard({
                 </span>
               </span>
             </div>
-            <p className="text-[10.5px] text-muted-foreground mt-0.5">
+            <p className="text-3xs text-muted-foreground mt-0.5">
               {language === "bn"
                 ? "প্রেসক্রিপশন বুঝতে সমস্যা হলে (রত্ন ধারণের দিন, মন্ত্র জপের নিয়ম ইত্যাদি) সরাসরি পণ্ডিতজীকে প্রশ্ন করুন।"
                 : "Ask Panditji quick clarification questions regarding your prescribed remedies or sacred mantras."}
@@ -334,15 +334,15 @@ function VedicRemedyFollowUpCard({
 
         <div className="flex items-center gap-2">
           {isExpired ? (
-            <span className="rounded-lg bg-rose-500/10 border border-rose-500/20 px-2.5 py-1 text-[11px] font-bold text-rose-700 dark:text-rose-300">
+            <span className="rounded-lg bg-rose-500/10 border border-rose-500/20 px-2.5 py-1 text-2xs font-bold text-rose-700 dark:text-rose-300">
               {language === "bn" ? "মেয়াদ উত্তীর্ণ (Expired)" : "Expired"}
             </span>
           ) : isExhausted && !isAstrologer ? (
-            <span className="rounded-lg bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 text-[11px] font-bold text-amber-800 dark:text-amber-300">
+            <span className="rounded-lg bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 text-2xs font-bold text-amber-800 dark:text-amber-300">
               {language === "bn" ? "কোটা সমাপ্ত (All questions used)" : "All questions used"}
             </span>
           ) : (
-            <span className="rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 text-[11px] font-bold text-emerald-800 dark:text-emerald-200">
+            <span className="rounded-lg bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-1 text-2xs font-bold text-emerald-800 dark:text-emerald-200">
               {remainingQuestions} {language === "bn" ? "টি প্রশ্ন বাকি" : "Questions left"}
             </span>
           )}
@@ -350,7 +350,7 @@ function VedicRemedyFollowUpCard({
       </div>
 
       {appointment.follow_up_expires_at && !isExpired && (
-        <div className="text-[11px] text-emerald-900 dark:text-emerald-200 font-medium mt-2.5 flex items-center justify-between bg-emerald-500/10 rounded-xl px-3 py-1.5 border border-emerald-500/20">
+        <div className="text-2xs text-emerald-900 dark:text-emerald-200 font-medium mt-2.5 flex items-center justify-between bg-emerald-500/10 rounded-xl px-3 py-1.5 border border-emerald-500/20">
           <span className="flex items-center gap-1.5">
             <Clock className="size-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>
@@ -383,7 +383,7 @@ function VedicRemedyFollowUpCard({
               >
                 <div
                   className={cn(
-                    "flex items-center justify-between gap-2 text-[10px] mb-1 font-bold",
+                    "flex items-center justify-between gap-2 text-3xs mb-1 font-bold",
                     isSeeker ? "text-emerald-100" : "text-emerald-700 dark:text-emerald-300"
                   )}
                 >
@@ -446,7 +446,7 @@ function VedicRemedyFollowUpCard({
                 : (language === "bn" ? "প্রশ্ন পাঠান" : "Ask Question")}
             </Button>
           </div>
-          <p className="text-[10.5px] text-muted-foreground italic flex items-center gap-1">
+          <p className="text-3xs text-muted-foreground italic flex items-center gap-1">
             <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>
               {language === "bn"
@@ -660,7 +660,7 @@ export default function MyAppointmentsPage() {
             <span>{language === "bn" ? "পরামর্শ সেশন ও বুকিং" : "Consultations & Schedule"}</span>
             <span
               className={cn(
-                "rounded-full px-1.5 py-0.2 text-[10px] font-black",
+                "rounded-full px-1.5 py-0.2 text-3xs font-black",
                 selectedTab === "appointments" ? "bg-white/20 text-white" : "bg-muted text-foreground"
               )}
             >
@@ -788,7 +788,7 @@ export default function MyAppointmentsPage() {
                           {APPOINTMENT_STATUS_LABELS[a.status]}
                         </Badge>
                         {(a.follow_up_pass_active || (a.follow_up_pass_enabled && a.follow_up_expires_at && new Date(a.follow_up_expires_at) > new Date())) && (
-                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 shadow-2xs">
+                          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-0.5 text-2xs font-bold text-emerald-700 dark:text-emerald-300 shadow-2xs">
                             <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                             <span>
                               {(() => {
@@ -921,11 +921,11 @@ export default function MyAppointmentsPage() {
                         <div>
                           <h4 className="font-bold text-foreground text-sm flex items-center gap-2">
                             <span>{language === "bn" ? "জ্যোতিষীর জরুরি ব্রহ্ম বিরতি (Brahma Pause)" : "Astrologer Emergency Brahma Pause"}</span>
-                            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/40">
+                            <span className="text-3xs uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-200 border border-amber-500/40">
                               Action Required
                             </span>
                           </h4>
-                          <p className="mt-0.5 text-[11px] text-muted-foreground leading-relaxed">
+                          <p className="mt-0.5 text-2xs text-muted-foreground leading-relaxed">
                             {language === "bn"
                               ? `আপনার জ্যোতিষী বর্তমানে একটি জরুরি ব্রহ্মা পজে আছেন${a.brahma_pause_reason ? ` ("${a.brahma_pause_reason}")` : ""}। আপনি কি অন্য স্লটে ফ্রিতে রিশিডিউল করতে চান নাকি ১০০% ইনস্ট্যান্ট রিফান্ড চান?`
                               : `Your astrologer is currently on an emergency Brahma Pause${a.brahma_pause_reason ? ` ("${a.brahma_pause_reason}")` : ""}. Would you like to reschedule for free to another slot or receive a 100% instant refund?`}
@@ -966,7 +966,7 @@ export default function MyAppointmentsPage() {
                       </Button>
                     </div>
 
-                    <p className="text-[10.5px] text-muted-foreground/80 italic">
+                    <p className="text-3xs text-muted-foreground/80 italic">
                       {language === "bn"
                         ? "💡 কোনো বিকল্প বেছে না নিলে সেশনের ১০ মিনিট পূর্বে স্বয়ংক্রিয়ভাবে ১০০% সম্পূর্ণ রিফান্ড আপনার অ্যাকাউন্টে জমা হয়ে যাবে।"
                         : "💡 If unresponded, an automatic 100% full refund will be processed 10 minutes prior to session time."}
@@ -989,11 +989,11 @@ export default function MyAppointmentsPage() {
                                 ? "সঠিক জন্মসময় নিশ্চিতকরণের অনুরোধ (BTR Request)"
                                 : "Birth Time Rectification (BTR) Requested"}
                             </span>
-                            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-800 dark:text-sky-200 border border-sky-500/40">
+                            <span className="text-3xs uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-800 dark:text-sky-200 border border-sky-500/40">
                               Action Recommended
                             </span>
                           </h4>
-                          <p className="mt-0.5 text-[11px] text-muted-foreground leading-relaxed">
+                          <p className="mt-0.5 text-2xs text-muted-foreground leading-relaxed">
                             {language === "bn"
                               ? `জ্যোতিষী আপনার কুষ্ঠি ও নবাংশ বিচারের সর্বোচ্চ নির্ভুলতার জন্য সঠিক জন্মসময় স্পষ্ট করার অনুরোধ জানিয়েছেন${a.btr_request_note ? `: "${a.btr_request_note}"` : "।"}`
                               : `The astrologer requested precision verification of your birth time${a.btr_request_note ? `: "${a.btr_request_note}"` : "."}`}
@@ -1022,7 +1022,7 @@ export default function MyAppointmentsPage() {
                       <AlertCircle className="size-4 text-rose-600" />
                       <span>{language === "bn" ? "পরামর্শ আচরণবিধি ও নীতিমালা নোটিশ" : "Consultation Conduct Notice"}</span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    <p className="text-2xs text-muted-foreground leading-relaxed">
                       {language === "bn"
                         ? `নীতিমালা লঙ্ঘনের কারণে জ্যোতিষী কর্তৃক এই অধিবেশনটি সমাপ্ত করা হয়েছে (${a.abuse_reason || "অশোভন আচরণ"})। প্ল্যাটফর্মের সুরক্ষার স্বার্থে ঘটনাটি অডিট লগে সংরক্ষণ করা হয়েছে।`
                         : `This session was terminated by the astrologer due to conduct violation (${a.abuse_reason || "Misconduct"}).`}
@@ -1047,17 +1047,17 @@ export default function MyAppointmentsPage() {
                     <dd className="font-bold tabular-nums text-indigo-700 dark:text-indigo-300 flex items-center gap-1.5">
                       <span>{a.held_coins ?? 0} coins</span>
                       {a.held_status === "held" && (
-                        <span className="text-[9.5px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-700 border border-indigo-500/20">
+                        <span className="text-4xs uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-700 border border-indigo-500/20">
                           Locked
                         </span>
                       )}
                       {a.held_status === "captured" && (
-                        <span className="text-[9.5px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
+                        <span className="text-4xs uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 border border-emerald-500/20">
                           Paid
                         </span>
                       )}
                       {a.held_status === "released" && (
-                        <span className="text-[9.5px] uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-slate-500/10 text-slate-700 border border-slate-500/20">
+                        <span className="text-4xs uppercase font-bold tracking-wider px-1.5 py-0.5 rounded bg-slate-500/10 text-slate-700 border border-slate-500/20">
                           Refunded
                         </span>
                       )}
@@ -1081,7 +1081,7 @@ export default function MyAppointmentsPage() {
                         <h4 className="font-bold text-sm text-foreground">
                           {language === "bn" ? "দিব্য পরামর্শ পবিত্র সনদপত্র" : "Divya Paramarsha Sacred Certificate"}
                         </h4>
-                        <p className="text-[11px] text-muted-foreground">
+                        <p className="text-2xs text-muted-foreground">
                           {language === "bn"
                             ? "অধিবেশনের অনুমোদিত বৈদিক বিধান ও রত্ন/মন্ত্রের ডিজিটাল সনদ"
                             : "Official consecrated certificate with Vedic directives & digital seal"}
@@ -1140,7 +1140,7 @@ export default function MyAppointmentsPage() {
                       <AlertCircle className="size-4 text-rose-600" />
                       <span>{language === "bn" ? "অধিবেশনে অনুপস্থিতি সংক্রান্ত নোটিশ (Missed Session)" : "Missed Consultation Notice (No-Show)"}</span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    <p className="text-2xs text-muted-foreground leading-relaxed">
                       {language === "bn"
                         ? `জ্যোতিষী মহাজাগতিক চেম্বারে প্রবেশ করে ${a.no_show_wait_minutes || 15} মিনিট অপেক্ষা করেছিলেন। অ্যাপয়েন্টমেন্টের নীতি অনুসারে অধিবেশনটি সমাপ্ত করা হয়েছে এবং নির্ধারিত ফি নিষ্পন্ন করা হয়েছে।`
                         : `The consulting astrologer waited in the chamber for ${a.no_show_wait_minutes || 15} minutes. As per consultation policy, the session was closed.`}
@@ -1151,7 +1151,7 @@ export default function MyAppointmentsPage() {
                 {/* Cancellation Grace Window & Policy Trigger */}
                 {upcoming && (
                   <div className="mt-3.5 pt-3 border-t border-border/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-                    <div className="text-[11px] text-muted-foreground flex items-center gap-1.5">
+                    <div className="text-2xs text-muted-foreground flex items-center gap-1.5">
                       {a.can_cancel ? (
                         <>
                           <Clock className="size-3.5 text-amber-600 shrink-0" />

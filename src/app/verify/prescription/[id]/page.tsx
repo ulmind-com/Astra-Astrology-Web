@@ -203,7 +203,7 @@ export default function PrescriptionVerificationPage() {
                 ? "एस्ट्रा एस्ट्रोलॉजी • दिव्य परामर्श प्रमाणपत्र सत्यापन"
                 : "ASTRA ASTROLOGY • DIVINE PRESCRIPTION VERIFICATION"}
             </h1>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-2xs text-slate-500">
               {isBn ? "ক্রিপ্টোগ্রাফিক সিল ও টেম্পার-প্রুফ ভেরিফিকেশন" : isHi ? "क्रिप्टोग्राफिक मुहर व सुरक्षित सत्यापन" : "Standard cryptographic seal & tamper-proof verification"}
             </p>
           </div>
@@ -277,7 +277,7 @@ export default function PrescriptionVerificationPage() {
         {/* Consultation Context & Parties */}
         <div className="px-6 sm:px-12 py-6 bg-amber-50/30 border-b border-amber-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 shadow-2xs">
-            <p className="text-[10px] font-black uppercase tracking-wider text-amber-800">
+            <p className="text-3xs font-black uppercase tracking-wider text-amber-800">
               {isBn ? "দিব্য পরামর্শদাতা জ্যোতিষী" : isHi ? "दिव्य परामर्शदाता ज्योतिषी" : "Consulting Astrologer"}
             </p>
             <p className="font-display font-bold text-base text-slate-900 mt-1">
@@ -287,7 +287,7 @@ export default function PrescriptionVerificationPage() {
           </div>
 
           <div className="p-4 rounded-2xl bg-white border border-amber-200/60 shadow-2xs">
-            <p className="text-[10px] font-black uppercase tracking-wider text-amber-800">
+            <p className="text-3xs font-black uppercase tracking-wider text-amber-800">
               {isBn ? "গ্রহশান্তি প্রার্থনাকারী জাতক/জাতিকা" : isHi ? "परामर्श प्राप्तकर्ता जातक" : "Recipient Seeker"}
             </p>
             <p className="font-display font-bold text-base text-slate-900 mt-1">
@@ -356,7 +356,7 @@ export default function PrescriptionVerificationPage() {
               <p className="text-sm font-black text-amber-950 font-serif pl-6">
                 {p.vedic_mantra}
               </p>
-              <p className="text-[11px] text-amber-800 font-bold pl-6">
+              <p className="text-2xs text-amber-800 font-bold pl-6">
                 {isBn ? `নিয়মিত জপ সংখ্যা: ${p.japa_count} বার` : isHi ? `दैनिक जप संख्या: ${p.japa_count} बार` : `Daily Japa Count: ${p.japa_count} times`}
               </p>
             </div>
@@ -405,7 +405,7 @@ export default function PrescriptionVerificationPage() {
           {/* Vedic Shlokas Section */}
           {data.vedic_shlokas && data.vedic_shlokas.length > 0 && (
             <div className="pt-4 border-t border-amber-200/70 space-y-3">
-              <p className="text-center text-[10px] font-black uppercase tracking-widest text-amber-800">
+              <p className="text-center text-3xs font-black uppercase tracking-widest text-amber-800">
                 {isBn ? "পবিত্র বৈদিক শান্তি ও কল্যাণ শ্লোক" : isHi ? "पवित्र वैदिक शांति एवं कल्याण श्लोक" : "Sacred Consecration Shlokas"}
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -417,7 +417,7 @@ export default function PrescriptionVerificationPage() {
                     <p className="font-serif font-black text-amber-950 text-xs sm:text-sm">
                       {s.sanskrit}
                     </p>
-                    <p className="text-[11px] text-slate-600 font-serif italic">
+                    <p className="text-2xs text-slate-600 font-serif italic">
                       {s.meaning}
                     </p>
                   </div>
@@ -436,10 +436,10 @@ export default function PrescriptionVerificationPage() {
               sizeClassName="size-24"
               alt="Astra Authenticity QR Code"
             />
-            <p className="text-[9px] font-mono text-amber-900 tracking-tighter max-w-[140px] truncate">
+            <p className="text-4xs font-mono text-amber-900 tracking-tighter max-w-[140px] truncate">
               {seal.verification_hash}
             </p>
-            <p className="text-[9px] font-bold text-amber-800">
+            <p className="text-4xs font-bold text-amber-800">
               {isBn ? "স্ক্যান করে অনলাইনে সত্যতা যাচাই করুন" : isHi ? "स्कैन कर ऑनलाइन सत्यापन करें" : "Scan to verify authenticity online"}
             </p>
           </div>
@@ -447,18 +447,18 @@ export default function PrescriptionVerificationPage() {
           {/* 2. Official Golden Seal */}
           <div className="flex flex-col items-center text-center space-y-1">
             <div className="size-20 rounded-full border-4 border-double border-amber-600 bg-linear-to-tr from-amber-400 via-amber-300 to-amber-500 shadow-md flex flex-col items-center justify-center p-1 text-amber-950">
-              <span className="text-[8px] font-black uppercase tracking-widest">
+              <span className="text-5xs font-black uppercase tracking-widest">
                 ASTRA SEAL
               </span>
               <span className="text-xl font-serif">{isBn ? "ওঁ" : isHi ? "ॐ" : "Om"}</span>
-              <span className="text-[7px] font-extrabold tracking-tighter">
+              <span className="text-5xs font-extrabold tracking-tighter">
                 CONSECRATED
               </span>
             </div>
             <p className="font-serif font-black text-xs text-amber-950 mt-1">
               {seal.seal_title}
             </p>
-            <p className="text-[9px] font-serif italic text-amber-800">
+            <p className="text-4xs font-serif italic text-amber-800">
               &ldquo;{seal.seal_motto}&rdquo;
             </p>
           </div>
@@ -470,10 +470,10 @@ export default function PrescriptionVerificationPage() {
                 {seal.signature || data.astrologer.name}
               </span>
             </div>
-            <p className="text-[11px] font-black text-slate-800">
+            <p className="text-2xs font-black text-slate-800">
               {isBn ? "জ্যোতিষীর ডিজিটাল স্বাক্ষর" : isHi ? "ज्योतिषी का डिजिटल हस्ताक्षर" : "Astrologer Digital Signature"}
             </p>
-            <span className="inline-flex items-center gap-1 text-[9px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-full border border-emerald-300">
+            <span className="inline-flex items-center gap-1 text-4xs font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-full border border-emerald-300">
               <CheckCircle2 className="size-2.5" />
               <span>{isBn ? "সত্যতা নিশ্চিত" : isHi ? "सत्यापित" : "Cryptographically Verified"}</span>
             </span>
@@ -481,7 +481,7 @@ export default function PrescriptionVerificationPage() {
         </div>
 
         {/* Legal Disclaimer */}
-        <div className="px-6 py-2.5 bg-amber-950 text-amber-200/80 text-[10px] text-center font-medium">
+        <div className="px-6 py-2.5 bg-amber-950 text-amber-200/80 text-3xs text-center font-medium">
           {isBn
             ? `সনদটি আস্ট্রা অ্যাস্ট্রোলজি ভেরিফিকেশন ইঞ্জিন দ্বারা অনুমোদিত এবং এর সত্যতা অনলাইনে সংরক্ষিত। সর্বস্বত্ব সংরক্ষিত © ${new Date().getFullYear()} Astra Astrology Inc.`
             : isHi

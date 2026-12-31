@@ -102,7 +102,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
                     ? "ब्लॉक किए गए क्लाइंट्स (Blocked Seekers)"
                     : "Blocked Seekers & Red-Flag Audit"}
                 </h3>
-                <span className="rounded-full bg-red-500/20 text-red-700 dark:text-red-300 border border-red-500/40 px-2 py-0.5 text-[10px] font-bold">
+                <span className="rounded-full bg-red-500/20 text-red-700 dark:text-red-300 border border-red-500/40 px-2 py-0.5 text-3xs font-bold">
                   {clients.length}{moreClients ? "+" : ""} {language === "bn" ? "জন অবরুদ্ধ" : "Blocked"}
                 </span>
               </div>
@@ -200,7 +200,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
                     </div>
                     <div>
                       <h4 className="font-bold text-sm text-foreground">{c.name}</h4>
-                      <div className="flex flex-wrap items-center gap-2 mt-0.5 text-[11px] text-muted-foreground">
+                      <div className="flex flex-wrap items-center gap-2 mt-0.5 text-2xs text-muted-foreground">
                         {c.email_masked && (
                           <span className="inline-flex items-center gap-1">
                             <Mail className="size-3 text-muted-foreground" />
@@ -217,25 +217,25 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
                     </div>
                   </div>
 
-                  <span className="rounded-full bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider shrink-0">
+                  <span className="rounded-full bg-red-500/15 text-red-700 dark:text-red-300 border border-red-500/30 px-2.5 py-0.5 text-3xs font-bold uppercase tracking-wider shrink-0">
                     BLOCKED
                   </span>
                 </div>
 
                 {/* Reason & Incident Info */}
                 <div className="mt-3.5 rounded-xl border border-border/80 bg-neutral-50 dark:bg-neutral-900/60 p-3 text-xs space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-red-700 dark:text-red-400 font-semibold text-[11.5px]">
+                  <div className="flex items-center gap-1.5 text-red-700 dark:text-red-400 font-semibold text-2xs">
                     <AlertTriangle className="size-3.5 shrink-0" />
                     <span>{c.last_reason || "Policy Misconduct / Inappropriate Behavior"}</span>
                   </div>
 
                   {c.notes && (
-                    <p className="text-[11px] text-muted-foreground italic pl-5">
+                    <p className="text-2xs text-muted-foreground italic pl-5">
                       &quot;{c.notes}&quot;
                     </p>
                   )}
 
-                  <div className="flex items-center justify-between pt-1 border-t border-border/60 text-[10px] text-muted-foreground">
+                  <div className="flex items-center justify-between pt-1 border-t border-border/60 text-3xs text-muted-foreground">
                     <span className="flex items-center gap-1">
                       <Calendar className="size-3" />
                       {c.blacklisted_at
@@ -257,7 +257,7 @@ export function BlockedSeekersCard({ language = "bn" }: BlockedSeekersCardProps)
 
               {/* Bottom Card Action */}
               <div className="mt-3.5 pt-2 border-t border-border/60 flex items-center justify-between">
-                <span className="text-[10px] text-muted-foreground">
+                <span className="text-3xs text-muted-foreground">
                   Restricted from booking calendar
                 </span>
                 <Button

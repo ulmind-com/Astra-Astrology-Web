@@ -203,7 +203,7 @@ export function SiteRail() {
                   </span>
                   <span
                     className={cn(
-                      "relative whitespace-nowrap text-[13px] transition-all duration-300",
+                      "relative whitespace-nowrap text-[14.5px] transition-all duration-300",
                       active ? "font-bold" : "font-medium",
                       expanded
                         ? "translate-x-0 opacity-100"
@@ -242,10 +242,10 @@ export function SiteRail() {
                 : "pointer-events-none -translate-x-2 opacity-0",
             )}
           >
-            <span className="text-[13px] font-medium text-muted-foreground">
+            <span className="text-[14.5px] font-medium text-muted-foreground">
               {RAIL_LINK_TRANSLATIONS[language]?.language || "Language"}
             </span>
-            <span className="rounded-full bg-brand-200/90 border border-brand-400/50 px-2 py-0.5 text-[11px] font-bold text-ink-950">
+            <span className="rounded-full bg-brand-200/90 border border-brand-400/50 px-2 py-0.5 text-2xs font-bold text-ink-950">
               {language === "bn" ? "বাংলা" : language === "hi" ? "हिन्दी" : "ENG"}
             </span>
           </span>
@@ -269,10 +269,10 @@ export function SiteRail() {
                     : "pointer-events-none -translate-x-2 opacity-0",
                 )}
               >
-                <span className="text-[13px] font-medium text-muted-foreground">
+                <span className="text-[14.5px] font-medium text-muted-foreground">
                   {RAIL_LINK_TRANSLATIONS[language]?.wallet || "Wallet"}
                 </span>
-                <span className="rounded-full bg-brand-200/80 px-2 py-0.5 text-[11px] font-bold tabular-nums text-brand-950">
+                <span className="rounded-full bg-brand-200/80 px-2 py-0.5 text-2xs font-bold tabular-nums text-brand-950">
                   {coinsBalance !== undefined ? formatCoins(coinsBalance) : "—"}
                 </span>
               </span>
@@ -288,12 +288,12 @@ export function SiteRail() {
                   src={user?.avatar_url}
                   name={user?.full_name}
                   size="sm"
-                  className="size-[22px] text-[9px] ring-2 ring-brand-300/70"
+                  className="size-[22px] text-4xs ring-2 ring-brand-300/70"
                 />
               </span>
               <span
                 className={cn(
-                  "min-w-0 flex-1 truncate text-[13px] font-semibold text-foreground transition-all duration-300",
+                  "min-w-0 flex-1 truncate text-[14.5px] font-semibold text-foreground transition-all duration-300",
                   expanded
                     ? "translate-x-0 opacity-100"
                     : "pointer-events-none -translate-x-2 opacity-0",
@@ -314,7 +314,7 @@ export function SiteRail() {
               </span>
               <span
                 className={cn(
-                  "whitespace-nowrap text-[13px] font-medium text-danger transition-all duration-300",
+                  "whitespace-nowrap text-[14.5px] font-medium text-danger transition-all duration-300",
                   expanded
                     ? "translate-x-0 opacity-100"
                     : "pointer-events-none -translate-x-2 opacity-0",
@@ -336,7 +336,7 @@ export function SiteRail() {
               </span>
               <span
                 className={cn(
-                  "whitespace-nowrap text-[13px] font-medium text-foreground transition-all duration-300",
+                  "whitespace-nowrap text-[14.5px] font-medium text-foreground transition-all duration-300",
                   expanded
                     ? "translate-x-0 opacity-100"
                     : "pointer-events-none -translate-x-2 opacity-0",
@@ -359,7 +359,7 @@ export function SiteRail() {
               </span>
               <span
                 className={cn(
-                  "whitespace-nowrap text-[13px] font-bold text-ink-950 transition-all duration-300",
+                  "whitespace-nowrap text-[14.5px] font-bold text-ink-950 transition-all duration-300",
                   expanded
                     ? "translate-x-0 opacity-100"
                     : "pointer-events-none -translate-x-2 opacity-0",

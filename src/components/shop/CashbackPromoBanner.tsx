@@ -50,7 +50,7 @@ export function CashbackPromoBanner() {
             <h4 className="font-bold text-xs text-white">
               {language === "bn" ? "পণ্য পছন্দ করুন" : "Shop Sacred Remedy"}
             </h4>
-            <p className="text-[11px] text-emerald-200/70">
+            <p className="text-2xs text-emerald-200/70">
               {language === "bn" ? "রুদ্রাক্ষ, পায়রাইট বা ব্রেসলেট কার্টে যোগ করুন।" : "Select authentic energized crystals & gemstones."}
             </p>
           </div>
@@ -62,7 +62,7 @@ export function CashbackPromoBanner() {
             <h4 className="font-bold text-xs text-white">
               {language === "bn" ? "অনলাইনে পে করুন" : "Pay Online at Checkout"}
             </h4>
-            <p className="text-[11px] text-emerald-200/70">
+            <p className="text-2xs text-emerald-200/70">
               {language === "bn" ? "UPI, GPay বা কার্ডের মাধ্যমে সম্পূর্ণ নিরাপদ পেমেন্ট।" : "Pay securely via UPI, Cards, or Net Banking."}
             </p>
           </div>
@@ -74,7 +74,7 @@ export function CashbackPromoBanner() {
             <h4 className="font-bold text-xs text-white">
               {language === "bn" ? "১০০% ক্যাশব্যাক পান" : "Instant 100% Cashback"}
             </h4>
-            <p className="text-[11px] text-emerald-200/70">
+            <p className="text-2xs text-emerald-200/70">
               {language === "bn" ? "ওয়ালেটের কয়েন দিয়ে সরাসরি অ্যাস্ট্রোলজারের সাথে কথা বলুন।" : "Consult top astrologers using credited wallet balance."}
             </p>
           </div>

@@ -436,7 +436,7 @@ export default function LiveGocharPage() {
             {t.obstructed}
           </span>
           {vedList.length > 0 && (
-            <span className="text-[11px] text-amber-700">
+            <span className="text-2xs text-amber-700">
               {t.vedhaBy} {vedList.join(", ")}
             </span>
           )}
@@ -491,7 +491,7 @@ export default function LiveGocharPage() {
         <section className="rounded-3xl border border-amber-200/80 bg-gradient-to-br from-amber-50/90 via-white to-orange-50/50 p-6 sm:p-8 shadow-soft">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-2 max-w-3xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100/80 border border-amber-200 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-900">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100/80 border border-amber-200 px-3 py-1 text-2xs font-bold uppercase tracking-wider text-amber-900">
                 <Orbit className="h-3.5 w-3.5" />
                 {t.badge}
               </span>
@@ -595,7 +595,7 @@ export default function LiveGocharPage() {
                     <button
                       type="button"
                       onClick={handleLiveNow}
-                      className="rounded-lg bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900 hover:bg-amber-200 transition-colors cursor-pointer"
+                      className="rounded-lg bg-amber-100 px-2 py-0.5 text-2xs font-bold text-amber-900 hover:bg-amber-200 transition-colors cursor-pointer"
                     >
                       {t.liveNow}
                     </button>
@@ -617,7 +617,7 @@ export default function LiveGocharPage() {
                     <button
                       type="button"
                       onClick={() => setShowCitySearch((v) => !v)}
-                      className="text-[10px] font-bold text-amber-800 hover:underline"
+                      className="text-3xs font-bold text-amber-800 hover:underline"
                     >
                       {showCitySearch
                         ? (lang === "bn" ? "বন্ধ করুন" : lang === "hi" ? "बंद करें" : "Presets")
@@ -914,7 +914,7 @@ export default function LiveGocharPage() {
                   <p className="text-xs font-bold text-rose-700">⚠ {data.chandrashtama_note}</p>
                 )}
                 {!data.chandrashtama && data.next_chandrashtama_start && (
-                  <p className="text-[11px] font-mono opacity-80">
+                  <p className="text-2xs font-mono opacity-80">
                     {lang === "bn"
                       ? "পরবর্তী চন্দ্রাষ্টম (৮ম চন্দ্র):"
                       : lang === "hi"
@@ -962,7 +962,7 @@ export default function LiveGocharPage() {
                       )}
                     </div>
                     {data.saturn_periods && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] pt-1">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-2xs pt-1">
                         {(data.saturn_periods.sade_sati || []).slice(0, 2).map((sp, i) => (
                           <div key={`lss-${i}`} className="rounded-xl bg-white/90 border border-indigo-100 px-3 py-2">
                             <span className="font-bold text-indigo-900">
@@ -1046,18 +1046,18 @@ export default function LiveGocharPage() {
                           <div>
                             {pickLang(p.name, p.name_bn, p.name_hi)}
                             {p.is_retrograde && (
-                              <span className="ml-1.5 rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-700">
+                              <span className="ml-1.5 rounded bg-rose-100 px-1.5 py-0.5 text-3xs font-bold text-rose-700">
                                 R
                               </span>
                             )}
                             {p.is_combust && (
-                              <span className="ml-1 rounded bg-orange-100 px-1.5 py-0.5 text-[10px] font-bold text-orange-800">
+                              <span className="ml-1 rounded bg-orange-100 px-1.5 py-0.5 text-3xs font-bold text-orange-800">
                                 {lang === "bn" ? "অস্ত" : lang === "hi" ? "अस्त" : "Combust"}
                               </span>
                             )}
                           </div>
                           {(p.dignity || p.dignity_bn || p.dignity_hi || p.murti) && (
-                            <div className="text-[10px] font-normal text-[#6E5345] mt-0.5">
+                            <div className="text-3xs font-normal text-[#6E5345] mt-0.5">
                               {pickLang(p.dignity || "", p.dignity_bn || "", p.dignity_hi || "")}
                               {p.murti ? ` · ${pickLang(p.murti, p.murti_bn || "", p.murti_hi || "")}` : ""}
                             </div>
@@ -1066,7 +1066,7 @@ export default function LiveGocharPage() {
                         <td className="py-3 px-4 whitespace-nowrap text-[#3B2314]">
                           <div>{pickLang(p.sign, p.sign_bn, p.sign_hi)}</div>
                           {p.kakshya_lord && (
-                            <div className="text-[10px] text-[#6E5345] mt-0.5">
+                            <div className="text-3xs text-[#6E5345] mt-0.5">
                               {lang === "bn" ? "কক্ষ্যা" : lang === "hi" ? "कक्ष्या" : "Kakshya"}:{" "}
                               {pickLang(p.kakshya_lord, p.kakshya_lord_bn || "", p.kakshya_lord_hi || "")}
                             </div>
@@ -1079,12 +1079,12 @@ export default function LiveGocharPage() {
                           <div>
                             {pickLang(p.nakshatra, p.nakshatra_bn, p.nakshatra_hi)} · P{p.nakshatra_pada}
                             {p.tara_name ? (
-                              <span className={`ml-1 text-[10px] font-semibold ${p.tara_auspicious ? "text-emerald-700" : "text-amber-800"}`}>
+                              <span className={`ml-1 text-3xs font-semibold ${p.tara_auspicious ? "text-emerald-700" : "text-amber-800"}`}>
                                 ({p.tara_name})
                               </span>
                             ) : null}
                           </div>
-                          <div className="text-[10px] text-[#6E5345]">
+                          <div className="text-3xs text-[#6E5345]">
                             {lang === "bn" ? "স্বামী:" : lang === "hi" ? "स्वामी:" : "Lord:"}{" "}
                             {pickLang(p.nakshatra_lord, p.nakshatra_lord_bn || p.nakshatra_lord, p.nakshatra_lord_hi || p.nakshatra_lord)}
                           </div>
@@ -1139,19 +1139,19 @@ export default function LiveGocharPage() {
                         {pickLang(ing.to_sign_name, ing.to_sign_bn, ing.to_sign_hi)}
                         {ing.is_retrograde ? " (R)" : ""}
                       </div>
-                      <div className="mt-0.5 text-[11px] font-mono text-[#6E5345]">
+                      <div className="mt-0.5 text-2xs font-mono text-[#6E5345]">
                         {ing.local_date} · {ing.local_time}
                         {ing.house_from_rashi ? ` · H${ing.house_from_rashi}` : ""}
                       </div>
                       {(ing.murti || ing.murti_bn || ing.murti_hi) && (
-                        <div className="mt-0.5 text-[10px] font-semibold text-amber-900">
+                        <div className="mt-0.5 text-3xs font-semibold text-amber-900">
                           {pickLang(ing.murti || "", ing.murti_bn || "", ing.murti_hi || "")}
                         </div>
                       )}
                     </div>
                     {ing.favourable !== null && (
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold shrink-0 ${
+                        className={`rounded-full px-2 py-0.5 text-3xs font-bold shrink-0 ${
                           ing.favourable
                             ? "bg-emerald-100 text-emerald-800"
                             : "bg-stone-100 text-stone-700"
@@ -1188,7 +1188,7 @@ export default function LiveGocharPage() {
                       <div className="font-bold text-[#2D1A10]">
                         {pickLang(st.planet, st.planet_bn, st.planet_hi)} · {st.motion_label}
                       </div>
-                      <div className="text-[11px] font-mono text-[#6E5345] mt-0.5">
+                      <div className="text-2xs font-mono text-[#6E5345] mt-0.5">
                         {st.local_date} · {pickLang(st.sign_name, st.sign_bn, st.sign_hi)} {st.degree_in_sign.toFixed(1)}°
                         {st.house_from_moon ? ` · H${st.house_from_moon}` : ""}
                       </div>
@@ -1215,12 +1215,12 @@ export default function LiveGocharPage() {
                         <div className="font-bold text-[#2D1A10]">
                           {pickLang(ni.planet, ni.planet_bn, ni.planet_hi)} → {pickLang(ni.nakshatra, ni.nakshatra_bn, ni.nakshatra_hi)} (P{ni.pada})
                         </div>
-                        <div className="text-[11px] font-mono text-[#6E5345] mt-0.5">
+                        <div className="text-2xs font-mono text-[#6E5345] mt-0.5">
                           {ni.local_date} {ni.local_time} · {ni.sign_local}
                         </div>
                       </div>
                       {ni.tara_name && (
-                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold border whitespace-nowrap ${ni.tara_auspicious ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
+                        <span className={`rounded-full px-2 py-0.5 text-3xs font-semibold border whitespace-nowrap ${ni.tara_auspicious ? "border-emerald-200 bg-emerald-50 text-emerald-800" : "border-amber-200 bg-amber-50 text-amber-900"}`}>
                           {ni.tara_name}
                         </span>
                       )}
@@ -1245,11 +1245,11 @@ export default function LiveGocharPage() {
                     <div key={`lrm-${idx}`} className="rounded-2xl border border-amber-200 bg-amber-50/25 p-4 space-y-1.5 text-xs">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-bold text-[#2D1A10]">{rm.title}</span>
-                        <span className="rounded-full bg-white border border-amber-200 px-2 py-0.5 text-[10px] font-mono text-amber-900">{rm.trigger}</span>
+                        <span className="rounded-full bg-white border border-amber-200 px-2 py-0.5 text-3xs font-mono text-amber-900">{rm.trigger}</span>
                       </div>
                       <p className="text-[#4A3222] leading-relaxed">{rm.remedy}</p>
                       {rm.vastu_tip && (
-                        <p className="text-[11px] font-medium text-emerald-800 bg-emerald-50/70 rounded-lg px-2.5 py-1.5 border border-emerald-100">
+                        <p className="text-2xs font-medium text-emerald-800 bg-emerald-50/70 rounded-lg px-2.5 py-1.5 border border-emerald-100">
                           {rm.vastu_tip}
                         </p>
                       )}

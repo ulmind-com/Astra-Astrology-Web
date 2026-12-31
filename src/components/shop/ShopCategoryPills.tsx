@@ -183,7 +183,7 @@ export function ShopCategoryPills({
               ? "पवित्र श्रेणी चुनें"
               : "Browse by Sacred Category"}
           </span>
-          <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
+          <span className="text-2xs font-mono font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200">
             {categories.length} Categories
           </span>
         </h3>
@@ -233,17 +233,17 @@ export function ShopCategoryPills({
                 </div>
 
                 {badge && (
-                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-amber-500 text-stone-950 text-[9px] font-black px-1.5 py-0.2 rounded-full whitespace-nowrap shadow-xs uppercase tracking-tighter">
+                  <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-amber-500 text-stone-950 text-4xs font-black px-1.5 py-0.2 rounded-full whitespace-nowrap shadow-xs uppercase tracking-tighter">
                     {badge}
                   </span>
                 )}
               </div>
 
               {/* Label */}
-              <span className="text-[11px] sm:text-xs font-bold text-stone-900 group-hover:text-amber-800 transition-colors line-clamp-1">
+              <span className="text-2xs sm:text-xs font-bold text-stone-900 group-hover:text-amber-800 transition-colors line-clamp-1">
                 {label}
               </span>
-              <span className="text-[10px] text-stone-500">
+              <span className="text-3xs text-stone-500">
                 {c.product_count} {language === "bn" ? "পণ্য" : "items"}
               </span>
             </div>

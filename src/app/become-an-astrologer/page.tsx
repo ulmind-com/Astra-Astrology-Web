@@ -469,7 +469,7 @@ export default function BecomeAnAstrologerPage() {
                     </div>
                     <span
                       className={cn(
-                        "text-[11px] font-semibold hidden sm:inline-block",
+                        "text-2xs font-semibold hidden sm:inline-block",
                         isActive
                           ? "text-amber-800 dark:text-amber-400 font-bold"
                           : isDone
@@ -524,7 +524,7 @@ export default function BecomeAnAstrologerPage() {
                       ইমেইল ঠিকানা (OTP দ্বারা যাচাইকৃত হবে) <span className="text-rose-500">*</span>
                     </label>
                     {isOtpVerified && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-2xs font-bold text-emerald-700 bg-emerald-100 dark:bg-emerald-950 px-2.5 py-0.5 rounded-full">
                         <CheckCircle2 className="size-3.5" /> ভেরিফাইড
                       </span>
                     )}
@@ -956,7 +956,7 @@ export default function BecomeAnAstrologerPage() {
                           className="hidden"
                         />
                       </label>
-                      <p className="text-[10px] text-stone-400 mt-1">মার্জিত বেশভূষার স্পষ্ট মুখমণ্ডল ছবি</p>
+                      <p className="text-3xs text-stone-400 mt-1">মার্জিত বেশভূষার স্পষ্ট মুখমণ্ডল ছবি</p>
                     </div>
                   </div>
 
@@ -966,7 +966,7 @@ export default function BecomeAnAstrologerPage() {
                       <span className="block text-xs font-bold text-stone-800 dark:text-stone-200 mb-1">
                         জ্যোতিষ সনদপত্র / পরিচয়পত্র
                       </span>
-                      <p className="text-[11px] text-stone-500">
+                      <p className="text-2xs text-stone-500">
                         ইনস্টিটিউট সার্টিফিকেট / আধার কার্ড / ভোটার কার্ড (JPG/PDF)
                       </p>
                     </div>
@@ -1165,7 +1165,7 @@ export default function BecomeAnAstrologerPage() {
                         return (
                           <span
                             key={i}
-                            className="px-2 py-0.5 rounded-md bg-amber-100/60 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200 border border-amber-300/60 text-[11px] font-medium"
+                            className="px-2 py-0.5 rounded-md bg-amber-100/60 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200 border border-amber-300/60 text-2xs font-medium"
                           >
                             {sk?.label || skillId}
                           </span>
@@ -1183,7 +1183,7 @@ export default function BecomeAnAstrologerPage() {
                         {selectedSpecialisations.map((spec, i) => (
                           <span
                             key={i}
-                            className="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-[11px]"
+                            className="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 text-2xs"
                           >
                             {spec}
                           </span>

@@ -707,7 +707,7 @@ export function BentoVideoStudio({
                 <h1 className="font-serif font-bold text-sm sm:text-base text-white truncate">
                   {title}
                 </h1>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#132E2A] border border-[#244A43] px-2.5 py-0.5 text-[10px] font-bold text-emerald-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#132E2A] border border-[#244A43] px-2.5 py-0.5 text-3xs font-bold text-emerald-300">
                   <span className="size-1.5 rounded-full bg-emerald-400 animate-ping" />
                   {transportMode === "zego"
                     ? "Zego HD"
@@ -716,7 +716,7 @@ export function BentoVideoStudio({
                     : "Connecting..."}
                 </span>
               </div>
-              {subtitle && <p className="text-[11px] text-emerald-200/65 truncate">{subtitle}</p>}
+              {subtitle && <p className="text-2xs text-emerald-200/65 truncate">{subtitle}</p>}
             </div>
           </div>
 
@@ -761,8 +761,8 @@ export function BentoVideoStudio({
                   )}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-2 flex items-end justify-between">
                     <div className="min-w-0">
-                      <p className="text-[11px] font-bold text-white truncate">You ({selfName})</p>
-                      <p className="text-[9px] text-emerald-200/70 truncate">{selfRoleLabel}</p>
+                      <p className="text-2xs font-bold text-white truncate">You ({selfName})</p>
+                      <p className="text-4xs text-emerald-200/70 truncate">{selfRoleLabel}</p>
                     </div>
                     <span className="size-5 rounded-full bg-black/50 flex items-center justify-center text-emerald-300 shrink-0">
                       {isMuted ? <MicOff className="size-3 text-rose-400" /> : <Mic className="size-3" />}
@@ -778,9 +778,9 @@ export function BentoVideoStudio({
                     size="md"
                     className="ring-2 ring-emerald-400/40"
                   />
-                  <p className="mt-1.5 text-[11px] font-bold text-white truncate max-w-full">{peerName}</p>
-                  <p className="text-[9px] text-emerald-200/70 truncate max-w-full">{peerRoleLabel}</p>
-                  <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 text-[9px] font-semibold text-emerald-300">
+                  <p className="mt-1.5 text-2xs font-bold text-white truncate max-w-full">{peerName}</p>
+                  <p className="text-4xs text-emerald-200/70 truncate max-w-full">{peerRoleLabel}</p>
+                  <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 text-4xs font-semibold text-emerald-300">
                     <span className={cn("size-1.5 rounded-full", remoteStream ? "bg-emerald-400" : "bg-amber-400 animate-pulse")} />
                     {remoteStream ? "Connected" : "Waiting"}
                   </span>
@@ -790,13 +790,13 @@ export function BentoVideoStudio({
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="rounded-xl bg-[#132E2A] border border-[#244741] px-3 py-2 flex items-center justify-between">
                   <div className="min-w-0">
-                    <p className="text-[9px] uppercase tracking-wider text-emerald-300/60 font-bold">Status</p>
-                    <p className="text-[11px] font-bold text-white truncate">{statusLabel}</p>
+                    <p className="text-4xs uppercase tracking-wider text-emerald-300/60 font-bold">Status</p>
+                    <p className="text-2xs font-bold text-white truncate">{statusLabel}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setRetrySeed((n) => n + 1)}
-                    className="text-[10px] font-bold text-emerald-300 hover:text-white underline shrink-0 ml-1 cursor-pointer"
+                    className="text-3xs font-bold text-emerald-300 hover:text-white underline shrink-0 ml-1 cursor-pointer"
                   >
                     Sync
                   </button>
@@ -815,7 +815,7 @@ export function BentoVideoStudio({
             <div className="rounded-2xl bg-[#0E2421] border border-[#1E3B36] p-4 flex-1 flex flex-col gap-3 min-h-[180px] overflow-y-auto">
               <div className="flex items-center justify-between border-b border-[#1E3B36] pb-2">
                 <h3 className="text-xs font-bold text-white tracking-wide">{checklistTitle}</h3>
-                <span className="text-[10px] font-bold text-emerald-300 bg-[#132E2A] px-2 py-0.5 rounded-full">
+                <span className="text-3xs font-bold text-emerald-300 bg-[#132E2A] px-2 py-0.5 rounded-full">
                   {completedTasksCount}/{initialTasks.length} Done
                 </span>
               </div>
@@ -919,7 +919,7 @@ export function BentoVideoStudio({
 
               <div className="absolute bottom-4 left-4 z-20 rounded-xl bg-black/50 backdrop-blur-md border border-white/10 px-3 py-1.5 pointer-events-none">
                 <p className="text-xs font-bold text-white">{peerName}</p>
-                <p className="text-[10px] text-emerald-300/80">{peerRoleLabel}</p>
+                <p className="text-3xs text-emerald-300/80">{peerRoleLabel}</p>
               </div>
 
               <div className="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 flex flex-col gap-2 rounded-2xl bg-[#0D211E]/85 backdrop-blur-md border border-white/10 p-1.5">

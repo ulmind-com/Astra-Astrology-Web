@@ -107,7 +107,7 @@ function TechniqueCard({
       }`}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="rounded-md bg-brand-100 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-900">
+        <span className="rounded-md bg-brand-100 px-1.5 py-0.5 text-3xs font-bold uppercase tracking-wide text-brand-900">
           {technique.theme_local || technique.theme}
         </span>
         {!muted && <CircleCheck className="size-4 shrink-0 text-emerald-600" aria-hidden />}
@@ -123,7 +123,7 @@ function TechniqueCard({
 
       {(technique.because_local && technique.because_local.length > 0 ? technique.because_local : technique.because).length > 0 && (
         <div className="mt-3 rounded-xl bg-brand-50 p-2.5">
-          <p className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wide text-brand-800">
+          <p className="flex items-center gap-1 text-3xs font-bold uppercase tracking-wide text-brand-800">
             <Sparkles className="size-3" />
             {labels.because}
           </p>
@@ -132,7 +132,7 @@ function TechniqueCard({
               ? technique.because_local
               : technique.because
             ).map((reason, index) => (
-              <li key={index} className="text-[11px] leading-relaxed text-brand-950">
+              <li key={index} className="text-2xs leading-relaxed text-brand-950">
                 {reason}
               </li>
             ))}
@@ -140,7 +140,7 @@ function TechniqueCard({
         </div>
       )}
 
-      <p className="mt-2.5 flex items-center gap-1 text-[10px] font-medium text-muted-foreground/80">
+      <p className="mt-2.5 flex items-center gap-1 text-3xs font-medium text-muted-foreground/80">
         <FileText className="size-2.5" />
         {technique.source}
       </p>
@@ -220,7 +220,7 @@ export function NakshatraTechniquesPanel({
           </h3>
           <p className="mt-1 max-w-3xl text-xs leading-relaxed text-muted-foreground">{copy.sub}</p>
         </div>
-        <span className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-[11px] font-bold text-brand-900 shadow-2xs">
+        <span className="shrink-0 rounded-xl bg-white px-3 py-1.5 text-2xs font-bold text-brand-900 shadow-2xs">
           {copy.matchedCount(rules.matched.length, rules.total_available)}
         </span>
       </header>
@@ -248,7 +248,7 @@ export function NakshatraTechniquesPanel({
         {afflictionList.map((reason) => (
           <span
             key={reason}
-            className="rounded-md bg-white/70 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900"
+            className="rounded-md bg-white/70 px-1.5 py-0.5 text-3xs font-semibold text-amber-900"
           >
             {reason}
           </span>
@@ -257,7 +257,7 @@ export function NakshatraTechniquesPanel({
 
       {reference && (
         <div className="mt-3 rounded-2xl border border-border bg-white p-4">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-brand-700">
+          <p className="text-3xs font-bold uppercase tracking-wider text-brand-700">
             {copy.bookSays}
           </p>
           <dl className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -270,12 +270,12 @@ export function NakshatraTechniquesPanel({
               ] as const
             ).map(([label, value]) => (
               <div key={label}>
-                <dt className="text-[10px] font-semibold text-muted-foreground">{label}</dt>
+                <dt className="text-3xs font-semibold text-muted-foreground">{label}</dt>
                 <dd className="text-xs font-bold text-foreground">{value}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-2 flex items-center gap-1 border-t border-border/70 pt-2 text-[10px] font-medium text-muted-foreground/80">
+          <p className="mt-2 flex items-center gap-1 border-t border-border/70 pt-2 text-3xs font-medium text-muted-foreground/80">
             <FileText className="size-2.5" />
             {reference.source}
           </p>
@@ -318,7 +318,7 @@ export function NakshatraTechniquesPanel({
 
           {showRest && (
             <>
-              <p className="mt-3 text-[11px] text-muted-foreground">{copy.alsoSub}</p>
+              <p className="mt-3 text-2xs text-muted-foreground">{copy.alsoSub}</p>
               <div className="mt-2 grid grid-cols-1 items-start gap-3 md:grid-cols-2 xl:grid-cols-3">
                 {rules.not_matched.map((technique) => (
                   <TechniqueCard

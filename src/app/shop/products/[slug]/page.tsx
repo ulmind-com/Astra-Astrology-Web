@@ -292,23 +292,23 @@ export default function ProductDetailPage() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
               <div className="rounded-2xl border border-stone-200 bg-white p-2.5 text-center space-y-1 shadow-2xs">
                 <ShieldCheck className="size-4 text-emerald-600 mx-auto" />
-                <p className="text-[10px] font-bold text-stone-800">{isBn ? "১০০% খাঁটি" : "100% Genuine"}</p>
-                <p className="text-[9px] text-stone-500">{isBn ? "প্রাকৃতিক উপাদান" : "Lab Certified"}</p>
+                <p className="text-3xs font-bold text-stone-800">{isBn ? "১০০% খাঁটি" : "100% Genuine"}</p>
+                <p className="text-4xs text-stone-500">{isBn ? "প্রাকৃতিক উপাদান" : "Lab Certified"}</p>
               </div>
               <div className="rounded-2xl border border-stone-200 bg-white p-2.5 text-center space-y-1 shadow-2xs">
                 <Flame className="size-4 text-amber-600 mx-auto" />
-                <p className="text-[10px] font-bold text-stone-800">{isBn ? "প্রাণ-প্রতিষ্ঠিত" : "Consecrated"}</p>
-                <p className="text-[9px] text-stone-500">{isBn ? "কাশীর পুরোহিত দ্বারা" : "Kashi Pandits"}</p>
+                <p className="text-3xs font-bold text-stone-800">{isBn ? "প্রাণ-প্রতিষ্ঠিত" : "Consecrated"}</p>
+                <p className="text-4xs text-stone-500">{isBn ? "কাশীর পুরোহিত দ্বারা" : "Kashi Pandits"}</p>
               </div>
               <div className="rounded-2xl border border-stone-200 bg-white p-2.5 text-center space-y-1 shadow-2xs">
                 <Truck className="size-4 text-blue-600 mx-auto" />
-                <p className="text-[10px] font-bold text-stone-800">{isBn ? "ফ্রি ডেলিভারি" : "Free Shipping"}</p>
-                <p className="text-[9px] text-stone-500">{isBn ? "₹৪৯৯ এর উপরে" : "Orders > ₹499"}</p>
+                <p className="text-3xs font-bold text-stone-800">{isBn ? "ফ্রি ডেলিভারি" : "Free Shipping"}</p>
+                <p className="text-4xs text-stone-500">{isBn ? "₹৪৯৯ এর উপরে" : "Orders > ₹499"}</p>
               </div>
               <div className="rounded-2xl border border-stone-200 bg-white p-2.5 text-center space-y-1 shadow-2xs">
                 <RefreshCw className="size-4 text-purple-600 mx-auto" />
-                <p className="text-[10px] font-bold text-stone-800">{isBn ? "সুরক্ষিত প্যাকেজিং" : "Safe Transit"}</p>
-                <p className="text-[9px] text-stone-500">{isBn ? "ক্ষতিহীন রিপ্লেসমেন্ট" : "Transit Insured"}</p>
+                <p className="text-3xs font-bold text-stone-800">{isBn ? "সুরক্ষিত প্যাকেজিং" : "Safe Transit"}</p>
+                <p className="text-4xs text-stone-500">{isBn ? "ক্ষতিহীন রিপ্লেসমেন্ট" : "Transit Insured"}</p>
               </div>
             </div>
 
@@ -348,7 +348,7 @@ export default function ProductDetailPage() {
                   </span>
                 )}
               </a>
-              <span className="text-[11px] font-mono text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-md">
+              <span className="text-2xs font-mono text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-md">
                 SKU: {product.sku}
               </span>
             </div>
@@ -382,7 +382,7 @@ export default function ProductDetailPage() {
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-stone-500">
+              <p className="text-2xs text-stone-500">
                 {isBn
                   ? "সকল কর অন্তর্ভুক্ত • ₹৪৯৯+ অর্ডারে ফ্রি এক্সপ্রেস ডেলিভারি"
                   : "Inclusive of all taxes • Free express shipping on orders over ₹499"}
@@ -415,7 +415,7 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
 
-                <div className="text-[11px] font-medium">
+                <div className="text-2xs font-medium">
                   {product.in_stock ? (
                     <span className="inline-flex items-center gap-1.5 text-emerald-700 font-bold bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
                       <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
@@ -644,7 +644,7 @@ export default function ProductDetailPage() {
                     <h4 className="font-bold text-sm text-emerald-950">
                       {product.lab_certificate_name || "Govt. Approved Gemological Laboratory Certified"}
                     </h4>
-                    <p className="text-[11px] text-emerald-800">
+                    <p className="text-2xs text-emerald-800">
                       {isBn
                         ? "১০০% খাঁটি ও প্রকৃত আদি উৎস থেকে সংগৃহীত। প্রতিটি সামগ্রী ল্যাবে পরীক্ষিত।"
                         : "100% genuine and verified. Sourced from natural geographical origins."}
@@ -654,15 +654,15 @@ export default function ProductDetailPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
                   <div className="rounded-xl bg-white border border-emerald-200 p-3">
-                    <p className="text-[10px] text-stone-500 font-semibold">{isBn ? "সার্টিফিকেট স্টেটাস" : "Certificate Status"}</p>
+                    <p className="text-3xs text-stone-500 font-semibold">{isBn ? "সার্টিফিকেট স্টেটাস" : "Certificate Status"}</p>
                     <p className="font-extrabold text-emerald-800 text-sm">✓ {isBn ? "প্রমাণিত ও সিলমোহরযুক্ত" : "Certified & Sealed"}</p>
                   </div>
                   <div className="rounded-xl bg-white border border-emerald-200 p-3">
-                    <p className="text-[10px] text-stone-500 font-semibold">{isBn ? "পরীক্ষাগার" : "Testing Lab"}</p>
+                    <p className="text-3xs text-stone-500 font-semibold">{isBn ? "পরীক্ষাগার" : "Testing Lab"}</p>
                     <p className="font-bold text-stone-800 text-xs truncate">{product.lab_certificate_name || "Govt. Approved Lab"}</p>
                   </div>
                   <div className="rounded-xl bg-white border border-emerald-200 p-3">
-                    <p className="text-[10px] text-stone-500 font-semibold">{isBn ? "প্রাণ-প্রতিষ্ঠা" : "Consecration"}</p>
+                    <p className="text-3xs text-stone-500 font-semibold">{isBn ? "প্রাণ-প্রতিষ্ঠা" : "Consecration"}</p>
                     <p className="font-bold text-stone-800 text-xs">{isBn ? "কাশীর পুরোহিত দ্বারা" : "Kashi Ghat Energized"}</p>
                   </div>
                 </div>
@@ -731,7 +731,7 @@ export default function ProductDetailPage() {
                             )}
                           </Link>
                           {p.discount_percent > 0 && (
-                            <span className="absolute top-2 left-2 bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded shadow-xs">
+                            <span className="absolute top-2 left-2 bg-rose-600 text-white text-4xs font-black px-1.5 py-0.5 rounded shadow-xs">
                               {p.discount_percent}% OFF
                             </span>
                           )}
@@ -749,12 +749,12 @@ export default function ProductDetailPage() {
                         <div className="flex items-baseline gap-1">
                           <span className="font-extrabold text-sm text-stone-900">{formatINR(p.sale_price)}</span>
                           {p.mrp > p.sale_price && (
-                            <span className="text-[10px] text-stone-400 line-through">{formatINR(p.mrp)}</span>
+                            <span className="text-3xs text-stone-400 line-through">{formatINR(p.mrp)}</span>
                           )}
                         </div>
                         <Link
                           href={relHref}
-                          className="rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold px-3 py-1 text-[11px] transition-colors"
+                          className="rounded-full bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold px-3 py-1 text-2xs transition-colors"
                         >
                           {isBn ? "দেখুন" : "View"}
                         </Link>
@@ -774,7 +774,7 @@ export default function ProductDetailPage() {
       <div className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-stone-200 p-3 sm:hidden shadow-lg">
         <div className="flex items-center gap-3">
           <div className="flex-1 min-w-0">
-            <p className="text-[11px] text-stone-500 font-medium truncate">{product.title}</p>
+            <p className="text-2xs text-stone-500 font-medium truncate">{product.title}</p>
             <div className="flex items-baseline gap-1.5">
               <span className="font-extrabold text-base text-stone-900">{formatINR(salePrice)}</span>
               {mrp > salePrice && (

@@ -812,7 +812,7 @@ export default function AnnualHoroscopePage() {
                         />
                       </SignOrbitMedallion>
                     )}
-                    <span className="mt-1.5 text-[11px] text-white/75">{s.label}</span>
+                    <span className="mt-1.5 text-2xs text-white/75">{s.label}</span>
                     <span className="text-xs sm:text-sm font-bold text-white">{s.name}</span>
                   </motion.div>
                 );
@@ -1006,14 +1006,14 @@ export default function AnnualHoroscopePage() {
                     <button
                       type="button"
                       onClick={handleCopySealLink}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-800 hover:text-amber-950 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-2xs font-bold text-amber-800 hover:text-amber-950 cursor-pointer"
                     >
                       {copiedSeal ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
                       <span>{copiedSeal ? t.copied : t.copyLink}</span>
                     </button>
                     <Link
                       href={`/verify/annual-report/${report.report_id}`}
-                      className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-800 hover:text-amber-950"
+                      className="inline-flex items-center gap-1.5 text-2xs font-bold text-amber-800 hover:text-amber-950"
                     >
                       <span>{t.verify}</span>
                       <ExternalLink className="size-3" />

@@ -780,7 +780,7 @@ export default function NakshatraCalculatorPage() {
     <div className="min-h-screen bg-[#fbf6f3]/70 text-stone-900 flex flex-col font-sans pb-24 selection:bg-amber-100 selection:text-amber-900">
       <SiteHeader />
 
-      <main className="mx-auto max-w-5xl px-4 pt-6 sm:px-6 lg:px-8 space-y-8 flex-1">
+      <main className="w-full min-w-0 mx-auto max-w-5xl px-4 pt-6 sm:px-6 lg:px-8 space-y-8 flex-1">
         {/* =========================================================================
             1. BREADCRUMB & LANGUAGE SWITCHER
         ========================================================================= */}
@@ -829,7 +829,7 @@ export default function NakshatraCalculatorPage() {
           />
 
           <div className="relative z-10 max-w-2xl space-y-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-[11px] font-bold text-amber-900">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-2xs font-bold text-amber-900">
               <Sparkles className="size-3 text-amber-600" />
               <span>{ui.badge}</span>
             </div>
@@ -1007,7 +1007,7 @@ export default function NakshatraCalculatorPage() {
                   <label className="block text-xs font-bold text-stone-700">
                     {ui.tobLabel} <span className="text-stone-400 font-normal">({language === "bn" ? "ঐচ্ছিক" : language === "hi" ? "वैकल्पिक" : "optional"})</span>
                   </label>
-                  <span className="text-[11px] text-stone-400">
+                  <span className="text-2xs text-stone-400">
                     {hour.trim() === ""
                       ? (language === "bn" ? "না দিলে দুপুর ১২:০০ ধরা হবে" : language === "hi" ? "खाली रहने पर 12:00 PM माना जाएगा" : "Defaults to 12:00 PM")
                       : ""}
@@ -1291,7 +1291,7 @@ export default function NakshatraCalculatorPage() {
                   <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-sm">
                     <Star className="size-4 text-amber-400 fill-amber-400" />
                     <div>
-                      <div className="text-[10px] text-slate-400 uppercase font-semibold">{ui.starLordLabel}</div>
+                      <div className="text-3xs text-slate-400 uppercase font-semibold">{ui.starLordLabel}</div>
                       <div className="text-sm font-bold text-amber-300">
                         {translatePlanetName(result.star_lord, language)}
                       </div>
@@ -1301,7 +1301,7 @@ export default function NakshatraCalculatorPage() {
                   <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-sm">
                     <Compass className="size-4 text-indigo-400" />
                     <div>
-                      <div className="text-[10px] text-slate-400 uppercase font-semibold">{ui.kpSubLordLabel}</div>
+                      <div className="text-3xs text-slate-400 uppercase font-semibold">{ui.kpSubLordLabel}</div>
                       <div className="text-sm font-bold text-indigo-200">
                         {translatePlanetName(result.kp_sub_lord, language)}
                       </div>
@@ -1322,7 +1322,7 @@ export default function NakshatraCalculatorPage() {
                   <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 shadow-sm">
                     <Sparkles className="size-4 text-emerald-400" />
                     <div>
-                      <div className="text-[10px] text-slate-400 uppercase font-semibold">{ui.elapsedLabel}</div>
+                      <div className="text-3xs text-slate-400 uppercase font-semibold">{ui.elapsedLabel}</div>
                       <div className="text-sm font-bold text-emerald-300">
                         {toLocalizedDigits(result.nakshatra_elapsed_percentage, language)}%
                       </div>
@@ -1523,7 +1523,7 @@ export default function NakshatraCalculatorPage() {
                           }`}
                         >
                           {isNative && (
-                            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-bold text-[10px] uppercase tracking-wider shadow-sm flex items-center gap-1">
+                            <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-bold text-3xs uppercase tracking-wider shadow-sm flex items-center gap-1">
                               <Star className="size-2.5 fill-slate-950 text-slate-950" />
                               <span>{ui.nativePadaBadge}</span>
                             </div>
@@ -1538,7 +1538,7 @@ export default function NakshatraCalculatorPage() {
                               &ldquo;{p.namakshar}&rdquo;
                             </div>
 
-                            <div className="text-[11px] text-muted-foreground space-y-0.5 pt-1">
+                            <div className="text-2xs text-muted-foreground space-y-0.5 pt-1">
                               <div>
                                 {language === "bn" ? p.rashi_name_bn : language === "hi" ? p.rashi_name_hi : p.rashi_name_en}
                               </div>
@@ -1634,7 +1634,7 @@ export default function NakshatraCalculatorPage() {
                     <div className="col-span-2 rounded-2xl border border-amber-300 bg-amber-50/60 p-4">
                       <div className="mb-1 flex items-center justify-between">
                         <span className="text-xs font-medium uppercase text-muted-foreground">{ui.payaLabel}</span>
-                        <span className="rounded-md bg-amber-200/80 px-2 py-0.5 text-[10px] font-bold text-amber-900">
+                        <span className="rounded-md bg-amber-200/80 px-2 py-0.5 text-3xs font-bold text-amber-900">
                           {language === "bn" ? "লগ্ন সাপেক্ষে" : language === "hi" ? "लग्न अनुसार" : "House from Lagna"}
                         </span>
                       </div>
@@ -1642,7 +1642,7 @@ export default function NakshatraCalculatorPage() {
                         {result.paya?.value ?? result.avakahada.paya}
                       </div>
                       {result.paya?.is_disputed && result.paya.notice && (
-                        <p className="mt-1.5 text-[11px] leading-relaxed text-amber-800/90">
+                        <p className="mt-1.5 text-2xs leading-relaxed text-amber-800/90">
                           {result.paya.notice}
                         </p>
                       )}
@@ -2054,7 +2054,7 @@ export default function NakshatraCalculatorPage() {
                             {language === "bn" ? t.tara_name_bn : language === "hi" ? t.tara_name_hi : t.tara_name}
                           </span>
                           <span
-                            className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                            className={`text-3xs font-bold px-2 py-0.5 rounded-full ${
                               t.is_auspicious
                                 ? "bg-emerald-500/20 text-emerald-700 border border-emerald-500/30"
                                 : "bg-rose-500/20 text-rose-700 border border-rose-500/30"
@@ -2072,7 +2072,7 @@ export default function NakshatraCalculatorPage() {
                             : t.significance_en || t.significance}
                         </p>
 
-                        <div className="pt-2 border-t border-border/40 text-[11px] font-semibold text-foreground/80">
+                        <div className="pt-2 border-t border-border/40 text-2xs font-semibold text-foreground/80">
                           <span className="text-muted-foreground font-normal">
                             {language === "bn" ? "নক্ষত্রসমূহ: " : language === "hi" ? "नक्षत्र: " : "Stars: "}
                           </span>
@@ -2520,7 +2520,7 @@ export default function NakshatraCalculatorPage() {
 
           {/* Planetary Lord Filter Pills */}
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-[11px] font-bold text-stone-500 mr-1">
+            <span className="text-2xs font-bold text-stone-500 mr-1">
               {language === "bn" ? "অধিপতি গ্রহ:" : language === "hi" ? "स्वामी ग्रह:" : "Ruling Lord:"}
             </span>
             {[
@@ -2562,12 +2562,12 @@ export default function NakshatraCalculatorPage() {
                     <h4 className="text-base font-serif font-bold text-stone-900">
                       {n.name[language]}
                     </h4>
-                    <p className="text-[11px] text-stone-500 mt-0.5">
+                    <p className="text-2xs text-stone-500 mt-0.5">
                       {language === "bn" ? "রাশি বিস্তার:" : language === "hi" ? "राशि विस्तार:" : "Zodiac Span:"}{" "}
                       <span className="font-semibold text-stone-700">{n.rashi[language]}</span>
                     </p>
                   </div>
-                  <div className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-[11px] font-bold text-amber-900">
+                  <div className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 text-2xs font-bold text-amber-900">
                     <span>{n.lord[language]}</span>
                   </div>
                 </div>

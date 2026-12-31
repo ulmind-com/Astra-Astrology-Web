@@ -207,7 +207,7 @@ export function PrivateLinksManager() {
       <div className="relative overflow-hidden rounded-3xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-brand-500/5 to-amber-600/10 p-6 sm:p-7 shadow-xs">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 border border-amber-500/30 px-3 py-1 text-[11px] font-bold text-amber-900 dark:text-amber-200 uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 border border-amber-500/30 px-3 py-1 text-2xs font-bold text-amber-900 dark:text-amber-200 uppercase tracking-wider">
               <Sparkles className="size-3 text-amber-600 dark:text-amber-400" />
               <span>{isBn ? "ভিআইপি ও স্পেশাল ইনভাইট অথরিটি" : "VIP & Private Invite Authority"}</span>
             </div>
@@ -238,11 +238,11 @@ export function PrivateLinksManager() {
         {/* Quick Stats Strip */}
         <div className="mt-5 pt-4 border-t border-amber-500/20 grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
           <div className="rounded-xl bg-background/60 backdrop-blur-xs p-3 border border-border/60">
-            <span className="text-[11px] text-muted-foreground">{isBn ? "মোট লিংক" : "Total Links"}</span>
+            <span className="text-2xs text-muted-foreground">{isBn ? "মোট লিংক" : "Total Links"}</span>
             <p className="font-display font-bold text-base text-foreground mt-0.5">{allLinks.length}</p>
           </div>
           <div className="rounded-xl bg-emerald-500/10 p-3 border border-emerald-500/30">
-            <span className="text-[11px] text-emerald-800 dark:text-emerald-300 font-medium">
+            <span className="text-2xs text-emerald-800 dark:text-emerald-300 font-medium">
               {isBn ? "সক্রিয় লিংক" : "Active Links"}
             </span>
             <p className="font-display font-bold text-base text-emerald-700 dark:text-emerald-300 mt-0.5">
@@ -250,13 +250,13 @@ export function PrivateLinksManager() {
             </p>
           </div>
           <div className="rounded-xl bg-background/60 backdrop-blur-xs p-3 border border-border/60">
-            <span className="text-[11px] text-muted-foreground">{isBn ? "মোট ভিআইপি বুকিং" : "Total VIP Bookings"}</span>
+            <span className="text-2xs text-muted-foreground">{isBn ? "মোট ভিআইপি বুকিং" : "Total VIP Bookings"}</span>
             <p className="font-display font-bold text-base text-foreground mt-0.5">
               {allLinks.reduce((acc, curr) => acc + (curr.uses_count || 0), 0)}
             </p>
           </div>
           <div className="rounded-xl bg-background/60 backdrop-blur-xs p-3 border border-border/60">
-            <span className="text-[11px] text-muted-foreground">{isBn ? "পাসকোড সুরক্ষিত" : "PIN Protected"}</span>
+            <span className="text-2xs text-muted-foreground">{isBn ? "পাসকোড সুরক্ষিত" : "PIN Protected"}</span>
             <p className="font-display font-bold text-base text-amber-700 dark:text-amber-400 mt-0.5">
               {allLinks.filter((l) => l.has_passcode).length}
             </p>
@@ -331,7 +331,7 @@ export function PrivateLinksManager() {
                     <div className="flex flex-wrap items-center gap-2">
                       <span
                         className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider",
+                          "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-3xs font-bold uppercase tracking-wider",
                           isLive
                             ? "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30"
                             : isExhausted
@@ -353,19 +353,19 @@ export function PrivateLinksManager() {
                       </span>
 
                       {link.has_passcode ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-3xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full">
                           <Lock className="size-2.5 text-amber-600" />
                           <span>{isBn ? "পাসকোড সুরক্ষিত" : "PIN Protected"}</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground bg-surface-muted border border-border/60 px-2 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-3xs font-medium text-muted-foreground bg-surface-muted border border-border/60 px-2 py-0.5 rounded-full">
                           <Unlock className="size-2.5 text-muted-foreground" />
                           <span>{isBn ? "সরাসরি প্রবেশ" : "Direct Access"}</span>
                         </span>
                       )}
 
                       {link.is_tatkal && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-800 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-500/30">
+                        <span className="inline-flex items-center gap-1 text-3xs font-bold text-amber-800 dark:text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-500/30">
                           <Zap className="size-2.5 fill-amber-600 text-amber-600" />
                           <span>Tatkal</span>
                         </span>
@@ -431,10 +431,10 @@ export function PrivateLinksManager() {
                         </p>
                       )}
                       {link.client_email && (
-                        <p className="text-[11px] text-muted-foreground font-mono">{link.client_email}</p>
+                        <p className="text-2xs text-muted-foreground font-mono">{link.client_email}</p>
                       )}
                       {link.notes && (
-                        <p className="text-[11px] text-muted-foreground italic mt-1 bg-surface-muted/60 p-2 rounded-lg border border-border/40">
+                        <p className="text-2xs text-muted-foreground italic mt-1 bg-surface-muted/60 p-2 rounded-lg border border-border/40">
                           "{link.notes}"
                         </p>
                       )}
@@ -455,7 +455,7 @@ export function PrivateLinksManager() {
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] text-muted-foreground">
+                        <span className="text-2xs text-muted-foreground">
                           {isBn ? "ব্যবহার:" : "Quota:"}{" "}
                           <span className="font-semibold text-foreground">{link.uses_count}</span> /{" "}
                           <span className="font-semibold text-foreground">{link.max_uses}</span>{" "}
@@ -463,7 +463,7 @@ export function PrivateLinksManager() {
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-1 text-[11px] text-muted-foreground">
+                      <div className="flex items-center gap-1 text-2xs text-muted-foreground">
                         <Clock className="size-3 text-amber-600 shrink-0" />
                         <span>
                           {link.expires_at ? (
@@ -486,7 +486,7 @@ export function PrivateLinksManager() {
                         </span>
                       </div>
 
-                      <div className="text-[11px] font-mono text-muted-foreground/80 truncate max-w-full select-all">
+                      <div className="text-2xs font-mono text-muted-foreground/80 truncate max-w-full select-all">
                         {fullUrl}
                       </div>
                     </div>
@@ -634,7 +634,7 @@ export function PrivateLinksManager() {
             <div className="space-y-1.5">
               <label className="font-semibold text-foreground flex items-center justify-between">
                 <span>{isBn ? "সিক্রেট পিন / পাসকোড (ঐচ্ছিক)" : "Secret PIN / Passcode (Optional)"}</span>
-                <span className="text-[11px] text-muted-foreground font-normal">
+                <span className="text-2xs text-muted-foreground font-normal">
                   {isBn ? "ফাঁকা রাখলে সরাসরি প্রবেশযোগ্য" : "Leave blank for direct access"}
                 </span>
               </label>

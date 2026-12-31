@@ -93,7 +93,7 @@ export function RedFlagModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="rounded bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 tracking-wider uppercase">
+                <span className="rounded bg-red-600 text-white text-3xs font-bold px-2 py-0.5 tracking-wider uppercase">
                   Zero Tolerance
                 </span>
                 <span className="text-xs font-semibold text-red-600 dark:text-red-400">
@@ -121,7 +121,7 @@ export function RedFlagModal({
             <AlertTriangle className="size-4 shrink-0 text-red-600 dark:text-red-400 mt-0.5" />
             <div>
               <strong className="font-semibold">Astrologer Protection Protocol:</strong>
-              <p className="mt-0.5 text-red-700/90 dark:text-red-300/90 text-[11px]">
+              <p className="mt-0.5 text-red-700/90 dark:text-red-300/90 text-2xs">
                 Upon confirming this report, the live consultation room closes immediately. Your consultation escrow fee is <strong>100% captured as guaranteed earned compensation</strong>, an audit case is logged, and this client is permanently blocked from booking your schedule.
               </p>
             </div>

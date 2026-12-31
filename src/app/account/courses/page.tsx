@@ -57,13 +57,13 @@ export default function MyCoursesPage() {
         {enrollments && enrollments.length > 0 && (
           <div className="flex items-center gap-3">
             <div className="rounded-xl border border-border bg-surface px-3 py-1.5 text-center shadow-xs">
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+              <span className="text-3xs uppercase tracking-wider text-muted-foreground">
                 In Progress
               </span>
               <p className="text-sm font-bold text-brand-600">{inProgressCount}</p>
             </div>
             <div className="rounded-xl border border-border bg-surface px-3 py-1.5 text-center shadow-xs">
-              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+              <span className="text-3xs uppercase tracking-wider text-muted-foreground">
                 Completed
               </span>
               <p className="text-sm font-bold text-emerald-600">{completedCount}</p>
@@ -123,11 +123,11 @@ function EnrolledCourseCard({ item }: { item: CourseEnrollment }) {
               <div className="flex size-10 items-center justify-center rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 mb-1">
                 <span className="text-xl">☸</span>
               </div>
-              <span className="text-[10px] font-serif font-bold uppercase tracking-[1.5px] text-amber-300">DivinLink Gurukul</span>
+              <span className="text-3xs font-serif font-bold uppercase tracking-[1.5px] text-amber-300">DivinLink Gurukul</span>
             </div>
           )}
           {isCompleted && (
-            <div className="absolute right-2 top-2 rounded-md bg-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white shadow-xs">
+            <div className="absolute right-2 top-2 rounded-md bg-emerald-600 px-2 py-0.5 text-3xs font-bold text-white shadow-xs">
               COMPLETED
             </div>
           )}
@@ -143,11 +143,11 @@ function EnrolledCourseCard({ item }: { item: CourseEnrollment }) {
               </span>
               {item.expires_at ? (
                 item.is_expired ? (
-                  <span className="rounded-md bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-600 border border-rose-500/30">
+                  <span className="rounded-md bg-rose-500/10 px-2 py-0.5 text-3xs font-bold text-rose-600 border border-rose-500/30">
                     Expired on {new Date(item.expires_at).toLocaleDateString()}
                   </span>
                 ) : (
-                  <span className="rounded-md bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-400">
+                  <span className="rounded-md bg-amber-500/10 px-2 py-0.5 text-3xs font-semibold text-amber-700 dark:text-amber-400">
                     Valid until {new Date(item.expires_at).toLocaleDateString()}
                     {(() => {
                       const diffMs = new Date(item.expires_at).getTime() - Date.now();
@@ -157,7 +157,7 @@ function EnrolledCourseCard({ item }: { item: CourseEnrollment }) {
                   </span>
                 )
               ) : (
-                <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 text-3xs font-semibold text-emerald-700 dark:text-emerald-400">
                   Lifetime Access
                 </span>
               )}

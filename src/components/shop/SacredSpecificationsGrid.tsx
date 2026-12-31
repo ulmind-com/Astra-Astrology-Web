@@ -561,7 +561,7 @@ export function SacredSpecificationsGrid({
           </h3>
         </div>
 
-        <span className="self-start sm:self-center text-[11px] font-bold text-emerald-800 bg-emerald-100/80 border border-emerald-300 px-2.5 py-1 rounded-full flex items-center gap-1">
+        <span className="self-start sm:self-center text-2xs font-bold text-emerald-800 bg-emerald-100/80 border border-emerald-300 px-2.5 py-1 rounded-full flex items-center gap-1">
           <ShieldCheck className="size-3 text-emerald-600" />
           <span>{isBn ? "কাশী পণ্ডিত অনুমোদিত" : "Kashi Pandit Verified"}</span>
         </span>
@@ -574,7 +574,7 @@ export function SacredSpecificationsGrid({
         {/* Card 1: Ruling Planet & Devata (5 cols) */}
         <div className="md:col-span-5 rounded-2xl bg-white/90 border border-amber-200/80 p-3.5 space-y-3 shadow-2xs">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1">
+            <span className="text-3xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1">
               <Compass className="size-3 text-amber-600" />
               <span>{isBn ? "অধিপতি গ্রহ ও ইষ্টদেবতা" : "Ruling Planet & Deity"}</span>
             </span>
@@ -593,7 +593,7 @@ export function SacredSpecificationsGrid({
             </p>
           </div>
 
-          <div className="rounded-xl bg-stone-50 border border-stone-200/80 p-2 text-[11px] text-stone-600 space-y-1">
+          <div className="rounded-xl bg-stone-50 border border-stone-200/80 p-2 text-2xs text-stone-600 space-y-1">
             <div className="flex justify-between">
               <span className="text-stone-400">{isBn ? "চক্রের অবস্থান:" : "Chakra:"}</span>
               <span className="font-bold text-stone-800">{isBn ? harmonyData.chakraBn : harmonyData.chakraEn}</span>
@@ -611,7 +611,7 @@ export function SacredSpecificationsGrid({
           <div className="pointer-events-none absolute -right-6 -bottom-6 size-24 rounded-full bg-amber-500/20 blur-xl" />
 
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-bold text-amber-300 uppercase tracking-widest flex items-center gap-1.5">
+            <span className="text-3xs font-bold text-amber-300 uppercase tracking-widest flex items-center gap-1.5">
               <Flame className="size-3.5 text-amber-400 animate-pulse" />
               <span>{isBn ? "পবিত্র বীজ মন্ত্র ও উচ্চারণ গাইড" : "Sacred Beej Mantra & Chanting Audio"}</span>
             </span>
@@ -620,7 +620,7 @@ export function SacredSpecificationsGrid({
             <button
               type="button"
               onClick={() => setShowJapaModal(true)}
-              className="text-[11px] font-bold text-amber-200 hover:text-white bg-white/10 hover:bg-white/15 px-2.5 py-1 rounded-lg border border-amber-400/30 transition-colors flex items-center gap-1"
+              className="text-2xs font-bold text-amber-200 hover:text-white bg-white/10 hover:bg-white/15 px-2.5 py-1 rounded-lg border border-amber-400/30 transition-colors flex items-center gap-1"
             >
               <span>{isBn ? `জপ: ${japaCount}/১০৮` : `Japa: ${japaCount}/108`}</span>
             </button>
@@ -632,7 +632,7 @@ export function SacredSpecificationsGrid({
               <p className="font-serif text-lg sm:text-2xl font-black text-amber-200 tracking-wide">
                 {effectiveMantra}
               </p>
-              <p className="text-[11px] text-stone-300 font-sans">
+              <p className="text-2xs text-stone-300 font-sans">
                 {isBn
                   ? "ধারণকালে ১০৮ বার পাঠে রুদ্রাক্ষের শক্তি পূর্ণরূপে জাগ্রত হয়।"
                   : "Chanting 108 times awakens the consecration matrix."}
@@ -655,7 +655,7 @@ export function SacredSpecificationsGrid({
           </div>
 
           {/* Waveform Animation & Instruction Footer */}
-          <div className="flex items-center justify-between text-[11px] text-amber-200/80 pt-1">
+          <div className="flex items-center justify-between text-2xs text-amber-200/80 pt-1">
             <div className="flex items-center gap-2">
               {isPlayingAudio ? (
                 <div className="flex items-center gap-1">
@@ -677,7 +677,7 @@ export function SacredSpecificationsGrid({
               )}
             </div>
 
-            <span className="text-stone-400 text-[10px]">
+            <span className="text-stone-400 text-3xs">
               {isBn ? "৪৩২ Hz টেম্পল বেল টিউনিং" : "432 Hz Sacred Tone"}
             </span>
           </div>
@@ -698,7 +698,7 @@ export function SacredSpecificationsGrid({
                   : `Planetary Harmony Meter (${harmonyData.nameEn})`}
               </span>
             </h4>
-            <p className="text-[11px] text-stone-500">
+            <p className="text-2xs text-stone-500">
               {isBn
                 ? "রুদ্রাক্ষ ধারণের পূর্বে জন্মকুণ্ডলীর সাধারণ ভাইব্রেশন বনাম ধারণের পর শুভ শক্তি বৃদ্ধির চিত্র:"
                 : "Baseline astrological vibration vs Post-consecration energized aura strength:"}
@@ -717,13 +717,13 @@ export function SacredSpecificationsGrid({
             <span className="text-rose-700 flex items-center gap-1">
               <span className="size-2 rounded-full bg-rose-500" />
               <span>{isBn ? "ন্যাচারাল ভাইব্রেশন:" : "Natural Baseline:"} {harmonyData.naturalVibration}%</span>
-              <span className="text-[10px] text-stone-400 font-normal">({isBn ? "দুর্বল অবস্থা" : "Afflicted"})</span>
+              <span className="text-3xs text-stone-400 font-normal">({isBn ? "দুর্বল অবস্থা" : "Afflicted"})</span>
             </span>
 
             <span className="text-emerald-700 flex items-center gap-1">
               <span className="size-2 rounded-full bg-emerald-500" />
               <span>{isBn ? "ধারণের পর শুভ প্রভাব:" : "Energized Aura:"} {harmonyData.remedyVibration}%</span>
-              <span className="text-[10px] text-stone-500 font-normal">({isBn ? "সর্বোচ্চ শুভত্ব" : "Optimal Peak"})</span>
+              <span className="text-3xs text-stone-500 font-normal">({isBn ? "সর্বোচ্চ শুভত্ব" : "Optimal Peak"})</span>
             </span>
           </div>
 
@@ -753,7 +753,7 @@ export function SacredSpecificationsGrid({
           </div>
 
           {/* Scriptural Context Note */}
-          <p className="text-[11px] text-stone-600 leading-relaxed bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/60 font-medium">
+          <p className="text-2xs text-stone-600 leading-relaxed bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/60 font-medium">
             <span className="font-bold text-amber-900 mr-1">🕉️ {isBn ? "শাস্ত্রীয় ব্যাখ্যা:" : "Vedic Rationale:"}</span>
             {isBn ? harmonyData.scripturalQuoteBn : harmonyData.scripturalQuoteEn}
           </p>
@@ -770,14 +770,14 @@ export function SacredSpecificationsGrid({
               <Zap className="size-4 text-amber-600" />
               <span>{isBn ? "উপযুক্ত রাশি ও লগ্ন নির্বাচন (Zodiac Affinity)" : "Zodiac Signs & Cosmic Compatibility"}</span>
             </h4>
-            <p className="text-[11px] text-stone-500">
+            <p className="text-2xs text-stone-500">
               {isBn
                 ? "রাশির উপর ক্লিক করে জেনে নিন কেন এই প্রতিকারটি আপনার জন্য সর্বশ্রেষ্ঠ ফলদায়ী:"
                 : "Click or tap any zodiac sign to see its detailed Vedic compatibility:"}
             </p>
           </div>
 
-          <div className="self-start sm:self-center inline-flex items-center gap-1 text-[11px] text-stone-600 bg-white px-2.5 py-0.5 rounded-full border border-stone-200">
+          <div className="self-start sm:self-center inline-flex items-center gap-1 text-2xs text-stone-600 bg-white px-2.5 py-0.5 rounded-full border border-stone-200">
             <CheckCircle2 className="size-3 text-emerald-600" />
             <span>{isBn ? "সকল রাশি ও লগ্নে ১০০% নিরাপদ" : "100% Safe for All Signs"}</span>
           </div>
@@ -808,7 +808,7 @@ export function SacredSpecificationsGrid({
                   </span>
                   {recommended && (
                     <span
-                      className={`text-[9px] font-black px-1.5 py-0.5 rounded-full ${
+                      className={`text-4xs font-black px-1.5 py-0.5 rounded-full ${
                         isSelected
                           ? "bg-amber-800 text-amber-200"
                           : "bg-emerald-100 text-emerald-800 border border-emerald-200"
@@ -823,13 +823,13 @@ export function SacredSpecificationsGrid({
                   <p className={`font-bold text-xs truncate ${isSelected ? "text-white" : "text-stone-900"}`}>
                     {isBn ? rashi.nameBn : rashi.nameEn.split(" ")[0]}
                   </p>
-                  <p className={`text-[10px] truncate ${isSelected ? "text-amber-100" : "text-stone-500"}`}>
+                  <p className={`text-3xs truncate ${isSelected ? "text-amber-100" : "text-stone-500"}`}>
                     {isBn ? rashi.elementBn : rashi.elementEn}
                   </p>
                 </div>
 
                 <span
-                  className={`mt-1 text-[9px] font-semibold flex items-center gap-0.5 ${
+                  className={`mt-1 text-4xs font-semibold flex items-center gap-0.5 ${
                     isSelected ? "text-amber-100" : "text-amber-700 group-hover:text-amber-900"
                   }`}
                 >
@@ -860,7 +860,7 @@ export function SacredSpecificationsGrid({
                 <h5 className="font-bold text-sm text-stone-900">
                   {isBn ? `${selectedRashi.nameBn} রাশির জন্য কেন এটি সর্বশ্রেষ্ঠ?` : `Why it's best for ${selectedRashi.nameEn}?`}
                 </h5>
-                <p className="text-[11px] text-stone-500">
+                <p className="text-2xs text-stone-500">
                   {isBn ? `অধিপতি গ্রহ: ${selectedRashi.lordBn} • তত্ত্ব: ${selectedRashi.elementBn}` : `Lord: ${selectedRashi.lordEn} • Element: ${selectedRashi.elementEn}`}
                 </p>
               </div>
@@ -870,7 +870,7 @@ export function SacredSpecificationsGrid({
               {isBn ? selectedRashi.whyBestBn : selectedRashi.whyBestEn}
             </p>
 
-            <div className="flex items-center justify-between text-[11px] text-stone-500 pt-1">
+            <div className="flex items-center justify-between text-2xs text-stone-500 pt-1">
               <span className="text-emerald-700 font-bold flex items-center gap-1">
                 <CheckCircle2 className="size-3.5 text-emerald-600" />
                 <span>{isBn ? "প্রভাব অনুকূলতা: " : "Cosmic Match: "} {selectedRashi.compatibilityScore}%</span>
@@ -916,9 +916,9 @@ export function SacredSpecificationsGrid({
                 className="size-28 rounded-full border-4 border-amber-400/80 bg-gradient-to-br from-amber-500/20 to-black flex flex-col items-center justify-center mx-auto hover:scale-105 active:scale-95 transition-transform cursor-pointer shadow-lg shadow-amber-500/20"
               >
                 <span className="font-mono text-3xl font-black text-amber-300">{japaCount}</span>
-                <span className="text-[10px] uppercase font-bold text-stone-400">/ ১০৮ জপ</span>
+                <span className="text-3xs uppercase font-bold text-stone-400">/ ১০৮ জপ</span>
               </button>
-              <p className="text-[11px] text-stone-400">
+              <p className="text-2xs text-stone-400">
                 {isBn ? "প্রতিটি জপ শেষে গোল বৃত্তটিতে ট্যাপ করুন" : "Tap circle after each mantra chant"}
               </p>
             </div>

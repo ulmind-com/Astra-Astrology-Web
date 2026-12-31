@@ -88,7 +88,7 @@ export function TarotReadingDetail({
               {reading.predicted_timeframe || (language === "bn" ? "আসন্ন ৩-৬ মাসের মধ্যে" : "Within 3-6 months")}
             </p>
           </div>
-          <p className="text-[11px] text-slate-500 mt-2 font-medium">
+          <p className="text-2xs text-slate-500 mt-2 font-medium">
             {language === "bn"
               ? "তত্ত্বগত গতিপ্রবাহ ও মহাজাগতিক গোচর অনুসারে নিরূপিত"
               : language === "hi"
@@ -143,7 +143,7 @@ export function TarotReadingDetail({
               <span className="text-amber-800">{reading.auspicious_color || "সোনালী হলুদ"}</span>
             </p>
           </div>
-          <p className="text-[11px] text-slate-500 mt-2 font-medium">
+          <p className="text-2xs text-slate-500 mt-2 font-medium">
             {language === "bn"
               ? "সংশ্লিষ্ট শুভ দিনে গুরুত্বপূর্ণ পদক্ষেপ নিন"
               : language === "hi"
@@ -237,7 +237,7 @@ export function TarotReadingDetail({
               <strong className="text-amber-800">{dominantElemLocalized}</strong>
             </span>
             {reading.space_akasha_percentage != null && reading.space_akasha_percentage > 0 && (
-              <span className="text-[11px] bg-white/85 text-purple-900 border border-purple-200 px-2 py-0.5 rounded-full">
+              <span className="text-2xs bg-white/85 text-purple-900 border border-purple-200 px-2 py-0.5 rounded-full">
                 {language === "bn"
                   ? `আকাশ তত্ত্ব: ${reading.space_akasha_percentage}%`
                   : language === "hi"
@@ -484,12 +484,12 @@ export function TarotReadingDetail({
                       </span>
                     )}
                     {cardDetail.archetype_tag && (
-                      <span className="text-[11px] font-bold text-amber-950 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-full">
+                      <span className="text-2xs font-bold text-amber-950 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-full">
                         {cardDetail.archetype_tag}
                       </span>
                     )}
                     {cardDetail.space_element && (
-                      <span className="text-[11px] font-semibold text-purple-900 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full">
+                      <span className="text-2xs font-semibold text-purple-900 bg-purple-50 border border-purple-200 px-2 py-0.5 rounded-full">
                         {cardDetail.space_element}
                       </span>
                     )}
@@ -514,7 +514,7 @@ export function TarotReadingDetail({
                   )}
 
                   {(cardDetail.decan || cardDetail.western_dates || cardDetail.elemental_dignity) && (
-                    <div className="flex flex-wrap gap-1.5 mb-2.5 text-[11px]">
+                    <div className="flex flex-wrap gap-1.5 mb-2.5 text-2xs">
                       {cardDetail.decan != null && (
                         <span className="font-semibold text-stone-700 bg-stone-100 border border-stone-200 px-2 py-0.5 rounded-md">
                           Decan {cardDetail.decan}
@@ -571,7 +571,7 @@ export function TarotReadingDetail({
                         {cardDetail.symbols.map((sym, sIdx) => (
                           <span
                             key={sIdx}
-                            className="bg-white border border-slate-200 px-2 py-0.5 rounded text-[11px] text-slate-700"
+                            className="bg-white border border-slate-200 px-2 py-0.5 rounded text-2xs text-slate-700"
                           >
                             • {sym}
                           </span>
@@ -590,7 +590,7 @@ export function TarotReadingDetail({
                         {cardDetail.professions.map((prof, pIdx) => (
                           <span
                             key={pIdx}
-                            className="bg-white/80 border border-emerald-200 px-2 py-0.5 rounded text-[11px] text-emerald-900 font-medium"
+                            className="bg-white/80 border border-emerald-200 px-2 py-0.5 rounded text-2xs text-emerald-900 font-medium"
                           >
                             {prof}
                           </span>
@@ -621,7 +621,7 @@ export function TarotReadingDetail({
                     {cardDetail.keywords.map((kw, kIdx) => (
                       <span
                         key={kIdx}
-                        className="text-[11px] font-semibold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md shadow-2xs"
+                        className="text-2xs font-semibold text-slate-600 bg-white border border-slate-200 px-2.5 py-0.5 rounded-md shadow-2xs"
                       >
                         #{kw}
                       </span>

@@ -140,7 +140,7 @@ function TrendingSidebar({
       <div className="lg:sticky lg:top-6 rounded-3xl border border-amber-500/30 bg-white/95 backdrop-blur-md p-5 shadow-xl shadow-amber-900/10">
         <div className="flex items-center justify-between pb-3.5 border-b border-amber-500/20">
           <div>
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-amber-700">
+            <span className="inline-flex items-center gap-1.5 text-3xs font-black uppercase tracking-widest text-amber-700">
               <Flame className="size-3 text-orange-500 fill-orange-500" />
               {copy.now}
             </span>
@@ -172,7 +172,7 @@ function TrendingSidebar({
                   {/* Rank Medallion */}
                   <span
                     className={cn(
-                      "flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-black shadow-xs",
+                      "flex size-6 shrink-0 items-center justify-center rounded-full text-2xs font-black shadow-xs",
                       rank === 1
                         ? "bg-gradient-to-tr from-amber-500 to-yellow-300 text-stone-950 ring-2 ring-amber-400/40"
                         : rank === 2
@@ -207,12 +207,12 @@ function TrendingSidebar({
                   <div className="min-w-0 flex-1">
                     <Link
                       href={href}
-                      className="block truncate text-xs sm:text-sm font-black text-stone-900 transition-colors hover:text-amber-700"
+                      className="line-clamp-2 leading-snug text-xs sm:text-sm font-black text-stone-900 transition-colors hover:text-amber-700"
                     >
                       {a.display_name}
                     </Link>
-                    {skills && <p className="truncate text-[10px] text-stone-500 font-medium">{skills}</p>}
-                    <p className="mt-0.5 flex items-center gap-1 text-[11px] font-black text-stone-900">
+                    {skills && <p className="line-clamp-2 text-3xs text-stone-500 font-medium">{skills}</p>}
+                    <p className="mt-0.5 flex items-center gap-1 text-2xs font-black text-stone-900">
                       <Star className="size-3 fill-amber-400 text-amber-500 shrink-0" />
                       <span className="tabular-nums">{rating}</span>
                       <span className="font-normal text-stone-500">· {formatCoins(price)}/m</span>
@@ -229,7 +229,7 @@ function TrendingSidebar({
                   ) : (
                     <Link
                       href={href}
-                      className="shrink-0 rounded-full border border-stone-200 bg-stone-100 px-2.5 py-1 text-[11px] font-semibold text-stone-600 hover:bg-stone-200 transition-colors"
+                      className="shrink-0 rounded-full border border-stone-200 bg-stone-100 px-2.5 py-1 text-2xs font-semibold text-stone-600 hover:bg-stone-200 transition-colors"
                     >
                       {language === "bn" ? "প্রোফাইল" : language === "hi" ? "प्रोफ़ाइल" : "Profile"}
                     </Link>
@@ -241,7 +241,7 @@ function TrendingSidebar({
         </ul>
 
         {/* Guarantee Footer */}
-        <div className="mt-4 pt-3.5 border-t border-amber-500/20 flex items-center justify-center gap-1.5 text-[11px] font-bold text-amber-950">
+        <div className="mt-4 pt-3.5 border-t border-amber-500/20 flex items-center justify-center gap-1.5 text-2xs font-bold text-amber-950">
           <ShieldCheck className="size-4 text-emerald-600 shrink-0" />
           <span>{copy.guarantee}</span>
         </div>

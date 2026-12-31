@@ -121,7 +121,7 @@ export default function MyPujaBookingsPage() {
                     </span>
                     <Badge
                       tone="neutral"
-                      className={`text-[10px] font-bold ${
+                      className={`text-3xs font-bold ${
                         isLive
                           ? "bg-emerald-100 text-emerald-900 border-emerald-300 animate-pulse"
                           : "bg-stone-100 text-stone-600 border-stone-200"

@@ -334,12 +334,12 @@ export function ReportProductView({ slug }: { slug: string }) {
           <div>
             <div className="mb-2 flex flex-wrap gap-2">
               {depthBadge && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-0.5 text-[11px] font-bold text-amber-900">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-0.5 text-2xs font-bold text-amber-900">
                   <Sparkles className="size-3" />
                   {depthBadge}
                 </span>
               )}
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-0.5 text-[11px] font-semibold text-emerald-800">
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-3 py-0.5 text-2xs font-semibold text-emerald-800">
                 <CheckCircle2 className="size-3" />
                 {ui.instantPdfBadge}
               </span>
@@ -493,7 +493,7 @@ export function ReportProductView({ slug }: { slug: string }) {
                   onChange={(e) => setDraft((d) => ({ ...d, email: e.target.value }))}
                   className="w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm focus:border-amber-500 focus:outline-hidden"
                 />
-                <p className="mt-1 text-[11px] text-stone-500">{ui.emailNote}</p>
+                <p className="mt-1 text-2xs text-stone-500">{ui.emailNote}</p>
               </div>
             )}
             {coinMode && (
@@ -508,7 +508,7 @@ export function ReportProductView({ slug }: { slug: string }) {
                     )}
                   </p>
                 )}
-                <p className="mt-0.5 text-[11px] text-stone-500">{ui.coinsNote}</p>
+                <p className="mt-0.5 text-2xs text-stone-500">{ui.coinsNote}</p>
               </div>
             )}
             <button

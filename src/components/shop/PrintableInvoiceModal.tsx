@@ -77,7 +77,7 @@ export function PrintableInvoiceModal({
                 <span>{isBn ? "অফিসিয়াল চালান ও ইনভয়েস" : "Official Invoice & Packing Slip"}</span>
                 <span className="text-xs font-mono font-normal text-stone-500">#{orderNumber}</span>
               </h3>
-              <p className="text-[11px] text-stone-500">
+              <p className="text-2xs text-stone-500">
                 {invoice?.invoice_mode || "Retail Invoice / Bill of Supply"}
               </p>
             </div>
@@ -154,7 +154,7 @@ export function PrintableInvoiceModal({
                     <h1 className="text-base font-serif tracking-wide text-stone-900 font-bold uppercase">
                       {invoice.seller.trade_name || "DivinLink"}
                     </h1>
-                    <p className="text-[10px] tracking-widest uppercase text-[#9e7a20] font-semibold">
+                    <p className="text-3xs tracking-widest uppercase text-[#9e7a20] font-semibold">
                       Vedic Sanatan Seva
                     </p>
                   </div>
@@ -165,7 +165,7 @@ export function PrintableInvoiceModal({
                   <h2 className="text-2xl sm:text-3xl font-serif tracking-wider text-stone-900 font-semibold uppercase">
                     INVOICE
                   </h2>
-                  <p className="text-[10px] tracking-wider uppercase text-stone-500 font-medium">
+                  <p className="text-3xs tracking-wider uppercase text-stone-500 font-medium">
                     {invoice.invoice_mode}
                   </p>
                 </div>
@@ -175,7 +175,7 @@ export function PrintableInvoiceModal({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-xs">
                 {/* Left: BILLED TO */}
                 <div className="space-y-1">
-                  <div className="text-[11px] font-bold tracking-wider text-stone-900 uppercase">
+                  <div className="text-2xs font-bold tracking-wider text-stone-900 uppercase">
                     BILLED TO:
                   </div>
                   <div className="font-semibold text-stone-900 text-sm">{invoice.buyer.name}</div>
@@ -184,14 +184,14 @@ export function PrintableInvoiceModal({
                     <br />
                     {invoice.buyer.city}, {invoice.buyer.state} - {invoice.buyer.pincode}
                   </div>
-                  <div className="text-stone-500 text-[11px]">Phone: {invoice.buyer.phone}</div>
+                  <div className="text-stone-500 text-2xs">Phone: {invoice.buyer.phone}</div>
                   {invoice.buyer.gotra && (
-                    <div className="text-[#9e7a20] text-[11px] font-medium pt-0.5">
+                    <div className="text-[#9e7a20] text-2xs font-medium pt-0.5">
                       Gotra: {invoice.buyer.gotra}
                     </div>
                   )}
                   {invoice.buyer.sankalpa && (
-                    <div className="text-stone-500 text-[11px] italic">
+                    <div className="text-stone-500 text-2xs italic">
                       Sankalpa: "{invoice.buyer.sankalpa}"
                     </div>
                   )}
@@ -200,19 +200,19 @@ export function PrintableInvoiceModal({
                 {/* Right: Invoice Metadata */}
                 <div className="space-y-1.5 sm:text-right">
                   <div>
-                    <span className="text-stone-500 text-[11px]">Invoice No. </span>
+                    <span className="text-stone-500 text-2xs">Invoice No. </span>
                     <span className="font-bold text-stone-900 font-mono">{invoice.invoice_number}</span>
                   </div>
                   <div>
-                    <span className="text-stone-500 text-[11px]">Order ID: </span>
+                    <span className="text-stone-500 text-2xs">Order ID: </span>
                     <span className="font-bold text-stone-800 font-mono">#{invoice.order_id}</span>
                   </div>
                   <div>
-                    <span className="text-stone-500 text-[11px]">Invoice Date: </span>
+                    <span className="text-stone-500 text-2xs">Invoice Date: </span>
                     <span className="font-semibold text-stone-800">{invoice.invoice_date}</span>
                   </div>
                   <div className="pt-1">
-                    <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full text-3xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
                       Payment: {invoice.payment_method === "razorpay" ? "Prepaid Online" : "Cash on Delivery"} • {invoice.payment_status.toUpperCase()}
                     </span>
                   </div>
@@ -223,7 +223,7 @@ export function PrintableInvoiceModal({
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left border-collapse">
                   <thead>
-                    <tr className="border-b-2 border-stone-900 text-stone-900 text-[11px] font-bold uppercase tracking-wider">
+                    <tr className="border-b-2 border-stone-900 text-stone-900 text-2xs font-bold uppercase tracking-wider">
                       <th className="py-2.5 pr-2">Item</th>
                       <th className="py-2.5 px-3 text-center">Quantity</th>
                       <th className="py-2.5 px-3 text-right">Unit Price</th>
@@ -239,12 +239,12 @@ export function PrintableInvoiceModal({
                             <span>{item.title}</span>
                           </div>
                           {item.energization && (
-                            <div className="text-[10px] text-[#9e7a20] font-medium">
+                            <div className="text-3xs text-[#9e7a20] font-medium">
                               ✨ {item.energization}
                             </div>
                           )}
                           {item.sku && (
-                            <div className="text-[9px] font-mono text-stone-400">
+                            <div className="text-4xs font-mono text-stone-400">
                               SKU: {item.sku}
                             </div>
                           )}
@@ -319,14 +319,14 @@ export function PrintableInvoiceModal({
               </div>
 
               {/* Bottom Footer: PAYMENT INFORMATION & SOLD BY */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-[#e5dec9] text-[11px] text-stone-600">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-[#e5dec9] text-2xs text-stone-600">
                 <div className="space-y-1">
-                  <div className="font-bold text-stone-900 uppercase tracking-wider text-[10px]">
+                  <div className="font-bold text-stone-900 uppercase tracking-wider text-3xs">
                     PAYMENT INFORMATION
                   </div>
                   <div>Payment Method: {invoice.payment_method === "razorpay" ? "Online Razorpay / UPI / Card" : "Cash on Delivery"}</div>
                   <div>Payment Status: {invoice.payment_status.toUpperCase()}</div>
-                  <div className="text-[10px] text-stone-500 pt-1">
+                  <div className="text-3xs text-stone-500 pt-1">
                     {invoice.seller.is_gst_registered
                       ? `GSTIN: ${invoice.seller.gstin} | State Code: ${invoice.seller.state_code}`
                       : "Operating under Statutory Exemption (Sec 22/24 CGST Act, 0% Tax)"}
@@ -340,10 +340,10 @@ export function PrintableInvoiceModal({
                   <div className="text-stone-600 leading-tight">
                     {invoice.seller.address}
                   </div>
-                  <div className="text-stone-500 text-[10px]">
+                  <div className="text-stone-500 text-3xs">
                     Dispatch State: {invoice.seller.state} ({invoice.seller.state_code})
                   </div>
-                  <div className="text-stone-500 text-[10px]">
+                  <div className="text-stone-500 text-3xs">
                     {invoice.seller.phone} • {invoice.seller.email}
                   </div>
                 </div>
@@ -354,7 +354,7 @@ export function PrintableInvoiceModal({
 
         {/* Modal Bottom Bar */}
         <div className="px-5 py-3 border-t border-stone-200 bg-white flex items-center justify-between shrink-0">
-          <span className="text-[11px] text-stone-500 hidden sm:inline">
+          <span className="text-2xs text-stone-500 hidden sm:inline">
             A4 Standard Printable Packing Slip & Tax/Retail Invoice
           </span>
           <div className="flex items-center gap-2 ml-auto">

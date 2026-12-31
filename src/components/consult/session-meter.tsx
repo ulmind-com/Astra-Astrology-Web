@@ -34,7 +34,7 @@ function Cell({
     <div className="min-w-0">
       <p
         className={cn(
-          "text-[10px] uppercase tracking-wide",
+          "text-3xs uppercase tracking-wide",
           onDark ? "text-ink-500" : "text-muted-foreground",
         )}
       >
@@ -232,7 +232,7 @@ function ExtendModal({
               className="rounded-xl border border-border px-2 py-3 text-center transition-colors hover:border-brand-500/50 hover:bg-brand-100 disabled:opacity-50 dark:hover:bg-brand-100"
             >
               <span className="block text-base font-semibold">+{m}</span>
-              <span className="block text-[11px] text-muted-foreground">
+              <span className="block text-2xs text-muted-foreground">
                 {m * billing.coins_per_minute} {coinWord(m * billing.coins_per_minute)}
               </span>
             </button>

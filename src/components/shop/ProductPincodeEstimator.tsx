@@ -185,7 +185,7 @@ export function ProductPincodeEstimator({
           <button
             type="button"
             onClick={() => setIsEditing(true)}
-            className="text-[11px] font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer shrink-0"
+            className="text-2xs font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer shrink-0"
           >
             {isBn ? "পরিবর্তন করুন" : "Change"}
           </button>
@@ -253,7 +253,7 @@ export function ProductPincodeEstimator({
 
           {/* Quick city tags */}
           <div className="flex items-center gap-1.5 flex-wrap pt-0.5">
-            <span className="text-[10px] text-stone-500 font-medium">
+            <span className="text-3xs text-stone-500 font-medium">
               {isBn ? "জনপ্রিয়:" : "Quick:"}
             </span>
             {POPULAR_PINCODES.map((item) => (
@@ -261,7 +261,7 @@ export function ProductPincodeEstimator({
                 key={item.code}
                 type="button"
                 onClick={() => handleQuickSelect(item.code)}
-                className="text-[10px] px-2 py-0.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-amber-50 hover:border-amber-300 text-stone-600 hover:text-amber-900 transition-all cursor-pointer"
+                className="text-3xs px-2 py-0.5 rounded-lg border border-stone-200 bg-stone-50 hover:bg-amber-50 hover:border-amber-300 text-stone-600 hover:text-amber-900 transition-all cursor-pointer"
               >
                 {isBn ? item.city_bn : item.city_en}
               </button>
@@ -271,7 +271,7 @@ export function ProductPincodeEstimator({
           {error && (
             <div className="flex items-center gap-1.5 p-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs animate-in fade-in">
               <AlertCircle className="size-3.5 shrink-0" />
-              <p className="text-[11px] font-medium">{error}</p>
+              <p className="text-2xs font-medium">{error}</p>
             </div>
           )}
         </div>
@@ -311,7 +311,7 @@ export function ProductPincodeEstimator({
                   )}
                 </div>
 
-                <div className="text-[11px] text-stone-600 flex items-center gap-2 flex-wrap">
+                <div className="text-2xs text-stone-600 flex items-center gap-2 flex-wrap">
                   <span className="font-mono font-medium text-stone-500">PIN: {result.pincode}</span>
                   <span>•</span>
                   <span>{result.state}</span>
@@ -325,7 +325,7 @@ export function ProductPincodeEstimator({
           </div>
 
           {/* Trust Value Badges Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-2xs">
             {/* Free Delivery */}
             <div className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white p-2">
               <Check className="size-3.5 text-emerald-600 shrink-0" />
@@ -372,7 +372,7 @@ export function ProductPincodeEstimator({
           <button
             type="button"
             onClick={() => setShowDetails(!showDetails)}
-            className="w-full flex items-center justify-between text-[11px] font-semibold text-stone-600 hover:text-stone-900 pt-1 border-t border-stone-200/80 cursor-pointer transition-colors"
+            className="w-full flex items-center justify-between text-2xs font-semibold text-stone-600 hover:text-stone-900 pt-1 border-t border-stone-200/80 cursor-pointer transition-colors"
           >
             <span className="flex items-center gap-1.5">
               <Sparkles className="size-3 text-amber-600" />
@@ -389,7 +389,7 @@ export function ProductPincodeEstimator({
                   <span className="font-bold text-stone-900">
                     {isBn ? "ধাপ ১: কাশীর ঘাটে বৈদিক অভিষেক (আজ)" : "Step 1: Kashi Consecration (Today)"}
                   </span>
-                  <p className="text-[11px] text-stone-600">
+                  <p className="text-2xs text-stone-600">
                     {isBn
                       ? "পবিত্র গঙ্গাজল ও পঞ্চামৃতে আপনার নাম-গোত্রে সংকল্প পাঠ এবং প্রামাণ্য ল্যাব সিলমোহর।"
                       : "Consecrated with Holy Ganga Jal & personalized Sankalpa in your name & Gotra."}
@@ -403,7 +403,7 @@ export function ProductPincodeEstimator({
                   <span className="font-bold text-stone-900">
                     {isBn ? "ধাপ ২: এয়ার এক্সপ্রেস পরিবহন (আগামীকাল)" : "Step 2: Express Air Cargo (Tomorrow)"}
                   </span>
-                  <p className="text-[11px] text-stone-600">
+                  <p className="text-2xs text-stone-600">
                     {isBn
                       ? "বারাণসী বিমানবন্দর হয়ে প্রিমিয়াম সুরক্ষিত প্যাকেটে দ্রুত প্রেরণ।"
                       : "Tamper-proof insured air cargo packaging from Varanasi hub."}
@@ -417,7 +417,7 @@ export function ProductPincodeEstimator({
                   <span className="font-bold text-stone-900">
                     {isBn ? "ধাপ ৩: দোরগোড়ায় ডেলিভারি ও উপহার" : "Step 3: Doorstep Delivery & Free Gift"}
                   </span>
-                  <p className="text-[11px] text-stone-600">
+                  <p className="text-2xs text-stone-600">
                     {isBn
                       ? `বিনামূল্যে ${freeGiftTitle} (মূল্য ₹${freeGiftValue}) এবং ₹${cashbackCoins} ক্যাশব্যাক পয়েন্ট।`
                       : `Includes complimentary ${freeGiftTitle} (Value ₹${freeGiftValue}) + ₹${cashbackCoins} Divine Coins.`}

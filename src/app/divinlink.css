@@ -150,7 +150,7 @@ html.dl-page-in body > *:not(.dl-cursor):not([data-sonner-toaster]):not(header) 
   align-items: center;
   gap: 4px;
   padding: 8px 0;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: inherit;
   white-space: nowrap;
@@ -230,7 +230,7 @@ html.dl-page-in body > *:not(.dl-cursor):not([data-sonner-toaster]):not(header) 
   border-radius: 6px;
   background: #1d1a1c;
   color: #fff;
-  font-size: 8.5px;
+  font-size: 10.5px;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -291,7 +291,7 @@ html.dl-page-in body > *:not(.dl-cursor):not([data-sonner-toaster]):not(header) 
   border-radius: 999px;
   background: #f39419;
   color: #fff;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 10px 24px -12px rgba(243, 148, 25, 0.85);
@@ -322,7 +322,7 @@ html.dl-page-in body > *:not(.dl-cursor):not([data-sonner-toaster]):not(header) 
   border-radius: 9px;
   background: #ff4d5e;
   color: #fff;
-  font-size: 10px;
+  font-size: 11.5px;
   font-weight: 800;
 }
 
@@ -356,7 +356,7 @@ html.dl-page-in body > *:not(.dl-cursor):not([data-sonner-toaster]):not(header) 
   padding: 10px 12px;
   border-radius: 12px;
   color: #1d1a1c;
-  font-size: 13.5px;
+  font-size: 15px;
   font-weight: 500;
   text-align: left;
   transition: background-color 0.25s ease;
@@ -414,7 +414,7 @@ html.dl-page-in body > *:not(.dl-cursor):not([data-sonner-toaster]):not(header) 
   }
 
   .dl-site-link {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .dl-site-divider {
@@ -452,7 +452,7 @@ html.dl-page-in body > *:not(.dl-cursor):not([data-sonner-toaster]):not(header) 
   }
 
   .dl-site-link {
-    font-size: 12.5px;
+    font-size: 14px;
   }
 }
 
@@ -468,7 +468,7 @@ html.dl-page-in body > *:not(.dl-cursor):not([data-sonner-toaster]):not(header) 
   .dl-site-cta {
     height: 36px;
     padding: 0 12px;
-    font-size: 12px;
+    font-size: 13.5px;
   }
 
   .dl-site-pill {

@@ -307,7 +307,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                 : "No customer reviews yet"}
             </p>
 
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-3xs font-bold text-emerald-800">
               <ShieldCheck className="size-3.5 text-emerald-600" />
               <span>{isBn ? "১০০% যাচাইকৃত ক্রেতা গ্যারান্টি" : "100% Verified Buyer Guarantee"}</span>
             </div>
@@ -362,10 +362,10 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                     />
                   </div>
 
-                  <span className="w-10 text-right font-semibold text-stone-500 text-[11px] shrink-0">
+                  <span className="w-10 text-right font-semibold text-stone-500 text-2xs shrink-0">
                     {pct}%
                   </span>
-                  <span className="w-8 text-right text-stone-400 text-[10px] shrink-0">
+                  <span className="w-8 text-right text-stone-400 text-3xs shrink-0">
                     ({count})
                   </span>
                 </button>
@@ -478,12 +478,12 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                     <div>
                       <div className="flex items-center gap-1.5">
                         <span className="font-bold text-xs text-stone-900">{rev.author_name}</span>
-                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 text-[9px] font-extrabold text-emerald-800">
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 border border-emerald-200 px-1.5 py-0.2 text-4xs font-extrabold text-emerald-800">
                           <Check className="size-2.5 text-emerald-600 stroke-[3]" />
                           <span>{isBn ? "যাচাইকৃত ক্রেতা" : "Verified Buyer"}</span>
                         </span>
                       </div>
-                      <p className="text-[10px] text-stone-400">
+                      <p className="text-3xs text-stone-400">
                         {new Date(rev.created_at).toLocaleDateString(
                           isBn ? "bn-IN" : "en-IN",
                           { day: "numeric", month: "short", year: "numeric" }
@@ -544,7 +544,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
               </div>
 
               {/* Bottom Helpful Action */}
-              <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+              <div className="pt-2 border-t border-stone-100 flex items-center justify-between text-2xs text-stone-500">
                 <button
                   type="button"
                   onClick={() => handleHelpfulClick(rev.id)}
@@ -565,7 +565,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                   </span>
                 </button>
 
-                <span className="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
+                <span className="text-3xs text-emerald-700 font-semibold flex items-center gap-1">
                   <ShieldCheck className="size-3" />
                   <span>{isBn ? "প্রমাণিত বিতরণ" : "Delivered Order"}</span>
                 </span>
@@ -621,7 +621,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
             </button>
 
             <div>
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 mb-1">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 text-3xs font-bold text-emerald-800 mb-1">
                 <ShieldCheck className="size-3 text-emerald-600" />
                 <span>{isBn ? "যাচাইকৃত ক্রেতা রিভিউ" : "Verified Buyer Review"}</span>
               </div>
@@ -716,7 +716,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                     <Camera className="size-3.5 text-amber-600" />
                     <span>{isBn ? "প্রাপ্ত সামগ্রীর ছবি যোগ করুন (সর্বোচ্চ ৩টি)" : "Add Photos of Your Received Item (Max 3)"}</span>
                   </label>
-                  <span className="text-[11px] text-stone-400 font-semibold">{images.length}/3</span>
+                  <span className="text-2xs text-stone-400 font-semibold">{images.length}/3</span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -754,7 +754,7 @@ export function SacredDevoteeReviews({ product }: SacredDevoteeReviewsProps) {
                       ) : (
                         <>
                           <Upload className="size-4 mb-0.5" />
-                          <span className="text-[9px] font-bold">{isBn ? "ছবি দিন" : "Upload"}</span>
+                          <span className="text-4xs font-bold">{isBn ? "ছবি দিন" : "Upload"}</span>
                         </>
                       )}
                     </button>

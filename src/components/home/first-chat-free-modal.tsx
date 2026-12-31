@@ -228,7 +228,7 @@ export function FirstChatFreeModal({
               <span className="font-cinzel text-base sm:text-lg font-bold tracking-tight text-stone-900 dark:text-amber-100">
                 {t.brand}
               </span>
-              <span className="ml-1 text-[9.5px] sm:text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 border border-amber-300/80 dark:border-amber-500/40">
+              <span className="ml-1 text-4xs sm:text-3xs font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 border border-amber-300/80 dark:border-amber-500/40">
                 {t.offerBadge}
               </span>
             </div>
@@ -246,7 +246,7 @@ export function FirstChatFreeModal({
             </div>
 
             {/* Description */}
-            <p className="mt-2.5 sm:mt-3 hidden sm:block text-xs sm:text-[13px] text-stone-700 dark:text-stone-300 leading-relaxed max-w-[340px]">
+            <p className="mt-2.5 sm:mt-3 hidden sm:block text-xs sm:text-[14.5px] text-stone-700 dark:text-stone-300 leading-relaxed max-w-[340px]">
               {t.description}
             </p>
 
@@ -255,7 +255,7 @@ export function FirstChatFreeModal({
               {t.highlights.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-2 text-[11.5px] sm:text-xs font-medium text-stone-800 dark:text-amber-100/90"
+                  className="flex items-center gap-2 text-2xs sm:text-xs font-medium text-stone-800 dark:text-amber-100/90"
                 >
                   <div className="flex size-4 sm:size-4.5 shrink-0 items-center justify-center rounded-full bg-amber-200/80 dark:bg-amber-500/25 text-amber-800 dark:text-amber-300">
                     <CheckCircle2 className="size-3 sm:size-3.5 stroke-[2.5]" />
@@ -274,20 +274,20 @@ export function FirstChatFreeModal({
               >
                 <button
                   type="button"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-stone-950 font-extrabold text-sm sm:text-[15px] px-6 sm:px-8 py-2.5 sm:py-3 shadow-[0_8px_22px_-6px_rgba(245,158,11,0.75)] hover:shadow-[0_10px_26px_-4px_rgba(245,158,11,0.9)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] border border-amber-300 cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-stone-950 font-extrabold text-sm sm:text-[16.5px] px-6 sm:px-8 py-2.5 sm:py-3 shadow-[0_8px_22px_-6px_rgba(245,158,11,0.75)] hover:shadow-[0_10px_26px_-4px_rgba(245,158,11,0.9)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] border border-amber-300 cursor-pointer"
                 >
                   <Sparkles className="size-4 fill-stone-950" />
                   <span>{t.cta}</span>
                   <ArrowRight className="size-4 stroke-[2.6]" />
                 </button>
               </Link>
-              <span className="text-[10px] text-amber-800/80 dark:text-amber-300/70 font-medium pl-1">
+              <span className="text-3xs text-amber-800/80 dark:text-amber-300/70 font-medium pl-1">
                 {t.ctaHint}
               </span>
             </div>
 
             {/* Trust Badges */}
-            <div className="mt-3 sm:mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] font-medium text-stone-600 dark:text-stone-400 pt-2 border-t border-amber-200/60 dark:border-amber-500/20 w-full max-w-[340px]">
+            <div className="mt-3 sm:mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-3xs font-medium text-stone-600 dark:text-stone-400 pt-2 border-t border-amber-200/60 dark:border-amber-500/20 w-full max-w-[340px]">
               <span className="inline-flex items-center gap-1">
                 <Lock className="size-3 text-amber-600 dark:text-amber-400" />
                 {t.trustPrivacy}
@@ -307,7 +307,7 @@ export function FirstChatFreeModal({
               <button
                 type="button"
                 onClick={() => setActiveTab("lagna")}
-                className={`flex-1 py-1 px-2 rounded-lg text-[11px] sm:text-xs font-semibold transition-all duration-150 cursor-pointer ${
+                className={`flex-1 py-1 px-2 rounded-lg text-2xs sm:text-xs font-semibold transition-all duration-150 cursor-pointer ${
                   activeTab === "lagna"
                     ? "bg-amber-400 dark:bg-amber-500 text-stone-950 shadow-xs font-bold"
                     : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-amber-200"
@@ -318,7 +318,7 @@ export function FirstChatFreeModal({
               <button
                 type="button"
                 onClick={() => setActiveTab("navamsha")}
-                className={`flex-1 py-1 px-2 rounded-lg text-[11px] sm:text-xs font-semibold transition-all duration-150 cursor-pointer ${
+                className={`flex-1 py-1 px-2 rounded-lg text-2xs sm:text-xs font-semibold transition-all duration-150 cursor-pointer ${
                   activeTab === "navamsha"
                     ? "bg-amber-400 dark:bg-amber-500 text-stone-950 shadow-xs font-bold"
                     : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-amber-200"
@@ -329,7 +329,7 @@ export function FirstChatFreeModal({
               <button
                 type="button"
                 onClick={() => setActiveTab("yogas")}
-                className={`flex-1 py-1 px-2 rounded-lg text-[11px] sm:text-xs font-semibold transition-all duration-150 cursor-pointer ${
+                className={`flex-1 py-1 px-2 rounded-lg text-2xs sm:text-xs font-semibold transition-all duration-150 cursor-pointer ${
                   activeTab === "yogas"
                     ? "bg-amber-400 dark:bg-amber-500 text-stone-950 shadow-xs font-bold"
                     : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-amber-200"
@@ -345,11 +345,11 @@ export function FirstChatFreeModal({
                 <div className="w-full flex flex-col items-center animate-in fade-in duration-200">
                   {/* Chart Title Header */}
                   <div className="flex items-center justify-between w-full px-1 mb-2">
-                    <span className="text-[11px] font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1">
+                    <span className="text-2xs font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1">
                       <Sun className="size-3.5 text-amber-500 fill-amber-400" />
                       {t.lagnaTitle}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 font-semibold border border-amber-300/60 dark:border-amber-500/30">
+                    <span className="text-3xs px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 font-semibold border border-amber-300/60 dark:border-amber-500/30">
                       D1 Chart
                     </span>
                   </div>
@@ -468,7 +468,7 @@ export function FirstChatFreeModal({
                   </div>
 
                   {/* Lagna Summary footer */}
-                  <p className="text-[10.5px] text-stone-600 dark:text-stone-300 font-medium text-center mt-1">
+                  <p className="text-3xs text-stone-600 dark:text-stone-300 font-medium text-center mt-1">
                     {t.lagnaSub}
                   </p>
                 </div>
@@ -477,11 +477,11 @@ export function FirstChatFreeModal({
               {activeTab === "navamsha" && (
                 <div className="w-full flex flex-col items-center animate-in fade-in duration-200">
                   <div className="flex items-center justify-between w-full px-1 mb-2">
-                    <span className="text-[11px] font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1">
+                    <span className="text-2xs font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1">
                       <Sparkles className="size-3.5 text-amber-500 fill-amber-400" />
                       {t.navamshaTitle}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 font-semibold border border-amber-300/60 dark:border-amber-500/30">
+                    <span className="text-3xs px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 font-semibold border border-amber-300/60 dark:border-amber-500/30">
                       D9 Chart
                     </span>
                   </div>
@@ -506,7 +506,7 @@ export function FirstChatFreeModal({
                     </div>
                   </div>
 
-                  <p className="text-[10.5px] text-stone-600 dark:text-stone-300 font-medium text-center mt-2">
+                  <p className="text-3xs text-stone-600 dark:text-stone-300 font-medium text-center mt-2">
                     {t.navamshaSub}
                   </p>
                 </div>
@@ -515,11 +515,11 @@ export function FirstChatFreeModal({
               {activeTab === "yogas" && (
                 <div className="w-full flex flex-col items-center animate-in fade-in duration-200">
                   <div className="flex items-center justify-between w-full px-1 mb-2">
-                    <span className="text-[11px] font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1">
+                    <span className="text-2xs font-bold text-amber-900 dark:text-amber-300 flex items-center gap-1">
                       <Award className="size-3.5 text-amber-500" />
                       {t.yogasTitle}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-600/40">
+                    <span className="text-3xs px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-600/40">
                       High Auspiciousness
                     </span>
                   </div>
@@ -533,11 +533,11 @@ export function FirstChatFreeModal({
                       <div className="text-left">
                         <div className="text-xs font-bold text-stone-900 dark:text-amber-100 flex items-center gap-1.5">
                           <span>Budhaditya Raj Yoga</span>
-                          <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold">
+                          <span className="text-4xs px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold">
                             Active
                           </span>
                         </div>
-                        <p className="text-[10.5px] text-stone-600 dark:text-stone-300 mt-0.5 leading-snug">
+                        <p className="text-3xs text-stone-600 dark:text-stone-300 mt-0.5 leading-snug">
                           Sun & Mercury in Lagna brings acute analytical intellect & societal authority.
                         </p>
                       </div>
@@ -550,11 +550,11 @@ export function FirstChatFreeModal({
                       <div className="text-left">
                         <div className="text-xs font-bold text-stone-900 dark:text-amber-100 flex items-center gap-1.5">
                           <span>Gaja Kesari Yoga</span>
-                          <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold">
+                          <span className="text-4xs px-1.5 py-0.2 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 font-bold">
                             Active
                           </span>
                         </div>
-                        <p className="text-[10.5px] text-stone-600 dark:text-stone-300 mt-0.5 leading-snug">
+                        <p className="text-3xs text-stone-600 dark:text-stone-300 mt-0.5 leading-snug">
                           Jupiter and Moon in Kendra confers lasting wealth, prestige & wisdom.
                         </p>
                       </div>
@@ -565,7 +565,7 @@ export function FirstChatFreeModal({
                         <ShieldCheck className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                         Manglik Dosha
                       </span>
-                      <span className="text-emerald-700 dark:text-emerald-400 font-bold text-[11px]">
+                      <span className="text-emerald-700 dark:text-emerald-400 font-bold text-2xs">
                         Cancelled / Neutralized
                       </span>
                     </div>
@@ -574,7 +574,7 @@ export function FirstChatFreeModal({
               )}
 
               {/* Bottom Interactive Prompt */}
-              <div className="mt-2 pt-2 border-t border-amber-200/60 dark:border-amber-500/20 w-full flex items-center justify-between text-[10px] text-amber-800/90 dark:text-amber-300/80">
+              <div className="mt-2 pt-2 border-t border-amber-200/60 dark:border-amber-500/20 w-full flex items-center justify-between text-3xs text-amber-800/90 dark:text-amber-300/80">
                 <span className="inline-flex items-center gap-1 font-medium">
                   <Zap className="size-3 text-amber-500 fill-amber-500" />
                   Calculated with NASA JPL Ephemeris

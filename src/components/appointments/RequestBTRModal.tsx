@@ -107,7 +107,7 @@ export function RequestBTRModal({
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-foreground mb-1.5">
+          <label className="block text-2xs font-semibold text-foreground mb-1.5">
             {isBn ? "দ্রুত প্রিসেট কারণ নির্বাচন করুন:" : "Quick Preset Reasons:"}
           </label>
           <div className="flex flex-col gap-1.5">
@@ -116,7 +116,7 @@ export function RequestBTRModal({
                 key={p}
                 type="button"
                 onClick={() => setNote(p)}
-                className={`text-left rounded-xl border p-2.5 transition-all text-[11px] ${
+                className={`text-left rounded-xl border p-2.5 transition-all text-2xs ${
                   note === p
                     ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-950/60 font-semibold text-indigo-950 dark:text-indigo-200"
                     : "border-border hover:bg-muted/50 text-muted-foreground"
@@ -129,7 +129,7 @@ export function RequestBTRModal({
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-foreground mb-1">
+          <label className="block text-2xs font-semibold text-foreground mb-1">
             {isBn ? "কাস্টম নির্দেশনা / নোট:" : "Custom Note for Seeker:"}
           </label>
           <textarea

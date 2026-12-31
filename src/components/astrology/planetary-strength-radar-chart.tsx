@@ -97,7 +97,7 @@ export function PlanetaryStrengthRadarChart({
               : "Exalted (10/10), Moolatrikona (9), Own Sign (8), Friend (6), Enemy (3.5), Debilitated (1.5)"}
           </p>
         </div>
-        <span className="text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-full whitespace-nowrap">
+        <span className="text-2xs font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded-full whitespace-nowrap">
           Recharts 3D Visualizer
         </span>
       </div>
@@ -140,7 +140,7 @@ export function PlanetaryStrengthRadarChart({
                         </span>{" "}
                         <span className="font-medium text-emerald-800">{data.dignity}</span>
                       </p>
-                      <p className="text-[10px] text-stone-500">
+                      <p className="text-3xs text-stone-500">
                         {language === "bn"
                           ? `${data.sign} রাশি • ${toLocalizedDigits(data.house, language)}ম ভাব`
                           : language === "hi"

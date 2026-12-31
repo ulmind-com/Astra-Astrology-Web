@@ -314,7 +314,7 @@ export function ReportPdfViewer({ pdfBytes, filename, lang, title }: ReportPdfVi
               <button
                 type="button"
                 onClick={() => goToPage(1)}
-                className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                className={`cursor-pointer rounded-full px-2.5 py-1 text-2xs font-bold transition ${
                   currentPage === 1 ? "bg-[#F39419] text-white" : "bg-white/10 text-[#FBF2DC] hover:bg-white/20"
                 }`}
               >
@@ -323,7 +323,7 @@ export function ReportPdfViewer({ pdfBytes, filename, lang, title }: ReportPdfVi
               <button
                 type="button"
                 onClick={() => goToPage(2)}
-                className={`cursor-pointer rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
+                className={`cursor-pointer rounded-full px-2.5 py-1 text-2xs font-bold transition ${
                   currentPage === 2 ? "bg-[#F39419] text-white" : "bg-white/10 text-[#FBF2DC] hover:bg-white/20"
                 }`}
               >
@@ -383,7 +383,7 @@ export function ReportPdfViewer({ pdfBytes, filename, lang, title }: ReportPdfVi
 
         {/* Right Controls: Mode, Zoom, Fullscreen, Direct Download */}
         <div className="flex items-center gap-1.5">
-          <div className="flex items-center rounded-full bg-black/25 p-0.5 text-[11px] font-bold">
+          <div className="flex items-center rounded-full bg-black/25 p-0.5 text-2xs font-bold">
             <button
               type="button"
               onClick={() => setMode("scroll")}
@@ -416,7 +416,7 @@ export function ReportPdfViewer({ pdfBytes, filename, lang, title }: ReportPdfVi
             >
               <ZoomOut className="size-3.5" />
             </button>
-            <span className="min-w-[36px] text-center text-[11px] font-bold">{Math.round(zoom * 100)}%</span>
+            <span className="min-w-[36px] text-center text-2xs font-bold">{Math.round(zoom * 100)}%</span>
             <button
               type="button"
               disabled={zoom >= 1.75}
@@ -441,7 +441,7 @@ export function ReportPdfViewer({ pdfBytes, filename, lang, title }: ReportPdfVi
           <button
             type="button"
             onClick={handleDirectDownload}
-            className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#F39419] px-3 py-1.5 text-[11px] font-bold text-white shadow-xs hover:opacity-95"
+            className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#F39419] px-3 py-1.5 text-2xs font-bold text-white shadow-xs hover:opacity-95"
           >
             <Download className="size-3.5" />
             <span className="hidden sm:inline">{ui.download}</span>

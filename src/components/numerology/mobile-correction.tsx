@@ -252,11 +252,11 @@ export function MobileCorrectionSection({
                         {s.new_suffix}
                       </span>
                     </div>
-                    <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                    <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-2xs font-bold text-white">
                       {s.compatibility_score}/99 · {s.grade.split(" ")[0]}
                     </span>
                   </div>
-                  <div className="flex flex-wrap gap-1.5 text-[11px]">
+                  <div className="flex flex-wrap gap-1.5 text-2xs">
                     <span className="rounded-md bg-white/90 border border-border px-2 py-0.5 font-semibold">
                       {s.change_scope === "last_4" ? t.last4 : t.last6}
                     </span>
