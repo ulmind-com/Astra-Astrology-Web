@@ -10,7 +10,8 @@ import { toast } from "sonner";
 import { BentoVideoStudio } from "@/components/call/bento-video-studio";
 import { Badge, Button, LoadingBlock } from "@/components/ui";
 import { purohitApi, walletApi, type PujaBookingData } from "@/lib/api";
-import { ApiError } from "@/lib/api/client";
+import { errorText, usePick } from "@/lib/pick-language";
+import { gotraName, PUJA_ERRORS, pujaName, pujaReason } from "@/lib/puja-i18n";
 import { useRequireAuth } from "@/providers/auth-provider";
 import { usePlatform, useRealtime } from "@/providers/realtime-provider";
 
@@ -43,6 +44,7 @@ export default function DevoteePujaVideoRoomPage() {
   const bookingId = params?.bookingId || "";
   const platform = usePlatform();
   const coinsPerRupee = platform?.coins_per_rupee ?? 1;
+  const { t, language } = usePick();
 
   const [showSankalpaDrawer, setShowSankalpaDrawer] = React.useState(false);
   const [pushpanjaliPetals, setPushpanjaliPetals] = React.useState<{ id: number; left: number }[]>([]);
@@ -94,12 +96,12 @@ export default function DevoteePujaVideoRoomPage() {
   const cancelMutation = useMutation({
     mutationFn: async () => purohitApi.cancelBooking(bookingId),
     onSuccess: (updated) => {
-      toast.info(updated?.cancel_reason || "অনুরোধ বাতিল করা হয়েছে।");
+      toast.info(pujaReason(updated?.cancel_reason, language, t("The request was cancelled.", "অনুরোধ বাতিল করা হয়েছে।", "अनुरोध रद्द कर दिया गया है।")));
       void refetch();
       router.replace("/purohits");
     },
     onError: (err) => {
-      toast.error(err instanceof ApiError ? err.message : "Failed to cancel booking");
+      toast.error(errorText(err, language, PUJA_ERRORS, t("The request could not be cancelled", "অনুরোধ বাতিল করা যায়নি", "अनुरोध रद्द नहीं हो सका")));
     },
   });
 
@@ -109,12 +111,12 @@ export default function DevoteePujaVideoRoomPage() {
       return ((res as any)?.data !== undefined ? (res as any).data : res) as PujaBookingData;
     },
     onSuccess: () => {
-      toast.success("ওয়ালেট পেমেন্ট সম্পন্ন! লাইভ পূজা রুমে প্রবেশ করা হচ্ছে...");
+      toast.success(t("Wallet payment done! Entering the live puja room...", "ওয়ালেট পেমেন্ট সম্পন্ন! লাইভ পূজা রুমে প্রবেশ করা হচ্ছে...", "वॉलेट से भुगतान हो गया! लाइव पूजा रूम खुल रहा है..."));
       void queryClient.invalidateQueries({ queryKey: ["wallet", "summary"] });
       void refetch();
     },
     onError: (err) => {
-      toast.error(err instanceof ApiError ? err.message : "ওয়ালেট পেমেন্ট ব্যর্থ হয়েছে");
+      toast.error(errorText(err, language, PUJA_ERRORS, t("The wallet payment failed", "ওয়ালেট পেমেন্ট হয়নি", "वॉलेट से भुगतान नहीं हो सका")));
       void refetch();
     },
   });
@@ -126,14 +128,14 @@ export default function DevoteePujaVideoRoomPage() {
       const orderRes = await purohitApi.createPaymentOrder(booking.id);
       const orderBooking = ((orderRes as any)?.data !== undefined ? (orderRes as any).data : orderRes) as PujaBookingData;
       if (!orderBooking?.razorpay_order_id || !orderBooking?.razorpay_key_id) {
-        toast.error("পেমেন্ট অর্ডার তৈরি করা যায়নি।");
+        toast.error(t("The payment could not be started.", "পেমেন্ট শুরু করা যায়নি।", "भुगतान शुरू नहीं हो सका।"));
         setIsPayingRazorpay(false);
         return;
       }
 
       const loaded = await loadRazorpay();
       if (!loaded || !(window as any).Razorpay) {
-        toast.error("Razorpay লোড ব্যর্থ হয়েছে। ইন্টারনেট পরীক্ষা করুন।");
+        toast.error(t("The payment page did not open. Please check your internet.", "পেমেন্টের পেজ খোলেনি। ইন্টারনেট সংযোগ দেখে নিন।", "भुगतान पेज नहीं खुला। कृपया इंटरनेट जांचें।"));
         setIsPayingRazorpay(false);
         return;
       }
@@ -144,7 +146,7 @@ export default function DevoteePujaVideoRoomPage() {
         amount: Math.round(orderBooking.amount_inr * 100),
         currency: "INR",
         name: "DivinLink Vedic Purohit",
-        description: `${orderBooking.puja_name} (${orderBooking.booking_number})`,
+        description: `${pujaName(orderBooking.puja_name, language)} (${orderBooking.booking_number})`,
         image: "/icon.png",
         prefill: {
           name: orderBooking.sankalpa_name || user?.full_name || "",
@@ -158,7 +160,7 @@ export default function DevoteePujaVideoRoomPage() {
           razorpay_signature: string;
         }) => {
           try {
-            toast.loading("পেমেন্ট যাচাই হচ্ছে...", { id: "puja-pay-verify" });
+            toast.loading(t("Verifying the payment...", "পেমেন্ট যাচাই হচ্ছে...", "भुगतान की जांच हो रही है..."), { id: "puja-pay-verify" });
             const verifiedRes = await purohitApi.verifyPayment(orderBooking.id, {
               razorpay_order_id: response.razorpay_order_id || orderBooking.razorpay_order_id || "",
               razorpay_payment_id: response.razorpay_payment_id,
@@ -168,15 +170,23 @@ export default function DevoteePujaVideoRoomPage() {
             toast.dismiss("puja-pay-verify");
             if (verified?.status === "cancelled" || verified?.payment_status === "refunded") {
               toast.error(
-                verified?.cancel_reason || "সময়সীমা শেষ হয়ে যাওয়ায় আপনার টাকা ১০০% রিফান্ড করা হয়েছে।",
+                pujaReason(
+                  verified?.cancel_reason,
+                  language,
+                  t(
+                    "The time ran out, so your full payment has been refunded.",
+                    "সময়সীমা শেষ হয়ে যাওয়ায় আপনার সম্পূর্ণ টাকা রিফান্ড করা হয়েছে।",
+                    "समय समाप्त होने के कारण आपका पूरा पैसा वापस कर दिया गया है।",
+                  ),
+                ),
               );
             } else {
-              toast.success("পেমেন্ট সম্পন্ন! পুরোহিতজীর লাইভ রুমে প্রবেশ করছেন...");
+              toast.success(t("Payment done! Entering the live room...", "পেমেন্ট সম্পন্ন! লাইভ রুমে প্রবেশ করছেন...", "भुगतान हो गया! लाइव रूम खुल रहा है..."));
             }
             void refetch();
           } catch (err) {
             toast.dismiss("puja-pay-verify");
-            toast.error(err instanceof ApiError ? err.message : "পেমেন্ট যাচাই ব্যর্থ হয়েছে");
+            toast.error(errorText(err, language, PUJA_ERRORS, t("The payment could not be verified", "পেমেন্ট যাচাই করা যায়নি", "भुगतान की जांच नहीं हो सकी")));
             void refetch();
           } finally {
             setIsPayingRazorpay(false);
@@ -190,12 +200,17 @@ export default function DevoteePujaVideoRoomPage() {
       });
       rzp.on("payment.failed", (resp: any) => {
         setIsPayingRazorpay(false);
-        toast.error(resp?.error?.description || "পেমেন্ট ব্যর্থ হয়েছে।");
+        toast.error((language === "en" && resp?.error?.description) ||
+            t(
+              "The payment failed.",
+              "পেমেন্ট হয়নি। আবার চেষ্টা করুন।",
+              "भुगतान नहीं हो सका। कृपया दोबारा कोशिश करें।",
+            ));
       });
       rzp.open();
     } catch (err) {
       setIsPayingRazorpay(false);
-      toast.error(err instanceof ApiError ? err.message : "পেমেন্ট শুরু করা যায়নি");
+      toast.error(errorText(err, language, PUJA_ERRORS, t("The payment could not be started", "পেমেন্ট শুরু করা যায়নি", "भुगतान शुरू नहीं हो सका")));
       void refetch();
     }
   };
@@ -204,12 +219,12 @@ export default function DevoteePujaVideoRoomPage() {
     mutationFn: async () => purohitApi.completeBooking(bookingId),
     onSuccess: () => {
       setConsecratedModalOpen(true);
-      toast.success("পবিত্র পূজা সফলভাবে সম্পন্ন ও প্রতিষ্ঠিত হয়েছে!");
+      toast.success(t("The puja is complete!", "পবিত্র পূজা সফলভাবে সম্পন্ন হয়েছে!", "पवित्र पूजा सफलतापूर्वक संपन्न हुई!"));
       queryClient.invalidateQueries({ queryKey: ["purohit_booking_token", bookingId] });
       queryClient.invalidateQueries({ queryKey: ["purohits_list"] });
     },
     onError: (err) => {
-      toast.error(err instanceof ApiError ? err.message : "Failed to complete puja");
+      toast.error(errorText(err, language, PUJA_ERRORS, t("The puja could not be marked complete", "পূজা সম্পন্ন হিসেবে চিহ্নিত করা যায়নি", "पूजा पूर्ण के रूप में दर्ज नहीं हो सकी")));
     },
   });
 
@@ -217,20 +232,30 @@ export default function DevoteePujaVideoRoomPage() {
     return onPujaEvent((msg) => {
       if (String(msg.data.booking?.id) !== bookingId) return;
       if (msg.data.event === "puja_accepted_for_payment") {
-        toast.success("পুরোহিতজী অনুরোধ গ্রহণ করেছেন! ৯০ সেকেন্ডের মধ্যে পেমেন্ট করে রুমে ঢুকুন।");
+        toast.success(t("The purohit accepted! Pay within 90 seconds to enter the room.", "পুরোহিতজী অনুরোধ গ্রহণ করেছেন! ৯০ সেকেন্ডের মধ্যে পেমেন্ট করে রুমে ঢুকুন।", "पुरोहित जी ने अनुरोध स्वीकार कर लिया है! 90 सेकंड में भुगतान करके रूम में जाएं।"));
         void refetch();
       } else if (msg.data.event === "puja_accepted") {
-        toast.success("লাইভ পূজা রুম শুরু হচ্ছে!");
+        toast.success(t("The live puja room is starting!", "লাইভ পূজা রুম শুরু হচ্ছে!", "लाइव पूजा रूम शुरू हो रहा है!"));
         void refetch();
       } else if (msg.data.event === "puja_declined" || msg.data.event === "puja_expired") {
-        toast.error(msg.data.booking?.cancel_reason || "পুরোহিত অনুরোধটি গ্রহণ করতে পারেননি বা সময় শেষ হয়েছে।");
+        toast.error(
+          pujaReason(
+            msg.data.booking?.cancel_reason,
+            language,
+            t(
+              "The purohit could not accept the request or the time ran out.",
+              "পুরোহিত অনুরোধটি গ্রহণ করতে পারেননি বা সময় শেষ হয়েছে।",
+              "पुरोहित अनुरोध स्वीकार नहीं कर सके या समय समाप्त हो गया।",
+            ),
+          ),
+        );
         void refetch();
       } else if (msg.data.event === "puja_ended") {
         setConsecratedModalOpen(true);
         void queryClient.invalidateQueries({ queryKey: ["purohit_booking_token", bookingId] });
       }
     });
-  }, [bookingId, onPujaEvent, queryClient, refetch]);
+  }, [bookingId, language, onPujaEvent, queryClient, refetch, t]);
 
   // Countdown for 45s Accept SLA & 90s Payment Window
   React.useEffect(() => {
@@ -266,13 +291,13 @@ export default function DevoteePujaVideoRoomPage() {
       setRemainingSeconds(secs);
       if (secs === 0 && !consecratedModalOpen) {
         setConsecratedModalOpen(true);
-        toast.info("নির্ধারিত পূজার সময় সম্পূর্ণ হয়েছে।");
+        toast.info(t("The puja time is complete.", "নির্ধারিত পূজার সময় সম্পূর্ণ হয়েছে।", "पूजा का निर्धारित समय पूरा हुआ।"));
       }
     };
     tick();
     const timer = window.setInterval(tick, 1000);
     return () => window.clearInterval(timer);
-  }, [booking?.expires_at, booking?.status, consecratedModalOpen]);
+  }, [booking?.expires_at, booking?.status, consecratedModalOpen, t]);
 
   const handleOfferPushpanjali = () => {
     const newPetals = Array.from({ length: 15 }, (_, i) => ({
@@ -280,7 +305,7 @@ export default function DevoteePujaVideoRoomPage() {
       left: Math.random() * 80 + 10,
     }));
     setPushpanjaliPetals((prev) => [...prev, ...newPetals]);
-    toast.success("🌸 যজ্ঞের বেদীতে ও দেবতার শ্রীচরণে পুষ্পাঞ্জলি নিবেদন সফল হয়েছে!");
+    toast.success(`🌸 ${t("Your pushpanjali has been offered!", "দেবতার শ্রীচরণে আপনার পুষ্পাঞ্জলি নিবেদন হয়েছে!", "देवता के श्रीचरणों में आपकी पुष्पांजलि अर्पित हुई!")}`);
     setTimeout(() => {
       setPushpanjaliPetals((prev) => prev.filter((p) => !newPetals.some((np) => np.id === p.id)));
     }, 3500);
@@ -289,7 +314,7 @@ export default function DevoteePujaVideoRoomPage() {
   if (!ready || isLoading) {
     return (
       <div className="min-h-screen bg-[#061311] flex items-center justify-center text-white p-4">
-        <LoadingBlock label="পবিত্র ভার্চুয়াল মন্দির ও হোম চেম্বারে সংযোগ স্থাপন করা হচ্ছে..." />
+        <LoadingBlock label={t("Connecting to the puja room...", "পূজার রুমে সংযোগ করা হচ্ছে...", "पूजा रूम से जोड़ा जा रहा है...")} />
       </div>
     );
   }
@@ -305,23 +330,35 @@ export default function DevoteePujaVideoRoomPage() {
             <Flame className="size-8" />
           </div>
           <h2 className="text-xl font-bold font-serif text-emerald-200">
-            অনুরোধ বাতিল বা সমাপ্ত হয়েছে
+            {t("This request has ended or was cancelled", "অনুরোধ বাতিল বা সমাপ্ত হয়েছে", "अनुरोध रद्द या समाप्त हो गया है")}
           </h2>
           <p className="text-xs text-stone-300 leading-relaxed">
-            {error instanceof Error
-              ? error.message
-              : "এই পূজার অনুরোধ বা সময়সীমা শেষ হয়েছে। কোনো টাকা কাটা হয়ে থাকলে ১০০% অটো-রিফান্ড নিশ্চিত করা হয়েছে।"}
+            {pujaReason(
+              booking?.cancel_reason ??
+                errorText(
+                  error,
+                  language,
+                  PUJA_ERRORS,
+                  t(
+                    "This puja request or its time has ended. If you paid, the full amount is refunded automatically.",
+                    "এই পূজার অনুরোধ বা সময়সীমা শেষ হয়েছে। টাকা কাটা হয়ে থাকলে সম্পূর্ণ টাকা নিজে থেকেই রিফান্ড হবে।",
+                    "यह पूजा अनुरोध या इसका समय समाप्त हो गया है। यदि पैसा कटा है तो पूरी राशि अपने आप वापस हो जाएगी।",
+                  ),
+                ),
+              language,
+              "",
+            )}
           </p>
           <div className="flex flex-wrap justify-center gap-3 pt-2">
             <Link href="/purohits">
               <Button variant="primary" size="sm" className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold">
-                অন্য অনলাইন পুরোহিত দেখুন &rarr;
+                {t("See other purohits", "অন্য পুরোহিত দেখুন", "दूसरे पुरोहित देखें")} &rarr;
               </Button>
             </Link>
             <Link href="/account/purohit-bookings">
-              <Button variant="outline" size="sm" className="bg-[#0E2421] text-white border-[#1E3B36]">
+              <Button variant="ghost" size="sm" className="border bg-[#0E2421] text-white border-[#1E3B36]">
                 <ArrowLeft className="size-4 mr-1.5" />
-                আমার বুকিং
+                {t("My bookings", "আমার বুকিং", "मेरी बुकिंग")}
               </Button>
             </Link>
           </div>
@@ -333,6 +370,9 @@ export default function DevoteePujaVideoRoomPage() {
   const isPurohit =
     user.id === booking.purohit_user_id || user.id === booking.purohit_id;
   const isCompleted = booking.status === "completed";
+  const puja = pujaName(booking.puja_name, language);
+  const pujaLine = `${puja} (${booking.puja_duration_minutes} ${t("min", "মিনিট", "मिनट")})`;
+  const gotra = gotraName(booking.sankalpa_gotra, language);
 
   // Pay-After-Accept Phase 1: Waiting for Purohit acceptance (₹0 charged yet)
   if (booking.status === "awaiting_acceptance" && !isPurohit) {
@@ -346,38 +386,50 @@ export default function DevoteePujaVideoRoomPage() {
           <div className="space-y-2">
             <Badge tone="neutral" className="bg-emerald-500/20 text-emerald-300 border-emerald-500/40 text-xs font-bold font-mono">
               <Clock className="size-3.5 mr-1 inline" />
-              অপেক্ষা: {secs} সেকেন্ড · ₹0 কাটা হয়েছে
+              {t(
+                `Waiting: ${secs} seconds · ₹0 charged`,
+                `অপেক্ষা: ${secs} সেকেন্ড · ₹0 কাটা হয়েছে`,
+                `प्रतीक्षा: ${secs} सेकंड · ₹0 कटा`,
+              )}
             </Badge>
             <h2 className="text-xl font-bold font-serif text-emerald-200">
-              {booking.purohit_name}-কে অনুরোধ পাঠানো হয়েছে
+              {t(
+                `Request sent to ${booking.purohit_name}`,
+                `${booking.purohit_name}-কে অনুরোধ পাঠানো হয়েছে`,
+                `${booking.purohit_name} को अनुरोध भेज दिया गया है`,
+              )}
             </h2>
             <p className="text-xs text-stone-300 leading-relaxed">
-              পুরোহিতজী অনুরোধ গ্রহণ করলে তবেই এখানে <b>₹{booking.amount_inr}</b> পেমেন্ট করার অপশন আসবে। তিনি ব্যস্ত থাকলে কোনো টাকা কাটা ছাড়াই অনুরোধ বাতিল হবে।
+              {t(
+                `You can pay ₹${booking.amount_inr} here only after the purohit accepts. If the purohit is busy, the request is cancelled and nothing is charged.`,
+                `পুরোহিতজী অনুরোধ গ্রহণ করলে তবেই এখানে ₹${booking.amount_inr} পেমেন্ট করার অপশন আসবে। তিনি ব্যস্ত থাকলে কোনো টাকা কাটা ছাড়াই অনুরোধ বাতিল হবে।`,
+                `पुरोहित जी के स्वीकार करने पर ही यहां ₹${booking.amount_inr} के भुगतान का विकल्प आएगा। वे व्यस्त हों तो बिना पैसा कटे अनुरोध रद्द हो जाएगा।`,
+              )}
             </p>
           </div>
           <div className="p-3 rounded-2xl bg-[#0E2421] border border-[#1E3B36] text-xs text-stone-300 text-left space-y-1">
-            <div><span className="text-stone-400">পূজা:</span> <b>{booking.puja_name} ({booking.puja_duration_minutes} মি.)</b></div>
-            <div><span className="text-stone-400">সংকল্প নাম:</span> <b>{booking.sankalpa_name}</b></div>
-            <div><span className="text-stone-400">গোত্র:</span> <b>{booking.sankalpa_gotra || "Kashyapa"}</b></div>
-            <div><span className="text-stone-400">অনুরোধ নম্বর:</span> <span className="font-mono">{booking.booking_number}</span></div>
+            <div><span className="text-stone-400">{t("Puja:", "পূজা:", "पूजा:")}</span> <b>{pujaLine}</b></div>
+            <div><span className="text-stone-400">{t("Sankalpa name:", "সংকল্প নাম:", "संकल्प नाम:")}</span> <b>{booking.sankalpa_name}</b></div>
+            <div><span className="text-stone-400">{t("Gotra:", "গোত্র:", "गोत्र:")}</span> <b>{gotra}</b></div>
+            <div><span className="text-stone-400">{t("Request number:", "অনুরোধ নম্বর:", "अनुरोध संख्या:")}</span> <span className="font-mono">{booking.booking_number}</span></div>
           </div>
           <div className="flex justify-center gap-3 pt-1">
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
               loading={cancelMutation.isPending}
               onClick={() => cancelMutation.mutate()}
-              className="border-rose-500/40 text-rose-300 hover:bg-rose-950/40 text-xs font-bold"
+              className="border border-rose-500/40 text-rose-300 hover:bg-rose-950/40 text-xs font-bold"
             >
-              অনুরোধ বাতিল করুন
+              {t("Cancel request", "অনুরোধ বাতিল করুন", "अनुरोध रद्द करें")}
             </Button>
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
               onClick={() => refetch()}
-              className="border-emerald-500/40 text-emerald-200 hover:bg-emerald-950/50 text-xs"
+              className="border border-emerald-500/40 text-emerald-200 hover:bg-emerald-950/50 text-xs"
             >
-              রিফ্রেশ
+              {t("Refresh", "রিফ্রেশ", "रीफ़्रेश")}
             </Button>
           </div>
         </div>
@@ -410,30 +462,38 @@ export default function DevoteePujaVideoRoomPage() {
               }`}
             >
               <Clock className="size-3.5 mr-1 inline" />
-              পেমেন্ট সময়: {mm}:{ss} বাকি
+              {t("Time left to pay:", "পেমেন্টের বাকি সময়:", "भुगतान का बचा समय:")} {mm}:{ss}
             </Badge>
             <h2 className="text-xl font-bold font-serif text-emerald-200">
-              {booking.purohit_name} প্রস্তুত আছেন!
+              {t(
+                `${booking.purohit_name} is ready!`,
+                `${booking.purohit_name} প্রস্তুত আছেন!`,
+                `${booking.purohit_name} तैयार हैं!`,
+              )}
             </h2>
             <p className="text-xs text-stone-300 leading-relaxed">
               {windowClosed
-                ? "৯০ সেকেন্ডের পেমেন্ট সময়সীমা শেষ হয়েছে।"
-                : `এখনই ₹${booking.amount_inr} দক্ষিণা পেমেন্ট করে ${booking.puja_name} (${booking.puja_duration_minutes} মিনিট) লাইভ রুমে প্রবেশ করুন।`}
+                ? t("The 90 seconds to pay are over.", "৯০ সেকেন্ডের পেমেন্ট সময়সীমা শেষ হয়েছে।", "भुगतान के 90 सेकंड समाप्त हो गए हैं।")
+                : t(
+                    `Pay the ₹${booking.amount_inr} dakshina now to enter the live room for ${pujaLine}.`,
+                    `এখনই ₹${booking.amount_inr} দক্ষিণা দিয়ে ${pujaLine}-এর লাইভ রুমে প্রবেশ করুন।`,
+                    `अभी ₹${booking.amount_inr} दक्षिणा देकर ${pujaLine} के लाइव रूम में जाएं।`,
+                  )}
             </p>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-[#0E2421] border border-[#1E3B36] text-xs text-stone-300 text-left space-y-1">
             <div className="flex justify-between">
-              <span className="text-stone-400">পূজা:</span>
-              <b>{booking.puja_name} ({booking.puja_duration_minutes} মি.)</b>
+              <span className="text-stone-400">{t("Puja:", "পূজা:", "पूजा:")}</span>
+              <b>{pujaLine}</b>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-400">দক্ষিণা:</span>
+              <span className="text-stone-400">{t("Dakshina:", "দক্ষিণা:", "दक्षिणा:")}</span>
               <b className="text-amber-300 text-sm">₹{booking.amount_inr}</b>
             </div>
             <div className="flex justify-between">
-              <span className="text-stone-400">সংকল্প নাম:</span>
-              <b>{booking.sankalpa_name} ({booking.sankalpa_gotra || "Kashyapa"})</b>
+              <span className="text-stone-400">{t("Sankalpa name:", "সংকল্প নাম:", "संकल्प नाम:")}</span>
+              <b>{booking.sankalpa_name} ({gotra})</b>
             </div>
           </div>
 
@@ -447,19 +507,23 @@ export default function DevoteePujaVideoRoomPage() {
               className="w-full bg-emerald-500 hover:bg-emerald-400 text-[#061311] font-extrabold text-sm py-3 shadow-lg shadow-emerald-500/25"
             >
               <CreditCard className="size-4 mr-2" />
-              {windowClosed ? "সময় শেষ হয়েছে" : `UPI / Card দিয়ে পে করুন (₹${booking.amount_inr})`}
+              {windowClosed ? t("Time is over", "সময় শেষ হয়েছে", "समय समाप्त") : `${t("Pay by UPI / card", "UPI / কার্ড দিয়ে পেমেন্ট করুন", "UPI / कार्ड से भुगतान करें")} (₹${booking.amount_inr})`}
             </Button>
 
             <Button
-              variant="outline"
+              variant="ghost"
               size="md"
               disabled={windowClosed || !canAffordWallet || isPayingRazorpay || walletPayMutation.isPending}
               loading={walletPayMutation.isPending}
               onClick={() => walletPayMutation.mutate()}
-              className="w-full border-emerald-500/40 bg-[#0E2421] hover:bg-[#14332E] text-emerald-200 font-bold text-xs py-2.5"
+              className="w-full border border-emerald-500/40 bg-[#0E2421] hover:bg-[#14332E] text-emerald-200 font-bold text-xs py-2.5"
             >
               <Wallet className="size-4 mr-2 text-amber-300" />
-              Wallet Coins দিয়ে পে করুন ({coinsRequired} কয়েন · ব্যালেন্স: {walletBalanceCoins})
+              {t(
+                `Pay from wallet (${coinsRequired} coins · balance: ${walletBalanceCoins})`,
+                `ওয়ালেট থেকে পেমেন্ট করুন (${coinsRequired} কয়েন · ব্যালেন্স: ${walletBalanceCoins})`,
+                `वॉलेट से भुगतान करें (${coinsRequired} कॉइन · बैलेंस: ${walletBalanceCoins})`,
+              )}
             </Button>
 
             <Button
@@ -469,7 +533,7 @@ export default function DevoteePujaVideoRoomPage() {
               onClick={() => cancelMutation.mutate()}
               className="w-full text-stone-400 hover:text-rose-300 text-xs"
             >
-              বাতিল করুন ও তালিকায় ফিরুন
+              {t("Cancel and go back to the list", "বাতিল করে তালিকায় ফিরুন", "रद्द करके सूची पर लौटें")}
             </Button>
           </div>
         </div>
@@ -487,32 +551,40 @@ export default function DevoteePujaVideoRoomPage() {
           </div>
           <div className="space-y-2">
             <Badge tone="neutral" className="bg-emerald-500/20 text-emerald-300 border-emerald-500/40 text-xs font-bold">
-              পেমেন্ট সম্পন্ন · ₹{booking.amount_inr}
+              {t("Paid", "পেমেন্ট সম্পন্ন", "भुगतान हो गया")} · ₹{booking.amount_inr}
             </Badge>
             <h2 className="text-xl font-bold font-serif text-emerald-200">
-              {booking.purohit_name}-কে পূজার অনুরোধ পাঠানো হয়েছে
+              {t(
+                `Puja request sent to ${booking.purohit_name}`,
+                `${booking.purohit_name}-কে পূজার অনুরোধ পাঠানো হয়েছে`,
+                `${booking.purohit_name} को पूजा का अनुरोध भेज दिया गया है`,
+              )}
             </h2>
             <p className="text-xs text-stone-300 leading-relaxed">
-              পুরোহিতজী অনুরোধটি গ্রহণ করলেই <b>{booking.puja_name} ({booking.puja_duration_minutes} মিনিট)</b> লাইভ ভিডিও রুম শুরু হবে। পুরোহিতজী যুক্ত না হলে সম্পূর্ণ টাকা অটো-রিফান্ড হবে।
+              {t(
+                `The live room for ${pujaLine} starts as soon as the purohit accepts. If the purohit does not join, you get a full refund automatically.`,
+                `পুরোহিতজী গ্রহণ করলেই ${pujaLine}-এর লাইভ ভিডিও রুম শুরু হবে। তিনি যুক্ত না হলে সম্পূর্ণ টাকা নিজে থেকেই রিফান্ড হবে।`,
+                `पुरोहित जी के स्वीकार करते ही ${pujaLine} का लाइव वीडियो रूम शुरू होगा। वे न जुड़ें तो पूरा पैसा अपने आप वापस हो जाएगा।`,
+              )}
             </p>
           </div>
           <div className="flex justify-center gap-3 pt-1">
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
               loading={cancelMutation.isPending}
               onClick={() => cancelMutation.mutate()}
-              className="border-rose-500/40 text-rose-300 hover:bg-rose-950/40 text-xs font-bold"
+              className="border border-rose-500/40 text-rose-300 hover:bg-rose-950/40 text-xs font-bold"
             >
-              বাতিল ও রিফান্ড নিন
+              {t("Cancel and get a refund", "বাতিল করে রিফান্ড নিন", "रद्द करके रिफ़ंड लें")}
             </Button>
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
               onClick={() => refetch()}
-              className="border-emerald-500/40 text-emerald-200 hover:bg-emerald-950/50 text-xs"
+              className="border border-emerald-500/40 text-emerald-200 hover:bg-emerald-950/50 text-xs"
             >
-              রিফ্রেশ
+              {t("Refresh", "রিফ্রেশ", "रीफ़्रेश")}
             </Button>
           </div>
         </div>
@@ -525,19 +597,19 @@ export default function DevoteePujaVideoRoomPage() {
     token: booking.zego_token ?? "",
     room_id: booking.room_id,
     user_id: user.id,
-    user_name: user.full_name || (isPurohit ? `Purohit ${booking.purohit_name}` : booking.sankalpa_name || "ভক্ত"),
+    user_name: user.full_name || (isPurohit ? `Purohit ${booking.purohit_name}` : booking.sankalpa_name || t("Devotee", "ভক্ত", "भक्त")),
   };
 
   const timerText =
     remainingSeconds !== null && !isCompleted
       ? `${String(Math.floor(remainingSeconds / 60)).padStart(2, "0")}:${String(remainingSeconds % 60).padStart(2, "0")}`
       : isCompleted
-      ? "CONSECRATED"
+      ? t("COMPLETED", "সম্পন্ন", "पूर्ण")
       : `${booking.puja_duration_minutes}:00`;
 
   const peerUserId = isPurohit ? booking.user_id : booking.purohit_user_id;
   const peerName = isPurohit ? booking.sankalpa_name || booking.user_name : booking.purohit_name;
-  const peerRoleLabel = isPurohit ? "যজমান / ভক্ত" : "বৈদিক পুরোহিত (Presiding Purohit)";
+  const peerRoleLabel = isPurohit ? t("Devotee", "যজমান / ভক্ত", "यजमान / भक्त") : t("Purohit", "বৈদিক পুরোহিত", "वैदिक पुरोहित");
 
   return (
     <>
@@ -547,39 +619,41 @@ export default function DevoteePujaVideoRoomPage() {
         peerUserId={peerUserId}
         peerName={peerName}
         peerRoleLabel={peerRoleLabel}
-        selfName={user.full_name || booking.sankalpa_name || "You"}
-        selfRoleLabel={isPurohit ? "Presiding Purohit" : "যজমান (Devotee)"}
+        selfName={user.full_name || booking.sankalpa_name || t("You", "আপনি", "आप")}
+        selfRoleLabel={isPurohit
+          ? t("Purohit", "পুরোহিত", "पुरोहित")
+          : t("Devotee", "যজমান", "यजमान")}
         selfAvatarUrl={user.avatar_url}
-        title={booking.puja_name}
-        subtitle={`পুরোহিত: ${booking.purohit_name} · বুকিং #${booking.booking_number}`}
+        title={puja}
+        subtitle={`${t("Purohit:", "পুরোহিত:", "पुरोहित:")} ${booking.purohit_name} · ${t("Booking", "বুকিং", "बुकिंग")} #${booking.booking_number}`}
         timerText={timerText}
         timerWarning={remainingSeconds !== null && remainingSeconds <= 120}
         onLeave={() => router.push("/purohits")}
-        checklistTitle="ভক্তের পূজা প্রস্তুতি (Puja Preparation)"
+        checklistTitle={t("Preparing for the puja", "ভক্তের পূজা প্রস্তুতি", "पूजा की तैयारी")}
         initialTasks={[
-          { id: "seat", label: "পূর্ব বা উত্তর মুখে শুদ্ধ আসনে বসা", defaultDone: true },
-          { id: "diya", label: "ঘৃত প্রদীপ ও ধূপ প্রজ্বলন করা" },
-          { id: "water", label: "আচমনীয় জল ও পুষ্প-পাত্র প্রস্তুত রাখা" },
-          { id: "sankalpa", label: `সংকল্প গ্রহণ (${booking.sankalpa_name})` },
-          { id: "aarti", label: "পুষ্পাঞ্জলি ও আশীর্বাদ গ্রহণ" },
+          { id: "seat", label: t("Sit on a clean asana facing east or north", "পূর্ব বা উত্তর মুখে শুদ্ধ আসনে বসা", "पूर्व या उत्तर मुख होकर शुद्ध आसन पर बैठना"), defaultDone: true },
+          { id: "diya", label: t("Light the ghee lamp and incense", "ঘৃত প্রদীপ ও ধূপ প্রজ্বলন করা", "घी का दीपक और धूप जलाना") },
+          { id: "water", label: t("Keep water for achaman and flowers ready", "আচমনীয় জল ও পুষ্প-পাত্র প্রস্তুত রাখা", "आचमन का जल और फूल तैयार रखना") },
+          { id: "sankalpa", label: `${t("Take the sankalpa", "সংকল্প গ্রহণ", "संकल्प लेना")} (${booking.sankalpa_name})` },
+          { id: "aarti", label: t("Offer pushpanjali and receive blessings", "পুষ্পাঞ্জলি ও আশীর্বাদ গ্রহণ", "पुष्पांजलि और आशीर्वाद ग्रहण") },
         ]}
         leftExtra={
           <div className="space-y-1 text-2xs text-emerald-100/80">
-            <p><span className="text-emerald-300 font-bold">সংকল্প নাম:</span> {booking.sankalpa_name}</p>
-            <p><span className="text-emerald-300 font-bold">গোত্র:</span> {booking.sankalpa_gotra || "Kashyapa"}</p>
+            <p><span className="text-emerald-300 font-bold">{t("Sankalpa name:", "সংকল্প নাম:", "संकल्प नाम:")}</span> {booking.sankalpa_name}</p>
+            <p><span className="text-emerald-300 font-bold">{t("Gotra:", "গোত্র:", "गोत्र:")}</span> {gotra}</p>
           </div>
         }
         headerActions={
           <div className="flex items-center gap-2">
             {!isPurohit && (
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
                 onClick={handleOfferPushpanjali}
-                className="border-pink-400/40 bg-pink-500/15 text-pink-200 hover:bg-pink-500/25 text-xs font-bold"
+                className="border border-pink-400/40 bg-pink-500/15 text-pink-200 hover:bg-pink-500/25 text-xs font-bold"
               >
                 <Flower2 className="size-3.5 mr-1 text-pink-300" />
-                পুষ্পাঞ্জলি
+                {t("Pushpanjali", "পুষ্পাঞ্জলি", "पुष्पांजलि")}
               </Button>
             )}
             {isPurohit && !isCompleted && (
@@ -587,7 +661,7 @@ export default function DevoteePujaVideoRoomPage() {
                 variant="primary"
                 size="sm"
                 onClick={() => {
-                  if (confirm("আপনি কি নিশ্চিত যে বৈদিক পূজা সম্পূর্ণ হয়েছে?")) {
+                  if (confirm(t("Are you sure the puja is complete?", "আপনি কি নিশ্চিত যে পূজা সম্পূর্ণ হয়েছে?", "क्या आप निश्चित हैं कि पूजा पूरी हो गई है?"))) {
                     completeMutation.mutate();
                   }
                 }}
@@ -595,7 +669,7 @@ export default function DevoteePujaVideoRoomPage() {
                 className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs"
               >
                 <CheckCircle2 className="size-3.5 mr-1" />
-                Complete
+                {t("Complete", "সম্পন্ন করুন", "पूर्ण करें")}
               </Button>
             )}
           </div>
@@ -604,20 +678,24 @@ export default function DevoteePujaVideoRoomPage() {
           {
             id: "pushpanjali",
             icon: <Flower2 className="size-4 text-pink-300" />,
-            title: "পুষ্পাঞ্জলি নিবেদন",
+            title: t("Offer pushpanjali", "পুষ্পাঞ্জলি নিবেদন", "पुष्पांजलि अर्पण"),
             onClick: handleOfferPushpanjali,
           },
           {
             id: "sankalpa",
             icon: <ScrollText className="size-4" />,
-            title: "সংকল্প ও মন্ত্র বিবরণ",
+            title: t("Sankalpa details", "সংকল্পের বিবরণ", "संकल्प का विवरण"),
             active: showSankalpaDrawer,
             onClick: () => setShowSankalpaDrawer((v) => !v),
           },
         ]}
         onToggleToolsDrawer={() => setShowSankalpaDrawer((v) => !v)}
         toolsDrawerActive={showSankalpaDrawer}
-        bottomBannerText={`"ॐ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके..." — ${booking.purohit_name} আপনার নাম [${booking.sankalpa_name}] ও গোত্র [${booking.sankalpa_gotra || "Kashyapa"}]-এ লাইভ ${booking.puja_name} পরিচালনা করছেন।`}
+        bottomBannerText={`"ॐ सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके..." — ${t(
+          `${booking.purohit_name} is performing ${puja} live in the name of ${booking.sankalpa_name}, gotra ${gotra}.`,
+          `${booking.purohit_name} ${booking.sankalpa_name}-এর নামে ও ${gotra} গোত্রে লাইভ ${puja} পরিচালনা করছেন।`,
+          `${booking.purohit_name} ${booking.sankalpa_name} के नाम और ${gotra} गोत्र से लाइव ${puja} करा रहे हैं।`,
+        )}`}
         stageOverlay={
           pushpanjaliPetals.length > 0 ? (
             <div className="absolute inset-0 pointer-events-none z-20 overflow-hidden">
@@ -640,19 +718,19 @@ export default function DevoteePujaVideoRoomPage() {
           showSankalpaDrawer ? (
             <aside className="absolute right-0 top-0 bottom-0 w-full sm:w-80 bg-[#0A1A18]/95 backdrop-blur-xl border-l border-[#1E3B36] p-4 z-30 flex flex-col gap-3 overflow-y-auto">
               <div className="flex items-center justify-between border-b border-[#1E3B36] pb-2">
-                <span className="text-xs font-bold text-emerald-300">বৈদিক সংকল্প ও তথ্য</span>
+                <span className="text-xs font-bold text-emerald-300">{t("Sankalpa details", "বৈদিক সংকল্প ও তথ্য", "संकल्प का विवरण")}</span>
                 <button
                   type="button"
                   onClick={() => setShowSankalpaDrawer(false)}
                   className="text-xs text-stone-400 hover:text-white cursor-pointer"
                 >
-                  Close &times;
+                  {t("Close", "বন্ধ করুন", "बंद करें")} &times;
                 </button>
               </div>
               <div className="rounded-xl bg-[#0F2623] border border-[#244741] p-3 text-xs space-y-1.5">
-                <p><span className="text-stone-400">যজমান:</span> <b className="text-amber-200">{booking.sankalpa_name}</b></p>
-                <p><span className="text-stone-400">গোত্র:</span> <b>{booking.sankalpa_gotra || "Kashyapa"}</b></p>
-                {booking.sankalpa_wish && <p className="italic text-emerald-200/80">"{booking.sankalpa_wish}"</p>}
+                <p><span className="text-stone-400">{t("Devotee:", "যজমান:", "यजमान:")}</span> <b className="text-amber-200">{booking.sankalpa_name}</b></p>
+                <p><span className="text-stone-400">{t("Gotra:", "গোত্র:", "गोत्र:")}</span> <b>{gotra}</b></p>
+                {booking.sankalpa_wish && <p className="italic text-emerald-200/80">&quot;{booking.sankalpa_wish}&quot;</p>}
               </div>
             </aside>
           ) : undefined
@@ -667,10 +745,14 @@ export default function DevoteePujaVideoRoomPage() {
             </div>
             <div className="space-y-1">
               <h3 className="font-serif text-xl font-bold text-emerald-200">
-                পবিত্র পূজা সফলভাবে প্রতিষ্ঠিত ও সমর্পিত!
+                {t("The puja is complete!", "পবিত্র পূজা সফলভাবে সম্পন্ন হয়েছে!", "पवित्र पूजा सफलतापूर्वक संपन्न हुई!")}
               </h3>
               <p className="text-xs text-stone-300">
-                {booking.sankalpa_name}-এর উদ্দেশ্যে অনুষ্ঠিত {booking.puja_name} সম্পূর্ণ হয়েছে। দেব-দেবীর অনন্ত আশীর্বাদ ভক্তের জীবনে বর্ষিত হোক।
+                {t(
+                  `${puja} for ${booking.sankalpa_name} is complete. May the blessings of the divine be with you always.`,
+                  `${booking.sankalpa_name}-এর উদ্দেশ্যে অনুষ্ঠিত ${puja} সম্পূর্ণ হয়েছে। দেব-দেবীর আশীর্বাদ সর্বদা আপনার সঙ্গে থাকুক।`,
+                  `${booking.sankalpa_name} के लिए ${puja} संपन्न हुई। देवी-देवताओं का आशीर्वाद सदा आपके साथ रहे।`,
+                )}
               </p>
             </div>
             <div className="p-3 rounded-2xl bg-black/40 border border-emerald-500/20 text-xs text-amber-200 font-serif">
@@ -682,7 +764,9 @@ export default function DevoteePujaVideoRoomPage() {
               onClick={() => router.push(isPurohit ? "/account/purohit-desk" : "/purohits")}
               className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-2"
             >
-              {isPurohit ? "ড্যাশবোর্ডে ফিরুন" : "আশীর্বাদ গ্রহণ করুন ও সমাপ্ত করুন"}
+              {isPurohit
+                ? t("Back to dashboard", "ড্যাশবোর্ডে ফিরুন", "डैशबोर्ड पर लौटें")
+                : t("Receive blessings and finish", "আশীর্বাদ গ্রহণ করে সমাপ্ত করুন", "आशीर्वाद लेकर समाप्त करें")}
             </Button>
           </div>
         </div>

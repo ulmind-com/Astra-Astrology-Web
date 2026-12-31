@@ -295,6 +295,10 @@ export function AppointmentCalendarPicker({
     if (first.date.getMonth() === last.date.getMonth()) {
       return `${firstMonth} ${first.dayNumber} – ${last.dayNumber}, ${year}`;
     }
+    const lastYear = last.date.getFullYear();
+    if (lastYear !== year) {
+      return `${firstMonth} ${first.dayNumber}, ${year} – ${lastMonth} ${last.dayNumber}, ${lastYear}`;
+    }
     return `${firstMonth} ${first.dayNumber} – ${lastMonth} ${last.dayNumber}, ${year}`;
   }, [currentWeekDays, t]);
 

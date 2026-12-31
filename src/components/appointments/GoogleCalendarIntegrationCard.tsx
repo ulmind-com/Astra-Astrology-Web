@@ -20,7 +20,8 @@ import { appointmentApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
-import { useLanguage } from "@/providers/language-provider";
+import { istDateTime, usePick, type PickText } from "@/lib/pick-language";
+import type { AstrologyLanguage } from "@/types";
 
 export function GoogleIcon({ className = "size-4" }: { className?: string }) {
   return (
@@ -45,8 +46,12 @@ export function GoogleIcon({ className = "size-4" }: { className?: string }) {
   );
 }
 
-function formatRelativeTime(isoString: string | null | undefined, isBn: boolean): string {
-  if (!isoString) return isBn ? "কখনো সিঙ্ক হয়নি" : "Never synced";
+function formatRelativeTime(
+  isoString: string | null | undefined,
+  t: PickText,
+  language: AstrologyLanguage,
+): string {
+  if (!isoString) return t("Never synced", "এখনও সিঙ্ক হয়নি", "अभी सिंक नहीं हुआ");
   try {
     const diffMs = Date.now() - new Date(isoString).getTime();
     const diffSec = Math.floor(diffMs / 1000);
@@ -54,29 +59,23 @@ function formatRelativeTime(isoString: string | null | undefined, isBn: boolean)
     const diffHour = Math.floor(diffMin / 60);
 
     if (diffMin < 1) {
-      return isBn ? "এইমাত্র" : "Just now";
+      return t("Just now", "এইমাত্র", "अभी-अभी");
     }
     if (diffMin < 60) {
-      return isBn ? `${diffMin} মিনিট আগে` : `${diffMin}m ago`;
+      return t(`${diffMin} min ago`, `${diffMin} মিনিট আগে`, `${diffMin} मिनट पहले`);
     }
     if (diffHour < 24) {
-      return isBn ? `${diffHour} ঘণ্টা আগে` : `${diffHour}h ago`;
+      return t(`${diffHour}h ago`, `${diffHour} ঘণ্টা আগে`, `${diffHour} घंटे पहले`);
     }
-    return new Date(isoString).toLocaleDateString("en-IN", {
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
+    return istDateTime(isoString, language, { month: "short", day: "numeric" });
   } catch {
-    return isBn ? "সম্প্রতি" : "Recently";
+    return t("Recently", "সম্প্রতি", "हाल ही में");
   }
 }
 
 export function GoogleCalendarIntegrationCard() {
   const { user } = useAuth();
-  const { language } = useLanguage();
-  const isBn = language === "bn";
+  const { t, language } = usePick();
   const queryClient = useQueryClient();
 
   const [isConnecting, setIsConnecting] = React.useState(false);
@@ -104,6 +103,15 @@ export function GoogleCalendarIntegrationCard() {
     retry: false,
   });
 
+  // Google's code works once, so a language change must not run the callback again.
+  const tRef = React.useRef(t);
+  // The server's own error texts are in English.
+  const isEnglish = React.useRef(language === "en");
+  React.useEffect(() => {
+    tRef.current = t;
+    isEnglish.current = language === "en";
+  }, [t, language]);
+
   // Handle OAuth Redirect Callback (?code=... or ?error=...)
   React.useEffect(() => {
     if (typeof window === "undefined") return;
@@ -113,9 +121,7 @@ export function GoogleCalendarIntegrationCard() {
 
     if (error) {
       toast.error(
-        isBn
-          ? "গুগল অথেনটিকেশন বাতিল করা হয়েছে।"
-          : "Google Calendar authorization was cancelled."
+        tRef.current("Google Calendar authorization was cancelled.", "Google ক্যালেন্ডার যুক্ত করা বাতিল হয়েছে।", "Google कैलेंडर जोड़ना रद्द किया गया।")
       );
       const url = new URL(window.location.href);
       url.searchParams.delete("error");
@@ -128,7 +134,7 @@ export function GoogleCalendarIntegrationCard() {
       setIsConnecting(true);
       const redirectUri = `${window.location.origin}/account/appointments`;
       toast.loading(
-        isBn ? "গুগল ক্যালেন্ডার সংযুক্ত হচ্ছে..." : "Connecting Google Calendar...",
+        tRef.current("Connecting Google Calendar...", "গুগল ক্যালেন্ডার সংযুক্ত হচ্ছে...", "Google कैलेंडर जुड़ रहा है..."),
         { id: "gcal-connecting" }
       );
 
@@ -136,9 +142,7 @@ export function GoogleCalendarIntegrationCard() {
         .googleCalendarCallback(code, redirectUri)
         .then((res) => {
           toast.success(
-            isBn
-              ? `✅ গুগল ক্যালেন্ডার সফলভাবে যুক্ত হয়েছে (${res.email})! দ্বিমুখী সিঙ্ক সক্রিয়।`
-              : `✅ Google Calendar connected (${res.email})! 2-way sync is active.`,
+            tRef.current(`✅ Google Calendar connected (${res.email})! 2-way sync is active.`, `✅ Google ক্যালেন্ডার যুক্ত হয়েছে (${res.email})!`, `✅ Google कैलेंडर जुड़ गया (${res.email})!`),
             { id: "gcal-connecting" }
           );
           void queryClient.invalidateQueries({ queryKey: ["google_calendar_status"] });
@@ -146,10 +150,7 @@ export function GoogleCalendarIntegrationCard() {
         })
         .catch((err: any) => {
           toast.error(
-            err?.message ||
-              (isBn
-                ? "গুগল ক্যালেন্ডার কানেক্ট করা যায়নি। অনুগ্রহ করে পুনরায় চেষ্টা করুন।"
-                : "Could not connect Google Calendar. Please try again."),
+            (isEnglish.current && err?.message) || (tRef.current("Could not connect Google Calendar. Please try again.", "গুগল ক্যালেন্ডার কানেক্ট করা যায়নি। অনুগ্রহ করে পুনরায় চেষ্টা করুন।", "Google कैलेंडर नहीं जुड़ सका। कृपया दोबारा कोशिश करें।")),
             { id: "gcal-connecting" }
           );
         })
@@ -162,7 +163,7 @@ export function GoogleCalendarIntegrationCard() {
           window.history.replaceState({}, document.title, url.pathname);
         });
     }
-  }, [isBn, queryClient]);
+  }, [queryClient]);
 
   // Connect click handler
   const handleConnectGoogle = async () => {
@@ -177,18 +178,13 @@ export function GoogleCalendarIntegrationCard() {
         window.location.href = res.auth_url;
       } else {
         toast.error(
-          isBn
-            ? "গুগল অথেনটিকেশন লিংক তৈরি করা যায়নি।"
-            : "Could not obtain Google authentication URL."
+          t("The Google link could not be opened.", "Google-এর লিংক খোলা যায়নি।", "Google का लिंक नहीं खुल सका।")
         );
         setIsConnecting(false);
       }
     } catch (err: any) {
       toast.error(
-        err?.message ||
-          (isBn
-            ? "সংযোগ স্থাপন করতে সমস্যা হয়েছে।"
-            : "Failed to initiate Google Calendar connection.")
+        (isEnglish.current && err?.message) || (t("Failed to initiate Google Calendar connection.", "সংযোগ স্থাপন করতে সমস্যা হয়েছে।", "Google कैलेंडर नहीं जुड़ सका।"))
       );
       setIsConnecting(false);
     }
@@ -200,17 +196,14 @@ export function GoogleCalendarIntegrationCard() {
     onSuccess: (data) => {
       toast.success(
         data.message ||
-          (isBn
-            ? `✅ গুগল ক্যালেন্ডার সিঙ্ক সম্পন্ন! ${data.busy_count}টি বাহ্যিক ইভেন্ট সুরক্ষিত রাখা হয়েছে।`
-            : `✅ Google Calendar synced! ${data.busy_count} external commitments shielded.`)
+          (t(`✅ Google Calendar synced! ${data.busy_count} busy times blocked.`, `✅ Google ক্যালেন্ডার সিঙ্ক হয়েছে! ${data.busy_count}টি ব্যস্ত সময় ব্লক করা হয়েছে।`, `✅ Google कैलेंडर सिंक हो गया! ${data.busy_count} व्यस्त समय ब्लॉक किए गए।`))
       );
       void queryClient.invalidateQueries({ queryKey: ["google_calendar_status"] });
       void queryClient.invalidateQueries({ queryKey: ["appointments", "mine"] });
     },
     onError: (err: any) => {
       toast.error(
-        err?.message ||
-          (isBn ? "সিঙ্ক করতে ব্যর্থ হয়েছে।" : "Failed to sync with Google Calendar.")
+        (isEnglish.current && err?.message) || (t("Failed to sync with Google Calendar.", "সিঙ্ক করতে ব্যর্থ হয়েছে।", "Google कैलेंडर से सिंक नहीं हो सका।"))
       );
     },
   });
@@ -220,9 +213,7 @@ export function GoogleCalendarIntegrationCard() {
     mutationFn: () => appointmentApi.disconnectGoogleCalendar(),
     onSuccess: () => {
       toast.success(
-        isBn
-          ? "গুগল ক্যালেন্ডারের সংযোগ বিচ্ছিন্ন করা হয়েছে।"
-          : "Google Calendar disconnected successfully."
+        t("Google Calendar disconnected successfully.", "গুগল ক্যালেন্ডারের সংযোগ বিচ্ছিন্ন করা হয়েছে।", "Google कैलेंडर हटा दिया गया है।")
       );
       setDisconnectConfirmOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["google_calendar_status"] });
@@ -230,10 +221,7 @@ export function GoogleCalendarIntegrationCard() {
     },
     onError: (err: any) => {
       toast.error(
-        err?.message ||
-          (isBn
-            ? "সংযোগ বিচ্ছিন্ন করা সম্ভব হয়নি।"
-            : "Failed to disconnect Google Calendar.")
+        (isEnglish.current && err?.message) || (t("Failed to disconnect Google Calendar.", "সংযোগ বিচ্ছিন্ন করা সম্ভব হয়নি।", "Google कैलेंडर नहीं हटाया जा सका।"))
       );
     },
   });
@@ -259,30 +247,26 @@ export function GoogleCalendarIntegrationCard() {
             </div>
 
             <h3 className="font-cinzel text-sm sm:text-base font-bold text-stone-900 tracking-tight flex items-center gap-1.5">
-              <span>{isBn ? "গুগল ক্যালেন্ডার ২-ওয়ে অটো-সিঙ্ক" : "Google Calendar 2-Way Sync"}</span>
+              <span>{t("Google Calendar sync", "Google ক্যালেন্ডার সিঙ্ক", "Google कैलेंडर सिंक")}</span>
             </h3>
 
             {googleSync?.connected ? (
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/90 border border-emerald-300 px-2.5 py-0.5 text-2xs font-bold text-emerald-900 shadow-2xs">
                 <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>{isBn ? "স্বয়ংক্রিয় সিঙ্ক সক্রিয়" : "Auto-Sync Enabled"}</span>
+                <span>{t("Auto-Sync Enabled", "অটো-সিঙ্ক চালু", "ऑटो-सिंक चालू")}</span>
               </span>
             ) : (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-100/80 border border-amber-300 px-2.5 py-0.5 text-2xs font-semibold text-amber-900 shadow-2xs">
                 <Zap className="size-3 text-amber-600" />
-                <span>{isBn ? "ডাবল-বুকিং প্রতিরোধ" : "Double-Booking Shield"}</span>
+                <span>{t("Prevents double booking", "একই সময়ে দুই বুকিং আটকায়", "दोहरी बुकिंग से बचाव")}</span>
               </span>
             )}
           </div>
 
           <p className="text-xs text-stone-600 leading-relaxed max-w-2xl">
             {googleSync?.connected
-              ? isBn
-                ? "আপনার গুগল ক্যালেন্ডারের যেকোনো ব্যক্তিগত সময় আস্ট্রায় স্বয়ংক্রিয়ভাবে ব্লক থাকে এবং আস্ট্রার বুকিংগুলো সরাসরি আপনার গুগল ক্যালেন্ডারে যুক্ত হয়।"
-                : "Your personal doctor visits, family events, and external appointments automatically block Astra consultation slots to prevent double-booking."
-              : isBn
-              ? "ব্যক্তিগত কাজ, ডাক্তার বা পারিবারিক অ্যাপয়েন্টমেন্টের সময় আস্ট্রার বুকিং স্লট স্বয়ংক্রিয়ভাবে বন্ধ রাখতে গুগল ক্যালেন্ডার যুক্ত করুন (ডাবল-বুকিং প্রতিরোধ)।"
-              : "Connect your Google Calendar to automatically block Astra consultation slots during your personal appointments, doctor visits, and commitments."}
+              ? t("Slots here are blocked automatically when your Google Calendar is busy.", "আপনার Google ক্যালেন্ডারের ব্যস্ত সময়ে এখানকার স্লট নিজে থেকেই ব্লক থাকে।", "आपके Google कैलेंडर के व्यस्त समय में यहां के स्लॉट अपने आप ब्लॉक रहते हैं।")
+              : t("Connect your Google Calendar so consultation slots are blocked automatically during your personal appointments.", "Google ক্যালেন্ডার যুক্ত করুন, যাতে আপনার ব্যক্তিগত কাজের সময় পরামর্শের স্লট নিজে থেকেই ব্লক হয়।", "Google कैलेंडर जोड़ें, ताकि आपके निजी काम के समय परामर्श के स्लॉट अपने आप ब्लॉक हो जाएं।")}
           </p>
 
           {/* Connected Details Pill Strip */}
@@ -298,17 +282,15 @@ export function GoogleCalendarIntegrationCard() {
               <span className="inline-flex items-center gap-1 rounded-lg bg-purple-100/80 border border-purple-200 px-2 py-0.5 text-purple-900 font-semibold shadow-2xs">
                 <ShieldCheck className="size-3 text-purple-700" />
                 <span>
-                  {isBn
-                    ? `${googleSync.busy_count}টি বাহ্যিক ইভেন্ট সুরক্ষিত (Blocked)`
-                    : `${googleSync.busy_count} External Events Shielded`}
+                  {t(`${googleSync.busy_count} busy times blocked`, `${googleSync.busy_count}টি ব্যস্ত সময় ব্লক`, `${googleSync.busy_count} व्यस्त समय ब्लॉक`)}
                 </span>
               </span>
 
               <span className="inline-flex items-center gap-1 text-2xs text-stone-500">
                 <Clock className="size-3 text-stone-400" />
                 <span>
-                  {isBn ? "সর্বশেষ সিঙ্ক:" : "Last Synced:"}{" "}
-                  <strong>{formatRelativeTime(googleSync.last_synced_at, isBn)}</strong>
+                  {t("Last synced:", "শেষ সিঙ্ক:", "पिछला सिंक:")}{" "}
+                  <strong>{formatRelativeTime(googleSync.last_synced_at, t, language)}</strong>
                 </span>
               </span>
             </div>
@@ -320,7 +302,7 @@ export function GoogleCalendarIntegrationCard() {
           {statusLoading || isConnecting ? (
             <div className="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white/80 px-4 py-2 text-xs font-semibold text-stone-600 shadow-2xs">
               <Loader2 className="size-4 animate-spin text-amber-600" />
-              <span>{isBn ? "সংযোগ পরীক্ষা হচ্ছে..." : "Checking sync..."}</span>
+              <span>{t("Checking sync...", "পরীক্ষা হচ্ছে...", "जांच हो रही है...")}</span>
             </div>
           ) : googleSync?.connected ? (
             <>
@@ -337,12 +319,8 @@ export function GoogleCalendarIntegrationCard() {
                 />
                 <span>
                   {syncMutation.isPending
-                    ? isBn
-                      ? "সিঙ্ক হচ্ছে..."
-                      : "Syncing..."
-                    : isBn
-                    ? "এখনই সিঙ্ক করুন (Sync)"
-                    : "Sync Now"}
+                    ? t("Syncing...", "সিঙ্ক হচ্ছে...", "सिंक हो रहा है...")
+                    : t("Sync Now", "এখনই সিঙ্ক করুন", "अभी सिंक करें")}
                 </span>
               </button>
 
@@ -355,7 +333,7 @@ export function GoogleCalendarIntegrationCard() {
                 title="Disconnect Google Calendar"
               >
                 <Trash2 className="size-3 text-rose-500" />
-                <span>{isBn ? "সংযোগ বিচ্ছিন্ন" : "Disconnect"}</span>
+                <span>{t("Disconnect", "সংযোগ সরান", "हटाएं")}</span>
               </button>
             </>
           ) : (
@@ -369,12 +347,8 @@ export function GoogleCalendarIntegrationCard() {
               <GoogleIcon className="size-4" />
               <span>
                 {isConnecting
-                  ? isBn
-                    ? "সংযোগ স্থাপন হচ্ছে..."
-                    : "Connecting..."
-                  : isBn
-                  ? "গুগল ক্যালেন্ডার যুক্ত করুন"
-                  : "Connect with Google Calendar"}
+                  ? t("Connecting...", "সংযোগ স্থাপন হচ্ছে...", "जुड़ रहा है...")
+                  : t("Connect with Google Calendar", "Google ক্যালেন্ডার যুক্ত করুন", "Google कैलेंडर जोड़ें")}
               </span>
             </button>
           )}
@@ -391,18 +365,16 @@ export function GoogleCalendarIntegrationCard() {
               </div>
               <div>
                 <h4 className="font-cinzel text-base font-bold text-stone-900">
-                  {isBn ? "সংযোগ বিচ্ছিন্ন নিশ্চিতকরণ" : "Disconnect Google Calendar"}
+                  {t("Disconnect Google Calendar", "Google ক্যালেন্ডার সরান", "Google कैलेंडर हटाएं")}
                 </h4>
                 <p className="text-xs text-stone-500">
-                  {isBn ? "দ্বিমুখী সিঙ্ক নিষ্ক্রিয় হবে" : "2-Way sync will be deactivated"}
+                  {t("Sync will stop", "সিঙ্ক বন্ধ হয়ে যাবে", "सिंक बंद हो जाएगा")}
                 </p>
               </div>
             </div>
 
             <p className="text-xs text-stone-600 leading-relaxed">
-              {isBn
-                ? "আপনি কি নিশ্চিত যে গুগল ক্যালেন্ডারের সংযোগ বিচ্ছিন্ন করতে চান? সংযোগ বিচ্ছিন্ন করলে আপনার ব্যক্তিগত ইভেন্টগুলো আর আস্ট্রার স্লট ব্লক করবে না, যার ফলে ডাবল-বুকিংয়ের ঝুঁকি তৈরি হতে পারে।"
-                : "Are you sure you want to disconnect Google Calendar? External commitments will no longer automatically shield Astra consultation slots, which may lead to double-bookings."}
+              {t("Do you want to disconnect Google Calendar? Slots will no longer be blocked when you are busy, so you may get two bookings at the same time.", "আপনি কি Google ক্যালেন্ডার সরাতে চান? এরপর আপনার ব্যস্ত সময়ে স্লট আর ব্লক হবে না, ফলে একই সময়ে দুটি বুকিং হতে পারে।", "क्या आप Google कैलेंडर हटाना चाहते हैं? इसके बाद आपके व्यस्त समय में स्लॉट ब्लॉक नहीं होंगे और एक ही समय पर दो बुकिंग हो सकती हैं।")}
             </p>
 
             <div className="flex justify-end gap-2.5 pt-2">
@@ -412,7 +384,7 @@ export function GoogleCalendarIntegrationCard() {
                 disabled={disconnectMutation.isPending}
                 className="rounded-xl border border-stone-200 px-4 py-2 text-xs font-bold text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
               >
-                {isBn ? "বাতিল" : "Cancel"}
+                {t("Cancel", "বাতিল", "रद्द करें")}
               </button>
               <button
                 type="button"
@@ -421,7 +393,7 @@ export function GoogleCalendarIntegrationCard() {
                 className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50"
               >
                 {disconnectMutation.isPending && <Loader2 className="size-3.5 animate-spin" />}
-                <span>{isBn ? "হ্যাঁ, বিচ্ছিন্ন করুন" : "Yes, Disconnect"}</span>
+                <span>{t("Yes, Disconnect", "হ্যাঁ, সরান", "हां, हटाएं")}</span>
               </button>
             </div>
           </div>

@@ -27,13 +27,21 @@ import { toast } from "sonner";
 
 import { Avatar, Badge, Button, Card, CardBody, CardHeader, CardTitle, LoadingBlock, Modal } from "@/components/ui";
 import { purohitApi, type PujaBookingData, type PurohitData, type PurohitPujaItem } from "@/lib/api";
-import { ApiError } from "@/lib/api/client";
+import { errorText, spokenLanguageList, usePick } from "@/lib/pick-language";
+import {
+  PUJA_ERRORS,
+  pujaDescription,
+  pujaName,
+  pujaSamagri,
+  purohitTitle,
+} from "@/lib/puja-i18n";
 import { useAuth } from "@/providers/auth-provider";
 
 export default function PurohitDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const { user, isSignedIn } = useAuth();
+  const { t, language } = usePick();
 
   const idOrSlug = params.id;
 
@@ -74,19 +82,29 @@ export default function PurohitDetailPage() {
       return (res as any)?.data || res;
     },
     onSuccess: (booking: PujaBookingData) => {
-      toast.success("পুরোহিতজীকে অনুরোধ পাঠানো হয়েছে! গ্রহণ করলেই পেমেন্ট করে রুমে ঢুকতে পারবেন।");
+      toast.success(t("Request sent to the purohit! Once accepted, pay and enter the room.", "পুরোহিতজীকে অনুরোধ পাঠানো হয়েছে! গ্রহণ করলেই পেমেন্ট করে রুমে ঢুকতে পারবেন।", "पुरोहित जी को अनुरोध भेज दिया गया है! स्वीकार होते ही भुगतान करके रूम में जा सकेंगे।"));
       setSelectedPuja(null);
       router.push(`/purohit-booking/${booking.id}/room`);
     },
     onError: (err) => {
-      const msg = err instanceof ApiError ? err.message : "পূজার অনুরোধ পাঠাতে সমস্যা হয়েছে";
-      toast.error(msg);
+      toast.error(
+        errorText(
+          err,
+          language,
+          PUJA_ERRORS,
+          t(
+            "The puja request could not be sent. Please try again.",
+            "পূজার অনুরোধ পাঠানো যায়নি। আবার চেষ্টা করুন।",
+            "पूजा का अनुरोध नहीं भेजा जा सका। कृपया दोबारा कोशिश करें।",
+          ),
+        ),
+      );
     },
   });
 
   const handleOpenBooking = (puja: PurohitPujaItem) => {
     if (!isSignedIn) {
-      toast.info("পূজা বুক করার আগে লগইন করুন");
+      toast.info(t("Please sign in before booking a puja", "পূজা বুক করার আগে লগইন করুন", "पूजा बुक करने से पहले लॉगिन करें"));
       router.push(`/login?next=${encodeURIComponent(`/purohits/${idOrSlug}`)}`);
       return;
     }
@@ -98,11 +116,11 @@ export default function PurohitDetailPage() {
     if (!purohit || !selectedPuja) return;
 
     if (!sankalpaName.trim()) {
-      toast.error("ভক্তের নাম প্রদান করুন");
+      toast.error(t("Please enter the devotee's name", "ভক্তের নাম লিখুন", "भक्त का नाम लिखें"));
       return;
     }
     if (!sankalpaGotra.trim()) {
-      toast.error("গোত্র প্রদান করুন (অজানা থাকলে কাশ্যপ লিখুন)");
+      toast.error(t("Please enter the gotra (write Kashyapa if you don't know it)", "গোত্র লিখুন (জানা না থাকলে কাশ্যপ লিখুন)", "गोत्र लिखें (पता न हो तो कश्यप लिखें)"));
       return;
     }
 
@@ -119,7 +137,7 @@ export default function PurohitDetailPage() {
   if (isLoading && !purohit) {
     return (
       <div className="min-h-screen py-24 flex items-center justify-center">
-        <LoadingBlock label="পুরোহিতের প্রোফাইল ও পূজার তালিকা লোড হচ্ছে..." />
+        <LoadingBlock label={t("Loading the purohit's page...", "পুরোহিতের পেজ খোলা হচ্ছে...", "पुरोहित का पेज खुल रहा है...")} />
       </div>
     );
   }
@@ -128,12 +146,12 @@ export default function PurohitDetailPage() {
     return (
       <div className="min-h-screen py-24 px-4 text-center max-w-md mx-auto">
         <Flame className="size-12 text-stone-400 mx-auto mb-3" />
-        <h2 className="text-xl font-bold text-stone-800 dark:text-white">পুরোহিত খুঁজে পাওয়া যায়নি</h2>
-        <p className="text-xs text-stone-500 mt-1 mb-4">অনুরোধকৃত পুরোহিতের প্রোফাইল বর্তমানে অনুপলব্ধ।</p>
+        <h2 className="text-xl font-bold text-stone-800 dark:text-white">{t("Purohit not found", "পুরোহিত খুঁজে পাওয়া যায়নি", "पुरोहित नहीं मिले")}</h2>
+        <p className="text-xs text-stone-500 mt-1 mb-4">{t("This purohit's page is not available right now.", "এই পুরোহিতের পেজ এখন উপলব্ধ নয়।", "इन पुरोहित का पेज अभी उपलब्ध नहीं है।")}</p>
         <Link href="/purohits">
           <Button variant="outline" size="sm">
             <ArrowLeft className="size-4 mr-1.5" />
-            সব পুরোহিতদের তালিকায় ফিরে যান
+            {t("Back to all purohits", "সব পুরোহিতদের তালিকায় ফিরে যান", "सभी पुरोहितों की सूची पर लौटें")}
           </Button>
         </Link>
       </div>
@@ -154,20 +172,20 @@ export default function PurohitDetailPage() {
             className="inline-flex items-center gap-1.5 text-xs font-bold text-stone-600 dark:text-stone-300 hover:text-amber-600 transition-colors"
           >
             <ArrowLeft className="size-4" />
-            <span>সমস্ত পুরোহিতদের তালিকা</span>
+            <span>{t("All purohits", "সমস্ত পুরোহিতদের তালিকা", "सभी पुरोहित")}</span>
           </Link>
 
           {purohit.is_busy ? (
             <Badge tone="neutral" className="bg-amber-100 text-amber-900 border-amber-300 font-bold text-xs">
-              🟡 অন্য লাইভ পূজায় ব্যস্ত (Busy Now)
+              🟡 {t("Busy with another live puja", "অন্য লাইভ পূজায় ব্যস্ত", "दूसरी लाइव पूजा में व्यस्त")}
             </Badge>
           ) : purohit.is_online ? (
             <Badge tone="neutral" className="bg-emerald-100 text-emerald-900 border-emerald-300 font-bold text-xs">
-              🟢 লাইভ অনলাইন (পূজার জন্য প্রস্তুত)
+              🟢 {t("Online, ready for puja", "অনলাইন, পূজার জন্য প্রস্তুত", "ऑनलाइन, पूजा के लिए तैयार")}
             </Badge>
           ) : (
             <Badge tone="neutral" className="bg-stone-100 text-stone-500 border-stone-200 text-xs">
-              ⚪ অফলাইন
+              ⚪ {t("Offline", "অফলাইন", "ऑफ़लाइन")}
             </Badge>
           )}
         </div>
@@ -206,25 +224,25 @@ export default function PurohitDetailPage() {
 
                 <p className="text-sm font-semibold text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
                   <Flame className="size-4" />
-                  <span>{purohit.title || "Vedic Acharya & Senior Purohit"}</span>
+                  <span>{purohitTitle(purohit.title || "Vedic Acharya & Senior Purohit", language)}</span>
                 </p>
 
-                <div className="flex items-center gap-3 text-xs text-stone-500 pt-1">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-500 pt-1">
                   <div className="flex items-center gap-1">
                     <Star className="size-3.5 fill-amber-400 text-amber-500" />
                     <span className="font-bold text-stone-900 dark:text-white">
-                      {purohit.rating && purohit.rating > 0 ? purohit.rating.toFixed(1) : "নতুন"}
+                      {purohit.rating && purohit.rating > 0 ? purohit.rating.toFixed(1) : t("New", "নতুন", "नए")}
                     </span>
-                    <span>({purohit.total_reviews ?? 0} রিভিউ)</span>
+                    <span>({purohit.total_reviews ?? 0} {t("reviews", "রিভিউ", "समीक्षाएं")})</span>
                   </div>
                   <span>•</span>
-                  <span>{purohit.experience_years} বছরের অভিজ্ঞতা</span>
+                  <span>{purohit.experience_years} {t("years of experience", "বছরের অভিজ্ঞতা", "वर्षों का अनुभव")}</span>
                   {purohit.city && (
                     <>
                       <span>•</span>
                       <span className="flex items-center gap-0.5">
                         <MapPin className="size-3" />
-                        {purohit.city}, {purohit.state || "India"}
+                        {purohit.city}, {purohit.state || t("India", "ভারত", "भारत")}
                       </span>
                     </>
                   )}
@@ -233,7 +251,7 @@ export default function PurohitDetailPage() {
                 {purohit.languages?.length > 0 && (
                   <p className="text-xs text-stone-500 flex items-center gap-1 pt-1">
                     <Globe className="size-3.5 text-stone-400" />
-                    <span>ভাষা: <b>{purohit.languages.join(", ")}</b></span>
+                    <span>{t("Languages:", "ভাষা:", "भाषाएं:")} <b>{spokenLanguageList(purohit.languages, language)}</b></span>
                   </p>
                 )}
               </div>
@@ -243,16 +261,16 @@ export default function PurohitDetailPage() {
             <div className="flex items-center gap-4 p-4 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 w-full md:w-auto justify-around md:justify-start">
               <div className="text-center px-3">
                 <span className="block text-xl font-black text-amber-900 dark:text-amber-200">
-                  {purohit.total_pujas_performed || 48}+
+                  {purohit.total_pujas_performed ?? 0}
                 </span>
-                <span className="text-2xs text-stone-500 font-medium">সম্পন্ন পূজা</span>
+                <span className="text-2xs text-stone-500 font-medium">{t("Pujas done", "সম্পন্ন পূজা", "पूर्ण पूजाएं")}</span>
               </div>
               <div className="h-8 w-px bg-amber-200 dark:bg-amber-800" />
               <div className="text-center px-3">
                 <span className="block text-xl font-black text-emerald-600 dark:text-emerald-400">
                   ₹{purohit.starting_price_inr}
                 </span>
-                <span className="text-2xs text-stone-500 font-medium">দক্ষিণা শুরু</span>
+                <span className="text-2xs text-stone-500 font-medium">{t("Dakshina from", "দক্ষিণা শুরু", "दक्षिणा शुरू")}</span>
               </div>
             </div>
           </div>
@@ -274,21 +292,21 @@ export default function PurohitDetailPage() {
           <div>
             <h2 className="text-xl sm:text-2xl font-black text-stone-900 dark:text-white flex items-center gap-2">
               <BookOpen className="size-5 text-amber-600" />
-              <span>পূজা ও দক্ষিণা ক্যাটালগ (Puja Catalog)</span>
+              <span>{t("Pujas and dakshina", "পূজা ও দক্ষিণার তালিকা", "पूजा और दक्षिणा सूची")}</span>
             </h2>
             <p className="text-xs text-stone-500 mt-0.5">
-              পুরোহিতের নির্ধারিত দক্ষিণা ও সময়কাল অনুসারে আপনার পছন্দের পূজা নির্বাচন করে সরাসরি লাইভ সংকল্প গ্রহণ করুন।
+              {t("Choose a puja by its dakshina and duration, and take your sankalpa live.", "দক্ষিণা ও সময়কাল দেখে পছন্দের পূজা বেছে নিন এবং সরাসরি লাইভ সংকল্প গ্রহণ করুন।", "दक्षिणा और समय देखकर अपनी पूजा चुनें और लाइव संकल्प लें।")}
             </p>
           </div>
           <span className="text-xs font-bold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-950/60 px-3 py-1 rounded-full border border-amber-300">
-            {activePujas.length} টি পূজা সেবা উপলব্ধ
+            {activePujas.length} {t("pujas available", "টি পূজা উপলব্ধ", "पूजाएं उपलब्ध")}
           </span>
         </div>
 
         {activePujas.length === 0 ? (
           <Card className="p-10 text-center border-dashed border-stone-300 dark:border-stone-700">
             <p className="text-sm font-bold text-stone-700 dark:text-stone-300">
-              এই পুরোহিতের ক্যাটালগে বর্তমানে কোনো সক্রিয় পূজা নেই।
+              {t("This purohit has no active puja right now.", "এই পুরোহিতের তালিকায় এখন কোনো পূজা নেই।", "इन पुरोहित की सूची में अभी कोई पूजा नहीं है।")}
             </p>
           </Card>
         ) : (
@@ -302,11 +320,14 @@ export default function PurohitDetailPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="font-bold text-lg text-stone-900 dark:text-white">
-                        {puja.puja_name}
+                        {pujaName(puja.puja_name, language)}
                       </h3>
                       <div className="flex items-center gap-1.5 text-xs text-stone-500 mt-0.5">
                         <Clock className="size-3.5 text-amber-600" />
-                        <span>সময়সীমা: <b>{puja.duration_minutes} মিনিট</b></span>
+                        <span>{t("Duration:", "সময়কাল:", "अवधि:")}{" "}
+                          <b>
+                            {puja.duration_minutes} {t("minutes", "মিনিট", "मिनट")}
+                          </b></span>
                       </div>
                     </div>
 
@@ -314,13 +335,13 @@ export default function PurohitDetailPage() {
                       <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 block">
                         ₹{puja.price_inr}
                       </span>
-                      <span className="text-3xs text-stone-400 font-bold uppercase">Dakshina</span>
+                      <span className="text-3xs text-stone-400 font-bold uppercase">{t("Dakshina", "দক্ষিণা", "दक्षिणा")}</span>
                     </div>
                   </div>
 
                   {puja.description && (
                     <p className="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
-                      {puja.description}
+                      {pujaDescription(puja.description, language)}
                     </p>
                   )}
 
@@ -328,9 +349,9 @@ export default function PurohitDetailPage() {
                     <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-2xs text-amber-900 dark:text-amber-200 space-y-1">
                       <div className="font-bold flex items-center gap-1">
                         <Sparkles className="size-3 text-amber-600" />
-                        <span>ভক্তের প্রয়োজনীয় সামগ্রী:</span>
+                        <span>{t("Items the devotee should keep ready:", "ভক্তের প্রয়োজনীয় সামগ্রী:", "भक्त के लिए आवश्यक सामग्री:")}</span>
                       </div>
-                      <p className="leading-relaxed">{puja.samagri_notes}</p>
+                      <p className="leading-relaxed">{pujaSamagri(puja.samagri_notes, language)}</p>
                     </div>
                   )}
                 </div>
@@ -339,10 +360,10 @@ export default function PurohitDetailPage() {
                   <div className="text-xs text-stone-500">
                     <span>
                       {purohit.is_busy
-                        ? "পুরোহিতজী এখন অন্য পূজায় ব্যস্ত"
+                        ? t("The purohit is busy with another puja", "পুরোহিতজী এখন অন্য পূজায় ব্যস্ত", "पुरोहित जी अभी दूसरी पूजा में व्यस्त हैं")
                         : purohit.is_online
-                        ? "ভিডিওতে ২-ওয়ে লাইভ সংযোগ"
-                        : "পুরোহিতজী এখন অফলাইন"}
+                        ? t("Two-way live video", "ভিডিওতে সরাসরি দুজনের সংযোগ", "दोनों ओर से लाइव वीडियो")
+                        : t("The purohit is offline now", "পুরোহিতজী এখন অফলাইন", "पुरोहित जी अभी ऑफ़लाइन हैं")}
                     </span>
                   </div>
 
@@ -354,10 +375,10 @@ export default function PurohitDetailPage() {
                   >
                     <Video className="size-3.5 mr-1.5" />
                     {purohit.is_busy
-                      ? "এখন ব্যস্ত"
+                      ? t("Busy now", "এখন ব্যস্ত", "अभी व्यस्त")
                       : !purohit.is_online
-                      ? "অফলাইন"
-                      : `এখনই বুক করুন (₹${puja.price_inr})`}
+                      ? t("Offline", "অফলাইন", "ऑफ़लाइन")
+                      : `${t("Book now", "এখনই বুক করুন", "अभी बुक करें")} (₹${puja.price_inr})`}
                   </Button>
                 </div>
               </Card>
@@ -373,42 +394,46 @@ export default function PurohitDetailPage() {
         <Modal
           open={Boolean(selectedPuja)}
           onClose={() => setSelectedPuja(null)}
-          title={`বৈদিক সংকল্প ও পূজা বুকিং`}
+          title={t("Sankalpa and puja booking", "বৈদিক সংকল্প ও পূজা বুকিং", "वैदिक संकल्प और पूजा बुकिंग")}
         >
           <form onSubmit={handleConfirmBooking} className="space-y-4 p-1">
             {/* Selected Puja Summary Card */}
             <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 flex items-center justify-between">
               <div>
                 <span className="text-3xs font-bold text-amber-800 uppercase tracking-wider block">
-                  নির্বাচিত পূজা
+                  {t("Selected puja", "নির্বাচিত পূজা", "चुनी गई पूजा")}
                 </span>
                 <h4 className="font-bold text-sm text-stone-900 dark:text-white">
-                  {selectedPuja.puja_name}
+                  {pujaName(selectedPuja.puja_name, language)}
                 </h4>
-                <span className="text-xs text-stone-500">{selectedPuja.duration_minutes} মিনিট লাইভ সেশন</span>
+                <span className="text-xs text-stone-500">{selectedPuja.duration_minutes} {t("minute live session", "মিনিট লাইভ সেশন", "मिनट का लाइव सेशन")}</span>
               </div>
               <div className="text-right">
                 <span className="text-lg font-black text-emerald-600">₹{selectedPuja.price_inr}</span>
-                <span className="text-3xs text-stone-500 block">নির্ধারিত দক্ষিণা</span>
+                <span className="text-3xs text-stone-500 block">{t("Dakshina", "নির্ধারিত দক্ষিণা", "निर्धारित दक्षिणा")}</span>
               </div>
             </div>
 
             <p className="text-xs text-stone-500">
-              পূজার সময় আচার্য আপনার নাম ও গোত্র উচ্চারণ করে বৈদিক বিধি অনুসারে সংকল্প পাঠ করবেন। অনুগ্রহ করে সঠিক তথ্য প্রদান করুন:
+              {t("During the puja the acharya will recite the sankalpa with your name and gotra. Please enter them correctly:", "পূজার সময় আচার্য আপনার নাম ও গোত্র উচ্চারণ করে বৈদিক বিধি অনুসারে সংকল্প পাঠ করবেন। সঠিক তথ্য লিখুন:", "पूजा के समय आचार्य आपका नाम और गोत्र बोलकर वैदिक विधि से संकल्प पढ़ेंगे। कृपया सही जानकारी लिखें:")}
             </p>
 
             {/* Devotee Name */}
             <div className="space-y-1">
               <label className="text-xs font-bold text-stone-800 dark:text-stone-200 flex items-center gap-1">
                 <User className="size-3.5 text-amber-600" />
-                <span>ভক্তের পূর্ণ নাম (Name for Sankalpa) *</span>
+                <span>{t("Devotee's full name", "ভক্তের পূর্ণ নাম", "भक्त का पूरा नाम")} *</span>
               </label>
               <input
                 type="text"
                 required
                 value={sankalpaName}
                 onChange={(e) => setSankalpaName(e.target.value)}
-                placeholder="আপনার বা পরিবারের প্রধানের নাম লিখুন"
+                placeholder={t(
+                  "Your name or the head of the family",
+                  "আপনার বা পরিবারের প্রধানের নাম লিখুন",
+                  "अपना या परिवार के मुखिया का नाम लिखें",
+                )}
                 className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-xs focus:ring-2 focus:ring-amber-500"
               />
             </div>
@@ -417,61 +442,73 @@ export default function PurohitDetailPage() {
             <div className="space-y-1">
               <label className="text-xs font-bold text-stone-800 dark:text-stone-200 flex items-center gap-1">
                 <ScrollText className="size-3.5 text-amber-600" />
-                <span>গোত্র (Gotra) *</span>
+                <span>{t("Gotra", "গোত্র", "गोत्र")} *</span>
               </label>
               <input
                 type="text"
                 required
                 value={sankalpaGotra}
                 onChange={(e) => setSankalpaGotra(e.target.value)}
-                placeholder="যেমন: কাশ্যপ (Kashyapa), ভরদ্বাজ, শাণ্ডিল্য..."
+                placeholder={t(
+                  "e.g. Kashyapa, Bharadwaja, Shandilya...",
+                  "যেমন: কাশ্যপ, ভরদ্বাজ, শাণ্ডিল্য...",
+                  "जैसे: कश्यप, भारद्वाज, शांडिल्य...",
+                )}
                 className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-xs focus:ring-2 focus:ring-amber-500"
               />
-              <span className="text-3xs text-stone-400">গোত্র জানা না থাকলে শাস্ত্রীয় নিয়মানুযায়ী 'কাশ্যপ' লিখুন।</span>
+              <span className="text-3xs text-stone-400">{t("If you don't know your gotra, write Kashyapa, as is the custom.", "গোত্র জানা না থাকলে শাস্ত্রীয় নিয়ম অনুযায়ী 'কাশ্যপ' লিখুন।", "गोत्र पता न हो तो परंपरा के अनुसार 'कश्यप' लिखें।")}</span>
             </div>
 
             {/* Special Wish / Sankalpa Purpose */}
             <div className="space-y-1">
               <label className="text-xs font-bold text-stone-800 dark:text-stone-200 flex items-center gap-1">
                 <HeartHandshake className="size-3.5 text-amber-600" />
-                <span>বিশেষ মনস্কামনা বা উদ্দেশ্য (Optional)</span>
+                <span>{t("Special wish or purpose (optional)", "বিশেষ মনস্কামনা বা উদ্দেশ্য (ঐচ্ছিক)", "विशेष मनोकामना या उद्देश्य (वैकल्पिक)")}</span>
               </label>
               <textarea
                 rows={2}
                 value={sankalpaWish}
                 onChange={(e) => setSankalpaWish(e.target.value)}
-                placeholder="যেমন: আরোগ্য লাভ, পারিবারিক শান্তি, ব্যবসায়িক সাফল্য, গৃহপ্রবেশ শুভকামনা..."
+                placeholder={t(
+                  "e.g. good health, family peace, success in business, a new home...",
+                  "যেমন: আরোগ্য লাভ, পারিবারিক শান্তি, ব্যবসায়িক সাফল্য, গৃহপ্রবেশ...",
+                  "जैसे: आरोग्य, पारिवारिक शांति, व्यापार में सफलता, गृह प्रवेश...",
+                )}
                 className="w-full px-3 py-2 rounded-xl border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-800 text-stone-900 dark:text-white text-xs focus:ring-2 focus:ring-amber-500"
               />
             </div>
 
             {/* Pay-After-Accept Assurance Note */}
             <div className="rounded-xl border border-emerald-200 dark:border-emerald-900 bg-emerald-50/70 dark:bg-emerald-950/30 p-3 text-xs text-emerald-900 dark:text-emerald-200 space-y-1">
-              <p className="font-bold">🔒 আগে পুরোহিত নিশ্চিত করবেন, তারপর পেমেন্ট (₹0 অগ্রিম)</p>
+              <p className="font-bold">🔒 {t("The purohit accepts first, then you pay (₹0 now)", "আগে পুরোহিত নিশ্চিত করবেন, তারপর পেমেন্ট (এখন ₹0)", "पहले पुरोहित स्वीकार करेंगे, फिर भुगतान (अभी ₹0)")}</p>
               <p className="text-2xs opacity-85 leading-relaxed">
-                অনুরোধ পাঠানোর সময় কোনো টাকা কাটবে না। পুরোহিতজী ৪৫ সেকেন্ডের মধ্যে গ্রহণ করলে তবেই ৯০ সেকেন্ডের মধ্যে UPI/Card বা Wallet দিয়ে পেমেন্ট করে লাইভ রুমে প্রবেশ করবেন।
+                {t("Nothing is charged when you send the request. If the purohit accepts within 45 seconds, you get 90 seconds to pay by UPI, card or wallet and enter the live room.", "অনুরোধ পাঠানোর সময় কোনো টাকা কাটবে না। পুরোহিতজী ৪৫ সেকেন্ডের মধ্যে গ্রহণ করলে তবেই ৯০ সেকেন্ডের মধ্যে UPI, কার্ড বা ওয়ালেট দিয়ে পেমেন্ট করে লাইভ রুমে ঢুকবেন।", "अनुरोध भेजते समय कोई पैसा नहीं कटेगा। पुरोहित जी 45 सेकंड में स्वीकार करें तो आपको 90 सेकंड मिलेंगे, जिनमें UPI, कार्ड या वॉलेट से भुगतान करके लाइव रूम में जाना है।")}
               </p>
             </div>
 
             {/* Submit Actions */}
-            <div className="pt-2 flex items-center justify-end gap-2 border-t border-stone-200 dark:border-stone-800">
+            <div className="pt-3 flex flex-col-reverse gap-2 border-t border-stone-200 dark:border-stone-800 sm:flex-row sm:items-center sm:justify-end">
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={() => setSelectedPuja(null)}
               >
-                বাতিল করুন
+                {t("Cancel", "বাতিল করুন", "रद्द करें")}
               </Button>
               <Button
                 type="submit"
                 variant="primary"
                 size="sm"
                 loading={bookMutation.isPending}
-                className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
+                className="h-auto min-h-9 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
               >
                 <Video className="size-3.5 mr-1" />
-                অনুরোধ পাঠান (Accept হলে Pay ₹{selectedPuja.price_inr})
+                {t(
+                  `Send request (pay ₹${selectedPuja.price_inr} once accepted)`,
+                  `অনুরোধ পাঠান (গ্রহণ হলে ₹${selectedPuja.price_inr})`,
+                  `अनुरोध भेजें (स्वीकार होने पर ₹${selectedPuja.price_inr})`,
+                )}
               </Button>
             </div>
           </form>

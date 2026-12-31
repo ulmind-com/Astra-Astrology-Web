@@ -20,6 +20,7 @@ import { usePathname } from "next/navigation";
 import * as React from "react";
 
 import { Avatar } from "@/components/ui";
+import { usePick } from "@/lib/pick-language";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/providers/auth-provider";
 
@@ -37,6 +38,7 @@ type MobileNavItem = {
 export function MobileBottomNav() {
   const pathname = usePathname();
   const { user, isSignedIn } = useAuth();
+  const { t } = usePick();
 
   // Hide during live consultations, AI Astrologer, and live puja rooms so they have the whole screen.
   const hidden =
@@ -47,35 +49,37 @@ export function MobileBottomNav() {
 
   const navItems: MobileNavItem[] = React.useMemo(
     () => [
-      { href: "/", label: "Home", icon: Home, isActive: pathname === "/" },
+      { href: "/", label: t("Home", "হোম", "होम"), icon: Home, isActive: pathname === "/" },
       {
         href: "/shop",
-        label: "Shop",
+        label: t("Shop", "শপ", "शॉप"),
         icon: ShoppingBag,
         isActive: pathname.startsWith("/shop"),
-        badge: "Store",
+        badge: t("Store", "স্টোর", "स्टोर"),
       },
       {
         href: "/astrologers",
-        label: "Astrologers",
+        label: t("Astrologers", "জ্যোতিষী", "ज्योतिषी"),
         icon: Compass,
         isActive: pathname.startsWith("/astrologers"),
       },
       {
         href: "/appointments",
-        label: "Bookings",
+        label: t("Bookings", "বুকিং", "बुकिंग"),
         icon: CalendarDays,
         isActive: pathname.startsWith("/appointments"),
       },
       {
         href: isSignedIn ? "/account" : "/login",
-        label: isSignedIn ? "Account" : "Sign In",
+        label: isSignedIn
+          ? t("Account", "অ্যাকাউন্ট", "खाता")
+          : t("Sign In", "লগইন", "लॉगिन"),
         icon: UserRound,
         isActive: pathname.startsWith("/account") || pathname.startsWith("/login"),
         showAvatar: isSignedIn,
       },
     ],
-    [pathname, isSignedIn],
+    [pathname, isSignedIn, t],
   );
 
   const activeIndex = navItems.findIndex((item) => item.isActive);

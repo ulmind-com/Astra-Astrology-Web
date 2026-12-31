@@ -22,8 +22,11 @@ import * as React from "react";
 
 import { Avatar, Badge, Button, Card, LoadingBlock } from "@/components/ui";
 import { purohitApi, type PurohitData, type PurohitPujaItem } from "@/lib/api";
+import { spokenLanguageList, spokenLanguageName, usePick } from "@/lib/pick-language";
+import { pujaName, pujaSearchTerm, purohitTitle } from "@/lib/puja-i18n";
 
 function PurohitsDirectoryContent() {
+  const { t, language } = usePick();
   const searchParams = useSearchParams();
   const initialOnlineOnly = searchParams.get("online") !== "false";
 
@@ -36,7 +39,7 @@ function PurohitsDirectoryContent() {
     queryFn: async () => {
       const res = await purohitApi.list({
         online_only: onlineOnly,
-        search_puja: searchPuja.trim() || undefined,
+        search_puja: pujaSearchTerm(searchPuja) || undefined,
         language: selectedLanguage !== "all" ? selectedLanguage : undefined,
       });
       return Array.isArray(res) ? res : ((res as any)?.data || []);
@@ -61,19 +64,19 @@ function PurohitsDirectoryContent() {
           <div className="text-center max-w-3xl mx-auto space-y-4">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-100 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-xs font-bold tracking-wide uppercase shadow-xs">
               <Flame className="size-4 text-amber-600 animate-pulse" />
-              <span>অনলাইন পুরোহিত ও লাইভ বৈদিক পূজা সেবা</span>
+              <span>{t("Online purohits & live Vedic puja", "অনলাইন পুরোহিত ও লাইভ বৈদিক পূজা সেবা", "ऑनलाइन पुरोहित और लाइव वैदिक पूजा सेवा")}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-stone-900 dark:text-white tracking-tight">
-              ঘরে বসেই সরাসরি লাইভ ভিডিওতে{" "}
-              <span className="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 bg-clip-text text-transparent">
-                বৈদিক পুরোহিত
+              {t("Book a", "ঘরে বসেই সরাসরি লাইভ ভিডিওতে", "घर बैठे लाइव वीडियो पर")}{" "}
+              <span className="bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 bg-clip-text text-transparent box-decoration-clone py-2">
+                {t("Vedic purohit", "বৈদিক পুরোহিত", "वैदिक पुरोहित")}
               </span>{" "}
-              বুক করুন
+              {t("on live video from home", "বুক করুন", "बुक करें")}
             </h1>
 
             <p className="text-stone-600 dark:text-stone-300 text-sm sm:text-base leading-relaxed">
-              কাশী, নবদ্বীপ ও বৃন্দাবনের শাস্ত্রজ্ঞ আচার্যদের সাথে সরাসরি লাইভ পূজা, রুদ্রাভিষেক, সত্যনারায়ণ কথা ও বিশেষ মনস্কামনা সংকল্প গ্রহণ করুন।
+              {t("Take part in live puja, Rudrabhishek, Satyanarayan Katha and special sankalpa with learned acharyas of Kashi, Nabadwip and Vrindavan.", "কাশী, নবদ্বীপ ও বৃন্দাবনের শাস্ত্রজ্ঞ আচার্যদের সাথে সরাসরি লাইভ পূজা, রুদ্রাভিষেক, সত্যনারায়ণ কথা ও বিশেষ মনস্কামনা সংকল্প গ্রহণ করুন।", "काशी, नवद्वीप और वृंदावन के शास्त्रज्ञ आचार्यों के साथ लाइव पूजा, रुद्राभिषेक, सत्यनारायण कथा और विशेष मनोकामना संकल्प लें।")}
             </p>
 
             {/* Quick Live Stats Pill */}
@@ -83,11 +86,11 @@ function PurohitsDirectoryContent() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                 </span>
-                <span className="font-bold text-stone-900 dark:text-white">{onlineCount} জন পুরোহিত অনলাইনে আছেন</span>
+                <span className="font-bold text-stone-900 dark:text-white">{onlineCount} {t("purohits online now", "জন পুরোহিত অনলাইনে আছেন", "पुरोहित अभी ऑनलाइन हैं")}</span>
               </div>
               <div className="hidden sm:flex items-center gap-1 px-3 py-1 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800">
                 <CheckCircle2 className="size-3.5 text-emerald-600" />
-                <span>১০০% শাস্ত্রীয় বিধি ও বিশুদ্ধ সংকল্প</span>
+                <span>{t("Performed by scripture, with your own sankalpa", "শাস্ত্রীয় বিধি ও বিশুদ্ধ সংকল্প", "शास्त्रीय विधि और शुद्ध संकल्प")}</span>
               </div>
             </div>
           </div>
@@ -107,7 +110,11 @@ function PurohitsDirectoryContent() {
                 type="text"
                 value={searchPuja}
                 onChange={(e) => setSearchPuja(e.target.value)}
-                placeholder="পূজার নাম দিয়ে খুঁজুন (যেমন: লক্ষ্মী পূজা, সত্যনারায়ণ, রুদ্রাভিষেক, গৃহশান্তি...)"
+                placeholder={t(
+                  "Search by puja name (e.g. Lakshmi Puja, Satyanarayan, Rudrabhishek...)",
+                  "পূজার নাম দিয়ে খুঁজুন (যেমন: লক্ষ্মী পূজা, সত্যনারায়ণ, রুদ্রাভিষেক, গৃহশান্তি...)",
+                  "पूजा के नाम से खोजें (जैसे: लक्ष्मी पूजा, सत्यनारायण, रुद्राभिषेक...)",
+                )}
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-white text-sm focus:outline-hidden focus:ring-2 focus:ring-amber-500 placeholder:text-stone-400"
               />
             </div>
@@ -123,7 +130,7 @@ function PurohitsDirectoryContent() {
               }`}
             >
               <span className={`size-2.5 rounded-full ${onlineOnly ? "bg-white" : "bg-emerald-500 animate-pulse"}`} />
-              <span>শুধুমাত্র অনলাইন পুরোহিত ({onlineCount})</span>
+              <span>{t("Online purohits only", "শুধুমাত্র অনলাইন পুরোহিত", "केवल ऑनलाइन पुरोहित")} ({onlineCount})</span>
             </button>
 
             {/* Language Filter */}
@@ -132,11 +139,12 @@ function PurohitsDirectoryContent() {
               onChange={(e) => setSelectedLanguage(e.target.value)}
               className="px-3.5 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-800 dark:text-stone-200 text-xs font-bold focus:outline-hidden focus:ring-2 focus:ring-amber-500"
             >
-              <option value="all">সমস্ত ভাষা (All Languages)</option>
-              <option value="Bengali">বাংলা (Bengali)</option>
-              <option value="Hindi">হিন্দি (Hindi)</option>
-              <option value="Sanskrit">সংস্কৃত (Sanskrit)</option>
-              <option value="English">ইংরেজি (English)</option>
+              <option value="all">{t("All languages", "সমস্ত ভাষা", "सभी भाषाएं")}</option>
+              {["Bengali", "Hindi", "Sanskrit", "English"].map((name) => (
+                <option key={name} value={name}>
+                  {spokenLanguageName(name, language)}
+                </option>
+              ))}
             </select>
           </div>
         </div>
@@ -148,9 +156,9 @@ function PurohitsDirectoryContent() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-10">
         {error && purohits.length === 0 ? (
           <Card className="p-8 text-center border-rose-300 dark:border-rose-900 bg-rose-50/40 dark:bg-rose-950/20 max-w-lg mx-auto space-y-3">
-            <h3 className="text-base font-bold text-rose-950 dark:text-rose-200">সার্ভার থেকে পুরোহিত তথ্য লোড করা যায়নি</h3>
+            <h3 className="text-base font-bold text-rose-950 dark:text-rose-200">{t("The purohit list could not be loaded", "পুরোহিতদের তালিকা আনা যায়নি", "पुरोहितों की सूची नहीं आ सकी")}</h3>
             <p className="text-xs text-rose-800 dark:text-rose-300">
-              সার্ভারের সাথে সংযোগ স্থাপন করতে কিছুটা বিলম্ব হচ্ছে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।
+              {t("The server is taking a little long to answer. Please try again.", "সার্ভারের সাথে সংযোগ করতে একটু দেরি হচ্ছে। আবার চেষ্টা করুন।", "सर्वर से जुड़ने में थोड़ी देर हो रही है। कृपया दोबारा कोशिश करें।")}
             </p>
             <Button
               variant="outline"
@@ -158,19 +166,19 @@ function PurohitsDirectoryContent() {
               onClick={() => refetch()}
               className="mt-2 font-bold text-xs"
             >
-              পুনরায় চেষ্টা করুন
+              {t("Try again", "আবার চেষ্টা করুন", "दोबारा कोशिश करें")}
             </Button>
           </Card>
         ) : isLoading ? (
           <div className="py-20">
-            <LoadingBlock label="বৈদিক পুরোহিতদের তালিকা লোড হচ্ছে..." />
+            <LoadingBlock label={t("Loading purohits...", "পুরোহিতদের তালিকা আসছে...", "पुरोहितों की सूची आ रही है...")} />
           </div>
         ) : purohits.length === 0 ? (
           <Card className="p-12 text-center border-dashed border-stone-300 dark:border-stone-700 max-w-lg mx-auto">
             <Flame className="size-12 text-stone-400 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-stone-800 dark:text-white">কোনো পুরোহিত পাওয়া যায়নি</h3>
+            <h3 className="text-base font-bold text-stone-800 dark:text-white">{t("No purohit found", "কোনো পুরোহিত পাওয়া যায়নি", "कोई पुरोहित नहीं मिले")}</h3>
             <p className="text-xs text-stone-500 mt-1">
-              আপনার ফিল্টার অথবা সার্চের নামের সাথে কোনো পুরোহিতের তথ্য মেলেনি। ফিল্টার রিসেট করে পুনরায় চেষ্টা করুন।
+              {t("No purohit matches your search or filters. Reset the filters to see everyone, including purohits who are offline now.", "আপনার সার্চ বা ফিল্টারের সাথে কোনো পুরোহিত মেলেনি। ফিল্টার রিসেট করলে এখন অফলাইনে থাকা পুরোহিতদেরও দেখা যাবে।", "आपकी खोज या फ़िल्टर से कोई पुरोहित नहीं मिले। फ़िल्टर हटाने पर अभी ऑफ़लाइन पुरोहित भी दिखेंगे।")}
             </p>
             <Button
               variant="outline"
@@ -182,7 +190,7 @@ function PurohitsDirectoryContent() {
               }}
               className="mt-4 font-bold text-xs"
             >
-              সব ফিল্টার রিসেট করুন
+              {t("Reset all filters", "সব ফিল্টার রিসেট করুন", "सभी फ़िल्टर हटाएं")}
             </Button>
           </Card>
         ) : (
@@ -206,7 +214,7 @@ function PurohitsDirectoryContent() {
                         />
                         {purohit.is_online ? (
                           <span
-                            title="Online Now"
+                            title={t("Online now", "এখন অনলাইন", "अभी ऑनलाइन")}
                             className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500 ring-2 ring-white dark:ring-stone-900"
                           >
                             <span className="h-2 w-2 rounded-full bg-white" />
@@ -217,19 +225,23 @@ function PurohitsDirectoryContent() {
                       <div className="flex flex-col items-end gap-1">
                         {purohit.is_busy ? (
                           <Badge tone="neutral" className="bg-amber-100 text-amber-900 border-amber-300 font-bold text-2xs">
-                            🟡 অন্য পূজায় ব্যস্ত
+                            🟡 {t("Busy with a puja", "অন্য পূজায় ব্যস্ত", "दूसरी पूजा में व्यस्त")}
                           </Badge>
                         ) : purohit.is_online ? (
                           <Badge tone="neutral" className="bg-emerald-100 text-emerald-900 border-emerald-300 font-bold text-2xs animate-pulse">
-                            🟢 Live Available
+                            🟢 {t("Online now", "এখন অনলাইন", "अभी ऑनलाइन")}
                           </Badge>
                         ) : (
                           <Badge tone="neutral" className="bg-stone-100 text-stone-500 border-stone-200 text-3xs">
-                            ⚪ Offline
+                            ⚪ {t("Offline", "অফলাইন", "ऑफ़लाइन")}
                           </Badge>
                         )}
                         <span className="text-2xs font-bold text-stone-500">
-                          দক্ষিণা ₹{purohit.starting_price_inr} থেকে শুরু
+                          {t(
+                            `Dakshina from ₹${purohit.starting_price_inr}`,
+                            `দক্ষিণা ₹${purohit.starting_price_inr} থেকে শুরু`,
+                            `दक्षिणा ₹${purohit.starting_price_inr} से शुरू`,
+                          )}
                         </span>
                       </div>
                     </div>
@@ -245,7 +257,7 @@ function PurohitsDirectoryContent() {
                         )}
                       </div>
                       <p className="text-xs text-amber-700 dark:text-amber-400 font-medium">
-                        {purohit.title || "Vedic Acharya & Purohit"}
+                        {purohitTitle(purohit.title, language)}
                       </p>
                     </div>
 
@@ -254,11 +266,11 @@ function PurohitsDirectoryContent() {
                       <div className="flex items-center gap-1">
                         <Star className="size-3.5 fill-amber-400 text-amber-500" />
                         <span className="font-bold text-stone-800 dark:text-stone-200">
-                          {purohit.rating && purohit.rating > 0 ? purohit.rating.toFixed(1) : "নতুন"}
+                          {purohit.rating && purohit.rating > 0 ? purohit.rating.toFixed(1) : t("New", "নতুন", "नए")}
                         </span>
                       </div>
                       <span>•</span>
-                      <span>{purohit.experience_years} বছরের অভিজ্ঞতা</span>
+                      <span>{purohit.experience_years} {t("years of experience", "বছরের অভিজ্ঞতা", "वर्षों का अनुभव")}</span>
                       {purohit.city && (
                         <>
                           <span>•</span>
@@ -274,21 +286,23 @@ function PurohitsDirectoryContent() {
                     {purohit.languages?.length > 0 && (
                       <div className="flex items-center gap-1.5 text-2xs text-stone-500">
                         <Globe className="size-3 text-stone-400 shrink-0" />
-                        <span className="truncate">{purohit.languages.join(", ")}</span>
+                        <span className="truncate">{spokenLanguageList(purohit.languages, language)}</span>
                       </div>
                     )}
 
                     {/* Available Pujas in Catalog */}
                     <div className="p-3 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-xs space-y-1.5">
                       <div className="flex items-center justify-between font-bold text-amber-950 dark:text-amber-200 text-2xs">
-                        <span>পূজা ক্যাটালগ ({activePujas.length} টি পূজা)</span>
-                        <span className="text-amber-700 dark:text-amber-400">দক্ষিণা ও সময়</span>
+                        <span>{t("Pujas", "পূজার তালিকা", "पूजा सूची")} ({activePujas.length})</span>
+                        <span className="text-amber-700 dark:text-amber-400">{t("Dakshina and time", "দক্ষিণা ও সময়", "दक्षिणा और समय")}</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {activePujas.slice(0, 3).map((puja: PurohitPujaItem) => {
                           const matchesQuery = Boolean(
                             searchPuja.trim() &&
-                              puja.puja_name.toLowerCase().includes(searchPuja.trim().toLowerCase())
+                              `${puja.puja_name} ${pujaName(puja.puja_name, language)}`
+                                .toLowerCase()
+                                .includes(searchPuja.trim().toLowerCase())
                           );
                           return (
                             <span
@@ -299,16 +313,16 @@ function PurohitsDirectoryContent() {
                                   : "bg-white dark:bg-stone-900 border-amber-200 dark:border-amber-800 text-stone-700 dark:text-stone-300"
                               }`}
                             >
-                              <span>{puja.puja_name.split("(")[0]}</span>
+                              <span>{pujaName(puja.puja_name, language)}</span>
                               <span className={matchesQuery ? "text-amber-100 font-bold" : "font-bold text-emerald-600 dark:text-emerald-400"}>
-                                ₹{puja.price_inr} ({puja.duration_minutes}m)
+                                ₹{puja.price_inr} ({puja.duration_minutes} {t("min", "মিনিট", "मिनट")})
                               </span>
                             </span>
                           );
                         })}
                         {activePujas.length > 3 && (
                           <span className="text-2xs text-amber-700 dark:text-amber-400 font-bold self-center">
-                            +{activePujas.length - 3} আরও
+                            +{activePujas.length - 3} {t("more", "আরও", "और")}
                           </span>
                         )}
                       </div>
@@ -323,7 +337,7 @@ function PurohitsDirectoryContent() {
                         className="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs py-2.5 shadow-md shadow-amber-600/20 flex items-center justify-center gap-1.5"
                       >
                         <Flame className="size-4 text-amber-200" />
-                        <span>পূজার তালিকা দেখুন ও বুক করুন</span>
+                        <span>{t("View pujas and book", "পূজার তালিকা দেখুন ও বুক করুন", "पूजा सूची देखें और बुक करें")}</span>
                         <ChevronRight className="size-4 ml-auto" />
                       </Button>
                     </Link>
@@ -340,18 +354,18 @@ function PurohitsDirectoryContent() {
         <div className="mt-14 relative overflow-hidden rounded-3xl bg-gradient-to-r from-amber-600 via-orange-600 to-amber-700 p-8 sm:p-10 text-white shadow-xl shadow-amber-600/20">
           <div className="relative z-10 max-w-2xl space-y-3">
             <span className="inline-block px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs font-bold tracking-wider uppercase">
-              বৈদিক আচার্য নিবন্ধন
+              {t("Join as a Vedic acharya", "বৈদিক আচার্য নিবন্ধন", "वैदिक आचार्य पंजीकरण")}
             </span>
             <h3 className="text-2xl sm:text-3xl font-black">
-              আপনি কি একজন শাস্ত্রজ্ঞ বৈদিক পুরোহিত?
+              {t("Are you a learned Vedic purohit?", "আপনি কি একজন শাস্ত্রজ্ঞ বৈদিক পুরোহিত?", "क्या आप शास्त्रज्ञ वैदिक पुरोहित हैं?")}
             </h3>
             <p className="text-amber-100 text-sm leading-relaxed">
-              সারা দেশের ও প্রবাসী ভক্তদের সাথে সরাসরি অনলাইন লাইভ ভিডিও পূজার মাধ্যমে যুক্ত হন। আপনার পছন্দমতো সময় ও দক্ষিণা নির্ধারণ করে বৈদিক সেবা প্রদান করুন।
+              {t("Meet devotees from across India and abroad through live video puja. Set your own time and dakshina.", "সারা দেশের ও প্রবাসী ভক্তদের সাথে সরাসরি অনলাইন লাইভ ভিডিও পূজার মাধ্যমে যুক্ত হন। আপনার পছন্দমতো সময় ও দক্ষিণা নির্ধারণ করে বৈদিক সেবা প্রদান করুন।", "लाइव वीडियो पूजा से पूरे देश और विदेश के भक्तों से जुड़ें। अपना समय और दक्षिणा खुद तय करें।")}
             </p>
             <div className="pt-2">
               <Link href="/become-a-purohit">
                 <Button className="bg-white text-amber-950 hover:bg-amber-50 font-black text-xs sm:text-sm px-6 py-3 shadow-lg">
-                  বৈদিক পুরোহিত হিসেবে আবেদন করুন →
+                  {t("Apply as a purohit →", "বৈদিক পুরোহিত হিসেবে আবেদন করুন →", "पुरोहित के रूप में आवेदन करें →")}
                 </Button>
               </Link>
             </div>
@@ -362,12 +376,21 @@ function PurohitsDirectoryContent() {
   );
 }
 
+function DirectoryLoading() {
+  const { t } = usePick();
+  return (
+    <LoadingBlock
+      label={t("Loading purohits...", "পুরোহিতদের তালিকা আসছে...", "पुरोहितों की सूची आ रही है...")}
+    />
+  );
+}
+
 export default function PurohitsDirectoryPage() {
   return (
     <React.Suspense
       fallback={
         <div className="min-h-screen py-24 flex items-center justify-center">
-          <LoadingBlock label="পুরোহিতদের তালিকা লোড হচ্ছে..." />
+          <DirectoryLoading />
         </div>
       }
     >

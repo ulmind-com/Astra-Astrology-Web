@@ -33,6 +33,7 @@ import { toast } from "sonner";
 import { Button, Modal } from "@/components/ui";
 import { KundliDateInput } from "@/components/astrology/birth-datetime-inputs";
 import { appointmentApi } from "@/lib/api";
+import { APPOINTMENT_ERRORS, errorText, usePick } from "@/lib/pick-language";
 import { cn } from "@/lib/utils";
 import type { Appointment } from "@/types";
 
@@ -60,7 +61,6 @@ export interface BTRLifeEventsModalProps {
   requestNote?: string | null;
   isOpen: boolean;
   onClose: () => void;
-  language?: string;
   onSuccess?: () => void;
 }
 
@@ -71,10 +71,11 @@ export function BTRLifeEventsModal({
   requestNote,
   isOpen,
   onClose,
-  language = "bn",
   onSuccess,
 }: BTRLifeEventsModalProps) {
-  const isBn = language === "bn";
+  const { t, language } = usePick();
+  // The labels saved inside the notes stay in Bengali or English, so old notes keep opening.
+  const savedLabel = (en: string, bn: string) => (language === "bn" ? bn : en);
   const targetId = appointment?.id || appointmentId;
 
   const [birthDate, setBirthDate] = React.useState("");
@@ -101,7 +102,7 @@ export function BTRLifeEventsModal({
     const rawNotes = b.client_btr_notes || "";
     if (rawNotes.includes("[BTR Life Events]")) {
       const extract = (label: string) => {
-        const match = rawNotes.match(new RegExp(`• ${label}:\\s*(.*?)(?=\\n•|\\nঅতিরিক্ত|$)`));
+        const match = rawNotes.match(new RegExp(`• ${label}:\\s*(.*?)(?=\\n|$)`));
         return match ? match[1].trim() : "";
       };
       setEventMarriage(extract("বিবাহ/সম্পর্ক") || extract("Marriage"));
@@ -123,41 +124,41 @@ export function BTRLifeEventsModal({
     if (e) e.preventDefault();
 
     if (!birthDate.trim()) {
-      toast.error(isBn ? "দয়া করে জন্মতারিখ নির্বাচন করুন।" : "Please enter birth date.");
+      toast.error(t("Please enter birth date.", "দয়া করে জন্মতারিখ নির্বাচন করুন।", "कृपया जन्म तारीख चुनें।"));
       return;
     }
     if (!birthTime.trim()) {
-      toast.error(isBn ? "দয়া করে আনুমানিক বা সঠিক জন্মসময় লিখুন।" : "Please enter birth time.");
+      toast.error(t("Please enter birth time.", "দয়া করে আনুমানিক বা সঠিক জন্মসময় লিখুন।", "कृपया सही या अनुमानित जन्म समय लिखें।"));
       return;
     }
     if (!birthPlace.trim()) {
-      toast.error(isBn ? "দয়া করে জন্মস্থান লিখুন।" : "Please enter birth place.");
+      toast.error(t("Please enter birth place.", "দয়া করে জন্মস্থান লিখুন।", "कृपया जन्म स्थान लिखें।"));
       return;
     }
 
     // Build structured notes
     const events: string[] = [];
     if (eventMarriage.trim()) {
-      events.push(`• ${isBn ? "বিবাহ/সম্পর্ক" : "Marriage"}: ${eventMarriage.trim()}`);
+      events.push(`• ${savedLabel("Marriage", "বিবাহ/সম্পর্ক")}: ${eventMarriage.trim()}`);
     }
     if (eventCareer.trim()) {
-      events.push(`• ${isBn ? "প্রথম চাকরি/ক্যারিয়ার" : "First Job"}: ${eventCareer.trim()}`);
+      events.push(`• ${savedLabel("First Job", "প্রথম চাকরি/ক্যারিয়ার")}: ${eventCareer.trim()}`);
     }
     if (eventAccident.trim()) {
-      events.push(`• ${isBn ? "দুর্ঘটনা/অস্ত্রোপচার" : "Accident/Surgery"}: ${eventAccident.trim()}`);
+      events.push(`• ${savedLabel("Accident/Surgery", "দুর্ঘটনা/অস্ত্রোপচার")}: ${eventAccident.trim()}`);
     }
     if (eventSibling.trim()) {
-      events.push(`• ${isBn ? "ভাই/বোনের জন্ম" : "Sibling"}: ${eventSibling.trim()}`);
+      events.push(`• ${savedLabel("Sibling", "ভাই/বোনের জন্ম")}: ${eventSibling.trim()}`);
     }
     if (eventEducation.trim()) {
-      events.push(`• ${isBn ? "উচ্চশিক্ষা/বিদেশ" : "Education"}: ${eventEducation.trim()}`);
+      events.push(`• ${savedLabel("Education", "উচ্চশিক্ষা/বিদেশ")}: ${eventEducation.trim()}`);
     }
 
     let compiledNotes = "";
     if (events.length > 0) {
       compiledNotes = `[BTR Life Events]\n${events.join("\n")}`;
       if (additionalNotes.trim()) {
-        compiledNotes += `\n${isBn ? "অতিরিক্ত বিবরণ" : "Additional Notes"}: ${additionalNotes.trim()}`;
+        compiledNotes += `\n${savedLabel("Additional Notes", "অতিরিক্ত বিবরণ")}: ${additionalNotes.trim()}`;
       }
     } else {
       compiledNotes = additionalNotes.trim();
@@ -173,14 +174,12 @@ export function BTRLifeEventsModal({
       });
 
       toast.success(
-        isBn
-          ? "সঠিক জন্ম বিবরণ ও জীবন ঘটনাবলী সফলভাবে সংরক্ষণ হয়েছে! জ্যোতিষী অবগত হয়েছেন।"
-          : "Rectified birth details and life events saved successfully. Astrologer notified.",
+        t("Birth details and life events saved. The astrologer has been told.", "জন্ম বিবরণ ও জীবন ঘটনা সংরক্ষণ হয়েছে। জ্যোতিষীকে জানানো হয়েছে।", "जन्म विवरण और जीवन की घटनाएं सहेजी गईं। ज्योतिषी को सूचना दे दी गई है।"),
       );
       if (onSuccess) onSuccess();
       onClose();
     } catch (err: any) {
-      toast.error(err?.message || (isBn ? "আপডেট করা সম্ভব হয়নি।" : "Failed to update BTR."));
+      toast.error(errorText(err, language, APPOINTMENT_ERRORS, t("The details could not be saved.", "তথ্য সংরক্ষণ করা যায়নি।", "जानकारी सहेजी नहीं जा सकी।")));
     } finally {
       setSubmitting(false);
     }
@@ -191,14 +190,12 @@ export function BTRLifeEventsModal({
       open={isOpen}
       onClose={onClose}
       title={
-        isBn
-          ? "সঠিক জন্ম সময় ও ঐতিহাসিক ঘটনাপঞ্জি (BTR)"
-          : "Birth Time Rectification (BTR) & Life Events"
+        t("Exact birth time and life events (BTR)", "সঠিক জন্মসময় ও জীবন ঘটনা (BTR)", "सही जन्म समय और जीवन की घटनाएं (BTR)")
       }
       footer={
         <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 w-full">
           <Button variant="secondary" onClick={onClose} disabled={submitting} className="w-full sm:w-auto">
-            {isBn ? "বাতিল" : "Cancel"}
+            {t("Cancel", "বাতিল", "रद्द करें")}
           </Button>
           <Button
             onClick={() => handleSubmit()}
@@ -208,12 +205,12 @@ export function BTRLifeEventsModal({
             {submitting ? (
               <>
                 <Loader2 className="size-4 mr-2 animate-spin" />
-                {isBn ? "সংরক্ষণ করা হচ্ছে..." : "Saving..."}
+                {t("Saving...", "সংরক্ষণ করা হচ্ছে...", "सहेजा जा रहा है...")}
               </>
             ) : (
               <>
                 <Sparkles className="size-4 mr-2" />
-                {isBn ? "BTR ও ঘটনাপঞ্জি নিশ্চিত করুন" : "Confirm BTR Details"}
+                {t("Save details", "বিবরণ সংরক্ষণ করুন", "विवरण सहेजें")}
               </>
             )}
           </Button>
@@ -226,7 +223,7 @@ export function BTRLifeEventsModal({
           <div className="rounded-2xl border border-sky-400/40 bg-sky-50/80 dark:bg-sky-950/40 p-3.5 space-y-1">
             <div className="flex items-center gap-2 text-sky-800 dark:text-sky-200 font-bold">
               <Info className="size-4 shrink-0 text-sky-600 dark:text-sky-400" />
-              <span>{isBn ? "জ্যোতিষীর বিশেষ অনুরোধ" : "Astrologer's Guidance Note"}</span>
+              <span>{t("Note from the astrologer", "জ্যোতিষীর বার্তা", "ज्योतिषी का संदेश")}</span>
             </div>
             <p className="text-slate-700 dark:text-slate-300 leading-relaxed text-2xs pl-6">
               “{appointment?.btr_request_note || requestNote}”
@@ -237,9 +234,7 @@ export function BTRLifeEventsModal({
         {/* Explanatory Box */}
         <div className="rounded-xl border border-amber-200 bg-amber-50/50 dark:border-amber-500/20 dark:bg-amber-950/20 p-3 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
-            {isBn
-              ? "বৈদিক জ্যোতিষে লগ্ন প্রান্তিক (Cusp) ও নবাংশ ডি৯ নির্ভুলতার জন্য মিনিটের পার্থক্যও গুরুত্বপূর্ণ। আপনার জীবনের ৪-৫টি প্রধান ঐতিহাসিক ঘটনার সময়কাল জানালে জ্যোতিষী মহাদশা ও অন্তর্দশা ক্রস-ভেরিফাই করে সঠিক লগ্ন ও জন্ম সময় নিশ্চিত করতে পারবেন।"
-              : "In Vedic astrology, even a few minutes can shift divisional charts. Submitting significant life events allows the astrologer to cross-verify your Dasha timeline and pinpoint your exact ascendant degree."}
+            {t("Even a few minutes can change divisional charts such as the Navamsha. With the dates of 4-5 major life events, the astrologer can compare your dasha timeline and work out the right ascendant and birth time.", "কয়েক মিনিটের তফাতেও নবাংশের মতো বর্গ কুণ্ডলী বদলে যেতে পারে। জীবনের ৪-৫টি প্রধান ঘটনার সময় জানালে জ্যোতিষী দশার সাথে মিলিয়ে সঠিক লগ্ন ও জন্মসময় বিচার করতে পারবেন।", "कुछ मिनट के अंतर से भी नवांश जैसी वर्ग कुंडलियां बदल सकती हैं। जीवन की 4-5 बड़ी घटनाओं का समय बताने पर ज्योतिषी दशा से मिलान करके सही लग्न और जन्म समय का अनुमान लगा सकते हैं।")}
           </p>
         </div>
 
@@ -247,13 +242,13 @@ export function BTRLifeEventsModal({
         <div className="space-y-3 rounded-2xl border border-border p-3.5 bg-background">
           <h4 className="text-xs font-bold text-foreground flex items-center gap-1.5 uppercase tracking-wider text-amber-700 dark:text-amber-400">
             <Compass className="size-3.5" />
-            <span>{isBn ? "১. মূল জন্ম বিবরণী" : "1. Primary Birth Parameters"}</span>
+            <span>{t("1. Birth details", "১. জন্ম বিবরণ", "1. जन्म विवरण")}</span>
           </h4>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-2xs font-semibold text-foreground mb-1">
-                {isBn ? "জন্ম তারিখ *" : "Date of Birth *"}
+                {t("Date of Birth *", "জন্ম তারিখ *", "जन्म तारीख *")}
               </label>
               <KundliDateInput
                 compact
@@ -264,12 +259,12 @@ export function BTRLifeEventsModal({
 
             <div>
               <label className="block text-2xs font-semibold text-foreground mb-1">
-                {isBn ? "সঠিক / আনুমানিক জন্ম সময় *" : "Exact / Approx Birth Time *"}
+                {t("Exact / Approx Birth Time *", "সঠিক / আনুমানিক জন্ম সময় *", "सही / अनुमानित जन्म समय *")}
               </label>
               <input
                 type="text"
                 required
-                placeholder="e.g. 06:45 AM or 18:45"
+                placeholder={t("e.g. 06:45 AM or 18:45", "যেমন: 06:45 AM বা 18:45", "जैसे: 06:45 AM या 18:45")}
                 value={birthTime}
                 onChange={(e) => setBirthTime(e.target.value)}
                 className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
@@ -279,12 +274,16 @@ export function BTRLifeEventsModal({
 
           <div>
             <label className="block text-2xs font-semibold text-foreground mb-1">
-              {isBn ? "জন্মস্থান (শহর, জেলা, দেশ) *" : "Birthplace (City, District, Country) *"}
+              {t("Birthplace (City, District, Country) *", "জন্মস্থান (শহর, জেলা, দেশ) *", "जन्म स्थान (शहर, ज़िला, देश) *")}
             </label>
             <input
               type="text"
               required
-              placeholder="e.g. Kolkata, West Bengal, India"
+              placeholder={t(
+                "e.g. Kolkata, West Bengal, India",
+                "যেমন: কলকাতা, পশ্চিমবঙ্গ, ভারত",
+                "जैसे: कोलकाता, पश्चिम बंगाल, भारत",
+              )}
               value={birthPlace}
               onChange={(e) => setBirthPlace(e.target.value)}
               className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
@@ -311,13 +310,11 @@ export function BTRLifeEventsModal({
             <h4 className="text-xs font-bold text-amber-900 dark:text-amber-200 flex items-center gap-1.5 uppercase tracking-wider">
               <Sparkles className="size-3.5 text-amber-500" />
               <span>
-                {isBn
-                  ? "২. প্রধান ঐতিহাসিক জীবন ঘটনাবলী (৪-৫টি ইভেন্ট)"
-                  : "2. Key Historical Life Events (4-5 Events)"}
+                {t("2. Major life events (4-5)", "২. জীবনের প্রধান ঘটনা (৪-৫টি)", "2. जीवन की बड़ी घटनाएं (4-5)")}
               </span>
             </h4>
             <span className="text-3xs text-amber-700/80 dark:text-amber-400 font-medium">
-              {isBn ? "লগ্ন নির্ধারণে সহায়ক" : "Aids Lagna Verification"}
+              {t("Helps check the ascendant", "লগ্ন যাচাইয়ে সহায়ক", "लग्न की जांच में सहायक")}
             </span>
           </div>
 
@@ -327,14 +324,12 @@ export function BTRLifeEventsModal({
               <label className="block text-2xs font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                 <Heart className="size-3 text-rose-500" />
                 <span>
-                  {isBn
-                    ? "ইভেন্ট ১: বিবাহের তারিখ বা প্রধান সম্পর্কের সূচনা"
-                    : "Event 1: Marriage / Major Relationship Period"}
+                  {t("Event 1: Marriage or major relationship", "ঘটনা ১: বিবাহ বা প্রধান সম্পর্কের সূচনা", "घटना 1: विवाह या प्रमुख रिश्ते की शुरुआत")}
                 </span>
               </label>
               <input
                 type="text"
-                placeholder={isBn ? "যেমন: ১২ ডিসেম্বর ২০১৮ (বা বছর/মাস)" : "e.g. 12 Dec 2018 or Nov 2018"}
+                placeholder={t("e.g. 12 Dec 2018 or Nov 2018", "যেমন: ১২ ডিসেম্বর ২০১৮ বা নভেম্বর ২০১৮", "जैसे: 12 दिसंबर 2018 या नवंबर 2018")}
                 value={eventMarriage}
                 onChange={(e) => setEventMarriage(e.target.value)}
                 className="w-full rounded-xl border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
@@ -346,14 +341,12 @@ export function BTRLifeEventsModal({
               <label className="block text-2xs font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                 <Briefcase className="size-3 text-indigo-500" />
                 <span>
-                  {isBn
-                    ? "ইভেন্ট ২: প্রথম চাকরি বা ক্যারিয়ার টার্নিং পয়েন্ট"
-                    : "Event 2: First Job / Major Career Breakthrough"}
+                  {t("Event 2: First job or major career change", "ঘটনা ২: প্রথম চাকরি বা কর্মজীবনের বড় মোড়", "घटना 2: पहली नौकरी या करियर का बड़ा मोड़")}
                 </span>
               </label>
               <input
                 type="text"
-                placeholder={isBn ? "যেমন: আগস্ট ২০১৬ তে প্রথম জয়েনিং" : "e.g. Joined first job in Aug 2016"}
+                placeholder={t("e.g. Joined first job in Aug 2016", "যেমন: আগস্ট ২০১৬-তে প্রথম চাকরি", "जैसे: अगस्त 2016 में पहली नौकरी")}
                 value={eventCareer}
                 onChange={(e) => setEventCareer(e.target.value)}
                 className="w-full rounded-xl border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
@@ -365,14 +358,12 @@ export function BTRLifeEventsModal({
               <label className="block text-2xs font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                 <ShieldAlert className="size-3 text-amber-500" />
                 <span>
-                  {isBn
-                    ? "ইভেন্ট ৩: বড় দুর্ঘটনা, অস্ত্রোপচার বা গুরুতর অসুস্থতা"
-                    : "Event 3: Major Accident, Surgery, or Critical Illness"}
+                  {t("Event 3: Major accident, surgery or serious illness", "ঘটনা ৩: বড় দুর্ঘটনা, অস্ত্রোপচার বা গুরুতর অসুস্থতা", "घटना 3: बड़ी दुर्घटना, ऑपरेशन या गंभीर बीमारी")}
                 </span>
               </label>
               <input
                 type="text"
-                placeholder={isBn ? "যেমন: মে ২০১১ তে হাড় ফ্র্যাকচার / অ্যাপেনডিক্স" : "e.g. May 2012 fracture or surgery"}
+                placeholder={t("e.g. May 2012 fracture or surgery", "যেমন: মে ২০১২-তে হাড় ভাঙা বা অস্ত্রোপচার", "जैसे: मई 2012 में हड्डी टूटना या ऑपरेशन")}
                 value={eventAccident}
                 onChange={(e) => setEventAccident(e.target.value)}
                 className="w-full rounded-xl border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
@@ -384,14 +375,12 @@ export function BTRLifeEventsModal({
               <label className="block text-2xs font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                 <Users className="size-3 text-emerald-500" />
                 <span>
-                  {isBn
-                    ? "ইভেন্ট ৪: ভাই বা বোনের জন্ম / পারিবারিক বড় পরিবর্তন"
-                    : "Event 4: Sibling Birth / Major Family Milestone"}
+                  {t("Event 4: Birth of a sibling or major family event", "ঘটনা ৪: ভাই বা বোনের জন্ম / পরিবারের বড় ঘটনা", "घटना 4: भाई-बहन का जन्म या परिवार की बड़ी घटना")}
                 </span>
               </label>
               <input
                 type="text"
-                placeholder={isBn ? "যেমন: ১৫ মার্চ ১৯৯৮ ছোট ভাইয়ের জন্ম" : "e.g. Younger brother born 15 Mar 1998"}
+                placeholder={t("e.g. Younger brother born 15 Mar 1998", "যেমন: ১৫ মার্চ ১৯৯৮ ছোট ভাইয়ের জন্ম", "जैसे: 15 मार्च 1998 को छोटे भाई का जन्म")}
                 value={eventSibling}
                 onChange={(e) => setEventSibling(e.target.value)}
                 className="w-full rounded-xl border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
@@ -403,14 +392,12 @@ export function BTRLifeEventsModal({
               <label className="block text-2xs font-semibold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
                 <GraduationCap className="size-3 text-cyan-500" />
                 <span>
-                  {isBn
-                    ? "ইভেন্ট ৫: উচ্চশিক্ষা ডিগ্রি বা প্রথম বিদেশ যাত্রা"
-                    : "Event 5: Higher Education Degree / Foreign Relocation"}
+                  {t("Event 5: Higher education or moving abroad", "ঘটনা ৫: উচ্চশিক্ষা বা প্রথম বিদেশ যাত্রা", "घटना 5: उच्च शिक्षा या पहली विदेश यात्रा")}
                 </span>
               </label>
               <input
                 type="text"
-                placeholder={isBn ? "যেমন: ২০২০ তে মাস্টার্স সমাপন / ২০২২ এ বিদেশ যাত্রা" : "e.g. Completed Masters 2020"}
+                placeholder={t("e.g. Completed Masters 2020", "যেমন: ২০২০-তে মাস্টার্স সম্পূর্ণ", "जैसे: 2020 में मास्टर्स पूरा")}
                 value={eventEducation}
                 onChange={(e) => setEventEducation(e.target.value)}
                 className="w-full rounded-xl border border-border bg-background px-3 py-1.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-amber-500"
@@ -422,16 +409,12 @@ export function BTRLifeEventsModal({
         {/* Section 3: Additional Notes / Source */}
         <div>
           <label className="block text-2xs font-semibold text-foreground mb-1">
-            {isBn
-              ? "অতিরিক্ত তথ্য ও বিবরণ (যেমন: হাসপাতাল রেকর্ড, আনুমানিক সময়সীমা)"
-              : "Additional Notes / Source (Hospital card, approx window)"}
+            {t("More details (e.g. hospital record, approximate time)", "অতিরিক্ত তথ্য (যেমন হাসপাতালের রেকর্ড, আনুমানিক সময়)", "अतिरिक्त जानकारी (जैसे अस्पताल का रिकॉर्ड, अनुमानित समय)")}
           </label>
           <textarea
             rows={2}
             placeholder={
-              isBn
-                ? "যেমন: পরিবারের কোষ্ঠি বা হাসপাতাল স্লিপ অনুযায়ী ভোর ৫:৩০ থেকে ৫:৪৫ এর মধ্যে।"
-                : "e.g. As per hospital birth record, born between 5:30 AM and 5:45 AM."
+              t("e.g. As per hospital birth record, born between 5:30 AM and 5:45 AM.", "যেমন: হাসপাতালের রেকর্ড অনুযায়ী জন্ম ভোর ৫:৩০ থেকে ৫:৪৫-এর মধ্যে।", "जैसे: अस्पताल के रिकॉर्ड के अनुसार जन्म सुबह 5:30 से 5:45 के बीच।")
             }
             value={additionalNotes}
             onChange={(e) => setAdditionalNotes(e.target.value)}

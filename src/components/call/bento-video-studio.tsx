@@ -19,6 +19,7 @@ import {
 import * as React from "react";
 
 import { Avatar } from "@/components/ui";
+import { usePick } from "@/lib/pick-language";
 import { cn } from "@/lib/utils";
 import { useRealtime } from "@/providers/realtime-provider";
 import type { CallCredentials } from "@/types";
@@ -36,6 +37,18 @@ export interface BentoSideAction {
   active?: boolean;
   onClick: () => void;
 }
+
+// The connection state is kept as a key, so changing the language never touches the call itself.
+const STATUS_TEXT = {
+  connecting: ["Connecting...", "সেশন সংযোগ হচ্ছে...", "सेशन जुड़ रहा है..."],
+  failed: ["Could not connect", "সংযোগ স্থাপন করা যায়নি", "संपर्क नहीं हो सका"],
+  waiting: ["Ready, waiting for the other person", "প্রস্তুত, অপর পক্ষের অপেক্ষায়", "तैयार, दूसरे पक्ष की प्रतीक्षा"],
+  live: ["Live video connected", "লাইভ ভিডিও সংযুক্ত", "लाइव वीडियो जुड़ गया"],
+  reconnecting: ["Reconnecting...", "আবার সংযোগ করা হচ্ছে...", "दोबारा जुड़ रहा है..."],
+  preparing: ["Preparing camera and microphone...", "ক্যামেরা ও মাইক্রোফোন প্রস্তুত হচ্ছে...", "कैमरा और माइक्रोफ़ोन तैयार हो रहा है..."],
+  hd: ["HD video connected", "এইচডি ভিডিও সংযুক্ত", "एचडी वीडियो जुड़ गया"],
+} satisfies Record<string, [en: string, bn: string, hi: string]>;
+type StudioStatus = keyof typeof STATUS_TEXT;
 
 export interface BentoVideoStudioProps {
   credentials: CallCredentials;
@@ -124,6 +137,7 @@ export function BentoVideoStudio({
   rightDrawer,
 }: BentoVideoStudioProps) {
   const { connected: wsConnected, sendLive, onWebrtcSignal } = useRealtime();
+  const { t } = usePick();
 
   const studioRef = React.useRef<HTMLDivElement>(null);
   const localVideoRef = React.useRef<HTMLVideoElement>(null);
@@ -141,7 +155,7 @@ export function BentoVideoStudio({
   const [localStream, setLocalStream] = React.useState<MediaStream | null>(null);
   const [remoteStream, setRemoteStream] = React.useState<MediaStream | null>(null);
   const [transportMode, setTransportMode] = React.useState<"connecting" | "zego" | "p2p" | "error">("connecting");
-  const [statusLabel, setStatusLabel] = React.useState("সেশন সংযোগ হচ্ছে...");
+  const [statusLabel, setStatusLabel] = React.useState<StudioStatus>("connecting");
   const [isMuted, setIsMuted] = React.useState(false);
   const [isCamOff, setIsCamOff] = React.useState(audioOnly);
   const [isSpeakerMuted, setIsSpeakerMuted] = React.useState(false);
@@ -247,13 +261,13 @@ export function BentoVideoStudio({
       if (cancelled || fallbackStarted || !peerUserId) {
         if (!peerUserId && !cancelled) {
           setTransportMode("error");
-          setStatusLabel("সংযোগ স্থাপন করা যায়নি");
+          setStatusLabel("failed");
         }
         return;
       }
       fallbackStarted = true;
       setTransportMode("p2p");
-      setStatusLabel("Live Direct Video প্রস্তুত — অপর পক্ষের অপেক্ষায়");
+      setStatusLabel("waiting");
 
       try {
         zg?.logoutRoom?.(activeCreds.room_id);
@@ -289,7 +303,7 @@ export function BentoVideoStudio({
         }
         publishRemote();
         if (!cancelled) {
-          setStatusLabel("লাইভ সরাসরি ভিডিও সংযুক্ত");
+          setStatusLabel("live");
         }
       };
 
@@ -347,9 +361,9 @@ export function BentoVideoStudio({
       pc.onconnectionstatechange = () => {
         if (!pc || cancelled) return;
         if (pc.connectionState === "connected") {
-          setStatusLabel("লাইভ সরাসরি ভিডিও সংযুক্ত");
+          setStatusLabel("live");
         } else if (pc.connectionState === "disconnected" || pc.connectionState === "failed") {
-          setStatusLabel("সংযোগ পুনরুদ্ধার হচ্ছে...");
+          setStatusLabel("reconnecting");
           if (pc.connectionState === "failed") {
             if (isOfferer) {
               void sendOffer(true);
@@ -368,9 +382,9 @@ export function BentoVideoStudio({
       pc.oniceconnectionstatechange = () => {
         if (!pc || cancelled) return;
         if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed") {
-          setStatusLabel("লাইভ সরাসরি ভিডিও সংযুক্ত");
+          setStatusLabel("live");
         } else if (pc.iceConnectionState === "failed") {
-          setStatusLabel("সংযোগ পুনরুদ্ধার হচ্ছে...");
+          setStatusLabel("reconnecting");
           if (isOfferer) {
             void sendOffer(true);
           } else {
@@ -492,7 +506,7 @@ export function BentoVideoStudio({
 
     (async () => {
       setTransportMode("connecting");
-      setStatusLabel("ক্যামেরা ও মাইক্রোফোন প্রস্তুত হচ্ছে...");
+      setStatusLabel("preparing");
       setRemoteStream(null);
 
       try {
@@ -554,7 +568,7 @@ export function BentoVideoStudio({
               zegoTimeout = undefined;
             }
             setTransportMode("zego");
-            setStatusLabel("Zego HD সংযুক্ত");
+            setStatusLabel("hd");
           } else if (state === "DISCONNECTED" || errorCode !== 0) {
             if (!connectedZego) {
               if (errorCode !== 0) failedZegoAppIds.add(activeCreds.app_id);
@@ -578,7 +592,7 @@ export function BentoVideoStudio({
                   });
                   if (!cancelled) {
                     setRemoteStream(new MediaStream(remoteMediaBuf.getTracks()));
-                    setStatusLabel("লাইভ ভিডিও সংযুক্ত");
+                    setStatusLabel("live");
                   }
                 } catch {
                   /* ignore transient play retry */
@@ -710,10 +724,10 @@ export function BentoVideoStudio({
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[#132E2A] border border-[#244A43] px-2.5 py-0.5 text-3xs font-bold text-emerald-300">
                   <span className="size-1.5 rounded-full bg-emerald-400 animate-ping" />
                   {transportMode === "zego"
-                    ? "Zego HD"
+                    ? t("HD video", "এইচডি ভিডিও", "एचडी वीडियो")
                     : transportMode === "p2p"
-                    ? "Live Direct Video"
-                    : "Connecting..."}
+                    ? t("Live video", "লাইভ ভিডিও", "लाइव वीडियो")
+                    : t("Connecting...", "সংযোগ হচ্ছে...", "जुड़ रहा है...")}
                 </span>
               </div>
               {subtitle && <p className="text-2xs text-emerald-200/65 truncate">{subtitle}</p>}
@@ -761,7 +775,7 @@ export function BentoVideoStudio({
                   )}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-2 flex items-end justify-between">
                     <div className="min-w-0">
-                      <p className="text-2xs font-bold text-white truncate">You ({selfName})</p>
+                      <p className="text-2xs font-bold text-white truncate">{t("You", "আপনি", "आप")} ({selfName})</p>
                       <p className="text-4xs text-emerald-200/70 truncate">{selfRoleLabel}</p>
                     </div>
                     <span className="size-5 rounded-full bg-black/50 flex items-center justify-center text-emerald-300 shrink-0">
@@ -782,7 +796,9 @@ export function BentoVideoStudio({
                   <p className="text-4xs text-emerald-200/70 truncate max-w-full">{peerRoleLabel}</p>
                   <span className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-black/35 px-2 py-0.5 text-4xs font-semibold text-emerald-300">
                     <span className={cn("size-1.5 rounded-full", remoteStream ? "bg-emerald-400" : "bg-amber-400 animate-pulse")} />
-                    {remoteStream ? "Connected" : "Waiting"}
+                    {remoteStream
+                      ? t("Connected", "সংযুক্ত", "जुड़ गए")
+                      : t("Waiting", "অপেক্ষায়", "प्रतीक्षा में")}
                   </span>
                 </div>
               </div>
@@ -790,22 +806,24 @@ export function BentoVideoStudio({
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="rounded-xl bg-[#132E2A] border border-[#244741] px-3 py-2 flex items-center justify-between">
                   <div className="min-w-0">
-                    <p className="text-4xs uppercase tracking-wider text-emerald-300/60 font-bold">Status</p>
-                    <p className="text-2xs font-bold text-white truncate">{statusLabel}</p>
+                    <p className="text-4xs uppercase tracking-wider text-emerald-300/60 font-bold">
+                      {t("Status", "অবস্থা", "स्थिति")}
+                    </p>
+                    <p className="text-2xs font-bold text-white truncate">{t(...STATUS_TEXT[statusLabel])}</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setRetrySeed((n) => n + 1)}
                     className="text-3xs font-bold text-emerald-300 hover:text-white underline shrink-0 ml-1 cursor-pointer"
                   >
-                    Sync
+                    {t("Refresh", "রিফ্রেশ", "रीफ़्रेश")}
                   </button>
                 </div>
 
                 <div className="rounded-xl bg-[#132E2A] border border-[#244741] px-3 py-2 flex items-center justify-center gap-2">
                   <Users className="size-4 text-emerald-300" />
                   <span className="text-xs font-extrabold text-white">
-                    {remoteStream ? "2 Live" : "1 Live"}
+                    {remoteStream ? 2 : 1} {t("live", "জন লাইভ", "लाइव")}
                   </span>
                 </div>
               </div>
@@ -816,7 +834,7 @@ export function BentoVideoStudio({
               <div className="flex items-center justify-between border-b border-[#1E3B36] pb-2">
                 <h3 className="text-xs font-bold text-white tracking-wide">{checklistTitle}</h3>
                 <span className="text-3xs font-bold text-emerald-300 bg-[#132E2A] px-2 py-0.5 rounded-full">
-                  {completedTasksCount}/{initialTasks.length} Done
+                  {completedTasksCount}/{initialTasks.length} {t("done", "সম্পন্ন", "पूर्ण")}
                 </span>
               </div>
 
@@ -889,11 +907,19 @@ export function BentoVideoStudio({
                   <p className="text-xs text-emerald-200/75 mt-1">
                     {audioOnly
                       ? remoteStream
-                        ? "HD Voice Consultation Live"
-                        : `${peerRoleLabel} সংযোগের অপেক্ষায়...`
+                        ? t("Voice session live", "ভয়েস সেশন লাইভ", "वॉइस सेशन लाइव")
+                        : t(
+                            `Waiting for ${peerRoleLabel}...`,
+                            `${peerRoleLabel} সংযোগের অপেক্ষায়...`,
+                            `${peerRoleLabel} के जुड़ने की प्रतीक्षा...`,
+                          )
                       : remoteStream
-                      ? "Peer camera is paused — audio active"
-                      : `${peerRoleLabel} ভিডিও রুমে যুক্ত হচ্ছেন...`}
+                      ? t("The other camera is off, sound is on", "অপর পক্ষের ক্যামেরা বন্ধ, শব্দ চালু আছে", "दूसरे पक्ष का कैमरा बंद है, आवाज़ चालू है")
+                      : t(
+                          `${peerRoleLabel} is joining the video room...`,
+                          `${peerRoleLabel} ভিডিও রুমে যুক্ত হচ্ছেন...`,
+                          `${peerRoleLabel} वीडियो रूम में जुड़ रहे हैं...`,
+                        )}
                   </p>
                 </div>
               )}
@@ -913,7 +939,7 @@ export function BentoVideoStudio({
                   className="absolute top-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-4 py-2 shadow-xl animate-bounce cursor-pointer"
                 >
                   <Volume2 className="size-4" />
-                  অডিও চালু করুন (Tap to Unmute)
+                  {t("Turn sound on", "অডিও চালু করুন", "आवाज़ चालू करें")}
                 </button>
               )}
 
@@ -926,7 +952,7 @@ export function BentoVideoStudio({
                 <button
                   type="button"
                   onClick={toggleFullscreen}
-                  title="Fullscreen"
+                  title={t("Full screen", "পূর্ণ স্ক্রিন", "पूरी स्क्रीन")}
                   className="size-9 rounded-xl flex items-center justify-center text-stone-200 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
                 >
                   {isFullscreen ? <Minimize2 className="size-4" /> : <Expand className="size-4" />}
@@ -953,7 +979,11 @@ export function BentoVideoStudio({
                 <button
                   type="button"
                   onClick={toggleMic}
-                  title={isMuted ? "Unmute Mic" : "Mute Mic"}
+                  title={
+                    isMuted
+                      ? t("Turn mic on", "মাইক চালু করুন", "माइक चालू करें")
+                      : t("Turn mic off", "মাইক বন্ধ করুন", "माइक बंद करें")
+                  }
                   className={cn(
                     "size-10 rounded-xl flex items-center justify-center transition-colors cursor-pointer",
                     isMuted
@@ -968,7 +998,11 @@ export function BentoVideoStudio({
                   <button
                     type="button"
                     onClick={toggleCam}
-                    title={isCamOff ? "Turn Camera On" : "Turn Camera Off"}
+                    title={
+                      isCamOff
+                        ? t("Turn camera on", "ক্যামেরা চালু করুন", "कैमरा चालू करें")
+                        : t("Turn camera off", "ক্যামেরা বন্ধ করুন", "कैमरा बंद करें")
+                    }
                     className={cn(
                       "size-10 rounded-xl flex items-center justify-center transition-colors cursor-pointer",
                       isCamOff
@@ -983,7 +1017,11 @@ export function BentoVideoStudio({
                 <button
                   type="button"
                   onClick={toggleSpeaker}
-                  title={isSpeakerMuted ? "Unmute Audio" : "Mute Audio"}
+                  title={
+                    isSpeakerMuted
+                      ? t("Turn sound on", "শব্দ চালু করুন", "आवाज़ चालू करें")
+                      : t("Turn sound off", "শব্দ বন্ধ করুন", "आवाज़ बंद करें")
+                  }
                   className={cn(
                     "size-10 rounded-xl flex items-center justify-center transition-colors cursor-pointer",
                     isSpeakerMuted
@@ -998,7 +1036,7 @@ export function BentoVideoStudio({
                   <button
                     type="button"
                     onClick={onToggleToolsDrawer}
-                    title="Toggle Drawer"
+                    title={t("Show or hide the panel", "প্যানেল দেখান বা লুকান", "पैनल दिखाएं या छिपाएं")}
                     className={cn(
                       "size-10 rounded-xl flex items-center justify-center transition-colors cursor-pointer",
                       toolsDrawerActive
@@ -1013,7 +1051,7 @@ export function BentoVideoStudio({
                 <button
                   type="button"
                   onClick={onLeave}
-                  title="Leave / End Call"
+                  title={t("Leave the call", "কল ছেড়ে যান", "कॉल छोड़ें")}
                   className="h-10 px-4 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold flex items-center gap-1.5 shadow-lg shadow-rose-600/30 transition-colors cursor-pointer"
                 >
                   <PhoneOff className="size-4" />

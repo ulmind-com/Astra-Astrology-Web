@@ -430,7 +430,7 @@ export function getSlotMuhurat(date: Date, lang: "bn" | "hi" | "en" = "en"): Slo
     badgeHi = "अमृत मुहूर्त (परम शुभ)";
     badgeEn = "Amrit Kaal (Divine Best)";
     shortTagBn = "অমৃত কাল";
-    shortTagEn: "Amrit Kaal";
+    shortTagEn = "Amrit Kaal";
     descBn = "অমৃতসম শুভ ফল প্রদানকারী অতি পবিত্র যোগ।";
     descHi = "अमृतमय शुभ फल प्रदायक अति पवित्र योग।";
     descEn = "Divine nectar window bestowing peak spiritual clarity.";

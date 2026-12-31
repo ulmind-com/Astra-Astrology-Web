@@ -13,19 +13,33 @@ import { toast } from "sonner";
 
 import { Button, Modal } from "@/components/ui";
 import { appointmentApi } from "@/lib/api";
+import { APPOINTMENT_ERRORS, errorText, usePick } from "@/lib/pick-language";
 
-const BTR_PRESET_NOTES = [
-  "লগ্ন প্রান্তিক (Cusp Lagna) — সঠিক মিনিট ও প্রধান জীবন ঘটনার সময় প্রয়োজন।",
-  "নবাংশ ডি৯ ও দশা সূক্ষ্ম গণনার জন্য প্রধান ৩-৪টি ঐতিহাসিক ঘটনার তারিখ দিন।",
-  "হাসপাতাল ডিসচার্জ স্লিপ বা পরিবারের কোষ্ঠি অনুযায়ী সুনির্দিষ্ট মিনিট যাচাই করুন।",
-  "জন্ম সময় রাউন্ড ফিগারে থাকায় (যেমন: ১২:০০ বা ৫:৩০) সূক্ষ্ম সংশোধনের অনুরোধ।",
-];
+const BTR_PRESET_NOTES = {
+  en: [
+    "The ascendant is close to a sign change, so the exact minute and dates of major life events are needed.",
+    "Please give the dates of 3-4 major life events, for a precise Navamsha (D9) and dasha calculation.",
+    "Please check the exact minute on the hospital slip or the family horoscope.",
+    "The birth time is a round figure (such as 12:00 or 5:30). Please confirm the exact time.",
+  ],
+  bn: [
+    "লগ্ন রাশি বদলের কাছাকাছি, তাই সঠিক মিনিট ও প্রধান জীবন ঘটনার সময় প্রয়োজন।",
+    "নবাংশ (D9) ও দশার সূক্ষ্ম গণনার জন্য ৩-৪টি প্রধান জীবন ঘটনার তারিখ দিন।",
+    "হাসপাতালের স্লিপ বা পরিবারের কোষ্ঠি দেখে সঠিক মিনিট যাচাই করুন।",
+    "জন্ম সময়টি রাউন্ড ফিগারে (যেমন ১২:০০ বা ৫:৩০)। সঠিক সময়টি নিশ্চিত করুন।",
+  ],
+  hi: [
+    "लग्न राशि बदलने के बहुत पास है, इसलिए सही मिनट और जीवन की बड़ी घटनाओं का समय चाहिए।",
+    "नवांश (D9) और दशा की सूक्ष्म गणना के लिए 3-4 बड़ी जीवन घटनाओं की तारीखें दें।",
+    "अस्पताल की पर्ची या परिवार की कुंडली देखकर सही मिनट की जांच करें।",
+    "जन्म समय राउंड फ़िगर में है (जैसे 12:00 या 5:30)। कृपया सही समय की पुष्टि करें।",
+  ],
+};
 
 export interface RequestBTRModalProps {
   appointmentId: string | null;
   isOpen: boolean;
   onClose: () => void;
-  language?: string;
   onSuccess?: () => void;
 }
 
@@ -33,11 +47,10 @@ export function RequestBTRModal({
   appointmentId,
   isOpen,
   onClose,
-  language = "bn",
   onSuccess,
 }: RequestBTRModalProps) {
-  const isBn = language === "bn";
-  const [note, setNote] = React.useState(BTR_PRESET_NOTES[0]);
+  const { t, language } = usePick();
+  const [note, setNote] = React.useState(BTR_PRESET_NOTES[language][0]);
   const [submitting, setSubmitting] = React.useState(false);
 
   if (!isOpen || !appointmentId) return null;
@@ -50,14 +63,12 @@ export function RequestBTRModal({
     try {
       await appointmentApi.requestBtr(appointmentId, note.trim() || undefined);
       toast.success(
-        isBn
-          ? "বার্থ টাইম রেকটিফিকেশন (BTR) অনুরোধ ক্লায়েন্টকে সফলভাবে পাঠানো হয়েছে।"
-          : "Birth Time Rectification (BTR) request sent to seeker successfully.",
+        t("The request to confirm the birth time has been sent to the client.", "জন্মসময় নিশ্চিত করার অনুরোধ ক্লায়েন্টকে পাঠানো হয়েছে।", "जन्म समय की पुष्टि का अनुरोध क्लाइंट को भेज दिया गया।"),
       );
       if (onSuccess) onSuccess();
       onClose();
     } catch (err: any) {
-      toast.error(err?.message || (isBn ? "BTR অনুরোধ পাঠানো যায়নি।" : "Failed to request BTR."));
+      toast.error(errorText(err, language, APPOINTMENT_ERRORS, t("The request could not be sent.", "অনুরোধ পাঠানো যায়নি।", "अनुरोध नहीं भेजा जा सका।")));
     } finally {
       setSubmitting(false);
     }
@@ -68,14 +79,12 @@ export function RequestBTRModal({
       open={isOpen}
       onClose={onClose}
       title={
-        isBn
-          ? "বার্থ টাইম রেকটিফিকেশন (BTR) অনুরোধ পাঠান"
-          : "Request Birth Time Rectification (BTR)"
+        t("Ask to confirm the birth time (BTR)", "জন্মসময় নিশ্চিত করার অনুরোধ (BTR)", "जन्म समय की पुष्टि का अनुरोध (BTR)")
       }
       footer={
         <div className="flex flex-col-reverse sm:flex-row items-center justify-end gap-2.5 w-full">
           <Button variant="secondary" onClick={onClose} disabled={submitting} className="w-full sm:w-auto">
-            {isBn ? "বাতিল" : "Cancel"}
+            {t("Cancel", "বাতিল", "रद्द करें")}
           </Button>
           <Button
             onClick={() => handleSubmit()}
@@ -85,12 +94,12 @@ export function RequestBTRModal({
             {submitting ? (
               <>
                 <Loader2 className="size-4 mr-2 animate-spin" />
-                {isBn ? "অনুরোধ পাঠানো হচ্ছে..." : "Sending..."}
+                {t("Sending...", "অনুরোধ পাঠানো হচ্ছে...", "भेजा जा रहा है...")}
               </>
             ) : (
               <>
                 <Sparkles className="size-4 mr-2" />
-                {isBn ? "BTR অনুরোধ পাঠান" : "Send BTR Request"}
+                {t("Send request", "অনুরোধ পাঠান", "अनुरोध भेजें")}
               </>
             )}
           </Button>
@@ -100,18 +109,16 @@ export function RequestBTRModal({
       <form onSubmit={handleSubmit} className="space-y-4 py-1 text-xs">
         <div className="rounded-xl border border-indigo-200 bg-indigo-50/50 dark:border-indigo-500/20 dark:bg-indigo-950/20 p-3 text-slate-700 dark:text-slate-300 leading-relaxed">
           <p>
-            {isBn
-              ? "ক্লায়েন্টকে ইমেইল ও অ্যাপ ড্যাশবোর্ডে একটি প্রম্পট পাঠানো হবে যেখানে তারা তাদের জীবনের ৪-৫টি প্রধান ঐতিহাসিক ঘটনা (বিয়ে, প্রথম চাকরি, দুর্ঘটনা, ভাই-বোনের জন্ম ইত্যাদি) লিখে সাবমিট করতে পারবেন।"
-              : "The client will receive an email and in-app prompt to submit 4-5 major life milestones and exact hospital timing records."}
+            {t("The client gets an email and a message in the app to fill in 4-5 major life events and the exact birth time.", "ক্লায়েন্ট ইমেইল ও অ্যাপে বার্তা পাবেন, যেখানে তাঁরা জীবনের ৪-৫টি প্রধান ঘটনা (বিবাহ, প্রথম চাকরি ইত্যাদি) ও সঠিক জন্মসময় লিখতে পারবেন।", "क्लाइंट को ईमेल और ऐप पर सूचना मिलेगी, जहां वे जीवन की 4-5 बड़ी घटनाएं (विवाह, पहली नौकरी आदि) और सही जन्म समय लिख सकेंगे।")}
           </p>
         </div>
 
         <div>
           <label className="block text-2xs font-semibold text-foreground mb-1.5">
-            {isBn ? "দ্রুত প্রিসেট কারণ নির্বাচন করুন:" : "Quick Preset Reasons:"}
+            {t("Pick a reason:", "তৈরি কারণ বেছে নিন:", "तैयार कारण चुनें:")}
           </label>
           <div className="flex flex-col gap-1.5">
-            {BTR_PRESET_NOTES.map((p) => (
+            {BTR_PRESET_NOTES[language].map((p) => (
               <button
                 key={p}
                 type="button"
@@ -130,14 +137,14 @@ export function RequestBTRModal({
 
         <div>
           <label className="block text-2xs font-semibold text-foreground mb-1">
-            {isBn ? "কাস্টম নির্দেশনা / নোট:" : "Custom Note for Seeker:"}
+            {t("Note for the client:", "ক্লায়েন্টের জন্য বার্তা:", "क्लाइंट के लिए संदेश:")}
           </label>
           <textarea
             rows={3}
             value={note}
             onChange={(e) => setNote(e.target.value)}
             className="w-full rounded-xl border border-border bg-background p-2.5 text-xs text-foreground focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
-            placeholder={isBn ? "যেমন: আপনার লগ্ন মিথুন ও কর্কটের সংযোগস্থলে..." : "Custom note..."}
+            placeholder={t("e.g. Your ascendant is at the edge of Gemini and Cancer...", "যেমন: আপনার লগ্ন মিথুন ও কর্কটের সংযোগস্থলে...", "जैसे: आपका लग्न मिथुन और कर्क की सीमा पर है...")}
           />
         </div>
       </form>

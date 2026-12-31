@@ -19,10 +19,13 @@ import { Badge, Button, Card, LoadingBlock } from "@/components/ui";
 import { LoadMore } from "@/components/ui/load-more";
 import { useCursorList } from "@/hooks/use-cursor-list";
 import { purohitApi, type PujaBookingData } from "@/lib/api";
+import { istDateTime, usePick } from "@/lib/pick-language";
+import { gotraName, pujaName, pujaStatus } from "@/lib/puja-i18n";
 import { useAuth } from "@/providers/auth-provider";
 
 export default function MyPujaBookingsPage() {
   const { isSignedIn } = useAuth();
+  const { t, language } = usePick();
 
   const {
     items: bookings,
@@ -46,10 +49,10 @@ export default function MyPujaBookingsPage() {
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-stone-900 dark:text-white flex items-center gap-2">
             <Flame className="size-6 text-amber-600" />
-            <span>আমার অনলাইন পূজা বুকিং (My Puja Bookings)</span>
+            <span>{t("My puja bookings", "আমার অনলাইন পূজা বুকিং", "मेरी ऑनलाइन पूजा बुकिंग")}</span>
           </h1>
           <p className="text-xs text-stone-500 mt-1">
-            আপনার সম্পন্ন ও লাইভ বৈদিক পূজার রেকর্ড এবং সরাসরি লাইভ ভিডিও রুমে প্রবেশের লিংক।
+            {t("Your past and live pujas, with the link to enter the live video room.", "আপনার সম্পন্ন ও লাইভ পূজার তালিকা এবং লাইভ ভিডিও রুমে ঢোকার লিংক।", "आपकी पूरी हुई और लाइव पूजाएं, और लाइव वीडियो रूम में जाने का लिंक।")}
           </p>
         </div>
 
@@ -62,7 +65,7 @@ export default function MyPujaBookingsPage() {
             className="text-xs"
           >
             <RefreshCw className="size-3.5 mr-1" />
-            রিফ্রেশ
+            {t("Refresh", "রিফ্রেশ", "रीफ़्रेश")}
           </Button>
 
           <Link href="/purohits">
@@ -72,26 +75,26 @@ export default function MyPujaBookingsPage() {
               className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs"
             >
               <Plus className="size-3.5 mr-1" />
-              নতুন পূজা বুক করুন
+              {t("Book a puja", "নতুন পূজা বুক করুন", "नई पूजा बुक करें")}
             </Button>
           </Link>
         </div>
       </div>
 
       {isLoading ? (
-        <LoadingBlock label="পূজা বুকিং লোড হচ্ছে..." />
+        <LoadingBlock label={t("Loading your bookings...", "আপনার বুকিং আসছে...", "आपकी बुकिंग आ रही हैं...")} />
       ) : bookings.length === 0 ? (
         <Card className="p-12 text-center border-dashed border-stone-300 dark:border-stone-700">
           <Flame className="size-12 text-stone-300 dark:text-stone-700 mx-auto mb-3" />
           <h3 className="text-base font-bold text-stone-800 dark:text-white">
-            আপনার কোনো পূজা বুকিং নেই
+            {t("You have no puja bookings", "আপনার কোনো পূজা বুকিং নেই", "आपकी कोई पूजा बुकिंग नहीं है")}
           </h3>
           <p className="text-xs text-stone-500 mt-1 max-w-sm mx-auto">
-            আমাদের শাস্ত্রজ্ঞ বৈদিক পুরোহিতদের সাথে সরাসরি ১-অন-১ লাইভ ভিডিওতে পূজা ও সংকল্প গ্রহণ করতে এখনই বুক করুন।
+            {t("Book now to do puja and sankalpa with our learned purohits on a 1-on-1 live video.", "আমাদের শাস্ত্রজ্ঞ বৈদিক পুরোহিতদের সাথে সরাসরি ১-অন-১ লাইভ ভিডিওতে পূজা ও সংকল্প গ্রহণ করতে এখনই বুক করুন।", "हमारे शास्त्रज्ञ पुरोहितों के साथ 1-ऑन-1 लाइव वीडियो पर पूजा और संकल्प के लिए अभी बुक करें।")}
           </p>
           <Link href="/purohits">
             <Button variant="primary" size="sm" className="mt-4 bg-amber-600 font-bold text-xs">
-              অনলাইন পুরোহিতদের তালিকা দেখুন &rarr;
+              {t("View purohits", "পুরোহিতদের তালিকা দেখুন", "पुरोहितों की सूची देखें")} &rarr;
             </Button>
           </Link>
         </Card>
@@ -117,7 +120,7 @@ export default function MyPujaBookingsPage() {
                     </span>
                     <span className="text-stone-300 dark:text-stone-700">•</span>
                     <span className="text-xs text-stone-500">
-                      {new Date(b.created_at).toLocaleString("en-IN")}
+                      {istDateTime(b.created_at, language)}
                     </span>
                     <Badge
                       tone="neutral"
@@ -127,29 +130,31 @@ export default function MyPujaBookingsPage() {
                           : "bg-stone-100 text-stone-600 border-stone-200"
                       }`}
                     >
-                      {b.status.toUpperCase()}
+                      {pujaStatus(b.status, language)}
                     </Badge>
                   </div>
 
                   <div>
                     <h3 className="text-base font-bold text-stone-900 dark:text-white">
-                      {b.puja_name}
+                      {pujaName(b.puja_name, language)}
                     </h3>
                     <p className="text-xs text-stone-600 dark:text-stone-300">
-                      আচার্য: <b>{b.purohit_name}</b> | সময়কাল: {b.puja_duration_minutes} মিনিট | দক্ষিণা: ₹{b.amount_inr}
+                      {t("Purohit:", "পুরোহিত:", "पुरोहित:")} <b>{b.purohit_name}</b> |{" "}
+                      {t("Duration:", "সময়কাল:", "अवधि:")} {b.puja_duration_minutes}{" "}
+                      {t("minutes", "মিনিট", "मिनट")} | {t("Dakshina:", "দক্ষিণা:", "दक्षिणा:")} ₹{b.amount_inr}
                     </p>
                   </div>
 
                   {/* Sankalpa detail card */}
                   <div className="p-2.5 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 text-xs text-amber-950 dark:text-amber-200 flex items-center gap-2 flex-wrap">
                     <ScrollText className="size-3.5 text-amber-600 shrink-0" />
-                    <span>সংকল্প নাম: <b>{b.sankalpa_name}</b></span>
+                    <span>{t("Sankalpa name:", "সংকল্প নাম:", "संकल्प नाम:")} <b>{b.sankalpa_name}</b></span>
                     <span>•</span>
-                    <span>গোত্র: <b>{b.sankalpa_gotra}</b></span>
+                    <span>{t("Gotra:", "গোত্র:", "गोत्र:")} <b>{gotraName(b.sankalpa_gotra, language)}</b></span>
                     {b.sankalpa_wish && (
                       <>
                         <span>•</span>
-                        <span className="truncate max-w-[200px]">মনস্কামনা: "{b.sankalpa_wish}"</span>
+                        <span className="truncate max-w-[200px]">{t("Wish:", "মনস্কামনা:", "मनोकामना:")} &quot;{b.sankalpa_wish}&quot;</span>
                       </>
                     )}
                   </div>
@@ -166,20 +171,20 @@ export default function MyPujaBookingsPage() {
                       >
                         <Video className="size-4 mr-1.5" />
                         {b.status === "awaiting_payment"
-                          ? "পেমেন্ট করে রুমে ঢুকুন →"
+                          ? t("Pay and enter the room →", "পেমেন্ট করে রুমে ঢুকুন →", "भुगतान करके रूम में जाएं →")
                           : b.status === "awaiting_acceptance"
-                          ? "অনুরোধ দেখুন →"
-                          : "লাইভ ভিডিও রুমে যোগ দিন →"}
+                          ? t("View request →", "অনুরোধ দেখুন →", "अनुरोध देखें →")
+                          : t("Join the live video room →", "লাইভ ভিডিও রুমে যোগ দিন →", "लाइव वीडियो रूम में जुड़ें →")}
                       </Button>
                     </Link>
                   ) : isFailedOrCancelled ? (
                     <Badge tone="neutral" className="bg-rose-50 text-rose-700 border-rose-200 text-xs px-3 py-1.5 font-bold">
-                      {b.payment_status === "refunded" ? "১০০% রিফান্ড সম্পন্ন" : "বাতিল / সময়োত্তীর্ণ"}
+                      {b.payment_status === "refunded" ? t("Fully refunded", "সম্পূর্ণ রিফান্ড হয়েছে", "पूरा रिफ़ंड हो गया") : t("Cancelled / expired", "বাতিল / সময়োত্তীর্ণ", "रद्द / समय समाप्त")}
                     </Badge>
                   ) : (
                     <Badge tone="neutral" className="bg-stone-100 text-stone-600 border-stone-200 text-xs px-3 py-1.5 font-bold">
                       <CheckCircle2 className="size-3.5 mr-1 text-emerald-600 inline" />
-                      পূজা সম্পন্ন
+                      {t("Puja completed", "পূজা সম্পন্ন", "पूजा पूर्ण")}
                     </Badge>
                   )}
                 </div>

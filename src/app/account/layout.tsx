@@ -21,6 +21,7 @@ import { usePathname } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { LoadingBlock } from "@/components/ui";
+import { usePick } from "@/lib/pick-language";
 import { cn } from "@/lib/utils";
 import { useAuth, useRequireAuth } from "@/providers/auth-provider";
 
@@ -38,8 +39,25 @@ const BASE_NAV = [
   { href: "/account/security", label: "Security", icon: ShieldCheck },
 ];
 
+const NAV_LABELS: Record<string, readonly [bn: string, hi: string]> = {
+  Profile: ["প্রোফাইল", "प्रोफ़ाइल"],
+  "My Orders": ["আমার অর্ডার", "मेरे ऑर्डर"],
+  "Saved Reports": ["সেভ করা রিপোর্ট", "सहेजी रिपोर्ट"],
+  "Puja Bookings": ["পূজা বুকিং", "पूजा बुकिंग"],
+  "My Courses": ["আমার কোর্স", "मेरे कोर्स"],
+  "Favorite Astrologers": ["প্রিয় জ্যোতিষী", "पसंदीदा ज्योतिषी"],
+  "Birth details": ["জন্ম বিবরণ", "जन्म विवरण"],
+  Wallet: ["ওয়ালেট", "वॉलेट"],
+  Appointments: ["অ্যাপয়েন্টমেন্ট", "अपॉइंटमेंट"],
+  Addresses: ["ঠিকানা", "पते"],
+  Security: ["নিরাপত্তা", "सुरक्षा"],
+  "Purohit Desk": ["পুরোহিত ডেস্ক", "पुरोहित डेस्क"],
+  "Earnings & Payouts": ["আয় ও পেমেন্ট", "कमाई और भुगतान"],
+};
+
 export default function AccountLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { t } = usePick();
   const { user } = useAuth();
   // Held until the session is confirmed, so a protected page never flashes.
   const { ready } = useRequireAuth();
@@ -73,7 +91,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:py-10 min-w-0">
         {!ready ? (
-          <LoadingBlock label="Checking your session…" />
+          <LoadingBlock label={t("Checking your session…", "একটু অপেক্ষা করুন…", "कृपया थोड़ा रुकें…")} />
         ) : (
           <div className="flex flex-col md:grid md:grid-cols-[220px_1fr] gap-6 md:gap-8 min-w-0 w-full">
             <nav className="w-full min-w-0 md:sticky md:top-24 md:self-start">
@@ -94,7 +112,7 @@ export default function AccountLayout({ children }: { children: React.ReactNode 
                           )}
                         >
                           <item.icon className={cn("size-4 shrink-0", active ? "text-brand-900" : "text-muted-foreground")} />
-                          {item.label}
+                          {t(item.label, ...NAV_LABELS[item.label])}
                         </Link>
                       </li>
                     );

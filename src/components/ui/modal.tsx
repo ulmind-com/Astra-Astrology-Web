@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import * as React from "react";
 
 import { Button } from "./button";
+import { usePick } from "@/lib/pick-language";
 import { cn } from "@/lib/utils";
 
 /**
@@ -27,6 +28,7 @@ export function Modal({
   footer?: React.ReactNode;
   size?: "sm" | "md" | "lg";
 }) {
+  const { t } = usePick();
   const ref = React.useRef<HTMLDialogElement>(null);
 
   React.useEffect(() => {
@@ -73,7 +75,7 @@ export function Modal({
             <p className="mt-1 text-sm text-muted-foreground">{description}</p>
           )}
         </div>
-        <Button variant="ghost" size="icon" onClick={onClose} aria-label="Close">
+        <Button variant="ghost" size="icon" onClick={onClose} aria-label={t("Close", "বন্ধ করুন", "बंद करें")}>
           <X className="size-4" />
         </Button>
       </div>
@@ -107,6 +109,7 @@ export function ConfirmModal({
   tone?: "danger" | "primary";
   loading?: boolean;
 }) {
+  const { t } = usePick();
   return (
     <Modal
       open={open}
@@ -117,7 +120,7 @@ export function ConfirmModal({
       footer={
         <>
           <Button variant="secondary" onClick={onClose} disabled={loading}>
-            Cancel
+            {t("Cancel", "বাতিল", "रद्द करें")}
           </Button>
           <Button variant={tone} onClick={onConfirm} loading={loading}>
             {confirmLabel}
