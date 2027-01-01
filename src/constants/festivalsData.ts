@@ -55,7 +55,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "January 14, 2025",
         "bn": "১৪ জানুয়ারি, ২০২৫",
-        "hi": "१४ जनवरी २०२५"
+        "hi": "14 जनवरी 2025"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -140,7 +140,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "February 2, 2025",
         "bn": "২ ফেব্রুয়ারি, ২০২৫",
-        "hi": "२ फ़रवरी २०२५"
+        "hi": "2 फ़रवरी 2025"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -225,7 +225,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "February 26, 2025",
         "bn": "২৬ ফেব্রুয়ারি, ২০২৫",
-        "hi": "२६ फ़रवरी २०२५"
+        "hi": "26 फ़रवरी 2025"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -310,7 +310,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "March 14, 2025",
         "bn": "১৪ মার্চ, ২০২৫",
-        "hi": "१४ मार्च २०२५"
+        "hi": "14 मार्च 2025"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -395,7 +395,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "March 30, 2025",
         "bn": "৩০ মার্চ, ২০২৫",
-        "hi": "३० मार्च २०२५"
+        "hi": "30 मार्च 2025"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -480,7 +480,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 6, 2025",
         "bn": "৬ এপ্রিল, ২০২৫",
-        "hi": "६ अप्रैल २०२५"
+        "hi": "6 अप्रैल 2025"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -565,7 +565,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 12, 2025",
         "bn": "১২ এপ্রিল, ২০২৫",
-        "hi": "१२ अप्रैल २०२५"
+        "hi": "12 अप्रैल 2025"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -650,7 +650,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 12, 2025",
         "bn": "১২ এপ্রিল, ২০২৫",
-        "hi": "१२ अप्रैल २०२५"
+        "hi": "12 अप्रैल 2025"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -732,7 +732,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 13, 2025",
         "bn": "১৩ এপ্রিল, ২০২৫",
-        "hi": "१३ अप्रैल २०२५"
+        "hi": "13 अप्रैल 2025"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -814,7 +814,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 14, 2025",
         "bn": "১৪ এপ্রিল, ২০২৫",
-        "hi": "१४ अप्रैल २०२५"
+        "hi": "14 अप्रैल 2025"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -899,7 +899,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 30, 2025",
         "bn": "৩০ এপ্রিল, ২০২৫",
-        "hi": "३० अप्रैल २०२५"
+        "hi": "30 अप्रैल 2025"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -984,7 +984,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "May 26, 2025",
         "bn": "২৬ মে, ২০২৫",
-        "hi": "२६ मई २०२५"
+        "hi": "26 मई 2025"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -1069,7 +1069,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "June 1, 2025",
         "bn": "১ জুন, ২০২৫",
-        "hi": "१ जून २०२५"
+        "hi": "1 जून 2025"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -1154,7 +1154,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "June 27, 2025",
         "bn": "২৭ জুন, ২০২৫",
-        "hi": "२७ जून २०२५"
+        "hi": "27 जून 2025"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -1239,7 +1239,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "June 28, 2025",
         "bn": "২৮ জুন, ২০২৫",
-        "hi": "२८ जून २०२५"
+        "hi": "28 जून 2025"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -1324,7 +1324,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 1, 2025",
         "bn": "১ জুলাই, ২০২৫",
-        "hi": "१ जुलाई २०२५"
+        "hi": "1 जुलाई 2025"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -1409,7 +1409,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 5, 2025",
         "bn": "৫ জুলাই, ২০২৫",
-        "hi": "५ जुलाई २०२५"
+        "hi": "5 जुलाई 2025"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -1494,7 +1494,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 10, 2025",
         "bn": "১০ জুলাই, ২০২৫",
-        "hi": "१० जुलाई २०२५"
+        "hi": "10 जुलाई 2025"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -1579,7 +1579,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "August 9, 2025",
         "bn": "৯ আগস্ট, ২০২৫",
-        "hi": "९ अगस्त २०२५"
+        "hi": "9 अगस्त 2025"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -1668,7 +1668,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "August 15, 2025",
         "bn": "১৫ আগস্ট, ২০২৫",
-        "hi": "१५ अगस्त २०२५"
+        "hi": "15 अगस्त 2025"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -1753,7 +1753,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "August 27, 2025",
         "bn": "২৭ আগস্ট, ২০২৫",
-        "hi": "२७ अगस्त २०२५"
+        "hi": "27 अगस्त 2025"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -1838,7 +1838,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 21, 2025",
         "bn": "২১ সেপ্টেম্বর, ২০২৫",
-        "hi": "२१ सितंबर २०२५"
+        "hi": "21 सितंबर 2025"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -1923,7 +1923,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 22, 2025",
         "bn": "২২ সেপ্টেম্বর, ২০২৫",
-        "hi": "२२ सितंबर २०२५"
+        "hi": "22 सितंबर 2025"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -2008,7 +2008,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 27, 2025",
         "bn": "২৭ সেপ্টেম্বর, ২০২৫",
-        "hi": "२७ सितंबर २०२५"
+        "hi": "27 सितंबर 2025"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -2090,7 +2090,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 29, 2025",
         "bn": "২৯ সেপ্টেম্বর, ২০২৫",
-        "hi": "२९ सितंबर २०२५"
+        "hi": "29 सितंबर 2025"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -2172,7 +2172,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 30, 2025",
         "bn": "৩০ সেপ্টেম্বর, ২০২৫",
-        "hi": "३० सितंबर २०२५"
+        "hi": "30 सितंबर 2025"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -2261,7 +2261,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 1, 2025",
         "bn": "১ অক্টোবর, ২০২৫",
-        "hi": "१ अक्टूबर २०२५"
+        "hi": "1 अक्टूबर 2025"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -2343,7 +2343,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 2, 2025",
         "bn": "২ অক্টোবর, ২০২৫",
-        "hi": "२ अक्टूबर २०२५"
+        "hi": "2 अक्टूबर 2025"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -2428,7 +2428,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 6, 2025",
         "bn": "৬ অক্টোবর, ২০২৫",
-        "hi": "६ अक्टूबर २०२५"
+        "hi": "6 अक्टूबर 2025"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -2513,7 +2513,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 10, 2025",
         "bn": "১০ অক্টোবর, ২০২৫",
-        "hi": "१० अक्टूबर २०२५"
+        "hi": "10 अक्टूबर 2025"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -2602,7 +2602,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 18, 2025",
         "bn": "১৮ অক্টোবর, ২০২৫",
-        "hi": "१८ अक्टूबर २०२५"
+        "hi": "18 अक्टूबर 2025"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -2687,7 +2687,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 20, 2025",
         "bn": "২০ অক্টোবর, ২০২৫",
-        "hi": "२० अक्टूबर २०२५"
+        "hi": "20 अक्टूबर 2025"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -2772,7 +2772,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 20, 2025",
         "bn": "২০ অক্টোবর, ২০২৫",
-        "hi": "२० अक्टूबर २०२५"
+        "hi": "20 अक्टूबर 2025"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -2857,7 +2857,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 23, 2025",
         "bn": "২৩ অক্টোবর, ২০২৫",
-        "hi": "२३ अक्टूबर २०२५"
+        "hi": "23 अक्टूबर 2025"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -2942,7 +2942,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 27, 2025",
         "bn": "২৭ অক্টোবর, ২০২৫",
-        "hi": "२७ अक्टूबर २०२५"
+        "hi": "27 अक्टूबर 2025"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -3027,7 +3027,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 2, 2025",
         "bn": "২ নভেম্বর, ২০২৫",
-        "hi": "२ नवंबर २०२५"
+        "hi": "2 नवंबर 2025"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -3116,7 +3116,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "December 1, 2025",
         "bn": "১ ডিসেম্বর, ২০২৫",
-        "hi": "१ दिसंबर २०२५"
+        "hi": "1 दिसंबर 2025"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -3207,7 +3207,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "January 14, 2026",
         "bn": "১৪ জানুয়ারি, ২০২৬",
-        "hi": "१४ जनवरी २०२६"
+        "hi": "14 जनवरी 2026"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -3292,7 +3292,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "January 23, 2026",
         "bn": "২৩ জানুয়ারি, ২০২৬",
-        "hi": "२३ जनवरी २०२६"
+        "hi": "23 जनवरी 2026"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -3377,7 +3377,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "February 15, 2026",
         "bn": "১৫ ফেব্রুয়ারি, ২০২৬",
-        "hi": "१५ फ़रवरी २०२६"
+        "hi": "15 फ़रवरी 2026"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -3462,7 +3462,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "March 3, 2026",
         "bn": "৩ মার্চ, ২০২৬",
-        "hi": "३ मार्च २०२६"
+        "hi": "3 मार्च 2026"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -3551,7 +3551,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "March 19, 2026",
         "bn": "১৯ মার্চ, ২০২৬",
-        "hi": "१९ मार्च २०२६"
+        "hi": "19 मार्च 2026"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -3636,7 +3636,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "March 26, 2026",
         "bn": "২৬ মার্চ, ২০২৬",
-        "hi": "२६ मार्च २०२६"
+        "hi": "26 मार्च 2026"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -3721,7 +3721,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 2, 2026",
         "bn": "২ এপ্রিল, ২০২৬",
-        "hi": "२ अप्रैल २०२६"
+        "hi": "2 अप्रैल 2026"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -3806,7 +3806,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 13, 2026",
         "bn": "১৩ এপ্রিল, ২০২৬",
-        "hi": "१३ अप्रैल २०२६"
+        "hi": "13 अप्रैल 2026"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -3888,7 +3888,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 14, 2026",
         "bn": "১৪ এপ্রিল, ২০২৬",
-        "hi": "१४ अप्रैल २०२६"
+        "hi": "14 अप्रैल 2026"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -3970,7 +3970,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 15, 2026",
         "bn": "১৫ এপ্রিল, ২০২৬",
-        "hi": "१५ अप्रैल २०२६"
+        "hi": "15 अप्रैल 2026"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -4055,7 +4055,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 20, 2026",
         "bn": "২০ এপ্রিল, ২০২৬",
-        "hi": "२० अप्रैल २०२६"
+        "hi": "20 अप्रैल 2026"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -4140,7 +4140,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "May 16, 2026",
         "bn": "১৬ মে, ২০২৬",
-        "hi": "१६ मई २०२६"
+        "hi": "16 मई 2026"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -4225,7 +4225,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "June 20, 2026",
         "bn": "২০ জুন, ২০২৬",
-        "hi": "२० जून २०२६"
+        "hi": "20 जून 2026"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -4310,7 +4310,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 16, 2026",
         "bn": "১৬ জুলাই, ২০২৬",
-        "hi": "१६ जुलाई २०२६"
+        "hi": "16 जुलाई 2026"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -4395,7 +4395,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 18, 2026",
         "bn": "১৮ জুলাই, ২০২৬",
-        "hi": "१८ जुलाई २०२६"
+        "hi": "18 जुलाई 2026"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -4480,7 +4480,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 21, 2026",
         "bn": "২১ জুলাই, ২০২৬",
-        "hi": "२१ जुलाई २०२६"
+        "hi": "21 जुलाई 2026"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -4565,7 +4565,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 29, 2026",
         "bn": "২৯ জুলাই, ২০২৬",
-        "hi": "२९ जुलाई २०२६"
+        "hi": "29 जुलाई 2026"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -4650,7 +4650,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "August 28, 2026",
         "bn": "২৮ আগস্ট, ২০২৬",
-        "hi": "२८ अगस्त २०२६"
+        "hi": "28 अगस्त 2026"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -4735,7 +4735,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 4, 2026",
         "bn": "৪ সেপ্টেম্বর, ২০২৬",
-        "hi": "४ सितंबर २०२६"
+        "hi": "4 सितंबर 2026"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -4820,7 +4820,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 14, 2026",
         "bn": "১৪ সেপ্টেম্বর, ২০২৬",
-        "hi": "१४ सितंबर २०२६"
+        "hi": "14 सितंबर 2026"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -4905,7 +4905,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 10, 2026",
         "bn": "১০ অক্টোবর, ২০২৬",
-        "hi": "१० अक्टूबर २०२६"
+        "hi": "10 अक्टूबर 2026"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -4990,7 +4990,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 11, 2026",
         "bn": "১১ অক্টোবর, ২০২৬",
-        "hi": "११ अक्टूबर २०२६"
+        "hi": "11 अक्टूबर 2026"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -5075,7 +5075,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 16, 2026",
         "bn": "১৬ অক্টোবর, ২০২৬",
-        "hi": "१६ अक्टूबर २०२६"
+        "hi": "16 अक्टूबर 2026"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -5157,7 +5157,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 18, 2026",
         "bn": "১৮ অক্টোবর, ২০২৬",
-        "hi": "१८ अक्टूबर २०२६"
+        "hi": "18 अक्टूबर 2026"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -5239,7 +5239,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 19, 2026",
         "bn": "১৯ অক্টোবর, ২০২৬",
-        "hi": "१९ अक्टूबर २०२६"
+        "hi": "19 अक्टूबर 2026"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -5328,7 +5328,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 20, 2026",
         "bn": "২০ অক্টোবর, ২০২৬",
-        "hi": "२० अक्टूबर २०२६"
+        "hi": "20 अक्टूबर 2026"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -5413,7 +5413,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 20, 2026",
         "bn": "২০ অক্টোবর, ২০২৬",
-        "hi": "२० अक्टूबर २०२६"
+        "hi": "20 अक्टूबर 2026"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -5495,7 +5495,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 25, 2026",
         "bn": "২৫ অক্টোবর, ২০২৬",
-        "hi": "२५ अक्टूबर २०२६"
+        "hi": "25 अक्टूबर 2026"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -5580,7 +5580,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 29, 2026",
         "bn": "২৯ অক্টোবর, ২০২৬",
-        "hi": "२९ अक्टूबर २०२६"
+        "hi": "29 अक्टूबर 2026"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -5669,7 +5669,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 6, 2026",
         "bn": "৬ নভেম্বর, ২০২৬",
-        "hi": "६ नवंबर २०२६"
+        "hi": "6 नवंबर 2026"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -5754,7 +5754,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 8, 2026",
         "bn": "৮ নভেম্বর, ২০২৬",
-        "hi": "८ नवंबर २०२६"
+        "hi": "8 नवंबर 2026"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -5839,7 +5839,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 8, 2026",
         "bn": "৮ নভেম্বর, ২০২৬",
-        "hi": "८ नवंबर २०२६"
+        "hi": "8 नवंबर 2026"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -5924,7 +5924,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 11, 2026",
         "bn": "১১ নভেম্বর, ২০২৬",
-        "hi": "११ नवंबर २०२६"
+        "hi": "11 नवंबर 2026"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -6009,7 +6009,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 15, 2026",
         "bn": "১৫ নভেম্বর, ২০২৬",
-        "hi": "१५ नवंबर २०२६"
+        "hi": "15 नवंबर 2026"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -6094,7 +6094,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 21, 2026",
         "bn": "২১ নভেম্বর, ২০২৬",
-        "hi": "२१ नवंबर २०२६"
+        "hi": "21 नवंबर 2026"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -6183,7 +6183,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "December 20, 2026",
         "bn": "২০ ডিসেম্বর, ২০২৬",
-        "hi": "२० दिसंबर २०२६"
+        "hi": "20 दिसंबर 2026"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -6274,7 +6274,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "January 15, 2027",
         "bn": "১৫ জানুয়ারি, ২০২৭",
-        "hi": "१५ जनवरी २०२७"
+        "hi": "15 जनवरी 2027"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -6359,7 +6359,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "February 11, 2027",
         "bn": "১১ ফেব্রুয়ারি, ২০২৭",
-        "hi": "११ फ़रवरी २०२७"
+        "hi": "11 फ़रवरी 2027"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -6444,7 +6444,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "March 6, 2027",
         "bn": "৬ মার্চ, ২০২৭",
-        "hi": "६ मार्च २०२७"
+        "hi": "6 मार्च 2027"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -6529,7 +6529,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "March 22, 2027",
         "bn": "২২ মার্চ, ২০২৭",
-        "hi": "२२ मार्च २०२७"
+        "hi": "22 मार्च 2027"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -6618,7 +6618,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 7, 2027",
         "bn": "৭ এপ্রিল, ২০২৭",
-        "hi": "७ अप्रैल २०२७"
+        "hi": "7 अप्रैल 2027"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -6703,7 +6703,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 13, 2027",
         "bn": "১৩ এপ্রিল, ২০২৭",
-        "hi": "१३ अप्रैल २०२७"
+        "hi": "13 अप्रैल 2027"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -6785,7 +6785,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 14, 2027",
         "bn": "১৪ এপ্রিল, ২০২৭",
-        "hi": "१४ अप्रैल २०२७"
+        "hi": "14 अप्रैल 2027"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -6867,7 +6867,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 15, 2027",
         "bn": "১৫ এপ্রিল, ২০২৭",
-        "hi": "१५ अप्रैल २०२७"
+        "hi": "15 अप्रैल 2027"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -6952,7 +6952,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 15, 2027",
         "bn": "১৫ এপ্রিল, ২০২৭",
-        "hi": "१५ अप्रैल २०२७"
+        "hi": "15 अप्रैल 2027"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -7037,7 +7037,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 20, 2027",
         "bn": "২০ এপ্রিল, ২০২৭",
-        "hi": "२० अप्रैल २०२७"
+        "hi": "20 अप्रैल 2027"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -7122,7 +7122,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "May 9, 2027",
         "bn": "৯ মে, ২০২৭",
-        "hi": "९ मई २०२७"
+        "hi": "9 मई 2027"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -7207,7 +7207,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "June 4, 2027",
         "bn": "৪ জুন, ২০২৭",
-        "hi": "४ जून २०२७"
+        "hi": "4 जून 2027"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -7292,7 +7292,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "June 10, 2027",
         "bn": "১০ জুন, ২০২৭",
-        "hi": "१० जून २०२७"
+        "hi": "10 जून 2027"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -7377,7 +7377,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 5, 2027",
         "bn": "৫ জুলাই, ২০২৭",
-        "hi": "५ जुलाई २०२७"
+        "hi": "5 जुलाई 2027"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -7462,7 +7462,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 6, 2027",
         "bn": "৬ জুলাই, ২০২৭",
-        "hi": "६ जुलाई २०२७"
+        "hi": "6 जुलाई 2027"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -7547,7 +7547,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 10, 2027",
         "bn": "১০ জুলাই, ২০২৭",
-        "hi": "१० जुलाई २०२७"
+        "hi": "10 जुलाई 2027"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -7632,7 +7632,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 13, 2027",
         "bn": "১৩ জুলাই, ২০২৭",
-        "hi": "१३ जुलाई २०२७"
+        "hi": "13 जुलाई 2027"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -7717,7 +7717,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 18, 2027",
         "bn": "১৮ জুলাই, ২০২৭",
-        "hi": "१८ जुलाई २०२७"
+        "hi": "18 जुलाई 2027"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -7802,7 +7802,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "August 17, 2027",
         "bn": "১৭ আগস্ট, ২০২৭",
-        "hi": "१७ अगस्त २०२७"
+        "hi": "17 अगस्त 2027"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -7891,7 +7891,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "August 24, 2027",
         "bn": "২৪ আগস্ট, ২০২৭",
-        "hi": "२४ अगस्त २०२७"
+        "hi": "24 अगस्त 2027"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -7976,7 +7976,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 4, 2027",
         "bn": "৪ সেপ্টেম্বর, ২০২৭",
-        "hi": "४ सितंबर २०२७"
+        "hi": "4 सितंबर 2027"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -8061,7 +8061,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 29, 2027",
         "bn": "২৯ সেপ্টেম্বর, ২০২৭",
-        "hi": "२९ सितंबर २०२७"
+        "hi": "29 सितंबर 2027"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -8146,7 +8146,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 1, 2027",
         "bn": "১ অক্টোবর, ২০২৭",
-        "hi": "१ अक्टूबर २०२७"
+        "hi": "1 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -8231,7 +8231,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 5, 2027",
         "bn": "৫ অক্টোবর, ২০২৭",
-        "hi": "५ अक्टूबर २०२७"
+        "hi": "5 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -8313,7 +8313,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 6, 2027",
         "bn": "৬ অক্টোবর, ২০২৭",
-        "hi": "६ अक्टूबर २०२७"
+        "hi": "6 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -8395,7 +8395,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 8, 2027",
         "bn": "৮ অক্টোবর, ২০২৭",
-        "hi": "८ अक्टूबर २०२७"
+        "hi": "8 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -8484,7 +8484,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 9, 2027",
         "bn": "৯ অক্টোবর, ২০২৭",
-        "hi": "९ अक्टूबर २०२७"
+        "hi": "9 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -8569,7 +8569,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 9, 2027",
         "bn": "৯ অক্টোবর, ২০২৭",
-        "hi": "९ अक्टूबर २०२७"
+        "hi": "9 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -8651,7 +8651,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 14, 2027",
         "bn": "১৪ অক্টোবর, ২০২৭",
-        "hi": "१४ अक्टूबर २०२७"
+        "hi": "14 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -8736,7 +8736,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 18, 2027",
         "bn": "১৮ অক্টোবর, ২০২৭",
-        "hi": "१८ अक्टूबर २०२७"
+        "hi": "18 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -8825,7 +8825,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 27, 2027",
         "bn": "২৭ অক্টোবর, ২০২৭",
-        "hi": "२७ अक्टूबर २०२७"
+        "hi": "27 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -8910,7 +8910,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 28, 2027",
         "bn": "২৮ অক্টোবর, ২০২৭",
-        "hi": "२८ अक्टूबर २०२७"
+        "hi": "28 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -8995,7 +8995,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 29, 2027",
         "bn": "২৯ অক্টোবর, ২০২৭",
-        "hi": "२९ अक्टूबर २०२७"
+        "hi": "29 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -9080,7 +9080,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 31, 2027",
         "bn": "৩১ অক্টোবর, ২০২৭",
-        "hi": "३१ अक्टूबर २०२७"
+        "hi": "31 अक्टूबर 2027"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -9165,7 +9165,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 4, 2027",
         "bn": "৪ নভেম্বর, ২০২৭",
-        "hi": "४ नवंबर २०२७"
+        "hi": "4 नवंबर 2027"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -9250,7 +9250,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 10, 2027",
         "bn": "১০ নভেম্বর, ২০২৭",
-        "hi": "१० नवंबर २०२७"
+        "hi": "10 नवंबर 2027"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -9339,7 +9339,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "December 9, 2027",
         "bn": "৯ ডিসেম্বর, ২০২৭",
-        "hi": "९ दिसंबर २०२७"
+        "hi": "9 दिसंबर 2027"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -9430,7 +9430,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "January 15, 2028",
         "bn": "১৫ জানুয়ারি, ২০২৮",
-        "hi": "१५ जनवरी २०२८"
+        "hi": "15 जनवरी 2028"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -9515,7 +9515,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "January 31, 2028",
         "bn": "৩১ জানুয়ারি, ২০২৮",
-        "hi": "३१ जनवरी २०२८"
+        "hi": "31 जनवरी 2028"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -9600,7 +9600,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "February 23, 2028",
         "bn": "২৩ ফেব্রুয়ারি, ২০২৮",
-        "hi": "२३ फ़रवरी २०२८"
+        "hi": "23 फ़रवरी 2028"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -9685,7 +9685,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "March 11, 2028",
         "bn": "১১ মার্চ, ২০২৮",
-        "hi": "११ मार्च २०२८"
+        "hi": "11 मार्च 2028"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -9770,7 +9770,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "March 27, 2028",
         "bn": "২৭ মার্চ, ২০২৮",
-        "hi": "२७ मार्च २०२८"
+        "hi": "27 मार्च 2028"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -9855,7 +9855,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 3, 2028",
         "bn": "৩ এপ্রিল, ২০২৮",
-        "hi": "३ अप्रैल २०२८"
+        "hi": "3 अप्रैल 2028"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -9940,7 +9940,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 9, 2028",
         "bn": "৯ এপ্রিল, ২০২৮",
-        "hi": "९ अप्रैल २०२८"
+        "hi": "9 अप्रैल 2028"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -10025,7 +10025,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 12, 2028",
         "bn": "১২ এপ্রিল, ২০২৮",
-        "hi": "१२ अप्रैल २०२८"
+        "hi": "12 अप्रैल 2028"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -10107,7 +10107,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 13, 2028",
         "bn": "১৩ এপ্রিল, ২০২৮",
-        "hi": "१३ अप्रैल २०२८"
+        "hi": "13 अप्रैल 2028"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -10189,7 +10189,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 14, 2028",
         "bn": "১৪ এপ্রিল, ২০২৮",
-        "hi": "१४ अप्रैल २०२८"
+        "hi": "14 अप्रैल 2028"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -10274,7 +10274,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 27, 2028",
         "bn": "২৭ এপ্রিল, ২০২৮",
-        "hi": "२७ अप्रैल २०२८"
+        "hi": "27 अप्रैल 2028"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -10359,7 +10359,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "May 23, 2028",
         "bn": "২৩ মে, ২০২৮",
-        "hi": "२३ मई २०२८"
+        "hi": "23 मई 2028"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -10444,7 +10444,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "May 29, 2028",
         "bn": "২৯ মে, ২০২৮",
-        "hi": "२९ मई २०२८"
+        "hi": "29 मई 2028"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -10529,7 +10529,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "June 24, 2028",
         "bn": "২৪ জুন, ২০২৮",
-        "hi": "२४ जून २०२८"
+        "hi": "24 जून 2028"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -10614,7 +10614,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "June 27, 2028",
         "bn": "২৭ জুন, ২০২৮",
-        "hi": "२७ जून २०२८"
+        "hi": "27 जून 2028"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -10699,7 +10699,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 1, 2028",
         "bn": "১ জুলাই, ২০২৮",
-        "hi": "१ जुलाई २०२८"
+        "hi": "1 जुलाई 2028"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -10784,7 +10784,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 6, 2028",
         "bn": "৬ জুলাই, ২০২৮",
-        "hi": "६ जुलाई २०२८"
+        "hi": "6 जुलाई 2028"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -10869,7 +10869,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "August 5, 2028",
         "bn": "৫ আগস্ট, ২০২৮",
-        "hi": "५ अगस्त २०२८"
+        "hi": "5 अगस्त 2028"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -10958,7 +10958,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "August 13, 2028",
         "bn": "১৩ আগস্ট, ২০২৮",
-        "hi": "१३ अगस्त २०२८"
+        "hi": "13 अगस्त 2028"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -11043,7 +11043,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "August 23, 2028",
         "bn": "২৩ আগস্ট, ২০২৮",
-        "hi": "२३ अगस्त २०२८"
+        "hi": "23 अगस्त 2028"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -11128,7 +11128,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 18, 2028",
         "bn": "১৮ সেপ্টেম্বর, ২০২৮",
-        "hi": "१८ सितंबर २०२८"
+        "hi": "18 सितंबर 2028"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -11213,7 +11213,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 19, 2028",
         "bn": "১৯ সেপ্টেম্বর, ২০২৮",
-        "hi": "१९ सितंबर २०२८"
+        "hi": "19 सितंबर 2028"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -11298,7 +11298,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 23, 2028",
         "bn": "২৩ সেপ্টেম্বর, ২০২৮",
-        "hi": "२३ सितंबर २०२८"
+        "hi": "23 सितंबर 2028"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -11380,7 +11380,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 25, 2028",
         "bn": "২৫ সেপ্টেম্বর, ২০২৮",
-        "hi": "२५ सितंबर २०२८"
+        "hi": "25 सितंबर 2028"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -11462,7 +11462,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 26, 2028",
         "bn": "২৬ সেপ্টেম্বর, ২০২৮",
-        "hi": "२६ सितंबर २०२८"
+        "hi": "26 सितंबर 2028"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -11551,7 +11551,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 27, 2028",
         "bn": "২৭ সেপ্টেম্বর, ২০২৮",
-        "hi": "२७ सितंबर २०२८"
+        "hi": "27 सितंबर 2028"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -11636,7 +11636,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 27, 2028",
         "bn": "২৭ সেপ্টেম্বর, ২০২৮",
-        "hi": "२७ सितंबर २०२८"
+        "hi": "27 सितंबर 2028"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -11718,7 +11718,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 2, 2028",
         "bn": "২ অক্টোবর, ২০২৮",
-        "hi": "२ अक्टूबर २०२८"
+        "hi": "2 अक्टूबर 2028"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -11803,7 +11803,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 7, 2028",
         "bn": "৭ অক্টোবর, ২০২৮",
-        "hi": "७ अक्टूबर २०२८"
+        "hi": "7 अक्टूबर 2028"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -11892,7 +11892,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 15, 2028",
         "bn": "১৫ অক্টোবর, ২০২৮",
-        "hi": "१५ अक्टूबर २०२८"
+        "hi": "15 अक्टूबर 2028"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -11977,7 +11977,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 17, 2028",
         "bn": "১৭ অক্টোবর, ২০২৮",
-        "hi": "१७ अक्टूबर २०२८"
+        "hi": "17 अक्टूबर 2028"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -12062,7 +12062,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 17, 2028",
         "bn": "১৭ অক্টোবর, ২০২৮",
-        "hi": "१७ अक्टूबर २०२८"
+        "hi": "17 अक्टूबर 2028"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -12147,7 +12147,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 19, 2028",
         "bn": "১৯ অক্টোবর, ২০২৮",
-        "hi": "१९ अक्टूबर २०२८"
+        "hi": "19 अक्टूबर 2028"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -12232,7 +12232,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 23, 2028",
         "bn": "২৩ অক্টোবর, ২০২৮",
-        "hi": "२३ अक्टूबर २०२८"
+        "hi": "23 अक्टूबर 2028"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -12317,7 +12317,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 28, 2028",
         "bn": "২৮ অক্টোবর, ২০২৮",
-        "hi": "२८ अक्टूबर २०२८"
+        "hi": "28 अक्टूबर 2028"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -12406,7 +12406,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 27, 2028",
         "bn": "২৭ নভেম্বর, ২০২৮",
-        "hi": "२७ नवंबर २०२८"
+        "hi": "27 नवंबर 2028"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -12497,7 +12497,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "January 14, 2029",
         "bn": "১৪ জানুয়ারি, ২০২৯",
-        "hi": "१४ जनवरी २०२९"
+        "hi": "14 जनवरी 2029"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -12582,7 +12582,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "January 19, 2029",
         "bn": "১৯ জানুয়ারি, ২০২৯",
-        "hi": "१९ जनवरी २०२९"
+        "hi": "19 जनवरी 2029"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -12667,7 +12667,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "February 11, 2029",
         "bn": "১১ ফেব্রুয়ারি, ২০২৯",
-        "hi": "११ फ़रवरी २०२९"
+        "hi": "11 फ़रवरी 2029"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -12752,7 +12752,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "February 28, 2029",
         "bn": "২৮ ফেব্রুয়ারি, ২০২৯",
-        "hi": "२८ फ़रवरी २०२९"
+        "hi": "28 फ़रवरी 2029"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -12841,7 +12841,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 12, 2029",
         "bn": "১২ এপ্রিল, ২০২৯",
-        "hi": "१२ अप्रैल २०२९"
+        "hi": "12 अप्रैल 2029"
       },
       "dayOfWeek": {
         "en": "Thursday",
@@ -12923,7 +12923,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 13, 2029",
         "bn": "১৩ এপ্রিল, ২০২৯",
-        "hi": "१३ अप्रैल २०२९"
+        "hi": "13 अप्रैल 2029"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -13005,7 +13005,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 14, 2029",
         "bn": "১৪ এপ্রিল, ২০২৯",
-        "hi": "१४ अप्रैल २०२९"
+        "hi": "14 अप्रैल 2029"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -13090,7 +13090,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 14, 2029",
         "bn": "১৪ এপ্রিল, ২০২৯",
-        "hi": "१४ अप्रैल २०२९"
+        "hi": "14 अप्रैल 2029"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -13175,7 +13175,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 23, 2029",
         "bn": "২৩ এপ্রিল, ২০২৯",
-        "hi": "२३ अप्रैल २०२९"
+        "hi": "23 अप्रैल 2029"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -13260,7 +13260,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "April 28, 2029",
         "bn": "২৮ এপ্রিল, ২০২৯",
-        "hi": "२८ अप्रैल २०२९"
+        "hi": "28 अप्रैल 2029"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -13345,7 +13345,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "May 16, 2029",
         "bn": "১৬ মে, ২০২৯",
-        "hi": "१६ मई २०२९"
+        "hi": "16 मई 2029"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -13430,7 +13430,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "June 11, 2029",
         "bn": "১১ জুন, ২০২৯",
-        "hi": "११ जून २०२९"
+        "hi": "11 जून 2029"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -13515,7 +13515,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "June 18, 2029",
         "bn": "১৮ জুন, ২০২৯",
-        "hi": "१८ जून २०२९"
+        "hi": "18 जून 2029"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -13600,7 +13600,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 13, 2029",
         "bn": "১৩ জুলাই, ২০২৯",
-        "hi": "१३ जुलाई २०२९"
+        "hi": "13 जुलाई 2029"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -13685,7 +13685,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 14, 2029",
         "bn": "১৪ জুলাই, ২০২৯",
-        "hi": "१४ जुलाई २०२९"
+        "hi": "14 जुलाई 2029"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -13770,7 +13770,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 17, 2029",
         "bn": "১৭ জুলাই, ২০২৯",
-        "hi": "१७ जुलाई २०२९"
+        "hi": "17 जुलाई 2029"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -13855,7 +13855,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "July 25, 2029",
         "bn": "২৫ জুলাই, ২০২৯",
-        "hi": "२५ जुलाई २०२९"
+        "hi": "25 जुलाई 2029"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -13940,7 +13940,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "August 24, 2029",
         "bn": "২৪ আগস্ট, ২০২৯",
-        "hi": "२४ अगस्त २०२९"
+        "hi": "24 अगस्त 2029"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -14025,7 +14025,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "August 31, 2029",
         "bn": "৩১ আগস্ট, ২০২৯",
-        "hi": "३१ अगस्त २०२९"
+        "hi": "31 अगस्त 2029"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -14110,7 +14110,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "September 11, 2029",
         "bn": "১১ সেপ্টেম্বর, ২০২৯",
-        "hi": "११ सितंबर २०२९"
+        "hi": "11 सितंबर 2029"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -14195,7 +14195,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 7, 2029",
         "bn": "৭ অক্টোবর, ২০২৯",
-        "hi": "७ अक्टूबर २०२९"
+        "hi": "7 अक्टूबर 2029"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -14280,7 +14280,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 8, 2029",
         "bn": "৮ অক্টোবর, ২০২৯",
-        "hi": "८ अक्टूबर २०२९"
+        "hi": "8 अक्टूबर 2029"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -14365,7 +14365,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 12, 2029",
         "bn": "১২ অক্টোবর, ২০২৯",
-        "hi": "१२ अक्टूबर २०२९"
+        "hi": "12 अक्टूबर 2029"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -14447,7 +14447,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 13, 2029",
         "bn": "১৩ অক্টোবর, ২০২৯",
-        "hi": "१३ अक्टूबर २०२९"
+        "hi": "13 अक्टूबर 2029"
       },
       "dayOfWeek": {
         "en": "Saturday",
@@ -14529,7 +14529,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 14, 2029",
         "bn": "১৪ অক্টোবর, ২০২৯",
-        "hi": "१४ अक्टूबर २०२९"
+        "hi": "14 अक्टूबर 2029"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -14618,7 +14618,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 15, 2029",
         "bn": "১৫ অক্টোবর, ২০২৯",
-        "hi": "१५ अक्टूबर २०२९"
+        "hi": "15 अक्टूबर 2029"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -14700,7 +14700,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 16, 2029",
         "bn": "১৬ অক্টোবর, ২০২৯",
-        "hi": "१६ अक्टूबर २०२९"
+        "hi": "16 अक्टूबर 2029"
       },
       "dayOfWeek": {
         "en": "Tuesday",
@@ -14785,7 +14785,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 21, 2029",
         "bn": "২১ অক্টোবর, ২০২৯",
-        "hi": "२१ अक्टूबर २०२९"
+        "hi": "21 अक्टूबर 2029"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -14870,7 +14870,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "October 26, 2029",
         "bn": "২৬ অক্টোবর, ২০২৯",
-        "hi": "२६ अक्टूबर २०२९"
+        "hi": "26 अक्टूबर 2029"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -14959,7 +14959,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 4, 2029",
         "bn": "৪ নভেম্বর, ২০২৯",
-        "hi": "४ नवंबर २०२९"
+        "hi": "4 नवंबर 2029"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -15044,7 +15044,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 5, 2029",
         "bn": "৫ নভেম্বর, ২০২৯",
-        "hi": "५ नवंबर २०२९"
+        "hi": "5 नवंबर 2029"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -15129,7 +15129,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 5, 2029",
         "bn": "৫ নভেম্বর, ২০২৯",
-        "hi": "५ नवंबर २०२९"
+        "hi": "5 नवंबर 2029"
       },
       "dayOfWeek": {
         "en": "Monday",
@@ -15214,7 +15214,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 7, 2029",
         "bn": "৭ নভেম্বর, ২০২৯",
-        "hi": "७ नवंबर २०२९"
+        "hi": "7 नवंबर 2029"
       },
       "dayOfWeek": {
         "en": "Wednesday",
@@ -15299,7 +15299,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 11, 2029",
         "bn": "১১ নভেম্বর, ২০২৯",
-        "hi": "११ नवंबर २०२९"
+        "hi": "11 नवंबर 2029"
       },
       "dayOfWeek": {
         "en": "Sunday",
@@ -15384,7 +15384,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "November 16, 2029",
         "bn": "১৬ নভেম্বর, ২০২৯",
-        "hi": "१६ नवंबर २०२९"
+        "hi": "16 नवंबर 2029"
       },
       "dayOfWeek": {
         "en": "Friday",
@@ -15473,7 +15473,7 @@ export const VEDIC_FESTIVALS_BY_YEAR: Record<number, StaticFestivalItem[]> = {
       "date": {
         "en": "December 16, 2029",
         "bn": "১৬ ডিসেম্বর, ২০২৯",
-        "hi": "१६ दिसंबर २०२९"
+        "hi": "16 दिसंबर 2029"
       },
       "dayOfWeek": {
         "en": "Sunday",

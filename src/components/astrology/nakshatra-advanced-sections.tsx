@@ -88,7 +88,7 @@ export function PanchakAlertCard({
               {language === "bn"
                 ? "বৈদিক পঞ্চক বিচার (ধনিষ্ঠা ৩য় পদ – রেবতী)"
                 : language === "hi"
-                ? "वैदिक पंचक विचार (धनिष्ठा ३रा पाद – रेवती)"
+                ? "वैदिक पंचक विचार (धनिष्ठा 3रा पाद – रेवती)"
                 : "Vedic Panchak Status (Natal & Live Transit)"}
             </h4>
             <p className="text-xs text-muted-foreground">
@@ -155,7 +155,7 @@ export function AbhijitKalachakraCard({
               {language === "bn"
                 ? "অভিজিৎ (২৮তম নক্ষত্র), অষ্টোত্তরী ও কালচক্র দশা"
                 : language === "hi"
-                ? "अभिजित (२८वां नक्षत्र), अष्टोत्तरी एवं कालचक्र दशा"
+                ? "अभिजित (28वां नक्षत्र), अष्टोत्तरी एवं कालचक्र दशा"
                 : "28th Star Abhijit, Ashtottari & BPHS Kalachakra"}
             </h4>
             <p className="text-xs text-muted-foreground">{abhijitStatus.abhijit_span_label}</p>
@@ -178,7 +178,7 @@ export function AbhijitKalachakraCard({
             : language === "bn"
             ? "স্ট্যান্ডার্ড ২৭-নক্ষত্র"
             : language === "hi"
-            ? "मानक २७-नक्षत्र"
+            ? "मानक 27-नक्षत्र"
             : "Standard 27-Star"}
         </span>
       </div>
@@ -215,7 +215,7 @@ export function AbhijitKalachakraCard({
 
         <div className="rounded-2xl border border-indigo-200/70 bg-white/80 p-3.5">
           <div className="text-3xs font-bold uppercase text-stone-500">
-            {language === "bn" ? "অষ্টোত্তরী (১০৮ বছর)" : language === "hi" ? "अष्टोत्तरी (१०८ वर्ष)" : "Ashtottari Active"}
+            {language === "bn" ? "অষ্টোত্তরী (১০৮ বছর)" : language === "hi" ? "अष्टोत्तरी (108 वर्ष)" : "Ashtottari Active"}
           </div>
           <div className="text-sm font-extrabold text-indigo-950 mt-1">
             <PlanetText>{abhijitStatus.ashtottari_active_lord || abhijitStatus.ashtottari_balance_planet}</PlanetText> ({abhijitStatus.ashtottari_balance_text})
@@ -275,7 +275,7 @@ export function AbhijitKalachakraCard({
               {ashList.length > 0 && (
                 <div className="rounded-2xl border border-amber-200 bg-white p-4 space-y-2">
                   <div className="text-xs font-extrabold uppercase text-amber-900">
-                    {language === "bn" ? "১০৮-বর্ষীয় অষ্টোত্তরী মহাদশা (২৮ নক্ষত্র)" : language === "hi" ? "१०८-वर्षीय अष्टोत्तरी महादशा" : "108-Year Ashtottari Mahadasha"}
+                    {language === "bn" ? "১০৮-বর্ষীয় অষ্টোত্তরী মহাদশা (২৮ নক্ষত্র)" : language === "hi" ? "108-वर्षीय अष्टोत्तरी महादशा" : "108-Year Ashtottari Mahadasha"}
                   </div>
                   <div className="space-y-1.5 text-xs">
                     {ashList.map((m, idx) => (
@@ -461,7 +461,7 @@ export function KalapurushaBodyNamaksharSection({
           {namaksharSound.all_padas_resonance && namaksharSound.all_padas_resonance.length > 0 && (
             <div className="pt-2 border-t border-amber-200/60">
               <div className="text-3xs font-bold uppercase text-amber-900 mb-1.5">
-                {language === "bn" ? "৪ পদের নামাক্ষর ও অধিপতি:" : language === "hi" ? "४ चरणों के नामाक्षर व स्वामी:" : "All 4 Padas Baby-Name Syllables:"}
+                {language === "bn" ? "৪ পদের নামাক্ষর ও অধিপতি:" : language === "hi" ? "4 चरणों के नामाक्षर व स्वामी:" : "All 4 Padas Baby-Name Syllables:"}
               </div>
               <div className="grid grid-cols-2 gap-2 text-2xs">
                 {namaksharSound.all_padas_resonance.map((pr) => (
@@ -506,7 +506,7 @@ export function ThirtyDayTaraCalendarCard({
               {language === "bn"
                 ? "আগামী ৩০ দিনের তারা বল, চন্দ্রবল ও পঞ্চক মুহূর্ত ক্যালেন্ডার"
                 : language === "hi"
-                ? "आगामी ३० दिनों का तारा बल, चंद्रबल व पंचक कैलेंडर"
+                ? "आगामी 30 दिनों का तारा बल, चंद्रबल व पंचक कैलेंडर"
                 : "Next 30-Day Personal Tara, Chandrabala & Panchak Planner"}
             </span>
           </h3>
@@ -522,7 +522,7 @@ export function ThirtyDayTaraCalendarCard({
         <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
-              { id: "all", bn: "সব ৩০ দিন", hi: "सभी ३०", en: "All 30" },
+              { id: "all", bn: "সব ৩০ দিন", hi: "सभी 30", en: "All 30" },
               { id: "sarva", bn: "সর্বশ্রেষ্ঠ (তারা+চন্দ্র)", hi: "सर्वश्रेष्ठ", en: "Best (Tara+Chandra)" },
               { id: "auspicious", bn: "শুভ তারা", hi: "शुभ तारा", en: "Good Tara" },
             ] as const
@@ -624,7 +624,7 @@ export function PartnerStarCompatibilityCard({
               {language === "bn"
                 ? "২৭ নক্ষত্রে বিবাহ ও অষ্টকূট মিলন সূচক (বেধ ও রজ্জুসহ)"
                 : language === "hi"
-                ? "२७ नक्षत्र विवाह एवं अष्टकूट मिलान (वेध व रज्जु सहित)"
+                ? "27 नक्षत्र विवाह एवं अष्टकूट मिलान (वेध व रज्जु सहित)"
                 : "27-Star Marriage Compatibility Matrix (Ashtakoota, Vedha & Rajju)"}
             </span>
           </h3>
@@ -632,7 +632,7 @@ export function PartnerStarCompatibilityCard({
             {language === "bn"
               ? "আপনার জন্ম নক্ষত্রের বিপরীতে যোনি, গণ, নাড়ী, ভকূট, বেধ ও রজ্জু দোষসহ পূর্ণ ৩৬-গুণ স্ক্রিনিং"
               : language === "hi"
-              ? "आपके जन्म नक्षत्र के अनुसार योनि, गण, नाड़ी, भकूट, वेध व रज्जु दोष सहित ३६-गुण मिलान"
+              ? "आपके जन्म नक्षत्र के अनुसार योनि, गण, नाड़ी, भकूट, वेध व रज्जु दोष सहित 36-गुण मिलान"
               : "Authentic 36-Guna screening (Varna, Vashya, Tara, Yoni, Maitri, Gana, Bhakoot, Nadi + Vedha/Rajju)"}
           </p>
         </div>
@@ -647,12 +647,12 @@ export function PartnerStarCompatibilityCard({
               ? language === "bn"
                 ? "সব ২৭টি নক্ষত্র দেখুন"
                 : language === "hi"
-                ? "सभी २७ नक्षत्र देखें"
+                ? "सभी 27 नक्षत्र देखें"
                 : "View All 27 Stars"
               : language === "bn"
               ? "সেরা ৯টি দেখুন"
               : language === "hi"
-              ? "शीर्ष ९ देखें"
+              ? "शीर्ष 9 देखें"
               : "Show Top 9 Matches"}
           </button>
           <Link

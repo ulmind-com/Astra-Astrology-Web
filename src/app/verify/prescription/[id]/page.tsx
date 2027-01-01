@@ -324,7 +324,7 @@ export default function PrescriptionVerificationPage() {
               <div className="flex items-center gap-2 text-amber-800">
                 <Gem className="size-4 text-amber-600" />
                 <h4 className="font-bold text-xs uppercase tracking-wider">
-                  {isBn ? "১. প্রাণপ্রতিষ্ঠিত রত্ন বিধান" : isHi ? "१. प्राणप्रतिष्ठित रत्न विधान" : "1. Consecrated Gemstone"}
+                  {isBn ? "১. প্রাণপ্রতিষ্ঠিত রত্ন বিধান" : isHi ? "1. प्राणप्रतिष्ठित रत्न विधान" : "1. Consecrated Gemstone"}
                 </h4>
               </div>
               <p className="text-sm font-black text-slate-900 pl-6">
@@ -337,7 +337,7 @@ export default function PrescriptionVerificationPage() {
               <div className="flex items-center gap-2 text-amber-800">
                 <Flame className="size-4 text-amber-600" />
                 <h4 className="font-bold text-xs uppercase tracking-wider">
-                  {isBn ? "২. সিদ্ধ রুদ্রাক্ষ ধারণ" : isHi ? "२. सिद्ध रुद्राक्ष धारण" : "2. Sacred Rudraksha"}
+                  {isBn ? "২. সিদ্ধ রুদ্রাক্ষ ধারণ" : isHi ? "2. सिद्ध रुद्राक्ष धारण" : "2. Sacred Rudraksha"}
                 </h4>
               </div>
               <p className="text-sm font-black text-slate-900 pl-6">
@@ -350,7 +350,7 @@ export default function PrescriptionVerificationPage() {
               <div className="flex items-center gap-2 text-amber-800">
                 <BookOpen className="size-4 text-amber-600" />
                 <h4 className="font-bold text-xs uppercase tracking-wider">
-                  {isBn ? "৩. বৈদিক বীজমন্ত্র ও জপ" : isHi ? "३. वैदिक बीज मंत्र एवं जप" : "3. Sacred Mantra & Japa"}
+                  {isBn ? "৩. বৈদিক বীজমন্ত্র ও জপ" : isHi ? "3. वैदिक बीज मंत्र एवं जप" : "3. Sacred Mantra & Japa"}
                 </h4>
               </div>
               <p className="text-sm font-black text-amber-950 font-serif pl-6">
@@ -366,7 +366,7 @@ export default function PrescriptionVerificationPage() {
               <div className="flex items-center gap-2 text-amber-800">
                 <HeartHandshake className="size-4 text-amber-600" />
                 <h4 className="font-bold text-xs uppercase tracking-wider">
-                  {isBn ? "৪. দান ও পূজার সংকল্প" : isHi ? "४. दान एवं पूजा संकल्प" : "4. Daan & Ritual Resolution"}
+                  {isBn ? "৪. দান ও পূজার সংকল্প" : isHi ? "4. दान एवं पूजा संकल्प" : "4. Daan & Ritual Resolution"}
                 </h4>
               </div>
               <p className="text-sm font-bold text-slate-900 pl-6">
@@ -381,7 +381,7 @@ export default function PrescriptionVerificationPage() {
               <div className="flex items-center gap-2 text-purple-900">
                 <ScrollText className="size-4 text-purple-700" />
                 <h4 className="font-bold text-xs uppercase tracking-wider">
-                  {isBn ? "৫. বৈদিক সংকল্প ও আধ্যাত্মিক ব্রত" : isHi ? "५. वैदिक संकल्प एवं आध्यात्मिक व्रत" : "5. Sacred Sankalpa & Vow"}
+                  {isBn ? "৫. বৈদিক সংকল্প ও আধ্যাত্মিক ব্রত" : isHi ? "5. वैदिक संकल्प एवं आध्यात्मिक व्रत" : "5. Sacred Sankalpa & Vow"}
                 </h4>
               </div>
               <p className="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed pl-6">

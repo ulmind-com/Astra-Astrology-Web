@@ -337,7 +337,7 @@ export function KundliEnrichmentSections({
                   language,
                   "Parashari Sarvashtakavarga",
                   "পরাশরী সর্বাষ্টকবর্গ (৩৩৭ বিন্দু)",
-                  "पाराशरी सर्वाष्टकवर्ग (३३७ बिंदु)"
+                  "पाराशरी सर्वाष्टकवर्ग (337 बिंदु)"
                 )}
               </span>
               <h3 className="mt-1 text-xl font-serif font-bold text-[#2D1A10]">
@@ -426,7 +426,7 @@ export function KundliEnrichmentSections({
               {karakaEntries.length > 0 && (
                 <div className="space-y-2 pt-2">
                   <div className="text-xs font-bold uppercase tracking-wide text-amber-900">
-                    {pick(language, "Jaimini 7 Chara Karakas", "জৈমিনি সপ্ত চর কারক", "जैमिनी ७ चर कारक")}
+                    {pick(language, "Jaimini 7 Chara Karakas", "জৈমিনি সপ্ত চর কারক", "जैमिनी 7 चर कारक")}
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
                     {karakaEntries.slice(0, 7).map(([abbr, info]) => (

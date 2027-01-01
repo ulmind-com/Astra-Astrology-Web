@@ -1178,10 +1178,10 @@ export default function NumerologyPage() {
                     <div>
                       <h4 className="text-base font-display font-bold text-foreground flex items-center gap-2">
                         <Sparkles className="size-4 text-amber-600" />
-                        {language === "bn" ? "বৈদিক ৪৫-বর্ষীয় সংখ্যাতত্ত্ব মহাদশা ও অন্তর্দশা" : language === "hi" ? "वैदिक ४५-वर्षीय अंक ज्योतिष महादशा एवं अंतर्दशा" : "Vedic 45-Year Numerology Mahadasha & Antardasha"}
+                        {language === "bn" ? "বৈদিক ৪৫-বর্ষীয় সংখ্যাতত্ত্ব মহাদশা ও অন্তর্দশা" : language === "hi" ? "वैदिक 45-वर्षीय अंक ज्योतिष महादशा एवं अंतर्दशा" : "Vedic 45-Year Numerology Mahadasha & Antardasha"}
                       </h4>
                       <p className="text-xs text-muted-foreground mt-0.5">
-                        {language === "bn" ? "মূলাঙ্ক থেকে শুরু হয়ে ১–৯ ক্রমে ৪৫ বছরের পূর্ণ দশাচক্র।" : language === "hi" ? "मूलांक से प्रारंभ होकर १–९ क्रम में ४५ वर्षों का पूर्ण दशा चक्र।" : "Starts at birth with Mulank, progressing 1 to 9 across a 45-year cycle."}
+                        {language === "bn" ? "মূলাঙ্ক থেকে শুরু হয়ে ১–৯ ক্রমে ৪৫ বছরের পূর্ণ দশাচক্র।" : language === "hi" ? "मूलांक से प्रारंभ होकर 1–9 क्रम में 45 वर्षों का पूर्ण दशा चक्र।" : "Starts at birth with Mulank, progressing 1 to 9 across a 45-year cycle."}
                       </p>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">

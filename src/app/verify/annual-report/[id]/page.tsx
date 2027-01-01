@@ -170,7 +170,7 @@ export default function AnnualReportVerificationPage() {
                 {isBn
                   ? "এই ১-বছরের বার্ষিক রাশিফল (সোলার রিটার্ন) সনদটি আস্ট্রা জ্যোতিষ সনদের কেন্দ্রীয় লেজারে নিরূপিত ও সুরক্ষিত।"
                   : isHi
-                  ? "यह १-वर्षीय वार्षिक राशिफल (सोलर रिटर्न) प्रमाणपत्र एस्ट्रा ज्योतिष केंद्रीय लेजर में सत्यापित व सुरक्षित है।"
+                  ? "यह 1-वर्षीय वार्षिक राशिफल (सोलर रिटर्न) प्रमाणपत्र एस्ट्रा ज्योतिष केंद्रीय लेजर में सत्यापित व सुरक्षित है।"
                   : "This 1-year Annual Horoscope (Solar Return) certificate is cryptographically verified in the central Astra astrology ledger."}
               </p>
             </div>
@@ -287,7 +287,7 @@ export default function AnnualReportVerificationPage() {
               {isBn ? (
                 <>এই বৈদিক নথিটি নিশ্চিত করে যে সনদ নং <span className="font-mono font-bold text-amber-950">{reportId}</span> এর অন্তর্গত ১-বছরের বার্ষিক রাশিফল ও লাল কিতাব মহাপ্রতিকারটি নাসা জেপিএল DE440 (সোলার রিটার্ন লগ্ন) দিয়ে গণনা করা, আর প্রতিকারগুলি মূল লাল কিতাব ক্যানন থেকে নেওয়া।</>
               ) : isHi ? (
-                <>यह वैदिक प्रमाणपत्र पुष्टि करता है कि प्रमाणपत्र क्र. <span className="font-mono font-bold text-amber-950">{reportId}</span> के अंतर्गत १-वर्षीय वार्षिक राशिफल एवं लाल किताब उपाय नासा जेपीएल DE440 (सोलर रिटर्न लग्न) से गणना किए गए हैं, और उपाय प्रामाणिक लाल किताब सिद्धांतों से लिए गए हैं।</>
+                <>यह वैदिक प्रमाणपत्र पुष्टि करता है कि प्रमाणपत्र क्र. <span className="font-mono font-bold text-amber-950">{reportId}</span> के अंतर्गत 1-वर्षीय वार्षिक राशिफल एवं लाल किताब उपाय नासा जेपीएल DE440 (सोलर रिटर्न लग्न) से गणना किए गए हैं, और उपाय प्रामाणिक लाल किताब सिद्धांतों से लिए गए हैं।</>
               ) : (
                 <>This Vedic record certifies that the 1-year Annual Horoscope & Lal Kitab remedial dossier under Certificate ID <span className="font-mono font-bold text-amber-950">{reportId}</span> has been calculated via NASA JPL DE440 (Solar Return Lagna), with remedies drawn from the classical Lal Kitab canon.</>
               )}

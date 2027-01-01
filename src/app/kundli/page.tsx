@@ -429,7 +429,7 @@ function SampleReportModal({
             </div>
             <div>
               <span className="text-stone-500 block text-2xs">{t.thNakshatra}</span>
-              <span className="font-bold text-stone-900">{language === "bn" ? "অশ্বিনী (পাদ ৩)" : language === "hi" ? "अश्विनी (चरण ३)" : "Ashwini (Pada 3)"}</span>
+              <span className="font-bold text-stone-900">{language === "bn" ? "অশ্বিনী (পাদ ৩)" : language === "hi" ? "अश्विनी (चरण 3)" : "Ashwini (Pada 3)"}</span>
             </div>
           </div>
 
@@ -1845,7 +1845,7 @@ export default function KundliPage() {
                     ) : language === "hi" ? (
                       <>
                         <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ D1, D9, D10 एवं चन्द्र कुण्डली</span>
-                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ १२०-वर्षीय विंशोत्तरी एवं योगिनी दशा</span>
+                        <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ 120-वर्षीय विंशोत्तरी एवं योगिनी दशा</span>
                         <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ अष्टकवर्ग एवं षड्बल</span>
                         <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ लाल किताब एवं केपी चक्र</span>
                         <span className="rounded-md bg-white border border-stone-200 px-2.5 py-1">✦ साढ़ेसाती, मांगलिक एवं योग</span>
@@ -3413,7 +3413,7 @@ export default function KundliPage() {
 
                 {activeChartTab === "upagraha" && result.upagrahas && (
                   <KundliDiamondChart
-                    title={language === "bn" ? "উপগ্রহ চক্র (১১ অপ্রকাশ গ্রহ)" : language === "hi" ? "उपग्रह चक्र (११ अप्रकाश ग्रह)" : "Upagraha Chakra (11 Aprakasha Planets)"}
+                    title={language === "bn" ? "উপগ্রহ চক্র (১১ অপ্রকাশ গ্রহ)" : language === "hi" ? "उपग्रह चक्र (11 अप्रकाश ग्रह)" : "Upagraha Chakra (11 Aprakasha Planets)"}
                     planets={houseMapToChartPlanets(result.upagrahas.asc_sign || result.d1_asc_sign, result.upagrahas.house_map)}
                     ascSignNum={result.upagrahas.asc_sign || result.d1_asc_sign}
                     isNavamsa={false}

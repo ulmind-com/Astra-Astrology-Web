@@ -3,13 +3,12 @@ import type { AnnualHoroscopeRequest, AstrologyLanguage as Lang } from "@/types"
 export type AnnualFocus = NonNullable<AnnualHoroscopeRequest["primary_focus"]>;
 
 const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-const HI_DIGITS = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
 
 export function localDigits(value: string | number, lang: Lang): string {
   const raw = String(value);
-  if (lang === "en") return raw;
-  const map = lang === "bn" ? BN_DIGITS : HI_DIGITS;
-  return raw.replace(/\d/g, (d) => map[Number(d)] ?? d);
+  // Hindi keeps 1, 2, 3, which every reader knows.
+  if (lang !== "bn") return raw;
+  return raw.replace(/\d/g, (d) => BN_DIGITS[Number(d)] ?? d);
 }
 
 const MONTHS_SHORT: Record<Lang, string[]> = {
@@ -387,7 +386,7 @@ const HI: AnnualText = {
   dayLord: (planet) => `आज के स्वामी ${planet}`,
   formTitle: (year) => `${year} आपके लिए कैसा रहेगा?`,
   formBody: "आपकी जन्म कुंडली और सूर्य की वार्षिक वापसी (ताजिक वर्षफल) से महीने-दर-महीने विश्लेषण।",
-  inside: ["१२ महीने", "शुभ व सावधानी के दिन", "वर्षेश व मुद्दा दशा", "उपाय"],
+  inside: ["12 महीने", "शुभ व सावधानी के दिन", "वर्षेश व मुद्दा दशा", "उपाय"],
   pickYear: "लक्ष्य वर्षफल चुनें",
   pickFocus: "सबसे ज़रूरी विषय क्या है?",
   focusHint: "परिणाम में यही पहले खुलेगा, विशेष लाल किताब उपाय के साथ।",
@@ -413,7 +412,7 @@ const HI: AnnualText = {
   loaderSteps: [
     "सूर्य की वापसी का सटीक क्षण निकाला जा रहा है",
     "वर्षेश (वर्ष स्वामी) और मुंथा चुने जा रहे हैं",
-    "१२ महीने, मुद्दा दशा और उपाय संकलित हो रहे हैं",
+    "12 महीने, मुद्दा दशा और उपाय संकलित हो रहे हैं",
   ],
   morning: "सुप्रभात",
   noon: "नमस्कार",
@@ -427,7 +426,7 @@ const HI: AnnualText = {
   today: "आज का ग्रह",
   untilDay: (day) => `${day} तक`,
   inHouse: (house, theme) => `${house}: ${theme}`,
-  strengthOf: (n) => `बल २० में से ${n}`,
+  strengthOf: (n) => `बल 20 में से ${n}`,
   readMore: "पूरा वर्षफल पढ़ें",
   spinHint: "खींचकर घुमाएँ",
   tabOverview: "वर्ष",

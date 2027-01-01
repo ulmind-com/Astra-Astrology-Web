@@ -417,15 +417,15 @@ export const DASHA_I18N: Record<AstrologyLanguage, DashaTranslations> = {
   },
   hi: {
     tabActiveRadar: "वर्तमान सक्रिय दशा",
-    tabVimshottari: "विंशोत्तरी ट्री (५ स्तर)",
-    tabYogini: "योगिनी दशा (३६ वर्ष)",
+    tabVimshottari: "विंशोत्तरी ट्री (5 स्तर)",
+    tabYogini: "योगिनी दशा (36 वर्ष)",
     tabPhala: "कुंडली दशाफल एवं लग्न",
     tabTransitSandhi: "दशा संधि एवं गोचर",
     tabTimelineRemedies: "जीवन रेखा एवं उपाय",
 
-    badgeVimshottari: "प्रामाणिक वैदिक एवं केपी दशा प्रणाली (१००% सटीक महादशा व अंतर्दशा)",
+    badgeVimshottari: "प्रामाणिक वैदिक एवं केपी दशा प्रणाली (100% सटीक महादशा व अंतर्दशा)",
     titleMain: "दशा कैलकुलेटर - विंशोत्तरी एवं योगिनी दशा विश्लेषण",
-    subtitleMain: "लाहिड़ी एवं कृष्णमूर्ति अयनांश के साथ जन्मकालीन सटीक विंशोत्तरी (५ स्तर), योगिनी दशा, लग्न-आधारित फल एवं लाइव गोचर समन्वय जानें।",
+    subtitleMain: "लाहिड़ी एवं कृष्णमूर्ति अयनांश के साथ जन्मकालीन सटीक विंशोत्तरी (5 स्तर), योगिनी दशा, लग्न-आधारित फल एवं लाइव गोचर समन्वय जानें।",
     calculating: "दशा के सूक्ष्म स्तरों की गणना की जा रही है...",
     calculateBtn: "दशा गणना करें",
     resetBtn: "रीसेट",
@@ -466,7 +466,7 @@ export const DASHA_I18N: Record<AstrologyLanguage, DashaTranslations> = {
     activePathTitle: "वर्तमान सक्रिय खगोलीय प्रवाह:",
     antardashaProgress: "अंतर्दशा प्रगति",
     mahadashaProgress: "महादशा प्रगति",
-    sookshmaTitle: "सूक्ष्म दशा (स्तर ४ अति-सूक्ष्म समयावधि)",
+    sookshmaTitle: "सूक्ष्म दशा (स्तर 4 अति-सूक्ष्म समयावधि)",
     underPratyantar: "प्रत्यंतर्दशा के अंतर्गत:",
     tableLord: "स्वामी",
     tableStart: "आरंभ",
@@ -475,17 +475,17 @@ export const DASHA_I18N: Record<AstrologyLanguage, DashaTranslations> = {
     tableStatus: "स्थिति",
     activeNow: "वर्तमान सक्रिय",
 
-    vimshottariTreeTitle: "विंशोत्तरी दशा ५-स्तरीय सटीक समयसीमा",
+    vimshottariTreeTitle: "विंशोत्तरी दशा 5-स्तरीय सटीक समयसीमा",
     drilldownHint: "गहरे सूक्ष्म स्तरों को देखने के लिए किसी भी पंक्ति पर क्लिक करें",
     duration: "अवधि",
     currentTag: "सक्रिय",
     timeColumn: "सटीक समय",
     allMahadashas: "सभी महादशाएं",
-    stepper1: "१. महादशा",
-    stepper2: "२. अंतर्दशा",
-    stepper3: "३. प्रत्यंतर्दशा",
+    stepper1: "1. महादशा",
+    stepper2: "2. अंतर्दशा",
+    stepper3: "3. प्रत्यंतर्दशा",
 
-    yoginiTitle: "योगिनी दशा (३६ वर्षीय वैदिक चक्र)",
+    yoginiTitle: "योगिनी दशा (36 वर्षीय वैदिक चक्र)",
     yoginiSubtitle: "उत्तर एवं पूर्वी भारत की प्राचीनतम प्रामाणिक दशा पद्धति, जो घटनाओं की त्वरित फलीभूतता दर्शाती है:",
     startingYogini: "जन्मकालीन आरंभ योगिनी",
     balanceAtBirth: "जन्म समय शेष भोगकाल",
@@ -542,7 +542,7 @@ export const DASHA_I18N: Record<AstrologyLanguage, DashaTranslations> = {
     authenticRemediesTitle: "प्रामाणिक वैदिक एवं लाल किताब उपाय डैशबोर्ड",
     lalKitabRemedy: "लाल किताब उपाय",
     beejMantra: "बीज मंत्र",
-    beejMantraInstruction: "प्रतिदिन प्रातः पूर्व दिशा की ओर मुख करके रुद्राक्ष अथवा तुलसी माला से १०८ बार जप करने से दशा के समस्त दोष शांत होते हैं।",
+    beejMantraInstruction: "प्रतिदिन प्रातः पूर्व दिशा की ओर मुख करके रुद्राक्ष अथवा तुलसी माला से 108 बार जप करने से दशा के समस्त दोष शांत होते हैं।",
     gayatriMantra: "गायत्री मंत्र",
     gayatriMantraInstruction: "सूर्योदय के समय गायत्री मंत्र का पाठ करने से महादशा परिवर्तन काल के प्रतिकूल प्रभाव निष्प्रभावी होते हैं।",
     consultationCta: "अपनी सक्रिय दशा एवं भविष्यफल के लिए हमारे अनुभवी वैदिक ज्योतिषियों से सीधे परामर्श लें।",
@@ -629,7 +629,7 @@ export function translateSadeSatiPhase(phase: string | undefined, lang: Astrolog
     return lang === "bn"
       ? "উত্থান পর্যায় (প্রথম ঢাইয়া - ১২ম ভাব)"
       : lang === "hi"
-      ? "आरंभिक चरण (प्रथम ढैया - १२वां भाव)"
+      ? "आरंभिक चरण (प्रथम ढैया - 12वां भाव)"
       : "Rising Phase (1st Phase)";
   }
   if (p.includes("peak") || p.includes("2nd")) {
@@ -643,14 +643,14 @@ export function translateSadeSatiPhase(phase: string | undefined, lang: Astrolog
     return lang === "bn"
       ? "অবরোহণ পর্যায় (তৃতীয় ঢাইয়া - ২য় ভাব)"
       : lang === "hi"
-      ? "अंतिम चरण (तृतीय ढैया - २रा भाव)"
+      ? "अंतिम चरण (तृतीय ढैया - 2रा भाव)"
       : "Setting Phase (3rd Phase)";
   }
   if (p.includes("kantaka")) {
-    return lang === "bn" ? "কন্টক শনি (৪র্থ/৭ম/১০ম ভাব)" : lang === "hi" ? "कंटक शनि (४/७/१० भाव)" : "Kantaka Shani";
+    return lang === "bn" ? "কন্টক শনি (৪র্থ/৭ম/১০ম ভাব)" : lang === "hi" ? "कंटक शनि (4/7/10 भाव)" : "Kantaka Shani";
   }
   if (p.includes("ashtama")) {
-    return lang === "bn" ? "অষ্টম শনি (৮ম ভাব)" : lang === "hi" ? "अष्टम शनि (८वां भाव)" : "Ashtama Shani";
+    return lang === "bn" ? "অষ্টম শনি (৮ম ভাব)" : lang === "hi" ? "अष्टम शनि (8वां भाव)" : "Ashtama Shani";
   }
   if (p.includes("no") || p.includes("none")) {
     return lang === "bn" ? "বর্তমানে সাড়ে সাতির প্রভাব নেই" : lang === "hi" ? "वर्तमान में साढ़े साती नहीं है" : "No Sade Sati Active";

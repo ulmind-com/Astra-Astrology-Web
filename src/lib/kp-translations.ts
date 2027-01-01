@@ -786,26 +786,26 @@ export const KP_UI_TRANSLATIONS: Record<"en" | "bn" | "hi", KPUITranslations> = 
     hideInsightsBtn: "मार्गदर्शन बंद करें",
 
     tabOverview: "डैशबोर्ड एवं कुण्डली",
-    tabSignificators: "४-स्तरीय कारकत्व",
+    tabSignificators: "4-स्तरीय कारकत्व",
     tabLifeEvents: "CSL जीवन घटनाक्रम",
     tabCuspsPlanets: "भाव एवं ग्रह तालिका",
     tabRulingHorary: "रूलिंग प्लैनेट्स एवं प्रश्न",
     tabAspectsBadhaka: "दृष्टि एवं बाधक-मारक",
     tabRemedies: "दशा एवं शास्त्रीय उपाय",
 
-    horaryToggle: "केपी प्रश्न कुंडली १–२४९ (Horary Mode)",
-    horaryNumberLabel: "प्रश्न संख्या चुनें (१ से २४९)",
-    horaryHelp: "केपी प्रश्न पद्धति में १ से २४९ तक की संख्या से सटीक भाव लग्न निर्धारित होता है।",
+    horaryToggle: "केपी प्रश्न कुंडली 1–249 (Horary Mode)",
+    horaryNumberLabel: "प्रश्न संख्या चुनें (1 से 249)",
+    horaryHelp: "केपी प्रश्न पद्धति में 1 से 249 तक की संख्या से सटीक भाव लग्न निर्धारित होता है।",
 
     untenantedBadge: "अनटेनेंटेड",
-    untenantedHint: "अत्यधिक फलदायी — इसके नक्षत्र में कोई ग्रह नहीं है (राहुल कौशिक अध्याय १)",
+    untenantedHint: "अत्यधिक फलदायी — इसके नक्षत्र में कोई ग्रह नहीं है (राहुल कौशिक अध्याय 1)",
 
     levelATitle: "ग्रेड A (भाव स्थित ग्रह के नक्षत्र में)",
     levelBTitle: "ग्रेड B (भाव में स्थित ग्रह)",
     levelCTitle: "ग्रेड C (भावेश के नक्षत्र में)",
     levelDTitle: "ग्रेड D (भावेश)",
     planetSignificatorsHeading: "ग्रह कारकत्व तालिका (ग्रेड A, B, C, D)",
-    houseSignificatorsHeading: "१२ भाव कारकत्व तालिका",
+    houseSignificatorsHeading: "12 भाव कारकत्व तालिका",
 
     lifeEventsHeading: "कस्पल सब लॉर्ड (CSL) जीवन घटना विश्लेषण",
     lifeEventsSubheading: "राहुल कौशिक के प्रामाणिक नियमों के अनुसार नौकरी, व्यापार, विवाह, धन एवं स्वास्थ्य का फल।",
@@ -818,8 +818,8 @@ export const KP_UI_TRANSLATIONS: Record<"en" | "bn" | "hi", KPUITranslations> = 
     aspectsTitle: "केपी कोणीय दृष्टि तालिका (Orbs सहित)",
     aspectsSubheading: "केपी में प्रयुक्त पाश्चात्य दृष्टियां: युति (0°), लाभ (60°), केंद्र (90°), त्रिकोण (120°), प्रतियुति (180°)।",
 
-    remediesDashboardTitle: "४३ दिवसीय लाल किताब एवं वैदिक उपाय",
-    remediesDashboardSubheading: "६, ८ या १२वें भाव में पीड़ित ग्रहों की शांति हेतु अचूक उपाय एवं दान।",
+    remediesDashboardTitle: "43 दिवसीय लाल किताब एवं वैदिक उपाय",
+    remediesDashboardSubheading: "6, 8 या 12वें भाव में पीड़ित ग्रहों की शांति हेतु अचूक उपाय एवं दान।",
 
     advancedSettingsToggle: "उन्नत ज्योतिष सेटिंग्स (अयनांश एवं निर्देशांक)",
     latitudeLabel: "अक्षांश (Latitude)",
@@ -840,12 +840,12 @@ export const KP_UI_TRANSLATIONS: Record<"en" | "bn" | "hi", KPUITranslations> = 
     subArcRange: "सब-आर्क विस्तार:",
     zodiacLongitude: "राशि चक्र रेखांश:",
 
-    sigTheoryTitle: "केपी ४-स्तरीय कारकत्व सिद्धांत (प्रो. के.एस. कृष्णमूर्ति)",
+    sigTheoryTitle: "केपी 4-स्तरीय कारकत्व सिद्धांत (प्रो. के.एस. कृष्णमूर्ति)",
     sigTheoryDesc:
       "ग्रेड A (लेवल A): भाव में स्थित ग्रह के नक्षत्र में स्थित ग्रह (सर्वाधिक बलवान)। ग्रेड B (लेवल B): भाव में स्थित ग्रह। ग्रेड C (लेवल C): भावेश के नक्षत्र में स्थित ग्रह। ग्रेड D (लेवल D): भावेश ग्रह।",
     allHousesSignified: "सभी भाव कारकत्व",
     levelHierarchy: "लेवल A → B → C → D",
-    houses1to12: "१ से १२ भाव",
+    houses1to12: "1 से 12 भाव",
     housePrefix: "भाव",
 
     primaryCusp: "मुख्य भाव:",
@@ -856,9 +856,9 @@ export const KP_UI_TRANSLATIONS: Record<"en" | "bn" | "hi", KPUITranslations> = 
     timingHintLabel: "संभावित समय:",
 
     cuspsSubheading: "प्लेसिडस असमान भाव विभाजन • राशि, नक्षत्र, सब एवं सब-सब लॉर्ड (SSL)",
-    twelveCuspsBadge: "१२ भाव",
-    lagnaCuspLabel: "१म (१) [लग्न]",
-    planetsSubheading: "९ ग्रह + अनटेनेंटेड स्थिति एवं सब-सब लॉर्ड",
+    twelveCuspsBadge: "12 भाव",
+    lagnaCuspLabel: "पहला (1) [लग्न]",
+    planetsSubheading: "9 ग्रह + अनटेनेंटेड स्थिति एवं सब-सब लॉर्ड",
     nirayanaPlacements: "निरयण ग्रह स्थिति",
     untenantedQuestion: "अनटेनेंटेड?",
 
@@ -868,7 +868,7 @@ export const KP_UI_TRANSLATIONS: Record<"en" | "bn" | "hi", KPUITranslations> = 
     noneText: "कोई नहीं",
     discardedRPHeading: "वर्जित रूलिंग प्लैनेट्स (वक्री नक्षत्र फ़िल्टर)",
     discardedRPDesc:
-      "राहुल कौशिक नियम ६ (पृष्ठ ५६): वक्री ग्रह के नक्षत्र में स्थित रूलिंग प्लैनेट अनुकूल फल नहीं दे सकता और वर्जित माना जाता है।",
+      "राहुल कौशिक नियम 6 (पृष्ठ 56): वक्री ग्रह के नक्षत्र में स्थित रूलिंग प्लैनेट अनुकूल फल नहीं दे सकता और वर्जित माना जाता है।",
     noPlanetsDiscarded: "कोई ग्रह वर्जित नहीं — सभी नक्षत्र स्वामी मार्गी हैं।",
 
     ascendantTypeLabel: "लग्न प्रकृति:",
@@ -888,7 +888,7 @@ export const KP_UI_TRANSLATIONS: Record<"en" | "bn" | "hi", KPUITranslations> = 
     remedySuffix: "उपाय",
     afflictedHousePrefix: "पीड़ित भाव",
     problemSymptomLabel: "समस्या / लक्षण:",
-    lalKitabUpayaHeading: "🏺 ४३ दिवसीय लाल किताब उपाय:",
+    lalKitabUpayaHeading: "🏺 43 दिवसीय लाल किताब उपाय:",
     vedicMantraHeading: "🕉️ वैदिक मंत्र:",
     recommendedCharityHeading: "🤝 अनुशंसित दान:",
     activeDot: "● सक्रिय",
@@ -1855,15 +1855,12 @@ export function toLocalizedDigits(
 ): string {
   if (val === undefined || val === null) return "";
   const str = String(val);
-  if (lang === "en") return str;
+  // Hindi keeps 1, 2, 3, which every reader knows.
+  if (lang !== "bn") return str;
 
   const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-  const hiDigits = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
 
-  return str.replace(/\d/g, (d) => {
-    const idx = parseInt(d, 10);
-    return lang === "bn" ? bnDigits[idx] : hiDigits[idx];
-  });
+  return str.replace(/\d/g, (d) => bnDigits[parseInt(d, 10)]);
 }
 
 export function translateKPPlanet(
@@ -2164,11 +2161,11 @@ export function translateKPAspectName(
   if (!name) return "";
   const clean = name.trim();
   const map: Record<string, Record<"en" | "bn" | "hi", string>> = {
-    Conjunction: { bn: "যুতি (Conjunction - ০°)", hi: "युति (Conjunction - ०°)", en: "Conjunction" },
-    Sextile: { bn: "সেক্সটাইল (Sextile - ৬০°)", hi: "लाभ दृष्टि (Sextile - ६०°)", en: "Sextile" },
-    Square: { bn: "কেন্দ্র দৃষ্টি (Square - ৯০°)", hi: "केंद्र दृष्टि (Square - ९०°)", en: "Square" },
-    Trine: { bn: "ত্রিকোণ দৃষ্টি (Trine - ১২০°)", hi: "त्रिकोण दृष्टि (Trine - १२०°)", en: "Trine" },
-    Opposition: { bn: "সমসপ্তক দৃষ্টি (Opposition - ১৮০°)", hi: "प्रतियुति (Opposition - १८०°)", en: "Opposition" },
+    Conjunction: { bn: "যুতি (Conjunction - ০°)", hi: "युति (Conjunction - 0°)", en: "Conjunction" },
+    Sextile: { bn: "সেক্সটাইল (Sextile - ৬০°)", hi: "लाभ दृष्टि (Sextile - 60°)", en: "Sextile" },
+    Square: { bn: "কেন্দ্র দৃষ্টি (Square - ৯০°)", hi: "केंद्र दृष्टि (Square - 90°)", en: "Square" },
+    Trine: { bn: "ত্রিকোণ দৃষ্টি (Trine - ১২০°)", hi: "त्रिकोण दृष्टि (Trine - 120°)", en: "Trine" },
+    Opposition: { bn: "সমসপ্তক দৃষ্টি (Opposition - ১৮০°)", hi: "प्रतियुति (Opposition - 180°)", en: "Opposition" },
   };
   return map[clean]?.[lang] || clean;
 }

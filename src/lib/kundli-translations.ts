@@ -6,16 +6,13 @@
 export type KundliLanguage = "en" | "bn" | "hi";
 
 export const BENGALI_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-export const HINDI_DIGITS = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
 
+/** Bengali has its own digits here; Hindi keeps 1, 2, 3, which every reader knows. */
 export function toLocalizedDigits(str: string | number | undefined | null, lang: KundliLanguage): string {
   if (str === undefined || str === null) return "";
   const s = String(str);
   if (lang === "bn") {
     return s.replace(/\d/g, (d) => BENGALI_DIGITS[parseInt(d, 10)]);
-  }
-  if (lang === "hi") {
-    return s.replace(/\d/g, (d) => HINDI_DIGITS[parseInt(d, 10)]);
   }
   return s;
 }
@@ -327,18 +324,18 @@ export function translateHouseName(hName: string, lang: KundliLanguage): string 
   }
   if (lang === "hi") {
     const hindiHouses: Record<number, string> = {
-      1: "प्रथम भाव (१)",
-      2: "द्वितीय भाव (२)",
-      3: "तृतीय भाव (३)",
-      4: "चतुर्थ भाव (४)",
-      5: "पंचम भाव (५)",
-      6: "षष्ठ भाव (६)",
-      7: "सप्तम भाव (७)",
-      8: "अष्टम भाव (८)",
-      9: "नवम भाव (९)",
-      10: "दशम भाव (१०)",
-      11: "एकादश भाव (११)",
-      12: "द्वादश भाव (१२)",
+      1: "प्रथम भाव (1)",
+      2: "द्वितीय भाव (2)",
+      3: "तृतीय भाव (3)",
+      4: "चतुर्थ भाव (4)",
+      5: "पंचम भाव (5)",
+      6: "षष्ठ भाव (6)",
+      7: "सप्तम भाव (7)",
+      8: "अष्टम भाव (8)",
+      9: "नवम भाव (9)",
+      10: "दशम भाव (10)",
+      11: "एकादश भाव (11)",
+      12: "द्वादश भाव (12)",
     };
     return hindiHouses[num] || `भाव ${toLocalizedDigits(num, "hi")}`;
   }
@@ -427,7 +424,7 @@ export const KUNDLI_YOGAS_TRANSLATIONS: Record<string, Record<KundliLanguage, Lo
     },
     hi: {
       name: "मांगलिक दोष विचार",
-      description: "लग्न अथवा चन्द्र से १, २, ४, ७, ८, १२वें भाव में मंगल की स्थिति का विश्लेषण। शुभ दृष्टि से प्रभाव संतुलित है।",
+      description: "लग्न अथवा चन्द्र से 1, 2, 4, 7, 8, 12वें भाव में मंगल की स्थिति का विश्लेषण। शुभ दृष्टि से प्रभाव संतुलित है।",
       effects: "मंगल का प्रभाव साहस एवं पराक्रम दिलाता है। शुभ ग्रहों के योग से दांपत्य एवं कार्यक्षेत्र में शांति बनी रहती है।",
     },
   },
@@ -478,7 +475,7 @@ export const KUNDLI_YOGAS_TRANSLATIONS: Record<string, Record<KundliLanguage, Lo
     },
     hi: {
       name: "गजकेसरी योग",
-      description: "चन्द्रमा से केन्द्र भाव (१, ४, ७, १०) में गुरु बृहस्पति की शुभ स्थिति।",
+      description: "चन्द्रमा से केन्द्र भाव (1, 4, 7, 10) में गुरु बृहस्पति की शुभ स्थिति।",
       effects: "समाज में मान-सम्मान, उच्च पद, बौद्धिक क्षमता, प्रशासनिक नेतृत्व एवं स्थायी धन-संपदा प्रदान करता है।",
     },
   },
@@ -1036,7 +1033,7 @@ export const KUNDLI_UI_STRINGS: Record<KundliLanguage, KundliUiStrings> = {
     badge: "वैदिक ज्योतिष शास्त्र आधारित सटीक कुण्डली कैलकुलेटर",
     title: "जन्म तिथि से कुण्डली एवं ग्रह स्थिति — पूर्णतः निःशुल्क",
     subtitle:
-      "सटीक लग्न, १२ भाव, नवांश (D9) चक्र, विंशोत्तरी दशा एवं वैदिक योगों का संपूर्ण विश्लेषण।",
+      "सटीक लग्न, 12 भाव, नवांश (D9) चक्र, विंशोत्तरी दशा एवं वैदिक योगों का संपूर्ण विश्लेषण।",
     formTitle: "अपना जन्म विवरण दर्ज करें",
     nameLabel: "नाम",
     namePlaceholder: "अपना नाम लिखें...",
@@ -1160,7 +1157,7 @@ export const KUNDLI_UI_STRINGS: Record<KundliLanguage, KundliUiStrings> = {
     neechabhangaTag: "नीचभंग राजयोग",
 
     // 12 Houses
-    housesSynthesisTitle: "द्वादश भाव एवं जीवन के १२ क्षेत्रों का फल",
+    housesSynthesisTitle: "द्वादश भाव एवं जीवन के 12 क्षेत्रों का फल",
     housesSynthesisSub: "आपकी कुण्डली के प्रत्येक भाव के भावेश, स्थित ग्रह एवं आजीविका, धन व संबंधों पर प्रभाव का विश्लेषण।",
     houseOverviewLabel: "भाव परिचय",
     houseTitleSuffix: "वां भाव:",
@@ -1203,11 +1200,11 @@ export const KUNDLI_UI_STRINGS: Record<KundliLanguage, KundliUiStrings> = {
     remediesTitle: "व्यक्तिगत रत्न, रुद्राक्ष एवं इष्टदेवता मार्गदर्शन",
     remediesSub: "बृहत्संहिता एवं जातक पारिजात के अनुसार आपकी कुण्डली के त्रिकोण स्वामियों के आधार पर प्राण रत्न, भाग्य रत्न एवं रुद्राक्ष निर्देश।",
     lifeStoneTitle: "प्राण रत्न (लग्न रत्न)",
-    lifeStoneBadge: "प्रथम भावेश (१)",
+    lifeStoneBadge: "प्रथम भावेश (1)",
     luckyStoneTitle: "भाग्य रत्न (त्रिकोण रत्न)",
-    luckyStoneBadge: "नवम भावेश (९)",
+    luckyStoneBadge: "नवम भावेश (9)",
     careerStoneTitle: "कर्म रत्न (आजीविका रत्न)",
-    careerStoneBadge: "दशम भावेश (१०)",
+    careerStoneBadge: "दशम भावेश (10)",
     metalLabel: "धातु:",
     fingerLabel: "अंगुली:",
     wearingDayLabel: "धारण वार:",

@@ -344,7 +344,7 @@ export function MoonSignWheel({
         {language === "bn"
           ? "১২ রাশি ও ২৭ নক্ষত্রের মহাজাগতিক বৈদিক চক্র।"
           : language === "hi"
-          ? "१२ राशि एवं २७ नक्षत्रों का खगोलीय वैदिक चक्र।"
+          ? "12 राशि एवं 27 नक्षत्रों का खगोलीय वैदिक चक्र।"
           : "Interactive Vedic Zodiac Wheel showing the 12 Rashis (Moon Signs) and 27 Nakshatras."}
       </p>
     </div>

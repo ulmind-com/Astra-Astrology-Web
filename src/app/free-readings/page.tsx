@@ -59,7 +59,7 @@ const TOOLS_CATALOG: ToolItem[] = [
   {
     id: "kundli-matching",
     category: "core",
-    title: { en: "Kundli Matching (36 Gunas)", bn: "যোটক বিচার ও ৩৬ গুণ মিলন", hi: "कुंडली मिलान (३६ गुण)" },
+    title: { en: "Kundli Matching (36 Gunas)", bn: "যোটক বিচার ও ৩৬ গুণ মিলন", hi: "कुंडली मिलान (36 गुण)" },
     subtitle: {
       en: "Ashtakoot Milan compatibility score, Manglik Dosha report & marital harmony",
       bn: "বিবাহের অষ্টকূট বিচার, মাঙ্গলিক দোষ ও দাম্পত্য সুখের সার্বিক বিশ্লেষণ",
@@ -78,7 +78,7 @@ const TOOLS_CATALOG: ToolItem[] = [
     subtitle: {
       en: "Daily personalized transit forecast, lucky color, number & life meters for all 12 signs",
       bn: "১২ রাশির আজকের গ্রহের প্রভাব, শুভ রং, শুভ সংখ্যা এবং প্রেম ও কর্মের মাত্রা",
-      hi: "सभी १२ राशियों का दैनिक फलादेश, शुभ रंग एवं अंक",
+      hi: "सभी 12 राशियों का दैनिक फलादेश, शुभ रंग एवं अंक",
     },
     href: "/daily-horoscope",
     badge: "Daily",
@@ -108,7 +108,7 @@ const TOOLS_CATALOG: ToolItem[] = [
     subtitle: {
       en: "Multi-year authentic Hindu almanac, tithi muhurat, rituals & spiritual spotlight",
       bn: "২০২৫-২০২৯ হিন্দু উৎসব বর্ষপঞ্জি, পূজা ও ব্রতের শুভ তিথি ও তাৎপর্য",
-      hi: "२०२५-२०२९ के सभी प्रमुख व्रत, त्यौहार व वैदिक तिथियां",
+      hi: "2025-2029 के सभी प्रमुख व्रत, त्यौहार व वैदिक तिथियां",
     },
     href: "/festivals",
     badge: "2025-2029",
@@ -183,7 +183,7 @@ const TOOLS_CATALOG: ToolItem[] = [
     subtitle: {
       en: "120-year planetary Mahadasha, Antardasha & Pratyantar dasha cycle roadmap",
       bn: "১২০ বছরের মহাদশা, অন্তর্দশা ও প্রত্যন্তর্দশার নির্ভুল মহাজাগতিক কালরেখা",
-      hi: "१२० वर्षीय महादशा, अंतर्दशा एवं प्रत्यंतर दशा समयरेखा",
+      hi: "120 वर्षीय महादशा, अंतर्दशा एवं प्रत्यंतर दशा समयरेखा",
     },
     href: "/dasha-calculator",
     badge: "120 Years",
@@ -194,11 +194,11 @@ const TOOLS_CATALOG: ToolItem[] = [
   {
     id: "palm-reading",
     category: "divine",
-    title: { en: "3D AI Palm Reading", bn: "৩ডি এআই হস্তরেখা বিচার", hi: "३डी एआई हस्तरेखा" },
+    title: { en: "3D AI Palm Reading", bn: "৩ডি এআই হস্তরেখা বিচার", hi: "3डी एआई हस्तरेखा" },
     subtitle: {
       en: "3D real-time hand scan for Heart, Head, Life and Fate lines with planetary mount analysis",
       bn: "হাতের প্রধান রেখাসমূহ এবং গ্রহপর্বত বিচার আধুনিক এআই থ্রিডি ক্যামেরার মাধ্যমে",
-      hi: "हस्तरेखा एवं पर्वतों का ३डी एआई कैमरा परीक्षण",
+      hi: "हस्तरेखा एवं पर्वतों का 3डी एआई कैमरा परीक्षण",
     },
     href: "/palm-reading",
     badge: "3D AI",
@@ -224,7 +224,7 @@ const TOOLS_CATALOG: ToolItem[] = [
   {
     id: "vastu",
     category: "remedies",
-    title: { en: "16-Zone Vastu Shastra Guide", bn: "১৬-জোন বাস্তু শাস্ত্র ও প্রতিকার", hi: "१६-ज़ोन वास्तु शास्त्र" },
+    title: { en: "16-Zone Vastu Shastra Guide", bn: "১৬-জোন বাস্তু শাস্ত্র ও প্রতিকার", hi: "16-ज़ोन वास्तु शास्त्र" },
     subtitle: {
       en: "Directional energy audit, Pancha Tattva balance and non-demolition remedies for home & office",
       bn: "গৃহ ও অফিসের ১৬টি দিক, পঞ্চতত্ত্ব সমন্বয় ও সহজ প্রতিকার",
@@ -239,7 +239,7 @@ const TOOLS_CATALOG: ToolItem[] = [
   {
     id: "ai-astrologer",
     category: "divine",
-    title: { en: "24/7 Sacred AI Astrologer", bn: "২৪/৭ বৈদিক এআই জ্যোতিষী", hi: "२४/७ वैदिक एआई ज्योतिषी" },
+    title: { en: "24/7 Sacred AI Astrologer", bn: "২৪/৭ বৈদিক এআই জ্যোতিষী", hi: "24/7 वैदिक एआई ज्योतिषी" },
     subtitle: {
       en: "Instant answers on love, career and health trained on Brihat Parashara Hora Shastra",
       bn: "বৃহৎপরাশরের বৈদিক নিয়মে প্রশিক্ষিত চব্বিশ ঘণ্টা এআই জ্যোতিষীয় সমাধান",
@@ -287,7 +287,7 @@ export default function FreeReadingsPage() {
                 {language === "bn"
                   ? "১০০% নিখরচায় প্রামাণ্য বৈদিক টুলস"
                   : language === "hi"
-                  ? "१००% निःशुल्क प्रामाणिक वैदिक उपकरण"
+                  ? "100% निःशुल्क प्रामाणिक वैदिक उपकरण"
                   : "100% Free Authentic Vedic Toolkit"}
               </span>
             </div>

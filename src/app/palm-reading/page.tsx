@@ -3132,7 +3132,7 @@ export default function PalmReadingPage() {
                           {language === "bn"
                             ? "১১টি চর্মরেখা লুপের শক্তি সংমিশ্রণ"
                             : language === "hi"
-                              ? "११ त्वचा-रेखा लूप और ऊर्जा संयोजन"
+                              ? "11 त्वचा-रेखा लूप और ऊर्जा संयोजन"
                               : "11 Palmer Dermatoglyphic Loops (Digito-Palmer Flows)"}
                         </h3>
                         <p className="text-xs text-white/75 max-w-2xl leading-relaxed">
@@ -3379,7 +3379,7 @@ export default function PalmReadingPage() {
                         {language === "bn"
                           ? "৯টি গ্রহের অবস্থান ও ৭টি পর্বত উচ্চতার পারস্পরিক যোগ"
                           : language === "hi"
-                            ? "९ ग्रहों की स्थिति एवं ७ पर्वतों का समन्वय"
+                            ? "9 ग्रहों की स्थिति एवं 7 पर्वतों का समन्वय"
                             : "9 Grahas Aligned with 7 Palm Mount Topographies"}
                       </h3>
                       <p className="mt-2 text-xs text-white/80 max-w-2xl leading-relaxed">
@@ -3469,7 +3469,7 @@ export default function PalmReadingPage() {
                           {language === "bn"
                             ? "জীবনরেখার প্রারম্ভ (বৃদ্ধাঙ্গুলি ও তর্জনীর মধ্যস্থল) থেকে মণিবন্ধ এবং ভাগ্যরেখার বিস্তার পরিমাপ করে ৬টি বয়সের গুরুত্বপূর্ণ সন্ধিক্ষণ নির্ধারণ করা হয়েছে।"
                             : language === "hi"
-                            ? "जीवनरेखा के आरंभ से मणिबंध और भाग्यरेखा के विस्तार को मापकर ६ प्रमुख आयु पड़ावों का निर्धारण किया गया है।"
+                            ? "जीवनरेखा के आरंभ से मणिबंध और भाग्यरेखा के विस्तार को मापकर 6 प्रमुख आयु पड़ावों का निर्धारण किया गया है।"
                             : "Proportional projection along the Life corridor and central Saturn axis divides your life path into 6 distinct karmic epochs."}
                         </p>
                       </div>
@@ -3643,7 +3643,7 @@ export default function PalmReadingPage() {
                         {/* Full Chronological Milestones Grid */}
                         <div className="space-y-3">
                           <h4 className="text-xs font-extrabold uppercase tracking-wider text-brand-700">
-                            {language === "bn" ? "পূর্ণ ৬টি পর্যায়ক্রমিক কালচক্র" : language === "hi" ? "पूर्ण ६ कालखंड" : "All 6 Chronological Epochs"}
+                            {language === "bn" ? "পূর্ণ ৬টি পর্যায়ক্রমিক কালচক্র" : language === "hi" ? "पूर्ण 6 कालखंड" : "All 6 Chronological Epochs"}
                           </h4>
                           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                             {result.timeline.map((m) => (

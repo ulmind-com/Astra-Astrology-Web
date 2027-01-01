@@ -660,7 +660,7 @@ export const KUNDLI_MATCHING_STRINGS: Record<AstrologyLanguage, KundliMatchingTr
   },
 
   hi: {
-    pageTitle: "कुंडली मिलान (३६ गुण मिलान)",
+    pageTitle: "कुंडली मिलान (36 गुण मिलान)",
     pageSubtitle:
       "कुंडली मिलान या गुण मिलान एक प्राचीन वैदिक ज्योतिष विज्ञान है जो वर और वधू की जन्म कुंडली का तुलनात्मक विश्लेषण कर सुखी, समृद्ध और सामंजस्यपूर्ण वैवाहिक जीवन का मार्गदर्शन करता है।",
     step1Title: "वर का विवरण दर्ज करें ♂",
@@ -718,7 +718,7 @@ export const KUNDLI_MATCHING_STRINGS: Record<AstrologyLanguage, KundliMatchingTr
 
     pointsTable: {
       title: "अष्टकूट गुण मिलान बिंदु",
-      subtitle: "३६ गुणों का संपूर्ण वैदिक विश्लेषण",
+      subtitle: "36 गुणों का संपूर्ण वैदिक विश्लेषण",
       colAttribute: "गुण (Attribute)",
       colMale: "वर (Male)",
       colFemale: "वधू (Female)",

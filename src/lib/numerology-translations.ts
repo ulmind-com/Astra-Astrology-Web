@@ -220,7 +220,7 @@ export const NUMEROLOGY_I18N: Record<AstrologyLanguage, NumerologyTranslations> 
     badge: "वैदिक, कैल्डियन एवं लो-शु अंक ज्योतिष",
     title: "सम्पूर्ण वैदिक अंक ज्योतिष (न्यूमरोलॉजी)",
     subtitle:
-      "मूलांक, भाग्यांक, ३×३ लो-शु ग्रिड, राजयोग, कैल्डियन नाम सुधार व मोबाइल ऑडिट का वैदिक मंच।",
+      "मूलांक, भाग्यांक, 3×3 लो-शु ग्रिड, राजयोग, कैल्डियन नाम सुधार व मोबाइल ऑडिट का वैदिक मंच।",
     formTitle: "अपना जन्म विवरण दर्ज करें",
     fullName: "पूरा नाम",
     fullNamePlaceholder: "अपना पूरा नाम लिखें",
@@ -251,7 +251,7 @@ export const NUMEROLOGY_I18N: Record<AstrologyLanguage, NumerologyTranslations> 
     tabBusiness: "व्यापार एवं ब्रांड ऑडिट",
     tabVehicleBank: "वाहन व बैंक ऑडिट (Vehicle/Bank Audit)",
     tabRemedies: "अनुपस्थित अंक उपाय",
-    tabProfile: "मूलांक २०-क्षेत्र विवरण",
+    tabProfile: "मूलांक 20-क्षेत्र विवरण",
 
     suiteCore: "पूर्ण कुंडली व लो-शु ग्रिड",
     suiteNameCorrect: "Name Correction",
@@ -259,8 +259,8 @@ export const NUMEROLOGY_I18N: Record<AstrologyLanguage, NumerologyTranslations> 
     suiteVehicleBank: "वाहन व बैंक ऑडिट (Vehicle/Bank Audit)",
     suiteBusiness: "व्यापार एवं ब्रांड ऑडिट",
 
-    loShuGridTitle: "चीनी ३×३ लो-शु ग्रिड",
-    loShuSequence: "४-९-२ / ३-५-७ / ८-१-६",
+    loShuGridTitle: "चीनी 3×3 लो-शु ग्रिड",
+    loShuSequence: "4-9-2 / 3-5-7 / 8-1-6",
     rajYogasTitle: "सक्रिय राजयोग (Special Raj Yogas)",
     activeStatus: "सक्रिय (Active)",
     inactiveStatus: "अनुपस्थित",
@@ -289,7 +289,7 @@ export const NUMEROLOGY_I18N: Record<AstrologyLanguage, NumerologyTranslations> 
     mobileTotalSum: "कुल योग:",
     singleDigitSum: "एकल अंक:",
     auditVerdict: "ऑडिट निर्णय",
-    conjunctionPairsTitle: "क्रमिक २-अंकों के जोड़े (60% / 40% प्रभुत्व नियम)",
+    conjunctionPairsTitle: "क्रमिक 2-अंकों के जोड़े (60% / 40% प्रभुत्व नियम)",
     conjunctionFormula: "पहला अंक 60% • दूसरा अंक 40%",
     pairSuffix: "जोड़ा",
     lShapesTitle: "मोबाइल ग्रिड एल-आकार (Sepharial 3x3 L-Shapes)",
@@ -301,7 +301,7 @@ export const NUMEROLOGY_I18N: Record<AstrologyLanguage, NumerologyTranslations> 
     rudrakshaLabel: "रुद्राक्ष:",
     crystalLabel: "क्रिस्टल:",
 
-    profileTitle: (num) => `मूलांक ${num} का सम्पूर्ण २०-क्षेत्रीय शास्त्रीय विवरण (NEW NUMRO)`,
+    profileTitle: (num) => `मूलांक ${num} का सम्पूर्ण 20-क्षेत्रीय शास्त्रीय विवरण (NEW NUMRO)`,
     profileSub: "प्रामाणिक शास्त्रीय हस्तलिखित नियमों का सम्पूर्ण संकलन।",
     rulingPlanetDeity: "स्वामी ग्रह एवं इष्टदेवता:",
     metalGemstone: "धातु एवं रत्न:",

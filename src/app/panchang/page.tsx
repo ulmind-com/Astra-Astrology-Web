@@ -1225,7 +1225,7 @@ export default function PanchangPage() {
                         lang,
                         "Today's Scriptural Message, Lal Kitab Upay & Siddh Sutra",
                         "আজকের শাস্ত্রীয় বার্তা, ১৯৫২ লাল কিতাব উপায় ও সিদ্ধ সূত্র",
-                        "आज का शास्त्रीय संदेश, १९५२ लाल किताब उपाय व सिद्ध सूत्र"
+                        "आज का शास्त्रीय संदेश, 1952 लाल किताब उपाय व सिद्ध सूत्र"
                       )}
                     </h2>
                   </div>
@@ -1277,17 +1277,17 @@ export default function PanchangPage() {
                   [
                     {
                       id: "limbs",
-                      label: pick(lang, "5 Vedic Limbs", "৫টি বৈদিক অঙ্গ", "५ पंचांग अंग"),
+                      label: pick(lang, "5 Vedic Limbs", "৫টি বৈদিক অঙ্গ", "5 पंचांग अंग"),
                       icon: Sparkles,
                     },
                     {
                       id: "lagna",
-                      label: pick(lang, "Lagna & Karya Muhurat", "১২ লগ্ন ও কার্য মুহূর্ত", "१२ लग्न व कार्य मुहूर्त"),
+                      label: pick(lang, "Lagna & Karya Muhurat", "১২ লগ্ন ও কার্য মুহূর্ত", "12 लग्न व कार्य मुहूर्त"),
                       icon: CalendarDays,
                     },
                     {
                       id: "horas",
-                      label: pick(lang, "24 Planetary Horas", "২৪ হোরা চক্র", "२४ होरा चक्र"),
+                      label: pick(lang, "24 Planetary Horas", "২৪ হোরা চক্র", "24 होरा चक्र"),
                       icon: Clock,
                     },
                     {
@@ -1360,7 +1360,7 @@ export default function PanchangPage() {
                       <div className="flex-1 space-y-1.5">
                         <div className="flex flex-wrap items-center justify-between gap-1.5">
                           <span className="text-2xs font-bold uppercase tracking-wider text-amber-700">
-                            {pick(lang, "1. TITHI · LUNAR PHASE", "১. তিথি · চান্দ্র দিন", "१. तिथि · चंद्र दिवस")}
+                            {pick(lang, "1. TITHI · LUNAR PHASE", "১. তিথি · চান্দ্র দিন", "1. तिथि · चंद्र दिवस")}
                           </span>
                           <div className="flex items-center gap-1">
                             {panchang.tithi_group && (
@@ -1398,7 +1398,7 @@ export default function PanchangPage() {
                       <div className="flex-1 space-y-1.5">
                         <div className="flex items-center justify-between gap-1.5">
                           <span className="text-2xs font-bold uppercase tracking-wider text-amber-700">
-                            {pick(lang, "2. NAKSHATRA · LUNAR MANSION", "২. নক্ষত্র · চন্দ্র নিবাস", "२. नक्षत्र · चंद्र निवास")}
+                            {pick(lang, "2. NAKSHATRA · LUNAR MANSION", "২. নক্ষত্র · চন্দ্র নিবাস", "2. नक्षत्र · चंद्र निवास")}
                           </span>
                           <span className="rounded-full bg-amber-500/15 text-amber-950 font-bold text-3xs px-2.5 py-0.5 border border-amber-500/25">
                             {pick(lang, `Pada ${panchang.nakshatra_pada}`, `পদ ${panchang.nakshatra_pada}`, `चरण ${panchang.nakshatra_pada}`)}
@@ -1448,10 +1448,10 @@ export default function PanchangPage() {
                       <div className="flex-1 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="text-2xs font-bold uppercase tracking-wider text-amber-700">
-                            {pick(lang, "3. YOGA · SOLAR-LUNAR UNION", "৩. যোগ · রবি-চন্দ্রের মিলন", "३. योग · सूर्य-चंद्र संयोग")}
+                            {pick(lang, "3. YOGA · SOLAR-LUNAR UNION", "৩. যোগ · রবি-চন্দ্রের মিলন", "3. योग · सूर्य-चंद्र संयोग")}
                           </span>
                           <span className="rounded-full bg-slate-100 text-slate-700 font-bold text-3xs px-2 py-0.5">
-                            {pick(lang, "27 Vedic Yogas", "২৭ মহা যোগ", "२७ वैदिक योग")}
+                            {pick(lang, "27 Vedic Yogas", "২৭ মহা যোগ", "27 वैदिक योग")}
                           </span>
                         </div>
                         <h3 className="font-display text-xl font-bold text-slate-900">
@@ -1474,10 +1474,10 @@ export default function PanchangPage() {
                       <div className="flex-1 space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="text-2xs font-bold uppercase tracking-wider text-amber-700">
-                            {pick(lang, "4. KARANA · HALF TITHI", "৪. করণ · তিথির অর্ধাংশ", "४. करण · अर्ध तिथि")}
+                            {pick(lang, "4. KARANA · HALF TITHI", "৪. করণ · তিথির অর্ধাংশ", "4. करण · अर्ध तिथि")}
                           </span>
                           <span className="rounded-full bg-slate-100 text-slate-700 font-bold text-3xs px-2 py-0.5">
-                            {pick(lang, "11 Karana Cycle", "১১ করণ চক্র", "११ करण चक्र")}
+                            {pick(lang, "11 Karana Cycle", "১১ করণ চক্র", "11 करण चक्र")}
                           </span>
                         </div>
                         <h3 className="font-display text-xl font-bold text-slate-900">
@@ -1502,7 +1502,7 @@ export default function PanchangPage() {
                       <div className="flex-1 space-y-1">
                         <div className="flex items-center gap-2">
                           <span className="text-2xs font-bold uppercase tracking-wider text-amber-700">
-                            {pick(lang, "5. VARA · PLANETARY RULER", "৫. বার · বারাধিপতি গ্রহ", "५. वार · दिन के स्वामी")}
+                            {pick(lang, "5. VARA · PLANETARY RULER", "৫. বার · বারাধিপতি গ্রহ", "5. वार · दिन के स्वामी")}
                           </span>
                           <span className="rounded-full bg-amber-500/15 text-amber-950 font-bold text-3xs px-2.5 py-0.5 border border-amber-500/25">
                             <PlanetText>{localizeGraha(horoscopeData.vara_lord, lang)}</PlanetText>
@@ -1779,7 +1779,7 @@ export default function PanchangPage() {
                             lang,
                             "Today's 12 Udaya & Lagna Pravesh Timings",
                             "আজকের উদয় ও ১২ লগ্ন প্রবেশ সময়সারণি",
-                            "आज की उदय व १२ लग्न प्रवेश समय सारणी"
+                            "आज की उदय व 12 लग्न प्रवेश समय सारणी"
                           )}
                         </h3>
                         <p className="text-xs text-slate-500">
@@ -1787,7 +1787,7 @@ export default function PanchangPage() {
                             lang,
                             "Ascendant sign transitions from local Sunrise to next Sunrise at selected city.",
                             "নির্বাচিত শহরের সূর্যোদয় থেকে পরবর্তী সূর্যোদয় পর্যন্ত ১২টি লগ্নের প্রকৃত সময়সীমা।",
-                            "चयनित शहर में सूर्योदय से अगले सूर्योदय तक १२ लग्नों की सटीक समय सारणी।"
+                            "चयनित शहर में सूर्योदय से अगले सूर्योदय तक 12 लग्नों की सटीक समय सारणी।"
                           )}
                         </p>
                       </div>
@@ -1858,7 +1858,7 @@ export default function PanchangPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-200">
                     <div>
                       <h3 className="font-display font-bold text-lg text-slate-900">
-                        {pick(lang, "24 Planetary Horas Timeline", "২৪ বৈদিক হোরা চক্র", "२४ वैदिक होरा चक्र")}
+                        {pick(lang, "24 Planetary Horas Timeline", "২৪ বৈদিক হোরা চক্র", "24 वैदिक होरा चक्र")}
                       </h3>
                       <p className="text-xs text-slate-500">
                         {pick(
@@ -1963,7 +1963,7 @@ export default function PanchangPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-200">
                     <div>
                       <h3 className="font-display font-bold text-lg text-slate-900">
-                        {pick(lang, "16 Vedic Choghadiya Muhurat", "১৬ বৈদিক চোঘড়িয়া মুহূর্ত", "१६ वैदिक चौघड़िया मुहूर्त")}
+                        {pick(lang, "16 Vedic Choghadiya Muhurat", "১৬ বৈদিক চোঘড়িয়া মুহূর্ত", "16 वैदिक चौघड़िया मुहूर्त")}
                       </h3>
                       <p className="text-xs text-slate-500">
                         {pick(
@@ -2083,7 +2083,7 @@ export default function PanchangPage() {
                       lang,
                       "Consult our certified Vedic astrologers for customized wedding dates, Griha Pravesh, business launches, or personalized birth chart analysis.",
                       "বিবাহ, গৃহপ্রবেশ, নামকরণ বা নতুন ব্যবসার শুভ মুহূর্ত নির্ধারণে আমাদের যাচাইকৃত বৈদিক জ্যোতিষীদের সাথে সরাসরি ১-অন-১ ভিডিও পরামর্শ বুক করুন।",
-                      "विवाह, गृह प्रवेश, नामकरण या नए व्यवसाय के शुभ मुहूर्त के लिए हमारे प्रमाणित वैदिक ज्योतिषियों से १-ऑन-१ वीडियो परामर्श बुक करें।"
+                      "विवाह, गृह प्रवेश, नामकरण या नए व्यवसाय के शुभ मुहूर्त के लिए हमारे प्रमाणित वैदिक ज्योतिषियों से 1-ऑन-1 वीडियो परामर्श बुक करें।"
                     )}
                   </p>
                 </div>

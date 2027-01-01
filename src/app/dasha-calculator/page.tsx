@@ -381,7 +381,7 @@ export default function DashaCalculatorPage() {
         language === "bn"
           ? "সঠিক জন্ম দিন (১-৩১) লিখুন।"
           : language === "hi"
-          ? "सही जन्म दिन (१-३१) लिखें।"
+          ? "सही जन्म दिन (1-31) लिखें।"
           : "Enter a valid birth day (1-31).",
       );
       dayRef.current?.focus();
@@ -392,7 +392,7 @@ export default function DashaCalculatorPage() {
         language === "bn"
           ? "সঠিক জন্ম মাস (১-১২) লিখুন।"
           : language === "hi"
-          ? "सही जन्म माह (१-१२) लिखें।"
+          ? "सही जन्म माह (1-12) लिखें।"
           : "Enter a valid birth month (1-12).",
       );
       monthRef.current?.focus();

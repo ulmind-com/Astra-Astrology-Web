@@ -1339,11 +1339,11 @@ export default function NakshatraCalculatorPage() {
               {/* Progress bar of Star elapsed */}
               <div className="mt-8 pt-6 border-t border-white/10">
                 <div className="flex justify-between text-xs text-slate-300 mb-1.5 font-medium">
-                  <span>{language === "bn" ? "০° ০০' (শুরু)" : language === "hi" ? "०° ००' (प्रारंभ)" : "0° 00' (Start)"}</span>
+                  <span>{language === "bn" ? "০° ০০' (শুরু)" : language === "hi" ? "0° 00' (प्रारंभ)" : "0° 00' (Start)"}</span>
                   <span className="text-amber-300 font-bold">
                     {result.moon_degree_in_nakshatra_formatted} ({toLocalizedDigits(result.nakshatra_elapsed_percentage, language)}%)
                   </span>
-                  <span>{language === "bn" ? "১৩° ২০' (পূর্ণ নক্ষত্র)" : language === "hi" ? "१३° २०' (पूर्ण नक्षत्र)" : "13° 20' (Full Star)"}</span>
+                  <span>{language === "bn" ? "১৩° ২০' (পূর্ণ নক্ষত্র)" : language === "hi" ? "13° 20' (पूर्ण नक्षत्र)" : "13° 20' (Full Star)"}</span>
                 </div>
                 <div className="w-full h-3 rounded-full bg-slate-800/80 overflow-hidden border border-white/10">
                   <div
@@ -1669,7 +1669,7 @@ export default function NakshatraCalculatorPage() {
                             {language === "bn"
                               ? "জন্ম কুষ্ঠী ছক (প্রকৃত লগ্ন ও ৯ গ্রহের অবস্থান)"
                               : language === "hi"
-                              ? "जन्म कुंडली चक्र (वास्तविक लग्न व ९ ग्रह)"
+                              ? "जन्म कुंडली चक्र (वास्तविक लग्न व 9 ग्रह)"
                               : "Birth Kundali Chart (True Lagna & 9 Planets)"}
                           </span>
                         </h3>
@@ -1824,7 +1824,7 @@ export default function NakshatraCalculatorPage() {
                         {language === "bn"
                           ? "২৪টি পবিত্র পুষ্টিকর নবাংশ পদ ও পরম রাজযোগকারী ডিগ্রির বিচার"
                           : language === "hi"
-                          ? "२४ पवित्र पुष्टिकर नवांश पद व राजयोगकारी अंश का विचार"
+                          ? "24 पवित्र पुष्टिकर नवांश पद व राजयोगकारी अंश का विचार"
                           : "24 sacred nourishing navamsha padas and royal degree analysis"}
                       </p>
                     </div>
@@ -1864,7 +1864,7 @@ export default function NakshatraCalculatorPage() {
                         {result.pushkara?.is_pushkara_bhaga ? (
                           <span className="text-purple-700 flex items-center gap-1.5">
                             <Sparkles className="size-4 text-purple-600" />
-                            {language === "bn" ? "হ্যাঁ (১° সীমার মধ্যে অবস্থিত)" : language === "hi" ? "हाँ (१° सीमा में सक्रिय)" : "Active Pushkara Bhaga"}
+                            {language === "bn" ? "হ্যাঁ (১° সীমার মধ্যে অবস্থিত)" : language === "hi" ? "हाँ (1° सीमा में सक्रिय)" : "Active Pushkara Bhaga"}
                           </span>
                         ) : (
                           <span className="text-muted-foreground font-medium">

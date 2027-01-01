@@ -46,6 +46,7 @@ import { coinsPerMinute } from "@/lib/utils";
 import { SKILL_LABELS } from "@/types";
 import { toast } from "sonner";
 import { PlanetText } from "@/components/astro/planet-text";
+import { ServicePhoto } from "@/components/astro/service-photo";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { astrologyApi, astrologerApi } from "@/lib/api";
@@ -343,35 +344,35 @@ function SampleMatchReportModal({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             {[
               {
-                label: language === "bn" ? "বর্ণ (১ পয়েন্ট)" : language === "hi" ? "वर्ण (१ अंक)" : "Varna (1 Pt)",
+                label: language === "bn" ? "বর্ণ (১ পয়েন্ট)" : language === "hi" ? "वर्ण (1 अंक)" : "Varna (1 Pt)",
                 val: language === "bn" ? "1 / 1 (সম্পূর্ণ)" : language === "hi" ? "1 / 1 (पूर्ण)" : "1 / 1 (Full)",
               },
               {
-                label: language === "bn" ? "বশ্য (২ পয়েন্ট)" : language === "hi" ? "वश्य (२ अंक)" : "Vashya (2 Pts)",
+                label: language === "bn" ? "বশ্য (২ পয়েন্ট)" : language === "hi" ? "वश्य (2 अंक)" : "Vashya (2 Pts)",
                 val: language === "bn" ? "2 / 2 (সম্পূর্ণ)" : language === "hi" ? "2 / 2 (पूर्ण)" : "2 / 2 (Full)",
               },
               {
-                label: language === "bn" ? "তারা (৩ পয়েন্ট)" : language === "hi" ? "तारा (३ अंक)" : "Tara (3 Pts)",
+                label: language === "bn" ? "তারা (৩ পয়েন্ট)" : language === "hi" ? "तारा (3 अंक)" : "Tara (3 Pts)",
                 val: language === "bn" ? "3 / 3 (সম্পূর্ণ)" : language === "hi" ? "3 / 3 (पूर्ण)" : "3 / 3 (Full)",
               },
               {
-                label: language === "bn" ? "যোনি (৪ পয়েন্ট)" : language === "hi" ? "योनि (४ अंक)" : "Yoni (4 Pts)",
+                label: language === "bn" ? "যোনি (৪ পয়েন্ট)" : language === "hi" ? "योनि (4 अंक)" : "Yoni (4 Pts)",
                 val: language === "bn" ? "3 / 4 (অনুকূল)" : language === "hi" ? "3 / 4 (अनुकूल)" : "3 / 4 (Favorable)",
               },
               {
-                label: language === "bn" ? "গ্রহ মৈত্রী (৫ পয়েন্ট)" : language === "hi" ? "ग्रह मैत्री (५ अंक)" : "Maitri (5 Pts)",
+                label: language === "bn" ? "গ্রহ মৈত্রী (৫ পয়েন্ট)" : language === "hi" ? "ग्रह मैत्री (5 अंक)" : "Maitri (5 Pts)",
                 val: language === "bn" ? "5 / 5 (সম্পূর্ণ)" : language === "hi" ? "5 / 5 (पूर्ण)" : "5 / 5 (Full)",
               },
               {
-                label: language === "bn" ? "গণ (৬ পয়েন্ট)" : language === "hi" ? "गण (६ अंक)" : "Gana (6 Pts)",
+                label: language === "bn" ? "গণ (৬ পয়েন্ট)" : language === "hi" ? "गण (6 अंक)" : "Gana (6 Pts)",
                 val: language === "bn" ? "6 / 6 (দেব গণ)" : language === "hi" ? "6 / 6 (देव गण)" : "6 / 6 (Deva Gana)",
               },
               {
-                label: language === "bn" ? "ভকূট (৭ পয়েন্ট)" : language === "hi" ? "भकूट (७ अंक)" : "Bhakoot (7 Pts)",
+                label: language === "bn" ? "ভকূট (৭ পয়েন্ট)" : language === "hi" ? "भकूट (7 अंक)" : "Bhakoot (7 Pts)",
                 val: language === "bn" ? "7 / 7 (শুভ)" : language === "hi" ? "7 / 7 (शुभ)" : "7 / 7 (Auspicious)",
               },
               {
-                label: language === "bn" ? "নাড়ী (৮ পয়েন্ট)" : language === "hi" ? "नाड़ी (८ अंक)" : "Nadi (8 Pts)",
+                label: language === "bn" ? "নাড়ী (৮ পয়েন্ট)" : language === "hi" ? "नाड़ी (8 अंक)" : "Nadi (8 Pts)",
                 val: language === "bn" ? "8 / 8 (দোষমুক্ত)" : language === "hi" ? "8 / 8 (दोषमुक्त)" : "8 / 8 (Clear)",
               },
             ].map((item, idx) => (
@@ -1780,13 +1781,21 @@ export default function KundliMatchingPage() {
            ========================================================================= */}
         {result && (
           <div id="matching-results" className="space-y-8 reveal-cascade pt-4">
-            {/* 1. WEDDING RINGS GRAPHIC BANNER matching screenshot */}
+            {/* 1. The couple and their score */}
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 text-white p-6 sm:p-8 text-center shadow-md">
               <div className="relative z-10 space-y-2">
-                <div className="text-3xl sm:text-4xl">💍</div>
+                <ServicePhoto
+                  service="matching"
+                  fallback={HeartHandshake}
+                  sizes="112px"
+                  className="mx-auto size-20 rounded-full border-[3px] border-white/90 shadow-lg ring-4 ring-white/20 sm:size-28"
+                />
                 <h2 className="text-xl sm:text-3xl font-serif font-bold tracking-tight">
                   <span className="text-white drop-shadow-xs">{result.groom.name}</span>
-                  <span className="mx-3 text-amber-200 text-xl font-normal">❤️</span>
+                  <Heart
+                    aria-hidden="true"
+                    className="mx-3 inline-block size-5 -translate-y-0.5 fill-amber-100 text-amber-100 drop-shadow-xs sm:size-7"
+                  />
                   <span className="text-white drop-shadow-xs">{result.bride.name}</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-amber-100 font-medium">
@@ -2324,7 +2333,7 @@ export default function KundliMatchingPage() {
                           {language === "bn"
                             ? "৩৬-গুণ শক্তির সুষম বিশ্লেষণ"
                             : language === "hi"
-                            ? "३६-गुण शक्ति का संतुलित विश्लेषण"
+                            ? "36-गुण शक्ति का संतुलित विश्लेषण"
                             : "Balanced 36-Guna Energy Distribution"}
                         </span>
                       </div>
