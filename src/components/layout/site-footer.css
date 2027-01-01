@@ -122,28 +122,15 @@
 .dlf__wordmark {
   position: absolute;
   left: 50%;
-  bottom: calc(-2 * var(--u));
+  bottom: calc(1.4 * var(--u));
   z-index: 1;
-  margin: 0;
+  display: block;
+  width: calc(1294 * var(--u));
+  height: auto;
+  max-width: none;
+  overflow: visible;
   transform: translateX(-50%);
-  font-family: var(--font);
-  font-size: calc(338 * var(--u));
-  font-weight: 600;
-  line-height: 0.74;
-  letter-spacing: -0.045em;
-  white-space: nowrap;
   pointer-events: none;
-  user-select: none;
-  color: rgb(255 238 226 / 0.4);
-  background: linear-gradient(
-    to bottom,
-    rgb(255 255 255 / 0.78),
-    rgb(247 201 168 / 0.36) 48%,
-    rgb(255 255 255 / 0.62)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 calc(-1 * var(--u)) 0 rgb(255 255 255 / 0.55))
     drop-shadow(0 0 calc(18 * var(--u)) rgb(243 148 25 / 0.35));
 }
@@ -530,8 +517,8 @@ button.dlf-chip:hover {
   }
 
   .dlf__wordmark {
-    bottom: 5vw;
-    font-size: 24vw;
+    bottom: 5.2vw;
+    width: 91.9vw;
   }
 
   .dlf__fog {
@@ -546,6 +533,12 @@ button.dlf-chip:hover {
     grid-template-columns: 1fr 1fr;
     column-gap: 16px;
     padding: 40px 20px 0;
+    margin-bottom: calc(max(34vw, 150px) + 92px + env(safe-area-inset-bottom));
+  }
+
+  /* Above the fixed bottom menu, which would cover it. */
+  .dlf__wordmark {
+    bottom: calc(5.2vw + 92px + env(safe-area-inset-bottom));
   }
 }
 

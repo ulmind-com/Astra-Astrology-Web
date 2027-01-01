@@ -7,6 +7,7 @@ import "./site-footer.css";
 import Link from "next/link";
 import { PLANET_CREDIT } from "@/components/annual/planet-art";
 import { Year } from "@/components/ui";
+import { FooterWordmark } from "./footer-wordmark";
 import { AppWaitlistModal, PLAY_STORE_URL } from "@/components/home/app-waitlist-modal";
 import { useLanguage } from "@/providers/language-provider";
 import type { AstrologyLanguage } from "@/types";
@@ -267,9 +268,7 @@ export function SiteFooter() {
         <span className="dlf__grade" />
         <span className="dlf__warm" />
       </div>
-      <p className="dlf__wordmark" aria-hidden="true">
-        DivinLink
-      </p>
+      <FooterWordmark />
       <div className="dlf__fog" aria-hidden="true" />
 
       <div className="dlf__content">
