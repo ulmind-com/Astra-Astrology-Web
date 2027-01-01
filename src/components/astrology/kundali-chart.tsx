@@ -326,7 +326,7 @@ export function KundaliChart({
             {/* Center Label */}
             <div className="absolute top-[35%] left-[35%] w-[30%] h-[30%] flex flex-col items-center justify-center p-1 text-center pointer-events-none">
               <span className="text-xs font-bold" style={{ color: textColor }}>East Indian</span>
-              <span className="text-3xs opacity-75" style={{ color: textColor }}>বাংলা ঐতিহ্যবাহী ছক</span>
+              <span className="text-3xs opacity-75" style={{ color: textColor }}>{language === "bn" ? "বাংলা ঐতিহ্যবাহী ছক" : language === "hi" ? "पारंपरिक बंगाली कुंडली" : "Traditional Bengali chart"}</span>
               <span className="mt-1 text-2xs font-extrabold" style={{ color: ascColor }}>
                 {getAscendantLabel()}: {language === "bn" ? RASHI_BN[ascendantRashiIndex] : RASHI_SHORT[ascendantRashiIndex]}
               </span>

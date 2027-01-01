@@ -153,12 +153,12 @@ export function FeatureDisabledAlert({
           <h4 className="font-semibold">
             {language === "bn"
               ? "ফিচারটি সাময়িকভাবে বন্ধ আছে"
-              : "Feature Temporarily Disabled"}
+              : language === "hi" ? "यह सुविधा अभी बंद है" : "Feature Temporarily Disabled"}
           </h4>
           <p className="text-xs text-rose-800 leading-relaxed">
             {language === "bn"
               ? `${featureName} অ্যাডমিন দ্বারা সাময়িকভাবে বন্ধ রাখা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।`
-              : `${featureName} is temporarily turned off by administration. Please check back later.`}
+              : language === "hi" ? `${featureName} अभी कुछ समय के लिए बंद है। कृपया थोड़ी देर बाद फिर देखें।` : `${featureName} is temporarily turned off by administration. Please check back later.`}
           </p>
         </div>
       </div>
@@ -194,10 +194,10 @@ export function FeatureCoinModal({
   const title = isAuth
     ? language === "bn"
       ? "লগইন প্রয়োজন"
-      : "Sign In Required"
+      : language === "hi" ? "लॉगिन ज़रूरी है" : "Sign In Required"
     : language === "bn"
     ? "পর্যাপ্ত কয়েন ব্যালেন্স নেই"
-    : "Insufficient Coins";
+    : language === "hi" ? "कॉइन कम हैं" : "Insufficient Coins";
 
   const handleSignIn = () => {
     onClose();
@@ -223,7 +223,7 @@ export function FeatureCoinModal({
           <p className="mt-1 text-xs text-muted-foreground">
             {language === "bn"
               ? `এই জ্যোতিষ গণনাটি করতে ${requiredCoins} কয়েন প্রয়োজন`
-              : `Calculating this feature requires ${requiredCoins} coins`}
+              : language === "hi" ? `इस गणना के लिए ${requiredCoins} कॉइन चाहिए` : `Calculating this feature requires ${requiredCoins} coins`}
           </p>
         </div>
 
@@ -231,16 +231,16 @@ export function FeatureCoinModal({
         {!isAuth && (
           <div className="rounded-2xl border border-border bg-surface-muted/40 p-4 space-y-2.5 text-xs">
             <div className="flex justify-between items-center text-muted-foreground">
-              <span>{language === "bn" ? "প্রয়োজনীয় কয়েন" : "Coins Required"}:</span>
+              <span>{language === "bn" ? "প্রয়োজনীয় কয়েন" : language === "hi" ? "ज़रूरी कॉइन" : "Coins Required"}:</span>
               <span className="font-bold text-foreground">{requiredCoins} coins</span>
             </div>
             <div className="flex justify-between items-center text-muted-foreground">
-              <span>{language === "bn" ? "আপনার বর্তমান ব্যালেন্স" : "Current Balance"}:</span>
+              <span>{language === "bn" ? "আপনার বর্তমান ব্যালেন্স" : language === "hi" ? "अभी का बैलेंस" : "Current Balance"}:</span>
               <span className="font-bold text-foreground">{walletBalance} coins</span>
             </div>
             <div className="h-px bg-border my-1" />
             <div className="flex justify-between items-center text-amber-900 font-semibold">
-              <span>{language === "bn" ? "ঘাটতি কয়েন" : "Coins Needed"}:</span>
+              <span>{language === "bn" ? "ঘাটতি কয়েন" : language === "hi" ? "और चाहिए" : "Coins Needed"}:</span>
               <span className="font-extrabold text-amber-700 text-sm">+{missing} coins</span>
             </div>
           </div>
@@ -250,13 +250,13 @@ export function FeatureCoinModal({
           <p className="text-xs text-muted-foreground leading-relaxed text-center">
             {language === "bn"
               ? "ফলাফল দেখতে ও আপনার ওয়ালেট থেকে কয়েন ব্যবহার করতে লগইন করুন।"
-              : "Sign in with your account to access your coin balance and unlock detailed Vedic charts."}
+              : language === "hi" ? "फलादेश देखने और अपने वॉलेट के कॉइन इस्तेमाल करने के लिए लॉगिन करें।" : "Sign in with your account to access your coin balance and unlock detailed Vedic charts."}
           </p>
         ) : (
           <p className="text-xs text-muted-foreground leading-relaxed text-center">
             {language === "bn"
               ? "অল্প কিছু টাকায় আপনার ওয়ালেটে কয়েন রিচার্জ করে তাৎক্ষণিক পূর্ণাঙ্গ কুন্ডলী গণনা সম্পন্ন করুন।"
-              : "Recharge your wallet instantly via UPI, Cards, or Netbanking to generate this reading."}
+              : language === "hi" ? "यह फलादेश देखने के लिए UPI, कार्ड या नेटबैंकिंग से वॉलेट रिचार्ज करें।" : "Recharge your wallet instantly via UPI, Cards, or Netbanking to generate this reading."}
           </p>
         )}
 
@@ -268,7 +268,7 @@ export function FeatureCoinModal({
             className="flex-1 rounded-full text-xs"
             onClick={onClose}
           >
-            {language === "bn" ? "পরে করবো" : "Cancel"}
+            {language === "bn" ? "পরে করবো" : language === "hi" ? "बाद में" : "Cancel"}
           </Button>
 
           {isAuth ? (
@@ -278,7 +278,7 @@ export function FeatureCoinModal({
               onClick={handleSignIn}
             >
               <Sparkles className="size-3.5" />
-              {language === "bn" ? "লগইন করুন" : "Sign In Now"}
+              {language === "bn" ? "লগইন করুন" : language === "hi" ? "लॉगिन करें" : "Sign In Now"}
               <ArrowRight className="size-3.5" />
             </Button>
           ) : (
@@ -288,7 +288,7 @@ export function FeatureCoinModal({
               onClick={handleRecharge}
             >
               <Coins className="size-3.5 text-amber-900" />
-              {language === "bn" ? "ওয়ালেট রিচার্জ করুন" : "Recharge Wallet"}
+              {language === "bn" ? "ওয়ালেট রিচার্জ করুন" : language === "hi" ? "वॉलेट रिचार्ज करें" : "Recharge Wallet"}
               <ArrowRight className="size-3.5" />
             </Button>
           )}

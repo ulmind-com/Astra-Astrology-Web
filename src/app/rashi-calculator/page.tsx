@@ -1044,7 +1044,7 @@ export default function RashiCalculatorPage() {
                       >
                         <option value="north_indian">North Indian (Diamond)</option>
                         <option value="south_indian">South Indian (Box Grid)</option>
-                        <option value="east_indian">East Indian (Bengali ছক)</option>
+                        <option value="east_indian">East Indian (Bengali Style)</option>
                       </select>
                     </div>
                   </div>

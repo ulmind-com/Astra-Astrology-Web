@@ -164,7 +164,7 @@ export function ChooseYourZodiacSign({ className = "", onSelectSign, selectedSig
           <p className="text-xs sm:text-sm text-stone-500 font-medium max-w-xl mx-auto">
             {language === "bn"
               ? "আজকের নির্ভুল বৈদিক রাশিফল, শুভ রঙ ও গ্রহের দিকনির্দেশনা জানতে আপনার রাশিতে ক্লিক করুন।"
-              : "Select your zodiac sign to explore today's cosmic forecast, lucky attributes, and Vedic planetary guidance."}
+              : language === "hi" ? "आज का राशिफल, शुभ रंग और ग्रहों का मार्गदर्शन जानने के लिए अपनी राशि चुनें।" : "Select your zodiac sign to explore today's cosmic forecast, lucky attributes, and Vedic planetary guidance."}
           </p>
         </div>
 

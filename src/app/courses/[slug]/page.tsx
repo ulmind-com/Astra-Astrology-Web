@@ -615,7 +615,7 @@ export default function CourseDetailPage() {
                     </div>
                   ) : (
                     <span className="inline-flex items-center rounded-md bg-amber-500/10 px-2 py-0.5 text-2xs font-semibold text-amber-600">
-                      নতুন কোর্স
+                      New course
                     </span>
                   )}
                   <div className="flex items-center gap-1.5">

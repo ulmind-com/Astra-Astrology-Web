@@ -8,6 +8,7 @@ import { numerologyApi } from "@/lib/api";
 import type { MobileCompareResponse, MobileComparisonItem } from "@/types/numerology";
 import type { AstrologyLanguage } from "@/types";
 import { MOBILE_COMPARE_I18N } from "@/lib/numerology-translations";
+import { pick } from "@/lib/pick-language";
 
 interface MobileComparisonProps {
   mulank?: number;
@@ -193,18 +194,18 @@ export function MobileComparisonSection({
                   <option value="luxury">{t.sectorLuxury}</option>
                   <option value="real_estate">{t.sectorRealEstate}</option>
                   <option value="education">{t.sectorEducation}</option>
-                  <option value="lawyer">Lawyer / Judge (38, 17, 31)</option>
-                  <option value="politician">Politician (11, 17, 71, 57, 19)</option>
-                  <option value="govt_job">Govt Job / Civil Exams (11, 17, 19)</option>
-                  <option value="army">Army / Police / Defense (19, 91, 94)</option>
-                  <option value="occult">Occult / Astrology (371, 75, 57, 25)</option>
-                  <option value="sports">Sports (19, 91, 99, 7, 319)</option>
-                  <option value="hospital">Hospital / Court Staff (54, 13, 17, 9)</option>
-                  <option value="consultant">Consultant (57, 37)</option>
-                  <option value="healing">Healing / Wellness (87, 25, 52)</option>
-                  <option value="events">Events / Wedding Planner (69, 96, 319)</option>
-                  <option value="travel">Tour &amp; Travel (5, 7, 6)</option>
-                  <option value="marriage">Marriage Harmony (2, 5, 6, 15, 51)</option>
+                  <option value="lawyer">{pick(language, "Lawyer / Judge (38, 17, 31)", "আইনজীবী / বিচারক (38, 17, 31)", "वकील / न्यायाधीश (38, 17, 31)")}</option>
+                  <option value="politician">{pick(language, "Politician (11, 17, 71, 57, 19)", "রাজনীতিবিদ (11, 17, 71, 57, 19)", "राजनेता (11, 17, 71, 57, 19)")}</option>
+                  <option value="govt_job">{pick(language, "Govt Job / Civil Exams (11, 17, 19)", "সরকারি চাকরি / প্রতিযোগিতামূলক পরীক্ষা (11, 17, 19)", "सरकारी नौकरी / प्रतियोगी परीक्षा (11, 17, 19)")}</option>
+                  <option value="army">{pick(language, "Army / Police / Defense (19, 91, 94)", "সেনা / পুলিশ / প্রতিরক্ষা (19, 91, 94)", "सेना / पुलिस / रक्षा (19, 91, 94)")}</option>
+                  <option value="occult">{pick(language, "Occult / Astrology (371, 75, 57, 25)", "জ্যোতিষ / গূঢ়বিদ্যা (371, 75, 57, 25)", "ज्योतिष / गूढ़ विद्या (371, 75, 57, 25)")}</option>
+                  <option value="sports">{pick(language, "Sports (19, 91, 99, 7, 319)", "খেলাধুলা (19, 91, 99, 7, 319)", "खेल (19, 91, 99, 7, 319)")}</option>
+                  <option value="hospital">{pick(language, "Hospital / Court Staff (54, 13, 17, 9)", "হাসপাতাল / আদালত কর্মী (54, 13, 17, 9)", "अस्पताल / न्यायालय कर्मी (54, 13, 17, 9)")}</option>
+                  <option value="consultant">{pick(language, "Consultant (57, 37)", "পরামর্শদাতা (57, 37)", "सलाहकार (57, 37)")}</option>
+                  <option value="healing">{pick(language, "Healing / Wellness (87, 25, 52)", "নিরাময় / সুস্থতা (87, 25, 52)", "हीलिंग / वेलनेस (87, 25, 52)")}</option>
+                  <option value="events">{pick(language, "Events / Wedding Planner (69, 96, 319)", "ইভেন্ট / বিয়ের আয়োজন (69, 96, 319)", "इवेंट / वेडिंग प्लानर (69, 96, 319)")}</option>
+                  <option value="travel">{pick(language, "Tour & Travel (5, 7, 6)", "ভ্রমণ ও পর্যটন (5, 7, 6)", "यात्रा और पर्यटन (5, 7, 6)")}</option>
+                  <option value="marriage">{pick(language, "Marriage Harmony (2, 5, 6, 15, 51)", "দাম্পত্য সামঞ্জস্য (2, 5, 6, 15, 51)", "वैवाहिक सामंजस्य (2, 5, 6, 15, 51)")}</option>
                 </select>
               </div>
               <label className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground cursor-pointer px-2">

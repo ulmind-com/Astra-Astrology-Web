@@ -37,6 +37,7 @@ import { useAuth } from "@/providers/auth-provider";
 import { useProfile } from "@/hooks/use-profile";
 import { useFeaturePricing } from "@/hooks/use-feature-pricing";
 import { useLanguage } from "@/providers/language-provider";
+import { pick } from "@/lib/pick-language";
 import type {
   AnnualHoroscopeRequest,
   AnnualHoroscopeResponse,
@@ -473,7 +474,7 @@ export function AnnualHoroscopeGeneratorModal({
                 <span>
                   {isFree
                     ? selectedLanguage === "bn" ? "বিনামূল্যে উৎপন্ন হবে" : selectedLanguage === "hi" ? "निःशुल्क उत्पन्न होगा" : "Free of charge"
-                    : `${cost} কয়েন ব্যয় হবে • ব্যালেন্স: ${walletBalance}`}
+                    : pick(selectedLanguage, `${cost} coins will be used • Balance: ${walletBalance}`, `${cost} কয়েন ব্যয় হবে • ব্যালেন্স: ${walletBalance}`, `${cost} कॉइन लगेंगे • बैलेंस: ${walletBalance}`)}
                 </span>
               </div>
 

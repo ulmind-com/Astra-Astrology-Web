@@ -22,6 +22,7 @@ import { Button } from "@/components/ui";
 import { vastuApi } from "@/lib/api";
 import type { MedicalVastuItem } from "@/types/vastu";
 import type { AstrologyLanguage } from "@/types";
+import { LoadNote } from "@/components/vastu/load-note";
 import { VASTU_I18N } from "@/lib/vastu-translations";
 
 // Fallback high-fidelity local catalog directly from 115-page a0df3a72402320df.pdf
@@ -158,15 +159,22 @@ export function MedicalVastu({ language = "bn" }: MedicalVastuProps) {
   const [items, setItems] = React.useState<MedicalVastuItem[]>(LOCAL_MEDICAL_CATALOG);
   const [selectedId, setSelectedId] = React.useState<string>("depression_sorrow");
   const [searchQuery, setSearchQuery] = React.useState("");
+  const [loaded, setLoaded] = React.useState<{ language: AstrologyLanguage; failed: boolean } | null>(null);
 
   React.useEffect(() => {
     vastuApi
       .getMedicalCatalog(language)
       .then((res) => {
-        if (res && res.length > 0) setItems(res);
+        if (!res?.length) throw new Error("empty catalogue");
+        setItems(res);
+        setLoaded({ language, failed: false });
       })
-      .catch(() => {});
+      .catch(() => setLoaded({ language, failed: true }));
   }, [language]);
+
+  // The built-in list is Bangla only, so other languages wait for the server.
+  const current = loaded?.language === language ? loaded : null;
+  const ready = language === "bn" || (current !== null && !current.failed);
 
   const selectedItem = items.find((i) => i.ailment_id === selectedId) || items[0];
 
@@ -176,6 +184,8 @@ export function MedicalVastu({ language = "bn" }: MedicalVastuProps) {
       i.name_en.toLowerCase().includes(searchQuery.toLowerCase()) ||
       i.affected_zone.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  if (!ready) return <LoadNote language={language} failed={current?.failed ?? false} />;
 
   return (
     <div className="space-y-6">
@@ -346,7 +356,7 @@ export function MedicalVastu({ language = "bn" }: MedicalVastuProps) {
             <div className="pt-2 text-center text-xs text-muted-foreground">
               {language === "bn"
                 ? "💡 পরামর্শ: আপনার ঘরের এই দিকটি কম্পাস দিয়ে যাচাই করতে উপরের 'স্মার্ট ডিভাইস কম্পাস' ট্যাবে যান।"
-                : "💡 Tip: Switch to the 'Live Compass' tab above to verify this direction in your home."}
+                : language === "hi" ? "💡 सुझाव: अपने घर में यह दिशा जाँचने के लिए ऊपर 'लाइव कम्पास' टैब खोलें।" : "💡 Tip: Switch to the 'Live Compass' tab above to verify this direction in your home."}
             </div>
           </div>
         )}

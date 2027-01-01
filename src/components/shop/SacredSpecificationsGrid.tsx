@@ -990,7 +990,7 @@ export function SacredSpecificationsGrid({
                 className="size-28 rounded-full border-4 border-amber-400/80 bg-gradient-to-br from-amber-500/20 to-black flex flex-col items-center justify-center mx-auto hover:scale-105 active:scale-95 transition-transform cursor-pointer shadow-lg shadow-amber-500/20"
               >
                 <span className="font-mono text-3xl font-black text-amber-300">{japaCount}</span>
-                <span className="text-3xs uppercase font-bold text-stone-400">/ ১০৮ জপ</span>
+                <span className="text-3xs uppercase font-bold text-stone-400">{t("/ 108 chants", "/ ১০৮ জপ", "/ 108 जप")}</span>
               </button>
               <p className="text-2xs text-stone-400">
                 {t("Tap circle after each mantra chant", "প্রতিটি জপ শেষে গোল বৃত্তটিতে ট্যাপ করুন", "हर जप के बाद गोले को छुएं")}

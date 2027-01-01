@@ -89,6 +89,7 @@ import {
 } from "@/lib/kundli-translations";
 import { useAuth } from "@/providers/auth-provider";
 import { useLanguage } from "@/providers/language-provider";
+import { pick } from "@/lib/pick-language";
 import { useProfile } from "@/hooks/use-profile";
 import { useFeaturePricing } from "@/hooks/use-feature-pricing";
 import {
@@ -499,7 +500,7 @@ export default function NakshatraCalculatorPage() {
         toast.error(
           language === "bn"
             ? "নক্ষত্র ক্যালকুলেটর ফিচারটি বর্তমানে বন্ধ রাখা হয়েছে।"
-            : "Nakshatra calculator feature is temporarily unavailable.",
+            : language === "hi" ? "नक्षत्र कैलकुलेटर अभी उपलब्ध नहीं है।" : "Nakshatra calculator feature is temporarily unavailable.",
         );
         return;
       }
@@ -517,7 +518,7 @@ export default function NakshatraCalculatorPage() {
         toast.success(
           language === "bn"
             ? `আপনার জন্ম নক্ষত্র নির্ণয় সম্পন্ন হয়েছে! (${access.requiredCoins} কয়েন খরচ হয়েছে)`
-            : `Nakshatra calculated! (${access.requiredCoins} coins used)`,
+            : language === "hi" ? `आपका जन्म नक्षत्र तैयार है! (${access.requiredCoins} कॉइन लगे)` : `Nakshatra calculated! (${access.requiredCoins} coins used)`,
         );
         refreshWallet();
       } else {
@@ -933,7 +934,7 @@ export default function NakshatraCalculatorPage() {
           {nakshatraFeature && !nakshatraFeature.enabled && (
             <div className="mb-2">
               <FeatureDisabledAlert
-                featureName={language === "bn" ? "নক্ষত্র ক্যালকুলেটর" : "Nakshatra Calculator"}
+                featureName={language === "bn" ? "নক্ষত্র ক্যালকুলেটর" : language === "hi" ? "नक्षत्र कैलकुलेटर" : "Nakshatra Calculator"}
                 language={language}
               />
             </div>
@@ -1189,7 +1190,7 @@ export default function NakshatraCalculatorPage() {
                     <span className="flex items-center gap-2">
                       <span>
                         {nakshatraFeature && !nakshatraFeature.enabled
-                          ? (language === "bn" ? "ফিচার সাময়িক বন্ধ" : "Feature Disabled")
+                          ? (language === "bn" ? "ফিচার সাময়িক বন্ধ" : language === "hi" ? "सुविधा बंद है" : "Feature Disabled")
                           : (language === "bn" ? "আমার জন্ম নক্ষত্র গণনা করুন" : language === "hi" ? "नक्षत्र गणना करें" : "Calculate my Nakshatra")}
                       </span>
                       <ArrowRight className="size-3.5" />
@@ -1695,7 +1696,7 @@ export default function NakshatraCalculatorPage() {
                                 : "text-muted-foreground hover:text-foreground"
                             }`}
                           >
-                            {style === "north_indian" ? "North" : style === "south_indian" ? "South" : "East (বাংলা)"}
+                            {style === "north_indian" ? pick(language, "North", "উত্তর", "उत्तर") : style === "south_indian" ? pick(language, "South", "দক্ষিণ", "दक्षिण") : pick(language, "East", "পূর্ব", "पूर्व")}
                           </button>
                         ))}
                       </div>
@@ -2732,7 +2733,7 @@ export default function NakshatraCalculatorPage() {
       <FeatureCoinModal
         open={coinModalOpen}
         onClose={() => setCoinModalOpen(false)}
-        featureName={nakshatraFeature?.name || (language === "bn" ? "নক্ষত্র ক্যালকুলেটর" : "Nakshatra Calculator")}
+        featureName={nakshatraFeature?.name || (language === "bn" ? "নক্ষত্র ক্যালকুলেটর" : language === "hi" ? "नक्षत्र कैलकुलेटर" : "Nakshatra Calculator")}
         requiredCoins={nakshatraFeature?.coins ?? 10}
         walletBalance={walletBalance}
         reason={coinModalReason}

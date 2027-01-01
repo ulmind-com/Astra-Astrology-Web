@@ -195,7 +195,7 @@ export default function SecurityPage() {
             <div>
               <CardTitle className="flex items-center gap-2">
                 <Fingerprint className="size-5 text-brand-700" />
-                Passkeys & Fingerprint (বায়োমেট্রিক লগইন)
+                Passkeys & Fingerprint
               </CardTitle>
               <CardDescription className="mt-1">
                 Log in instantly with Touch ID, Windows Hello, Android fingerprint, or Face ID without typing passwords.

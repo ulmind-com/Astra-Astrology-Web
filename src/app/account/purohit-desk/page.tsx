@@ -370,7 +370,7 @@ export default function WebPurohitDeskPage() {
                             className="gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white"
                           >
                             <Video className="size-3.5" />
-                            {b.status === "awaiting_acceptance" ? "Accept (Pay অপেক্ষা)" : "Accept & Enter Live Room"}
+                            {b.status === "awaiting_acceptance" ? "Accept (payment pending)" : "Accept & Enter Live Room"}
                           </Button>
                           <Button
                             size="sm"

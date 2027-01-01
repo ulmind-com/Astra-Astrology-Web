@@ -364,7 +364,7 @@ export default function AnnualHoroscopePage() {
     e.preventDefault();
 
     if (isPaused) {
-      toast.info(lang === "bn" ? "বর্ষফল এখন সাময়িক বন্ধ আছে।" : "This reading is temporarily paused.");
+      toast.info(lang === "bn" ? "বর্ষফল এখন সাময়িক বন্ধ আছে।" : lang === "hi" ? "वर्षफल अभी कुछ समय के लिए बंद है।" : "This reading is temporarily paused.");
       return;
     }
 
@@ -436,7 +436,7 @@ export default function AnnualHoroscopePage() {
       toast.success(
         lang === "bn"
           ? `${n(targetYear)} বর্ষফল সনদ সফলভাবে প্রস্তুত হয়েছে!`
-          : `${targetYear} Varshphal Dossier generated successfully!`,
+          : lang === "hi" ? `${targetYear} की वर्षफल रिपोर्ट तैयार है!` : `${targetYear} Varshphal Dossier generated successfully!`,
       );
     } catch (err: unknown) {
       const message =
@@ -444,7 +444,7 @@ export default function AnnualHoroscopePage() {
           ? err.message
           : lang === "bn"
             ? "বর্ষফল গণনা ব্যর্থ হয়েছে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।"
-            : "Failed to generate Varshphal. Please try again.";
+            : lang === "hi" ? "वर्षफल नहीं बन सका। कृपया फिर कोशिश करें।" : "Failed to generate Varshphal. Please try again.";
       toast.error(message);
     } finally {
       setLoading(false);

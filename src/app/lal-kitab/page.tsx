@@ -996,7 +996,7 @@ export default function LalKitabPage() {
                       >
                         {lang === "bn"
                           ? `আনলক (${report.unlock_coins ?? feature?.coins ?? 20} 🪙)`
-                          : `Unlock (${report.unlock_coins ?? feature?.coins ?? 20} 🪙)`}
+                          : lang === "hi" ? `अनलॉक करें (${report.unlock_coins ?? feature?.coins ?? 20} 🪙)` : `Unlock (${report.unlock_coins ?? feature?.coins ?? 20} 🪙)`}
                       </button>
                     </div>
                   </div>

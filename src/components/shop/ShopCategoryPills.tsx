@@ -244,7 +244,7 @@ export function ShopCategoryPills({
                 {label}
               </span>
               <span className="text-3xs text-stone-500">
-                {c.product_count} {language === "bn" ? "পণ্য" : "items"}
+                {c.product_count} {language === "bn" ? "পণ্য" : language === "hi" ? "उत्पाद" : "items"}
               </span>
             </div>
           );

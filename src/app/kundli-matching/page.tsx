@@ -207,7 +207,7 @@ function AstrologerMatchmakingCard({
             <p className="text-xs text-stone-500 py-3">
               {language === "bn"
                 ? "বর্তমানে কোনো বিশেষজ্ঞ অনলাইনে নেই। সকল জ্যোতিষী দেখতে নিচের লিঙ্কে ক্লিক করুন।"
-                : "No experts online right now. Browse our directory below."}
+                : language === "hi" ? "अभी कोई विशेषज्ञ ऑनलाइन नहीं है। नीचे सभी ज्योतिषी देखें।" : "No experts online right now. Browse our directory below."}
             </p>
           ) : (
             topAstrologers.map((astrologer) => {
@@ -924,7 +924,7 @@ export default function KundliMatchingPage() {
         a.remove();
         window.URL.revokeObjectURL(url);
         if (pdfCoins > 0) refreshWallet();
-        toast.success(language === "bn" ? "মিলন PDF ডাউনলোড সম্পন্ন হয়েছে!" : "Matching PDF downloaded!");
+        toast.success(language === "bn" ? "মিলন PDF ডাউনলোড সম্পন্ন হয়েছে!" : language === "hi" ? "मिलान PDF डाउनलोड हो गई!" : "Matching PDF downloaded!");
       } catch (err: any) {
         if (err?.code === "insufficient_coins") {
           savePreviewDraft("kundli_matching", target, "pdf");
@@ -1136,7 +1136,7 @@ export default function KundliMatchingPage() {
                     type="button"
                     onClick={handleLoadGroomFromProfile}
                     className="inline-flex items-center gap-1 rounded-full border border-stone-200 hover:border-amber-400 bg-stone-50/80 hover:bg-amber-50/50 px-3 py-1 text-xs font-semibold text-stone-700 hover:text-stone-900 transition-colors shadow-2xs cursor-pointer"
-                    title={language === "bn" ? "প্রোফাইল থেকে লোড করুন" : "Load from Profile"}
+                    title={language === "bn" ? "প্রোফাইল থেকে লোড করুন" : language === "hi" ? "प्रोफ़ाइल से भरें" : "Load from Profile"}
                   >
                     <span>{t.chooseKundliBtn}</span>
                     <span className="text-3xs">▾</span>
@@ -1146,7 +1146,7 @@ export default function KundliMatchingPage() {
                       type="button"
                       onClick={handleClearGroom}
                       className="p-1 rounded-full hover:bg-stone-100 text-stone-400 hover:text-stone-600 transition-colors"
-                      title={language === "bn" ? "মুছে ফেলুন" : "Clear"}
+                      title={language === "bn" ? "মুছে ফেলুন" : language === "hi" ? "हटाएँ" : "Clear"}
                     >
                       <X className="size-3.5" />
                     </button>
@@ -1328,7 +1328,7 @@ export default function KundliMatchingPage() {
                     type="button"
                     onClick={handleLoadSamplePartner}
                     className="inline-flex items-center gap-1 rounded-full border border-stone-200 hover:border-amber-400 bg-stone-50/80 hover:bg-amber-50/50 px-3 py-1 text-xs font-semibold text-stone-700 hover:text-stone-900 transition-colors shadow-2xs cursor-pointer"
-                    title={language === "bn" ? "নমুনা কুন্ডলি লোড করুন" : "Load sample partner"}
+                    title={language === "bn" ? "নমুনা কুন্ডলি লোড করুন" : language === "hi" ? "नमूना कुंडली भरें" : "Load sample partner"}
                   >
                     <span>{t.chooseKundliBtn}</span>
                     <span className="text-3xs">▾</span>
@@ -1338,7 +1338,7 @@ export default function KundliMatchingPage() {
                       type="button"
                       onClick={handleClearBride}
                       className="p-1 rounded-full hover:bg-stone-100 text-stone-400 hover:text-stone-600 transition-colors"
-                      title={language === "bn" ? "মুছে ফেলুন" : "Clear"}
+                      title={language === "bn" ? "মুছে ফেলুন" : language === "hi" ? "हटाएँ" : "Clear"}
                     >
                       <X className="size-3.5" />
                     </button>
@@ -4274,7 +4274,7 @@ export default function KundliMatchingPage() {
                   {downloadingPdf ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
                   <span>
                     {downloadingPdf
-                      ? (language === "bn" ? "তৈরি হচ্ছে..." : "Preparing...")
+                      ? (language === "bn" ? "তৈরি হচ্ছে..." : language === "hi" ? "तैयार हो रही है..." : "Preparing...")
                       : `${t.downloadPdfButton} (${matchingPdfFeature?.coins ?? result.pdf_coins ?? 50} 🪙)`}
                   </span>
                 </button>

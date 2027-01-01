@@ -27,6 +27,8 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { FeaturePdfButton } from "@/components/reports/feature-pdf-button";
 import { endpoints } from "@/lib/api/endpoints";
 import { useLanguage } from "@/providers/language-provider";
+import { pick } from "@/lib/pick-language";
+import { translatePlanetName } from "@/lib/kundli-translations";
 import {
   AbhijitSunVictoryClipart,
   GrihaKalashClipart,
@@ -397,6 +399,8 @@ export default function MuhuratPage() {
     staleTime: 5 * 60_000,
   });
 
+  const dayMinutes = Math.round((apiData?.day_duration_hours ?? 0) * 60);
+
   // Resolved core timings
   const abhijitFormatted = apiData?.abhijit?.formatted || fallbackKaal.abhijit.formatted;
   const rahuFormatted = apiData?.rahu_kaal?.formatted || fallbackKaal.rahuKaal.formatted;
@@ -445,6 +449,16 @@ export default function MuhuratPage() {
     brahmaLabel: lang === "bn" ? "ব্রহ্ম মুহূর্ত" : lang === "hi" ? "ब्रह्म मुहूर्त" : "Brahma Muhurat",
     vijayaLabel: lang === "bn" ? "বিজয় মুহূর্ত" : lang === "hi" ? "विजय मुहूर्त" : "Vijaya Muhurat",
     godhuliLabel: lang === "bn" ? "গোধূলি মুহূর্ত" : lang === "hi" ? "गोधूलि मुहूर्त" : "Godhuli Muhurat",
+    sunrise: pick(lang, "Sunrise", "সূর্যোদয়", "सूर्योदय"),
+    noon: pick(lang, "Midday", "মধ্যাহ্ন", "मध्याह्न"),
+    sunset: pick(lang, "Sunset", "সূর্যাস্ত", "सूर्यास्त"),
+    dayLength: (h: number, m: number) =>
+      pick(lang, `Day length: ${h}h ${m}m`, `দিনমান: ${h} ঘণ্টা ${m} মিনিট`, `दिनमान: ${h} घंटे ${m} मिनट`),
+    today: {
+      Favorable: pick(lang, "Favorable Today", "আজ শুভ", "आज शुभ"),
+      Moderate: pick(lang, "Moderate Today", "আজ মধ্যম", "आज मध्यम"),
+      Avoid: pick(lang, "Avoid Today", "আজ বর্জনীয়", "आज वर्जित"),
+    },
     categories: {
       all: lang === "bn" ? "সকল মুহূর্ত" : lang === "hi" ? "सभी मुहूर्त" : "All Muhurats",
       milestone: lang === "bn" ? "জীবন সংস্কার" : lang === "hi" ? "जीवन संस्कार" : "Milestones",
@@ -494,21 +508,21 @@ export default function MuhuratPage() {
             <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-4 bg-white/80 border border-amber-300/80 rounded-2xl px-5 py-2.5 shadow-xs text-xs">
               <span className="flex items-center gap-1.5 font-bold text-amber-900">
                 <Sunrise className="size-4 text-amber-600" />
-                <span>সূর্যোদয়: {apiData.sunrise}</span>
+                <span>{t.sunrise}: {apiData.sunrise}</span>
               </span>
               <span className="text-stone-300">•</span>
               <span className="flex items-center gap-1.5 font-bold text-amber-900">
                 <Sun className="size-4 text-amber-600" />
-                <span>মধ্যাহ্ন: {apiData.solar_noon}</span>
+                <span>{t.noon}: {apiData.solar_noon}</span>
               </span>
               <span className="text-stone-300">•</span>
               <span className="flex items-center gap-1.5 font-bold text-amber-900">
                 <Sunset className="size-4 text-rose-600" />
-                <span>সূর্যাস্ত: {apiData.sunset}</span>
+                <span>{t.sunset}: {apiData.sunset}</span>
               </span>
               <span className="text-stone-300">•</span>
               <span className="font-semibold text-stone-600">
-                দিনমান: {apiData.day_duration_hours}h
+                {t.dayLength(Math.floor(dayMinutes / 60), dayMinutes % 60)}
               </span>
             </div>
           )}
@@ -588,7 +602,7 @@ export default function MuhuratPage() {
                   {brahmaFormatted}
                 </div>
                 <p className="mt-1 text-2xs text-indigo-800/80 leading-snug">
-                  {lang === "bn" ? "ধ্যান, যোগ ও ঈশ্বর আরাধনার পরম পবিত্র ক্ষণ।" : "Sacred pre-dawn window for meditation & study."}
+                  {lang === "bn" ? "ধ্যান, যোগ ও ঈশ্বর আরাধনার পরম পবিত্র ক্ষণ।" : lang === "hi" ? "ध्यान, योग और अध्ययन के लिए सबसे पवित्र समय।" : "Sacred pre-dawn window for meditation & study."}
                 </p>
               </div>
 
@@ -602,7 +616,7 @@ export default function MuhuratPage() {
                   {gulikaFormatted}
                 </div>
                 <p className="mt-1 text-2xs text-amber-800/80 leading-snug">
-                  {lang === "bn" ? "স্থায়ী সম্পদ ক্রয়ের জন্য প্রশমিত শুভ।" : "Steady persistence energy window."}
+                  {lang === "bn" ? "স্থায়ী সম্পদ ক্রয়ের জন্য প্রশমিত শুভ।" : lang === "hi" ? "स्थायी संपत्ति खरीदने के लिए ठीक, पर ऋण न लें।" : "Steady persistence energy window."}
                 </p>
               </div>
             </div>
@@ -612,17 +626,17 @@ export default function MuhuratPage() {
               <div className="p-3 bg-stone-50 rounded-xl border border-stone-200">
                 <span className="text-2xs font-bold text-stone-700 block">{t.yamaghantaLabel}</span>
                 <span className="text-sm font-black text-stone-900">{yamaFormatted}</span>
-                <span className="text-3xs text-stone-500 block">{lang === "bn" ? "নতুন কাজে বর্জনীয়" : "Avoid commencement"}</span>
+                <span className="text-3xs text-stone-500 block">{lang === "bn" ? "নতুন কাজে বর্জনীয়" : lang === "hi" ? "नया काम शुरू न करें" : "Avoid commencement"}</span>
               </div>
               <div className="p-3 bg-amber-50/80 rounded-xl border border-amber-200">
                 <span className="text-2xs font-bold text-amber-800 block">{t.vijayaLabel}</span>
                 <span className="text-sm font-black text-amber-950">{vijayaFormatted}</span>
-                <span className="text-3xs text-amber-700 block">{lang === "bn" ? "মামলা ও চ্যালেঞ্জে বিজয়" : "Triumph & legal resolution"}</span>
+                <span className="text-3xs text-amber-700 block">{lang === "bn" ? "মামলা ও চ্যালেঞ্জে বিজয়" : lang === "hi" ? "विवाद और प्रतियोगिता में विजय" : "Triumph & legal resolution"}</span>
               </div>
               <div className="p-3 bg-rose-50/60 rounded-xl border border-rose-200">
                 <span className="text-2xs font-bold text-rose-800 block">{t.godhuliLabel}</span>
                 <span className="text-sm font-black text-rose-950">{godhuliFormatted}</span>
-                <span className="text-3xs text-rose-700 block">{lang === "bn" ? "সন্ধ্যা আরতি ও শুভ লগ্ন" : "Twilight sanctification"}</span>
+                <span className="text-3xs text-rose-700 block">{lang === "bn" ? "সন্ধ্যা আরতি ও শুভ লগ্ন" : lang === "hi" ? "संध्या आरती और शुभ लग्न" : "Twilight sanctification"}</span>
               </div>
             </div>
           </div>
@@ -639,7 +653,7 @@ export default function MuhuratPage() {
                 : "bg-white text-stone-700 border border-stone-200 hover:border-amber-400"
             }`}
           >
-            {lang === "bn" ? "শুভ সংস্কার মুহূর্ত (৮টি ক্যানন)" : "Milestone Muhurats"}
+            {lang === "bn" ? "শুভ সংস্কার মুহূর্ত (৮টি ক্যানন)" : lang === "hi" ? "शुभ संस्कार मुहूर्त" : "Milestone Muhurats"}
           </button>
 
           <button
@@ -651,7 +665,7 @@ export default function MuhuratPage() {
                 : "bg-white text-stone-700 border border-stone-200 hover:border-amber-400"
             }`}
           >
-            {lang === "bn" ? "১৬ বৈদিক চোগড়িয়া চক্র" : "16 Choghadiya Cycle"}
+            {lang === "bn" ? "১৬ বৈদিক চোগড়িয়া চক্র" : lang === "hi" ? "16 चौघड़िया" : "16 Choghadiya Cycle"}
           </button>
 
           <button
@@ -663,7 +677,7 @@ export default function MuhuratPage() {
                 : "bg-white text-stone-700 border border-stone-200 hover:border-amber-400"
             }`}
           >
-            {lang === "bn" ? "২৪ গ্রহের হোরা কাল" : "24 Planetary Horas"}
+            {lang === "bn" ? "২৪ গ্রহের হোরা কাল" : lang === "hi" ? "24 ग्रह होरा" : "24 Planetary Horas"}
           </button>
         </section>
 
@@ -696,7 +710,9 @@ export default function MuhuratPage() {
               {filteredMuhurats.map((m) => {
                 const Clipart = m.clipart;
                 const apiMilestone = apiData?.milestone_muhurats?.find((item: MuhuratMilestoneItemData) => item.id === m.id);
-                const compat = apiMilestone?.today_compatibility || "Favorable";
+                const compat = apiMilestone?.today_compatibility;
+              // The page's own lists are English; the backend sends them in the chosen language.
+              const rule = (own: string, sent?: string) => sent || (lang !== "en" && isMuhuratLoading ? "…" : own);
 
                 return (
                   <div
@@ -720,13 +736,17 @@ export default function MuhuratPage() {
                           >
                             {m.deckTitle[lang]}
                           </span>
-                          <span className={`text-3xs font-bold px-2 py-0.5 rounded-full ${
+                          {compat && (
+                          <span className={`text-3xs font-bold px-2 py-0.5 rounded-full border ${
                             compat === "Favorable"
-                              ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                              : "bg-amber-100 text-amber-900 border border-amber-300"
+                              ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                              : compat === "Avoid"
+                              ? "bg-rose-100 text-rose-800 border-rose-300"
+                              : "bg-amber-100 text-amber-900 border-amber-300"
                           }`}>
-                            {compat === "Favorable" ? (lang === "bn" ? "আজ শুভ" : "Favorable Today") : (lang === "bn" ? "মধ্যম শুভ" : "Moderate")}
+                            {t.today[compat]}
                           </span>
+                        )}
                         </div>
                         <h3 className="font-serif text-xl sm:text-2xl font-bold text-stone-900 group-hover:text-amber-900 transition-colors">
                           {m.name[lang]}
@@ -754,18 +774,18 @@ export default function MuhuratPage() {
                           {t.nakshatraTitle}
                         </span>
                         <p className="text-stone-700 leading-relaxed bg-stone-50 rounded-xl p-2.5 border border-stone-200/80 text-2xs">
-                          {m.bestNakshatras}
+                          {rule(m.bestNakshatras, apiMilestone?.best_nakshatras)}
                         </p>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                         <div className="bg-stone-50/80 rounded-xl p-2.5 border border-stone-200/70">
                           <span className="font-bold text-stone-800 text-2xs block">{t.tithiTitle}</span>
-                          <span className="text-2xs text-stone-600">{m.bestTithis}</span>
+                          <span className="text-2xs text-stone-600">{rule(m.bestTithis, apiMilestone?.best_tithis)}</span>
                         </div>
                         <div className="bg-stone-50/80 rounded-xl p-2.5 border border-stone-200/70">
                           <span className="font-bold text-stone-800 text-2xs block">{t.choghadiyaTitle}</span>
-                          <span className="text-2xs text-amber-800 font-semibold">{m.bestChoghadiya}</span>
+                          <span className="text-2xs text-amber-800 font-semibold">{rule(m.bestChoghadiya, apiMilestone?.best_choghadiya)}</span>
                         </div>
                       </div>
 
@@ -775,7 +795,7 @@ export default function MuhuratPage() {
                         <div>
                           <span className="font-bold text-2xs block">{t.cautionTitle}</span>
                           <p className="text-2xs text-rose-800/90 leading-snug mt-0.5">
-                            {m.caution}
+                            {rule(m.caution, apiMilestone?.caution)}
                           </p>
                         </div>
                       </div>
@@ -785,7 +805,7 @@ export default function MuhuratPage() {
                     <div className="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between text-2xs text-stone-500">
                       <div className="flex items-center gap-1.5 font-medium italic">
                         <BookOpen className="size-3 text-amber-600" />
-                        <span>{m.scriptureRef}</span>
+                        <span>{rule(m.scriptureRef, apiMilestone?.scripture_ref)}</span>
                       </div>
 
                       <Link
@@ -817,7 +837,7 @@ export default function MuhuratPage() {
                 }`}
               >
                 <Sun className="size-4" />
-                <span>{lang === "bn" ? "দিবা চোগড়িয়া (সূর্যোদয় থেকে সূর্যাস্ত)" : "Day Choghadiya (8 Slots)"}</span>
+                <span>{lang === "bn" ? "দিবা চোগড়িয়া (সূর্যোদয় থেকে সূর্যাস্ত)" : lang === "hi" ? "दिन का चौघड़िया (सूर्योदय से सूर्यास्त)" : "Day Choghadiya (8 Slots)"}</span>
               </button>
 
               <button
@@ -830,7 +850,7 @@ export default function MuhuratPage() {
                 }`}
               >
                 <Moon className="size-4" />
-                <span>{lang === "bn" ? "রাত্রি চোগড়িয়া (সূর্যাস্ত থেকে সূর্যোদয়)" : "Night Choghadiya (8 Slots)"}</span>
+                <span>{lang === "bn" ? "রাত্রি চোগড়িয়া (সূর্যাস্ত থেকে সূর্যোদয়)" : lang === "hi" ? "रात का चौघड़िया (सूर्यास्त से सूर्योदय)" : "Night Choghadiya (8 Slots)"}</span>
               </button>
             </div>
 
@@ -854,12 +874,12 @@ export default function MuhuratPage() {
                   >
                     {slot.is_active && (
                       <span className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-amber-600 text-white text-4xs font-black uppercase tracking-wider animate-pulse">
-                        {lang === "bn" ? "চলমান মুহূর্ত" : "ACTIVE NOW"}
+                        {lang === "bn" ? "চলমান মুহূর্ত" : lang === "hi" ? "अभी चल रहा है" : "ACTIVE NOW"}
                       </span>
                     )}
 
                     <span className="text-3xs font-bold text-stone-500 uppercase tracking-wider block">
-                      Slot #{slot.slot_index} · <PlanetText>{slot.ruling_planet}</PlanetText>
+                      {pick(lang, "Slot", "ভাগ", "भाग")} {slot.slot_index} · <PlanetText>{translatePlanetName(slot.ruling_planet, lang)}</PlanetText>
                     </span>
 
                     <h4 className="font-cinzel font-black text-lg text-stone-900 mt-1">
@@ -886,7 +906,7 @@ export default function MuhuratPage() {
             <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 text-xs text-amber-900 text-center max-w-2xl mx-auto">
               {lang === "bn"
                 ? "হোরা হলো প্রাচীন কালডিয়ান ক্রমে বিন্যস্ত গ্রহের ২৪ ঘণ্টার প্রভাববলয়। প্রতিটি নির্দিষ্ট শুভ কর্মের জন্য নির্দিষ্ট গ্রহের হোরা নির্বাচিত হয়।"
-                : "Planetary Horas follow the ancient Chaldean celestial order, dividing the 24-hour cycle into 1-hour ruling planetary influences."}
+                : lang === "hi" ? "होरा में दिन-रात के 24 भाग होते हैं और हर भाग का एक स्वामी ग्रह होता है। काम के अनुसार सही ग्रह की होरा चुनें।" : "Planetary Horas follow the ancient Chaldean celestial order, dividing the 24-hour cycle into 1-hour ruling planetary influences."}
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -903,7 +923,7 @@ export default function MuhuratPage() {
                     {h.start_time} – {h.end_time}
                   </span>
                   <span className="font-cinzel font-black text-base text-amber-950 mt-1 block">
-                    <PlanetText>{h.lord}</PlanetText>
+                    <PlanetText>{translatePlanetName(h.lord, lang)}</PlanetText>
                   </span>
                   <span className="text-4xs font-bold text-amber-800 line-clamp-2">
                     {h.nature}
@@ -929,7 +949,7 @@ export default function MuhuratPage() {
             <p className="text-sm text-amber-100 max-w-xl">
               {lang === "bn"
                 ? "আমাদের যাচাইকৃত অভিজ্ঞ বৈদিক জ্যোতিষীদের সাথে লাইভ কল বা চ্যাটে কথা বলে আপনার জন্মলগ্নের সাথে নিখুঁত মুহূর্ত নির্ধারণ করুন।"
-                : "Talk to verified senior Vedic astrologers over live call or chat to pinpoint the exact auspicious second tailored to your birth chart."}
+                : lang === "hi" ? "हमारे सत्यापित ज्योतिषियों से कॉल या चैट पर बात करें और अपनी जन्म कुंडली के अनुसार सही मुहूर्त जानें।" : "Talk to verified senior Vedic astrologers over live call or chat to pinpoint the exact auspicious second tailored to your birth chart."}
             </p>
           </div>
 

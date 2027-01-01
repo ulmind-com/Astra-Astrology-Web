@@ -15,6 +15,7 @@ import { Button } from "@/components/ui";
 import { numerologyApi } from "@/lib/api";
 import type { MobileCorrectionResponse } from "@/types/numerology";
 import type { AstrologyLanguage } from "@/types";
+import { pick } from "@/lib/pick-language";
 
 const UI_COPY = {
   en: {
@@ -166,13 +167,13 @@ export function MobileCorrectionSection({
             onChange={(e) => setTargetGoal(e.target.value)}
             className="w-full rounded-xl border border-border/80 bg-surface px-3 py-2 text-sm text-foreground focus:border-brand-500 focus:outline-none"
           >
-            <option value="general">All-Round Luck (1/3/5/6)</option>
-            <option value="wealth">Wealth &amp; Money Flow</option>
-            <option value="business">Business Growth</option>
-            <option value="career">Job / Govt / Authority</option>
-            <option value="marriage">Marriage &amp; Relationship</option>
-            <option value="foreign">Foreign Travel / PR</option>
-            <option value="education">Education &amp; Advisory</option>
+            <option value="general">{pick(language, "All-Round Luck (1/3/5/6)", "সার্বিক সৌভাগ্য (1/3/5/6)", "समग्र सौभाग्य (1/3/5/6)")}</option>
+            <option value="wealth">{pick(language, "Wealth & Money Flow", "অর্থ ও আয়", "धन और आय")}</option>
+            <option value="business">{pick(language, "Business Growth", "ব্যবসার বৃদ্ধি", "व्यापार में वृद्धि")}</option>
+            <option value="career">{pick(language, "Job / Govt / Authority", "চাকরি / সরকারি / পদমর্যাদা", "नौकरी / सरकारी / पद")}</option>
+            <option value="marriage">{pick(language, "Marriage & Relationship", "বিবাহ ও সম্পর্ক", "विवाह और संबंध")}</option>
+            <option value="foreign">{pick(language, "Foreign Travel / PR", "বিদেশ যাত্রা / স্থায়ী বসবাস", "विदेश यात्रा / स्थायी निवास")}</option>
+            <option value="education">{pick(language, "Education & Advisory", "শিক্ষা ও পরামর্শ", "शिक्षा और सलाह")}</option>
           </select>
         </div>
         <div>
@@ -182,13 +183,13 @@ export function MobileCorrectionSection({
             onChange={(e) => setProfession(e.target.value)}
             className="w-full rounded-xl border border-border/80 bg-surface px-3 py-2 text-sm text-foreground focus:border-brand-500 focus:outline-none"
           >
-            <option value="business">Business / Trading</option>
-            <option value="it">IT / Software / Engineer</option>
-            <option value="finance">Finance / Banking</option>
-            <option value="medicine">Medical / Pharma / Healing</option>
-            <option value="real_estate">Real Estate / Builders</option>
-            <option value="education">Teaching / Consultant</option>
-            <option value="luxury">Media / Luxury / Events</option>
+            <option value="business">{pick(language, "Business / Trading", "ব্যবসা / বাণিজ্য", "व्यापार / ट्रेडिंग")}</option>
+            <option value="it">{pick(language, "IT / Software / Engineer", "আইটি / সফটওয়্যার / ইঞ্জিনিয়ার", "आईटी / सॉफ़्टवेयर / इंजीनियर")}</option>
+            <option value="finance">{pick(language, "Finance / Banking", "ফিন্যান্স / ব্যাংকিং", "वित्त / बैंकिंग")}</option>
+            <option value="medicine">{pick(language, "Medical / Pharma / Healing", "চিকিৎসা / ওষুধ / নিরাময়", "चिकित्सा / फ़ार्मा / हीलिंग")}</option>
+            <option value="real_estate">{pick(language, "Real Estate / Builders", "রিয়েল এস্টেট / নির্মাণ", "रियल एस्टेट / निर्माण")}</option>
+            <option value="education">{pick(language, "Teaching / Consultant", "শিক্ষকতা / পরামর্শদাতা", "शिक्षण / सलाहकार")}</option>
+            <option value="luxury">{pick(language, "Media / Luxury / Events", "মিডিয়া / বিলাসপণ্য / ইভেন্ট", "मीडिया / लग्ज़री / इवेंट")}</option>
           </select>
         </div>
         <Button onClick={handleRun} disabled={loading} className="w-full gap-2 font-bold">

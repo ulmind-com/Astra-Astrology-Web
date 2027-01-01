@@ -408,7 +408,7 @@ export default function FreeReadingsPage() {
                 <p className="text-xs text-stone-600 mt-0.5">
                   {language === "bn"
                     ? "সমস্ত গ্রহের ডিগ্রি, তিথি ও নক্ষত্র আন্তর্জাতিক মান অনুযায়ী সেকেন্ডের নির্ভুলতায় নির্ণীত।"
-                    : "Every planetary position, tithi and nakshatra is computed with sub-arcsecond accuracy."}
+                    : language === "hi" ? "हर ग्रह की स्थिति, तिथि और नक्षत्र की गणना बहुत बारीकी से की जाती है।" : "Every planetary position, tithi and nakshatra is computed with sub-arcsecond accuracy."}
                 </p>
               </div>
             </div>

@@ -26,6 +26,7 @@ import { astrologerApi, userApi } from "@/lib/api";
 import { ApiError } from "@/lib/api/client";
 import { GENDER_LABELS, MARITAL_LABELS, type Gender, type MaritalStatus } from "@/types";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { pick } from "@/lib/pick-language";
 
 export default function ProfilePage() {
   const { data: profile, isLoading, error } = useProfile();
@@ -205,7 +206,7 @@ export default function ProfilePage() {
           </div>
           <div>
             <h3 className="font-bold text-sm text-stone-900 flex items-center gap-2">
-              <span>{language === "bn" ? "প্রতিকার সামগ্রী ও লাইভ ট্র্যাকার" : "Remedy Orders & Live Vedic Tracker"}</span>
+              <span>{language === "bn" ? "প্রতিকার সামগ্রী ও লাইভ ট্র্যাকার" : language === "hi" ? "उपाय सामग्री के ऑर्डर और लाइव ट्रैकर" : "Remedy Orders & Live Vedic Tracker"}</span>
               <span className="text-3xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
                 ● LIVE
               </span>
@@ -213,7 +214,7 @@ export default function ProfilePage() {
             <p className="text-xs text-stone-500">
               {language === "bn"
                 ? "কাশীর বিশ্বনাথ ঘাটে সংকল্পের অগ্রগতি ও এয়ার কার্গো ডেলিভারি ট্র্যাক করুন"
-                : "Track Kashi Vishwanath Pran-Pratishtha, express air cargo & doorstep delivery"}
+                : language === "hi" ? "संकल्प की प्रगति और डिलीवरी ट्रैक करें" : "Track Kashi Vishwanath Pran-Pratishtha, express air cargo & doorstep delivery"}
             </p>
           </div>
         </div>
@@ -222,7 +223,7 @@ export default function ProfilePage() {
           href="/account/orders"
           className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-all shadow-xs shrink-0"
         >
-          <span>{language === "bn" ? "আমার অর্ডার দেখুন" : "Track My Orders"}</span>
+          <span>{language === "bn" ? "আমার অর্ডার দেখুন" : language === "hi" ? "मेरे ऑर्डर देखें" : "Track My Orders"}</span>
           <ArrowRight className="size-3.5" />
         </Link>
       </div>
@@ -269,7 +270,7 @@ export default function ProfilePage() {
             </div>
             <div>
               <h3 className="font-bold text-sm text-stone-900 flex items-center gap-2">
-                <span>{language === "bn" ? "অবরুদ্ধ ক্লায়েন্টদের তালিকা" : "Blocked Seekers & Blacklist"}</span>
+                <span>{language === "bn" ? "অবরুদ্ধ ক্লায়েন্টদের তালিকা" : language === "hi" ? "ब्लॉक किए गए ग्राहकों की सूची" : "Blocked Seekers & Blacklist"}</span>
                 <span className="text-3xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-800 border border-red-300">
                   Trust & Safety
                 </span>
@@ -277,7 +278,7 @@ export default function ProfilePage() {
               <p className="text-xs text-stone-500">
                 {language === "bn"
                   ? "যেসব ক্লায়েন্টকে আপনি অশালীন আচরণের জন্য রেড-ফ্ল্যাগ বা অবরুদ্ধ করেছেন তাদের পরিচালনা করুন"
-                  : "Review seekers blocked from scheduling with you or unblock mistakenly flagged accounts"}
+                  : language === "hi" ? "जिन ग्राहकों को आपने ब्लॉक किया है उन्हें देखें, या गलती से ब्लॉक हुए लोगों को अनब्लॉक करें" : "Review seekers blocked from scheduling with you or unblock mistakenly flagged accounts"}
               </p>
             </div>
           </div>
@@ -286,7 +287,7 @@ export default function ProfilePage() {
             href="/account/appointments?tab=blacklist"
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-xs shrink-0"
           >
-            <span>{language === "bn" ? "ব্ল্যাকলিস্ট দেখুন" : "Manage Blacklist"}</span>
+            <span>{language === "bn" ? "ব্ল্যাকলিস্ট দেখুন" : language === "hi" ? "सूची देखें" : "Manage Blacklist"}</span>
             <ArrowRight className="size-3.5" />
           </Link>
         </div>
@@ -298,7 +299,7 @@ export default function ProfilePage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <ImageIcon className="size-4 text-amber-600" />
-              <span>{language === "bn" ? "ডিরেক্টরি কার্ড ব্যানার" : "Astrologer Directory Card Banner"}</span>
+              <span>{language === "bn" ? "ডিরেক্টরি কার্ড ব্যানার" : language === "hi" ? "ज्योतिषी सूची का कार्ड बैनर" : "Astrologer Directory Card Banner"}</span>
             </CardTitle>
           </CardHeader>
           <CardBody className="space-y-4">
@@ -315,7 +316,7 @@ export default function ProfilePage() {
               <div className="flex h-24 items-center justify-center rounded-2xl border border-dashed border-border bg-surface-muted text-xs text-muted-foreground">
                 {language === "bn"
                   ? "এখনও কোনো কাস্টম কার্ড ব্যানার আপলোড করা হয়নি"
-                  : "No custom card banner uploaded yet (using celestial gradient fallback)"}
+                  : language === "hi" ? "अभी कोई कार्ड बैनर अपलोड नहीं किया गया है" : "No custom card banner uploaded yet (using celestial gradient fallback)"}
               </div>
             )}
 
@@ -563,13 +564,10 @@ function LanguagePreferenceCard() {
             </div>
             <div>
               <CardTitle className="text-base sm:text-lg flex items-center gap-2">
-                Preferred Language
-                <span className="text-xs font-normal text-muted-foreground hidden sm:inline">
-                  (পছন্দের ভাষা / पसंदीदा भाषा)
-                </span>
+                {pick(language, "Preferred Language", "পছন্দের ভাষা", "पसंदीदा भाषा")}
               </CardTitle>
               <p className="text-xs text-muted-foreground mt-0.5">
-                All 12 astrology tools, readings, charts, and reports will automatically load in this language.
+                {pick(language, "All astrology tools, readings, charts and reports will open in this language.", "সব জ্যোতিষ টুল, ফলাফল, ছক ও রিপোর্ট এই ভাষায় খুলবে।", "सभी ज्योतिष टूल, फलादेश, चार्ट और रिपोर्ट इसी भाषा में खुलेंगे।")}
               </p>
             </div>
           </div>

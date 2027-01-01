@@ -71,6 +71,25 @@ import { NUMEROLOGY_I18N } from "@/lib/numerology-translations";
 import { cn } from "@/lib/utils";
 import type { NumerologyCalculateResponse } from "@/types/numerology";
 import type { AstrologyLanguage } from "@/types";
+import { pick } from "@/lib/pick-language";
+
+/** The backend sends rule titles in English and Bangla only. */
+const SUTRA_TITLE_HI: Record<string, string> = {
+  "The Cut/Scar Mark Sutra": "चोट और निशान का सूत्र",
+  "The Clairvoyance / 6th Sense Sutra": "छठी इंद्रिय और पूर्वाभास का सूत्र",
+  "The Afflicted Mercury Spelling Alert": "कमज़ोर बुध और नाम की स्पेलिंग की सावधानी",
+  "The Multiple Nicknames Energy Dissipation Curse": "कई उपनाम और करियर में देरी का सूत्र",
+  "The Gastro-Neurological Stress Axis": "पाचन और तनाव का सूत्र",
+  "The Postural Immobility Trap": "बैठने की मुद्रा और रीढ़ का सूत्र",
+  "The Artificial Venus Inflation Trap": "कमज़ोर शुक्र और नाम में बढ़ाए गए स्वर का सूत्र",
+  "The Ergonomic Strain Axis": "कंधे और पीठ की थकान का सूत्र",
+  "Birth Date 11 Parental Karma": "11 तारीख का जन्म और पिता से जुड़ा सूत्र",
+  "Birth Date 22 Parental Karma": "22 तारीख का जन्म और माता से जुड़ा सूत्र",
+  "Vowel-Initial Two-Consonant Blockage": "स्वर से शुरू नाम और करियर में बदलाव का सूत्र",
+  "The Unsolicited Wisdom Curse": "बिना माँगी सलाह का सूत्र",
+  "Vowel-Initial Sudden Rise Law": "स्वर से शुरू नाम और अचानक उन्नति का सूत्र",
+  "The Family Burden Axis": "परिवार की ज़िम्मेदारी का सूत्र",
+};
 
 function calculateMulankBhagyank(dob: string): { mulank: number; bhagyank: number } {
   if (!dob) return { mulank: 1, bhagyank: 1 };
@@ -162,7 +181,7 @@ export default function NumerologyPage() {
   const handleCalculate = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !birthDate) {
-      toast.error(language === "bn" ? "অনুগ্রহ করে পূর্ণ নাম ও জন্মতারিখ প্রদান করুন" : "Please provide full name and birth date");
+      toast.error(language === "bn" ? "অনুগ্রহ করে পূর্ণ নাম ও জন্মতারিখ প্রদান করুন" : language === "hi" ? "कृपया पूरा नाम और जन्म तिथि भरें" : "Please provide full name and birth date");
       return;
     }
 
@@ -170,7 +189,7 @@ export default function NumerologyPage() {
       toast.error(
         language === "bn"
           ? "নিউমারোলজি ফিচারটি বর্তমানে অ্যাডমিন দ্বারা বন্ধ রয়েছে।"
-          : "Numerology feature is temporarily unavailable.",
+          : language === "hi" ? "अंकशास्त्र सुविधा अभी उपलब्ध नहीं है।" : "Numerology feature is temporarily unavailable.",
       );
       return;
     }
@@ -204,13 +223,13 @@ export default function NumerologyPage() {
           toast.success(
             language === "bn"
               ? `${res.coins_spent} কয়েন ব্যালেন্স থেকে কাটা হয়েছে`
-              : `${res.coins_spent} coins deducted from wallet`,
+              : language === "hi" ? `वॉलेट से ${res.coins_spent} कॉइन काटे गए` : `${res.coins_spent} coins deducted from wallet`,
           );
         }
         toast.success(
           language === "bn"
             ? "বৈদিক ও চ্যালডিয়ান নিউমারোলজি গণনা সফলভাবে সম্পন্ন হয়েছে!"
-            : "Vedic Numerology calculated successfully!",
+            : language === "hi" ? "अंकशास्त्र की गणना पूरी हो गई!" : "Vedic Numerology calculated successfully!",
         );
       }
     } catch (err: any) {
@@ -255,10 +274,10 @@ export default function NumerologyPage() {
         if (res.coins_spent && res.coins_spent > 0) {
           refreshWallet();
           toast.success(
-            language === "bn" ? `${res.coins_spent} কয়েন ব্যালেন্স থেকে কাটা হয়েছে` : `${res.coins_spent} coins deducted`,
+            language === "bn" ? `${res.coins_spent} কয়েন ব্যালেন্স থেকে কাটা হয়েছে` : language === "hi" ? `${res.coins_spent} कॉइन काटे गए` : `${res.coins_spent} coins deducted`,
           );
         } else {
-          toast.success(language === "bn" ? "সম্পূর্ণ নিউমারোলজি আনলক হয়েছে!" : "Full Numerology unlocked!");
+          toast.success(language === "bn" ? "সম্পূর্ণ নিউমারোলজি আনলক হয়েছে!" : language === "hi" ? "पूरा अंकशास्त्र अनलॉक हो गया!" : "Full Numerology unlocked!");
         }
       } catch (err: any) {
         if (err?.code === "insufficient_coins") {
@@ -308,7 +327,7 @@ export default function NumerologyPage() {
         a.remove();
         window.URL.revokeObjectURL(url);
         if (pdfCoins > 0) refreshWallet();
-        toast.success(language === "bn" ? "নিউমারোলজি PDF ডাউনলোড হয়েছে!" : "Numerology PDF downloaded!");
+        toast.success(language === "bn" ? "নিউমারোলজি PDF ডাউনলোড হয়েছে!" : language === "hi" ? "अंकशास्त्र PDF डाउनलोड हो गई!" : "Numerology PDF downloaded!");
       } catch (err: any) {
         if (err?.code === "insufficient_coins") {
           savePreviewDraft("numerology", target, "pdf");
@@ -396,7 +415,7 @@ export default function NumerologyPage() {
       );
       router.push(`/ai-astrologer?source=kundli&k=${Date.now()}`);
     } catch {
-      toast.error(language === "bn" ? "AI চ্যাট খুলতে সমস্যা হয়েছে" : "Failed to open AI Astrologer");
+      toast.error(language === "bn" ? "AI চ্যাট খুলতে সমস্যা হয়েছে" : language === "hi" ? "AI ज्योतिषी नहीं खुल सका" : "Failed to open AI Astrologer");
     }
   }, [data, birthDate, fullName, gender, language, router]);
 
@@ -746,11 +765,11 @@ export default function NumerologyPage() {
                       onChange={(e) => setCallingNamesCount(Number(e.target.value))}
                       className="w-full bg-surface border border-border/80 rounded-xl px-3 py-2 text-sm text-foreground focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
                     >
-                      <option value={1}>{language === "bn" ? "১টি (একক নাম)" : "1 (Primary)"}</option>
-                      <option value={2}>{language === "bn" ? "২টি ডাকনাম" : "2 Nicknames"}</option>
-                      <option value={3}>{language === "bn" ? "৩টি ডাকনাম" : "3 Nicknames"}</option>
-                      <option value={4}>{language === "bn" ? "৪টি ডাকনাম" : "4 Nicknames"}</option>
-                      <option value={5}>{language === "bn" ? "৫+ ডাকনাম" : "5+ Nicknames"}</option>
+                      <option value={1}>{language === "bn" ? "১টি (একক নাম)" : language === "hi" ? "1 (मुख्य नाम)" : "1 (Primary)"}</option>
+                      <option value={2}>{language === "bn" ? "২টি ডাকনাম" : language === "hi" ? "2 उपनाम" : "2 Nicknames"}</option>
+                      <option value={3}>{language === "bn" ? "৩টি ডাকনাম" : language === "hi" ? "3 उपनाम" : "3 Nicknames"}</option>
+                      <option value={4}>{language === "bn" ? "৪টি ডাকনাম" : language === "hi" ? "4 उपनाम" : "4 Nicknames"}</option>
+                      <option value={5}>{language === "bn" ? "৫+ ডাকনাম" : language === "hi" ? "5+ उपनाम" : "5+ Nicknames"}</option>
                     </select>
                   </div>
 
@@ -801,7 +820,7 @@ export default function NumerologyPage() {
                       type="text"
                       value={callingNamesInput}
                       onChange={(e) => setCallingNamesInput(e.target.value)}
-                      placeholder={language === "bn" ? "ডাকনাম লিখলে আলাদা কম্পাউন্ড বিচার হবে" : "Separate Chaldean vibration per nickname"}
+                      placeholder={language === "bn" ? "ডাকনাম লিখলে আলাদা কম্পাউন্ড বিচার হবে" : language === "hi" ? "उपनाम लिखने पर हर नाम का अलग विचार होगा" : "Separate Chaldean vibration per nickname"}
                       className="w-full bg-surface border border-border/80 rounded-xl px-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-brand-500"
                     />
                   </div>
@@ -1235,7 +1254,7 @@ export default function NumerologyPage() {
                   <div>
                     <div className="text-xs font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
                       <Volume2 className="size-4 text-brand-600 dark:text-brand-400" />
-                      {t.nameAnalysisTitle} • চ্যালডিয়ান ধ্বনিবিজ্ঞান
+                      {t.nameAnalysisTitle} • {pick(language, "Chaldean sound science", "চ্যালডিয়ান ধ্বনিবিজ্ঞান", "कैल्डियन ध्वनि विज्ञान")}
                     </div>
                     <h3 className="text-2xl font-serif font-black text-foreground mt-1">
                       {data.name_analysis.full_name}
@@ -1280,7 +1299,7 @@ export default function NumerologyPage() {
                     <ShieldAlert className="size-5 text-amber-600 shrink-0 mt-0.5" />
                     <div>
                       <div className="font-bold">
-                        {language === "bn" ? "অসংখ্য ডাকনামের শক্তিক্ষয় সতর্কতা (Multiple Nicknames Warning)" : "Multiple Nicknames Energy Alert"}
+                        {language === "bn" ? "অসংখ্য ডাকনামের শক্তিক্ষয় সতর্কতা (Multiple Nicknames Warning)" : language === "hi" ? "कई उपनामों से जुड़ी सावधानी" : "Multiple Nicknames Energy Alert"}
                       </div>
                       <p className="mt-1 leading-relaxed">
                         {data.name_analysis.calling_names_warning}
@@ -1296,17 +1315,17 @@ export default function NumerologyPage() {
                       <Volume2 className="size-5 text-brand-600 dark:text-brand-400" />
                       <div>
                         <h4 className="text-sm font-bold text-foreground">
-                          {language === "bn" ? "ধ্বনি তরঙ্গ বিজ্ঞান (Acoustic Phonetics)" : "Phonetic Sound Vibrations Engine"}
+                          {language === "bn" ? "ধ্বনি তরঙ্গ বিজ্ঞান (Acoustic Phonetics)" : language === "hi" ? "नाम की ध्वनि का विश्लेषण" : "Phonetic Sound Vibrations Engine"}
                         </h4>
                         <p className="text-2xs text-muted-foreground">
-                          {language === "bn" ? "শাস্ত্রীয় শুভ ধ্বনি (Victory/Wealth) ও অশুভ ধ্বনি (Loss/Conflict) স্ক্যানিং" : "Binary Auspicious vs Inauspicious Phonemes Scan"}
+                          {language === "bn" ? "শাস্ত্রীয় শুভ ধ্বনি (Victory/Wealth) ও অশুভ ধ্বনি (Loss/Conflict) স্ক্যানিং" : language === "hi" ? "नाम की शुभ और अशुभ ध्वनियों की जाँच" : "Binary Auspicious vs Inauspicious Phonemes Scan"}
                         </p>
                       </div>
                     </div>
                     {data.name_analysis.sound_vibration_score !== undefined && (
                       <div className="flex items-center gap-2 bg-surface px-3 py-1.5 rounded-lg border border-border/70 text-xs font-bold text-foreground">
                         <Activity className="size-3.5 text-brand-600" />
-                        <span>তরঙ্গ স্কোর: {data.name_analysis.sound_vibration_score}/100</span>
+                        <span>{pick(language, "Sound score:", "তরঙ্গ স্কোর:", "ध्वनि स्कोर:")} {data.name_analysis.sound_vibration_score}/100</span>
                       </div>
                     )}
                   </div>
@@ -1316,14 +1335,14 @@ export default function NumerologyPage() {
                     <div className="space-y-2">
                       <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1.5">
                         <CheckCircle2 className="size-4" />
-                        {language === "bn" ? "শনাক্তকৃত শুভ বিজয় ও ঐশ্বর্য ধ্বনি (Auspicious Good Sounds):" : "Auspicious Sounds Detected:"}
+                        {language === "bn" ? "শনাক্তকৃত শুভ বিজয় ও ঐশ্বর্য ধ্বনি (Auspicious Good Sounds):" : language === "hi" ? "मिली हुई शुभ ध्वनियाँ:" : "Auspicious Sounds Detected:"}
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {data.name_analysis.auspicious_sounds.map((sound, idx) => (
                           <div key={idx} className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs space-y-1">
                             <div className="flex items-center justify-between">
                               <span className="font-mono font-black text-sm text-emerald-700 dark:text-emerald-300">
-                                '{sound.cluster}' ধ্বনি
+                                '{sound.cluster}' {pick(language, "sound", "ধ্বনি", "ध्वनि")}
                               </span>
                               <span className="text-3xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 font-semibold">
                                 {sound.category}
@@ -1343,24 +1362,24 @@ export default function NumerologyPage() {
                     <div className="space-y-2 pt-2">
                       <div className="text-xs font-bold text-red-600 dark:text-red-400 flex items-center gap-1.5">
                         <ShieldAlert className="size-4" />
-                        {language === "bn" ? "শনাক্তকৃত অশুভ ধ্বনি ও প্রতিকার (Inauspicious Bad Sounds):" : "Inauspicious Sounds & Hazards:"}
+                        {language === "bn" ? "শনাক্তকৃত অশুভ ধ্বনি ও প্রতিকার (Inauspicious Bad Sounds):" : language === "hi" ? "मिली हुई अशुभ ध्वनियाँ और उपाय:" : "Inauspicious Sounds & Hazards:"}
                       </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {data.name_analysis.inauspicious_sounds.map((sound, idx) => (
                           <div key={idx} className="p-3 bg-red-500/10 border border-red-500/30 rounded-xl text-xs space-y-1.5">
                             <div className="flex items-center justify-between">
                               <span className="font-mono font-black text-sm text-red-700 dark:text-red-300">
-                                '{sound.cluster}' ধ্বনি
+                                '{sound.cluster}' {pick(language, "sound", "ধ্বনি", "ध्वनि")}
                               </span>
                               <span className="text-3xs px-2 py-0.5 rounded-full bg-red-500/20 text-red-800 dark:text-red-200 font-semibold">
                                 {sound.category}
                               </span>
                             </div>
                             <p className="text-2xs text-red-950 dark:text-red-200 leading-relaxed">
-                              <strong className="text-red-700 dark:text-red-400">ক্ষতিকর প্রভাব:</strong> {sound.hazard}
+                              <strong className="text-red-700 dark:text-red-400">{pick(language, "Effect:", "ক্ষতিকর প্রভাব:", "प्रभाव:")}</strong> {sound.hazard}
                             </p>
                             <p className="text-2xs text-foreground-muted leading-relaxed">
-                              <strong className="text-emerald-700 dark:text-emerald-400">প্রতিকার:</strong> {sound.remedy}
+                              <strong className="text-emerald-700 dark:text-emerald-400">{pick(language, "Remedy:", "প্রতিকার:", "उपाय:")}</strong> {sound.remedy}
                             </p>
                           </div>
                         ))}
@@ -1369,7 +1388,7 @@ export default function NumerologyPage() {
                   ) : (
                     <div className="p-3 bg-emerald-500/5 border border-emerald-500/20 rounded-xl text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
                       <ShieldCheck className="size-4 text-emerald-600 shrink-0" />
-                      <span>{language === "bn" ? "নামের মধ্যে কোনো ক্ষতিকর শূন্যতা বা সংঘাতের অশুভ ধ্বনি পাওয়া যায়নি।" : "No inauspicious negative syllables detected in name."}</span>
+                      <span>{language === "bn" ? "নামের মধ্যে কোনো ক্ষতিকর শূন্যতা বা সংঘাতের অশুভ ধ্বনি পাওয়া যায়নি।" : language === "hi" ? "नाम में कोई अशुभ ध्वनि नहीं मिली।" : "No inauspicious negative syllables detected in name."}</span>
                     </div>
                   )}
                 </div>
@@ -1379,7 +1398,7 @@ export default function NumerologyPage() {
                   <div className="space-y-3">
                     <h4 className="text-xs font-bold text-foreground uppercase tracking-wider flex items-center gap-1.5">
                       <Sparkles className="size-4 text-brand-600" />
-                      {language === "bn" ? "সক্রিয় শাস্ত্রীয় সমন্বয় সূত্র (Active Master Sutras)" : "Active Cross-System Synthesis Sutras"}
+                      {language === "bn" ? "সক্রিয় শাস্ত্রীয় সমন্বয় সূত্র (Active Master Sutras)" : language === "hi" ? "सक्रिय समन्वय सूत्र" : "Active Cross-System Synthesis Sutras"}
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {data.name_analysis.active_sutras.map((sutra, idx) => (
@@ -1395,20 +1414,17 @@ export default function NumerologyPage() {
                         >
                           <div className="flex items-center justify-between gap-2 border-b border-border/60 pb-1.5">
                             <span className="font-bold text-xs">
-                              {sutra.title_bn || sutra.title}
+                              {pick(language, sutra.title, sutra.title_bn || sutra.title, SUTRA_TITLE_HI[sutra.title] ?? sutra.title)}
                             </span>
                             <span className="text-3xs px-2 py-0.5 rounded-full bg-surface border border-border/70 font-semibold shrink-0">
-                              সূত্র #{sutra.sutra_id}
+                              {pick(language, "Sutra", "সূত্র", "सूत्र")} #{sutra.sutra_id}
                             </span>
                           </div>
-                          <p className="text-2xs italic text-muted-foreground">
-                            "{sutra.hindi_sutra}"
-                          </p>
                           <p className="text-2xs leading-relaxed">
-                            {sutra.bengali_sutra}
+                            {pick(language, sutra.english_sutra, sutra.bengali_sutra, sutra.hindi_sutra)}
                           </p>
                           <div className="pt-1 border-t border-border/50 text-2xs text-foreground-muted">
-                            <strong className="text-brand-600 dark:text-brand-400">বাস্তবায়ন নির্দেশিকা: </strong>
+                            <strong className="text-brand-600 dark:text-brand-400">{pick(language, "What to do: ", "কী করবেন: ", "क्या करें: ")}</strong>
                             {sutra.actionable_guidance}
                           </div>
                         </div>
@@ -1427,7 +1443,7 @@ export default function NumerologyPage() {
                         </div>
                         <div>
                           <h4 className="text-sm font-bold text-foreground">
-                            {language === "bn" ? `আদ্যক্ষর '${data.name_analysis.first_letter_profile.letter}' এর রূপ ও বাস্তু নির্দেশ` : `Initial '${data.name_analysis.first_letter_profile.letter}' Profile & Vastu Rules`}
+                            {language === "bn" ? `আদ্যক্ষর '${data.name_analysis.first_letter_profile.letter}' এর রূপ ও বাস্তু নির্দেশ` : language === "hi" ? `पहले अक्षर '${data.name_analysis.first_letter_profile.letter}' का स्वरूप और वास्तु नियम` : `Initial '${data.name_analysis.first_letter_profile.letter}' Profile & Vastu Rules`}
                           </h4>
                           <p className="text-2xs text-brand-700 dark:text-brand-400 font-semibold">
                             {data.name_analysis.first_letter_profile.archetype_title} • <PlanetText>{data.name_analysis.first_letter_profile.ruling_graha}</PlanetText>
@@ -1435,7 +1451,7 @@ export default function NumerologyPage() {
                         </div>
                       </div>
                       <div className="text-xs font-semibold text-muted-foreground">
-                        উপাদান: {data.name_analysis.first_letter_profile.sound_element} • দিক: {data.name_analysis.first_letter_profile.direction_affinity}
+                        {pick(language, "Element:", "উপাদান:", "तत्व:")} {data.name_analysis.first_letter_profile.sound_element} • {pick(language, "Direction:", "দিক:", "दिशा:")} {data.name_analysis.first_letter_profile.direction_affinity}
                       </div>
                     </div>
 
@@ -1444,7 +1460,7 @@ export default function NumerologyPage() {
                         <div className="p-3 bg-surface-muted/50 border border-border/70 rounded-xl space-y-1">
                           <div className="font-bold text-foreground flex items-center gap-1.5">
                             <Home className="size-3.5 text-brand-600" />
-                            {language === "bn" ? "বাস্তু ও শয়নকক্ষ সূত্র" : "Vastu Living Space Rule"}
+                            {language === "bn" ? "বাস্তু ও শয়নকক্ষ সূত্র" : language === "hi" ? "वास्तु और शयनकक्ष का नियम" : "Vastu Living Space Rule"}
                           </div>
                           <p className="text-muted-foreground text-2xs">
                             {data.name_analysis.first_letter_profile.vastu_bedroom_rule}
@@ -1456,7 +1472,7 @@ export default function NumerologyPage() {
                         <div className="p-3 bg-surface-muted/50 border border-border/70 rounded-xl space-y-1">
                           <div className="font-bold text-foreground flex items-center gap-1.5">
                             <Compass className="size-3.5 text-brand-600" />
-                            {language === "bn" ? "বসার অবস্থান ও শারীরিক মুদ্রা" : "Seating Ergonomics & Posture"}
+                            {language === "bn" ? "বসার অবস্থান ও শারীরিক মুদ্রা" : language === "hi" ? "बैठने की दिशा और मुद्रा" : "Seating Ergonomics & Posture"}
                           </div>
                           <p className="text-muted-foreground text-2xs">
                             {data.name_analysis.first_letter_profile.seating_posture_rule}
@@ -1468,7 +1484,7 @@ export default function NumerologyPage() {
                         <div className="p-3 bg-surface-muted/50 border border-border/70 rounded-xl space-y-1">
                           <div className="font-bold text-foreground flex items-center gap-1.5">
                             <HeartPulse className="size-3.5 text-brand-600" />
-                            {language === "bn" ? "স্বাস্থ্য দুর্বলতা ও শারীরিক লক্ষণ" : "Health Vulnerabilities"}
+                            {language === "bn" ? "স্বাস্থ্য দুর্বলতা ও শারীরিক লক্ষণ" : language === "hi" ? "स्वास्थ्य से जुड़े संकेत" : "Health Vulnerabilities"}
                           </div>
                           <p className="text-muted-foreground text-2xs">
                             {data.name_analysis.first_letter_profile.health_tendency}
@@ -1480,7 +1496,7 @@ export default function NumerologyPage() {
                         <div className="p-3 bg-surface-muted/50 border border-border/70 rounded-xl space-y-1">
                           <div className="font-bold text-foreground flex items-center gap-1.5">
                             <Activity className="size-3.5 text-brand-600" />
-                            {language === "bn" ? "দৈনন্দিন স্বভাব ও অভ্যাস" : "Behavioral Quirks & Micro-Signals"}
+                            {language === "bn" ? "দৈনন্দিন স্বভাব ও অভ্যাস" : language === "hi" ? "रोज़ का स्वभाव और आदतें" : "Behavioral Quirks & Micro-Signals"}
                           </div>
                           <p className="text-muted-foreground text-2xs">
                             {data.name_analysis.first_letter_profile.behavioral_quirks}
@@ -1593,7 +1609,13 @@ export default function NumerologyPage() {
                                 ? "bg-red-500 text-white"
                                 : "bg-surface border border-border/80 text-muted-foreground"
                             }`}>
-                              {p.category}
+                              {p.category === "Good"
+                                ? pick(language, "Good", "শুভ", "शुभ")
+                                : p.category === "Malefic"
+                                ? pick(language, "Malefic", "অশুভ", "अशुभ")
+                                : p.category === "Neutral"
+                                ? pick(language, "Neutral", "সাধারণ", "सामान्य")
+                                : p.category}
                             </span>
                           </div>
                         </div>
@@ -1612,7 +1634,7 @@ export default function NumerologyPage() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {data.mobile_analysis.l_shapes_formed.map((l, idx) => (
                         <div key={idx} className="p-3 bg-surface-muted/40 border border-border/70 rounded-xl text-xs space-y-1">
-                          <div className="font-bold text-brand-700 dark:text-brand-400">L-Shape: {l.shape_code}</div>
+                          <div className="font-bold text-brand-700 dark:text-brand-400">{pick(language, "L-Shape:", "এল-আকৃতি:", "एल-आकृति:")} {l.shape_code}</div>
                           <p className="text-2xs text-muted-foreground">{l.meaning}</p>
                         </div>
                       ))}
@@ -1785,10 +1807,10 @@ export default function NumerologyPage() {
                   <Download className="size-3.5" />
                   <span>
                     {downloadingPdf
-                      ? (language === "bn" ? "তৈরি হচ্ছে..." : "Preparing...")
+                      ? (language === "bn" ? "তৈরি হচ্ছে..." : language === "hi" ? "तैयार हो रही है..." : "Preparing...")
                       : (language === "bn"
                           ? `PDF ডাউনলোড (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)`
-                          : `Download PDF (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)`)}
+                          : language === "hi" ? `PDF डाउनलोड करें (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)` : `Download PDF (${numerologyPdfFeature?.coins ?? data.pdf_coins ?? 50} 🪙)`)}
                   </span>
                 </Button>
                 <Button

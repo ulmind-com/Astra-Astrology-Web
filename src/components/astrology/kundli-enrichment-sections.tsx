@@ -26,6 +26,9 @@ import type {
 } from "@/types/astrology";
 import { PlanetText } from "@/components/astro/planet-text";
 import { UnifiedEventTimingCard } from "@/components/astrology/unified-event-timing-card";
+import { translateRashiName } from "@/lib/kundli-translations";
+
+const STRENGTH_HI: Record<string, string> = { "Very Strong": "बहुत बलवान", Strong: "बलवान", Moderate: "मध्यम", Weak: "कमज़ोर" };
 
 interface Props {
   result: KundliCalculateResult;
@@ -364,13 +367,13 @@ export function KundliEnrichmentSections({
                   }`}
                 >
                   <div className="text-2xs font-bold text-[#6B4E3D]">
-                    H{hs.house_num} · {language === "bn" ? hs.sign_bn || hs.sign_name : hs.sign_name}
+                    H{hs.house_num} · {translateRashiName(hs.sign_name, language)}
                   </div>
                   <div className="text-lg font-extrabold text-[#2D1A10]">
                     {hs.sarvashtakavarga_points}
                   </div>
                   <div className="text-3xs font-semibold text-amber-900">
-                    {language === "bn" ? hs.strength_bn || hs.strength : hs.strength}
+                    {pick(language, hs.strength, hs.strength_bn || hs.strength, STRENGTH_HI[hs.strength] ?? hs.strength)}
                   </div>
                 </div>
               );

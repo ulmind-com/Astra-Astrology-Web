@@ -9,6 +9,7 @@ import { BirthPlaceField, type SelectedPlace } from "@/components/astrology/birt
 import type { AstrologyLanguage, NumerologyOptionsInput, ReportPersonInput } from "@/types";
 
 import { REPORT_COPY, type ReportLang } from "./report-copy";
+import { pick } from "@/lib/pick-language";
 
 export interface PersonDraft {
   name: string;
@@ -585,13 +586,13 @@ export function NumerologyExtraFields({
                 onChange={(e) => set("targetGoal", e.target.value)}
                 className={INPUT}
               >
-                <option value="general">All-Round Balance + Mobile Correction</option>
-                <option value="wealth">Wealth &amp; Money Flow</option>
-                <option value="business">Business Growth</option>
-                <option value="career">Job / Promotion / Govt</option>
-                <option value="marriage">Marriage &amp; Relationships</option>
-                <option value="foreign">Foreign Settlement / Travel</option>
-                <option value="education">Education &amp; Research</option>
+                <option value="general">{pick(lang, "All-Round Balance + Mobile Correction", "সার্বিক ভারসাম্য + মোবাইল সংশোধন", "समग्र संतुलन + मोबाइल सुधार")}</option>
+                <option value="wealth">{pick(lang, "Wealth & Money Flow", "অর্থ ও আয়", "धन और आय")}</option>
+                <option value="business">{pick(lang, "Business Growth", "ব্যবসার বৃদ্ধি", "व्यापार में वृद्धि")}</option>
+                <option value="career">{pick(lang, "Job / Promotion / Govt", "চাকরি / পদোন্নতি / সরকারি", "नौकरी / पदोन्नति / सरकारी")}</option>
+                <option value="marriage">{pick(lang, "Marriage & Relationships", "বিবাহ ও সম্পর্ক", "विवाह और संबंध")}</option>
+                <option value="foreign">{pick(lang, "Foreign Settlement / Travel", "বিদেশে বসবাস / যাত্রা", "विदेश में निवास / यात्रा")}</option>
+                <option value="education">{pick(lang, "Education & Research", "শিক্ষা ও গবেষণা", "शिक्षा और शोध")}</option>
               </select>
             </div>
           </div>
@@ -622,13 +623,13 @@ export function NumerologyExtraFields({
                 className={INPUT}
               >
                 <option value="">—</option>
-                <option value="it">IT / Tech</option>
-                <option value="business">Business / Trade</option>
-                <option value="finance">Finance / Banking</option>
-                <option value="medicine">Healthcare / Medicine</option>
-                <option value="real_estate">Real Estate</option>
-                <option value="luxury">Luxury / Creative</option>
-                <option value="education">Education / Advisory</option>
+                <option value="it">{pick(lang, "IT / Tech", "আইটি / প্রযুক্তি", "आईटी / तकनीक")}</option>
+                <option value="business">{pick(lang, "Business / Trade", "ব্যবসা / বাণিজ্য", "व्यापार / ट्रेड")}</option>
+                <option value="finance">{pick(lang, "Finance / Banking", "ফিন্যান্স / ব্যাংকিং", "वित्त / बैंकिंग")}</option>
+                <option value="medicine">{pick(lang, "Healthcare / Medicine", "স্বাস্থ্যসেবা / চিকিৎসা", "स्वास्थ्य सेवा / चिकित्सा")}</option>
+                <option value="real_estate">{pick(lang, "Real Estate", "রিয়েল এস্টেট", "रियल एस्टेट")}</option>
+                <option value="luxury">{pick(lang, "Luxury / Creative", "বিলাসপণ্য / সৃজনশীল", "लग्ज़री / रचनात्मक")}</option>
+                <option value="education">{pick(lang, "Education / Advisory", "শিক্ষা / পরামর্শ", "शिक्षा / सलाह")}</option>
               </select>
             </div>
           </div>
@@ -658,13 +659,13 @@ export function NumerologyExtraFields({
                 onChange={(e) => set("businessIndustry", e.target.value)}
                 className={INPUT}
               >
-                <option value="technology">Technology & Software</option>
-                <option value="finance">Banking & Finance</option>
-                <option value="luxury_fashion">Luxury, Fashion & Media</option>
-                <option value="real_estate">Real Estate & Construction</option>
-                <option value="health">Healthcare & Wellness</option>
-                <option value="food">Food & Hospitality</option>
-                <option value="education">Education & Coaching</option>
+                <option value="technology">{pick(lang, "Technology & Software", "প্রযুক্তি ও সফটওয়্যার", "तकनीक और सॉफ़्टवेयर")}</option>
+                <option value="finance">{pick(lang, "Banking & Finance", "ব্যাংকিং ও ফিন্যান্স", "बैंकिंग और वित्त")}</option>
+                <option value="luxury_fashion">{pick(lang, "Luxury, Fashion & Media", "বিলাসপণ্য, ফ্যাশন ও মিডিয়া", "लग्ज़री, फ़ैशन और मीडिया")}</option>
+                <option value="real_estate">{pick(lang, "Real Estate & Construction", "রিয়েল এস্টেট ও নির্মাণ", "रियल एस्टेट और निर्माण")}</option>
+                <option value="health">{pick(lang, "Healthcare & Wellness", "স্বাস্থ্য ও সুস্থতা", "स्वास्थ्य और वेलनेस")}</option>
+                <option value="food">{pick(lang, "Food & Hospitality", "খাবার ও আতিথেয়তা", "खाद्य और आतिथ्य")}</option>
+                <option value="education">{pick(lang, "Education & Coaching", "শিক্ষা ও কোচিং", "शिक्षा और कोचिंग")}</option>
               </select>
             </div>
           </div>

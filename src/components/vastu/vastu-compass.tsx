@@ -60,6 +60,51 @@ import {
 import { CompassZoneReading } from "@/components/vastu/compass-zone-reading";
 import { useQuery } from "@tanstack/react-query";
 import { vastuApi } from "@/lib/api";
+import { pick as pickLang } from "@/lib/pick-language";
+
+const LIFE_ASPECT_HI: Record<string, string> = {
+  "Analysis & Churning": "चिंतन और विश्लेषण",
+  "Bank & Support": "बैंक और सहयोग",
+  "Cash Liquidity": "नकद धन का प्रवाह",
+  "Depression & Detox": "मन की शांति और उदासी से मुक्ति",
+  "Disposal & Spending": "निकासी और खर्च पर नियंत्रण",
+  "Education & Savings": "शिक्षा और बचत",
+  "Fame & Relaxation": "यश और विश्राम",
+  "Gains & Fulfillment": "लाभ और इच्छापूर्ति",
+  "Health & Immunity": "स्वास्थ्य और रोग प्रतिरोधक शक्ति",
+  "Ideas & Vision": "विचार और स्पष्ट दृष्टि",
+  "Leisure & Joy": "आनंद और उल्लास",
+  "Money & Opportunities": "धन और नए अवसर",
+  "Power & Confidence": "शक्ति और आत्मविश्वास",
+  "Relationship & Skills": "संबंध और कौशल",
+  "Sex & Attraction": "आकर्षण और दांपत्य संबंध",
+  "Social Associations": "सामाजिक संपर्क",
+};
+
+/** compass-data.ts mixes scripts in the corner names; show one language. */
+const CORNER_NAMES: Record<string, { en: string; bn: string; hi: string }> = {
+  Ishanya: { en: "Ishanya Kon (North-East)", bn: "ঈশান কোণ", hi: "ईशान कोण" },
+  Agneya: { en: "Agneya Kon (Fire Corner)", bn: "অগ্নি কোণ", hi: "आग्नेय कोण" },
+  Nairitya: { en: "Nairitya Kon (South-West)", bn: "নৈঋত কোণ", hi: "नैऋत्य कोण" },
+  Vayavya: { en: "Vayavya Kon (Air Corner)", bn: "বায়ু কোণ", hi: "वायव्य कोण" },
+  Purva: { en: "Purva Disha (Indra Sthan)", bn: "পূর্ব দিক (ইন্দ্র স্থান)", hi: "पूर्व दिशा (इंद्र स्थान)" },
+  Dakshin: { en: "Dakshin Disha (Yama Sthan)", bn: "দক্ষিণ দিক (যম স্থান)", hi: "दक्षिण दिशा (यम स्थान)" },
+  Paschim: { en: "Paschim Disha (Varuna Sthan)", bn: "পশ্চিম দিক (বরুণ স্থান)", hi: "पश्चिम दिशा (वरुण स्थान)" },
+  Uttar: { en: "Uttar Disha (Kubera Sthan)", bn: "উত্তর দিক (কুবের স্থান)", hi: "उत्तर दिशा (कुबेर स्थान)" },
+};
+const cornerName = (corner: string, language: "en" | "bn" | "hi") =>
+  CORNER_NAMES[corner.split(" ")[0]]?.[language] ?? corner;
+
+const ELEMENT_NAMES: Record<string, { en: string; bn: string; hi: string }> = {
+  Fire: { en: "Fire", bn: "অগ্নি", hi: "अग्नि" },
+  Water: { en: "Water", bn: "জল", hi: "जल" },
+  Air: { en: "Air", bn: "বায়ু", hi: "वायु" },
+  Earth: { en: "Earth", bn: "পৃথ্বী", hi: "पृथ्वी" },
+  Metal: { en: "Metal", bn: "ধাতু", hi: "धातु" },
+  "Air / Metal": { en: "Air / Metal", bn: "বায়ু / ধাতু", hi: "वायु / धातु" },
+  "Water / Spiritual": { en: "Water / Spiritual", bn: "জল / আধ্যাত্মিক", hi: "जल / आध्यात्मिक" },
+  "Wood / Solar": { en: "Wood / Solar", bn: "কাঠ / সৌর", hi: "काष्ठ / सौर" },
+};
 
 // ---------------------------------------------------------------------------
 // Props Interface
@@ -365,14 +410,14 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
       if (!isSensorActive) {
         requestSensorPermission();
       }
-      toast.success(language === "bn" ? "📷 লাইভ এআর ক্যামেরা চালু হয়েছে!" : "AR Camera activated!");
+      toast.success(language === "bn" ? "📷 লাইভ এআর ক্যামেরা চালু হয়েছে!" : language === "hi" ? "AR कैमरा चालू हो गया!" : "AR Camera activated!");
     } catch (err) {
       setCameraError(
         language === "bn"
           ? "ক্যামেরা অ্যাক্সেস পাওয়া যায়নি। ব্রাউজারের অনুমতি নিশ্চিত করুন।"
-          : "Camera access unavailable or denied."
+          : language === "hi" ? "कैमरे की अनुमति नहीं मिली। ब्राउज़र की सेटिंग में अनुमति दें।" : "Camera access unavailable or denied."
       );
-      toast.error(language === "bn" ? "ক্যামেরা চালু করা যায়নি।" : "Failed to open camera.");
+      toast.error(language === "bn" ? "ক্যামেরা চালু করা যায়নি।" : language === "hi" ? "कैमरा नहीं खुल सका।" : "Failed to open camera.");
     }
   };
 
@@ -516,7 +561,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                 : "Selected Vastu Element"}
             </div>
             <div className="text-base font-extrabold text-foreground flex items-center gap-2">
-              <span>{language === "bn" ? activeCategory.name_bn : activeCategory.name}</span>
+              <span>{pickLang(language, activeCategory.name, activeCategory.name_bn, activeCategory.name_hi)}</span>
               <span className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary font-bold">
                 {activeCategory.category_group === "architecture"
                   ? language === "bn"
@@ -582,13 +627,13 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                   <span>
                     {language === "bn"
                       ? "৩৮টি বাস্তু উপাদান থেকে নির্বাচন করুন"
-                      : "Select Vastu Element (38)"}
+                      : language === "hi" ? "38 वास्तु चीज़ों में से चुनें" : "Select Vastu Element (38)"}
                   </span>
                 </h3>
                 <p className="text-xs text-muted-foreground mt-0.5">
                   {language === "bn"
                     ? "সঠিক দিক নির্ণয়ের জন্য আপনার কাঙ্ক্ষিত ঘর বা আসবাব নির্বাচন করুন"
-                    : "Select room or object to visualize exact Vedic best/avoid directional sectors."}
+                    : language === "hi" ? "कमरा या सामान चुनें और उसकी शुभ व वर्जित दिशाएँ देखें।" : "Select room or object to visualize exact Vedic best/avoid directional sectors."}
                 </p>
               </div>
               <button
@@ -611,7 +656,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                   placeholder={
                     language === "bn"
                       ? "ক্যাটাগরি অনুসন্ধান করুন (যেমন: রান্নাঘর, বেডরুম, বোরওয়েল)..."
-                      : "Search categories (e.g. Kitchen, Toilet, Borewell)..."
+                      : language === "hi" ? "खोजें (जैसे: रसोई, शौचालय, बोरवेल)..." : "Search categories (e.g. Kitchen, Toilet, Borewell)..."
                   }
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border bg-background text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-primary/20"
                 />
@@ -628,7 +673,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                     <span>
                       {language === "bn"
                         ? `স্থাপত্য ও কক্ষসমূহ (${categoriesArchitecture.length})`
-                        : `Architecture & Rooms (${categoriesArchitecture.length})`}
+                        : language === "hi" ? `भवन और कमरे (${categoriesArchitecture.length})` : `Architecture & Rooms (${categoriesArchitecture.length})`}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -644,7 +689,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                             toast.success(
                               language === "bn"
                                 ? `উপাদান পরিবর্তিত: ${cat.name_bn}`
-                                : `Selected: ${cat.name}`
+                                : language === "hi" ? `चुना गया: ${cat.name_hi}` : `Selected: ${cat.name}`
                             );
                           }}
                           className={`p-3 rounded-2xl border text-left transition-all flex items-center gap-2.5 ${
@@ -656,7 +701,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                           <span className="text-2xl">{cat.icon}</span>
                           <div className="flex-1 min-w-0">
                             <div className="text-xs font-bold text-foreground line-clamp-2">
-                              {language === "bn" ? cat.name_bn : cat.name}
+                              {pickLang(language, cat.name, cat.name_bn, cat.name_hi)}
                             </div>
                             <div className="text-3xs text-muted-foreground line-clamp-2">
                               {language === "bn" ? cat.name : cat.name_bn}
@@ -678,7 +723,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                     <span>
                       {language === "bn"
                         ? `যন্ত্রপাতি ও আসবাবপত্র (${categoriesObjects.length})`
-                        : `Objects & Appliances (${categoriesObjects.length})`}
+                        : language === "hi" ? `सामान और उपकरण (${categoriesObjects.length})` : `Objects & Appliances (${categoriesObjects.length})`}
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -694,7 +739,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                             toast.success(
                               language === "bn"
                                 ? `উপাদান পরিবর্তিত: ${cat.name_bn}`
-                                : `Selected: ${cat.name}`
+                                : language === "hi" ? `चुना गया: ${cat.name_hi}` : `Selected: ${cat.name}`
                             );
                           }}
                           className={`p-3 rounded-2xl border text-left transition-all flex items-center gap-2.5 ${
@@ -706,7 +751,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                           <span className="text-2xl">{cat.icon}</span>
                           <div className="flex-1 min-w-0">
                             <div className="text-xs font-bold text-foreground line-clamp-2">
-                              {language === "bn" ? cat.name_bn : cat.name}
+                              {pickLang(language, cat.name, cat.name_bn, cat.name_hi)}
                             </div>
                             <div className="text-3xs text-muted-foreground line-clamp-2">
                               {language === "bn" ? cat.name : cat.name_bn}
@@ -741,7 +786,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                 <div className="flex items-center gap-2 text-white">
                   <div className="size-3 rounded-full bg-emerald-500 animate-pulse" />
                   <span className="text-sm font-extrabold uppercase tracking-wider">
-                    {language === "bn" ? "লাইভ এআর ক্যামেরা" : "Live AR View"}
+                    {language === "bn" ? "লাইভ এআর ক্যামেরা" : language === "hi" ? "लाइव AR कैमरा" : "Live AR View"}
                   </span>
                 </div>
                 <Button
@@ -751,7 +796,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                   className="rounded-full pointer-events-auto"
                 >
                   <X className="size-4 mr-1" />
-                  <span>{language === "bn" ? "বন্ধ করুন" : "Close"}</span>
+                  <span>{language === "bn" ? "বন্ধ করুন" : language === "hi" ? "बंद करें" : "Close"}</span>
                 </Button>
               </div>
 
@@ -773,14 +818,14 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                   {isBestDirection
                     ? language === "bn"
                       ? "✓ এই দিকটি এই উপাদানের জন্য সর্বশ্রেষ্ঠ!"
-                      : "✓ Ideal Placement!"
+                      : language === "hi" ? "✓ इस चीज़ के लिए यह सबसे अच्छी दिशा है!" : "✓ Ideal Placement!"
                     : isAvoidDirection
                     ? language === "bn"
                       ? "⚠️ এই দিকটি সম্পূর্ণ বর্জনীয়!"
-                      : "⚠️ Prohibited Placement!"
+                      : language === "hi" ? "⚠️ यह दिशा वर्जित है!" : "⚠️ Prohibited Placement!"
                     : language === "bn"
                     ? "মধ্যম / শর্তসাপেক্ষ অবস্থান"
-                    : "Neutral / Conditional"}
+                    : language === "hi" ? "सामान्य / शर्त के साथ" : "Neutral / Conditional"}
                 </div>
               </div>
             </div>
@@ -812,7 +857,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                   <span className="px-1.5 py-0.5 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-400 font-extrabold">
                     {pada.code}
                   </span>
-                  <span>· {language === "bn" ? pada.deity_bn : pada.name}</span>
+                  <span>· {pickLang(language, pada.name, pada.deity_bn, pada.deity_hi)}</span>
                 </div>
               </div>
             </div>
@@ -1070,7 +1115,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                   textAnchor="middle"
                   dominantBaseline="central"
                 >
-                  {language === "bn" ? activeCategory.name_bn : activeCategory.name}
+                  {pickLang(language, activeCategory.name, activeCategory.name_bn, activeCategory.name_hi)}
                 </text>
 
                 <text
@@ -1099,7 +1144,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
               <span>
                 {language === "bn"
                   ? "কম্পাসটি ঘোরাতে হাত দিয়ে স্পর্শ করে ড্র্যাগ করুন"
-                  : "Touch or drag the compass wheel to rotate"}
+                  : language === "hi" ? "कम्पास घुमाने के लिए उसे छूकर खींचें" : "Touch or drag the compass wheel to rotate"}
               </span>
             </div>
 
@@ -1154,10 +1199,10 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                   {isSensorActive
                     ? language === "bn"
                       ? "সেন্সর অন"
-                      : "Sensor On"
+                      : language === "hi" ? "सेंसर चालू" : "Sensor On"
                     : language === "bn"
                     ? "লাইভ সেন্সর"
-                    : "Live Sensor"}
+                    : language === "hi" ? "लाइव सेंसर" : "Live Sensor"}
                 </span>
               </Button>
 
@@ -1169,7 +1214,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                 className="h-9 rounded-xl font-bold border-amber-500/30 text-amber-600 dark:text-amber-400 gap-1.5 hover:bg-amber-500/10"
               >
                 <Camera className="size-3.5" />
-                <span>{language === "bn" ? "এআর ক্যামেরা" : "AR Camera"}</span>
+                <span>{language === "bn" ? "এআর ক্যামেরা" : language === "hi" ? "AR कैमरा" : "AR Camera"}</span>
               </Button>
 
               {/* Reset to North Button */}
@@ -1242,12 +1287,12 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                     <div className="text-sm sm:text-base font-black tracking-wide text-emerald-700 dark:text-emerald-300">
                       {language === "bn"
                         ? `✓ ${activeCategory.name_bn}-এর জন্য এটি সর্বশ্রেষ্ঠ দিক!`
-                        : `✓ LOCKED ON BEST DIRECTION FOR ${activeCategory.name.toUpperCase()}`}
+                        : language === "hi" ? `✓ ${activeCategory.name_hi} के लिए यह सबसे अच्छी दिशा है!` : `✓ LOCKED ON BEST DIRECTION FOR ${activeCategory.name.toUpperCase()}`}
                     </div>
                     <div className="text-xs font-medium text-emerald-800/80 dark:text-emerald-200/80 mt-0.5">
                       {language === "bn"
                         ? `এই দিকটি (${dir16}) আপনার উপাদানটির জন্য সম্পূর্ণ শাস্ত্রসম্মত ও সর্বোচ্চ শুভফল প্রদানকারী।`
-                        : `Current bearing ${deg}° (${dir16}) perfectly aligns with positive planetary vibrations.`}
+                        : language === "hi" ? `यह दिशा ${deg}° (${dir16}) इस वस्तु के लिए शास्त्र के अनुसार शुभ है।` : `Current bearing ${deg}° (${dir16}) perfectly aligns with positive planetary vibrations.`}
                     </div>
                   </div>
                 </>
@@ -1264,14 +1309,14 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                         ? `সর্বোত্তম স্থান ${guide.dir} (${DIR16_FULL[guide.dir] ?? guide.dir})-এ পৌঁছাতে ${
                             guide.delta >= 0 ? "ডানে" : "বামে"
                           } ${Math.abs(Math.round(guide.delta))}° ঘুরুন`
-                        : `Turn ${guide.delta >= 0 ? "Right" : "Left"} ${Math.abs(
+                        : language === "hi" ? `${DIR16_FULL[guide.dir] ?? guide.dir} तक पहुँचने के लिए ${Math.abs(Math.round(guide.delta))}° ${guide.delta >= 0 ? "दाएँ" : "बाएँ"} घूमें` : `Turn ${guide.delta >= 0 ? "Right" : "Left"} ${Math.abs(
                             Math.round(guide.delta)
                           )}° to reach ${DIR16_FULL[guide.dir] ?? guide.dir}`}
                     </div>
                     <div className="text-xs font-medium text-muted-foreground mt-0.5">
                       {language === "bn"
                         ? `নিকটবর্তী শুভ জোন: ${guide.dir} (কেন্দ্র ${dirCenter(guide.dir)}°)`
-                        : `Nearest optimal direction: ${guide.dir} (center ${dirCenter(guide.dir)}°)`}
+                        : language === "hi" ? `सबसे पास की शुभ दिशा: ${guide.dir} (केंद्र ${dirCenter(guide.dir)}°)` : `Nearest optimal direction: ${guide.dir} (center ${dirCenter(guide.dir)}°)`}
                     </div>
                   </div>
                 </>
@@ -1279,7 +1324,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                 <div className="text-sm font-bold text-muted-foreground">
                   {language === "bn"
                     ? "কম্পাসটি ঘুরিয়ে আপনার ঘরের সঠিক দিক নির্ণয় করুন।"
-                    : "Rotate compass to observe direction guidance."}
+                    : language === "hi" ? "सही दिशा जानने के लिए कम्पास घुमाएँ।" : "Rotate compass to observe direction guidance."}
                 </div>
               )}
             </div>
@@ -1292,10 +1337,10 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-4">
               <div className="space-y-1">
                 <div className="text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
-                  {language === "bn" ? "বর্তমান অবস্থান ফলাফল" : "Current Placement Verdict"}
+                  {language === "bn" ? "বর্তমান অবস্থান ফলাফল" : language === "hi" ? "मौजूदा स्थान का परिणाम" : "Current Placement Verdict"}
                 </div>
                 <div className="text-lg font-black text-foreground flex items-center gap-2">
-                  <span>{language === "bn" ? activeCategory.name_bn : activeCategory.name}</span>
+                  <span>{pickLang(language, activeCategory.name, activeCategory.name_bn, activeCategory.name_hi)}</span>
                   <span className="text-muted-foreground">in</span>
                   <span className="text-primary">{dir16} ({DIR16_FULL[dir16] ?? dir16})</span>
                 </div>
@@ -1314,14 +1359,14 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                 {isBestDirection
                   ? language === "bn"
                     ? "সর্বশ্রেষ্ঠ (Best)"
-                    : "Excellent / Best"
+                    : language === "hi" ? "सर्वश्रेष्ठ" : "Excellent / Best"
                   : isAvoidDirection
                   ? language === "bn"
                     ? "বর্জনীয় (Avoid)"
-                    : "Prohibited / Avoid"
+                    : language === "hi" ? "वर्जित" : "Prohibited / Avoid"
                   : language === "bn"
                   ? "মধ্যম (Neutral)"
-                  : "Average / Conditional"}
+                  : language === "hi" ? "सामान्य / शर्त के साथ" : "Average / Conditional"}
               </div>
             </div>
 
@@ -1329,47 +1374,47 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
                 <div className="text-3xs font-bold uppercase text-muted-foreground">
-                  {language === "bn" ? "পদ ও দেবতা" : "Pada & Deity"}
+                  {language === "bn" ? "পদ ও দেবতা" : language === "hi" ? "पद और देवता" : "Pada & Deity"}
                 </div>
                 <div className="text-sm font-extrabold text-foreground mt-0.5">
-                  {pada.code} · {language === "bn" ? pada.deity_bn : pada.name}
+                  {pada.code} · {pickLang(language, pada.name, pada.deity_bn, pada.deity_hi)}
                 </div>
               </div>
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
                 <div className="text-3xs font-bold uppercase text-muted-foreground">
-                  {language === "bn" ? "তত্ত্ব (Element)" : "Element"}
+                  {language === "bn" ? "তত্ত্ব (Element)" : language === "hi" ? "तत्व" : "Element"}
                 </div>
                 <div className="text-sm font-extrabold text-foreground mt-0.5 flex items-center gap-1.5">
                   {pada.element === "Fire" && <Flame className="size-4 text-orange-500" />}
                   {pada.element === "Water" && <Droplets className="size-4 text-sky-500" />}
                   {pada.element === "Air" && <Wind className="size-4 text-emerald-500" />}
                   {pada.element === "Earth" && <Mountain className="size-4 text-amber-600" />}
-                  <span>{pada.element}</span>
+                  <span>{ELEMENT_NAMES[pada.element]?.[language] ?? pada.element}</span>
                 </div>
               </div>
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
                 <div className="text-3xs font-bold uppercase text-muted-foreground">
-                  {language === "bn" ? "জীবন ক্ষেত্র" : "Life Aspect"}
+                  {language === "bn" ? "জীবন ক্ষেত্র" : language === "hi" ? "जीवन क्षेत्र" : "Life Aspect"}
                 </div>
                 <div className="text-sm font-extrabold text-foreground mt-0.5 line-clamp-2">
-                  {language === "bn" ? pada.life_aspect_bn : pada.life_aspect}
+                  {pickLang(language, pada.life_aspect, pada.life_aspect_bn, LIFE_ASPECT_HI[pada.life_aspect] ?? pada.life_aspect)}
                 </div>
               </div>
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
                 <div className="text-3xs font-bold uppercase text-muted-foreground">
-                  {language === "bn" ? "কোণ (Kon)" : "Corner / Kon"}
+                  {language === "bn" ? "কোণ (Kon)" : language === "hi" ? "कोण" : "Corner / Kon"}
                 </div>
                 <div className="text-sm font-extrabold text-foreground mt-0.5 line-clamp-2">
-                  {pada.corner}
+                  {cornerName(pada.corner, language)}
                 </div>
               </div>
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
                 <div className="text-3xs font-bold uppercase text-muted-foreground">
-                  {language === "bn" ? "অভিভাবক দেবতা" : "Dikpala Lord"}
+                  {language === "bn" ? "অভিভাবক দেবতা" : language === "hi" ? "दिक्पाल देवता" : "Dikpala Lord"}
                 </div>
                 <div className="text-sm font-extrabold text-foreground mt-0.5">
                   {pada.lord}
@@ -1378,7 +1423,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60">
                 <div className="text-3xs font-bold uppercase text-muted-foreground">
-                  {language === "bn" ? "প্রবেশদ্বার রেটিং" : "Entrance Rating"}
+                  {language === "bn" ? "প্রবেশদ্বার রেটিং" : language === "hi" ? "प्रवेश द्वार की रेटिंग" : "Entrance Rating"}
                 </div>
                 <div
                   className="text-sm font-extrabold mt-0.5"
@@ -1409,7 +1454,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                   <ShieldAlert className="size-4 text-amber-500 shrink-0 mt-0.5" />
                   <div>
                     <strong className="text-amber-700 dark:text-amber-300 font-bold">
-                      {language === "bn" ? "প্রস্তাবিত প্রতিকার: " : "Recommended Remedy: "}
+                      {language === "bn" ? "প্রস্তাবিত প্রতিকার: " : language === "hi" ? "सुझाया गया उपाय: " : "Recommended Remedy: "}
                     </strong>
                     {activeCategory.remedy}
                   </div>
@@ -1437,7 +1482,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
               }`}
             >
               <Zap className="size-4" />
-              <span>{language === "bn" ? "বাস্তু প্রভাব (Effects)" : "Vastu Effects"}</span>
+              <span>{language === "bn" ? "বাস্তু প্রভাব (Effects)" : language === "hi" ? "वास्तु प्रभाव" : "Vastu Effects"}</span>
             </button>
 
             <button
@@ -1450,7 +1495,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
               }`}
             >
               <Shield className="size-4" />
-              <span>{language === "bn" ? "প্রতিকার ও সমাধান (Treatments)" : "Treatments & Remedies"}</span>
+              <span>{language === "bn" ? "প্রতিকার ও সমাধান (Treatments)" : language === "hi" ? "उपाय और समाधान" : "Treatments & Remedies"}</span>
             </button>
           </div>
 
@@ -1514,8 +1559,8 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
               <h4 className="text-base font-black text-foreground flex items-center gap-2">
                 <span>{activeCategory.icon}</span>
                 <span>
-                  {language === "bn" ? activeCategory.name_bn : activeCategory.name} &mdash;{" "}
-                  {dir16} জোন বিশ্লেষণ
+                  {pickLang(language, activeCategory.name, activeCategory.name_bn, activeCategory.name_hi)} &mdash;{" "}
+                  {dir16} {pickLang(language, "zone analysis", "জোন বিশ্লেষণ", "क्षेत्र विश्लेषण")}
                 </span>
               </h4>
               <p className="text-xs text-muted-foreground mt-0.5">
@@ -1535,19 +1580,19 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
           <div className="card-surface p-5 sm:p-6 rounded-3xl border border-border/80 shadow-2xs space-y-3">
             <h4 className="text-sm font-black text-foreground flex items-center gap-2">
               <Sparkles className="size-4 text-amber-500" />
-              <span>{language === "bn" ? "বাস্তু বর্ণ বিন্যাস (Colour Alignment Matrix)" : "Colour Intelligence Matrix"}</span>
+              <span>{language === "bn" ? "বাস্তু বর্ণ বিন্যাস (Colour Alignment Matrix)" : language === "hi" ? "वास्तु रंग सारणी" : "Colour Intelligence Matrix"}</span>
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60 space-y-1">
                 <div className="text-3xs font-bold uppercase text-muted-foreground">
-                  {language === "bn" ? "স্বাভাবিক রঙ (Self Colour)" : "Self Colour"}
+                  {language === "bn" ? "স্বাভাবিক রঙ (Self Colour)" : language === "hi" ? "स्वाभाविक रंग" : "Self Colour"}
                 </div>
                 <div className="text-xs font-bold text-foreground">{pada.self_colour}</div>
               </div>
 
               <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-1">
                 <div className="text-3xs font-bold uppercase text-emerald-700 dark:text-emerald-300">
-                  {language === "bn" ? "বর্ধক রঙ (Enhancing Colour)" : "Enhancing Colour"}
+                  {language === "bn" ? "বর্ধক রঙ (Enhancing Colour)" : language === "hi" ? "बढ़ाने वाला रंग" : "Enhancing Colour"}
                 </div>
                 <div className="text-xs font-bold text-emerald-950 dark:text-emerald-100">
                   {pada.enhance_colour}
@@ -1556,14 +1601,14 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
 
               <div className="p-3 rounded-2xl bg-muted/40 border border-border/60 space-y-1">
                 <div className="text-3xs font-bold uppercase text-muted-foreground">
-                  {language === "bn" ? "গ্রহণযোগ্য রঙ (Acceptable Colour)" : "Acceptable Colour"}
+                  {language === "bn" ? "গ্রহণযোগ্য রঙ (Acceptable Colour)" : language === "hi" ? "स्वीकार्य रंग" : "Acceptable Colour"}
                 </div>
                 <div className="text-xs font-bold text-foreground">{pada.acceptable_colour}</div>
               </div>
 
               <div className="p-3 rounded-2xl bg-red-500/10 border border-red-500/25 space-y-1">
                 <div className="text-3xs font-bold uppercase text-red-700 dark:text-red-300">
-                  {language === "bn" ? "ধ্বংসাত্মক বর্জনীয় রঙ (Destructive Colour)" : "Destructive Colour (Avoid)"}
+                  {language === "bn" ? "ধ্বংসাত্মক বর্জনীয় রঙ (Destructive Colour)" : language === "hi" ? "हानिकारक रंग (इनसे बचें)" : "Destructive Colour (Avoid)"}
                 </div>
                 <div className="text-xs font-bold text-red-950 dark:text-red-100">
                   {pada.destruct_colour}
@@ -1602,12 +1647,12 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                     {pada.code}
                   </span>
                   <span className="text-xs font-bold text-muted-foreground">
-                    {pada.corner}
+                    {cornerName(pada.corner, language)}
                   </span>
                   {pada.isGoldenDoor && (
                     <span className="px-2.5 py-1 rounded-full bg-emerald-500 text-white text-xs font-black flex items-center gap-1">
                       <Sparkles className="size-3" />
-                      <span>{language === "bn" ? "স্বর্ণদ্বার (Golden Door)" : "Golden Door"}</span>
+                      <span>{language === "bn" ? "স্বর্ণদ্বার (Golden Door)" : language === "hi" ? "स्वर्ण द्वार" : "Golden Door"}</span>
                     </span>
                   )}
                 </div>
@@ -1618,7 +1663,7 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
 
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   <strong className="text-foreground">
-                    {language === "bn" ? "বাস্তু গুণাবলী: " : "Vastu Association: "}
+                    {language === "bn" ? "বাস্তু গুণাবলী: " : language === "hi" ? "वास्तु गुण: " : "Vastu Association: "}
                   </strong>
                   {pada.vastu_association}
                 </p>
@@ -1654,8 +1699,8 @@ export function VastuCompass({ language = "bn", onAngleSelect }: VastuCompassPro
                   <Compass className="size-4 text-amber-500" />
                   <span>
                     {language === "bn"
-                      ? `${pada.code} (${language === "bn" ? pada.deity_bn : pada.name}) প্রবেশদ্বার গবেষণা`
-                      : `${pada.code} (${pada.name}) Entrance Research`}
+                      ? `${pada.code} (${pickLang(language, pada.name, pada.deity_bn, pada.deity_hi)}) প্রবেশদ্বার গবেষণা`
+                      : language === "hi" ? `${pada.code} (${pada.deity_hi}) प्रवेश द्वार विश्लेषण` : `${pada.code} (${pada.name}) Entrance Research`}
                   </span>
                 </h4>
                 <div className="text-xs text-muted-foreground mt-0.5">

@@ -47,7 +47,7 @@ export default function TermsAndConditionsPage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-stone-900 dark:text-white tracking-tight">
-              Terms &amp; Conditions (শর্তাবলী ও নীতিমালা)
+              Terms &amp; Conditions
             </h1>
 
             <p className="text-stone-600 dark:text-stone-300 text-sm sm:text-base max-w-3xl leading-relaxed">

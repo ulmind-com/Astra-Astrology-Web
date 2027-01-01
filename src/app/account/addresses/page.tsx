@@ -486,7 +486,7 @@ function AddressModal({
               </div>
               <div>
                 <p className="text-xs sm:text-sm font-semibold text-foreground">
-                  Fetch Device Live Location (লাইভ লোকেশন)
+                  Use my current location
                 </p>
                 <p className="text-2xs sm:text-xs text-muted-foreground">
                   Automatically fills address line, city, state and pincode from GPS

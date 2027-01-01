@@ -27,6 +27,7 @@ import { Button } from "@/components/ui";
 import type { TarotDrawResponse, DrawnCardDetail } from "@/types/tarot";
 import type { AstrologyLanguage } from "@/types";
 import { TAROT_I18N, CARD_NAMES_LOCALIZED, ELEMENTS_LOCALIZED } from "@/lib/tarot-translations";
+import { pick } from "@/lib/pick-language";
 
 interface TarotReadingDetailProps {
   reading: TarotDrawResponse;
@@ -86,7 +87,7 @@ export function TarotReadingDetail({
               </span>
             </div>
             <p className="text-base sm:text-lg font-display font-bold text-slate-900 leading-snug">
-              {reading.predicted_timeframe || (language === "bn" ? "আসন্ন ৩-৬ মাসের মধ্যে" : "Within 3-6 months")}
+              {reading.predicted_timeframe || (language === "bn" ? "আসন্ন ৩-৬ মাসের মধ্যে" : language === "hi" ? "आने वाले 3-6 महीनों में" : "Within 3-6 months")}
             </p>
           </div>
           <p className="text-2xs text-slate-500 mt-2 font-medium">
@@ -108,7 +109,7 @@ export function TarotReadingDetail({
               </span>
             </div>
             <p className="text-base sm:text-lg font-display font-bold text-emerald-950 leading-snug">
-              {reading.divine_verdict || (language === "bn" ? "অত্যন্ত অনুকূল ও শুভ সংকেত" : "Strongly Favorable")}
+              {reading.divine_verdict || (language === "bn" ? "অত্যন্ত অনুকূল ও শুভ সংকেত" : language === "hi" ? "बहुत शुभ संकेत" : "Strongly Favorable")}
             </p>
           </div>
           {reading.favorable_score && (
@@ -137,11 +138,11 @@ export function TarotReadingDetail({
             </div>
             <p className="text-sm sm:text-base font-display font-bold text-slate-900 leading-snug">
               {language === "bn" ? "প্রশস্ত দিন:" : language === "hi" ? "शुभ दिन:" : "Auspicious Day:"}{" "}
-              <span className="text-indigo-900">{reading.auspicious_day || "বৃহস্পতিবার"}</span>
+              <span className="text-indigo-900">{reading.auspicious_day || pick(language, "Thursday", "বৃহস্পতিবার", "गुरुवार")}</span>
             </p>
             <p className="text-xs text-slate-600 font-semibold mt-1">
               {language === "bn" ? "অনুকূল বর্ণ:" : language === "hi" ? "शुभ रंग:" : "Lucky Color:"}{" "}
-              <span className="text-amber-800">{reading.auspicious_color || "সোনালী হলুদ"}</span>
+              <span className="text-amber-800">{reading.auspicious_color || pick(language, "Golden yellow", "সোনালী হলুদ", "सुनहरा पीला")}</span>
             </p>
           </div>
           <p className="text-2xs text-slate-500 mt-2 font-medium">

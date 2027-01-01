@@ -21,6 +21,7 @@ import { vastuApi } from "@/lib/api";
 import { KundliDateInput, KundliTimeInput } from "@/components/astrology/birth-datetime-inputs";
 import type { AstroVastuChartResponse, AstroVastuRule } from "@/types/vastu";
 import type { AstrologyLanguage } from "@/types";
+import { LoadNote } from "@/components/vastu/load-note";
 import { VASTU_I18N } from "@/lib/vastu-translations";
 
 const LOCAL_PLANETS_RULES: AstroVastuRule[] = [
@@ -156,6 +157,7 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
   const t = VASTU_I18N[language] || VASTU_I18N.en;
   const [rules, setRules] = React.useState<AstroVastuRule[]>(LOCAL_PLANETS_RULES);
   const [activePlanet, setActivePlanet] = React.useState<string>("rahu");
+  const [loaded, setLoaded] = React.useState<{ language: AstrologyLanguage; failed: boolean } | null>(null);
 
   // Birth Chart Astro-Vastu Synergy state
   const [birthDate, setBirthDate] = React.useState("1992-05-15");
@@ -168,10 +170,16 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
     vastuApi
       .getAstroVastuRules(undefined, language)
       .then((res) => {
-        if (res && res.length > 0) setRules(res);
+        if (!res?.length) throw new Error("empty rules");
+        setRules(res);
+        setLoaded({ language, failed: false });
       })
-      .catch(() => {});
+      .catch(() => setLoaded({ language, failed: true }));
   }, [language]);
+
+  // The built-in rules are Bangla only, so other languages wait for the server.
+  const current = loaded?.language === language ? loaded : null;
+  const ready = language === "bn" || (current !== null && !current.failed);
 
   const handleAnalyzeChart = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -218,7 +226,7 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
     }
   };
 
-  const selectedRule = rules.find((r) => r.planet_id === activePlanet) || rules[0];
+  const selectedRule = ready ? rules.find((r) => r.planet_id === activePlanet) || rules[0] : null;
 
   return (
     <div className="space-y-6">
@@ -385,7 +393,7 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
 
       {/* Planetary Selector Buttons */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
-        {rules.map((rule) => {
+        {(ready ? rules : []).map((rule) => {
           const isSelected = rule.planet_id === activePlanet;
           return (
             <button
@@ -404,6 +412,8 @@ export function AstroVastu({ language = "bn" }: AstroVastuProps) {
           );
         })}
       </div>
+
+      {!ready && <LoadNote language={language} failed={current?.failed ?? false} />}
 
       {/* Detailed Planetary Guidance Card */}
       {selectedRule && (

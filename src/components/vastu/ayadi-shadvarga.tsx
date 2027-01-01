@@ -31,6 +31,7 @@ import { vastuApi } from "@/lib/api";
 import type { AyadiCalculationResponse, GramarambhaResponse, VastuPlotGuideItem } from "@/types/vastu";
 import type { AstrologyLanguage } from "@/types";
 import { VASTU_I18N } from "@/lib/vastu-translations";
+import { pick } from "@/lib/pick-language";
 
 const NAKSHATRA_NAMES = [
   "Ashwini", "Bharani", "Krittika", "Rohini", "Mrigashirsha", "Ardra",
@@ -641,6 +642,13 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
   // Aspect ratio calculation
   const ratio = width > 0 ? (length / width).toFixed(2) : "1.00";
 
+  const unitName = {
+    yard: pick(language, "yd", "গজ", "गज"),
+    feet: pick(language, "ft", "ফুট", "फुट"),
+    meter: pick(language, "m", "মিটার", "मीटर"),
+    hasta: pick(language, "cubits", "হাত", "हाथ"),
+  }[unit];
+
   return (
     <div className="space-y-6 print:m-0 print:p-0">
       {/* Banner */}
@@ -966,7 +974,7 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
                 <span>{t.blueprintTitle}</span>
               </h4>
               <span className="text-xs text-muted-foreground font-mono">
-                {result.length} × {result.width} {unit}
+                {result.length} × {result.width} {unitName}
               </span>
             </div>
 
@@ -1021,10 +1029,10 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
 
                 {/* Length & Width dimension annotations */}
                 <span className="absolute -top-5 text-3xs font-mono text-amber-400 font-bold">
-                  W: {result.width} {unit}
+                  {pick(language, "W", "প্রস্থ", "चौ.")}: {result.width} {unitName}
                 </span>
                 <span className="absolute -left-12 top-1/2 -translate-y-1/2 text-3xs font-mono text-amber-400 font-bold -rotate-90">
-                  L: {result.length} {unit}
+                  {pick(language, "L", "দৈর্ঘ্য", "लं.")}: {result.length} {unitName}
                 </span>
               </div>
             </div>
@@ -1281,7 +1289,7 @@ export function AyadiShadvarga({ language = "bn" }: AyadiShadvargaProps) {
                     className="text-left p-3 rounded-xl bg-surface border border-emerald-500/30 hover:border-emerald-500 hover:bg-emerald-500/10 transition-all cursor-pointer space-y-1"
                   >
                     <div className="flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-300">
-                      <span>{opt.length} × {opt.width} {unit}</span>
+                      <span>{opt.length} × {opt.width} {unitName}</span>
                       <span>{opt.good_vargas}/6</span>
                     </div>
                     <p className="text-2xs text-muted-foreground leading-snug">{opt.text}</p>

@@ -39,7 +39,7 @@ export function ShopAnnouncementMarquee({
     announcementText ||
     (language === "bn"
       ? "আমাদের নতুন লাক্সারি কালেকশনগুলো দেখুন 🎉✨"
-      : "Check out our exciting new launches 🎉✨");
+      : language === "hi" ? "हमारे नए कलेक्शन देखें 🎉✨" : "Check out our exciting new launches 🎉✨");
 
   return (
     <div className="w-full bg-black text-white text-2xs sm:text-xs py-2 px-4 select-none border-b border-stone-800">

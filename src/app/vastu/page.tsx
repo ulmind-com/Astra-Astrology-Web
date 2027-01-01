@@ -55,6 +55,7 @@ import type {
 } from "@/types/vastu";
 import type { AstrologyLanguage } from "@/types";
 import { VASTU_I18N } from "@/lib/vastu-translations";
+import { pick } from "@/lib/pick-language";
 
 export default function VastuPage() {
   const { getFeature, checkAccess, walletBalance, refresh: refreshWallet } = useFeaturePricing();
@@ -217,6 +218,9 @@ export default function VastuPage() {
     { id: "plants", label: language === "bn" ? "ইনডোর গাছপালা" : language === "hi" ? "इनडोर पौधे" : "Indoor Plants & Planters" },
     { id: "heater", label: language === "bn" ? "গিজার / হিটার" : language === "hi" ? "हीटर / गीज़र" : "Heater / Geyser" },
   ], [language]);
+
+  // Only the rooms of the chosen property type are audited, so only those are shown.
+  const roomNames = new Map([...roomsForType, ...extendedHouseholdRooms].map((r) => [r.id, r.label]));
 
   const handleAudit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -728,7 +732,7 @@ export default function VastuPage() {
                         : "Interactive 16-Zone Floor-Plan Grid & Wall Color Checker (Tap any zone)"}
                     </span>
                     <span className="text-2xs font-mono text-amber-700 dark:text-amber-300 font-bold">
-                      Active: {selectedGridZone}
+                      {pick(language, "Active:", "বাছা জোন:", "चुना गया ज़ोन:")} {selectedGridZone}
                     </span>
                   </div>
 
@@ -736,7 +740,8 @@ export default function VastuPage() {
                     {ZONES_LIST.map((z) => {
                       const assigned = Object.entries(placements)
                         .filter(([, pZone]) => pZone === z.code)
-                        .map(([rKey]) => rKey.replace(/_/g, " "))
+                        .map(([rKey]) => roomNames.get(rKey))
+                        .filter(Boolean)
                         .slice(0, 2);
                       const zColor = zoneColors[z.code] || "";
                       const isCut = cuts.includes(z.code);
@@ -754,8 +759,8 @@ export default function VastuPage() {
                         >
                           <div className="flex items-center justify-between text-2xs font-bold">
                             <span>{z.code}</span>
-                            {isCut && <span className="text-rose-600 text-4xs">CUT</span>}
-                            {!isCut && isExt && <span className="text-emerald-600 text-4xs">EXT</span>}
+                            {isCut && <span className="text-rose-600 text-4xs">{pick(language, "CUT", "কাটা", "कटा")}</span>}
+                            {!isCut && isExt && <span className="text-emerald-600 text-4xs">{pick(language, "EXT", "বাড়তি", "बढ़ा")}</span>}
                           </div>
                           <div className="text-4xs text-muted-foreground line-clamp-2">
                             {assigned.length ? assigned.join(", ") : "—"}
@@ -775,13 +780,13 @@ export default function VastuPage() {
                       {language === "bn" ? `${selectedGridZone} জোনের দেওয়ালের রঙ:` : language === "hi" ? `${selectedGridZone} ज़ोन का रंग:` : `Wall Colour for ${selectedGridZone}:`}
                     </span>
                     {[
-                      { id: "", label: language === "bn" ? "ডিফল্ট" : "None" },
-                      { id: "red", label: language === "bn" ? "লাল" : "Red" },
-                      { id: "blue", label: language === "bn" ? "নীল" : "Blue" },
-                      { id: "green", label: language === "bn" ? "সবুজ" : "Green" },
-                      { id: "yellow", label: language === "bn" ? "হলুদ" : "Yellow" },
-                      { id: "white", label: language === "bn" ? "সাদা" : "White" },
-                      { id: "black", label: language === "bn" ? "কালো" : "Black" },
+                      { id: "", label: language === "bn" ? "ডিফল্ট" : language === "hi" ? "डिफ़ॉल्ट" : "None" },
+                      { id: "red", label: language === "bn" ? "লাল" : language === "hi" ? "लाल" : "Red" },
+                      { id: "blue", label: language === "bn" ? "নীল" : language === "hi" ? "नीला" : "Blue" },
+                      { id: "green", label: language === "bn" ? "সবুজ" : language === "hi" ? "हरा" : "Green" },
+                      { id: "yellow", label: language === "bn" ? "হলুদ" : language === "hi" ? "पीला" : "Yellow" },
+                      { id: "white", label: language === "bn" ? "সাদা" : language === "hi" ? "सफ़ेद" : "White" },
+                      { id: "black", label: language === "bn" ? "কালো" : language === "hi" ? "काला" : "Black" },
                     ].map((col) => (
                       <button
                         key={col.id || "none"}
@@ -1412,7 +1417,7 @@ export default function VastuPage() {
       <FeatureCoinModal
         open={coinModalOpen}
         onClose={() => setCoinModalOpen(false)}
-        featureName={vastuFeature?.name || (language === "bn" ? "বাস্তু শাস্ত্র" : "Vastu Shastra")}
+        featureName={vastuFeature?.name || (language === "bn" ? "বাস্তু শাস্ত্র" : language === "hi" ? "वास्तु शास्त्र" : "Vastu Shastra")}
         requiredCoins={vastuFeature?.coins ?? 25}
         walletBalance={walletBalance}
         reason={coinModalReason}

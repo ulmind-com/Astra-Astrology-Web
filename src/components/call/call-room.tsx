@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import { pick } from "@/lib/pick-language";
+import { useLanguage } from "@/providers/language-provider";
 import type { CallCredentials } from "@/types";
 
 /**
@@ -40,6 +42,7 @@ export function CallRoom({
   /** Keep user inside room even if remote participant drops/refreshes. */
   stayInRoomOnPeerLeave?: boolean;
 }) {
+  const { language } = useLanguage();
   const containerRef = React.useRef<HTMLDivElement>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [retryCount, setRetryCount] = React.useState(0);
@@ -93,9 +96,7 @@ export function CallRoom({
           onLeaveRoom: () => {
             if (cancelled) return;
             if (Date.now() - joinAttemptedAt < 4000) {
-              setError(
-                "ভিডিও রুমে সংযোগ করা যায়নি (ZEGOCLOUD auth/connection error অথবা ক্যামেরা পারমিশন ব্লক)।",
-              );
+              setError("join_failed");
               return;
             }
             leaveRef.current();
@@ -135,21 +136,28 @@ export function CallRoom({
   if (error) {
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center text-white">
-        <p className="max-w-md text-sm font-medium text-rose-300">{error}</p>
+        <p className="max-w-md text-sm font-medium text-rose-300">{error === "join_failed"
+            ? pick(
+                language,
+                "Could not join the video room. Please check your internet and camera permission.",
+                "ভিডিও রুমে যোগ দেওয়া যায়নি। ইন্টারনেট ও ক্যামেরার অনুমতি দেখে নিন।",
+                "वीडियो रूम से नहीं जुड़ सके। कृपया इंटरनेट और कैमरे की अनुमति जाँचें।",
+              )
+            : error}</p>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setRetryCount((c) => c + 1)}
             className="rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-500 cursor-pointer"
           >
-            পুনরায় চেষ্টা করুন (Retry)
+            {pick(language, "Try again", "আবার চেষ্টা করুন", "फिर कोशिश करें")}
           </button>
           <button
             type="button"
             onClick={() => leaveRef.current()}
             className="rounded-xl border border-stone-600 px-4 py-2 text-xs font-bold text-stone-300 hover:bg-stone-800 cursor-pointer"
           >
-            ফিরে যান
+            {pick(language, "Go back", "ফিরে যান", "वापस जाएँ")}
           </button>
         </div>
       </div>

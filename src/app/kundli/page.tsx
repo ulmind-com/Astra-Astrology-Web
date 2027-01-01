@@ -1197,7 +1197,7 @@ export default function KundliPage() {
         while (!pdfCancelledRef.current && status.status !== "done" && status.status !== "failed") {
           setPdfStatusText(
             status.queue_position > 0
-              ? (language === "bn" ? `সারিতে ${status.queue_position} জন আগে...` : `In queue (${status.queue_position} ahead)...`)
+              ? (language === "bn" ? `সারিতে ${status.queue_position} জন আগে...` : language === "hi" ? `कतार में (आगे ${status.queue_position})...` : `In queue (${status.queue_position} ahead)...`)
               : (language === "bn" ? "পিডিএফ তৈরি হচ্ছে..." : language === "hi" ? "PDF तैयार हो रही है..." : "Generating PDF..."),
           );
           await new Promise((r) => setTimeout(r, status.poll_after_ms || 2500));
@@ -1220,7 +1220,7 @@ export default function KundliPage() {
           refreshWallet();
           toast.success(t.toastSuccessCoins(status.coins_charged));
         } else {
-          toast.success(language === "bn" ? "কুণ্ডলী PDF ডাউনলোড হয়েছে!" : "Kundli PDF downloaded!");
+          toast.success(language === "bn" ? "কুণ্ডলী PDF ডাউনলোড হয়েছে!" : language === "hi" ? "कुंडली PDF डाउनलोड हो गई!" : "Kundli PDF downloaded!");
         }
       } catch (err: any) {
         if (err?.code === "insufficient_coins") {

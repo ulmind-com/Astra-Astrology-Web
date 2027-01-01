@@ -813,7 +813,7 @@ export default function AIAstrologerPage() {
         ]);
         setFeedbackGiven({});
       }
-      toast.success(language === "bn" ? "সেশন মুছে ফেলা হয়েছে" : "Session deleted");
+      toast.success(language === "bn" ? "সেশন মুছে ফেলা হয়েছে" : language === "hi" ? "बातचीत हटा दी गई" : "Session deleted");
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Failed to delete session.");
     }
@@ -1280,7 +1280,7 @@ export default function AIAstrologerPage() {
               <button
                 type="button"
                 onClick={() => void openSessionsHistory()}
-                title={language === "bn" ? "পূর্ববর্তী কথোপকথন" : "Past AI Sessions"}
+                title={language === "bn" ? "পূর্ববর্তী কথোপকথন" : language === "hi" ? "पिछली बातचीत" : "Past AI Sessions"}
                 className="group flex min-h-9 items-center gap-1.5 rounded-xl border border-amber-200/80 bg-white/90 px-2 sm:px-2.5 py-1.5 text-xs font-semibold text-amber-900 shadow-2xs press transition-all hover:border-amber-300 hover:bg-amber-50 cursor-pointer"
               >
                 <History className="size-3.5 text-amber-600" />
@@ -2091,7 +2091,7 @@ export default function AIAstrologerPage() {
                 <div className="flex items-center gap-2">
                   <History className="size-4 text-amber-700" />
                   <h2 className="font-display text-sm font-bold text-amber-950">
-                    {language === "bn" ? "কথোপকথনের ইতিহাস" : "Cosmic Chat Sessions"}
+                    {language === "bn" ? "কথোপকথনের ইতিহাস" : language === "hi" ? "बातचीत का इतिहास" : "Cosmic Chat Sessions"}
                   </h2>
                 </div>
                 <button
@@ -2137,10 +2137,10 @@ export default function AIAstrologerPage() {
                     <p className="font-semibold">
                       {language === "bn"
                         ? "আপনার পুরানো এআই চ্যাট সেশন সংরক্ষণ ও দেখতে সাইন ইন করুন।"
-                        : "Sign in to save and revisit your past AI consultation sessions across devices."}
+                        : language === "hi" ? "अपनी पुरानी AI बातचीत सहेजने और देखने के लिए साइन इन करें।" : "Sign in to save and revisit your past AI consultation sessions across devices."}
                     </p>
                     <Link href="/login?next=/ai-astrologer" className="mt-2 inline-block font-bold underline">
-                      {language === "bn" ? "সাইন ইন করুন" : "Sign In"}
+                      {language === "bn" ? "সাইন ইন করুন" : language === "hi" ? "साइन इन करें" : "Sign In"}
                     </Link>
                   </div>
                 ) : loadingSessions ? (
@@ -2152,7 +2152,7 @@ export default function AIAstrologerPage() {
                   <p className="py-10 text-center text-xs text-slate-500">
                     {language === "bn"
                       ? "এখনও কোনো পুরানো কথোপকথন সংরক্ষিত নেই।"
-                      : "No past consultation sessions found yet."}
+                      : language === "hi" ? "अभी कोई पुरानी बातचीत सहेजी नहीं गई है।" : "No past consultation sessions found yet."}
                   </p>
                 ) : (
                   sessionsList.map((s) => {
