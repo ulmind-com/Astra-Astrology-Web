@@ -119,6 +119,7 @@ export function FreeAstrologyReadings() {
               <Link key={r.label} href={r.href} className="group flex flex-col items-center gap-3 rounded-3xl sm:gap-4">
                 <ServicePhoto
                   service={r.service}
+                  set="readings"
                   fallback={r.Icon}
                   sizes="(min-width: 1360px) 196px, (min-width: 1024px) 15vw, (min-width: 640px) 30vw, 45vw"
                   className="aspect-square w-full rounded-3xl"

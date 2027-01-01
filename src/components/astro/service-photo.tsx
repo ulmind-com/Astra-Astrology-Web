@@ -35,6 +35,9 @@ export type ServicePhotoKey =
   | "vastu"
   | "verify";
 
+/** Pixel widths of the small and the large file in each folder of /public/images. */
+const WIDTHS = { services: [160, 384], readings: [240, 480] } as const;
+
 /**
  * The photo that stands for a service. It fills its box, so size and round it with `className`.
  * Decorative: the service's name is always written next to it. If the file cannot be loaded,
@@ -42,17 +45,22 @@ export type ServicePhotoKey =
  */
 export function ServicePhoto({
   service,
+  set = "services",
   fallback: Fallback,
   sizes,
   className,
 }: {
   service: ServicePhotoKey;
+  /** "services" are small menu photos; "readings" are the larger cream pictures of the home page. */
+  set?: keyof typeof WIDTHS;
   fallback: LucideIcon;
-  /** Drawn width, so the browser can pick the 160px or the 384px file. */
+  /** Drawn width, so the browser can pick the small or the large file. */
   sizes: string;
   className?: string;
 }) {
   const [failed, setFailed] = React.useState(false);
+  const file = `/images/${set}/${service}`;
+  const [small, large] = WIDTHS[set];
 
   return (
     <span
@@ -64,12 +72,12 @@ export function ServicePhoto({
       ) : (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={`/images/services/${service}.webp`}
-          srcSet={`/images/services/${service}-sm.webp 160w, /images/services/${service}.webp 384w`}
+          src={`${file}.webp`}
+          srcSet={`${file}-sm.webp ${small}w, ${file}.webp ${large}w`}
           sizes={sizes}
           alt=""
-          width={384}
-          height={384}
+          width={large}
+          height={large}
           loading="lazy"
           decoding="async"
           draggable={false}
