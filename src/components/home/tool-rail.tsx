@@ -29,18 +29,17 @@ import {
   type LucideIcon,
   BookOpen,
 } from "lucide-react";
+import { ServicePhoto, type ServicePhotoKey } from "@/components/astro/service-photo";
 import { useLanguage } from "@/providers/language-provider";
 
 export interface AstroToolItem {
-  key: string;
+  key: ServicePhotoKey;
   title: Record<string, string>;
   short: Record<string, string>;
   desc: Record<string, string>;
   icon: LucideIcon;
   route: string;
   badge?: Record<string, string>;
-  gradient?: string;
-  glow?: string;
 }
 
 export const HOME_TOOL_RAIL: AstroToolItem[] = [
@@ -52,8 +51,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     icon: Phone,
     route: "/astrologers",
     badge: { en: "LIVE", bn: "লাইভ", hi: "लाइव" },
-    gradient: "linear-gradient(135deg, #34d399 0%, #059669 55%, #065f46 100%)",
-    glow: "rgba(5, 150, 105, 0.48)",
   },
   {
     key: "chat",
@@ -62,8 +59,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Private astro chat", bn: "তাৎক্ষণিক চ্যাট পরামর্শ", hi: "तुरंत चैट परामर्श" },
     icon: MessageSquare,
     route: "/astrologers",
-    gradient: "linear-gradient(135deg, #a78bfa 0%, #7c3aed 55%, #4c1d95 100%)",
-    glow: "rgba(124, 58, 237, 0.48)",
   },
   {
     key: "kundli",
@@ -73,8 +68,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     icon: Orbit,
     route: "/kundli",
     badge: { en: "FREE", bn: "ফ্রি", hi: "फ्री" },
-    gradient: "linear-gradient(135deg, #fbbf24 0%, #f97316 55%, #c2410c 100%)",
-    glow: "rgba(234, 88, 12, 0.48)",
   },
   {
     key: "matching",
@@ -83,8 +76,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Guna milan compatibility", bn: "৩৬ অষ্টকূট গুণ মিলন", hi: "अष्टकूट गुण मिलान" },
     icon: Heart,
     route: "/kundli-matching",
-    gradient: "linear-gradient(135deg, #fb7185 0%, #e11d48 55%, #9f1239 100%)",
-    glow: "rgba(225, 29, 72, 0.48)",
   },
   {
     key: "horoscope",
@@ -93,8 +84,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Today's moon transit & panchang", bn: "আজকের গ্রহের প্রভাব", hi: "आज का चंद्र गोचर" },
     icon: Sun,
     route: "/daily-horoscope",
-    gradient: "linear-gradient(135deg, #fde047 0%, #f59e0b 55%, #b45309 100%)",
-    glow: "rgba(245, 158, 11, 0.48)",
   },
   {
     key: "panchang",
@@ -103,8 +92,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Tithi, Nakshatra, Horas & Choghadiya", bn: "তিথি, নক্ষত্র ও সূর্যোদয়", hi: "तिथि, नक्षत्र व चौघड़िया" },
     icon: CalendarDays,
     route: "/panchang",
-    gradient: "linear-gradient(135deg, #818cf8 0%, #4f46e5 55%, #312e81 100%)",
-    glow: "rgba(79, 70, 229, 0.46)",
   },
   {
     key: "ai_astrologer",
@@ -114,8 +101,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     icon: Bot,
     route: "/ai-astrologer",
     badge: { en: "AI", bn: "এআই", hi: "एआई" },
-    gradient: "linear-gradient(135deg, #38bdf8 0%, #0284c7 55%, #075985 100%)",
-    glow: "rgba(2, 132, 199, 0.46)",
   },
   {
     key: "tarot",
@@ -124,8 +109,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "78-card chrono-astrology oracle", bn: "রহস্যময় ট্যারো নির্দেশনা", hi: "मार्गदर्शक कार्ड वाचन" },
     icon: Sparkles,
     route: "/tarot",
-    gradient: "linear-gradient(135deg, #e879f9 0%, #a21caf 55%, #701a75 100%)",
-    glow: "rgba(162, 28, 175, 0.46)",
   },
   {
     key: "lal_kitab",
@@ -134,8 +117,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Teva, Rin, sleeping planets & age-table Varshphal", bn: "টেবা, ঋণ, সুপ্ত গ্রহ ও বর্ষফল", hi: "टेवा, ऋण, सोए ग्रह व वर्षफल" },
     icon: BookOpen,
     route: "/lal-kitab",
-    gradient: "linear-gradient(135deg, #f87171 0%, #dc2626 55%, #7f1d1d 100%)",
-    glow: "rgba(220, 38, 38, 0.48)",
   },
   {
     key: "numerology",
@@ -144,8 +125,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Lo Shu grid & Mulank", bn: "মূলাঙ্ক, ভাগ্যাঙ্ক ও লো শু গ্রিড", hi: "मूलांक व भाग्यशाली अंक" },
     icon: Hash,
     route: "/numerology",
-    gradient: "linear-gradient(135deg, #fb923c 0%, #ea580c 55%, #9a3412 100%)",
-    glow: "rgba(234, 88, 12, 0.46)",
   },
   {
     key: "vastu",
@@ -154,8 +133,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "16 Zones & remedies", bn: "১৬টি বাস্তু দিক ও শান্তি", hi: "16 दिशाएं व वास्तु शांति" },
     icon: Home,
     route: "/vastu",
-    gradient: "linear-gradient(135deg, #2dd4bf 0%, #0d9488 55%, #115e59 100%)",
-    glow: "rgba(13, 148, 136, 0.46)",
   },
   {
     key: "palm",
@@ -165,8 +142,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     icon: Hand,
     route: "/palm-reading",
     badge: { en: "3D", bn: "৩ডি", hi: "3D" },
-    gradient: "linear-gradient(135deg, #f472b6 0%, #db2777 55%, #831843 100%)",
-    glow: "rgba(219, 39, 119, 0.46)",
   },
   {
     key: "face",
@@ -175,8 +150,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "AI samudrika reading", bn: "সমুদ্রিক লক্ষণ শাস্ত্র", hi: "चेहरा पठन" },
     icon: ScanFace,
     route: "/face-reading",
-    gradient: "linear-gradient(135deg, #60a5fa 0%, #2563eb 55%, #1e3a8a 100%)",
-    glow: "rgba(37, 99, 235, 0.46)",
   },
   {
     key: "muhurat",
@@ -185,8 +158,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Vivah, Griha Pravesh & auspicious timings", bn: "বিবাহ, গৃহপ্রবেশ ও যাত্রা", hi: "विवाह व गृह प्रवेश" },
     icon: Clock,
     route: "/muhurat",
-    gradient: "linear-gradient(135deg, #4ade80 0%, #16a34a 55%, #14532d 100%)",
-    glow: "rgba(22, 163, 74, 0.46)",
   },
   {
     key: "festivals",
@@ -195,8 +166,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Sanatan calendar, holy vrats & tithis", bn: "সনাতন ধর্মীয় উৎসব ও ব্রত", hi: "सनातन पर्व व व्रत तिथियां" },
     icon: PartyPopper,
     route: "/festivals",
-    gradient: "linear-gradient(135deg, #fb7185 0%, #e11d48 55%, #881337 100%)",
-    glow: "rgba(225, 29, 72, 0.46)",
   },
   {
     key: "purohits",
@@ -205,8 +174,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Book Vedic Pandits & live online havans", bn: "বৈদিক পুরোহিত বুকিং", hi: "पंडित जी बुकिंग" },
     icon: Flame,
     route: "/purohits",
-    gradient: "linear-gradient(135deg, #fb923c 0%, #dc2626 55%, #991b1b 100%)",
-    glow: "rgba(220, 38, 38, 0.48)",
   },
   {
     key: "shop",
@@ -215,8 +182,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Consecrated Rudraksha & Gemstones", bn: "সিদ্ধ রুদ্রাক্ষ ও রত্ন", hi: "अभिमंत्रित रुद्राक्ष" },
     icon: ShoppingBag,
     route: "/shop",
-    gradient: "linear-gradient(135deg, #f59e0b 0%, #b45309 55%, #6e1515 100%)",
-    glow: "rgba(180, 83, 9, 0.48)",
   },
   {
     key: "courses",
@@ -225,8 +190,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Sacred occult wisdom & masterclasses", bn: "জ্যোতিষ ও সনাতন শাস্ত্র পাঠ", hi: "प्रमाणित ज्योतिष पाठ्यक्रम" },
     icon: GraduationCap,
     route: "/courses",
-    gradient: "linear-gradient(135deg, #34d399 0%, #0d9488 55%, #134e4a 100%)",
-    glow: "rgba(13, 148, 136, 0.46)",
   },
   {
     key: "dasha",
@@ -235,8 +198,6 @@ export const HOME_TOOL_RAIL: AstroToolItem[] = [
     desc: { en: "Vimshottari & timeline", bn: "বিংশোত্তরী ও যোগিনী দশা", hi: "विंशोत्तरी व योगिनी" },
     icon: Hourglass,
     route: "/dasha-calculator",
-    gradient: "linear-gradient(135deg, #c084fc 0%, #7e22ce 55%, #581c87 100%)",
-    glow: "rgba(126, 34, 206, 0.46)",
   },
   {
     key: "rashi",
@@ -303,34 +264,21 @@ export function ToolRail() {
           className="flex items-start gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2.5 px-1 sm:px-8"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
-          {HOME_TOOL_RAIL.map((tool, idx) => {
-            const Icon = tool.icon;
+          {HOME_TOOL_RAIL.map((tool) => {
             const badge = tool.badge?.[lang];
-            const sheenDelay = `${((idx % 6) * 0.45).toFixed(2)}s`;
-            const grad = tool.gradient ?? "linear-gradient(135deg, #fbbf24 0%, #f97316 55%, #b45309 100%)";
-            const glow = tool.glow ?? "rgba(234, 88, 12, 0.45)";
             return (
               <Link
                 key={tool.key}
                 href={tool.route}
-                className="group relative flex flex-col items-center shrink-0 w-[72px] sm:w-[78px] transition-transform duration-300 hover:-translate-y-1.5 focus:outline-hidden"
+                className="group relative flex flex-col items-center shrink-0 w-[76px] sm:w-[88px] transition-transform duration-300 hover:-translate-y-1.5 focus:outline-hidden"
               >
-                {/* Reflective Glossy Medallion */}
                 <div className="relative">
-                  <div
-                    className="dl-gloss-badge size-[60px] sm:size-[66px] rounded-2xl flex items-center justify-center border border-white/60 transition-transform duration-300 group-hover:scale-105"
-                    style={
-                      {
-                        background: grad,
-                        "--badge-glow": glow,
-                        "--sheen-delay": sheenDelay,
-                      } as React.CSSProperties
-                    }
-                  >
-                    <Icon
-                      className="relative z-10 size-7 sm:size-[30px] stroke-[2.25] text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.32)] transition-transform duration-300 group-hover:scale-110"
-                    />
-                  </div>
+                  <ServicePhoto
+                    service={tool.key}
+                    fallback={tool.icon}
+                    sizes="76px"
+                    className="size-16 sm:size-[76px] rounded-2xl ring-1 ring-[#7a4a12]/15 shadow-[0_8px_18px_-8px_rgba(122,68,16,0.5)]"
+                  />
 
                   {/* Badge */}
                   {badge && (

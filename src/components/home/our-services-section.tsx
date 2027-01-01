@@ -8,6 +8,7 @@ import {
   Clock,
   HeartHandshake,
   Layers,
+  type LucideIcon,
   PartyPopper,
   ScrollText,
   Sparkles,
@@ -15,13 +16,14 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import * as React from "react";
+import { ServicePhoto, type ServicePhotoKey } from "@/components/astro/service-photo";
 import { useLanguage } from "@/providers/language-provider";
 
 interface ServiceItem {
-  icon: React.ElementType;
+  service: ServicePhotoKey;
+  /** Drawn only when the photo cannot be loaded */
+  icon: LucideIcon;
   href: string;
-  /** Tailwind gradient classes for the icon tile */
-  tile: string;
   /** Glow / accent color */
   glow: string;
   title: Record<string, string>;
@@ -31,8 +33,8 @@ interface ServiceItem {
 const SERVICES: ServiceItem[] = [
   {
     icon: ScrollText,
+    service: "kundli",
     href: "/kundli",
-    tile: "from-[#ffb347] to-[#ff8a00]",
     glow: "rgba(255,138,0,0.35)",
     title: { en: "Free Kundli", bn: "ফ্রি কুণ্ডলী", hi: "फ्री कुंडली" },
     subtitle: {
@@ -43,8 +45,8 @@ const SERVICES: ServiceItem[] = [
   },
   {
     icon: HeartHandshake,
+    service: "matching",
     href: "/kundli-matching",
-    tile: "from-[#ff6b8b] to-[#e63950]",
     glow: "rgba(230,57,80,0.32)",
     title: { en: "Kundali Matching", bn: "কুণ্ডলী মিলন", hi: "कुंडली मिलान" },
     subtitle: {
@@ -55,8 +57,8 @@ const SERVICES: ServiceItem[] = [
   },
   {
     icon: Sun,
+    service: "horoscope",
     href: "/daily-horoscope",
-    tile: "from-[#ffb24d] to-[#f5a300]",
     glow: "rgba(245,163,0,0.34)",
     title: { en: "Daily Horoscope", bn: "দৈনিক রাশিফল", hi: "दैनिक राशिफल" },
     subtitle: {
@@ -67,8 +69,8 @@ const SERVICES: ServiceItem[] = [
   },
   {
     icon: CalendarDays,
+    service: "panchang",
     href: "/panchang",
-    tile: "from-[#8b7bff] to-[#5a3ff2]",
     glow: "rgba(90,63,242,0.3)",
     title: { en: "Panchang", bn: "পঞ্জিকা", hi: "पंचांग" },
     subtitle: {
@@ -79,8 +81,8 @@ const SERVICES: ServiceItem[] = [
   },
   {
     icon: Clock,
+    service: "muhurat",
     href: "/muhurat",
-    tile: "from-[#38d39f] to-[#0f9d6e]",
     glow: "rgba(15,157,110,0.3)",
     title: { en: "Subh Muhurat", bn: "শুভ মুহূর্ত", hi: "शुभ मुहूर्त" },
     subtitle: {
@@ -91,8 +93,8 @@ const SERVICES: ServiceItem[] = [
   },
   {
     icon: PartyPopper,
+    service: "festivals",
     href: "/festivals",
-    tile: "from-[#ff8fb0] to-[#ff4f8b]",
     glow: "rgba(255,79,139,0.3)",
     title: { en: "Festivals", bn: "উৎসব", hi: "त्योहार" },
     subtitle: {
@@ -103,8 +105,8 @@ const SERVICES: ServiceItem[] = [
   },
   {
     icon: Layers,
+    service: "tarot",
     href: "/tarot",
-    tile: "from-[#6fb1ff] to-[#2b6fe0]",
     glow: "rgba(43,111,224,0.3)",
     title: { en: "Tarot Reading", bn: "ট্যারো রিডিং", hi: "टैरो रीडिंग" },
     subtitle: {
@@ -115,8 +117,8 @@ const SERVICES: ServiceItem[] = [
   },
   {
     icon: Sparkles,
+    service: "numerology",
     href: "/numerology",
-    tile: "from-[#c08bff] to-[#8b2fe0]",
     glow: "rgba(139,47,224,0.3)",
     title: { en: "Numerology", bn: "সংখ্যাতত্ত্ব", hi: "अंक ज्योतिष" },
     subtitle: {
@@ -188,7 +190,6 @@ export function OurServicesSection() {
           className="flex gap-4 sm:gap-5 overflow-x-auto pb-3 -mx-1 px-1 snap-x snap-mandatory [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
           {SERVICES.map((svc) => {
-            const Icon = svc.icon;
             return (
               <Link
                 key={svc.title.en}
@@ -201,13 +202,12 @@ export function OurServicesSection() {
                   style={{ backgroundColor: svc.glow }}
                 />
 
-                {/* Icon tile */}
-                <div
-                  className={`dl-gloss-badge relative flex size-11 sm:size-14 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br ${svc.tile} text-white border border-white/55 shadow-lg transition-transform duration-300 group-hover:scale-105`}
-                  style={{ "--badge-glow": svc.glow, boxShadow: `0 8px 18px -6px ${svc.glow}` } as React.CSSProperties}
-                >
-                  <Icon className="relative z-10 size-5 sm:size-7 stroke-[2.2] drop-shadow-[0_1px_3px_rgba(0,0,0,0.28)]" />
-                </div>
+                <ServicePhoto
+                  service={svc.service}
+                  fallback={svc.icon}
+                  sizes="(min-width: 640px) 84px, 64px"
+                  className="size-16 sm:size-[84px] rounded-2xl ring-1 ring-[#7a4a12]/15 shadow-[0_8px_18px_-8px_rgba(122,68,16,0.5)]"
+                />
 
                 {/* Text */}
                 <h3 className="relative mt-3 sm:mt-5 text-[14.5px] sm:text-[16.5px] font-extrabold tracking-tight text-[#1d1a1c]">
