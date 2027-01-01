@@ -3,7 +3,6 @@
 import Link from "next/link";
 import React from "react";
 import {
-  ArrowRight,
   BookOpen,
   HeartHandshake,
   Heart,
@@ -108,54 +107,23 @@ export function FreeAstrologyReadings() {
   const { language } = useLanguage();
   const t = READINGS_TRANSLATIONS[language] || READINGS_TRANSLATIONS.en;
 
-  const subtitle =
-    language === "en"
-      ? "Explore traditional Vedic & modern tools — free to start, read by practitioners who consult daily."
-      : t.subtitle;
-
   return (
-    <section id="readings" className="relative bg-transparent py-10 sm:py-14 border-b border-stone-200/80">
+    <section id="readings" className="relative border-b border-stone-200/80 bg-white py-10 sm:py-14">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#c2410c]">
-              {language === "bn" ? "ক্যাটাগরি অনুযায়ী" : language === "hi" ? "श्रेणी अनुसार" : "Browse by Tool"}
-            </span>
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-[#1d1a1c] sm:text-4xl">
-              {t.title}
-            </h2>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#5c5156]">{subtitle}</p>
-          </div>
+        <h2 className="text-3xl font-bold tracking-tight text-[#1d1a1c] sm:text-4xl">{t.title}</h2>
 
-          <Link
-            href="/astrologers"
-            className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-stone-200 bg-white px-5 py-2.5 text-sm font-bold text-[#8b5e0a] shadow-2xs transition-colors hover:bg-stone-50 hover:border-brand-400 sm:self-end"
-          >
-            {language === "bn" ? "সব দেখুন" : language === "hi" ? "सभी देखें" : "View all tools"}
-            <ArrowRight className="size-4" />
-          </Link>
-        </div>
-
-        {/* Category cards: a photo with its name below */}
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-7 sm:mt-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 md:grid-cols-4 lg:grid-cols-6">
           {READINGS_LIST.map((r) => {
             const label = t.items[r.label] || r.label;
             return (
-              <Link
-                key={r.label}
-                href={r.href}
-                className="group flex flex-col rounded-2xl border border-[#e7d6c6] bg-white p-2.5 shadow-[0_8px_24px_-10px_rgba(26,18,8,0.12)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#f59e0b] hover:shadow-[0_18px_36px_-12px_rgba(217,119,6,0.28)]"
-              >
+              <Link key={r.label} href={r.href} className="group flex flex-col items-center gap-3 rounded-3xl sm:gap-4">
                 <ServicePhoto
                   service={r.service}
                   fallback={r.Icon}
-                  sizes="(min-width: 1024px) 200px, (min-width: 640px) 30vw, 45vw"
-                  className="aspect-square w-full rounded-xl"
+                  sizes="(min-width: 1360px) 196px, (min-width: 1024px) 15vw, (min-width: 640px) 30vw, 45vw"
+                  className="aspect-square w-full rounded-3xl"
                 />
-
-                {/* label below panel */}
-                <span className="mt-2.5 pb-1 text-center text-[14.5px] font-extrabold leading-tight text-[#1d1a1c] group-hover:text-[#b45309] transition-colors">
+                <span className="text-center text-base font-bold leading-snug text-[#1d1a1c] transition-colors group-hover:text-[#b45309] sm:text-lg">
                   {label}
                 </span>
               </Link>
