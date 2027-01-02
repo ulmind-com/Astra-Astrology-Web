@@ -95,10 +95,20 @@ const SPOKEN: Record<string, [string, string]> = {
   urdu: ["উর্দু", "उर्दू"],
 };
 
+/** Older sign-ups were saved in Bengali; this finds their English name. */
+const SPOKEN_BY_BENGALI = new Map(
+  Object.entries(SPOKEN).map(([english, [bengali]]) => [bengali.normalize("NFC"), english]),
+);
+SPOKEN_BY_BENGALI.set("অসমীয়া".normalize("NFC"), "assamese");
+
 /** "Bengali" → "বাংলা" / "बांग्ला". A language we have no name for stays as written. */
 export function spokenLanguageName(name: string, language: AstrologyLanguage): string {
-  const hit = SPOKEN[name.trim().toLowerCase()];
-  return hit ? pick(language, name, hit[0], hit[1]) : name;
+  const key = name.trim();
+  const fromBengali = SPOKEN_BY_BENGALI.get(key.normalize("NFC"));
+  const hit = SPOKEN[fromBengali ?? key.toLowerCase()];
+  if (!hit) return name;
+  const english = fromBengali ? fromBengali[0].toUpperCase() + fromBengali.slice(1) : name;
+  return pick(language, english, hit[0], hit[1]);
 }
 
 export function spokenLanguageList(
@@ -106,6 +116,28 @@ export function spokenLanguageList(
   language: AstrologyLanguage,
 ): string {
   return (names ?? []).map((n) => spokenLanguageName(n, language)).join(", ");
+}
+
+/** The focus areas offered on the astrologer sign-up form, by the English name we store. */
+const FOCUS_AREAS: Record<string, readonly [bn: string, hi: string]> = {
+  "Career & Business": ["কর্মজীবন ও ব্যবসা", "करियर और व्यवसाय"],
+  "Love & Relationship": ["প্রেম ও সম্পর্ক", "प्रेम और संबंध"],
+  "Marriage & Compatibility": ["বিবাহ ও যোটক মিলন", "विवाह और कुंडली मिलान"],
+  "Finance & Wealth": ["আর্থিক সমৃদ্ধি ও বিনিয়োগ", "धन और निवेश"],
+  "Health & Vitality": ["স্বাস্থ্য ও দৈহিক শান্তি", "स्वास्थ्य और ऊर्जा"],
+  "Education & Foreign Travel": ["শিক্ষা ও বিদেশ যাত্রা", "शिक्षा और विदेश यात्रा"],
+  "Gemstones & Remedies": ["রত্ন পাথর ও বৈদিক প্রতিকার", "रत्न और वैदिक उपाय"],
+  "Children & Family": ["সন্তান ভাগ্য ও পরিবার", "संतान और परिवार"],
+  "Legal & Conflict": ["আইনি জটিলতা ও শত্রু নাশ", "कानूनी मामले और विवाद"],
+};
+
+export const FOCUS_AREA_NAMES = Object.keys(FOCUS_AREAS);
+
+/** One language at a time. Older sign-ups were saved as "বাংলা নাম (English name)". */
+export function focusAreaName(value: string, language: AstrologyLanguage): string {
+  const english = value.match(/\(([^()]+)\)\s*$/)?.[1] ?? value.trim();
+  const label = FOCUS_AREAS[english];
+  return label ? pick(language, english, label[0], label[1]) : value;
 }
 
 // ------------------------------------------------------------------ dates (always Indian time)

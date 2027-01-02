@@ -32,6 +32,12 @@ import { toast } from "sonner";
 
 import { Badge, Button, Card, CardBody, Input } from "@/components/ui";
 import { purohitApi, type PurohitApplicationData } from "@/lib/api";
+import {
+  APPLICATION_ERRORS,
+  INDIAN_STATES,
+  stateName as stateLabel,
+  verificationLost,
+} from "@/lib/partner-application";
 import { errorText, pick, usePick } from "@/lib/pick-language";
 import { cn } from "@/lib/utils";
 import type { AstrologyLanguage } from "@/types";
@@ -69,34 +75,6 @@ const POPULAR_LANGUAGES = [
   "অসমীয়া",
   "মৈথিলী",
 ];
-
-const INDIAN_STATES = [
-  "West Bengal",
-  "Tripura",
-  "Assam",
-  "Odisha",
-  "Bihar",
-  "Jharkhand",
-  "Uttar Pradesh",
-  "Delhi",
-  "Maharashtra",
-  "Karnataka",
-  "Other",
-];
-
-const STATE_LABELS: Record<string, readonly [bn: string, hi: string]> = {
-  "West Bengal": ["পশ্চিমবঙ্গ", "पश्चिम बंगाल"],
-  Tripura: ["ত্রিপুরা", "त्रिपुरा"],
-  Assam: ["আসাম", "असम"],
-  Odisha: ["ওড়িশা", "ओडिशा"],
-  Bihar: ["বিহার", "बिहार"],
-  Jharkhand: ["ঝাড়খণ্ড", "झारखंड"],
-  "Uttar Pradesh": ["উত্তরপ্রদেশ", "उत्तर प्रदेश"],
-  Delhi: ["দিল্লি", "दिल्ली"],
-  Maharashtra: ["মহারাষ্ট্র", "महाराष्ट्र"],
-  Karnataka: ["কর্ণাটক", "कर्नाटक"],
-  Other: ["অন্যান্য", "अन्य"],
-};
 
 /** The options are saved in Bengali; these are only the words shown on the page. */
 const OPTION_LABELS: Record<string, readonly [en: string, hi: string]> = {
@@ -197,6 +175,17 @@ export default function BecomeAPurohitPage() {
     return () => clearInterval(interval);
   }, [resendCountdown]);
 
+  /** When the server no longer accepts the verified email, step 1 must offer the code again. */
+  const askToVerifyAgain = (err: unknown) => {
+    if (!verificationLost(err)) return;
+    setIsOtpVerified(false);
+    setIsOtpSent(false);
+    setOtpCode("");
+    setUploadToken("");
+    setCurrentStep(1);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   // Handle Send OTP
   const handleSendOtp = async () => {
     if (!email || !email.includes("@")) {
@@ -224,7 +213,7 @@ export default function BecomeAPurohitPage() {
         errorText(
           err,
           language,
-          {},
+          APPLICATION_ERRORS,
           t(
             "The OTP could not be sent. Please try again.",
             "ইমেইলে ওটিপি পাঠাতে সমস্যা হয়েছে।",
@@ -262,7 +251,7 @@ export default function BecomeAPurohitPage() {
         errorText(
           err,
           language,
-          {},
+          APPLICATION_ERRORS,
           t(
             "Wrong OTP. Please try again.",
             "ভুল ওটিপি কোড। অনুগ্রহ করে পুনরায় চেষ্টা করুন।",
@@ -306,11 +295,12 @@ export default function BecomeAPurohitPage() {
       setAvatarUrl(data.url);
       toast.success(t("Photo uploaded!", "প্রোফাইল ছবি সফলভাবে আপলোড হয়েছে!", "फ़ोटो अपलोड हो गई!"));
     } catch (err) {
+      askToVerifyAgain(err);
       toast.error(
         errorText(
           err,
           language,
-          {},
+          APPLICATION_ERRORS,
           t(
             "The photo could not be uploaded.",
             "ছবি আপলোড ব্যর্থ হয়েছে।",
@@ -337,12 +327,12 @@ export default function BecomeAPurohitPage() {
       );
       return;
     }
-    if (file.size > 15 * 1024 * 1024) {
+    if (file.size > 10 * 1024 * 1024) {
       toast.error(
         t(
-          "The document can be up to 15 MB.",
-          "নথিপত্রের আকার সর্বোচ্চ ১৫ মেগাবাইট হতে পারবে।",
-          "दस्तावेज़ अधिकतम 15 MB का हो सकता है।",
+          "The document can be up to 10 MB.",
+          "নথিপত্রের আকার সর্বোচ্চ ১০ মেগাবাইট হতে পারবে।",
+          "दस्तावेज़ अधिकतम 10 MB का हो सकता है।",
         ),
       );
       return;
@@ -354,11 +344,12 @@ export default function BecomeAPurohitPage() {
       setIdentityProofUrl(data.url);
       toast.success(t("Document uploaded!", "পরিচয়পত্র / প্রশংসাপত্র সফলভাবে আপলোড হয়েছে!", "दस्तावेज़ अपलोड हो गया!"));
     } catch (err) {
+      askToVerifyAgain(err);
       toast.error(
         errorText(
           err,
           language,
-          {},
+          APPLICATION_ERRORS,
           t(
             "The document could not be uploaded.",
             "নথিপত্র আপলোড ব্যর্থ হয়েছে।",
@@ -533,11 +524,12 @@ export default function BecomeAPurohitPage() {
       setCurrentStep(5); // Show success screen
       toast.success(t("Your application has been submitted!", "আপনার বৈদিক আবেদন সফলভাবে দাখিল হয়েছে!", "आपका आवेदन जमा हो गया है!"));
     } catch (err) {
+      askToVerifyAgain(err);
       toast.error(
         errorText(
           err,
           language,
-          {},
+          APPLICATION_ERRORS,
           t(
             "The application could not be submitted. Please try again.",
             "আবেদন দাখিল করতে সমস্যা হয়েছে। অনুগ্রহ করে পুনরায় চেষ্টা করুন।",
@@ -800,7 +792,7 @@ export default function BecomeAPurohitPage() {
                     >
                       {INDIAN_STATES.map((st) => (
                         <option key={st} value={st}>
-                          {t(st, ...STATE_LABELS[st])}
+                          {stateLabel(st, language)}
                         </option>
                       ))}
                     </select>
@@ -995,7 +987,7 @@ export default function BecomeAPurohitPage() {
               </div>
 
               {/* Prev & Next Buttons */}
-              <div className="flex items-center justify-between pt-4 border-t border-stone-200 dark:border-stone-800">
+              <div className="flex items-center justify-between gap-3 pt-4 border-t border-stone-200 dark:border-stone-800">
                 <Button
                   type="button"
                   variant="outline"
@@ -1174,7 +1166,7 @@ export default function BecomeAPurohitPage() {
               </div>
 
               {/* Prev & Next Buttons */}
-              <div className="flex items-center justify-between pt-4 border-t border-stone-200 dark:border-stone-800">
+              <div className="flex items-center justify-between gap-3 pt-4 border-t border-stone-200 dark:border-stone-800">
                 <Button
                   type="button"
                   variant="outline"
@@ -1238,7 +1230,7 @@ export default function BecomeAPurohitPage() {
                       {t("Mobile:", "মোবাইল:", "मोबाइल:")} <b className="text-stone-900 dark:text-white">{phone}</b>
                     </p>
                     <p className="text-stone-600 dark:text-stone-300">
-                      {t("Address:", "ঠিকানা:", "पता:")} {city}, {t(stateName, ...STATE_LABELS[stateName])} {pincode ? `(${pincode})` : ""}
+                      {t("Address:", "ঠিকানা:", "पता:")} {city}, {stateLabel(stateName, language)} {pincode ? `(${pincode})` : ""}
                     </p>
                   </div>
                 </div>
@@ -1313,7 +1305,7 @@ export default function BecomeAPurohitPage() {
               </div>
 
               {/* Prev & Submit Buttons */}
-              <div className="flex items-center justify-between pt-4 border-t border-stone-200 dark:border-stone-800">
+              <div className="flex items-center justify-between gap-3 pt-4 border-t border-stone-200 dark:border-stone-800">
                 <Button
                   type="button"
                   variant="outline"
@@ -1329,7 +1321,7 @@ export default function BecomeAPurohitPage() {
                   onClick={handleSubmitApplication}
                   loading={isSubmitting}
                   disabled={isSubmitting || !acceptedTerms}
-                  className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm px-8 py-3 shadow-lg shadow-amber-600/30"
+                  className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm px-5 sm:px-8 py-3 shadow-lg shadow-amber-600/30"
                 >
                   <Send className="size-4 mr-1.5" />
                   {t("Submit application", "আবেদন দাখিল করুন", "आवेदन जमा करें")}

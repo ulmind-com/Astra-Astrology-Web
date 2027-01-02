@@ -18,7 +18,7 @@ import { motion } from "framer-motion";
 import { toast } from "sonner";
 
 import { Avatar, StatusDot } from "@/components/ui";
-import { pick, skillName, spokenLanguageName } from "@/lib/pick-language";
+import { focusAreaName, pick, skillName, spokenLanguageName } from "@/lib/pick-language";
 import { useLanguage } from "@/providers/language-provider";
 import { useLiveAstrologer } from "@/providers/realtime-provider";
 import { isPresent } from "@/lib/realtime";
@@ -208,7 +208,7 @@ export function AstrologerCard({ astrologer }: { astrologer: AstrologerPublic })
             <p className="mt-1 line-clamp-2 text-xs text-stone-600 font-medium leading-relaxed">
               {astrologer.tagline ||
                 (astrologer.specialisations?.length
-                  ? astrologer.specialisations.join(" · ")
+                  ? astrologer.specialisations.map((s) => focusAreaName(s, language)).join(" · ")
                   : pick(language, "Vedic Astrologer & Kundli Specialist", "বৈদিক জ্যোতিষী ও কুণ্ডলী বিশেষজ্ঞ", "वैदिक ज्योतिषी और कुंडली विशेषज्ञ"))}
             </p>
           </div>

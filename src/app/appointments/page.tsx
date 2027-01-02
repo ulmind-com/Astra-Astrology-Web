@@ -72,6 +72,7 @@ import {
   pick,
   skillName,
   skillSearchText,
+  focusAreaName,
   spokenLanguageList,
   usePick,
 } from "@/lib/pick-language";
@@ -930,7 +931,7 @@ function AppointmentsContent() {
                         {selectedAstrologer.specialisations?.[0] && (
                           <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100/90 border border-slate-200 px-3 py-1 font-semibold text-slate-700 shadow-2xs">
                             <Award className="size-3.5 text-amber-600" />
-                            <span>{selectedAstrologer.specialisations[0]}</span>
+                            <span>{focusAreaName(selectedAstrologer.specialisations[0], language)}</span>
                           </span>
                         )}
                         <span className="inline-flex items-center gap-1.5 rounded-xl bg-slate-100/90 border border-slate-200 px-2.5 py-1 font-semibold text-slate-600">

@@ -42,7 +42,7 @@ import { ApiError } from "@/lib/api/client";
 import { cn, coinsPerMinute, formatNumber } from "@/lib/utils";
 import { DurationPicker } from "@/components/consult/duration-picker";
 import { ReviewList } from "@/components/reviews/review-list";
-import { pick, skillName, spokenLanguageName } from "@/lib/pick-language";
+import { focusAreaName, pick, skillName, spokenLanguageName } from "@/lib/pick-language";
 import { useLanguage } from "@/providers/language-provider";
 import { useLiveAstrologer } from "@/providers/realtime-provider";
 import { isPresent } from "@/lib/realtime";
@@ -426,7 +426,7 @@ export default function AstrologerDetailPage() {
                       </Badge>
                     ))}
                     {astrologer.specialisations.map((item) => (
-                      <Badge key={item}>{item}</Badge>
+                      <Badge key={item}>{focusAreaName(item, language)}</Badge>
                     ))}
                   </CardBody>
                 </Card>
