@@ -1392,7 +1392,9 @@ export default function BecomeAPurohitPage() {
                       "অনুমোদনের পর পুরোহিত পোর্টালে (",
                       "स्वीकृति के बाद पुरोहित पोर्टल (",
                     )}
-                    <span className="font-mono text-amber-700 font-bold">https://admin.divinlink.com/purohit-dashboard</span>
+                    <Link href="/partner/login" className="font-mono text-amber-700 font-bold underline">
+                      divinlink.com/partner
+                    </Link>
                     {t(
                       ") to perform online pujas.",
                       ") লগইন করে অনলাইন পূজা পরিচালনা করতে পারবেন।",

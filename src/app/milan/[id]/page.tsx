@@ -21,7 +21,7 @@ import {
   useMilanHeartbeat,
   useMilanRoom,
 } from "@/hooks/use-milan";
-import { ApiError } from "@/lib/api/client";
+import { errorText, pick, type ErrorTexts } from "@/lib/pick-language";
 import { useLanguage } from "@/providers/language-provider";
 import { useRequireAuth } from "@/providers/auth-provider";
 import { formatDuration, isCallLive } from "@/types";
@@ -115,6 +115,19 @@ const COPY: Record<"en" | "bn" | "hi", Strings> = {
     back: "ज्योतिषियों पर लौटें",
     full: "इस चैंबर में और स्थान नहीं है।",
   },
+};
+
+const MILAN_ERRORS: ErrorTexts = {
+  milan_not_found: [
+    "This chamber was not found.",
+    "এই চেম্বারটি পাওয়া যায়নি।",
+    "यह चैंबर नहीं मिला।",
+  ],
+  not_your_milan: [
+    "You are not part of this chamber.",
+    "আপনি এই চেম্বারের সদস্য নন।",
+    "आप इस चैंबर में शामिल नहीं हैं।",
+  ],
 };
 
 function inviteUrl(code: string): string {
@@ -213,6 +226,18 @@ export default function MilanChamberPage() {
     return () => clearInterval(timer);
   }, [room?.started_at]);
 
+  // The host pays and invites; the astrologer sees who has arrived and can end it.
+  const asAstrologer = Boolean(room?.viewer_is_astrologer);
+  const exit = asAstrologer ? "/partner/appointments" : "/astrologers";
+  const failed = (reason: unknown) =>
+    errorText(
+      reason,
+      language,
+      MILAN_ERRORS,
+      pick(language, "That did not work. Please try again.", "হয়নি। আবার চেষ্টা করুন।", "नहीं हुआ। कृपया फिर कोशिश करें।"),
+    );
+
+  const [rosterOpen, setRosterOpen] = React.useState(false);
   const [panelOpen, setPanelOpen] = React.useState(true);
   const [addOpen, setAddOpen] = React.useState(false);
   const [newLabel, setNewLabel] = React.useState("");
@@ -221,22 +246,24 @@ export default function MilanChamberPage() {
   // Once it is over there is nothing left on this screen worth looking at.
   React.useEffect(() => {
     if (room && !isCallLive(room.status)) {
-      const timer = setTimeout(() => router.replace("/astrologers"), 3000);
+      const timer = setTimeout(() => router.replace(exit), 3000);
       return () => clearTimeout(timer);
     }
-  }, [room, router]);
+  }, [room, router, exit]);
 
   if (!ready || isLoading) return <LoadingBlock label={t.connecting} />;
   if (error) {
     return (
       <div className="mx-auto max-w-md p-6">
-        <Alert tone="error">{(error as ApiError).message}</Alert>
+        <Alert tone="error">{failed(error)}</Alert>
       </div>
     );
   }
   if (!room) return null;
 
   const activeSeats = room.seats.filter((s) => !s.is_revoked);
+  const peerName = asAstrologer ? room.host_name : room.astrologer_name;
+  const peerPhoto = asAstrologer ? null : room.astrologer_avatar_url;
   const canInvite = activeSeats.length < room.max_guests;
 
   const submitSeat = () => {
@@ -249,7 +276,7 @@ export default function MilanChamberPage() {
           setNewLabel("");
           setAddOpen(false);
         },
-        onError: (e) => toast.error((e as ApiError).message),
+        onError: (e) => toast.error(failed(e)),
       },
     );
   };
@@ -271,12 +298,12 @@ export default function MilanChamberPage() {
       {/* ------------------------------------------------- header */}
       <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 py-3">
         <Avatar
-          src={room.astrologer_avatar_url}
-          name={room.astrologer_name ?? undefined}
+          src={peerPhoto}
+          name={peerName ?? undefined}
           size="sm"
         />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold">{room.astrologer_name}</p>
+          <p className="truncate text-sm font-semibold">{peerName}</p>
           <p className="text-xs text-white/70">
             {MILAN_PURPOSE_LABELS[room.purpose][language as "en" | "bn" | "hi"] ??
               MILAN_PURPOSE_LABELS[room.purpose].en}
@@ -287,13 +314,13 @@ export default function MilanChamberPage() {
           <Button
             size="sm"
             variant="secondary"
-            onClick={() => setPanelOpen((v) => !v)}
+            onClick={() => (asAstrologer ? setRosterOpen(true) : setPanelOpen((v) => !v))}
             aria-label={t.guests}
           >
             <Users className="size-4" />
             {room.occupants.filter((o) => o.is_present).length + 1}
           </Button>
-          <Button size="sm" variant="danger" onClick={() => setEndOpen(true)}>
+          <Button size="sm" variant="danger" aria-label={t.end} onClick={() => setEndOpen(true)}>
             <PhoneOff className="size-4" />
           </Button>
         </div>
@@ -302,31 +329,35 @@ export default function MilanChamberPage() {
       {!connected && (
         <div className="relative z-10 flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
           <Avatar
-            src={room.astrologer_avatar_url}
-            name={room.astrologer_name ?? undefined}
+            src={peerPhoto}
+            name={peerName ?? undefined}
             size="xl"
           />
-          <p className="text-lg font-semibold">{room.astrologer_name}</p>
+          <p className="text-lg font-semibold">{peerName}</p>
           <p className="flex items-center gap-2 text-sm text-white/60">
             {live ? (
               <>
                 <Loader2 className="size-4 animate-spin" />
-                {t.waiting}
+                {asAstrologer
+                  ? pick(language, "Opening the chamber…", "চেম্বার খোলা হচ্ছে…", "चैंबर खोला जा रहा है…")
+                  : t.waiting}
               </>
             ) : (
               t.over
             )}
           </p>
           {!live && (
-            <Button variant="secondary" onClick={() => router.replace("/astrologers")}>
-              {t.back}
+            <Button variant="secondary" onClick={() => router.replace(exit)}>
+              {asAstrologer
+                ? pick(language, "Back to appointments", "অ্যাপয়েন্টমেন্টে ফিরুন", "अपॉइंटमेंट पर लौटें")
+                : t.back}
             </Button>
           )}
         </div>
       )}
 
       {/* ------------------------------------------- invitations panel */}
-      {live && panelOpen && (
+      {live && panelOpen && !asAstrologer && (
         <aside className="absolute bottom-4 right-3 top-20 z-20 flex w-[320px] max-w-[calc(100%-1.5rem)] flex-col overflow-hidden rounded-2xl border border-brand-300/25 bg-night-950/95 shadow-2xl backdrop-blur-xl">
           <div className="flex items-center justify-between border-b border-white/10 px-3 py-2.5">
             <p className="flex items-center gap-2 text-sm font-semibold">
@@ -355,7 +386,7 @@ export default function MilanChamberPage() {
                   onRevoke={() =>
                     revokeSeat.mutate(
                       { id, seatId: seat.seat_id },
-                      { onError: (e) => toast.error((e as ApiError).message) },
+                      { onError: (e) => toast.error(failed(e)) },
                     )
                   }
                 />
@@ -400,6 +431,24 @@ export default function MilanChamberPage() {
             {t.add}
           </Button>
         </div>
+      </Modal>
+
+      <Modal open={rosterOpen} onClose={() => setRosterOpen(false)} title={t.guests}>
+        <ul className="space-y-2 text-foreground">
+          <li className="flex items-center justify-between gap-3 rounded-xl border border-border px-3 py-2.5 text-sm">
+            <b>{room.host_name}</b>
+            <span className="text-muted-foreground">{pick(language, "Host", "আয়োজক", "मेज़बान")}</span>
+          </li>
+          {room.occupants.map((guest) => (
+            <li
+              key={guest.seat_id}
+              className="flex items-center justify-between gap-3 rounded-xl border border-border px-3 py-2.5 text-sm"
+            >
+              <b className="min-w-0 truncate">{guest.display_name || guest.label}</b>
+              <span className="shrink-0 text-muted-foreground">{guest.is_present ? t.present : t.away}</span>
+            </li>
+          ))}
+        </ul>
       </Modal>
 
       <Modal

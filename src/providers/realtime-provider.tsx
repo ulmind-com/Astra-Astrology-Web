@@ -320,12 +320,20 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
     return liveConnRef.current?.send(data) ?? false;
   }, []);
 
-  // Reopened whenever the session changes. The token is sent when the socket
+  // Reopened whenever the sign-in changes, and only then: a saved name, language or coin
+  // balance is no reason to drop a partner's line. The token is sent when the socket
   // is opened, so a socket opened as a visitor stays a visitor — signing in
   // would otherwise leave the new user with no wallet updates until they
   // reloaded the page.
   const [sessionEpoch, setSessionEpoch] = React.useState(0);
-  React.useEffect(() => onSessionChange(() => setSessionEpoch((n) => n + 1)), []);
+  React.useEffect(() => {
+    let token = session.accessToken;
+    return onSessionChange(() => {
+      if (session.accessToken === token) return;
+      token = session.accessToken;
+      setSessionEpoch((n) => n + 1);
+    });
+  }, []);
 
   React.useEffect(() => {
     let live: LiveConnection | null = null;
@@ -381,6 +389,7 @@ export function RealtimeProvider({ children }: { children: React.ReactNode }) {
 
         case "availability_event":
           void queryClient.invalidateQueries({ queryKey: ["appointments", "day"] });
+          void queryClient.invalidateQueries({ queryKey: ["appointments", "windows"] });
           break;
 
         case "purohit":

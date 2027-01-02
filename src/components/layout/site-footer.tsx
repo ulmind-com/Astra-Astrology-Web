@@ -183,7 +183,7 @@ function companyColumn(lang: AstrologyLanguage): Column {
       { href: "/terms-condition#disclaimer", label: pick(lang, "Disclaimer", "দাবিত্যাগ", "अस्वीकरण") },
       { href: "/support", label: pick(lang, "About Us", "আমাদের সম্পর্কে", "हमारे बारे में") },
       { href: "mailto:support@divinlink.com", label: "support@divinlink.com" },
-      { href: "/login", label: pick(lang, "Astrologer Login", "জ্যোতিষী লগইন", "ज्योतिषी लॉगिन") },
+      { href: "/partner/login", label: pick(lang, "Astrologer & Purohit Login", "জ্যোতিষী ও পুরোহিত লগইন", "ज्योतिषी व पुरोहित लॉगिन") },
     ],
   };
 }

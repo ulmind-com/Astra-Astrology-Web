@@ -94,6 +94,17 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The astrologer and purohit pages moved into the partner portal.
+      {
+        source: "/account/purohit-desk",
+        destination: "/partner/purohit",
+        permanent: false,
+      },
+      {
+        source: "/account/earnings",
+        destination: "/partner/earnings",
+        permanent: false,
+      },
       {
         source: "/wallet",
         destination: "/account/wallet",

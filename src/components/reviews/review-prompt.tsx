@@ -18,6 +18,7 @@
  */
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { usePathname } from "next/navigation";
 import * as React from "react";
 import { toast } from "sonner";
 
@@ -53,12 +54,13 @@ function remember(key: string) {
 
 export function ReviewPrompt() {
   const { isSignedIn } = useAuth();
+  const inPortal = usePathname().startsWith("/partner");
   const queryClient = useQueryClient();
 
   const { data: pending } = useQuery({
     queryKey: ["reviews", "pending"],
     queryFn: () => reviewApi.pending(),
-    enabled: isSignedIn,
+    enabled: isSignedIn && !inPortal,
     // A session that just ended should raise the prompt without a reload.
     refetchInterval: 60_000,
     staleTime: 30_000,
@@ -98,7 +100,7 @@ export function ReviewPrompt() {
     onError: (e: ApiError) => toast.error(e.message),
   });
 
-  if (!isSignedIn || !subject) return null;
+  if (!isSignedIn || inPortal || !subject) return null;
 
   const key = `${subject.kind}:${subject.session_id}`;
   const close = () => {

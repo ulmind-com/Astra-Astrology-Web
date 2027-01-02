@@ -15,23 +15,24 @@ import {
   type ChatMessage,
   type ReadMarker,
 } from "@/lib/chat";
+import { dateLocale, usePick, type PickText } from "@/lib/pick-language";
 import { cn } from "@/lib/utils";
 import { useChatEvents } from "@/providers/realtime-provider";
 
 /** "Today" and "Yesterday" read better than a date nobody needs to parse. */
-function dayLabel(date: Date): string {
+function dayLabel(date: Date, t: PickText, locale: string): string {
   const today = new Date();
   const yesterday = new Date(today);
   yesterday.setDate(today.getDate() - 1);
 
   const same = (a: Date, b: Date) => a.toDateString() === b.toDateString();
-  if (same(date, today)) return "Today";
-  if (same(date, yesterday)) return "Yesterday";
-  return date.toLocaleDateString([], { day: "numeric", month: "short", year: "numeric" });
+  if (same(date, today)) return t("Today", "আজ", "आज");
+  if (same(date, yesterday)) return t("Yesterday", "গতকাল", "कल");
+  return date.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
 }
 
-function clockTime(date: Date): string {
-  return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+function clockTime(date: Date, locale: string): string {
+  return date.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 }
 
 export function ChatRoom({
@@ -48,10 +49,12 @@ export function ChatRoom({
   peerName?: string | null;
   closedNotice?: string;
 }) {
+  const { t, language } = usePick();
+  const locale = dateLocale(language);
   const [messages, setMessages] = React.useState<ChatMessage[]>([]);
   const [markers, setMarkers] = React.useState<Record<string, ReadMarker>>({});
   const [ready, setReady] = React.useState(false);
-  const [error, setError] = React.useState<string | null>(null);
+  const [error, setError] = React.useState<"load" | "older" | "send" | null>(null);
   const [draft, setDraft] = React.useState("");
   const [sending, setSending] = React.useState(false);
   const [atBottom, setAtBottom] = React.useState(true);
@@ -82,7 +85,7 @@ export function ChatRoom({
         setMarkers(Object.fromEntries(reads.map((r) => [r.userId, r])));
         setReady(true);
       } catch {
-        if (!cancelled) setError("Could not load this conversation.");
+        if (!cancelled) setError("load");
       }
     })();
 
@@ -173,7 +176,7 @@ export function ChatRoom({
       });
       setOlderCursor(page.olderCursor);
     } catch {
-      setError("Could not load earlier messages.");
+      setError("older");
     } finally {
       setLoadingOlder(false);
     }
@@ -223,7 +226,7 @@ export function ChatRoom({
     } catch {
       setMessages((current) => current.filter((m) => m.id !== optimistic.id));
       setDraft(text); // never lose what they typed
-      setError("That message did not send. The chat may have ended.");
+      setError("send");
     } finally {
       setSending(false);
       boxRef.current?.focus();
@@ -241,8 +244,6 @@ export function ChatRoom({
   const peerId = Object.keys(markers).find((id) => id !== myUserId) ?? null;
   const peerMarker = peerId ? markers[peerId] : null;
 
-  let lastDay = "";
-
   return (
     <div className="relative flex h-full flex-col bg-gradient-to-b from-amber-50/50 via-surface-muted/30 to-surface-muted/40">
       {/* ------------------------------------------------------ messages */}
@@ -254,22 +255,32 @@ export function ChatRoom({
         >
           {error && (
             <Alert tone="warning" className="mb-3">
-              {error}
+              {error === "load"
+                ? t("Could not load this conversation.", "কথোপকথন আনা যায়নি।", "बातचीत नहीं खुल सकी।")
+                : error === "older"
+                  ? t("Could not load earlier messages.", "আগের মেসেজ আনা যায়নি।", "पुराने संदेश नहीं मिल सके।")
+                  : t(
+                      "That message did not send. The chat may have ended.",
+                      "মেসেজটি যায়নি। চ্যাট হয়তো শেষ হয়ে গেছে।",
+                      "संदेश नहीं गया। चैट शायद समाप्त हो गई है।",
+                    )}
             </Alert>
           )}
 
           {!ready && !error ? (
             <p className="flex items-center justify-center gap-2 py-12 text-sm text-muted-foreground">
               <Loader2 className="size-4 animate-spin" />
-              Connecting…
+              {t("Connecting…", "সংযোগ হচ্ছে…", "जोड़ा जा रहा है…")}
             </p>
           ) : messages.length === 0 ? (
             <div className="py-12 text-center">
               <p className="text-sm font-medium">
-                {peerName ? `You are connected with ${peerName}` : "You are connected"}
+                {peerName
+                  ? t(`You are connected with ${peerName}`, `${peerName}-এর সঙ্গে যুক্ত হয়েছেন`, `आप ${peerName} से जुड़ गए हैं`)
+                  : t("You are connected", "আপনি যুক্ত হয়েছেন", "आप जुड़ गए हैं")}
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Say hello and ask your question.
+                {t("Say hello to begin.", "নমস্কার জানিয়ে শুরু করুন।", "नमस्ते कहकर शुरू करें।")}
               </p>
             </div>
           ) : (
@@ -283,7 +294,7 @@ export function ChatRoom({
                     className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground disabled:opacity-60"
                   >
                     {loadingOlder && <Loader2 className="size-3 animate-spin" />}
-                    Earlier messages
+                    {t("Earlier messages", "আগের মেসেজ", "पुराने संदेश")}
                   </button>
                 </li>
               )}
@@ -294,9 +305,10 @@ export function ChatRoom({
                 // rather than a wall of identical bubbles.
                 const grouped = previous?.senderId === message.senderId;
 
-                const day = message.sentAt ? dayLabel(message.sentAt) : "";
-                const newDay = Boolean(day) && day !== lastDay;
-                if (newDay) lastDay = day;
+                const day = message.sentAt ? dayLabel(message.sentAt, t, locale) : "";
+                const newDay =
+                  Boolean(day) &&
+                  (!previous?.sentAt || dayLabel(previous.sentAt, t, locale) !== day);
 
                 return (
                   <React.Fragment key={message.id}>
@@ -331,7 +343,7 @@ export function ChatRoom({
                             mine ? "text-white/80" : "text-muted-foreground",
                           )}
                         >
-                          {message.sentAt ? clockTime(message.sentAt) : "…"}
+                          {message.sentAt ? clockTime(message.sentAt, locale) : "…"}
                           {mine && <DeliveryTicks state={deliveryStateOf(message, peerMarker)} />}
                         </span>
                       </div>
@@ -351,7 +363,7 @@ export function ChatRoom({
               setAtBottom(true);
               scrollToBottom();
             }}
-            aria-label="Jump to the latest message"
+            aria-label={t("Jump to the latest message", "শেষ মেসেজে যান", "आख़िरी संदेश पर जाएं")}
             className="absolute bottom-3 right-4 flex size-10 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-[0_6px_18px_rgba(217,119,6,0.35)] ring-1 ring-white/30 transition-transform hover:scale-110 active:scale-95"
           >
             <ArrowDown className="size-4" />
@@ -373,7 +385,7 @@ export function ChatRoom({
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Write a message…"
+            placeholder={t("Write a message…", "মেসেজ লিখুন…", "संदेश लिखें…")}
             rows={1}
             maxLength={4000}
             className="max-h-32 min-h-11 flex-1 resize-none rounded-2xl border border-border bg-surface-muted/60 px-4 py-2.5 text-base sm:text-sm leading-relaxed shadow-inner outline-none transition-all placeholder:text-muted-foreground/70 focus:border-amber-500/60 focus:bg-surface focus:ring-4 focus:ring-amber-500/10"
@@ -381,7 +393,7 @@ export function ChatRoom({
           <button
             type="submit"
             disabled={!draft.trim() || sending}
-            aria-label="Send message"
+            aria-label={t("Send", "পাঠান", "भेजें")}
             className="flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-[0_6px_18px_rgba(217,119,6,0.35)] transition-all hover:brightness-105 hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none disabled:grayscale"
           >
             {sending ? (
@@ -393,7 +405,7 @@ export function ChatRoom({
         </form>
       ) : (
         <p className="border-t border-border bg-surface px-4 py-3.5 text-center text-sm text-muted-foreground">
-          {closedNotice ?? "This chat has ended."}
+          {closedNotice ?? t("This chat has ended.", "এই চ্যাট শেষ হয়েছে।", "यह चैट समाप्त हो गई है।")}
         </p>
       )}
     </div>

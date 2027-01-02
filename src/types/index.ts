@@ -447,6 +447,7 @@ export type VedicPrescription = {
   mantra?: string | null;
   mantra_count?: number | null;
   daan_remedy?: string | null;
+  sankalpa?: string | null;
   astrologer_notes?: string | null;
   updated_at?: string | null;
 };
@@ -501,6 +502,8 @@ export type Appointment = Omit<S["AppointmentOut"], "peer"> & {
   follow_up_pass_active?: boolean;
   follow_up_window_days?: number;
   follow_up_expires_at?: string | null;
+  astrologer_private_notes?: string | null;
+  astrologer_private_notes_updated_at?: string | null;
   astrologer_user_id?: string | null;
   astrologer_id?: string | null;
   follow_up_max_messages?: number;

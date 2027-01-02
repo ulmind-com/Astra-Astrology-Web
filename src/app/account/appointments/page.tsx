@@ -432,7 +432,7 @@ function VedicRemedyFollowUpCard({
                     ) : (
                       <>
                         <Sparkles className="size-3 text-amber-500" />
-                        <span>{t(msg.sender_name, "msg.sender_name", msg.sender_name)}</span>
+                        <span>{msg.sender_name}</span>
                       </>
                     )}
                   </span>
@@ -1107,7 +1107,15 @@ export default function MyAppointmentsPage() {
                     <Button
                       size="sm"
                       onClick={() => {
-                        window.open(appointmentApi.getCertificateHtmlUrl(a.id), "_blank");
+                        appointmentApi.openCertificate(a.id).catch(() =>
+                          toast.error(
+                            t(
+                              "Could not open the certificate. Please allow pop-ups and try again.",
+                              "সনদপত্র খোলা যায়নি। পপ-আপ চালু করে আবার চেষ্টা করুন।",
+                              "प्रमाणपत्र नहीं खुल सका। पॉप-अप चालू करके फिर कोशिश करें।",
+                            ),
+                          ),
+                        );
                       }}
                       className="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow-sm shrink-0"
                     >

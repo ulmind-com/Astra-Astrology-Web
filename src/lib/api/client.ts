@@ -272,6 +272,10 @@ async function send(path: string, options: Options): Promise<Sent> {
     }
   }
 
+  if (response.ok && contentType.includes("text/html")) {
+    return { response, payload: await response.text() };
+  }
+
   let payload: unknown = null;
   try {
     payload = await response.json();
@@ -367,6 +371,29 @@ export async function apiFetch<T>(path: string, options: Options = {}): Promise<
   if (!sent.response.ok) raise(sent, options.auth ?? true);
   if (sent.response.status === 204) return undefined as T;
   return (sent.payload as ApiEnvelope<T>)?.data as T;
+}
+
+/**
+ * Opens a printable page that only its owner may see, in a new tab.
+ *
+ * A plain link cannot carry the sign-in, so the page is fetched first. The tab is opened
+ * before the wait: browsers block one that appears later than the click.
+ */
+export async function openAuthorizedHtml(path: string): Promise<void> {
+  const tab = window.open("", "_blank");
+  if (!tab) throw new ApiError("The browser blocked the new tab.", 400, "popup_blocked");
+  try {
+    const sent = await sendWithRefresh(path, {});
+    if (!sent.response.ok) raise(sent, true);
+    const url = URL.createObjectURL(
+      new Blob([String(sent.payload)], { type: "text/html;charset=utf-8" }),
+    );
+    tab.location.href = url;
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  } catch (error) {
+    tab.close();
+    throw error;
+  }
 }
 
 /** Same request, but keeps the `message` the API sent alongside the data. */

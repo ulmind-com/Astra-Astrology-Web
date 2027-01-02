@@ -425,3 +425,55 @@ export function pujaSearchTerm(query: string): string {
   if (!/[\u0900-\u097F]/.test(text)) return query.trim();
   return TEMPLATES.find((x) => same(x.hi).includes(text))?.bn ?? query.trim();
 }
+
+/** Length, fee and samagri the ready-made pujas start with, in the order of TEMPLATES. */
+const TEMPLATE_DEFAULTS: Array<{ minutes: number; price: number; samagri: string[] }> = [
+  { minutes: 60, price: 501, samagri: ["গঙ্গাজল", "কাঁচা দুধ", "দই", "খাঁটি ঘি", "মধু", "বাতাসা", "বেলপাতা (১০৮টি)", "ধুতুরা ফুল", "শ্বেত চন্দন", "কর্পূর"] },
+  { minutes: 75, price: 701, samagri: ["শালগ্রাম শিলা/ছবি", "পঞ্চামৃত", "সিরনি নৈবেদ্য", "তুলসীপাতা", "কলাপাতা", "পানের খিলি", "সুপারি", "হরিতকী", "ধূপ-প্রদীপ"] },
+  { minutes: 90, price: 1100, samagri: ["মঙ্গল ঘট", "আম্রপল্লব", "নারিকেল", "পঞ্চশস্য", "যজ্ঞের সমিধ", "ঘি", "হলুদ সুতো", "স্বস্তিক সিঁদুর", "পঞ্চরত্ন"] },
+  { minutes: 45, price: 551, samagri: ["রুদ্রাক্ষ মালা", "গঙ্গাজল", "তিল ও যব", "ঘৃত প্রদীপ", "বেলপাতা", "শ্বেত চন্দন", "সাদা ফুল", "মিষ্টি প্রসাদ"] },
+  { minutes: 60, price: 801, samagri: ["নবগ্রহ সমিধ কাষ্ঠ", "তিল-ঘি", "হবন কুণ্ড/তামার থালা", "নয় রঙের ফুল", "নয়টি সুপারি", "জব", "লোবান", "কর্পূর"] },
+  { minutes: 45, price: 501, samagri: ["লক্ষ্মী-গণেশ প্রতিমা/ছবি", "পদ্মফুল/গোলাপ", "ধূপ-দীপ", "পঞ্চ ফল", "মিষ্টান্ন নৈবেদ্য", "রৌপ্য/তামার মুদ্রা", "সিঁদুর", "ধনে ও চাল"] },
+];
+
+/** The ready-made pujas as a purohit sees them in the puja form. */
+export function readyMadePujas(language: AstrologyLanguage) {
+  return TEMPLATE_DEFAULTS.map(({ minutes, price, samagri }, i) => ({
+    name: pick(language, TEMPLATES[i].en, TEMPLATES[i].bn, TEMPLATES[i].hi),
+    description: pick(language, TEMPLATES[i].descEn, TEMPLATES[i].descBn, TEMPLATES[i].descHi),
+    minutes,
+    price,
+    samagri: pujaSamagri(samagri.join(", "), language),
+  }));
+}
+
+/**
+ * Turns what the form shows back into the form that is saved. Ready-made wording goes back to
+ * Bengali, which is what every other screen translates from; anything else is saved as typed.
+ */
+export function savedPujaText(
+  shown: { name: string; description: string; samagri: string },
+  language: AstrologyLanguage,
+) {
+  const name = TEMPLATES.find(
+    (x) => same(pick(language, x.en, x.bn, x.hi)) === same(shown.name),
+  );
+  const description = TEMPLATES.find(
+    (x) => same(pick(language, x.descEn, x.descBn, x.descHi)) === same(shown.description),
+  );
+  const samagri = shown.samagri
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .map((item) => {
+      const hit = Object.entries(SAMAGRI).find(
+        ([bn, [en, hi]]) => same(pick(language, en, bn, hi)) === same(item),
+      );
+      return hit ? hit[0] : item;
+    });
+  return {
+    name: name ? `${name.bn} (${name.en})` : shown.name.trim(),
+    description: description ? description.descBn : shown.description.trim(),
+    samagri: samagri.join(", "),
+  };
+}

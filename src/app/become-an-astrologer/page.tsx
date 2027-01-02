@@ -81,7 +81,9 @@ const SPOKEN_LANGUAGES = [
 ];
 
 const PORTAL_LINK = (
-  <span className="font-mono text-amber-700 font-bold break-all">https://admin.divinlink.com/login</span>
+  <Link href="/partner/login" className="font-mono text-amber-700 font-bold break-all underline">
+    divinlink.com/partner
+  </Link>
 );
 
 export default function BecomeAnAstrologerPage() {

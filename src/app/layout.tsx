@@ -18,6 +18,7 @@ import { Toaster } from "sonner";
 import { DivinLinkMotion } from "@/components/layout/divinlink-motion";
 import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 import { RouteProgressBar } from "@/components/layout/route-progress-bar";
+import { PartnerLiveLoader } from "@/components/partner/live/partner-live-loader";
 import { ReviewPrompt } from "@/components/reviews/review-prompt";
 import { AuthProvider } from "@/providers/auth-provider";
 import { LanguageProvider } from "@/providers/language-provider";
@@ -107,7 +108,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className={`${poppins.variable} ${geistMono.variable} ${cinzel.variable} ${cinzelDecorative.variable} ${urbanist.variable} ${gildaDisplay.variable} ${outfit.variable} ${instrumentSerif.variable} ${bodoniModa.variable} h-full`}
     >
-      <body suppressHydrationWarning className="min-h-full pb-[104px] md:pb-0">
+      <body suppressHydrationWarning className="min-h-full max-md:has-[[data-bottom-nav]]:pb-[104px]">
         <ThemeProvider>
           <QueryProvider>
             <RealtimeProvider>
@@ -119,6 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   {children}
                   <ReviewPrompt />
                   <MobileBottomNav />
+                  <PartnerLiveLoader />
                   <DivinLinkMotion />
                   <Toaster
                     theme="light"

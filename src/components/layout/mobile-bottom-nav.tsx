@@ -45,7 +45,8 @@ export function MobileBottomNav() {
     pathname.startsWith("/chat/") ||
     pathname.startsWith("/call/") ||
     pathname.startsWith("/ai-astrologer") ||
-    pathname.startsWith("/purohit-booking/");
+    pathname.startsWith("/purohit-booking/") ||
+    pathname.startsWith("/partner");
 
   const navItems: MobileNavItem[] = React.useMemo(
     () => [
@@ -99,6 +100,7 @@ export function MobileBottomNav() {
       style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom, 0.75rem))" }}
     >
       <nav
+        data-bottom-nav
         aria-label="Primary"
         className="pointer-events-auto relative mx-3 h-[64px]"
       >

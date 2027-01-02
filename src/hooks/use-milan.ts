@@ -26,6 +26,17 @@ export function useMilanRoom(id: string | null) {
   });
 }
 
+/** A chamber waiting for this astrologer, if any. */
+export function useIncomingMilan(enabled = true) {
+  return useQuery({
+    queryKey: [...MILAN_KEY, "incoming"],
+    queryFn: milanApi.incoming,
+    enabled,
+    refetchInterval: POLL_MS,
+    refetchIntervalInBackground: true,
+  });
+}
+
 export function useActiveMilanRoom(enabled = true) {
   return useQuery({
     queryKey: [...MILAN_KEY, "active"],
@@ -58,6 +69,8 @@ export function useMilanActions() {
   const refresh = () => void queryClient.invalidateQueries({ queryKey: MILAN_KEY });
 
   return {
+    accept: useMutation({ mutationFn: milanApi.accept, onSuccess: refresh }),
+    decline: useMutation({ mutationFn: milanApi.decline, onSuccess: refresh }),
     addSeat: useMutation({
       mutationFn: ({ id, label }: { id: string; label: string }) =>
         milanApi.addSeat(id, label),

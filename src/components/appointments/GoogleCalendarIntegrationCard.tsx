@@ -132,7 +132,7 @@ export function GoogleCalendarIntegrationCard() {
 
     if (code) {
       setIsConnecting(true);
-      const redirectUri = `${window.location.origin}/account/appointments`;
+      const redirectUri = `${window.location.origin}${window.location.pathname}`;
       toast.loading(
         tRef.current("Connecting Google Calendar...", "গুগল ক্যালেন্ডার সংযুক্ত হচ্ছে...", "Google कैलेंडर जुड़ रहा है..."),
         { id: "gcal-connecting" }
@@ -171,7 +171,7 @@ export function GoogleCalendarIntegrationCard() {
     try {
       const redirectUri =
         typeof window !== "undefined"
-          ? `${window.location.origin}/account/appointments`
+          ? `${window.location.origin}${window.location.pathname}`
           : undefined;
       const res = await appointmentApi.getGoogleCalendarAuthUrl(redirectUri);
       if (res?.auth_url) {

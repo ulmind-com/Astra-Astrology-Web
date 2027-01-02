@@ -284,7 +284,7 @@ export default function ProfilePage() {
           </div>
 
           <Link
-            href="/account/appointments?tab=blacklist"
+            href="/partner/appointments?tab=blocked"
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-xs shrink-0"
           >
             <span>{language === "bn" ? "ব্ল্যাকলিস্ট দেখুন" : language === "hi" ? "सूची देखें" : "Manage Blacklist"}</span>

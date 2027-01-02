@@ -628,7 +628,7 @@ export default function DevoteePujaVideoRoomPage() {
         subtitle={`${t("Purohit:", "পুরোহিত:", "पुरोहित:")} ${booking.purohit_name} · ${t("Booking", "বুকিং", "बुकिंग")} #${booking.booking_number}`}
         timerText={timerText}
         timerWarning={remainingSeconds !== null && remainingSeconds <= 120}
-        onLeave={() => router.push("/purohits")}
+        onLeave={() => router.push(isPurohit ? "/partner/purohit" : "/purohits")}
         checklistTitle={t("Preparing for the puja", "ভক্তের পূজা প্রস্তুতি", "पूजा की तैयारी")}
         initialTasks={[
           { id: "seat", label: t("Sit on a clean asana facing east or north", "পূর্ব বা উত্তর মুখে শুদ্ধ আসনে বসা", "पूर्व या उत्तर मुख होकर शुद्ध आसन पर बैठना"), defaultDone: true },
@@ -761,7 +761,7 @@ export default function DevoteePujaVideoRoomPage() {
             <Button
               variant="primary"
               size="sm"
-              onClick={() => router.push(isPurohit ? "/account/purohit-desk" : "/purohits")}
+              onClick={() => router.push(isPurohit ? "/partner/purohit" : "/purohits")}
               className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-2"
             >
               {isPurohit

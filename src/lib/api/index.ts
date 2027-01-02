@@ -1,10 +1,12 @@
 /** Typed calls, one function per endpoint. */
 
-import { api, apiFetch } from "@/lib/api/client";
+import { api, apiFetch, openAuthorizedHtml } from "@/lib/api/client";
 import { endpoints } from "@/lib/api/endpoints";
 import { apiBase, env } from "@/lib/env";
 import type {
   Address,
+  AppointmentCard,
+  AvailabilityWindow,
   AstrologerEarningsBalance,
   AstrologerPayoutRecord,
   BankDetailsUpdate,
@@ -501,6 +503,11 @@ export const milanApi = {
       { join_code },
       { auth: false },
     ),
+
+  // ---- the astrologer's own side
+  incoming: () => api.get<MilanRoom | null>(endpoints.milan.incoming),
+  accept: (id: string) => api.post<MilanRoomSession>(endpoints.milan.accept(id), {}),
+  decline: (id: string) => api.post<MilanRoom>(endpoints.milan.decline(id), {}),
 };
 
 
@@ -695,8 +702,7 @@ export const appointmentApi = {
   getKarmicVault: (id: string) =>
     api.get<Record<string, any>>(`/appointments/${id}/karmic-vault`),
 
-  getCertificateHtmlUrl: (id: string) =>
-    `${apiBase}/appointments/${id}/certificate/html`,
+  openCertificate: (id: string) => openAuthorizedHtml(`/appointments/${id}/certificate/html`),
 
   verifyCertificate: (id: string) =>
     api.get<{
@@ -832,6 +838,90 @@ export const appointmentApi = {
       busy_count: number;
       busy_intervals: Array<{ starts_at: string; ends_at: string; title: string; source: string; is_external: boolean }>;
     }>(endpoints.appointments.googleCalendar.status),
+
+  // ---- the astrologer's own side
+  /** The astrologer's own price card. */
+  card: () => api.get<AppointmentCard>(endpoints.appointments.myCard),
+
+  updateCard: (body: {
+    enabled?: boolean;
+    price_paise?: number;
+    block_minutes?: number;
+    cancellation_window_minutes?: number;
+    buffer_minutes?: number;
+    follow_up_enabled?: boolean;
+    follow_up_window_days?: number;
+    follow_up_max_messages?: number;
+    tatkal_enabled?: boolean;
+    tatkal_default_multiplier?: number;
+  }) => api.patch<AppointmentCard>(endpoints.appointments.myCard, body),
+
+  windows: (days = 60) =>
+    api.get<AvailabilityWindow[]>(endpoints.appointments.myWindows, { query: { days } }),
+
+  addWindow: (
+    starts_at: string,
+    ends_at: string,
+    extra?: {
+      day?: string;
+      timezone?: string;
+      is_tatkal?: boolean;
+      tatkal_multiplier?: number;
+      tatkal_fixed_paise?: number | null;
+      custom_title?: string | null;
+      is_private?: boolean;
+    },
+  ) =>
+    api.post<AvailabilityWindow>(endpoints.appointments.myWindows, {
+      starts_at,
+      ends_at,
+      timezone: extra?.timezone ?? (typeof Intl !== "undefined" ? Intl.DateTimeFormat().resolvedOptions().timeZone : "Asia/Kolkata"),
+      ...(extra || {}),
+    }),
+
+  removeWindow: (id: string) => api.delete<null>(endpoints.appointments.myWindow(id)),
+
+  schedule: (upcoming_only = true) =>
+    api.get<Appointment[]>(endpoints.appointments.mySchedule, { query: { upcoming_only } }),
+
+  /**
+   * The schedule with paging state. Without a cursor: the usual answer (the
+   * newest bookings, capped). With one: the next page of older bookings.
+   */
+  schedulePage: (upcoming_only = true, cursor?: string | null) =>
+    api.getPage<Appointment>(endpoints.appointments.mySchedule, {
+      query: { upcoming_only },
+      cursor,
+      limit: cursor ? 50 : undefined,
+    }),
+
+  updatePrescription: (
+    id: string,
+    body: {
+      gemstone?: string | null;
+      rudraksha?: string | null;
+      mantra?: string | null;
+      mantra_count?: number | null;
+      daan_remedy?: string | null;
+      sankalpa?: string | null;
+      astrologer_notes?: string | null;
+    },
+  ) => api.patch<Appointment>(`/appointments/${id}/prescription`, body),
+
+  getPreflight: (id: string, refresh?: boolean) =>
+    api.get<Record<string, any>>(`/appointments/${id}/preflight${refresh ? "?refresh=true" : ""}`),
+
+  reschedule: (id: string, new_starts_at: string, reason?: string) =>
+    api.post<Appointment>(`/appointments/${id}/reschedule`, { new_starts_at, reason: reason ?? null }),
+
+  markNoShow: (id: string, reason?: string) =>
+    api.post<Appointment>(`/appointments/${id}/no-show`, { reason: reason ?? null }),
+
+  offerExtension: (id: string, extra_minutes: number = 10) =>
+    api.post<Appointment>(`/appointments/${id}/extension/offer`, { extra_minutes }),
+
+  updatePrivateNotes: (id: string, notes: string) =>
+    api.patch<Appointment>(`/appointments/${id}/private-notes`, { notes }),
 };
 
 // ----------------------------------------------------------------- reviews
@@ -854,6 +944,10 @@ export const reviewApi = {
     stars: number;
     text?: string | null;
   }) => api.post<Review>(endpoints.reviews.leave, body),
+
+  /** What people said about the signed-in astrologer. */
+  myReviews: (params: { skip?: number; limit?: number } = {}) =>
+    api.get<ReviewPage>(endpoints.reviews.myAstrologerReviews, { query: params }),
 };
 
 // ------------------------------------------------------------ face reading

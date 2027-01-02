@@ -74,7 +74,9 @@ export const endpoints = {
     seats: (id: string) => `/milan/${id}/seats`,
     seat: (id: string, seatId: string) => `/milan/${id}/seats/${seatId}`,
     extend: (id: string) => `/milan/${id}/extend`,
+    incoming: "/milan/incoming/mine",
     accept: (id: string) => `/milan/${id}/accept`,
+    decline: (id: string) => `/milan/${id}/decline`,
     heartbeat: (id: string) => `/milan/${id}/heartbeat`,
     end: (id: string) => `/milan/${id}/end`,
     // Guests arrive with a code and no account, so these take no token.
@@ -161,6 +163,7 @@ export const endpoints = {
     pending: "/reviews/pending",
     mine: "/reviews/mine",
     forAstrologer: (id: string) => `/reviews/astrologers/${id}`,
+    myAstrologerReviews: "/reviews/astrologer/me",
     hide: (id: string) => `/admin/reviews/${id}/hidden`,
   },
 
